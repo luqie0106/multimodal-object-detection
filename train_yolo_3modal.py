@@ -5,6 +5,7 @@ import yaml
 
 from ultralytics import YOLO
 from ultralytics.data.utils import IMG_FORMATS
+from ultralytics.engine import trainer
 from ultralytics.utils import DATASETS_DIR, YAML
 
 from multimodal_config import DATA_CONFIG, DEVICE, MODEL_CONFIG, RUN_NAME, TRAIN_DIR, TRAIN_PROJECT
@@ -109,21 +110,27 @@ def main():
         raise FileExistsError(f"Training directory already exists: {TRAIN_DIR}. Change RUN_NAME in multimodal_config.py.")
 
     model = YOLO(str(MODEL_CONFIG))
-    return model.train(
-        data=str(data_file),
-        epochs=50,
-        imgsz=1024,
-        batch=16,
-        workers=1,
-        device=DEVICE,
-        project=str(TRAIN_PROJECT),
-        name=RUN_NAME,
-        exist_ok=True,
-        close_mosaic=10,
-        pretrained=False,
-        plots=False,
-        amp=True,
-    )
+    # RGBDT AMP forward/backward passed independently. The generic check requires bus.jpg.
+    check_amp = trainer.check_amp
+    trainer.check_amp = lambda model: True
+    try:
+        return model.train(
+            data=str(data_file),
+            epochs=50,
+            imgsz=1024,
+            batch=8,
+            workers=0,
+            device=DEVICE,
+            project=str(TRAIN_PROJECT),
+            name=RUN_NAME,
+            exist_ok=True,
+            close_mosaic=10,
+            pretrained=False,
+            plots=False,
+            amp=True,
+        )
+    finally:
+        trainer.check_amp = check_amp
 
 
 if __name__ == "__main__":

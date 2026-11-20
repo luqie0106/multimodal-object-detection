@@ -1,8 +1,8 @@
 
 path: .
-train: data/Train2000/visible/
-val: data/Test1000/visible/
-test:
+train: datasets/Train2000/visible/
+val: datasets/Train2000/visible/ # Training entry point replaces this with the held-out 30%.
+test: datasets/Test1000/visible/
 
 channels: 7 # RGB (3) + infrared (3) + depth (1)
 

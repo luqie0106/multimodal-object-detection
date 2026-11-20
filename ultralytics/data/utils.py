@@ -58,12 +58,16 @@ FORMATS_HELP_MSG = f"Supported formats are:\nimages: {IMG_FORMATS}\nvideos: {VID
 
 
 def img2label_paths(img_paths: list[str]) -> list[str]:
-    """Convert image paths to label paths by replacing 'images' with 'labels' and extension with '.txt'."""
-
-    ##  /images/  --> /visible/
-    sa, sb = f"{os.sep}visible{os.sep}", f"{os.sep}labels{os.sep}"  # /images/, /labels/ substrings
-
-    return [sb.join(x.rsplit(sa, 1)).rsplit(".", 1)[0] + ".txt" for x in img_paths]
+    """Map the nearest 'visible' directory to 'labels' and use the '.txt' suffix."""
+    label_paths = []
+    for image_path in img_paths:
+        parts = list(Path(image_path).parts)
+        for index in range(len(parts) - 2, -1, -1):
+            if parts[index] == "visible":
+                parts[index] = "labels"
+                break
+        label_paths.append(str(Path(*parts).with_suffix(".txt")))
+    return label_paths
 
 
 def check_file_speeds(
