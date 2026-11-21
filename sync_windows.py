@@ -122,6 +122,9 @@ switch ($request.operation) {
             $destination = Join-Path $root $entry.path.Replace('/', '\')
             $stamp = [DateTimeOffset]::FromUnixTimeSeconds($entry.mtime).UtcDateTime
             [IO.File]::SetLastWriteTimeUtc($staged.FullName, $stamp)
+            if ($entry.createOnly -and $null -ne $target) {
+                throw "Target created during upload: $($entry.path)"
+            }
             if ($null -eq $target) {
                 [IO.File]::Move($staged.FullName, $destination)
             } else {
@@ -332,9 +335,10 @@ def pull_files(weights):
     return files
 
 
-def upload(changes):
+def upload(changes, *, missing_only=False):
     entries = [
-        dict(path=name, staged=str(PurePosixPath(name).with_name(f"mmd-sync-{uuid4().hex}.tmp")), size=size, mtime=mtime)
+        dict(path=name, staged=str(PurePosixPath(name).with_name(f"mmd-sync-{uuid4().hex}.tmp")),
+             size=size, mtime=mtime, createOnly=missing_only)
         for name, (size, mtime) in changes.items()
     ]
     remote("prepare", paths=[entry["path"] for entry in entries])
@@ -349,7 +353,7 @@ def upload(changes):
     remote("publish", entries=entries)
 
 
-def download(changes):
+def download(changes, *, missing_only=False):
     staging = {}
     try:
         for name in changes:
@@ -368,7 +372,10 @@ def download(changes):
             path, _ = local_file(name)
             timestamp = changes[name][1]
             os.utime(temp, (timestamp, timestamp))
-            os.replace(temp, path)
+            if missing_only:
+                os.link(temp, path)
+            else:
+                os.replace(temp, path)
     finally:
         for temp in staging.values():
             temp.unlink(missing_ok=True)
@@ -379,21 +386,46 @@ def main():
     parser.add_argument("direction", choices=("push", "pull"))
     parser.add_argument("--dry-run", action="store_true", help="show planned transfers without writing files")
     parser.add_argument("--weights", action="store_true", help="pull best.pt and last.pt after training has stopped")
+    parser.add_argument("--file", action="append", metavar="PATH",
+                        help="transfer only this project-relative file (repeatable)")
+    parser.add_argument("--missing-only", action="store_true",
+                        help="with --file, preserve existing same-size files and reject size conflicts")
     args = parser.parse_args()
     if args.weights and args.direction != "pull":
         parser.error("--weights is only available for pull")
+    if args.weights and args.file:
+        parser.error("--weights cannot be combined with --file")
+    if args.missing_only and not args.file:
+        parser.error("--missing-only requires --file")
 
     try:
+        if args.file:
+            for name in args.file:
+                validate_relative(name)
+            if len({name.casefold() for name in args.file}) != len(args.file):
+                raise ValueError("Duplicate --file paths")
         if args.direction == "push":
-            source = push_files()
+            source = ({name: attributes(local_file(name)[1]) for name in args.file}
+                      if args.file else push_files())
+            if missing := [name for name, info in source.items() if info is None]:
+                raise FileNotFoundError(f"Local source missing: {', '.join(missing)}")
             print(f"Inspecting {len(source)} Windows paths on {HOST}...", file=sys.stderr, flush=True)
             target = remote_files("inspect", paths=list(source))
             sync = upload
         else:
-            source = pull_files(args.weights)
+            source = remote_files("inspect", paths=args.file) if args.file else pull_files(args.weights)
+            if args.file and (missing := [name for name in args.file if name not in source]):
+                raise FileNotFoundError(f"Windows source missing: {', '.join(missing)}")
             target = {name: attributes(local_file(name)[1]) for name in source}
             sync = download
 
+        if args.missing_only:
+            for name, info in source.items():
+                existing = target.get(name)
+                if existing is not None and existing[0] != info[0]:
+                    raise ValueError(f"Existing destination has a different size: {name}")
+                if existing is not None:
+                    target[name] = info
         changes = {name: info for name, info in sorted(source.items()) if info != target.get(name)}
         added = sum(target.get(name) is None for name in changes)
         updated = len(changes) - added
@@ -402,9 +434,10 @@ def main():
         for name in changes:
             action = "ADD" if target.get(name) is None else "UPDATE"
             print(f"{action:6} {name}")
-        print(f"Planned: {added} new, {updated} updated, {skipped} unchanged, {size:,} bytes", flush=True)
+        skipped_label = "existing with matching size" if args.missing_only else "unchanged"
+        print(f"Planned: {added} new, {updated} updated, {skipped} {skipped_label}, {size:,} bytes", flush=True)
         if changes and not args.dry_run:
-            sync(changes)
+            sync(changes, missing_only=args.missing_only)
         print(f"Transferred: {0 if args.dry_run else size:,} bytes")
     except KeyboardInterrupt:
         parser.exit(130, "Sync interrupted.\n")
