@@ -15,6 +15,12 @@ from ultralytics.utils import DATASETS_DIR, YAML
 from multimodal_config import DATA_CONFIG, DEVICE, MODEL_CONFIG, RUN_NAME, TRAIN_PROJECT
 
 
+EXPERIMENTS = {
+    "e03": ("rgbdt-e03-150epoch-nbs64-w4-seed0-20261121", 150, 64),
+    "e04": ("rgbdt-e04-100epoch-nbs16-w4-seed0-20261121", 100, 16),
+}
+
+
 def prepare_train_val_split(data_file: Path, train_ratio: float = 0.7, seed: int = 0) -> Path:
     """Create deterministic train/validation lists from the labeled training source."""
     config = YAML.load(data_file)
@@ -104,9 +110,8 @@ def has_training_data(data_file):
     return True
 
 
-def fixed_baseline_split():
+def fixed_baseline_split(split_dir):
     """Use the split verified in P0-1 without regenerating its files."""
-    split_dir = DATA_CONFIG.parent / "splits"
     for name, expected in {
         "multimodal_70_30.yaml": "4a26df50eab6979914bc0201bfb698639d76cca5c9055354fefb37f7012baca8",
         "multimodal_train_70.txt": "096e357be43225c1edbc58f7c416571bcbf6f1308baa623392261af446b602e9",
@@ -118,9 +123,22 @@ def fixed_baseline_split():
     return split_dir / "multimodal_70_30.yaml"
 
 
-def main(fixed_100epoch_dir=None):
+def main(fixed_100epoch_dir=None, *, experiment=None, run_dir=None):
     """Check local data before constructing the model and starting training."""
-    if fixed_100epoch_dir is None:
+    overrides = {}
+    if experiment is not None:
+        name, epochs, nbs = EXPERIMENTS[experiment]
+        run_dir = run_dir.resolve(strict=True)
+        if run_dir != TRAIN_PROJECT / name or not run_dir.is_dir():
+            raise ValueError(f"Expected the reserved Run directory: {TRAIN_PROJECT / name}")
+        if any((run_dir / name).exists() for name in ("args.yaml", "results.csv", "weights")):
+            raise FileExistsError(f"Training output already exists: {run_dir}")
+        data_file = run_dir / "data" / "multimodal_70_30.yaml"
+        if not data_file.is_file():
+            raise FileNotFoundError(f"Run data has not passed preflight: {data_file}")
+        model = YOLO(str(MODEL_CONFIG))
+        overrides["nbs"] = nbs
+    elif fixed_100epoch_dir is None:
         data_file = prepare_train_val_split(DATA_CONFIG)
         if not has_training_data(data_file):
             return
@@ -136,7 +154,7 @@ def main(fixed_100epoch_dir=None):
             raise ValueError(f"Expected the reserved 100 Epoch Run directory: {run_dir}")
         if any((run_dir / name).exists() for name in ("args.yaml", "results.csv", "weights")):
             raise FileExistsError(f"Training output already exists: {run_dir}")
-        data_file = fixed_baseline_split()
+        data_file = fixed_baseline_split(DATA_CONFIG.parent / "splits")
         if not has_training_data(data_file):
             raise FileNotFoundError(f"Fixed Baseline split is unavailable: {data_file}")
         model = YOLO(str(MODEL_CONFIG))
@@ -161,6 +179,7 @@ def main(fixed_100epoch_dir=None):
             pretrained=False,
             plots=False,
             amp=True,
+            **overrides,
         )
     finally:
         trainer.check_amp = check_amp
@@ -169,4 +188,11 @@ def main(fixed_100epoch_dir=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Train the RGBDT YOLO11n model.")
     parser.add_argument("--fixed-100epoch-dir", type=Path, help="Use the original split and a reserved 100 Epoch Run.")
-    results = main(parser.parse_args().fixed_100epoch_dir)
+    parser.add_argument("--experiment", choices=EXPERIMENTS)
+    parser.add_argument("--run-dir", type=Path)
+    args = parser.parse_args()
+    if bool(args.experiment) != bool(args.run_dir):
+        parser.error("--experiment and --run-dir must be used together")
+    if args.experiment and args.fixed_100epoch_dir:
+        parser.error("--experiment and --fixed-100epoch-dir are mutually exclusive")
+    results = main(args.fixed_100epoch_dir, experiment=args.experiment, run_dir=args.run_dir)
