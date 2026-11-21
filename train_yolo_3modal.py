@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 from pathlib import Path
 import random
 
@@ -8,7 +9,7 @@ from ultralytics.data.utils import IMG_FORMATS
 from ultralytics.engine import trainer
 from ultralytics.utils import DATASETS_DIR, YAML
 
-from multimodal_config import DATA_CONFIG, DEVICE, MODEL_CONFIG, RUN_NAME, TRAIN_DIR, TRAIN_PROJECT
+from multimodal_config import DATA_CONFIG, DEVICE, MODEL_CONFIG, RUN_NAME, TRAIN_PROJECT
 
 
 def prepare_train_val_split(data_file: Path, train_ratio: float = 0.7, seed: int = 0) -> Path:
@@ -106,10 +107,12 @@ def main():
     if not has_training_data(data_file):
         return
 
-    if TRAIN_DIR.exists():
-        raise FileExistsError(f"Training directory already exists: {TRAIN_DIR}. Change RUN_NAME in multimodal_config.py.")
-
     model = YOLO(str(MODEL_CONFIG))
+    timestamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-%fZ")
+    run_dir = TRAIN_PROJECT / f"{RUN_NAME}-{timestamp}"
+    run_dir.mkdir(parents=True, exist_ok=False)
+    print(f"Training output: {run_dir}", flush=True)
+
     # RGBDT AMP forward/backward passed independently. The generic check requires bus.jpg.
     check_amp = trainer.check_amp
     trainer.check_amp = lambda model: True
@@ -119,10 +122,10 @@ def main():
             epochs=50,
             imgsz=1024,
             batch=8,
-            workers=0,
+            workers=4,
             device=DEVICE,
             project=str(TRAIN_PROJECT),
-            name=RUN_NAME,
+            name=run_dir.name,
             exist_ok=True,
             close_mosaic=10,
             pretrained=False,

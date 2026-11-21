@@ -4,16 +4,20 @@ from pathlib import Path
 from ultralytics import YOLO
 from ultralytics.data.utils import check_det_dataset
 
-from multimodal_config import DATA_CONFIG, DEVICE, TEST_NAME, TEST_PROJECT, WEIGHTS
+from multimodal_config import DATA_CONFIG, DEVICE, RUN_NAME, TEST_NAME, TEST_PROJECT, TRAIN_PROJECT, WEIGHTS
 
 
 def main():
     """Predict on the configured test images and archive the actual output labels."""
-    if not WEIGHTS.is_file():
-        raise FileNotFoundError(f"Checkpoint not found: {WEIGHTS}. Complete training first.")
+    weights = max(
+        (path for path in TRAIN_PROJECT.glob(f"{RUN_NAME}-[0-9]*Z/weights/best.pt") if path.is_file()),
+        default=WEIGHTS,
+    )
+    if not weights.is_file():
+        raise FileNotFoundError(f"No {RUN_NAME} checkpoint found in {TRAIN_PROJECT}. Complete training first.")
     data = check_det_dataset(str(DATA_CONFIG), autodownload=False)
     source = data.get("test") or data["val"]
-    model = YOLO(str(WEIGHTS))
+    model = YOLO(str(weights))
     for _ in model(
         source=source,
         stream=True,
