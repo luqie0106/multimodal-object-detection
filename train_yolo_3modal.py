@@ -1,6 +1,9 @@
+import argparse
 from datetime import datetime, timezone
+from hashlib import sha256
 from pathlib import Path
 import random
+import re
 
 import yaml
 
@@ -101,16 +104,43 @@ def has_training_data(data_file):
     return True
 
 
-def main():
-    """Check local data before constructing the model and starting training."""
-    data_file = prepare_train_val_split(DATA_CONFIG)
-    if not has_training_data(data_file):
-        return
+def fixed_baseline_split():
+    """Use the split verified in P0-1 without regenerating its files."""
+    split_dir = DATA_CONFIG.parent / "splits"
+    for name, expected in {
+        "multimodal_70_30.yaml": "4a26df50eab6979914bc0201bfb698639d76cca5c9055354fefb37f7012baca8",
+        "multimodal_train_70.txt": "096e357be43225c1edbc58f7c416571bcbf6f1308baa623392261af446b602e9",
+        "multimodal_val_30.txt": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+    }.items():
+        path = split_dir / name
+        if sha256(path.read_bytes()).hexdigest() != expected:
+            raise ValueError(f"Fixed Baseline split has changed: {path}")
+    return split_dir / "multimodal_70_30.yaml"
 
-    model = YOLO(str(MODEL_CONFIG))
-    timestamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-%fZ")
-    run_dir = TRAIN_PROJECT / f"{RUN_NAME}-{timestamp}"
-    run_dir.mkdir(parents=True, exist_ok=False)
+
+def main(fixed_100epoch_dir=None):
+    """Check local data before constructing the model and starting training."""
+    if fixed_100epoch_dir is None:
+        data_file = prepare_train_val_split(DATA_CONFIG)
+        if not has_training_data(data_file):
+            return
+        model = YOLO(str(MODEL_CONFIG))
+        timestamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S-%fZ")
+        run_dir = TRAIN_PROJECT / f"{RUN_NAME}-{timestamp}"
+        run_dir.mkdir(parents=True, exist_ok=False)
+        epochs = 50
+    else:
+        run_dir = fixed_100epoch_dir.resolve(strict=True)
+        if (run_dir.parent != TRAIN_PROJECT.resolve() or not run_dir.is_dir()
+                or not re.fullmatch(r"rgbdt-100epoch-w4-seed0-\d{8}-\d{6}-\d{6}Z", run_dir.name)):
+            raise ValueError(f"Expected the reserved 100 Epoch Run directory: {run_dir}")
+        if any((run_dir / name).exists() for name in ("args.yaml", "results.csv", "weights")):
+            raise FileExistsError(f"Training output already exists: {run_dir}")
+        data_file = fixed_baseline_split()
+        if not has_training_data(data_file):
+            raise FileNotFoundError(f"Fixed Baseline split is unavailable: {data_file}")
+        model = YOLO(str(MODEL_CONFIG))
+        epochs = 100
     print(f"Training output: {run_dir}", flush=True)
 
     # RGBDT AMP forward/backward passed independently. The generic check requires bus.jpg.
@@ -119,7 +149,7 @@ def main():
     try:
         return model.train(
             data=str(data_file),
-            epochs=50,
+            epochs=epochs,
             imgsz=1024,
             batch=8,
             workers=4,
@@ -137,4 +167,6 @@ def main():
 
 
 if __name__ == "__main__":
-    results = main()
+    parser = argparse.ArgumentParser(description="Train the RGBDT YOLO11n model.")
+    parser.add_argument("--fixed-100epoch-dir", type=Path, help="Use the original split and a reserved 100 Epoch Run.")
+    results = main(parser.parse_args().fixed_100epoch_dir)
