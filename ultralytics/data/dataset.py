@@ -377,7 +377,8 @@ class YOLO3ModalDataset(YOLODataset):
 
     def build_transforms(self, hyp: dict | None = None) -> Compose:
         if self.augment:
-            hyp.hsv_h = hyp.hsv_s = hyp.hsv_v = 0.0
+            if not self.data.get("rgb_photometric"):  # opt-in: HSV on the BGR channels only
+                hyp.hsv_h = hyp.hsv_s = hyp.hsv_v = 0.0
             hyp.mosaic = hyp.mosaic if self.augment and not self.rect else 0.0
             hyp.mixup = hyp.mixup if self.augment and not self.rect else 0.0
             hyp.cutmix = hyp.cutmix if self.augment and not self.rect else 0.0

@@ -1415,9 +1415,10 @@ class RandomHSV:
             >>> augmented_img = labels["img"]
         """
         img = labels["img"]
-        if img.shape[-1] != 3:  # only apply to RGB images
+        if img.shape[-1] < 3:  # the first three channels are the BGR image; extra modalities stay untouched
             return labels
         if self.hgain or self.sgain or self.vgain:
+            bgr = np.ascontiguousarray(img[..., :3])
             dtype = img.dtype  # uint8
 
             r = np.random.uniform(-1, 1, 3) * [self.hgain, self.sgain, self.vgain]  # random gains
@@ -1428,9 +1429,10 @@ class RandomHSV:
             lut_val = np.clip(x * (r[2] + 1), 0, 255).astype(dtype)
             lut_sat[0] = 0  # prevent pure white changing color, introduced in 8.3.79
 
-            hue, sat, val = cv2.split(cv2.cvtColor(img, cv2.COLOR_BGR2HSV))
+            hue, sat, val = cv2.split(cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV))
             im_hsv = cv2.merge((cv2.LUT(hue, lut_hue), cv2.LUT(sat, lut_sat), cv2.LUT(val, lut_val)))
-            cv2.cvtColor(im_hsv, cv2.COLOR_HSV2BGR, dst=img)  # no return needed
+            cv2.cvtColor(im_hsv, cv2.COLOR_HSV2BGR, dst=bgr)
+            img[..., :3] = bgr  # no return needed
         return labels
 
 
