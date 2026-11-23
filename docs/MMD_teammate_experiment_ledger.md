@@ -39,24 +39,30 @@
 
 E2/E3/E4 共用同一基础配方：YOLO11s 预训练迁移、1024、batch 4、nbs 16、60 epoch、seed 0、close_mosaic 10、AMP。**一次只改一个变量。**
 
+工具链离线验证（2026-11-23，本机，无需 GPU）：`dataset_tools/make_rfs_list.py` 用合成数据集验证了三种阈值的重复直方图与实现一致（0.10→全为 1；0.15→18×1+2×2；0.40→18×1+2×3）。真实 1400 张上的期望行数：阈值 0.10 约 1527（ball/boat×2、tricycle×3），阈值 0.25 约 1804（ball/boat×3、tricycle×5、bicycle×2）；实际行数明显不符时先查类别计数再训练。E1/E2 的启动与评分命令见 [服务器运行手册](MMD_teammate_server_bootstrap.md)。
+
 ## 3. 结果（待填）
 
 | 编号 | 配置摘要 | 训练时长 | GPU 花费 | mAP50–95 | Δ vs 对照 | 强类退化 | 结论 | 下一步 |
 |---|---|---:|---:|---:|---|---|---|---|
 | — | — | — | — | — | — | — | — | — |
 
-## 4. 环境审计记录（待填）
+## 4. 环境审计记录
+
+**审计对象：本机 `BAMBOO-BOOK`（Windows 11，Git Bash），2026-11-23 19:54 +08:00，分支 `route2-teammate` @ `39ff372`，工作区干净。这不是训练服务器**——尚无服务器 SSH 信息，E0 仍未通过。`bash -n tools/teammate/*.sh` 三个脚本语法均通过。
 
 | 项 | 结果 |
 |---|---|
-| GPU / 显存 / 当前占用 | |
-| CUDA / 驱动 / PyTorch | |
-| CPU / 内存 / 磁盘 | |
-| Train2000 计数（visible/infrared/depth/labels） | |
-| Test1000 计数 | |
-| 权重存在性与 SHA-256 | |
-| `.e02-split` 哈希 | |
-| 服务器已有任务（不得干扰） | |
+| GPU / 显存 / 当前占用 | **缺失**：无 `nvidia-smi`，无 GPU 信息 |
+| CUDA / 驱动 / PyTorch | **缺失**：无 `nvcc`；Python 3.14.6（`/d/Anaconda/python`）；`torch` 未安装，`cuda.is_available()` 无法检测 |
+| CPU / 内存 / 磁盘 | CPU 16 核；内存**未获取**（Git Bash 无 `free`）；D: 盘共 733G，已用 163G，剩余 570G |
+| Train2000 计数（visible/infrared/depth/labels） | **缺失**：`datasets/` 不存在 |
+| Test1000 计数 | **缺失**：`datasets/Test1000` 不存在 |
+| 权重存在性与 SHA-256 | **缺失**：`weights/`、`weights/pretrained/` 不存在；`yolo11s.pt` 无从核对（期望 SHA256 `85a76fe8…d502d5`） |
+| `.e02-split` 哈希 | 存在。`multimodal_70_30.yaml` `4a26df50…baca8`；`multimodal_train_70.txt` `096e357b…6e9`；`multimodal_val_30.txt` `eff91a91…771aa`（与路线图 §4 的 val 哈希前后缀一致）。与 `train_bt.py:17` 的完整比对**未做** |
+| 服务器已有任务（不得干扰） | **未获取**：Git Bash 的 `ps` 不支持 `-o`，脚本该段失败；服务器上需重跑 |
+
+脚本缺陷（未修改，待另行决定）：`free`、`ps -eo` 在 Git Bash 下不可用，且脚本无"是否在服务器上"的检查。ultralytics 也未安装（`pip show` 无输出）。
 
 ## 5. 决策日志
 

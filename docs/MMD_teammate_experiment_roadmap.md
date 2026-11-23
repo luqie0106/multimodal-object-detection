@@ -20,6 +20,9 @@
 | 另一路线 | 不读写、不覆盖其权重/日志/配置/结果；不占用天选 |
 | 历史成绩 | 不修改、不重算历史最佳结果 |
 | 改动范围 | 只在 `route2-teammate` 分支；不重构项目 |
+| 划分文件换行 | **禁止给 `.e02-split` 加 `eol=lf` 或 `text=auto`**：仓库中三份文件以 CRLF 存储，`train_bt.py` 的 `SPLIT_HASHES` 按 CRLF 计算，换行改变会让 `verify_split()` 直接失败 |
+
+服务器从零到 E1 的操作步骤见 [服务器运行手册](MMD_teammate_server_bootstrap.md)。
 
 ## 3. 准入条件（不满足不训练）
 
