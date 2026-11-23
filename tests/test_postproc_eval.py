@@ -1,11 +1,14 @@
 from importlib.util import find_spec
+import json
 from pathlib import Path
+import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
-from e05_competition_eval import Box, CLASSES
-from make_results_zip import check_archive, write_archive
+from e05_competition_eval import Box, CLASSES, score_competition, write_json
+from make_results_zip import check_archive, main, write_archive
 from postproc_eval import above_cutoff, class_aware_top, fuse
 
 MISS = (0.1, 0.1, 0.1, 0.1)
@@ -52,6 +55,64 @@ class FuseTests(unittest.TestCase):
     def test_a_box_seen_by_one_model_is_halved_and_empty_input_is_empty(self):
         self.assertAlmostEqual(fuse([[Box(3, TARGET, 0.8)], []], 0.55)[0].confidence, 0.4, places=6)
         self.assertEqual(fuse([[], []], 0.55), [])
+
+    def test_submission_cli_only_flips_the_marked_member(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            (root / "a.png").touch()
+            checkpoint = root / "model.pt"
+            checkpoint.touch()
+            args = ["make_results_zip.py", "--test-dir", str(root), "--output", str(root / "out"),
+                    "--model", f"{checkpoint}:1152", "--model", f"{checkpoint}:1024:hflip"]
+            with patch.object(sys, "argv", args), patch(
+                "make_results_zip.horizontal_flip_predictor"
+            ) as flip, patch(
+                "make_results_zip.collect", return_value={"a": [Box(0, TARGET, 0.8)]}
+            ) as collect:
+                main()
+                self.assertEqual([call.args[2] for call in collect.call_args_list], [1152, 1024])
+                self.assertEqual([call.kwargs["predictor"] for call in collect.call_args_list],
+                                 [None, flip.return_value])
+                flip.assert_called_once_with()
+            self.assertEqual(len(check_archive(root / "out/results.zip", ["a"])["a"]), 1)
+
+    def test_multiscale_cli_compares_archives_on_the_same_ground_truth(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            labels = root / "labels"
+            labels.mkdir()
+            (labels / "a.txt").write_text("0 0.5 0.5 0.4 0.4\n", encoding="utf-8")
+            manifest = root / "val.txt"
+            manifest.write_text("datasets/Train2000/visible/a.png\n", encoding="utf-8")
+            baseline = root / "baseline"
+            baseline.mkdir()
+            archived = {"a": [Box(0, MISS, 0.9)]}
+            write_archive(archived, baseline / "results.zip")
+            score_file = baseline / "score.json"
+            write_json(score_file, score_competition({"a": [Box(0, TARGET)]}, archived))
+            a, b = root / "a.pt", root / "b.pt"
+            a.touch()
+            b.touch()
+            specs = [(a, 1024), (b, 1024), (a, 1152), (b, 1152)]
+            args = ["make_results_zip.py", "--val-list", str(manifest), "--dataset", str(root),
+                    "--baseline-results", str(baseline), "--wbf-iou", "0.75", "--output", str(root / "out")]
+            for model, imgsz in specs:
+                args.extend(["--model", f"{model}:{imgsz}"])
+            with patch.object(sys, "argv", args), patch("e05_competition_eval.HOLDOUT_SIZE", 1), patch(
+                "make_results_zip.collect", return_value={"a": [Box(0, TARGET, 0.8)]}
+            ) as collect:
+                main()
+                self.assertEqual([(call.args[0], call.args[2]) for call in collect.call_args_list], specs)
+                collect.reset_mock()
+                score_file.write_text("{}", encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "does not reproduce"):
+                    main()
+                collect.assert_not_called()
+
+            comparison = json.loads((root / "out/comparison.json").read_text(encoding="utf-8"))
+            self.assertEqual(comparison["wbf"]["weights"], [1, 1, 1, 1])
+            self.assertAlmostEqual(comparison["delta_percentage_points"]["AP95"], 100 * 100 / (101 * len(CLASSES)))
+            self.assertEqual(len(check_archive(root / "out/results.zip", ["a"])["a"]), 1)
 
 
 class ArchiveTests(unittest.TestCase):

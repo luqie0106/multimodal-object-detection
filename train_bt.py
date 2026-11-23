@@ -3,9 +3,10 @@
 import argparse
 from copy import deepcopy
 from datetime import datetime, timezone
+from functools import partial
 from hashlib import sha256
 import json
-from math import ceil
+from math import ceil, isfinite
 from pathlib import Path, PureWindowsPath
 import re
 
@@ -151,6 +152,23 @@ def report_epoch(trainer):
     )
 
 
+def finish_first_epoch_smoke(trainer, *, batch):
+    """Stop after a full fit epoch while keeping the formal schedule."""
+    if not trainer.validator.training:
+        return  # final best.pt validation calls this hook again
+    if trainer.batch_size != batch or not trainer.scaler.is_enabled():
+        raise RuntimeError("Smoke did not use the requested batch and CUDA AMP")
+    if not trainer.optimizer.state or not all(map(isfinite, trainer.metrics.values())):
+        raise RuntimeError("Smoke did not complete an optimizer update and finite validation")
+    print(
+        f"BT smoke passed first fit epoch: AMP=on, batch={trainer.batch_size}, "
+        f"val_batch={trainer.test_loader.batch_size}, accumulate={trainer.accumulate} "
+        f"(post-warmup target={trainer.args.nbs // batch})",
+        flush=True,
+    )
+    trainer.stop = True
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--weights", type=Path, required=True, help="Pretrained 3-channel detection checkpoint")
@@ -164,10 +182,14 @@ def main():
     parser.add_argument("--batch", type=int, default=4)
     parser.add_argument("--train-list", type=Path, help="Replace the 1400-image training list, e.g. a repeat list")
     parser.add_argument("--full", action="store_true", help="Train on all 2000 images and validate only at the end")
-    parser.add_argument("--smoke", action="store_true", help="Two epochs on 10%% of the training images")
+    smoke = parser.add_mutually_exclusive_group()
+    smoke.add_argument("--smoke", action="store_true", help="Two epochs on 10%% of the training images")
+    smoke.add_argument("--smoke-first-epoch", action="store_true", help="Stop after one full fit epoch on the formal schedule")
     args = parser.parse_args()
     if args.full and args.train_list:
         parser.error("--full and --train-list are mutually exclusive")
+    if args.full and args.smoke_first_epoch:
+        parser.error("--smoke-first-epoch requires validation")
 
     import torch
     from ultralytics import YOLO
@@ -193,6 +215,8 @@ def main():
     yolo.add_callback("on_train_epoch_start", disable_oom_retry)
     yolo.add_callback("on_train_batch_end", check_loss)
     yolo.add_callback("on_fit_epoch_end", report_epoch)
+    if args.smoke_first_epoch:
+        yolo.add_callback("on_fit_epoch_end", partial(finish_first_epoch_smoke, batch=args.batch))
 
     # The generic AMP check downloads a model. Seven-channel AMP was verified in E04/E08.
     check_amp = trainer.check_amp
