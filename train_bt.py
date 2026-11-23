@@ -182,6 +182,7 @@ def main():
     parser.add_argument("--batch", type=int, default=4)
     parser.add_argument("--train-list", type=Path, help="Replace the 1400-image training list, e.g. a repeat list")
     parser.add_argument("--full", action="store_true", help="Train on all 2000 images and validate only at the end")
+    parser.add_argument("--resume", type=Path, help="Resume an interrupted run from its own weights/last.pt")
     smoke = parser.add_mutually_exclusive_group()
     smoke.add_argument("--smoke", action="store_true", help="Two epochs on 10%% of the training images")
     smoke.add_argument("--smoke-first-epoch", action="store_true", help="Stop after one full fit epoch on the formal schedule")
@@ -190,6 +191,8 @@ def main():
         parser.error("--full and --train-list are mutually exclusive")
     if args.full and args.smoke_first_epoch:
         parser.error("--smoke-first-epoch requires validation")
+    if args.resume and (args.smoke or args.smoke_first_epoch or args.full):
+        parser.error("--resume cannot be combined with smoke or --full")
 
     import torch
     from ultralytics import YOLO
@@ -197,6 +200,18 @@ def main():
 
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is unavailable")
+
+    if args.resume:
+        # Ultralytics restores epochs/optimizer/data from the checkpoint; paths are the ones recorded by prepare_data.
+        resume_dir = Path(args.resume).resolve().parent.parent
+        print(f"BT resume from {args.resume} (run dir {resume_dir})", flush=True)
+        check_amp = trainer.check_amp
+        trainer.check_amp = lambda model: True
+        try:
+            YOLO(str(args.resume)).train(resume=True)
+        finally:
+            trainer.check_amp = check_amp
+        return
     run_dir = (TRAIN_PROJECT / args.name).resolve()
     run_dir.mkdir(parents=True, exist_ok=True)
     if any((run_dir / name).exists() for name in ("args.yaml", "results.csv", "weights", "data")):
