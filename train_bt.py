@@ -211,6 +211,7 @@ def main():
     parser.add_argument("--imgsz", type=int, default=1024)
     parser.add_argument("--batch", type=int, default=4)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--workers", type=int, default=WORKERS, help="Dataloader workers (default keeps the Windows-safe 2)")
     parser.add_argument("--fixed-adamw", action="store_true", help="Use the actual BT1 auto-optimizer settings explicitly")
     parser.add_argument("--max-fit-hours", type=float, help="Fail at an epoch boundary if this wall-time budget is exceeded")
     parser.add_argument("--deadline-utc", type=int, help="GPU deadline as Unix seconds")
@@ -258,7 +259,7 @@ def main():
         config = ckpt["train_args"]
         verify_split(args.split_dir)
         expected = dict(epochs=args.epochs, imgsz=args.imgsz, batch=args.batch, seed=args.seed,
-                        nbs=NBS, workers=WORKERS, close_mosaic=CLOSE_MOSAIC, optimizer="AdamW",
+                        nbs=NBS, workers=args.workers, close_mosaic=CLOSE_MOSAIC, optimizer="AdamW",
                         lr0=0.000625, warmup_epochs=3.0, warmup_bias_lr=0.0, warmup_momentum=0.8,
                         lrf=0.01, cos_lr=False, momentum=0.9, amp=True, time=None, save=True)
         if (not 0 <= ckpt["epoch"] < args.epochs - 1 or not ckpt.get("optimizer") or not ckpt.get("scaler")
@@ -317,7 +318,7 @@ def main():
         else:
             yolo.train(
                 data=str(data_file), epochs=2 if args.smoke else args.epochs, imgsz=args.imgsz, batch=args.batch,
-                nbs=NBS, workers=WORKERS, device=DEVICE, project=str(TRAIN_PROJECT), name=args.name, exist_ok=True,
+                nbs=NBS, workers=args.workers, device=DEVICE, project=str(TRAIN_PROJECT), name=args.name, exist_ok=True,
                 seed=args.seed, close_mosaic=1 if args.smoke else CLOSE_MOSAIC,
                 plots=False, amp=True, fraction=0.1 if args.smoke else 1.0, val=not args.full,
                 **optimizer,
