@@ -6,11 +6,11 @@
 
 | 项 | 状态 |
 |---|---|
-| 服务器 | **未就绪**：尚无 SSH 主机信息、无 GPU 审计结果 |
-| 数据 | **未就绪**：本地无 `datasets/`；服务器是否已有待审计 |
-| 预训练权重 | **未就绪**：本地无 `weights/pretrained/`；服务器待审计 |
+| 服务器 | 就绪：AutoDL **RTX 2080 Ti（11 GB），不是路线图假设的 24 GB 4090**，详见 §4 |
+| 数据 | Train2000 已上传服务器，visible/infrared/depth/labels 各 2000；Test1000 不上传、不使用 |
+| 预训练权重 | `yolo11s.pt` 存在，SHA256 与期望一致（§4） |
 | 训练集 | 固定 1400/600，本轮只用 1400（`.e02-split`，哈希由 `train_bt.py` 强制校验） |
-| 已完成实验 | 0 |
+| 已完成实验 | E1（seed 0、seed 1）、E2、E4、E5（§3）。队列 2 进行中：E4/E2 的 seed 1 重复，然后 RGBDT 的 E1 |
 
 ## 1. 参考值（Route 1 产出，仅作对照，不是本路线成绩）
 
@@ -27,12 +27,12 @@
 
 | 编号 | 假设 | 对照 | 唯一主要变量 | 通过条件 | GPU 预估 | 状态 |
 |---|---|---|---|---|---:|---|
-| E0 | 服务器可复现实测规模 | — | — | 审计 8 项全通过 | 0 | 待服务器 |
-| E1 | 现有配方在服务器上可复现 BT1-B 量级成绩 | 无（首次） | — | 单模 ≥41.5，无 OOM/CPU fallback | 0.5 h | 待 E0 |
-| E2 | RFS 重复系数 2 提升弱类且不伤强类 | E1 | 训练列表（RFS=2） | 宏 mAP +≥0.5 pp 且强类退化 ≤1 pp | 0.5 h | 待 E1 |
-| E3 | RFS=3 进一步收益 | E2 | RFS 3 | 同 E2 | 0.5 h | 待 E2 |
-| E4 | 类别均衡采样（**只上采样**，不下采样）优于 RFS | E2 | 采样策略（`tools/teammate/make_balanced_list.py` 默认模式） | 同 E2 | 0.5 h | 待 E2 |
-| E5 | 推理尺度 1152/1280/1536 有收益 | E1 的 1024 | 推理尺度 | 任一尺度 +≥0.3 pp 且 AP90 不降 | 0.3 h | 待 E1 |
+| E0 | 服务器可复现实测规模 | — | — | 审计 8 项全通过 | 0 | 完成，但 GPU 与假设不符（§4） |
+| E1 | 现有配方在服务器上可复现 BT1-B 量级成绩 | 无（首次） | — | 单模 ≥41.5，无 OOM/CPU fallback | 0.5 h | 完成：43.30，无 OOM（§3） |
+| E2 | RFS 重复系数 2 提升弱类且不伤强类 | E1 | 训练列表（RFS=2） | 宏 mAP +≥0.5 pp 且强类退化 ≤1 pp | 0.5 h | 完成，未达标（§3） |
+| E3 | RFS=3 进一步收益 | E2 | RFS 3 | 同 E2 | 0.5 h | 未执行：E2 未达标 |
+| E4 | 类别均衡采样（**只上采样**，不下采样）优于 RFS | E2 | 采样策略（`tools/teammate/make_balanced_list.py` 默认模式） | 同 E2 | 0.5 h | 完成，未达标（§3） |
+| E5 | 推理尺度 1152/1280/1536 有收益 | E1 的 1024 | 推理尺度 | 任一尺度 +≥0.3 pp 且 AP90 不降 | 0.3 h | 完成，无尺度达标（§3） |
 | E6 | 小目标过采样/切片推理 | E5 | 采样或切片 | AP75/90 提升且总分正 | 1–2 h | 待 E5 |
 | E7 | 五折（各 1600）集成优于单模 | E1 | 折叠数 | 集成 +≥1.0 pp | 6 h | 待 P2 授权 |
 | E8 | 全量 2000 训练更好 | E1 | 数据量 | 需独立场景组评测 | 1 h | 待授权 |
@@ -41,35 +41,55 @@ E4 采样默认参数（`tools/teammate/make_balanced_list.py`，2026-11-23 定�
 
 E5 尺度对照（`tools/teammate/e05_scale_sweep.sh` + `summarize_scales.py`）：`BASELINE_RESULTS` 必须通过环境变量传入，且只能指向本路线自己的产出（如 E1 在 1024 的评分目录），不读 Route 1 产物；脚本不设默认值。
 
-E2/E3/E4 共用同一基础配方：YOLO11s 预训练迁移、1024、batch 4、nbs 16、60 epoch、seed 0、close_mosaic 10、AMP。**一次只改一个变量。**
+E2/E3/E4 共用同一基础配方：YOLO11s 预训练迁移、1024、nbs 16、60 epoch、seed 0、close_mosaic 10、AMP。**一次只改一个变量。** 实际运行用 **RGB 单模、batch 8、workers 4**（batch 与 workers 由用户指定，`train_bt.py` 新增 `--workers`，默认仍为 2），与 BT1-B 参考值的 batch 4 不同，两者不是严格同口径。
 
 工具链离线验证（2026-11-23，本机，无需 GPU）：`dataset_tools/make_rfs_list.py` 用合成数据集验证了三种阈值的重复直方图与实现一致（0.10→全为 1；0.15→18×1+2×2；0.40→18×1+2×3）。真实 1400 张上的期望行数：阈值 0.10 约 1527（ball/boat×2、tricycle×3），阈值 0.25 约 1804（ball/boat×3、tricycle×5、bicycle×2）；实际行数明显不符时先查类别计数再训练。E1/E2 的启动与评分命令见 [服务器运行手册](MMD_teammate_server_bootstrap.md)。
 
-## 3. 结果（待填）
+## 3. 结果
 
-| 编号 | 配置摘要 | 训练时长 | GPU 花费 | mAP50–95 | Δ vs 对照 | 强类退化 | 结论 | 下一步 |
-|---|---|---:|---:|---:|---|---|---|---|
-| — | — | — | — | — | — | — | — | — |
+全部为 RGB 单模、YOLO11s、1024、batch 8、workers 4、60 epoch，训练 1400 张，在固定 600 张留出集上用 `make_results_zip.py` 评分（比赛口径）。对照为 E1（seed 0）。GPU 花费：2080 Ti 的单价未核对，只记训练时长。服务器端产物在 `runs/rgbdt/route2-*` 与 `runs/val/route2/`，队列日志在 `runs/route2_queue/status.log`。
+
+| 编号 | 配置摘要 | 训练时长 | mAP50–95 | Δ vs E1 | 强类退化（seat/animal/uav） | 结论 | 下一步 |
+|---|---|---:|---:|---|---|---|---|
+| E1 | seed 0，1400 张原列表 | 35 min | **43.3010**（AP50 69.09，AP75 44.13，AP90 13.13，AP95 3.57） | 对照 | — | 过线（≥41.5），无 OOM；peak_reserved 6446 MiB，约占 10.8 GB 的 60%。CPU fallback 未单独检查 | 作为 E2/E4/E5 的对照 |
+| E1s1 | 同 E1，seed 1 | 35 min | 44.1144 | +0.8134 | — | **同配方只换种子就差 0.81 pp，这是本机的噪声量级** | 小于约 0.8 pp 的差异不能当作证据 |
+| E2 | RFS 阈值 0.10，1526 行 | 41 min | 43.5417 | +0.2407 | seat −1.9，animal −0.3，uav 0.0 | 未达 +0.5；seat 退化超 1 pp；差异在噪声内 | 不做 E3 |
+| E4 | 均衡采样，只上采样，2158 行 | 51 min | 43.7936 | +0.4926 | seat 0.0，animal −1.3，uav 0.0 | 差 0.007 才到 +0.5，但 animal 退化超 1 pp；差异在噪声内 | 等 seed 1 重复（队列 2） |
+| E5 | E1 的 best.pt 推理 1152 | 推理 38.5 s | 43.4612 | +0.1602 | — | AP90 +0.77，总分未到 +0.3 | 无尺度达标 |
+| E5 | 同上，1280 | 推理 41.5 s | 43.3493 | +0.0483 | — | AP90 +1.12，AP95 2.94（−0.63），总分未到 +0.3 | 同上 |
+| E5 | 同上，1536 | 推理 44.4 s | 41.6568 | −1.6442 | — | 明显变差，AP90 −1.79 | 不用 1536 |
+
+说明：
+- E5 汇总表的 Δ 列是相对 1152 的，上表改为相对 E1 的 1024 评分，与 `comparison.json` 一致。推理的 GPU 峰值列是整卡 `memory.used`（718/752/916 MiB），不是 PyTorch reserved，不用于 batch 决策。
+- 弱类单类 AP（E1 → E2 / E4 / E1s1）：boat 37.6 → 44.5 / 42.3 / 41.5，ball 17.3 → 18.1 / 17.7 / 20.7，bicycle 34.9 → 36.2 / 37.2 / 36.3，tricycle 44.9 → 43.2 / 46.0 / 48.3，sign 36.8 → 37.4 / 36.8 / 38.0。**单是换种子，boat、ball、tricycle 就变了 3 到 4 pp**，所以单类变化也不能直接当作采样的收益。
+- 重采样列表：RFS 1400 → 1526 行（重复直方图 1×1288、2×98、3×14，与运行手册的期望约 1527 一致）；均衡采样 1400 → 2158 行（1×1041、2×118、3×83、4×158）。均衡采样后各类实例数（类别 ID 顺序按评分器 CLASSES）：boat 95 → 380，ball 64 → 256，tricycle 15 → 60，uav 133 → 463，garbage can 208 → 507，person 3957 → 6666。
+- 选择偏差：同一批 600 张上比较了多个配置，没有独立校准集。上面的名次只用于本路线内部取舍，不能当作无偏的泛化成绩。训练只用了 1400 张，没有用这 600 张训练。
+- 与参考值的关系：E1 的 43.30 高于 BT1-B 的 42.39，但 batch 不同（8 对 4），且 seed 1 的结果是 44.11，所以不能说明配方更好。
 
 ## 4. 环境审计记录
 
-**审计对象：本机 `BAMBOO-BOOK`（Windows 11，Git Bash），2026-11-23 19:54 +08:00，分支 `route2-teammate` @ `39ff372`，工作区干净。这不是训练服务器**——尚无服务器 SSH 信息，E0 仍未通过。`bash -n tools/teammate/*.sh` 三个脚本语法均通过。
+**服务器审计：AutoDL 容器 `autodl-container-786a4a8d57-a8b6357b`，2026-11-25 07:49 +08:00，`audit_server.sh` 完整运行，仓库 `route2-teammate` @ `8fe2117`。** 此前 2026-11-23 的本机（Windows Git Bash）审计不是服务器审计，已被本次取代。审计时队列 2 的训练正在运行，"其他任务"一栏里的 `train_bt.py` 进程是我们自己的，不是外部任务。
 
 | 项 | 结果 |
 |---|---|
-| GPU / 显存 / 当前占用 | **缺失**：无 `nvidia-smi`，无 GPU 信息 |
-| CUDA / 驱动 / PyTorch | **缺失**：无 `nvcc`；Python 3.14.6（`/d/Anaconda/python`）；`torch` 未安装，`cuda.is_available()` 无法检测 |
-| CPU / 内存 / 磁盘 | CPU 16 核；内存**未获取**（Git Bash 无 `free`）；D: 盘共 733G，已用 163G，剩余 570G |
-| Train2000 计数（visible/infrared/depth/labels） | **缺失**：`datasets/` 不存在 |
-| Test1000 计数 | **缺失**：`datasets/Test1000` 不存在 |
-| 权重存在性与 SHA-256 | **缺失**：`weights/`、`weights/pretrained/` 不存在；`yolo11s.pt` 无从核对（期望 SHA256 `85a76fe8…d502d5`） |
-| `.e02-split` 哈希 | 存在。`multimodal_70_30.yaml` `4a26df50…baca8`；`multimodal_train_70.txt` `096e357b…6e9`；`multimodal_val_30.txt` `eff91a91…771aa`（与路线图 §4 的 val 哈希前后缀一致）。与 `train_bt.py:17` 的完整比对**未做** |
-| 服务器已有任务（不得干扰） | **未获取**：Git Bash 的 `ps` 不支持 `-o`，脚本该段失败；服务器上需重跑 |
+| GPU / 显存 / 当前占用 | **RTX 2080 Ti，11264 MiB（PyTorch 可见 10822 MiB）**，不是路线图假设的 24 GB 卡。空闲时 1 MiB；审计时 2070 MiB / 30%（我们自己的训练） |
+| CUDA / 驱动 / PyTorch | 驱动 595.71.05；nvcc 12.1；torch 2.1.2+cu121，`cuda.is_available()` 为 True；ultralytics 8.4.21。脚本的 python 段报 `python: command not found`（非登录 SSH 不在 PATH），用 `/root/miniconda3/bin/python` 手工确认 |
+| CPU / 内存 / 磁盘 | `nproc` 96（容器 cgroup 配额 1200000/100000 即 12 核，以配额为准）；内存 375 GB；`/root/autodl-tmp` 50 GB，已用 25 GB，剩 26 GB |
+| Train2000 计数（visible/infrared/depth/labels） | 2000 / 2000 / 2000 / 2000 |
+| Test1000 计数 | 不存在，按约束不上传、不使用 |
+| 权重存在性与 SHA-256 | `weights/pretrained/yolo11s.pt` 存在，SHA256 `85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5`，与路线图一致 |
+| `.e02-split` 哈希 | `multimodal_70_30.yaml` `4a26df50…baca8`；`multimodal_train_70.txt` `096e357b…6e9`；`multimodal_val_30.txt` `eff91a91…771aa`；与本机一致，`train_bt.py` 每次运行会强制校验 |
+| 服务器已有任务 | 仅 JupyterLab、TensorBoard 和我们自己的训练；无外部计算任务 |
 
-脚本缺陷（未修改，待另行决定）：`free`、`ps -eo` 在 Git Bash 下不可用，且脚本无"是否在服务器上"的检查。ultralytics 也未安装（`pip show` 无输出）。
+数据来源：Train2000 取自天选的 `datasets/Train2000`，只读拷贝（visible 约 6.0 GB、infrared 约 3.4 GB、depth 约 3.0 GB、labels 约 1 MB），先落本机再上传；未读写天选的 `runs/`、权重和日志。服务器无法拉取私有 GitHub 仓库，代码经 `git bundle` 同步。
 
 ## 5. 决策日志
 
 | 日期 | 决定 | 依据 |
 |---|---|---|
 | 2026-11-23 | 建立 Route 2，训练集固定 1400，先做 E0 审计 | 任务约束：不与天选冲突；缺服务器信息 |
+| 2026-11-24 | 服务器是 2080 Ti（11 GB），不是 24 GB 的 4090；照常使用，显存上限按 10.8 GB 重算 | 审计结果，用户未要求换机 |
+| 2026-11-24 | Train2000 从天选的 `datasets/Train2000` 只读拷出，再上传服务器；不碰天选的 `runs/`、权重、日志；Test1000 不用 | 用户授权；约束：不读写 Route 1 产物 |
+| 2026-11-24 | E1–E4 用 RGB 单模、batch 8、workers 4；`train_bt.py` 加 `--workers`（默认 2） | 用户指定；RGB smoke（batch 4）只用了 2802 MiB，batch 8 实测 6446 MiB |
+| 2026-11-24 | 合并 `origin/main`（`02b98b4`），`train_bt.py` 取队长版本；`run_train.sh` resume 改用新的 `--resume --stop-file` | 保持与队长的训练入口一致 |
+| 2026-11-25 | 不做 E3；排队列 2：E4、E2 各补 seed 1，再跑 RGBDT 的 E1 | E2 未达标；先量噪声，再看三模态 |
