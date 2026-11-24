@@ -79,8 +79,9 @@ case "$mode" in
     {
       echo '#!/usr/bin/env bash'
       echo 'cd "$(dirname "$0")/../../.." || exit 1'
-      printf '%q -B -u train_bt.py --weights %q --weights-url %q --modality %q --name %q --dataset %q --resume %q' \
-        "$PYTHON" "$WEIGHTS" "$WEIGHTS_URL" "${MODALITY:-rgbdt}" "$name" "$DATASET" "$last"
+      # train_bt.py --resume is a flag: it reloads <run>/weights/last.pt, checks epochs/imgsz/batch against it and needs --stop-file.
+      printf '%q -B -u train_bt.py --weights %q --weights-url %q --modality %q --name %q --dataset %q --epochs %q --imgsz %q --batch %q --resume --stop-file %q' \
+        "$PYTHON" "$WEIGHTS" "$WEIGHTS_URL" "${MODALITY:-rgbdt}" "$name" "$DATASET" "$EPOCHS" "$IMGSZ" "$BATCH" "$run_dir/stop"
       echo
       echo 'code=$?'
       echo 'echo "$code" > "'"$run_dir"'/exit_code.txt"'

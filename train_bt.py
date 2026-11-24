@@ -2,12 +2,14 @@
 
 import argparse
 from copy import deepcopy
+import csv
 from datetime import datetime, timezone
 from functools import partial
 from hashlib import sha256
 import json
 from math import ceil, isfinite
 from pathlib import Path, PureWindowsPath
+from time import monotonic, time
 import re
 
 from e05_competition_eval import CLASSES
@@ -23,6 +25,7 @@ MODALITIES = {"rgb": ("visible",), "rgbdt": ("visible", "infrared", "depth")}
 NBS = 16
 WORKERS = 2  # E08 exhausted the Windows commit limit (WinError 1455) when mosaic closed with 4 workers
 CLOSE_MOSAIC = 10
+DEADLINE_BUFFER = 300
 
 
 def verify_split(split_dir):
@@ -45,14 +48,24 @@ def read_lines(path):
     return [line.strip() for line in path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
 
 
-def prepare_data(run_dir, dataset, split_dir, modality, *, full=False, train_list=None):
+def prepare_data(run_dir, dataset, split_dir, modality, *, full=False, train_list=None, val_list=None):
     """Write rebased train/val lists and the dataset config into run_dir/data, checking every input file."""
-    verify_split(split_dir)
-    val = read_lines(split_dir / "multimodal_val_30.txt")
-    train = read_lines(train_list or split_dir / "multimodal_train_70.txt")
+    if val_list is None:
+        verify_split(split_dir)
+        val = read_lines(split_dir / "multimodal_val_30.txt")
+        train = read_lines(train_list or split_dir / "multimodal_train_70.txt")
+    else:
+        if train_list is None or full:
+            raise ValueError("Explicit validation requires an explicit training list and a non-full run")
+        train, val = read_lines(train_list), read_lines(val_list)
     if full:
         train = train + val
     images = {line: rebase(line, dataset) for line in {*train, *val}}
+    if val_list is not None:
+        train_stems = {Path(images[line]).stem.casefold() for line in train}
+        val_stems = {Path(images[line]).stem.casefold() for line in val}
+        if not train_stems or not val_stems or train_stems & val_stems:
+            raise ValueError("Explicit training and validation lists must be nonempty and image-disjoint")
     for path in map(Path, set(images.values())):
         for modality_dir in MODALITIES[modality]:
             file = path.parents[1] / modality_dir / path.name
@@ -130,7 +143,7 @@ def check_auto_optimizer(train_rows, epochs, batch):
 
 def disable_oom_retry(trainer):
     # The trainer would halve the batch on a first-epoch OOM. Stop and report instead.
-    if trainer.epoch == 0:
+    if trainer.epoch == trainer.start_epoch:
         trainer._oom_retries = 3
 
 
@@ -152,21 +165,38 @@ def report_epoch(trainer):
     )
 
 
-def finish_first_epoch_smoke(trainer, *, batch):
-    """Stop after a full fit epoch while keeping the formal schedule."""
-    if not trainer.validator.training:
+def finish_fit_smoke(trainer, *, batch, epochs):
+    """Stop after complete fit epochs while keeping the formal schedule."""
+    if not trainer.validator.training or trainer.epoch + 1 < epochs:
         return  # final best.pt validation calls this hook again
     if trainer.batch_size != batch or not trainer.scaler.is_enabled():
         raise RuntimeError("Smoke did not use the requested batch and CUDA AMP")
     if not trainer.optimizer.state or not all(map(isfinite, trainer.metrics.values())):
         raise RuntimeError("Smoke did not complete an optimizer update and finite validation")
     print(
-        f"BT smoke passed first fit epoch: AMP=on, batch={trainer.batch_size}, "
+        f"BT smoke passed {epochs} fit epoch(s): AMP=on, batch={trainer.batch_size}, "
         f"val_batch={trainer.test_loader.batch_size}, accumulate={trainer.accumulate} "
         f"(post-warmup target={trainer.args.nbs // batch})",
         flush=True,
     )
     trainer.stop = True
+
+
+def check_fit_budget(trainer, *, deadline):
+    if monotonic() >= deadline:
+        raise TimeoutError(f"Training budget reached after epoch {trainer.epoch + 1}")
+
+
+def check_training_window(_state, *, deadline, stop_file):
+    if stop_file.is_file() or (deadline is not None and time() >= deadline - DEADLINE_BUFFER):
+        print("R3 stopped at a work boundary; last.pt retains the last saved epoch.", flush=True)
+        raise SystemExit(75)
+
+
+def require_full_schedule(state):
+    if state.stop and state.epoch + 1 < state.epochs:
+        print("R3 stopped before the configured target; preserving the training checkpoint.", flush=True)
+        raise SystemExit(77)
 
 
 def main():
@@ -180,19 +210,39 @@ def main():
     parser.add_argument("--epochs", type=int, default=60)
     parser.add_argument("--imgsz", type=int, default=1024)
     parser.add_argument("--batch", type=int, default=4)
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--fixed-adamw", action="store_true", help="Use the actual BT1 auto-optimizer settings explicitly")
+    parser.add_argument("--max-fit-hours", type=float, help="Fail at an epoch boundary if this wall-time budget is exceeded")
+    parser.add_argument("--deadline-utc", type=int, help="GPU deadline as Unix seconds")
+    parser.add_argument("--stop-file", type=Path, help="Stop cooperatively when this file is created")
+    parser.add_argument("--resume", action="store_true", help="Resume this run from its own last.pt")
     parser.add_argument("--train-list", type=Path, help="Replace the 1400-image training list, e.g. a repeat list")
+    parser.add_argument("--val-list", type=Path, help="Use explicit training and checkpoint-selection lists for a fresh run")
     parser.add_argument("--full", action="store_true", help="Train on all 2000 images and validate only at the end")
-    parser.add_argument("--resume", type=Path, help="Resume an interrupted run from its own weights/last.pt")
     smoke = parser.add_mutually_exclusive_group()
     smoke.add_argument("--smoke", action="store_true", help="Two epochs on 10%% of the training images")
     smoke.add_argument("--smoke-first-epoch", action="store_true", help="Stop after one full fit epoch on the formal schedule")
+    smoke.add_argument("--smoke-fit-epochs", type=int, metavar="N", help="Stop after N full fit epochs on the formal schedule")
     args = parser.parse_args()
     if args.full and args.train_list:
         parser.error("--full and --train-list are mutually exclusive")
-    if args.full and args.smoke_first_epoch:
-        parser.error("--smoke-first-epoch requires validation")
-    if args.resume and (args.smoke or args.smoke_first_epoch or args.full):
-        parser.error("--resume cannot be combined with smoke or --full")
+    if args.val_list and (args.train_list is None or args.resume or args.full):
+        parser.error("--val-list requires --train-list and a fresh, non-full run")
+    smoke_epochs = 1 if args.smoke_first_epoch else args.smoke_fit_epochs
+    if args.max_fit_hours is not None and not (isfinite(args.max_fit_hours) and args.max_fit_hours > 0):
+        parser.error("--max-fit-hours must be finite and positive")
+    if smoke_epochs is not None and (args.full or not 1 <= smoke_epochs <= args.epochs):
+        parser.error("Fit smoke requires validation and a count between 1 and --epochs")
+    if args.resume and (args.full or args.smoke or smoke_epochs is not None or args.stop_file is None):
+        parser.error("Resume requires a formal run and a stop file")
+    window = None
+    if args.deadline_utc is not None and args.stop_file is None:
+        parser.error("Deadline requires a stop file")
+    if args.stop_file is not None:
+        if args.full or args.smoke or smoke_epochs is not None:
+            parser.error("Stop file requires a formal run")
+        window = partial(check_training_window, deadline=args.deadline_utc, stop_file=args.stop_file)
+        window(None)
 
     import torch
     from ultralytics import YOLO
@@ -200,49 +250,85 @@ def main():
 
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is unavailable")
-
-    if args.resume:
-        # Ultralytics restores epochs/optimizer/data from the checkpoint; paths are the ones recorded by prepare_data.
-        resume_dir = Path(args.resume).resolve().parent.parent
-        print(f"BT resume from {args.resume} (run dir {resume_dir})", flush=True)
-        check_amp = trainer.check_amp
-        trainer.check_amp = lambda model: True
-        try:
-            YOLO(str(args.resume)).train(resume=True)
-        finally:
-            trainer.check_amp = check_amp
-        return
     run_dir = (TRAIN_PROJECT / args.name).resolve()
-    run_dir.mkdir(parents=True, exist_ok=True)
-    if any((run_dir / name).exists() for name in ("args.yaml", "results.csv", "weights", "data")):
-        raise FileExistsError(f"Training output already exists: {run_dir}")
-
-    yolo = YOLO(str(args.weights))
-    if args.modality == "rgbdt":
-        inflate_first_conv(yolo.model)
-    check_transfer(yolo.model, len(CLASSES))
-    data_file = prepare_data(
-        run_dir, args.dataset.resolve(strict=True), args.split_dir, args.modality,
-        full=args.full, train_list=args.train_list,
-    )
-    write_provenance(run_dir, args, yolo.ckpt)
-    check_auto_optimizer(len(read_lines(run_dir / "data" / "train.txt")), args.epochs, args.batch)
+    if args.resume:
+        last = (run_dir / "weights/last.pt").resolve(strict=True)
+        yolo = YOLO(str(last))
+        ckpt = yolo.ckpt
+        config = ckpt["train_args"]
+        verify_split(args.split_dir)
+        expected = dict(epochs=args.epochs, imgsz=args.imgsz, batch=args.batch, seed=args.seed,
+                        nbs=NBS, workers=WORKERS, close_mosaic=CLOSE_MOSAIC, optimizer="AdamW",
+                        lr0=0.000625, warmup_epochs=3.0, warmup_bias_lr=0.0, warmup_momentum=0.8,
+                        lrf=0.01, cos_lr=False, momentum=0.9, amp=True, time=None, save=True)
+        if (not 0 <= ckpt["epoch"] < args.epochs - 1 or not ckpt.get("optimizer") or not ckpt.get("scaler")
+                or Path(config["save_dir"]).resolve() != run_dir
+                or Path(config["data"]).resolve(strict=True) != run_dir / "data/data.yaml"
+                or any(config.get(key) != value for key, value in expected.items())):
+            raise ValueError("last.pt is not a resumable checkpoint for the selected formal run")
+        with (run_dir / "results.csv").open(encoding="utf-8", newline="") as file:
+            rows = list(csv.DictReader(file, skipinitialspace=True))
+        if len(rows) != ckpt["epoch"] + 1 or int(rows[-1]["epoch"]) != ckpt["epoch"] + 1:
+            raise ValueError("results.csv and last.pt disagree on the last completed epoch")
+        print(f"R3 resumed from {last} at completed epoch {ckpt['epoch'] + 1}", flush=True)
+    else:
+        run_dir.mkdir(parents=True, exist_ok=True)
+        if any((run_dir / name).exists() for name in ("args.yaml", "results.csv", "weights", "data")):
+            raise FileExistsError(f"Training output already exists: {run_dir}")
+        yolo = YOLO(str(args.weights))
+        if args.modality == "rgbdt":
+            inflate_first_conv(yolo.model)
+        check_transfer(yolo.model, len(CLASSES))
+        data_file = prepare_data(
+            run_dir, args.dataset.resolve(strict=True), args.split_dir, args.modality,
+            full=args.full, train_list=args.train_list, val_list=args.val_list,
+        )
+        write_provenance(run_dir, args, yolo.ckpt)
+    optimizer = {}
+    if args.fixed_adamw:
+        optimizer = dict(optimizer="AdamW", lr0=0.000625, momentum=0.9, warmup_epochs=3.0,
+                         warmup_momentum=0.8, warmup_bias_lr=0.0, lrf=0.01, cos_lr=False)
+    else:
+        check_auto_optimizer(len(read_lines(run_dir / "data" / "train.txt")), args.epochs, args.batch)
     yolo.add_callback("on_train_epoch_start", disable_oom_retry)
     yolo.add_callback("on_train_batch_end", check_loss)
     yolo.add_callback("on_fit_epoch_end", report_epoch)
-    if args.smoke_first_epoch:
-        yolo.add_callback("on_fit_epoch_end", partial(finish_first_epoch_smoke, batch=args.batch))
+    if window is not None:
+        for event in ("on_train_start", "on_train_batch_start", "on_val_batch_start", "on_fit_epoch_end"):
+            yolo.add_callback(event, window)
+        yolo.add_callback("on_fit_epoch_end", require_full_schedule)
+    if args.resume:
+        def reset_resumed_mosaic(state):
+            if state.start_epoch > state.epochs - state.args.close_mosaic:
+                state.train_loader.reset()
+
+        yolo.add_callback("on_pretrain_routine_end", reset_resumed_mosaic)
+    if args.max_fit_hours is not None:
+        yolo.add_callback("on_fit_epoch_end", partial(check_fit_budget, deadline=monotonic() + args.max_fit_hours * 3600))
+    if smoke_epochs is not None:
+        yolo.add_callback("on_fit_epoch_end", partial(finish_fit_smoke, batch=args.batch, epochs=smoke_epochs))
 
     # The generic AMP check downloads a model. Seven-channel AMP was verified in E04/E08.
     check_amp = trainer.check_amp
     trainer.check_amp = lambda model: True
     try:
-        yolo.train(
-            data=str(data_file), epochs=2 if args.smoke else args.epochs, imgsz=args.imgsz, batch=args.batch,
-            nbs=NBS, workers=WORKERS, device=DEVICE, project=str(TRAIN_PROJECT), name=args.name, exist_ok=True,
-            seed=0, close_mosaic=1 if args.smoke else CLOSE_MOSAIC,  # the smoke must rebuild the workers once
-            plots=False, amp=True, fraction=0.1 if args.smoke else 1.0, val=not args.full,
-        )
+        if args.resume:
+            yolo.train(resume=True)
+        else:
+            yolo.train(
+                data=str(data_file), epochs=2 if args.smoke else args.epochs, imgsz=args.imgsz, batch=args.batch,
+                nbs=NBS, workers=WORKERS, device=DEVICE, project=str(TRAIN_PROJECT), name=args.name, exist_ok=True,
+                seed=args.seed, close_mosaic=1 if args.smoke else CLOSE_MOSAIC,
+                plots=False, amp=True, fraction=0.1 if args.smoke else 1.0, val=not args.full,
+                **optimizer,
+            )
+    except torch.cuda.OutOfMemoryError:
+        if window is None:
+            raise
+        import traceback
+
+        traceback.print_exc()
+        raise SystemExit(76)
     finally:
         trainer.check_amp = check_amp
 
