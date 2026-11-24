@@ -31,7 +31,7 @@ def horizontal_flip_predictor():
     return HorizontalFlipPredictor
 
 
-def collect(checkpoint, images, imgsz, device, *, predictor=None):
+def collect(checkpoint, images, imgsz, device, *, predictor=None, stop_file=None):
     """Predict image by image so every result keeps its own path (the 3-channel list loader would not)."""
     from ultralytics import YOLO
 
@@ -41,6 +41,9 @@ def collect(checkpoint, images, imgsz, device, *, predictor=None):
     seven = model.model.yaml.get("channels") == 7
     predictions = {}
     for index, image in enumerate(images, 1):
+        if stop_file is not None and stop_file.is_file():
+            print("Scoring stopped at an image boundary.", flush=True)
+            raise SystemExit(75)
         result = model.predict(
             [str(image)] if seven else str(image), predictor=predictor, device=device, save=False, verbose=False,
             **{**INFERENCE, "imgsz": imgsz},

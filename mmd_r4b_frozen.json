@@ -1,0 +1,397 @@
+{
+  "schema": "mmd-frozen-test1000-v1",
+  "default": "best",
+  "source_base_commit": "f164529463b0a30959a32bd2a8ef615bb0075858",
+  "runtime_sha256": "731b0e76380c0c969a78b2c4b201973814060e6482892de90d7a32b9d358a3b2",
+  "settings": {
+    "classes": [
+      "person",
+      "boat",
+      "animal",
+      "seat",
+      "sign",
+      "bicycle",
+      "car",
+      "ball",
+      "light",
+      "garbage can",
+      "uav",
+      "tricycle"
+    ],
+    "image_count": 1000,
+    "inference": {
+      "batch": 1,
+      "rect": true,
+      "half": false,
+      "conf": 0.001,
+      "iou": 0.7,
+      "max_det": 1000,
+      "agnostic_nms": false,
+      "augment": false
+    },
+    "tile": {
+      "overlap": 0.2,
+      "edge_pixels": 1.0,
+      "nms_iou": 0.7
+    },
+    "wbf": {
+      "iou": 0.75,
+      "conf_type": "avg",
+      "allows_overflow": false,
+      "top": 100
+    }
+  },
+  "coordinates": {
+    "flip": "horizontal input flip then x1,x2 -> W-x2,W-x1",
+    "tile": "rounded stride grid from original image, add crop origin and renormalize; reject off-core internal-seam clipping; class-aware NMS",
+    "zip": "flat normalized xywh, confidence, eight decimal places, one TXT per visible stem"
+  },
+  "models": {
+    "a": {
+      "checkpoint": "runs/rgbdt/bt1-rgbdt-yolo11s-1024-b4-60ep/weights/best.pt",
+      "sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+      "architecture": "YOLO11s",
+      "modality": "RGB/IR/Depth",
+      "training_run": "runs/rgbdt/bt1-rgbdt-yolo11s-1024-b4-60ep",
+      "training_imgsz": 1024,
+      "epochs": 60,
+      "seed": 0
+    },
+    "b": {
+      "checkpoint": "runs/rgbdt/bt1-rgb-yolo11s-1024-b4-60ep/weights/best.pt",
+      "sha256": "537cb7cd3f2e786ef1eceaa06fe2a1076c13911f0f428c9db006a72f5e50369d",
+      "architecture": "YOLO11s",
+      "modality": "RGB",
+      "training_run": "runs/rgbdt/bt1-rgb-yolo11s-1024-b4-60ep",
+      "training_imgsz": 1024,
+      "epochs": 60,
+      "seed": 0
+    },
+    "r0": {
+      "checkpoint": "runs/rgbdt/mmd-r3-r0-rgb-1024-b4-150ep-seed0/weights/best.pt",
+      "sha256": "3200a1eb127fbd79e072ae93ddc14bbe7a70ae5d73b2211acda73732927a969d",
+      "architecture": "YOLO11s",
+      "modality": "RGB",
+      "training_run": "runs/rgbdt/mmd-r3-r0-rgb-1024-b4-150ep-seed0",
+      "training_imgsz": 1024,
+      "epochs": 150,
+      "seed": 0
+    },
+    "r1": {
+      "checkpoint": "runs/rgbdt/mmd-r3-r1-rgb-1280-b4-150ep-seed0/weights/best.pt",
+      "sha256": "b10daf8eac0c70b1f7302497a810041e5a9487a43fee9c4538958942de1a972b",
+      "architecture": "YOLO11s",
+      "modality": "RGB",
+      "training_run": "runs/rgbdt/mmd-r3-r1-rgb-1280-b4-150ep-seed0",
+      "training_imgsz": 1280,
+      "epochs": 150,
+      "seed": 0
+    },
+    "b2long": {
+      "checkpoint": "runs/rgbdt/mmd-r3-b2-rgb-1024-b4-150ep-seed1/weights/best.pt",
+      "sha256": "5145b081a3f35bfa455a27c655c0f0b933caa99a2ddf84428a5c4a1ebb55f195",
+      "architecture": "YOLO11s",
+      "modality": "RGB",
+      "training_run": "runs/rgbdt/mmd-r3-b2-rgb-1024-b4-150ep-seed1",
+      "training_imgsz": 1024,
+      "epochs": 150,
+      "seed": 1
+    }
+  },
+  "versions": {
+    "baseline": {
+      "version": "mmd-r3-baseline-v1",
+      "members": [
+        {
+          "channel": "a1024",
+          "model": "a",
+          "imgsz": 1024,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1
+        },
+        {
+          "channel": "b2long_1024",
+          "model": "b2long",
+          "imgsz": 1024,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1
+        },
+        {
+          "channel": "a1152",
+          "model": "a",
+          "imgsz": 1152,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1
+        },
+        {
+          "channel": "b1152",
+          "model": "b",
+          "imgsz": 1152,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1
+        },
+        {
+          "channel": "b1024_flip",
+          "model": "b",
+          "imgsz": 1024,
+          "flip": true,
+          "grid": 0,
+          "wbf_weight": 1
+        },
+        {
+          "channel": "a1024_flip",
+          "model": "a",
+          "imgsz": 1024,
+          "flip": true,
+          "grid": 0,
+          "wbf_weight": 1
+        },
+        {
+          "channel": "r0_1024",
+          "model": "r0",
+          "imgsz": 1024,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1
+        },
+        {
+          "channel": "r1_1280",
+          "model": "r1",
+          "imgsz": 1280,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1
+        }
+      ],
+      "score": {
+        "case": "baseline8",
+        "source": "runs/val/mmd-r4b-p0/scored-final-followup/comparison.json",
+        "source_sha256": "60de562e67e66c4067ce3309a56fb79c13bae6d5e61957ad39e92087d1316c5d",
+        "images": 600,
+        "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+        "status": "historical_reference",
+        "mAP50-95": 0.48584212055829207,
+        "AP50": 0.7319185269659865,
+        "AP75": 0.5310040054029446,
+        "AP90": 0.1687186605741693,
+        "AP95": 0.049815089972463
+      }
+    },
+    "best": {
+      "version": "mmd-r4b-f1-v1",
+      "members": [
+        {
+          "channel": "a1024",
+          "model": "a",
+          "imgsz": 1024,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 0.5
+        },
+        {
+          "channel": "b2long_1024",
+          "model": "b2long",
+          "imgsz": 1024,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1
+        },
+        {
+          "channel": "a1152",
+          "model": "a",
+          "imgsz": 1152,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 0.5
+        },
+        {
+          "channel": "b1152",
+          "model": "b",
+          "imgsz": 1152,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1
+        },
+        {
+          "channel": "b1024_flip",
+          "model": "b",
+          "imgsz": 1024,
+          "flip": true,
+          "grid": 0,
+          "wbf_weight": 1
+        },
+        {
+          "channel": "a1024_flip",
+          "model": "a",
+          "imgsz": 1024,
+          "flip": true,
+          "grid": 0,
+          "wbf_weight": 0.5
+        },
+        {
+          "channel": "r0_1024",
+          "model": "r0",
+          "imgsz": 1024,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1
+        },
+        {
+          "channel": "r1_1280",
+          "model": "r1",
+          "imgsz": 1280,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 2
+        },
+        {
+          "channel": "r1_1280_flip",
+          "model": "r1",
+          "imgsz": 1280,
+          "flip": true,
+          "grid": 0,
+          "wbf_weight": 1
+        },
+        {
+          "channel": "r1_1536",
+          "model": "r1",
+          "imgsz": 1536,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1
+        },
+        {
+          "channel": "r1_tiles_2x2",
+          "model": "r1",
+          "imgsz": 704,
+          "flip": false,
+          "grid": 2,
+          "wbf_weight": 0.5
+        },
+        {
+          "channel": "b2long_1280",
+          "model": "b2long",
+          "imgsz": 1280,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1
+        }
+      ],
+      "score": {
+        "case": "F1",
+        "source": "runs/val/mmd-r4b-p0/scored-final-followup/comparison.json",
+        "source_sha256": "60de562e67e66c4067ce3309a56fb79c13bae6d5e61957ad39e92087d1316c5d",
+        "images": 600,
+        "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+        "status": "exploratory_same_holdout",
+        "mAP50-95": 0.4984485990872848,
+        "AP50": 0.7441422811404,
+        "AP75": 0.5450209644520011,
+        "AP90": 0.1746531091932522,
+        "AP95": 0.059172402517900805
+      }
+    },
+    "lowcost": {
+      "version": "mmd-r4b-lowcost-v1",
+      "members": [
+        {
+          "channel": "a1024",
+          "model": "a",
+          "imgsz": 1024,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 0.5
+        },
+        {
+          "channel": "b2long_1024",
+          "model": "b2long",
+          "imgsz": 1024,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1
+        },
+        {
+          "channel": "a1152",
+          "model": "a",
+          "imgsz": 1152,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 0.5
+        },
+        {
+          "channel": "b1152",
+          "model": "b",
+          "imgsz": 1152,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1
+        },
+        {
+          "channel": "b1024_flip",
+          "model": "b",
+          "imgsz": 1024,
+          "flip": true,
+          "grid": 0,
+          "wbf_weight": 1
+        },
+        {
+          "channel": "a1024_flip",
+          "model": "a",
+          "imgsz": 1024,
+          "flip": true,
+          "grid": 0,
+          "wbf_weight": 0.5
+        },
+        {
+          "channel": "r0_1024",
+          "model": "r0",
+          "imgsz": 1024,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1
+        },
+        {
+          "channel": "r1_1280",
+          "model": "r1",
+          "imgsz": 1280,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 2
+        },
+        {
+          "channel": "r1_1280_flip",
+          "model": "r1",
+          "imgsz": 1280,
+          "flip": true,
+          "grid": 0,
+          "wbf_weight": 1
+        },
+        {
+          "channel": "r1_tiles_2x2",
+          "model": "r1",
+          "imgsz": 704,
+          "flip": false,
+          "grid": 2,
+          "wbf_weight": 0.5
+        }
+      ],
+      "score": {
+        "case": "weighted_flip_tiles2",
+        "source": "runs/val/mmd-r4b-p0/scored-final-followup/comparison.json",
+        "source_sha256": "60de562e67e66c4067ce3309a56fb79c13bae6d5e61957ad39e92087d1316c5d",
+        "images": 600,
+        "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+        "status": "exploratory_same_holdout",
+        "mAP50-95": 0.49671372138684833,
+        "AP50": 0.7412210171821635,
+        "AP75": 0.5467314601266982,
+        "AP90": 0.17785781671704806,
+        "AP95": 0.05750531868736225
+      }
+    }
+  }
+}
