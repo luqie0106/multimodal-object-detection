@@ -53,6 +53,7 @@ def main():
     images, image_hash = inputs("holdout", args.dataset.resolve(strict=True))
     import torch
 
+    torch.cuda.init()
     torch.cuda.reset_peak_memory_stats(int(args.device))
     started = perf_counter()
     predictions = collect(checkpoint, images, args.imgsz, args.device)
