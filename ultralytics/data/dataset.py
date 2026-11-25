@@ -32,7 +32,7 @@ from .augment import (
 )
 from .base import BaseDataset
 from .converter import merge_multi_segment
-from .multimodal import read_three_modal_image
+from .multimodal import read_modal_image
 from .utils import (
     HELP_URL,
     check_file_speeds,
@@ -311,23 +311,24 @@ class YOLODataset(BaseDataset):
 
 
 class YOLO3ModalDataset(YOLODataset):
-    """YOLO dataset that loads RGB, infrared, and depth images as seven channels."""
+    """YOLO dataset that loads aligned visible and auxiliary images as one tensor."""
 
     def __init__(self, *args, data: dict | None = None, task: str = "detect", **kwargs):
         data = {} if data is None else data
-        data["channels"] = 7
+        self.modalities = tuple(data.get("modalities", ("visible", "infrared", "depth")))
+        data.setdefault("channels", 7)
         super().__init__(*args, data=data, task=task, **kwargs)
 
     def _read_and_concat_3modal(self, f_vis: str) -> np.ndarray:
-        """Read the three aligned modalities using the shared loader."""
-        return read_three_modal_image(f_vis)
+        """Read the selected aligned modalities using the shared loader."""
+        return read_modal_image(f_vis, self.modalities)
 
     def load_image(self, i: int, rect_mode: bool = True) -> tuple[np.ndarray, tuple[int, int], tuple[int, int]]:
-        """Load one seven-channel multimodal image, using the cache when available."""
+        """Load one multimodal image, using the seven-channel cache for RGBDT only."""
         im, f, fn = self.ims[i], self.im_files[i], self.npy_files[i]
 
         if im is None:
-            if fn.exists():
+            if self.channels == 7 and fn.exists():
                 try:
                     im = np.load(fn)
                     if im.ndim != 3 or im.shape[2] != 7 or im.dtype != np.uint8:
@@ -365,6 +366,8 @@ class YOLO3ModalDataset(YOLODataset):
 
     def cache_images_to_disk(self, i: int) -> None:
         """Cache the concatenated seven-channel array on disk."""
+        if self.channels != 7:
+            raise ValueError("Disk image cache is only supported for RGBDT")
         f = self.npy_files[i]
         if f.exists():
             try:

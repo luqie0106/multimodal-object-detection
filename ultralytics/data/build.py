@@ -236,7 +236,8 @@ def build_yolo_dataset(
 
 
     dataset = (
-        YOLO3ModalDataset if data.get("channels", 3) == 7 else YOLOMultiModalDataset if multi_modal else YOLODataset
+        YOLO3ModalDataset if data.get("modalities") or data.get("channels", 3) == 7
+        else YOLOMultiModalDataset if multi_modal else YOLODataset
     )
 
 
@@ -422,9 +423,10 @@ def load_inference_source(
         Load a video stream source
         >>> dataset = load_inference_source("rtsp://example.com/stream", vid_stride=2)
     """
+    paired = channels in (4, 6, 7)
     # Preserve multimodal path lists instead of converting each visible image to a three-channel PIL image.
-    if channels == 7 and isinstance(source, (list, tuple)) and all(isinstance(x, (str, Path)) for x in source):
-        dataset = Load3ModalImages(source, batch=batch)
+    if paired and isinstance(source, (list, tuple)) and all(isinstance(x, (str, Path)) for x in source):
+        dataset = Load3ModalImages(source, batch=batch, channels=channels)
         dataset.source_type = SourceTypes()
         return dataset
 
@@ -436,16 +438,16 @@ def load_inference_source(
         dataset = LoadTensor(source)
     elif in_memory:
         dataset = source
-    elif channels == 7 and (stream or screenshot):
-        raise ValueError("Seven-channel prediction requires paired image files or a preassembled seven-channel array.")
+    elif paired and (stream or screenshot):
+        raise ValueError(f"{channels}-channel prediction requires paired image files or a preassembled array.")
     elif stream:
         dataset = LoadStreams(source, vid_stride=vid_stride, buffer=buffer, channels=channels)
     elif screenshot:
         dataset = LoadScreenshots(source, channels=channels)
     elif from_img:
         dataset = LoadPilAndNumpy(source, channels=channels)
-    elif channels == 7:
-        dataset = Load3ModalImages(source, batch=batch)
+    elif paired:
+        dataset = Load3ModalImages(source, batch=batch, channels=channels)
     else:
         dataset = LoadImagesAndVideos(source, batch=batch, vid_stride=vid_stride, channels=channels)
 

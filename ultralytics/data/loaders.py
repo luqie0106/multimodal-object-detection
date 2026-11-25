@@ -18,7 +18,7 @@ import torch
 from PIL import Image, ImageOps
 
 from ultralytics.data.utils import FORMATS_HELP_MSG, IMG_FORMATS, VID_FORMATS
-from ultralytics.data.multimodal import read_three_modal_image
+from ultralytics.data.multimodal import MODALITIES_BY_CHANNELS, read_modal_image
 from ultralytics.utils import IS_COLAB, IS_KAGGLE, LOGGER, ops
 from ultralytics.utils.checks import check_requirements
 from ultralytics.utils.patches import imread
@@ -478,11 +478,12 @@ class LoadImagesAndVideos:
 
 # new add for rgbdt
 class Load3ModalImages:
-    """Inference loader that concatenates RGB, infrared, and depth into seven channels."""
+    """Inference loader for paired visible and auxiliary files."""
 
-    def __init__(self, path, vid_stride=1, batch=1):
+    def __init__(self, path, vid_stride=1, batch=1, channels=7):
         if batch < 1:
             raise ValueError("Prediction batch size must be positive.")
+        self.modalities = MODALITIES_BY_CHANNELS[channels]
         files = []
         sources = path if isinstance(path, (list, tuple)) else [path]
         for source in sources:
@@ -513,8 +514,8 @@ class Load3ModalImages:
         self.mode = "image"
 
     def _read_and_concat_3modal(self, f_vis: str) -> np.ndarray:
-        """Read the three aligned modalities using the shared loader."""
-        return read_three_modal_image(f_vis)
+        """Read the selected aligned modalities using the shared loader."""
+        return read_modal_image(f_vis, self.modalities)
 
     def __iter__(self):
         self.count = 0

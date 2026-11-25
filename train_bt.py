@@ -21,7 +21,13 @@ SPLIT_HASHES = {
     "multimodal_train_70.txt": "096e357be43225c1edbc58f7c416571bcbf6f1308baa623392261af446b602e9",
     "multimodal_val_30.txt": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
 }
-MODALITIES = {"rgb": ("visible",), "rgbdt": ("visible", "infrared", "depth")}
+MODALITIES = {
+    "rgb": ("visible",),
+    "rgbir": ("visible", "infrared"),
+    "rgbdepth": ("visible", "depth"),
+    "rgbdt": ("visible", "infrared", "depth"),
+}
+INPUT_CHANNELS = {name: sum(1 if band == "depth" else 3 for band in bands) for name, bands in MODALITIES.items()}
 NBS = 16
 WORKERS = 2  # E08 exhausted the Windows commit limit (WinError 1455) when mosaic closed with 4 workers
 CLOSE_MOSAIC = 10
@@ -84,26 +90,26 @@ def prepare_data(run_dir, dataset, split_dir, modality, *, full=False, train_lis
         "val": (data_dir / "val.txt").as_posix(),
         "names": list(CLASSES),
     }
-    if modality == "rgbdt":
-        config.update(channels=7, rgb_photometric=True)
+    if modality != "rgb":
+        config.update(channels=INPUT_CHANNELS[modality], modalities=MODALITIES[modality], rgb_photometric=True)
     data_file = data_dir / "data.yaml"
     data_file.write_text(json.dumps(config, indent=1), encoding="utf-8")  # JSON is valid YAML
     return data_file
 
 
-def inflate_first_conv(model):
-    """Turn a 3-channel RGB stem into a BGR + infrared + depth stem that starts as the RGB model."""
+def inflate_first_conv(model, channels=7):
+    """Expand a 3-channel RGB stem to a BGR-first multimodal stem with zero auxiliary weights."""
     import torch
 
     stem = model.model[0].conv
     if stem.in_channels != 3:
         raise ValueError(f"Expected a 3-channel stem, found {stem.in_channels} channels")
-    inflated = torch.nn.Conv2d(7, stem.out_channels, stem.kernel_size, stem.stride, stem.padding, bias=False)
+    inflated = torch.nn.Conv2d(channels, stem.out_channels, stem.kernel_size, stem.stride, stem.padding, bias=False)
     with torch.no_grad():
         inflated.weight.zero_()
         inflated.weight[:, :3] = stem.weight[:, [2, 1, 0]]  # the loader stores the visible image as BGR
     model.model[0].conv = inflated
-    model.yaml["ch"] = model.yaml["channels"] = 7
+    model.yaml["ch"] = model.yaml["channels"] = channels
 
 
 def check_transfer(model, nc):
@@ -276,8 +282,8 @@ def main():
         if any((run_dir / name).exists() for name in ("args.yaml", "results.csv", "weights", "data")):
             raise FileExistsError(f"Training output already exists: {run_dir}")
         yolo = YOLO(str(args.weights))
-        if args.modality == "rgbdt":
-            inflate_first_conv(yolo.model)
+        if args.modality != "rgb":
+            inflate_first_conv(yolo.model, INPUT_CHANNELS[args.modality])
         check_transfer(yolo.model, len(CLASSES))
         data_file = prepare_data(
             run_dir, args.dataset.resolve(strict=True), args.split_dir, args.modality,
