@@ -6,15 +6,23 @@ import cv2
 import numpy as np
 
 
-def read_three_modal_image(filename):
-    """Load aligned RGB, infrared, and depth data as a seven-channel uint8 image."""
+MODALITIES_BY_CHANNELS = {
+    3: ("visible",),
+    4: ("visible", "depth"),
+    6: ("visible", "infrared"),
+    7: ("visible", "infrared", "depth"),
+}
+
+
+def read_modal_image(filename, modalities):
+    """Load the selected aligned images in visible BGR, infrared BGR, depth order."""
     visible = Path(filename)
     parts = list(visible.parts)
     if "visible" not in parts[:-1]:
         raise ValueError(f"Expected an image inside a 'visible' directory: {visible}")
     index = max(i for i, part in enumerate(parts[:-1]) if part == "visible")
     images = []
-    for modality in ("visible", "infrared", "depth"):
+    for modality in modalities:
         paired = parts.copy()
         paired[index] = modality
         path = Path(*paired)
@@ -47,3 +55,8 @@ def read_three_modal_image(filename):
             image = image[..., None]
         images.append(image)
     return np.concatenate(images, axis=-1)
+
+
+def read_three_modal_image(filename):
+    """Load aligned RGB, infrared, and depth data as a seven-channel uint8 image."""
+    return read_modal_image(filename, MODALITIES_BY_CHANNELS[7])

@@ -1,0 +1,40 @@
+{
+  "sources": ["r1", "r0", "b2long"],
+  "checkpoints_at_epochs": [5, 10, 15, 20],
+  "training": {
+    "epochs": 20,
+    "batch": 4,
+    "nbs": 16,
+    "workers": 2,
+    "amp": true,
+    "optimizer": "AdamW",
+    "lr0": 0.0000625,
+    "lrf": 0.1,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "warmup_epochs": 1.0,
+    "warmup_momentum": 0.8,
+    "warmup_bias_lr": 0.0,
+    "cos_lr": false,
+    "close_mosaic": 0,
+    "mosaic": 0.0,
+    "hsv_h": 0.01,
+    "hsv_s": 0.3,
+    "hsv_v": 0.2,
+    "scale": 0.2,
+    "translate": 0.05,
+    "fliplr": 0.5,
+    "augmentations": [],
+    "seed": 0,
+    "deterministic": true,
+    "patience": 0,
+    "cache": false,
+    "val": true,
+    "save": true,
+    "plots": false
+  },
+  "experiments": {
+    "P0": {"quality_blend": 0.0},
+    "P3": {"quality_blend": 0.25}
+  }
+}
