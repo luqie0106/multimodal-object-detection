@@ -42,6 +42,28 @@ raise SystemExit(2)
     if ($owned.TotalProcessesInJob -lt 2 -or $owned.ActiveProcessesAfterCleanup -ne 0) {
         throw 'The owned child was not tracked and reaped by the job.'
     }
+
+    function Invoke-R5ANvidiaQuery { return @('0, 100, 8192, 10, 40, 1000') }
+    $script:commitQueryCalls = 0
+    $transientProvider = {
+        $script:commitQueryCalls++
+        if ($script:commitQueryCalls -eq 1) { throw [InvalidOperationException]::new('transient CIM provider failure') }
+        [pscustomobject]@{ CommittedBytes = 4GB; CommitLimit = 16GB }
+    }
+    $transient = Get-R5AResourceHealth -CommitMemoryQuery $transientProvider
+    if (!$transient.Ok -or $script:commitQueryCalls -ne 2 -or $transient.commit_query_attempts -ne 2 -or !$transient.commit_error.Contains('transient CIM provider failure')) {
+        throw "Transient CIM retry failed: calls=$script:commitQueryCalls; result=$($transient | ConvertTo-Json -Compress)"
+    }
+    $permanentProvider = { throw [InvalidOperationException]::new('permanent CIM provider failure') }
+    $permanent = Get-R5AResourceHealth -CommitMemoryQuery $permanentProvider
+    if ($permanent.Ok -or !$permanent.Reason.Contains('permanent CIM provider failure') -or $permanent.commit_query_attempts -ne 3 -or !$permanent.commit_error.Contains('permanent CIM provider failure')) {
+        throw "Permanent CIM failure did not fail closed with diagnostics: $($permanent | ConvertTo-Json -Compress)"
+    }
+    $pressure = Get-R5AResourceHealth -CommitMemoryQuery { [pscustomobject]@{ CommittedBytes = 15GB; CommitLimit = 16GB } }
+    if ($pressure.Ok -or $pressure.Reason -ne 'Windows Commit usage is at or above 90%' -or $pressure.commit_percent -lt 90) {
+        throw "Commit pressure check did not remain enforced: $($pressure | ConvertTo-Json -Compress)"
+    }
+    Write-Host 'Commit query retry, fail-closed, and pressure checks PASS'
     Write-Output "All R5-A CPU-only process adapter checks passed. Output: $root"
 } catch {
     Write-Error $_

@@ -1,0 +1,30 @@
+--- /tmp/prefix/run_mmd_r7_windows.ps1.goWithRisks	2026-11-25 22:19:58
++++ run_mmd_r7_windows.ps1	2026-11-25 22:20:27
+@@ -126,18 +126,23 @@
+         logs=$jobDirectory; candidate_export='not_started' } |
+         ConvertTo-Json | Set-Content -LiteralPath (Join-Path $jobDirectory 'status.json') -Encoding utf8
+ }
++function Test-PendingFileRenameOperations {
++    # An absent value is the normal clean state and returns $null from GetValue. Key-open and permission errors
++    # are not caught, so a real query failure still fails the job.
++    param([scriptblock]$ReadValue = {
++        (Get-Item -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager' -ErrorAction Stop).GetValue('PendingFileRenameOperations', $null)
++    })
++    return [bool](& $ReadValue)
++}
+ function Write-EnvironmentSnapshot {
+     $scheme = try { (powercfg /getactivescheme 2>$null | Out-String).Trim() } catch { $null }
+     $battery = try { @(Get-CimInstance -ClassName Win32_Battery -ErrorAction Stop | Select-Object Name, BatteryStatus, EstimatedChargeRemaining) } catch { @() }
+     $pluggedIn = try { Get-CimInstance -Namespace root/wmi -ClassName BatteryStatus -ErrorAction Stop |
+         Select-Object -First 1 -ExpandProperty PowerOnline } catch { $null }
+-    # The value is absent after a clean reboot; Get-ItemPropertyValue then throws a terminating error under -Stop.
+-    $renameValue = try { (Get-ItemProperty -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager' `
+-        -Name PendingFileRenameOperations -ErrorAction Stop).PendingFileRenameOperations } catch { $null }
+     $pending = [ordered]@{
+         component_servicing = Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending'
+         windows_update = Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired'
+-        pending_file_rename = [bool]$renameValue
++        pending_file_rename = Test-PendingFileRenameOperations
+     }
+     [ordered]@{ sampled_utc=[DateTime]::UtcNow.ToString('o'); plugged_in=$pluggedIn; active_power_plan=$scheme; battery=$battery; update_reboot_pending=$pending } |
+         ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $jobDirectory 'environment.json') -Encoding utf8

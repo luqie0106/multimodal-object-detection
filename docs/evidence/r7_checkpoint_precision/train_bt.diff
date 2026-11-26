@@ -1,0 +1,28 @@
+diff --git a/tmp/prefix/train_bt.py b/train_bt.py
+index bfe04e9..988f9f6 100644
+--- a/tmp/prefix/train_bt.py
++++ b/train_bt.py
+@@ -160,15 +160,19 @@ def atomic_write(path, data):
+ 
+ 
+ def save_resumable_checkpoint(trainer, metadata, *, save_best=False):
+-    """Use the R5-A state layout and atomic replacement for long-run recovery."""
++    """Use the R5-A state layout and atomic replacement for long-run recovery.
++
++    EMA and optimizer state keep their in-memory FP32 precision. Ultralytics' own save casts both to FP16, which
++    underflows AdamW second moments to zero and can overflow large BatchNorm running_var values to inf.
++    """
+     import io
+     import torch
+-    from ultralytics.utils.torch_utils import convert_optimizer_state_dict_to_fp16, unwrap_model
++    from ultralytics.utils.torch_utils import unwrap_model
+ 
+     payload = {
+         "epoch": trainer.epoch, "best_fitness": trainer.best_fitness, "model": None,
+-        "ema": deepcopy(unwrap_model(trainer.ema.ema)).half(), "updates": trainer.ema.updates,
+-        "optimizer": convert_optimizer_state_dict_to_fp16(deepcopy(trainer.optimizer.state_dict())),
++        "ema": deepcopy(unwrap_model(trainer.ema.ema)), "updates": trainer.ema.updates,
++        "optimizer": deepcopy(trainer.optimizer.state_dict()),
+         "scaler": trainer.scaler.state_dict(), "train_args": vars(trainer.args),
+         "train_metrics": {**trainer.metrics, "fitness": trainer.fitness},
+         "train_results": trainer.read_results_csv(), **metadata,

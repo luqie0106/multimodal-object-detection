@@ -1,0 +1,351 @@
+{
+  "schema": "mmd-r7-f2-preregistration-v1",
+  "frozen_f1_version": "mmd-r4b-f1-v1",
+  "frozen_config_sha256": "2fe5f5bfab8d43f7a5cfb6d5f6326aebdb4f5b730c806b62772ea1c5d5d5f3fd",
+  "checkpoint": "runs/rgbdt/mmd-r7-r1-full-{job_id}-train/weights/last.pt",
+  "checkpoint_sha256": null,
+  "settings": {
+    "classes": [
+      "person",
+      "boat",
+      "animal",
+      "seat",
+      "sign",
+      "bicycle",
+      "car",
+      "ball",
+      "light",
+      "garbage can",
+      "uav",
+      "tricycle"
+    ],
+    "image_count": 1000,
+    "inference": {
+      "batch": 1,
+      "rect": true,
+      "half": false,
+      "conf": 0.001,
+      "iou": 0.7,
+      "max_det": 1000,
+      "agnostic_nms": false,
+      "augment": false
+    },
+    "tile": {
+      "overlap": 0.2,
+      "edge_pixels": 1.0,
+      "nms_iou": 0.7
+    },
+    "wbf": {
+      "iou": 0.75,
+      "conf_type": "avg",
+      "allows_overflow": false,
+      "top": 100
+    }
+  },
+  "r1_full_cache_ids": [
+    "r1full_1280",
+    "r1full_1280_flip",
+    "r1full_1536",
+    "r1full_tiles_2x2"
+  ],
+  "variants": {
+    "F2-replace": {
+      "members": [
+        {
+          "channel": "a1024",
+          "model": "a",
+          "imgsz": 1024,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 0.5,
+          "source": "a",
+          "weight": 0.5
+        },
+        {
+          "channel": "b2long_1024",
+          "model": "b2long",
+          "imgsz": 1024,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1,
+          "source": "b2long",
+          "weight": 1
+        },
+        {
+          "channel": "a1152",
+          "model": "a",
+          "imgsz": 1152,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 0.5,
+          "source": "a",
+          "weight": 0.5
+        },
+        {
+          "channel": "b1152",
+          "model": "b",
+          "imgsz": 1152,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1,
+          "source": "b",
+          "weight": 1
+        },
+        {
+          "channel": "b1024_flip",
+          "model": "b",
+          "imgsz": 1024,
+          "flip": true,
+          "grid": 0,
+          "wbf_weight": 1,
+          "source": "b",
+          "weight": 1
+        },
+        {
+          "channel": "a1024_flip",
+          "model": "a",
+          "imgsz": 1024,
+          "flip": true,
+          "grid": 0,
+          "wbf_weight": 0.5,
+          "source": "a",
+          "weight": 0.5
+        },
+        {
+          "channel": "r0_1024",
+          "model": "r0",
+          "imgsz": 1024,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1,
+          "source": "r0",
+          "weight": 1
+        },
+        {
+          "channel": "r1_1280",
+          "model": "r1",
+          "imgsz": 1280,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 2,
+          "source": "r1_full",
+          "weight": 2,
+          "cache_id": "r1full_1280"
+        },
+        {
+          "channel": "r1_1280_flip",
+          "model": "r1",
+          "imgsz": 1280,
+          "flip": true,
+          "grid": 0,
+          "wbf_weight": 1,
+          "source": "r1_full",
+          "weight": 1,
+          "cache_id": "r1full_1280_flip"
+        },
+        {
+          "channel": "r1_1536",
+          "model": "r1",
+          "imgsz": 1536,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1,
+          "source": "r1_full",
+          "weight": 1,
+          "cache_id": "r1full_1536"
+        },
+        {
+          "channel": "r1_tiles_2x2",
+          "model": "r1",
+          "imgsz": 704,
+          "flip": false,
+          "grid": 2,
+          "wbf_weight": 0.5,
+          "source": "r1_full",
+          "weight": 0.5,
+          "cache_id": "r1full_tiles_2x2"
+        },
+        {
+          "channel": "b2long_1280",
+          "model": "b2long",
+          "imgsz": 1280,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1,
+          "source": "b2long",
+          "weight": 1
+        }
+      ]
+    },
+    "F2-add": {
+      "members": [
+        {
+          "channel": "a1024",
+          "model": "a",
+          "imgsz": 1024,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 0.5,
+          "source": "a",
+          "weight": 0.5
+        },
+        {
+          "channel": "b2long_1024",
+          "model": "b2long",
+          "imgsz": 1024,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1,
+          "source": "b2long",
+          "weight": 1
+        },
+        {
+          "channel": "a1152",
+          "model": "a",
+          "imgsz": 1152,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 0.5,
+          "source": "a",
+          "weight": 0.5
+        },
+        {
+          "channel": "b1152",
+          "model": "b",
+          "imgsz": 1152,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1,
+          "source": "b",
+          "weight": 1
+        },
+        {
+          "channel": "b1024_flip",
+          "model": "b",
+          "imgsz": 1024,
+          "flip": true,
+          "grid": 0,
+          "wbf_weight": 1,
+          "source": "b",
+          "weight": 1
+        },
+        {
+          "channel": "a1024_flip",
+          "model": "a",
+          "imgsz": 1024,
+          "flip": true,
+          "grid": 0,
+          "wbf_weight": 0.5,
+          "source": "a",
+          "weight": 0.5
+        },
+        {
+          "channel": "r0_1024",
+          "model": "r0",
+          "imgsz": 1024,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1,
+          "source": "r0",
+          "weight": 1
+        },
+        {
+          "channel": "r1_1280",
+          "model": "r1",
+          "imgsz": 1280,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 2,
+          "source": "r1",
+          "weight": 2
+        },
+        {
+          "channel": "r1_1280_flip",
+          "model": "r1",
+          "imgsz": 1280,
+          "flip": true,
+          "grid": 0,
+          "wbf_weight": 1,
+          "source": "r1",
+          "weight": 1
+        },
+        {
+          "channel": "r1_1536",
+          "model": "r1",
+          "imgsz": 1536,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1,
+          "source": "r1",
+          "weight": 1
+        },
+        {
+          "channel": "r1_tiles_2x2",
+          "model": "r1",
+          "imgsz": 704,
+          "flip": false,
+          "grid": 2,
+          "wbf_weight": 0.5,
+          "source": "r1",
+          "weight": 0.5
+        },
+        {
+          "channel": "b2long_1280",
+          "model": "b2long",
+          "imgsz": 1280,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1,
+          "source": "b2long",
+          "weight": 1
+        },
+        {
+          "channel": "r1full_1280",
+          "model": "r1",
+          "imgsz": 1280,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 2,
+          "source": "r1_full",
+          "weight": 2,
+          "cache_id": "r1full_1280"
+        },
+        {
+          "channel": "r1full_1280_flip",
+          "model": "r1",
+          "imgsz": 1280,
+          "flip": true,
+          "grid": 0,
+          "wbf_weight": 1,
+          "source": "r1_full",
+          "weight": 1,
+          "cache_id": "r1full_1280_flip"
+        },
+        {
+          "channel": "r1full_1536",
+          "model": "r1",
+          "imgsz": 1536,
+          "flip": false,
+          "grid": 0,
+          "wbf_weight": 1,
+          "source": "r1_full",
+          "weight": 1,
+          "cache_id": "r1full_1536"
+        },
+        {
+          "channel": "r1full_tiles_2x2",
+          "model": "r1",
+          "imgsz": 704,
+          "flip": false,
+          "grid": 2,
+          "wbf_weight": 0.5,
+          "source": "r1_full",
+          "weight": 0.5,
+          "cache_id": "r1full_tiles_2x2"
+        }
+      ]
+    }
+  },
+  "add_weighting": "F1 weights unchanged; append the four R1-full views at weights 2, 1, 1, 0.5.",
+  "submission": "Manual only; no Test1000 inference or upload is launched by this tool."
+}

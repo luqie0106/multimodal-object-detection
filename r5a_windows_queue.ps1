@@ -32,7 +32,8 @@ function Invoke-R5AQueue {
     param(
         [string[]] $Experiments, [System.Collections.IDictionary] $Estimates,
         [scriptblock] $Run, [scriptblock] $Health, [scriptblock] $Inspect,
-        [scriptblock] $ShouldStop, [scriptblock] $Clock, [scriptblock] $Publish
+        [scriptblock] $ShouldStop, [scriptblock] $Clock, [scriptblock] $Publish,
+        [ValidateRange(1, 10000)][int] $ExpectedEpochs = 60
     )
     $rows = [ordered]@{}
     foreach ($id in $Experiments) {
@@ -59,7 +60,7 @@ function Invoke-R5AQueue {
             $failure = Get-R5AFailure $result.Code $result.EvidenceText
             if ($result.Code -eq 0 -and !$result.Complete) {
                 $failure.Classification = 'INCOMPLETE'
-                $failure.Evidence = 'Zero exit without a matching 60-epoch completion marker'
+                $failure.Evidence = "Zero exit without a matching ${ExpectedEpochs}-epoch completion marker"
             }
             $record = @{
                 Number = $attempt + 1; StartedUtc = $started; EndedUtc = (& $Clock)
@@ -98,7 +99,7 @@ function Invoke-R5AQueue {
             try { $inspection = & $Inspect $id $attempt }
             catch { $code = 80; $reason = $_.Exception.Message; break }
             $row.Checkpoint = $inspection
-            if (!$inspection.Valid -or $inspection.CompletedEpochs -lt 1 -or $inspection.CompletedEpochs -ge 60) {
+            if (!$inspection.Valid -or $inspection.CompletedEpochs -lt 1 -or $inspection.CompletedEpochs -ge $ExpectedEpochs) {
                 $row.Reason = 'No resumable checkpoint: ' + $inspection.Reason
                 break
             }

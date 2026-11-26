@@ -1,0 +1,33 @@
+{
+  "schema": "r8-yolo26s-controlled-finetune-v1",
+  "initial_weights": "weights/pretrained/yolo26s.pt",
+  "weights_source": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26s.pt",
+  "fit": {
+    "epochs": 150,
+    "imgsz": 1024,
+    "batch": 4,
+    "nbs": 16,
+    "workers": 2,
+    "optimizer": "AdamW",
+    "lr0": 0.000625,
+    "lrf": 0.01,
+    "cos_lr": false,
+    "warmup_epochs": 3.0,
+    "warmup_momentum": 0.8,
+    "warmup_bias_lr": 0.0,
+    "momentum": 0.9,
+    "amp": true,
+    "deterministic": false,
+    "mosaic": 1.0,
+    "close_mosaic": 10,
+    "rect": false,
+    "val": false,
+    "patience": 0,
+    "seed": 0,
+    "time": null,
+    "plots": false,
+    "save": true,
+    "fraction": 1.0
+  },
+  "selection": "last.pt at registered epoch 150; H600 validation diagnostic only"
+}
