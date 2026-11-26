@@ -112,5 +112,58 @@ class ResumeStateTests(unittest.TestCase):
         self.assertAlmostEqual(criterion.o2o, 0.2)
 
 
+class CriterionLifecycleTests(unittest.TestCase):
+    """Regression for job 20261126-170549: Trainer._setup_train read model.criterion before it existed."""
+
+    @staticmethod
+    def build_model():
+        from ultralytics.nn.tasks import DetectionModel
+        from ultralytics.cfg import get_cfg
+        model = DetectionModel("ultralytics/cfg/models/26/yolo26.yaml", ch=3, nc=12, verbose=False)
+        model.args = get_cfg(overrides={"epochs": route.FIT["epochs"]})  # set by set_model_attributes in training
+        return model
+
+    def test_model_has_no_criterion_until_one_is_created(self):
+        model = self.build_model()
+        self.assertFalse(hasattr(model, "criterion"))
+        with self.assertRaises(AttributeError):
+            model.criterion
+
+    def test_fresh_start_attaches_epoch_zero_e2e_loss(self):
+        model = self.build_model()
+        criterion = route.attach_e2e_criterion(model, None, 0)
+        self.assertIs(model.criterion, criterion)
+        self.assertEqual(criterion.__class__.__name__, "E2ELoss")
+        self.assertEqual(criterion.updates, 0)
+        self.assertAlmostEqual(criterion.o2m, 0.8)
+
+    def test_resume_attaches_loss_at_saved_progressive_weights(self):
+        model = self.build_model()
+        saved = route.e2e_progress_at(2)
+        criterion = route.attach_e2e_criterion(model, saved, 2)
+        self.assertEqual(criterion.updates, 2)
+        self.assertAlmostEqual(criterion.o2m, saved["o2m"])
+        self.assertAlmostEqual(criterion.o2o, saved["o2o"])
+        self.assertAlmostEqual(criterion.o2m + criterion.o2o, 1.0)
+
+    def test_resume_rejects_progress_from_another_epoch_without_attaching(self):
+        model = self.build_model()
+        with self.assertRaisesRegex(ValueError, "next epoch"):
+            route.attach_e2e_criterion(model, route.e2e_progress_at(1), 2)
+        self.assertFalse(hasattr(model, "criterion"))
+
+    def test_fresh_start_at_nonzero_epoch_is_rejected(self):
+        model = self.build_model()
+        with self.assertRaisesRegex(RuntimeError, "next training epoch"):
+            route.attach_e2e_criterion(model, None, 1)
+        self.assertFalse(hasattr(model, "criterion"))
+
+    def test_existing_criterion_is_a_lifecycle_violation(self):
+        model = self.build_model()
+        route.attach_e2e_criterion(model, None, 0)
+        with self.assertRaisesRegex(RuntimeError, "already has a criterion"):
+            route.attach_e2e_criterion(model, None, 0)
+
+
 if __name__ == "__main__":
     unittest.main()

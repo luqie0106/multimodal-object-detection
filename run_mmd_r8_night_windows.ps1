@@ -42,11 +42,22 @@ function ProcessStage([string]$Name,[string]$Executable,[string[]]$Arguments){
  if(!$r.CleanupOk){throw "Owned child tree cleanup failed: $Name"}
  return $r
 }
+# Invoke-R5AChildProcess is a Python bootstrap launcher (-B -u -c ...); it cannot start pwsh. Child launchers only
+# register and start their own scheduled task, so they run directly with separate stdout/stderr logs.
+function LauncherStage([string]$Name,[string[]]$Arguments){
+ if((Test-Path $stop) -and $Name -ne 'forward-stop'){throw 'Night stop requested'}
+ Publish $Name
+ $dir="$job/$Name";New-Item -ItemType Directory -Path $dir | Out-Null
+ $text=($Arguments | ForEach-Object {ConvertTo-R5AWindowsArgument $_}) -join ' '
+ $p=Start-Process -FilePath $engine -ArgumentList $text -WorkingDirectory $PWD.Path -RedirectStandardOutput "$dir/stdout.log" -RedirectStandardError "$dir/stderr.log" -NoNewWindow -Wait -PassThru
+ Set-Content "$dir/exit_code.txt" -Value $p.ExitCode -Encoding ascii
+ return [pscustomobject]@{Code=$p.ExitCode}
+}
 function Wait-ChildJob([string]$Directory,[string]$TaskName,[string]$Launcher,[string]$ChildId){
  $requested=$false;$launched=[DateTime]::UtcNow
  while(!(Test-Path "$Directory/exit_code.txt")){
   if((Test-Path $stop) -and !$requested){
-   $null=ProcessStage 'forward-stop' $engine @('-NoProfile','-File',$Launcher,'-Mode','Stop','-JobId',$ChildId)
+   $null=LauncherStage 'forward-stop' @('-NoProfile','-File',$Launcher,'-Mode','Stop','-JobId',$ChildId)
    $requested=$true
   }
   # Only detect a dead launcher; never stop or time-limit a running healthy child.
@@ -88,12 +99,12 @@ $code=1;$e1Id=$null;$f3Id=$null;$f3Failed=$false;$owned=$false;$awake=$false
 $mutex=[Threading.Mutex]::new($false,'Local\MMD-R5A-GPU')
 try{
  # E1's unchanged launcher verifies both registered CUDA smoke markers before training.
- $r=ProcessStage 'e1-launch' $engine @('-NoProfile','-ExecutionPolicy','Bypass','-File','run_mmd_r8_e1_windows.ps1','-Mode','Train')
+ $r=LauncherStage 'e1-launch' @('-NoProfile','-ExecutionPolicy','Bypass','-File','run_mmd_r8_e1_windows.ps1','-Mode','Train')
  if($r.Code -ne 0){throw 'E1 launch/admission failed'}
  $e1Dir=(Get-Content 'runs/val/mmd-r8-e1-jobs/current-job.txt' -Raw).Trim();$e1Id=Split-Path $e1Dir -Leaf;$e1Id=$e1Id -replace '^job-',''
  Publish 'e1-running'
  if((Wait-ChildJob $e1Dir 'MMD-R8-E1-Full-R0-full' 'run_mmd_r8_e1_windows.ps1' $e1Id) -ne 0){throw 'E1 queue did not finish successfully; inspect its original queue/health records'}
- $r=ProcessStage 'f3-launch' $engine @('-NoProfile','-ExecutionPolicy','Bypass','-File','run_mmd_r8_f3_windows.ps1','-Mode','Start','-E1JobId',$e1Id,'-TestZip',$TestZip)
+ $r=LauncherStage 'f3-launch' @('-NoProfile','-ExecutionPolicy','Bypass','-File','run_mmd_r8_f3_windows.ps1','-Mode','Start','-E1JobId',$e1Id,'-TestZip',$TestZip)
  if($r.Code -ne 0){throw 'F3 launch failed before a classified workload stage'}
  $f3Id=(Get-Content 'runs/val/mmd-r8-f3/current-job.txt' -Raw).Trim();$f3Dir="runs/val/mmd-r8-f3/job-$f3Id"
  Publish 'f3-running'

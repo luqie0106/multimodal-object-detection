@@ -118,7 +118,7 @@ def bootstrap(truth, cases, scenes, repeats, seed=8):
     return {'seed': seed, 'repeats': repeats, 'scene_blocks': len(blocks), 'max_block_images': max(map(len, blocks)),
             'absent_class_draws': dict(absent), 'interpretation': 'Conditional scene-sampling uncertainty; not training seed variance; no multiplicity correction.',
             'variants': {n: {k: {'ci95_pp': np.percentile([r[k] for r in values], [2.5, 97.5]).tolist(),
-                                 'positive_fraction': mean(r[k] > 0 for r in values)} for k in values[0]}
+                                 'positive_fraction': sum(bool(r[k] > 0) for r in values) / len(values)} for k in values[0]}
                          for n, values in draws.items()}}
 
 

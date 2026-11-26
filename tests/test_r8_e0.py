@@ -56,6 +56,28 @@ class E0Tests(unittest.TestCase):
         self.assertEqual(result['absent_class_draws']['boat'],3)
         json.dumps(result,allow_nan=False)
 
+    def test_bootstrap_summary_accepts_numpy_scalar_deltas(self):
+        # Job 20261126-164916: soft_recall is np.float64, so `delta > 0` is np.bool_, which statistics.mean rejects.
+        import numpy as np
+        a=Box(0,(.5,.5,.2,.2),.8)
+        truth={'a':[a], 'b':[a]}
+        cases={n:{'a':[a],'b':[a]} for n in ('F1',*e.VARIANTS)}
+        keys=('mAP50-95','mAP50','AP75','AP90','macro9','soft_recall')
+        calls=iter(range(10**6))
+        def scores(*_):
+            call=next(calls); draw, slot = divmod(call, 4)  # per draw: F1, replace-r0-w1, add-w1, add-w0.5
+            value={0:0., 1:.2, 2:-.2, 3:.2 if draw % 2 == 0 else -.2}[slot]
+            return {k:(np.float32(value) if k=='AP90' else np.float64(value)) for k in keys}
+        with patch.object(e,'metrics',side_effect=scores):
+            result=e.bootstrap(truth,cases,{'a':'g1','b':'g2'},4)
+        expected={'replace-r0-w1':1.,'add-w1':0.,'add-w0.5':.5}
+        for n,fraction in expected.items():
+            for k in keys:
+                got=result['variants'][n][k]['positive_fraction']
+                self.assertIs(type(got),float)
+                self.assertEqual(got,fraction)
+        json.dumps(result,allow_nan=False)
+
     def test_same_class_subset_uses_intersection_for_both_sides(self):
         a=Box(0,(.5,.5,.2,.2),.8); b=Box(1,a.xywh,.7)
         truth={'n':[a], 's':[a,b]}; cases={'F1':truth,**{n:truth for n in e.VARIANTS}}

@@ -120,6 +120,24 @@ def restore_e2e_progress(criterion, progress, next_epoch):
     criterion.updates, criterion.o2m, criterion.o2o = progress["updates"], progress["o2m"], progress["o2o"]
 
 
+def attach_e2e_criterion(model, saved_progress, next_epoch):
+    """Create the E2ELoss once, at the end of Trainer._setup_train.
+
+    Ultralytics only creates ``model.criterion`` lazily inside the first ``model.loss()`` call, which is after
+    ``_setup_train``; before that the attribute does not exist. The EMA copy is made inside ``_setup_train`` and
+    must not carry a criterion, so a pre-existing one is a lifecycle violation rather than something to reuse.
+    """
+    if hasattr(model, "criterion"):
+        raise RuntimeError("Model already has a criterion before R8 initialization")
+    criterion = model.init_criterion()
+    if saved_progress is not None:
+        restore_e2e_progress(criterion, saved_progress, next_epoch)
+    if criterion.updates != next_epoch:
+        raise RuntimeError("E2ELoss progressive state does not match the next training epoch")
+    model.criterion = criterion
+    return criterion
+
+
 def validate_resume_state(ckpt, completed, torch):
     ema_tensors = [t for t in ckpt["ema"].state_dict().values() if isinstance(t, torch.Tensor)]
     optimizer_state = ckpt["optimizer"].get("state", {})
@@ -168,18 +186,13 @@ def fit(args, run):
             lrs = [g["lr"] for g in self.optimizer.param_groups]
             if not self.scaler.is_enabled() or self.batch_size != 4 or self.epochs != 150 or self.args.time is not None:
                 raise RuntimeError("AMP, batch, schedule mismatch")
-            criterion = self.model.criterion
-            if criterion is None:
-                self.model.criterion = criterion = self.model.init_criterion()
             if saved:
                 if (self.start_epoch != saved["completed_epochs"] or self.scheduler.last_epoch != self.start_epoch-1
                     or self.ema.updates != saved["updates"] or lrs != saved["lrs"] or not self.optimizer.state):
                     raise RuntimeError("Resume did not restore optimizer, scheduler, EMA, or start epoch")
-                restore_e2e_progress(criterion, saved["e2e_progress"], self.start_epoch)
                 self.optimizer_updates = saved["optimizer_updates"]
                 self.add_callback("on_train_start", lambda t: setattr(t, "train_time_start", t.train_time_start-saved["elapsed_seconds"]))
-            if criterion.updates != self.start_epoch:
-                raise RuntimeError("E2ELoss progressive state does not match the next training epoch")
+            attach_e2e_criterion(self.model, saved["e2e_progress"] if saved else None, self.start_epoch)
             self.optimizer.register_step_post_hook(lambda *_: setattr(self, "optimizer_updates", self.optimizer_updates+1))
         def save_metrics(self, metrics):
             super().save_metrics({**metrics, "r8/optimizer_updates": self.optimizer_updates,
