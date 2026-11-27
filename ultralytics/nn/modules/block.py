@@ -113,6 +113,40 @@ class ThreeModalFusion(nn.Module):
 
 
 
+class RGBIRFusion(nn.Module):
+    """Keep the pretrained RGB stem intact and add infrared as a zero-initialised residual from its own branch.
+
+    Input is the 6-channel image written by the loader: visible BGR (0-2) then infrared BGR (3-5). The infrared branch has
+    its own stem; its output enters through a 1x1 projection whose weights start at zero, so at initialisation the module
+    equals the RGB stem. With gate=True the residual is multiplied by a local, input-dependent gate computed from the RGB
+    and infrared features (per location and channel); the gate starts at a constant sigmoid(2) so M2 begins as M1 does.
+    """
+
+    def __init__(self, c1, c2, k=3, s=2, gate=False):
+        super().__init__()
+        if c1 != 6:
+            raise ValueError(f"RGBIRFusion expects 6 input channels, but the model was configured with {c1}.")
+        self.conv_rgb = Conv(3, c2, k, s)
+        self.conv_ir = nn.Sequential(Conv(3, c2, k, s), Conv(c2, c2, 3, 1))
+        self.proj = nn.Conv2d(c2, c2, 1, bias=False)
+        nn.init.zeros_(self.proj.weight)
+        self.gate = None
+        if gate:
+            self.gate = nn.Conv2d(2 * c2, c2, 3, padding=1)
+            nn.init.zeros_(self.gate.weight)
+            nn.init.constant_(self.gate.bias, 2.0)
+
+    def forward(self, x):
+        if x.shape[1] != 6:
+            raise ValueError(f"RGBIRFusion expects 6 input channels, but received {x.shape[1]}.")
+        f_rgb = self.conv_rgb(x[:, 0:3])
+        f_ir = self.conv_ir(x[:, 3:6])
+        residual = self.proj(f_ir)
+        if self.gate is not None:
+            residual = residual * torch.sigmoid(self.gate(torch.cat((f_rgb, f_ir), dim=1)))
+        return f_rgb + residual
+
+
 class DFL(nn.Module):
     """Integral module of Distribution Focal Loss (DFL).
 

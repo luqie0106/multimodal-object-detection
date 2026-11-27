@@ -112,12 +112,38 @@ def inflate_first_conv(model, channels=7):
     model.yaml["ch"] = model.yaml["channels"] = channels
 
 
+def build_ir_fusion_stem(model, gate):
+    """Swap the pretrained 3-channel RGB stem for RGBIRFusion that reproduces it exactly at initialisation.
+
+    The RGB branch keeps the pretrained stem weights (visible is stored BGR, hence the channel flip, as in
+    inflate_first_conv); the infrared branch and the optional gate start as a zero residual.
+    """
+    from ultralytics.nn.modules.block import RGBIRFusion
+    import torch
+
+    stem = model.model[0]
+    if stem.conv.in_channels != 3:
+        raise ValueError(f"Expected a 3-channel stem, found {stem.conv.in_channels} channels")
+    fusion = RGBIRFusion(6, stem.conv.out_channels, stem.conv.kernel_size[0], stem.conv.stride[0], gate=gate)
+    with torch.no_grad():
+        fusion.conv_rgb.conv.weight.copy_(stem.conv.weight[:, [2, 1, 0]])
+    fusion.conv_rgb.bn.load_state_dict(stem.bn.state_dict())
+    fusion.i, fusion.f, fusion.type, fusion.np = stem.i, stem.f, "RGBIRFusion", sum(p.numel() for p in fusion.parameters())
+    model.model[0] = fusion
+    yaml = deepcopy(model.yaml)
+    args = list(yaml["backbone"][0][3])
+    yaml["backbone"][0] = [-1, 1, "RGBIRFusion", [*args, True] if gate else args]
+    yaml["ch"] = yaml["channels"] = 6
+    model.yaml = yaml
+
+
 def check_transfer(model, nc):
     """Require every weight except the class-specific output convolutions to load into the target model."""
     from ultralytics.nn.tasks import DetectionModel
     from ultralytics.utils.torch_utils import intersect_dicts
 
-    target = DetectionModel(deepcopy(model.yaml), nc=nc, ch=model.model[0].conv.in_channels, verbose=False)
+    target = DetectionModel(deepcopy(model.yaml), nc=nc, ch=model.yaml.get("channels") or model.model[0].conv.in_channels,
+                            verbose=False)
     state = target.state_dict()
     matched = intersect_dicts(model.state_dict(), state)
     output = re.compile(rf"model\.{len(target.model) - 1}\.cv3\.\d\.2\.(weight|bias)")  # the 80 -> 12 class convs
@@ -218,6 +244,9 @@ def main():
     parser.add_argument("--batch", type=int, default=4)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--workers", type=int, default=WORKERS, help="Dataloader workers (default keeps the Windows-safe 2)")
+    parser.add_argument("--ir-fusion", choices=("none", "branch", "gate"), default="none",
+                        help="rgbir only: separate infrared stem as a zero-initialised residual on the RGB stem "
+                             "(branch), optionally with a local input-dependent gate (gate); none keeps the early-fusion stem")
     parser.add_argument("--fixed-adamw", action="store_true", help="Use the actual BT1 auto-optimizer settings explicitly")
     parser.add_argument("--max-fit-hours", type=float, help="Fail at an epoch boundary if this wall-time budget is exceeded")
     parser.add_argument("--deadline-utc", type=int, help="GPU deadline as Unix seconds")
@@ -233,6 +262,8 @@ def main():
     args = parser.parse_args()
     if args.full and args.train_list:
         parser.error("--full and --train-list are mutually exclusive")
+    if args.ir_fusion != "none" and args.modality != "rgbir":
+        parser.error("--ir-fusion requires --modality rgbir")
     if args.val_list and (args.train_list is None or args.resume or args.full):
         parser.error("--val-list requires --train-list and a fresh, non-full run")
     smoke_epochs = 1 if args.smoke_first_epoch else args.smoke_fit_epochs
@@ -283,7 +314,9 @@ def main():
         if any((run_dir / name).exists() for name in ("args.yaml", "results.csv", "weights", "data")):
             raise FileExistsError(f"Training output already exists: {run_dir}")
         yolo = YOLO(str(args.weights))
-        if args.modality != "rgb":
+        if args.ir_fusion != "none":
+            build_ir_fusion_stem(yolo.model, gate=args.ir_fusion == "gate")
+        elif args.modality != "rgb":
             inflate_first_conv(yolo.model, INPUT_CHANNELS[args.modality])
         check_transfer(yolo.model, len(CLASSES))
         data_file = prepare_data(
