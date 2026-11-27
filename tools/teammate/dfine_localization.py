@@ -260,6 +260,23 @@ def main():
                      for n, s in scores.items() if "fused" in n])
     result["scores"] = scores
 
+    # (1b) do the single-model high-IoU numbers survive de-duplication? (Top-100 of raw candidates lets several near-identical
+    # boxes of one object each try a threshold; class-aware NMS .70 first removes that extra chance.)
+    dedup_src = {"RT-DETR-1400": read_cache(args.rt), "YOLO11s RGB E1": read_cache(args.yolo)}
+    for label, v in variants.items():
+        dedup_src[f"D-FINE {label}"] = v["raw"]
+    dedup = {n: {s: nms([b for b in rows[s] if b.confidence > CUT]) for s in stems} for n, rows in dedup_src.items()}
+    dscores = {n: score(p, truth_boxes) for n, p in dedup.items()}
+    report += ["", "单模型原始候选 vs 去重后（类感知 NMS 0.70，再取 Top-100），AP（%）：", ""]
+    rows = []
+    for n, sc in dscores.items():
+        raw_sc = scores[n + " (alone)"]
+        rows.append([n, "原始"] + [f"{100 * raw_sc['mAP']:.2f}"] + [f"{100 * raw_sc['by_iou'][k]:.2f}" for k in SIX])
+        rows.append([n, "去重后"] + [f"{100 * sc['mAP']:.2f}"] + [f"{100 * sc['by_iou'][k]:.2f}" for k in SIX])
+        rows.append([n, "变化"] + [f"{100 * (sc['mAP'] - raw_sc['mAP']):+.2f}"] + [f"{100 * (sc['by_iou'][k] - raw_sc['by_iou'][k]):+.2f}" for k in SIX])
+    report += table(["模型", "候选", "mAP50–95"] + [f"AP{int(float(k) * 100)}" for k in SIX], rows)
+    result["dedup_scores"] = dscores
+
     # (2) per-GT IoU of reported detections, (3) paired comparison, (4) unique coverage
     top = {n: {s: arr(p[s]) for s in stems} for n, p in sets.items()}
     cand = {n: {s: arr([b for b in rows[s] if b.confidence > CUT]) for s in stems} for n, rows in raw.items()}
@@ -340,12 +357,12 @@ def main():
 
     # (6) refinement + oracle
     report += ["", "## 6. 解耦：基线框保留置信度，坐标向来源模型的同类最高分框靠拢（IoU≥0.5），及 Oracle 上限", "",
-               "来源框先做类感知 NMS 0.70。λ 是坐标混合权重（0.5 = 平均，1.0 = 完全换成来源框）。Oracle 用真值挑选，是上限，不是可部署结果。", ""]
+               "来源框先做类感知 NMS 0.70。λ 是坐标混合权重（0.125、0.25、0.5、1.0 四个事先固定的点，不是搜索；1.0 = 完全换成来源框）。Oracle 用真值挑选，是上限，不是可部署结果。", ""]
     sources = {n: {s: arr(nms(rows[s])) for s in stems} for n, rows in raw.items()}
     sources["三来源并集"] = {s: tuple(np.concatenate([sources[n][s][i] for n in raw]) for i in range(3)) for s in stems}
     rows, result["refine"] = [], {}
     for n, src in sources.items():
-        for lam in (0.5, 1.0):
+        for lam in (0.125, 0.25, 0.5, 1.0):
             if n == "三来源并集":
                 continue
             sc = score(refine(base, src, lam), truth_boxes)
