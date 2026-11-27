@@ -38,7 +38,7 @@ def collect(checkpoint, images, imgsz, device, *, predictor=None, stop_file=None
     model = YOLO(str(checkpoint))
     if model.names != dict(enumerate(CLASSES)):
         raise ValueError(f"Checkpoint classes differ from the contest classes: {checkpoint}")
-    seven = model.model.yaml.get("channels") == 7
+    seven = model.model.yaml.get("channels", 3) > 3  # any paired-image model (6-channel RGB+IR, 7-channel RGBDT)
     predictions = {}
     for index, image in enumerate(images, 1):
         if stop_file is not None and stop_file.is_file():
