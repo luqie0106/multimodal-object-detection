@@ -93,7 +93,7 @@ def main():
     for item in [*args.new, *args.control]:
         name, _, flag = item.partition(":")
         sidecar, rows = load_candidates(name, args.candidates, images, image_hash)
-        extras[name] = (sidecar, {s: nms(r, RT_NMS_IOU) for s, r in rows.items()} if flag == "nms" else rows)
+        extras[item] = (sidecar, {s: nms(r, RT_NMS_IOU) for s, r in rows.items()} if flag == "nms" else rows)  # keyed by item: X and X:nms are different inputs
         used.append((item, name))
     truth, dimensions = read_truth(images)
     args.output.mkdir(parents=True, exist_ok=False)
@@ -107,7 +107,7 @@ def main():
         raise ValueError(f"F1+RT4 replay {100 * got:.6f}% differs from the recorded {100 * EXPECTED:.6f}%; stopped")
     print(f"strong-baseline replay reproduces {100 * EXPECTED:.6f}% (|diff| {abs(got - EXPECTED):.2e})", flush=True)
     for item, name in used:
-        sidecar, rows = extras[name]
+        sidecar, rows = extras[item]
         case = f"F1+RT4+{name}" + ("(nms)" if item.endswith(":nms") else "")
         records[case] = evaluate(case, truth, dimensions, (*base_channels, "NEW"), [*base_weights, NEW_WEIGHT],
                                  {**members, "NEW": rows}, args.output, rows)
@@ -118,7 +118,7 @@ def main():
         "protocol": "route2-strong-baseline-v1", "expected_baseline": EXPECTED, "rt_cache_sha256": RT_SHA,
         "rt_nms_iou": RT_NMS_IOU, "rt_weight": RT_WEIGHT, "new_member_weight": NEW_WEIGHT, "holdout_sha256": HOLDOUT_HASH,
         "channels": list(base_channels), "weights": base_weights, "cases": records,
-        "candidate_records": {name: extras[name][0] for _, name in used},
+        "candidate_records": {item: extras[item][0] for item, _ in used},
         "versions": {pkg: version(pkg) for pkg in ("numpy", "numba", "ensemble_boxes")},
         "git_commit": check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "interpretation": "Historical600 exploratory; F1 members and the RT weight were selected on this holdout",
