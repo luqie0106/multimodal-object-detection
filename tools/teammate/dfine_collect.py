@@ -39,12 +39,21 @@ def main():
     sys.path.insert(0, str(DFINE_ROOT))
     from src.core import YAMLConfig  # noqa: E402
 
-    cfg = YAMLConfig(str(args.config), resume=str(args.checkpoint))
+    cfg = YAMLConfig(str(args.config), resume=str(args.checkpoint), eval_spatial_size=[args.size, args.size])
     if "HGNetv2" in cfg.yaml_cfg:
         cfg.yaml_cfg["HGNetv2"]["pretrained"] = False
     checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
     state = checkpoint["ema"]["module"] if "ema" in checkpoint else checkpoint["model"]
-    cfg.model.load_state_dict(state)
+    # decoder.anchors / decoder.valid_mask are buffers generated from eval_spatial_size at construction, not learned weights;
+    # when the export size differs from 640 keep the regenerated ones and demand an exact match for everything else.
+    derived = {"decoder.anchors", "decoder.valid_mask"}
+    current = cfg.model.state_dict()
+    mismatched = {k for k, v in state.items() if k in current and current[k].shape != v.shape}
+    if mismatched - derived:
+        raise ValueError(f"Checkpoint shapes differ beyond the size-derived buffers: {sorted(mismatched - derived)[:5]}")
+    missing, unexpected = cfg.model.load_state_dict({k: v for k, v in state.items() if k not in mismatched}, strict=False)
+    if unexpected or set(missing) - derived:
+        raise ValueError(f"State dict mismatch: missing={missing[:5]} unexpected={unexpected[:5]}")
 
     class Deploy(torch.nn.Module):
         def __init__(self):

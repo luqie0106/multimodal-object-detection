@@ -72,6 +72,7 @@ def main():
     parser.add_argument("--new", action="append", default=[], metavar="NAME[:nms]",
                         help="Route 2 candidate cache to add as one extra view; ':nms' applies class-aware NMS .70 first")
     parser.add_argument("--control", action="append", default=[], metavar="NAME", help="Plain YOLO control added the same way")
+    parser.add_argument("--new-weight", type=float, default=NEW_WEIGHT, help="WBF weight of the added view (default 1, pre-registered)")
     parser.add_argument("--dataset", type=Path, default=Path("datasets/Train2000"))
     args = parser.parse_args()
     missing = missing_files()
@@ -108,15 +109,15 @@ def main():
     print(f"strong-baseline replay reproduces {100 * EXPECTED:.6f}% (|diff| {abs(got - EXPECTED):.2e})", flush=True)
     for item, name in used:
         sidecar, rows = extras[item]
-        case = f"F1+RT4+{name}" + ("(nms)" if item.endswith(":nms") else "")
-        records[case] = evaluate(case, truth, dimensions, (*base_channels, "NEW"), [*base_weights, NEW_WEIGHT],
+        case = f"F1+RT4+{name}" + ("(nms)" if item.endswith(":nms") else "") + ("" if args.new_weight == NEW_WEIGHT else f"[w{args.new_weight:g}]")
+        records[case] = evaluate(case, truth, dimensions, (*base_channels, "NEW"), [*base_weights, args.new_weight],
                                  {**members, "NEW": rows}, args.output, rows)
     for name in records:
         if name not in ("F1", "F1+RT4"):
             records[name]["delta_vs_strong_baseline"] = deltas(records[name], records["F1+RT4"])
     write_json(args.output / "comparison.json", {
         "protocol": "route2-strong-baseline-v1", "expected_baseline": EXPECTED, "rt_cache_sha256": RT_SHA,
-        "rt_nms_iou": RT_NMS_IOU, "rt_weight": RT_WEIGHT, "new_member_weight": NEW_WEIGHT, "holdout_sha256": HOLDOUT_HASH,
+        "rt_nms_iou": RT_NMS_IOU, "rt_weight": RT_WEIGHT, "new_member_weight": args.new_weight, "holdout_sha256": HOLDOUT_HASH,
         "channels": list(base_channels), "weights": base_weights, "cases": records,
         "candidate_records": {item: extras[item][0] for item, _ in used},
         "versions": {pkg: version(pkg) for pkg in ("numpy", "numba", "ensemble_boxes")},
