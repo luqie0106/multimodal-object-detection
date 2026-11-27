@@ -35,6 +35,7 @@ HISTORY_FILES = (  # relative to runs/val; the exact historical inputs the froze
         "r1_tiles_2x2.json.gz", "r1_tiles_2x2.tiles.json.gz", "b2long_1280.json", "b2long_1280.json.gz")),
 )
 FOCUS = ("boat", "animal", "ball", "tricycle")
+ADD = "ADD"  # case slot meaning "append as an extra member" instead of replacing a frozen one
 
 
 def missing_files(root=Path("runs/val")):
@@ -170,6 +171,8 @@ def run(mode, candidates, dataset, output, cases=CASES):
     members, provenance = historical_inputs(images, channels, report)
     new = {name: load_route2(run_name, candidates, images, image_hash) for name, _, run_name in cases}
     for name, slot, _ in cases:
+        if slot == ADD:
+            continue
         channel = recipe["channels"][slot]
         if (channel.imgsz, channel.flip, channel.grid) != (1024, False, 0):
             raise ValueError(f"Slot {slot} is not a plain 1024 member")
@@ -192,7 +195,10 @@ def run(mode, candidates, dataset, output, cases=CASES):
     replacements = {}
     for name, slot, run_name in cases:
         swapped = {**members, slot: new[name][1]}
-        records[name] = evaluate(name, truth, dimensions, channels, weights, swapped, output, new[name][1])
+        if slot == ADD:  # 13th member appended after the 12 frozen ones, weight 1, nothing else changed
+            records[name] = evaluate(name, truth, dimensions, (*channels, ADD), [*weights, 1], swapped, output, new[name][1])
+        else:
+            records[name] = evaluate(name, truth, dimensions, channels, weights, swapped, output, new[name][1])
         replacements[name] = slot
     for name in replacements:
         records[name]["delta_vs_F1"] = deltas(records[name], records["F1"])
