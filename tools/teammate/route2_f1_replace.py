@@ -42,11 +42,11 @@ def missing_files(root=Path("runs/val")):
     return [name for name in HISTORY_FILES if not (root / name).is_file()]
 
 
-def load_route2(name, root, images, image_hash):
+def load_route2(name, root, images, image_hash, imgsz=1024):
     sidecar = read_json(root / f"{name}.json")
     path = root / f"{name}.json.gz"
     if (sidecar.get("status") != "complete" or sidecar["holdout_sha256"] != HOLDOUT_HASH
-            or sidecar["image_list_sha256"] != image_hash or sidecar["imgsz"] != 1024
+            or sidecar["image_list_sha256"] != image_hash or (imgsz is not None and sidecar["imgsz"] != imgsz)
             or digest(path) != sidecar["candidate_sha256"]):
         raise ValueError(f"Route 2 candidate cache does not match the frozen holdout run: {path}")
     rows = unpack(read_gzip(path))
@@ -169,7 +169,8 @@ def run(mode, candidates, dataset, output, cases=CASES):
     images, image_hash = inputs("holdout", dataset)
     recipe, channels, weights, report = frozen_state()
     members, provenance = historical_inputs(images, channels, report)
-    new = {name: load_route2(run_name, candidates, images, image_hash) for name, _, run_name in cases}
+    new = {name: load_route2(run_name, candidates, images, image_hash, None if slot == ADD else 1024)
+           for name, slot, run_name in cases}
     for name, slot, _ in cases:
         if slot == ADD:
             continue

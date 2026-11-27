@@ -9,6 +9,7 @@ top-300 queries by sigmoid score. Boxes are clipped to the image and written as 
 import argparse
 import sys
 from pathlib import Path
+from subprocess import check_output
 from time import perf_counter
 
 import torch
@@ -97,7 +98,7 @@ def main():
         "candidates_total": sum(counts), "candidates_mean_per_image": sum(counts) / len(counts),
         "candidates_max_per_image": max(counts), "inference_seconds": seconds,
         "peak_reserved_bytes": torch.cuda.max_memory_reserved() if args.device.startswith("cuda") else None,
-        "num_top_queries": 300, "train_holdout_disjoint": {"train_images": 1400, "holdout_images": 600, "overlap": 0,
+        "git_commit": check_output(["git", "rev-parse", "HEAD"], text=True).strip(), "num_top_queries": 300, "train_holdout_disjoint": {"train_images": 1400, "holdout_images": 600, "overlap": 0,
                                                            "source": "COCO JSON from the fixed .e02-split lists"},
     })
     print(f"{args.name}: {len(images)} images, {sum(counts)} candidates, {seconds:.1f}s", flush=True)
