@@ -1,0 +1,78 @@
+__include__: [
+  '../../dataset/custom_detection.yml',
+  '../../runtime.yml',
+  '../include/dataloader.yml',
+  '../include/optimizer.yml',
+  '../include/dfine_hgnetv2.yml',
+]
+
+# Route 2 original D-FINE-S, fixed 1400/600 split, COCO-pretrained (dfine_s_coco.pth) fine-tune.
+output_dir: ./output/route2_dfine_s
+
+num_classes: 12
+remap_mscoco_category: False
+
+train_dataloader:
+  dataset:
+    img_folder: /root/autodl-tmp/mmd/datasets/Train2000/visible
+    ann_file: /root/autodl-tmp/dfine_work/coco/train.json
+  num_workers: 4
+  total_batch_size: 8
+
+val_dataloader:
+  dataset:
+    img_folder: /root/autodl-tmp/mmd/datasets/Train2000/visible
+    ann_file: /root/autodl-tmp/dfine_work/coco/val.json
+  num_workers: 4
+  total_batch_size: 8
+
+DFINE:
+  backbone: HGNetv2
+
+HGNetv2:
+  pretrained: False  # the full COCO checkpoint (-t dfine_s_coco.pth) already holds the backbone; avoids a GitHub download
+  name: 'B0'
+  return_idx: [1, 2, 3]
+  freeze_at: -1
+  freeze_norm: False
+  use_lab: True
+
+DFINETransformer:
+  num_layers: 3
+  eval_idx: -1
+
+HybridEncoder:
+  in_channels: [256, 512, 1024]
+  hidden_dim: 256
+  depth_mult: 0.34
+  expansion: 0.5
+
+# Fine-tuning from the COCO checkpoint: COCO-S learning rates (not the from-scratch custom ones), short schedule.
+optimizer:
+  type: AdamW
+  params:
+    -
+      params: '^(?=.*backbone)(?!.*norm|bn).*$'
+      lr: 0.0001
+    -
+      params: '^(?=.*backbone)(?=.*norm|bn).*$'
+      lr: 0.0001
+      weight_decay: 0.
+    -
+      params: '^(?=.*(?:encoder|decoder))(?=.*(?:norm|bn|bias)).*$'
+      weight_decay: 0.
+
+  lr: 0.0002
+  betas: [0.9, 0.999]
+  weight_decay: 0.0001
+
+epochs: 60
+train_dataloader:
+  dataset:
+    transforms:
+      policy:
+        epoch: 50
+  collate_fn:
+    stop_epoch: 50
+    ema_restart_decay: 0.9999
+    base_size_repeat: 20
