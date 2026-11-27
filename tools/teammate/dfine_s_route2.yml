@@ -12,19 +12,27 @@ output_dir: ./output/route2_dfine_s
 num_classes: 12
 remap_mscoco_category: False
 
+# NOTE: each top-level key may appear only once; a repeated key silently replaces the earlier block.
 train_dataloader:
   dataset:
     img_folder: /root/autodl-tmp/mmd/datasets/Train2000/visible
     ann_file: /root/autodl-tmp/dfine_work/coco/train.json
+    transforms:
+      policy:
+        epoch: 48
   num_workers: 4
-  total_batch_size: 8
+  total_batch_size: 16
+  collate_fn:
+    stop_epoch: 48
+    ema_restart_decay: 0.998
+    base_size_repeat: 20
 
 val_dataloader:
   dataset:
     img_folder: /root/autodl-tmp/mmd/datasets/Train2000/visible
     ann_file: /root/autodl-tmp/dfine_work/coco/val.json
   num_workers: 4
-  total_batch_size: 8
+  total_batch_size: 16
 
 DFINE:
   backbone: HGNetv2
@@ -47,32 +55,32 @@ HybridEncoder:
   depth_mult: 0.34
   expansion: 0.5
 
-# Fine-tuning from the COCO checkpoint: COCO-S learning rates (not the from-scratch custom ones), short schedule.
+# Fine-tuning from the COCO checkpoint. Official COCO-S: total batch 32, lr 0.0002 / backbone 0.0001. Ours is batch 16, so lr is
+# halved by the README's linear-scaling rule. EMA/warmup are NOT the COCO values: 0.9999 averages over ~10000 updates but this run
+# has only 87 it/epoch x 60 = 5220 updates (59% of the EMA would still be the initial weights). Window ~500 updates instead.
 optimizer:
   type: AdamW
   params:
     -
       params: '^(?=.*backbone)(?!.*norm|bn).*$'
-      lr: 0.0001
+      lr: 0.00005
     -
       params: '^(?=.*backbone)(?=.*norm|bn).*$'
-      lr: 0.0001
+      lr: 0.00005
       weight_decay: 0.
     -
       params: '^(?=.*(?:encoder|decoder))(?=.*(?:norm|bn|bias)).*$'
       weight_decay: 0.
 
-  lr: 0.0002
+  lr: 0.0001
   betas: [0.9, 0.999]
   weight_decay: 0.0001
 
 epochs: 60
-train_dataloader:
-  dataset:
-    transforms:
-      policy:
-        epoch: 50
-  collate_fn:
-    stop_epoch: 50
-    ema_restart_decay: 0.9999
-    base_size_repeat: 20
+
+ema:
+  decay: 0.998
+  warmups: 200
+
+lr_warmup_scheduler:
+  warmup_duration: 200
