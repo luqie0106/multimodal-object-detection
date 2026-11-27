@@ -99,6 +99,7 @@ def main():
     parser.add_argument("--base-zip", type=Path, required=True)
     parser.add_argument("--system", action="append", default=[], metavar="LABEL=ZIP")
     parser.add_argument("--refine", action="append", default=[], metavar="LABEL=CACHE:LAMBDA")
+    parser.add_argument("--stems-file", type=Path, help="Restrict the evaluation to the listed image stems (a stratum)")
     parser.add_argument("--draws", type=int, default=1000)
     parser.add_argument("--seed", type=int, default=20261128)
     parser.add_argument("--out", type=Path, required=True)
@@ -106,12 +107,15 @@ def main():
     args = parser.parse_args()
     images = validation_images(args.val_list, args.dataset)
     stems = [p.stem for p in images]
+    if args.stems_file:
+        stems = [s for s in stems if s in set(args.stems_file.read_text().split())]
+    keep = set(stems)
     truth = {s: read_labels(args.dataset / "labels" / f"{s}.txt")[0] for s in stems}
-    base = loc.read_zip(args.base_zip)
+    base = {s: v for s, v in loc.read_zip(args.base_zip).items() if s in keep}
     systems = {"baseline": base}
     for item in args.system:
         label, path = item.split("=", 1)
-        systems[label] = loc.read_zip(Path(path))
+        systems[label] = {s: v for s, v in loc.read_zip(Path(path)).items() if s in keep}
     for item in args.refine:
         label, rest = item.split("=", 1)
         cache, lam = rest.rsplit(":", 1)
