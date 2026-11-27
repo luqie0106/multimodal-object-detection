@@ -1,0 +1,122 @@
+{
+  "schema": "mmd-r11-rf-admission-v1",
+  "status": "conditional_admission_specification_only",
+  "date": "2026-11-27",
+  "baseline": {
+    "competition_score_percent": 52.9,
+    "version": "v05",
+    "next_run": "nextRTfull",
+    "next_run_unchanged": true
+  },
+  "experiment": {
+    "family": "RF-DETR",
+    "task": "RGB object detection",
+    "distinct_hypothesis": "DINOv2-backed set prediction may add differently ranked boxes and distinct high-IoU matches versus current YOLO and RT-DETR candidates.",
+    "d_fine_dependency": "none; may run after D-FINE regardless of its result",
+    "priority": "after nextRTfull and a separately scheduled manual selection; does not delay or replace nextRTfull",
+    "first_model_class": "RFDETRSmall",
+    "medium_policy": "RFDETRMedium is larger than Small; consider only as an optional capacity upgrade if measured headroom exists, never as an OOM fallback; no size sweep",
+    "package": "rfdetr==1.12.1",
+    "checkpoint": "rf-detr-small.pth",
+    "checkpoint_lineage": "official COCO-pretrained Small checkpoint, fetched by RF-DETR; verify SHA256 and license/source at run time",
+    "license": "Apache-2.0 package and Small/Medium detection model",
+    "python_minimum": "3.10",
+    "torch_requirement": ">=2.2.0",
+    "torchvision_requirement": ">=0.17.0",
+    "target_environment": {
+      "platform": "Windows",
+      "torch": "2.7.1+cu128",
+      "torchvision": "0.22.1+cu128",
+      "compatibility_status": "metadata/wheel compatible; exact target runtime unverified",
+      "isolation": "new RF-specific venv and RF_HOME cache; fusion environment untouched"
+    }
+  },
+  "data": {
+    "format": "COCO detection JSON",
+    "modalities": ["RGB"],
+    "classes": 12,
+    "class_mapping": "explicit ordered project-name to contiguous class_id 0..11 mapping; validate COCO category_id translation",
+    "fit_images": 1400,
+    "validation": "deterministic held-out subset carved only from the 1400 fit-eligible images; record IDs and seed",
+    "h600_images": 600,
+    "h600_policy": "excluded from fit/checkpoint selection; one frozen-candidate diagnostic only"
+  },
+  "recipe": {
+    "resolution": 640,
+    "resolution_divisor": 32,
+    "resolution_rule": "resolution divisible by patch_size*num_windows; 640 is valid for current standard detection models",
+    "default_model_resolution": {
+      "RFDETRSmall": 512,
+      "RFDETRMedium": 576
+    },
+    "physical_batch_size": 1,
+    "grad_accum_steps": 16,
+    "nominal_effective_batch_size": 16,
+    "amp_dtype": "fp16",
+    "gradient_checkpointing": false,
+    "smoke_stop_after_epoch": 1,
+    "smoke_resume_to_epoch": 2,
+    "candidate_total_epochs": 24,
+    "schedule_horizon_from_start": 24,
+    "epoch_stop_callback": "implementation and official RF-DETR hook compatibility pending; do not start training until verified; required sequence: stop after epoch 1, resume and stop after epoch 2, inspect, then resume to 24",
+    "resume_checkpoint": "last.ckpt",
+    "resume_semantics": "full checkpoint restores model, optimizer, scheduler, and epoch; stop after epoch 1, resume to epoch 2 with unchanged 24-epoch schedule, review, then resume same run to epoch 24; callback hook pending",
+    "selection": "best checkpoint on deterministic internal validation only; freeze before H600 diagnostic",
+    "fp32_checkpoint_audit": "before scoring/export, inspect checkpoint state dict and require all floating-point model tensors to be FP32; do not assume AMP retained FP32 tensors",
+    "memory_policy": "measure peak allocated/reserved VRAM on actual GPU; no capacity guarantee or assumed headroom; stop if unsafe/unknown"
+  },
+  "api": {
+    "model_constructor": "RFDETRSmall(resolution=640)",
+    "train_method": "RFDETRSmall(resolution=640); model.train(..., epochs=24, batch_size=1, grad_accum_steps=16, amp_dtype='fp16', run_test=False); do not launch until epoch-boundary stop callback hook is implemented and verified",
+    "resume_method": "resume from <output_dir>/last.ckpt to epoch 2 with epochs=24 and same settings/output_dir; full checkpoint restores optimizer/scheduler/epoch",
+    "inference_method": "model.predict(image_rgb, threshold=0.0, include_source_image=False)",
+    "prediction_result": "Supervision Detections: xyxy, confidence, class_id; fine-tuned class names in data['class_name']",
+    "verify": [
+      "torch.cuda.is_available() and CUDA build 12.8",
+      "COCO backbone/shared tensors load as expected and custom 12-class head mapping is verified",
+      "1-image RGB forward and forward/backward",
+      "resume log and checkpoint confirm epoch/optimizer/scheduler continuation",
+      "all floating-point model tensors in frozen checkpoint are FP32",
+      "finite outputs; valid class mapping; original-image xyxy bounds; reversible xyxy-to-xywh conversion"
+    ]
+  },
+  "candidate_cache_contract": {
+    "records": ["image_id_or_name", "original_width", "original_height", "class_id", "x_center", "y_center", "width", "height", "confidence"],
+    "box_format": "normalized xywh in [0,1], using original image width/height; convert pixel xyxy to pixel xywh then normalize once",
+    "score": "raw model confidence; no adapter thresholding or recalibration",
+    "max_rows_per_image": 300,
+    "class_ids": "contiguous 0..11 in frozen project class order",
+    "metadata": ["model class", "package version", "checkpoint SHA256", "training config hash", "source image identity"],
+    "postprocess": "preserve returned raw candidates; apply shared project Top-100/fusion rules only in the existing evaluator"
+  },
+  "promotion_gate": {
+    "compare": "same frozen evaluator, data, and candidate/fusion budget; standalone first, then one predeclared fixed-slot blend",
+    "overall_internal_gain_pp_minimum": 0.5,
+    "high_iou": "no material AP90/AP95 regression; inspect unique IoU>=0.90 matches",
+    "stability": "gain not concentrated in one class or scene",
+    "h600": "diagnostic only, not competition-score forecast",
+    "stop": ["callback hook unavailable/unverified", "OOM or unreviewable GPU headroom", "invalid import/API/data/class mapping", "resume state mismatch", "FP32 checkpoint audit failure", "NaN/Inf", "no distinct candidate coverage or promotion-gate failure"],
+    "predicted_vram_runtime_or_gain": "none"
+  },
+  "official_sources": [
+    "https://github.com/roboflow/rf-detr",
+    "https://pypi.org/project/rfdetr/",
+    "https://rfdetr.roboflow.com/latest/learn/pretrained/",
+    "https://rfdetr.roboflow.com/latest/learn/run/detection/",
+    "https://rfdetr.roboflow.com/latest/learn/train/",
+    "https://rfdetr.roboflow.com/latest/learn/train/training-parameters/",
+    "https://rfdetr.roboflow.com/latest/learn/train/advanced/",
+    "https://rfdetr.roboflow.com/latest/faq/",
+    "https://pytorch.org/get-started/previous-versions/"
+  ],
+  "installation_commands": {
+    "status": "manual_only_not_executed",
+    "powershell": [
+      "py -3.11 -m venv C:\\Users\\96451\\venvs\\mmd-rfdetr-1.12.1",
+      "C:\\Users\\96451\\venvs\\mmd-rfdetr-1.12.1\\Scripts\\python.exe -m pip install --upgrade pip",
+      "C:\\Users\\96451\\venvs\\mmd-rfdetr-1.12.1\\Scripts\\python.exe -m pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu128",
+      "C:\\Users\\96451\\venvs\\mmd-rfdetr-1.12.1\\Scripts\\python.exe -m pip install \"rfdetr[train]==1.12.1\"",
+      "C:\\Users\\96451\\venvs\\mmd-rfdetr-1.12.1\\Scripts\\python.exe -m pip check"
+    ]
+  }
+}

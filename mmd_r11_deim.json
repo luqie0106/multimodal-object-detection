@@ -1,0 +1,26 @@
+{
+  "schema": "mmd-r11-deim-v1",
+  "repository": "https://github.com/Intellindust-AI-Lab/DEIM.git",
+  "commit": "09d35d53d39ee3145a1e61e3a989b28b9468d1dd",
+  "epochs": 100,
+  "seed": 0,
+  "workers": 2,
+  "amp": true,
+  "flat_epoch": 50,
+  "no_aug_epoch": 12,
+  "learning_rate_reference_batch": 32,
+  "spatial_multiscale": false,
+  "selection": "last valid checkpoint at epoch 100",
+  "weights": {
+    "L": "https://drive.google.com/uc?id=1PIRf02XkrA2xAD3wEiKE2FaamZgSGTAr",
+    "M": "https://drive.google.com/uc?id=18Lj2a6UN6k_n_UzqnJyiaiLGpDzQQit8",
+    "S": "https://drive.google.com/uc?id=1tB8gVJNrfb6dhFvoHJECKOF5VpkthhfC"
+  },
+  "smoke_profiles": [
+    {"id": "L-1024-b2", "scale": "L", "imgsz": 1024, "batch": 2, "accumulate": 1},
+    {"id": "L-1024-b1-a2", "scale": "L", "imgsz": 1024, "batch": 1, "accumulate": 2},
+    {"id": "M-1024-b2", "scale": "M", "imgsz": 1024, "batch": 2, "accumulate": 1},
+    {"id": "M-1024-b1-a2", "scale": "M", "imgsz": 1024, "batch": 1, "accumulate": 2},
+    {"id": "S-1024-b2", "scale": "S", "imgsz": 1024, "batch": 2, "accumulate": 1}
+  ]
+}

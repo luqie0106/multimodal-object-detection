@@ -1,0 +1,184 @@
+{
+  "schema": "mmd-r9-rt-nms-f1-v1",
+  "version": "r9-f1-rt-query-nms075-v1",
+  "status": "CPU_H600_STABLE_EXPLORATORY; no Test1000 run or online submission",
+  "classes": [
+    "person",
+    "boat",
+    "animal",
+    "seat",
+    "sign",
+    "bicycle",
+    "car",
+    "ball",
+    "light",
+    "garbage can",
+    "uav",
+    "tricycle"
+  ],
+  "f1_configuration": {
+    "path": "mmd_r4b_frozen.json",
+    "sha256": "2fe5f5bfab8d43f7a5cfb6d5f6326aebdb4f5b730c806b62772ea1c5d5d5f3fd",
+    "version": "best",
+    "members": [
+      {
+        "channel": "a1024",
+        "model": "a",
+        "imgsz": 1024,
+        "flip": false,
+        "grid": 0,
+        "wbf_weight": 0.5
+      },
+      {
+        "channel": "b2long_1024",
+        "model": "b2long",
+        "imgsz": 1024,
+        "flip": false,
+        "grid": 0,
+        "wbf_weight": 1
+      },
+      {
+        "channel": "a1152",
+        "model": "a",
+        "imgsz": 1152,
+        "flip": false,
+        "grid": 0,
+        "wbf_weight": 0.5
+      },
+      {
+        "channel": "b1152",
+        "model": "b",
+        "imgsz": 1152,
+        "flip": false,
+        "grid": 0,
+        "wbf_weight": 1
+      },
+      {
+        "channel": "b1024_flip",
+        "model": "b",
+        "imgsz": 1024,
+        "flip": true,
+        "grid": 0,
+        "wbf_weight": 1
+      },
+      {
+        "channel": "a1024_flip",
+        "model": "a",
+        "imgsz": 1024,
+        "flip": true,
+        "grid": 0,
+        "wbf_weight": 0.5
+      },
+      {
+        "channel": "r0_1024",
+        "model": "r0",
+        "imgsz": 1024,
+        "flip": false,
+        "grid": 0,
+        "wbf_weight": 1
+      },
+      {
+        "channel": "r1_1280",
+        "model": "r1",
+        "imgsz": 1280,
+        "flip": false,
+        "grid": 0,
+        "wbf_weight": 2
+      },
+      {
+        "channel": "r1_1280_flip",
+        "model": "r1",
+        "imgsz": 1280,
+        "flip": true,
+        "grid": 0,
+        "wbf_weight": 1
+      },
+      {
+        "channel": "r1_1536",
+        "model": "r1",
+        "imgsz": 1536,
+        "flip": false,
+        "grid": 0,
+        "wbf_weight": 1
+      },
+      {
+        "channel": "r1_tiles_2x2",
+        "model": "r1",
+        "imgsz": 704,
+        "flip": false,
+        "grid": 2,
+        "wbf_weight": 0.5
+      },
+      {
+        "channel": "b2long_1280",
+        "model": "b2long",
+        "imgsz": 1280,
+        "flip": false,
+        "grid": 0,
+        "wbf_weight": 1
+      }
+    ]
+  },
+  "rt_input": {
+    "cache": "runs/val/mmd-r7-rtdetr-jobs/job-20261126-101940/candidate-export/candidates.json.gz",
+    "sha256": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725",
+    "report": "runs/val/mmd-r7-rtdetr-jobs/job-20261126-101940/candidate-export/report.json",
+    "report_sha256": "0c532978cec7a21ce7b80c67806a1eda7fd0367097736009dd320d7242384404",
+    "train_images": 1400,
+    "registered_epochs": 100,
+    "checkpoint_selection": "last.pt",
+    "input_max_queries": 300,
+    "native_nms": false
+  },
+  "rt_prefusion": {
+    "operation": "greedy_class_aware_nms",
+    "iou_threshold": 0.75,
+    "suppress_if": "IoU > threshold",
+    "ordering": "descending raw confidence, stable input order for ties",
+    "pre_fusion_top_k": null,
+    "geometry": "keep original RT boxes",
+    "learned_parameters": false
+  },
+  "fusion": {
+    "method": "existing postproc_eval.fuse",
+    "stage": "append cleaned RT to raw twelve F1 views",
+    "rt_weight": 1,
+    "iou": 0.75,
+    "conf_type": "avg",
+    "allows_overflow": false,
+    "skip_box_thr": 0.001,
+    "output": "existing postproc_eval.submit(k=0)",
+    "max_boxes": 100
+  },
+  "evaluation": {
+    "source": "runs/val/mmd-r9/nms-ablation-v1/comparison.json",
+    "source_sha256": "ab74ef7737a2a0e17502e71fe886b2e52ef608118d092ec1c3f9687872e4844a",
+    "case": "flat-rt-nms-uncapped",
+    "metrics": {
+      "mAP50-95": 0.5124679307594724,
+      "AP50": 0.7566562141689107,
+      "AP75": 0.5659071185032967,
+      "AP90": 0.17826633364736905,
+      "AP95": 0.05922835574318705
+    },
+    "scene_bootstrap": "runs/val/mmd-r9/stability-rt-nms-v1.json",
+    "scene_bootstrap_sha256": "ee9a2bab03cdc9db33761c5da0697448cd87690a1d5168e6f6cd4f5817182043",
+    "calibrator_fitting": "none",
+    "scope": "Historically reused H600; no online gain guarantee"
+  },
+  "next_step": "Prepare later RT-full experiment and a separately versioned frozen deployment recipe; do not change R8 dependencies or use full-model H600 for selection.",
+  "implementation": {
+    "nms": "r9_heterogeneous.nms_candidates",
+    "fusion": "postproc_eval.fuse/submit",
+    "reproduction_script": "r9_nms_ablation_cpu.py",
+    "reproduction_case": "flat-rt-nms-uncapped",
+    "script_sha256": {
+      "r9_heterogeneous.py": "2b11cbefe207621d223c708b05cd48c79cdee00339b1c2c8d03e4cd7d20ccbdd",
+      "r9_resume_cpu.py": "5abdbf18547e752dfe26acf5ed1533ef9ecc69435e407f42f90278ba69c10eb7",
+      "r9_controls_cpu.py": "f479c50fe2a982ebccaca5e64caabef60844ee7c04a1edec524b4ba9e37a8f08",
+      "r9_nms_ablation_cpu.py": "665ec12035292a81a9be6b99d49f8b0cf417646ebf477ba12ad6c63c9ca07cb4",
+      "r9_oof_calibration_cpu.py": "dd53c2ae5bbe057b39fa53652f5634b7b3284219be229401781b4751efe0212a",
+      "r9_validate_cpu.py": "15fda152ca96cedb992c44c000468e1b3828e7df4e0472c023f97c94b5c905e9"
+    }
+  }
+}
