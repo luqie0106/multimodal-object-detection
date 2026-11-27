@@ -161,15 +161,15 @@ def summary(records, replacements):
     return "\n".join(lines) + "\n"
 
 
-def run(mode, candidates, dataset, output):
+def run(mode, candidates, dataset, output, cases=CASES):
     missing = missing_files()
     if missing:
         raise FileNotFoundError("Missing historical F1 inputs under runs/val: " + ", ".join(missing))
     images, image_hash = inputs("holdout", dataset)
     recipe, channels, weights, report = frozen_state()
     members, provenance = historical_inputs(images, channels, report)
-    new = {name: load_route2(run_name, candidates, images, image_hash) for name, _, run_name in CASES}
-    for name, slot, _ in CASES:
+    new = {name: load_route2(run_name, candidates, images, image_hash) for name, _, run_name in cases}
+    for name, slot, _ in cases:
         channel = recipe["channels"][slot]
         if (channel.imgsz, channel.flip, channel.grid) != (1024, False, 0):
             raise ValueError(f"Slot {slot} is not a plain 1024 member")
@@ -190,7 +190,7 @@ def run(mode, candidates, dataset, output):
         raise ValueError(f"F1 replay {100 * got:.4f}% differs from frozen {100 * reference['mAP50-95']:.4f}%; stopped")
     print(f"F1 replay reproduces the frozen score (exact dict equality: {exact})", flush=True)
     replacements = {}
-    for name, slot, run_name in CASES:
+    for name, slot, run_name in cases:
         swapped = {**members, slot: new[name][1]}
         records[name] = evaluate(name, truth, dimensions, channels, weights, swapped, output, new[name][1])
         replacements[name] = slot
@@ -220,8 +220,11 @@ def main():
     parser.add_argument("--candidates", type=Path, default=Path("runs/route2_f1/candidates"))
     parser.add_argument("--dataset", type=Path, default=Path("datasets/Train2000"))
     parser.add_argument("--output", type=Path, default=Path("runs/route2_f1/f1_replacement"))
+    parser.add_argument("--case", action="append", metavar="NAME:SLOT:RUN",
+                        help="Replacement to score (repeatable); default is the two registered cases")
     args = parser.parse_args()
-    run(args.mode, args.candidates, args.dataset.resolve(strict=True), args.output)
+    cases = tuple(tuple(item.split(":")) for item in args.case) if args.case else CASES
+    run(args.mode, args.candidates, args.dataset.resolve(strict=True), args.output, cases)
 
 
 if __name__ == "__main__":
