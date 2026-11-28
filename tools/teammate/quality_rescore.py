@@ -78,6 +78,7 @@ def main():
     parser.add_argument("--source", action="append", default=[], metavar="LABEL=CACHE")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--tag", required=True)
+    parser.add_argument("--folds", type=int, default=3, help="number of scene-fold shuffles (default 3)")
     args = parser.parse_args()
     images = validation_images(args.val_list, args.dataset)
     stems = [p.stem for p in images]
@@ -114,7 +115,7 @@ def main():
              f"基线 mAP {100 * b['mAP']:.4f}%，{len(y)} 个 Top-100 框，平均标签 {y.mean():.4f}。来源：{', '.join(labels_src) or '无'}。"
              "A=仅基线置信度/排名/类别/尺寸（校准对照），B=A+跨模型一致性特征。5 折 GroupKFold（按场景），3 种折划分，全部为折外预测。Δ 为相对基线的 pp。", "",
              "| 特征 | 模式 | 折划分 | mAP | " + " | ".join(f"AP{k[2:]}" for k in show) + " | 负阈值数 |", "|---|---|---|---|" + "---|" * len(show) + "---|"]
-    for fold_seed in (0, 1, 2):
+    for fold_seed in range(args.folds):
         rng = np.random.default_rng(1000 + fold_seed)
         perm = rng.permutation(len(scene_names))
         fold_of_scene = np.empty(len(scene_names), int)

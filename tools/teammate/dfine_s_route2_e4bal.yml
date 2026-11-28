@@ -1,0 +1,86 @@
+__include__: [
+  '../../dataset/custom_detection.yml',
+  '../../runtime.yml',
+  '../include/dataloader.yml',
+  '../include/optimizer.yml',
+  '../include/dfine_hgnetv2.yml',
+]
+
+# E4-balanced variant (only the train json differs from dfine_s_route2.yml). Route 2 original D-FINE-S, fixed 1400/600 split, COCO-pretrained (dfine_s_coco.pth) fine-tune.
+output_dir: ./output/route2_dfine_s_e4bal
+
+num_classes: 12
+remap_mscoco_category: False
+
+# NOTE: each top-level key may appear only once; a repeated key silently replaces the earlier block.
+train_dataloader:
+  dataset:
+    img_folder: /root/autodl-tmp/mmd/datasets/Train2000/visible
+    ann_file: /root/autodl-tmp/dfine_work/coco/train_e4bal.json
+    transforms:
+      policy:
+        epoch: 48
+  num_workers: 4
+  total_batch_size: 16
+  collate_fn:
+    stop_epoch: 48
+    ema_restart_decay: 0.998
+    base_size_repeat: 20
+
+val_dataloader:
+  dataset:
+    img_folder: /root/autodl-tmp/mmd/datasets/Train2000/visible
+    ann_file: /root/autodl-tmp/dfine_work/coco/val.json
+  num_workers: 4
+  total_batch_size: 16
+
+DFINE:
+  backbone: HGNetv2
+
+HGNetv2:
+  pretrained: False  # the full COCO checkpoint (-t dfine_s_coco.pth) already holds the backbone; avoids a GitHub download
+  name: 'B0'
+  return_idx: [1, 2, 3]
+  freeze_at: -1
+  freeze_norm: False
+  use_lab: True
+
+DFINETransformer:
+  num_layers: 3
+  eval_idx: -1
+
+HybridEncoder:
+  in_channels: [256, 512, 1024]
+  hidden_dim: 256
+  depth_mult: 0.34
+  expansion: 0.5
+
+# Fine-tuning from the COCO checkpoint. Official COCO-S: total batch 32, lr 0.0002 / backbone 0.0001. Ours is batch 16, so lr is
+# halved by the README's linear-scaling rule. EMA/warmup are NOT the COCO values: 0.9999 averages over ~10000 updates but this run
+# has only 87 it/epoch x 60 = 5220 updates (59% of the EMA would still be the initial weights). Window ~500 updates instead.
+optimizer:
+  type: AdamW
+  params:
+    -
+      params: '^(?=.*backbone)(?!.*norm|bn).*$'
+      lr: 0.00005
+    -
+      params: '^(?=.*backbone)(?=.*norm|bn).*$'
+      lr: 0.00005
+      weight_decay: 0.
+    -
+      params: '^(?=.*(?:encoder|decoder))(?=.*(?:norm|bn|bias)).*$'
+      weight_decay: 0.
+
+  lr: 0.0001
+  betas: [0.9, 0.999]
+  weight_decay: 0.0001
+
+epochs: 60
+
+ema:
+  decay: 0.998
+  warmups: 200
+
+lr_warmup_scheduler:
+  warmup_duration: 200
