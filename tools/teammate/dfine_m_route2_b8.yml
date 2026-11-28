@@ -1,0 +1,71 @@
+__include__: [
+  '../../dataset/custom_detection.yml',
+  '../../runtime.yml',
+  '../include/dataloader.yml',
+  '../include/optimizer.yml',
+  '../include/dfine_hgnetv2.yml',
+]
+
+# Route 2 original D-FINE-M, fixed 1400/600 split, COCO-pretrained (dfine_m_coco.pth) fine-tune.
+output_dir: ./output/route2_dfine_m
+
+num_classes: 12
+remap_mscoco_category: False
+
+# NOTE: each top-level key may appear only once; a repeated key silently replaces the earlier block.
+train_dataloader:
+  dataset:
+    img_folder: /root/autodl-tmp/mmd/datasets/Train2000/visible
+    ann_file: /root/autodl-tmp/dfine_work/coco/train.json
+    transforms:
+      policy:
+        epoch: 48
+  num_workers: 4
+  total_batch_size: 8
+  collate_fn:
+    stop_epoch: 48
+    ema_restart_decay: 0.998
+    base_size_repeat: 20
+
+val_dataloader:
+  dataset:
+    img_folder: /root/autodl-tmp/mmd/datasets/Train2000/visible
+    ann_file: /root/autodl-tmp/dfine_work/coco/val.json
+  num_workers: 4
+  total_batch_size: 8
+
+DFINE:
+  backbone: HGNetv2
+
+HGNetv2:
+  pretrained: False  # the COCO checkpoint (-t) already holds the backbone
+  name: 'B2'
+  return_idx: [1, 2, 3]
+  freeze_at: -1
+  freeze_norm: False
+  use_lab: True
+
+# Official COCO-M recipe is total batch 32 / lr 0.00025 / backbone 2.5e-05; no gradient accumulation exists in this code base,
+# so batch 8 is used with lr scaled linearly by 8/32. EMA/warmup in updates as in the S run (decay 0.998, 200).
+optimizer:
+  type: AdamW
+  params:
+    -
+      params: '^(?=.*backbone)(?!.*norm|bn).*$'
+      lr: 6.25e-06
+    -
+      params: '^(?=.*(?:encoder|decoder))(?=.*(?:norm|bn|bias)).*$'
+      weight_decay: 0.
+
+  lr: 6.25e-05
+  betas: [0.9, 0.999]
+  weight_decay: 0.000125
+
+epochs: 60
+
+ema:
+  decay: 0.998
+  warmups: 200
+
+lr_warmup_scheduler:
+  warmup_duration: 200
