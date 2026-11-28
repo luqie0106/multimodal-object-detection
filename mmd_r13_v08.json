@@ -1,0 +1,29 @@
+{
+  "protocol": "mmd-r13-v08-frozen-v1",
+  "version": "mmd-r13-v08-f3-rtfull-deim1400-native-nms070-w4",
+  "policy": {
+    "f3_scale": 0.6363636363636364,
+    "yolo_budget": 7,
+    "rt_weight": 4,
+    "rt_nms_iou": 0.7,
+    "deim_weight": 4,
+    "deim_nms_iou": 0.7,
+    "wbf_iou": 0.75,
+    "total_weight": 15,
+    "conf_type": "avg",
+    "allows_overflow": false,
+    "top": 100,
+    "confidence": 0.001
+  },
+  "deim_run": "mmd-r12-deim-L-1024-b2-20261127-221714-train",
+  "deim_checkpoint_sha256": "7b4be3a3e29f2fef492c1d01bdfe7aaa11808d0d1c011180712f15905ca4874c",
+  "prediction_options": {
+    "imgsz": 1024,
+    "resize": "square scale-fill",
+    "conf": 0.001,
+    "max_queries": 300,
+    "half": false,
+    "single_label_per_query": false,
+    "batch": 1
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "protocol": "mmd-r13-deim-full-training-proposal-v1",
+  "decision": "DEFERRED: decide DEIM and RF full-training priority jointly after RF independent holdout results; V08 is not the sole admission criterion",
+  "experiment_id": "R13-DEIM-L-full100-seed0",
+  "purpose": "Transfer a independently useful heterogeneous detector to Train2000 for final deployment; not a clean causal comparison of sample count at equal optimizer updates",
+  "upstream_commit": "09d35d53d39ee3145a1e61e3a989b28b9468d1dd",
+  "initialization": "registered official DEIM-D-FINE-L COCO checkpoint; same R12 registry identity; fresh run, not H600-selected best",
+  "dataset": {
+    "train_images": 2000,
+    "H600_role": "training-overlap diagnostic only; no early stopping, fitting, epoch selection or hyperparameter search",
+    "Test1000": "no access before recipe freeze; no fitting or selection"
+  },
+  "model": "DEIM-D-FINE-L",
+  "input": "RGB",
+  "imgsz": 1024,
+  "batch": 2,
+  "accumulate": 1,
+  "workers": 2,
+  "amp": true,
+  "epochs": 100,
+  "seed": 0,
+  "optimizer": {
+    "type": "AdamW",
+    "lr": 3.125e-05,
+    "backbone_non_norm_lr": 1.5625e-06,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "weight_decay": 0.000125,
+    "encoder_decoder_norm_weight_decay": 0.0,
+    "clip_max_norm": 0.1
+  },
+  "schedule": {
+    "type": "existing FlatCosine",
+    "flat_epoch": 50,
+    "no_aug_epoch": 12,
+    "lr_gamma": 0.5,
+    "warmup_iter": 3000,
+    "spatial_multiscale": false,
+    "augmentation_policy_epoch": [
+      4,
+      50,
+      88
+    ],
+    "mixup_epochs": [
+      4,
+      50
+    ],
+    "no_aug_start_epoch_index": 88
+  },
+  "loss_weights": {
+    "loss_mal": 1,
+    "loss_bbox": 5,
+    "loss_giou": 2,
+    "loss_fgl": 0.15,
+    "loss_ddf": 1.5
+  },
+  "ema": {
+    "decay": 0.9999,
+    "warmups": 1000,
+    "selection": "final epoch100 EMA"
+  },
+  "checkpoint": "FP32 model/buffers/EMA/AdamW moments; existing scheduler/scaler/RNG/identity resume; no conversion to FP16",
+  "expected_iterations": {
+    "per_epoch": 1000,
+    "last_iter": 99999,
+    "EMA_updates": 100000,
+    "note": "Applied optimizer steps may be fewer due to AMP skips; record actual steps"
+  },
+  "resource_budget": {
+    "R12_train_seconds": 44260.5746673,
+    "R12_peak_reserved_MiB": 4430,
+    "device_MiB": 8123.75,
+    "full100_scaled_hours": 17.56372010607143,
+    "planning_hours": [
+      18,
+      22
+    ],
+    "smoke_and_exports_extra_hours": [
+      0.5,
+      1
+    ]
+  },
+  "admission": [
+    "RF task releases GPU; no shared environment changes",
+    "Distinct full-data adapter must explicitly replace all hardcoded1400 identities, data counts, warmup and resume iteration checks; original R11 adapter currently rejects this data",
+    "Same100-epoch schedule 1-epoch save, resume to2 epochs, verify FP32/finite state and identity; do not select using H600",
+    "Provenance/class order/official initialization fixed; >=512MiB free reserve and adequate checkpoint disk space under existing admission",
+    "Review RF independent holdout results jointly; V08 evaluates only current DEIM1400 deployment, not sole full-training admission"
+  ],
+  "stop_rules": [
+    "Stop on identity/nonfinite/resume errors; preserve evidence",
+    "No new LR/loss/model-size grid",
+    "Do not terminate healthy training only because estimate exceeds a time budget"
+  ],
+  "information_gain": "One final full-data model for frozen V06 transfer and eventual online evaluation. No guaranteed gain or estimate of online score."
+}

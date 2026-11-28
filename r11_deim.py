@@ -117,6 +117,8 @@ def runtime(a):
     import engine
     if Path(engine.__file__).resolve() != (a.upstream / 'engine/__init__.py').resolve():
         raise ValueError('Imported a different engine package')
+    from r12_deim_transforms import install
+    install()
     return plan, profile
 
 
@@ -149,8 +151,11 @@ def configuration(a, run):
             group['lr'] *= factor
     for key in ('train_dataloader', 'val_dataloader'):
         loader = d[key]
-        loader.pop('total_batch_size', None)
-        loader.update(batch_size=p['batch'] if key == 'train_dataloader' else 1,
+        # Keep the inherited key: upstream load_config has a shared cfg default,
+        # so deleting total_batch_size here does not delete it on the second load.
+        # This launcher is single-GPU; official total/rank conversion preserves batch.
+        loader.pop('batch_size', None)
+        loader.update(total_batch_size=p['batch'] if key == 'train_dataloader' else 1,
                       num_workers=plan['workers'])
         loader['dataset'].update(img_folder=str(Path(data['dataset']) / 'visible'),
             ann_file=str(a.data_root.resolve() / ('train.json' if key == 'train_dataloader' else 'val.json')))
@@ -204,7 +209,7 @@ def identity(a, plan, p, entry):
         'recipe_sha256': digest(RECIPE), 'initialization': entry,
         'upstream_commit': plan['commit'], 'data_manifest_sha256': digest(a.data_root / 'manifest.json'),
         'train_images': 1400, 'validation_images': 600, 'epochs': plan['epochs'],
-        'source_sha256': {n: digest(ROOT / n) for n in ('r11_deim.py', 'r11_deim_runtime.py')}}
+        'source_sha256': {n: digest(ROOT / n) for n in ('r11_deim.py', 'r11_deim_runtime.py', 'r12_deim_transforms.py')}}
 
 
 def stop(a):
@@ -270,6 +275,8 @@ def fit(a):
 
     solver = Solver(cfg)
     solver.train()
+    from r12_deim_transforms import configure_workers
+    configure_workers(cfg)
     count = len(solver.train_dataloader)
     Schedule = tracked_schedule(FlatCosineLRScheduler)
     solver.lr_scheduler = Schedule(solver.optimizer, lr_gamma=cfg.lr_gamma, iter_per_epoch=count,
@@ -297,7 +304,7 @@ def fit(a):
                 'no validation-selected rollback; save final effective epoch; official DenseO2O/MAL/FDR retained',
                 'batch1 mixup rolls one image onto itself; gradient accumulation does not reproduce batch2 BN/mixup']})
     train_epoch, patched_source = epoch_function(det_engine)
-    (run / 'epoch_lifecycle_source.py').write_text(patched_source)
+    (run / 'epoch_lifecycle_source.py').write_text(patched_source, encoding='utf-8')
     start = perf_counter()
     print('R11_DEIM_START ' + json.dumps({'completed_epochs': solver.last_epoch + 1,
         'ema_updates': solver.ema.updates, 'lrs': [g['lr'] for g in solver.optimizer.param_groups]}), flush=True)

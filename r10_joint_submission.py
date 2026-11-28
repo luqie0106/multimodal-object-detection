@@ -1,5 +1,6 @@
 """Fixed F3 + RT deployment. Only collect may use CUDA; no online submission."""
 import argparse
+import ast
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -148,12 +149,41 @@ def pack(a):
     verify(a)
 
 
-def verify(a):
+def historical_sources(result_dir, package_sha256):
+    """Validate explicit historical provenance against its trusted packaged source."""
+    package = result_dir / 'project_version.zip'
+    if digest(package) != package_sha256:
+        raise ValueError('Historical production project package SHA256 differs')
+    prefix, _ = verify_package(package)
+    with ZipFile(package) as archive:
+        manifest_bytes = (result_dir / 'submission_manifest.json').read_bytes()
+        if archive.read(f'{prefix}/submission_manifest.json') != manifest_bytes:
+            raise ValueError('Historical packaged/external submission manifests differ')
+        if archive.read(f'{prefix}/test_ids.json') != (result_dir / 'test_ids.json').read_bytes():
+            raise ValueError('Historical packaged/external image IDs differ')
+        record = json.loads(manifest_bytes)
+        original = ast.parse(archive.read(f'{prefix}/r10_joint_submission.py').decode('utf-8'))
+        assignments = {n.targets[0].id: n.value for n in original.body
+            if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name)}
+        names = ast.literal_eval(assignments['EXTRA'])
+        if set(record['code_sha256']) != set(names):
+            raise ValueError('Historical manifest source set differs from its original EXTRA contract')
+        if record['policy'] != ast.literal_eval(assignments['POLICY']):
+            raise ValueError('Historical manifest policy differs from its original source')
+        actual = {name: sha256(archive.read(f'{prefix}/{name}')).hexdigest() for name in names}
+        if actual != record['code_sha256']:
+            raise ValueError('Historical manifest source hashes differ from its project package')
+    return actual
+
+
+def verify(a, *, historical_package_sha256=None):
     checked = rt_checkpoint(a)
     base, _, stems, ids, image_hash = baseline(a, load=False)
     report, _ = candidates(a, checked, stems, image_hash)
     record = json.loads((a.result_dir / 'submission_manifest.json').read_bytes())
     expected = identity(a, base, checked, report, image_hash)
+    if historical_package_sha256 is not None:
+        expected['code_sha256'] = historical_sources(a.result_dir, historical_package_sha256)
     if any(record.get(k) != v for k, v in expected.items()):
         raise ValueError('Joint deployment policy or source provenance changed')
     if (json.loads((a.result_dir / 'test_ids.json').read_bytes()) != ids or

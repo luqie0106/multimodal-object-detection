@@ -16,11 +16,12 @@ class RuntimeSourceTests(unittest.TestCase):
             engine = ModuleType('engine')
             engine.__file__ = str(upstream / 'engine/__init__.py')
             args = SimpleNamespace(profile='L-1024-b2', upstream=upstream)
-            with patch.object(runtime, 'UPSTREAM', upstream), patch.object(setup, 'prepare_source') as validate, patch.dict(sys.modules, engine=engine):
+            with patch.object(runtime, 'UPSTREAM', upstream), patch.object(setup, 'prepare_source') as validate, patch.dict(sys.modules, engine=engine), patch('r12_deim_transforms.install') as install:
                 original = list(sys.path)
                 try:
                     plan, profile = runtime.runtime(args)
                     validate.assert_called_once_with(plan)
+                    install.assert_called_once_with()
                     self.assertEqual(profile['scale'], 'L')
                 finally:
                     sys.path[:] = original

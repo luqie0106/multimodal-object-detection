@@ -50,6 +50,7 @@ function Invoke-R5AChildProcess {
  Case 'Setup' '' '' 0 -Explicit
  Case 'Setup' '20261127-082551' 'L-1024-b2' 0
  Case 'Prepare' $null $null 0
+ Case 'Finalize' $null $null 0
  Case 'Queue' $null $null 80
  Case 'Setup' $null $null 80 -Stale
  # Invalid supplied values still fail real parameter binding, before script execution.
@@ -58,7 +59,8 @@ function Invoke-R5AChildProcess {
  if((Get-Content "$fixture/invalid-binding.log" -Raw) -notmatch 'AfterR10JobId'){throw 'Binding failed for an unrelated reason'}
  $tta=$source.IndexOf("if(`$Kind -in @('RTViews','Queue'))")
  $deim=$source.IndexOf("if(`$Kind -in @('DEIMSmoke','Queue'))")
- $ir=$source.IndexOf("if(`$Kind -in @('IRSmoke','Queue'))")
+ $ir=$source.IndexOf("if(`$Kind -eq 'IRSmoke')")
  if(!($tta -ge 0 -and $tta -lt $deim -and $deim -lt $ir)){throw 'Wrong queue order'}
- Write-Output 'R11 real parameter binding/runtime initialization passed: 6 child execution cases plus invalid binding; no workloads launched.'
+ if($source.Contains("if(`$Kind -in @('IRSmoke','Queue'))") -or $source.Contains("if(`$Kind -in @('IRTrain','Queue'))")){throw 'Cancelled IR training re-entered automatic Queue'}
+ Write-Output 'R11 real parameter binding/runtime initialization passed: 7 child execution cases plus invalid binding; no workloads launched.'
 }finally{Remove-Item $fixture -Recurse -Force}

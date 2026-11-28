@@ -1,0 +1,70 @@
+{
+  "schema": "mmd-r12-rfdetr-v1",
+  "package": "rfdetr==1.12.1",
+  "source_commit": "f29e2a8bbb7cdcb8920bf74a335062f88a35046d",
+  "epochs": 100,
+  "selection": "fixed final epoch EMA, never H600-best checkpoint",
+  "train": {
+    "epochs": 100,
+    "lr": 0.0001,
+    "lr_encoder": 0.00015,
+    "optimizer": "adamw",
+    "weight_decay": 0.0001,
+    "lr_scheduler": "cosine",
+    "lr_scheduler_kwargs": {
+      "min_factor": 0.1
+    },
+    "warmup_epochs": 2,
+    "amp_dtype": "fp16",
+    "use_ema": true,
+    "multi_scale": false,
+    "expanded_scales": false,
+    "num_workers": 2,
+    "eval_batch_size": 1,
+    "checkpoint_interval": 101,
+    "seed": 0,
+    "run_test": false,
+    "early_stopping": false,
+    "tensorboard": false,
+    "wandb": false,
+    "progress_bar": "tqdm",
+    "eval_max_dets": 100,
+    "eval_interval": 10,
+    "dataset_file": "roboflow",
+    "square_resize_div_64": false
+  },
+  "smoke_profiles": [
+    {
+      "id": "M-1024-b2-a8",
+      "model": "RFDETRMedium",
+      "resolution": 1024,
+      "batch_size": 2,
+      "grad_accum_steps": 8,
+      "gradient_checkpointing": true
+    },
+    {
+      "id": "M-768-b2-a8",
+      "model": "RFDETRMedium",
+      "resolution": 768,
+      "batch_size": 2,
+      "grad_accum_steps": 8,
+      "gradient_checkpointing": true
+    }
+  ],
+  "weights": {
+    "RFDETRMedium": {
+      "filename": "rf-detr-medium.pth",
+      "url": "https://repo.roboflow.com/rfdetr/medium_coco/checkpoint_best_regular.pth",
+      "md5": "7223f764a87b863f02eb8d52bf0ce2ee"
+    },
+    "RFDETRSmall": {
+      "filename": "rf-detr-small.pth",
+      "url": "https://repo.roboflow.com/rfdetr/small_coco/checkpoint_best_regular.pth",
+      "md5": "fb37061c1af7bace359c91b723a8d5c1"
+    }
+  },
+  "pretraining": "DINOv2 LVD-142M backbone then official COCO detection; competition approval pending",
+  "headroom_mib": 512,
+  "candidate_threshold": 0.0,
+  "candidate_limit": 300
+}

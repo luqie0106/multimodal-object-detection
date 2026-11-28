@@ -1,7 +1,7 @@
 #Requires -Version 7.0
 param(
- [Parameter(Mandatory)][ValidateSet('Setup','Prepare','RTViews','IRSmoke','IRTrain','DEIMSmoke','DEIMTrain','Queue','Status','Stop','Run')][string]$Mode,
- [ValidateSet('Setup','Prepare','RTViews','IRSmoke','IRTrain','DEIMSmoke','DEIMTrain','Queue')][string]$Kind,
+ [Parameter(Mandatory)][ValidateSet('Setup','Finalize','Prepare','RTViews','IRSmoke','IRTrain','DEIMSmoke','DEIMTrain','Queue','Status','Stop','Run')][string]$Mode,
+ [ValidateSet('Setup','Finalize','Prepare','RTViews','IRSmoke','IRTrain','DEIMSmoke','DEIMTrain','Queue')][string]$Kind,
  [ValidatePattern('^\d{8}-\d{6}$')][string]$JobId,
  [ValidatePattern('^(?:\d{8}-\d{6})?$')][string]$AfterR10JobId,
  [ValidatePattern('^(?:[LMS]-1024-b[12](-a2)?)?$')][string]$Profile,
@@ -15,7 +15,7 @@ $deim=Join-Path $repo '.r11-envs/deim/Scripts/python.exe'
 $root='runs/val/mmd-r11-jobs';$pointer="$root/current-job.txt"
 $sourceRoot='runs/val/mmd-r10-rtdetr-full-jobs'
 $irData='runs/data/r11-ir-uint8/Train2000'
-$files=@('run_mmd_r11_windows.ps1','r11_deim.py','r11_deim_runtime.py','r11_deim_setup.py',
+$files=@('run_mmd_r11_windows.ps1','r11_deim.py','r11_deim_runtime.py','r11_deim_setup.py','r12_deim_transforms.py',
  'r11_ir.py','r11_rt_views.py','r11_candidate_eval.py','mmd_r11_deim.json','mmd_r11_ir.json',
  'mmd_r11_rt_views.json','train_bt.py','r5a_windows_queue.ps1','r5a_windows_process.ps1')
 function CodeIdentity {
@@ -48,7 +48,7 @@ if($Mode -ne 'Run'){
   if(Test-Path $stopFile){Remove-Item -LiteralPath $stopFile}
  }else{
   if(Test-Path $job){throw 'Use a fresh JobId or explicitly resume this job'}
-  if($Mode -notin @('Setup','Prepare')){
+  if($Mode -notin @('Setup','Finalize','Prepare')){
    if(!$AfterR10JobId){$AfterR10JobId=(Get-Content "$sourceRoot/current-job.txt" -Raw).Trim()}
    $source=Get-Content "$sourceRoot/job-$AfterR10JobId/status.json" -Raw | ConvertFrom-Json
    if($source.kind -ne 'Train'){throw 'R11 requires an explicit RTfull formal Train job dependency, not a Smoke job'}
@@ -192,12 +192,12 @@ try{
  if($plan.code_identity -ne (CodeIdentity)){throw 'Source changed between scheduling and execution'}
  if($plan.job_id -ne $JobId -or $plan.kind -ne $Kind){throw 'Run parameters differ from saved plan'}
  $AfterR10JobId=[string]$plan.after_r10_job_id;$Profile=[string]$plan.profile
- if($Kind -notin @('Setup','Prepare') -and !$AfterR10JobId){throw 'GPU stages require an RTfull Train job dependency'}
+ if($Kind -notin @('Setup','Finalize','Prepare') -and !$AfterR10JobId){throw 'GPU stages require an RTfull Train job dependency'}
  $stages=if($Resume -and (Test-Path "$job/stages.json")){Get-Content "$job/stages.json" -Raw | ConvertFrom-Json -AsHashtable}else{@{}}
  $mutex=[Threading.Mutex]::new($false,'Local\MMD-R5A-GPU')
  if($Kind -eq 'Setup'){$null=Stage 'deim-setup' $fusion @('r11_deim_setup.py','setup','--output',"$job/environment")}
+ elseif($Kind -eq 'Finalize'){$null=Stage 'deim-finalize' $fusion @('r11_deim_setup.py','finalize','--output',"$job/environment")}
  elseif($Kind -eq 'Prepare'){
-  $null=Stage 'ir-prepare' $fusion @('r11_ir.py','prepare','--source','datasets/Train2000')
   $null=Stage 'deim-coco-prepare' $fusion @('r11_deim.py','prepare')
  }else{
   Publish 'waiting-for-RTfull'
@@ -238,8 +238,8 @@ try{
    if(!$admitted){throw 'No 1024 profile passed the finite CUDA smoke/headroom gate; no architecture-wide negative claim'}
   }
   if($Kind -in @('DEIMTrain','Queue')){Formal 'deim'}
-  if($Kind -in @('IRSmoke','Queue')){$null=Smoke 'ir'}
-  if($Kind -in @('IRTrain','Queue')){Formal 'ir'}
+  if($Kind -eq 'IRSmoke'){$null=Smoke 'ir'}
+  if($Kind -eq 'IRTrain'){Formal 'ir'}
  }
  $code=0
 }catch{$detail=$_.Exception.Message;if(Test-Path $stopFile){$code=75}elseif($code -in @(0,1)){$code=80};($_ | Format-List * -Force | Out-String) + "`n" + $_.ScriptStackTrace | Set-Content "$job/failure-$stamp.txt"}
