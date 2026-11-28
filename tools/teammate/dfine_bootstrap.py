@@ -100,6 +100,7 @@ def main():
     parser.add_argument("--system", action="append", default=[], metavar="LABEL=ZIP")
     parser.add_argument("--refine", action="append", default=[], metavar="LABEL=CACHE:LAMBDA")
     parser.add_argument("--stems-file", type=Path, help="Restrict the evaluation to the listed image stems (a stratum)")
+    parser.add_argument("--scene-file", type=Path, help="mmd-r4a-scene-reviewed.json; resample whole SCENES instead of images")
     parser.add_argument("--draws", type=int, default=1000)
     parser.add_argument("--seed", type=int, default=20261128)
     parser.add_argument("--out", type=Path, required=True)
@@ -135,7 +136,15 @@ def main():
         print(f"{name}: verified against the contest scorer (max |diff| {err:.1e}), mAP {100 * point[name]['mAP50-95']:.4f}", flush=True)
 
     rng = np.random.default_rng(args.seed)
-    draws = rng.multinomial(len(stems), np.full(len(stems), 1 / len(stems)), size=args.draws)
+    if args.scene_file:
+        groups = json.loads(args.scene_file.read_text(encoding="utf-8"))["scene_groups"]
+        names = sorted({groups[s] for s in stems})
+        sid = np.array([names.index(groups[s]) for s in stems])
+        scene_draws = rng.multinomial(len(names), np.full(len(names), 1 / len(names)), size=args.draws)
+        draws = scene_draws[:, sid]  # every image inherits its scene's multiplicity
+        print(f"scene-level resampling: {len(names)} scenes", flush=True)
+    else:
+        draws = rng.multinomial(len(stems), np.full(len(stems), 1 / len(stems)), size=args.draws)
     values = {name: np.zeros((args.draws, NT)) for name in prepared}
     for d in range(args.draws):
         for name, prep in prepared.items():
@@ -144,7 +153,7 @@ def main():
             print(f"draw {d + 1}/{args.draws}", flush=True)
 
     lines = [f"# 配对图像级 bootstrap（{args.tag}，{args.draws} 次，种子 {args.seed}）", "",
-             "按**图像**有放回重采样 600 张留出图（场景分组文件不在本地，所以不是场景级；相邻帧共享场景时区间偏乐观）。所有系统共用同一批抽样（配对）。"
+             ("按**场景**有放回重采样（mmd-r4a-scene-reviewed.json，同场景图像一起进出）。" if args.scene_file else "按**图像**有放回重采样 600 张留出图（相邻帧共享场景时区间偏乐观）。") + "所有系统共用同一批抽样（配对）。"
              "快速 AP 实现已对照比赛评分器验证，差距小于 1e-9。Δ 是相对基线的百分点变化；CI 为 2.5% 到 97.5% 分位；P(Δ>0) 为抽样中 Δ 为正的比例。",
              "", "全样本点估计（%）：", "",
              "| 系统 | " + " | ".join(LABELS) + " |", "|---|" + "---:|" * len(LABELS)]
