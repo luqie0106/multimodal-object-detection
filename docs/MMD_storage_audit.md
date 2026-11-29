@@ -20,7 +20,7 @@
 
 **B 是低风险提案，不是删除授权；C 必须人工决定并满足备份/依赖条件；A、D 保留。所有候选 `approved=false`。**
 
-机器可读交付：[MMD_storage_cleanup_candidates.json](MMD_storage_cleanup_candidates.json)。共 28 条：A 14、B 4、C 10、D 1 的计数应为 **29 条**；其中 C10 仅人工审查，不计入释放提案。每项列出绝对路径、机器/类型、逻辑/分配/去重大小、预计释放字节、当前引用、依据、风险、恢复方式及 Mac 备份状态。清单中的 A 行可能重叠，不可相加。
+机器可读交付：[MMD_storage_cleanup_candidates.json](MMD_storage_cleanup_candidates.json)。共 **29 条：A 14、B 4、C 10、D 1**；其中 C10 仅人工审查，不计入释放提案。每项列出绝对路径、机器/类型、逻辑/分配/去重大小、预计释放字节、当前引用、依据、风险、恢复方式及 Mac 备份状态。清单中的 A 行可能重叠，不可相加。
 
 ## 2. 容量与测量口径
 
