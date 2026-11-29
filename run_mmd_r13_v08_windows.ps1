@@ -30,7 +30,6 @@ function CodeIdentity {
  return ($identity|ConvertTo-Json -Depth 30 -Compress)
 }
 if($Mode -eq 'Start'){
- if(!$AfterR12JobId){throw 'Require -AfterR12JobId; V08 waits for the complete R12 pipeline, including scoring'}
  if(!$TestZip){throw 'Require -TestZip'}
  if($Resume){if(!(Test-Path "$job/plan.json")){throw 'Cannot resume: plan.json is missing'}}elseif(Test-Path $job){throw 'Use -Resume for an existing V08 JobId; prior attempts are preserved'}
  Get-Item $fusionPy,$deimPy,$TestZip | Out-Null
@@ -71,15 +70,7 @@ try{
  $attempts=@(Get-ChildItem $job -Directory -Filter 'attempt-*' -ErrorAction SilentlyContinue)
  $attemptNo=1;if($attempts.Count){$nums=@($attempts|ForEach-Object{if($_.Name -match 'attempt-(\d+)'){[int]$Matches[1]}});$attemptNo=[int](($nums|Measure-Object -Maximum).Maximum)+1}
  $attemptDir=Join-Path $job ('attempt-{0:D3}' -f $attemptNo);New-Item -ItemType Directory $attemptDir|Out-Null
- # R12 exit_code is written only after all scheduled stages, including scoring, complete.
- $dependency="runs/val/mmd-r12-jobs/job-$($plan.after_r12_job_id)"
- $stage='waiting-for-complete-R12';Publish 'waiting'
- while(!(Test-Path "$dependency/exit_code.txt")){CheckStop;Start-Sleep 30}
- $depStatus=Get-Content "$dependency/status.json" -Raw|ConvertFrom-Json
- for($poll=0;$poll -lt 30 -and (Get-Content "$dependency/exit_code.txt" -Raw).Trim() -eq '0' -and $depStatus.state -ne 'completed';$poll++){
-  CheckStop;Start-Sleep 1;$depStatus=Get-Content "$dependency/status.json" -Raw|ConvertFrom-Json
- }
- if((Get-Content "$dependency/exit_code.txt" -Raw).Trim() -ne '0' -or $depStatus.state -ne 'completed'){throw 'R12 pipeline (including scoring) did not complete successfully; V08 will not acquire the GPU'}
+ # The actual DEIM checkpoint and production inputs are checked by deim-check and preflight.
  CheckStop
  $mutex=[Threading.Mutex]::new($false,'Local\MMD-R5A-GPU')
  while(!$owned){CheckStop;try{$owned=$mutex.WaitOne(1000)}catch [Threading.AbandonedMutexException]{$owned=$true}}

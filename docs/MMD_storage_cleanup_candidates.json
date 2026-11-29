@@ -1,0 +1,1020 @@
+{
+  "schema": "mmd-storage-audit-candidates-v1",
+  "date": "2026-11-29",
+  "audit_only": true,
+  "all_actions_approved": false,
+  "scope": "Windows priority; Mac capacity and targeted backup checks only",
+  "measurement_utc": "2026-11-29T13:03:02.597905+00:00",
+  "allocation_method": "No file content reads. os.scandir + os.stat for Windows identity; allocation GetFileInformationByHandleEx(FileStandardInfo) once per observed NTFS file ID. No reparse traversal. Single BelowNormal process. Shared caches are inventoried but not attributed entirely to MMD.",
+  "units": "bytes; reports use GiB=2^30",
+  "protection_note": "A paths may overlap; never sum A row sizes. All other research/candidate/production files not explicitly proposed remain protected. B is not deletion authorization.",
+  "protected_reference_indexes": [
+    "docs/MMD_R14_assets.json",
+    "mmd_r14_v09.json",
+    "runs/ops/r18-approved.json",
+    "runs/ops/storage-audit-20261129/windows_status.json"
+  ],
+  "approved_identity_file_count": 1983,
+  "summaries": {
+    "direct_cleanup": {
+      "file_count": 4,
+      "logical_bytes": 3495694087,
+      "allocated_bytes_path_sum": 3495698432,
+      "unique_allocated_bytes": 3495698432,
+      "reclaimable_all_links_removed_bytes": 3495698432,
+      "retained_by_other_hardlinks_bytes": 0
+    },
+    "archive_to_mac_then_release": {
+      "file_count": 70,
+      "logical_bytes": 16320656822,
+      "allocated_bytes_path_sum": 16320774104,
+      "unique_allocated_bytes": 16320774104,
+      "reclaimable_all_links_removed_bytes": 16320774104,
+      "retained_by_other_hardlinks_bytes": 0
+    }
+  },
+  "combined_nonoverlapping": {
+    "file_count": 74,
+    "logical_bytes": 19816350909,
+    "allocated_bytes_path_sum": 19816472536,
+    "unique_allocated_bytes": 19816472536,
+    "reclaimable_all_links_removed_bytes": 19816472536,
+    "retained_by_other_hardlinks_bytes": 0
+  },
+  "capacity_budget": {
+    "unit": "GiB (2^30 bytes)",
+    "measured_cascade_cpu_checkpoint_bytes": 552984203,
+    "checkpoint_size_limit": "Same model/SGD architecture; CUDA full-resolution save not yet measured.",
+    "cascade_formal_distinct_checkpoint_payloads": 29,
+    "cascade_smoke_distinct_checkpoint_payloads": 3,
+    "cascade_h600_export_sets": 27,
+    "cascade_preview_images": 24,
+    "ancillary_planning_allowance_gib": 1.5,
+    "r15_remaining_planning_allowance_gib": 2,
+    "recommended_free_floor_gib": 15,
+    "preferred_free_reserve_gib": 20,
+    "scenarios": [
+      {
+        "h600_export_set_assumption_gib": 0.1,
+        "r18_incremental_peak_gib": 21.1952,
+        "basis": "sensitivity assumption, not measured export size"
+      },
+      {
+        "h600_export_set_assumption_gib": 0.25,
+        "r18_incremental_peak_gib": 25.2452,
+        "basis": "sensitivity assumption, not measured export size"
+      },
+      {
+        "h600_export_set_assumption_gib": 0.4,
+        "r18_incremental_peak_gib": 29.2952,
+        "basis": "sensitivity assumption, not measured export size"
+      },
+      {
+        "h600_export_set_assumption_gib": 1.25,
+        "r18_incremental_peak_gib": 52.2452,
+        "basis": "row-cap near-uncompressed stress envelope"
+      }
+    ],
+    "not_a_guarantee": "Export compression/row counts unmeasured; no training parameters or retention policy changed."
+  },
+  "candidates": [
+    {
+      "id": "B01",
+      "machine": "Windows/tianxuan",
+      "classification": "B",
+      "paths": [
+        "C:/Users/96451/AppData/Local/pip/Cache/http-v2/e/4/c/1/c/e4c1c3d458d390a2af21e13d54a4efade7121849028f26cfa96b630b.body"
+      ],
+      "type": "download-cache file",
+      "proposed_action": "direct_cleanup",
+      "approved": false,
+      "file_count": 1,
+      "logical_bytes": 3273064440,
+      "allocated_bytes_path_sum": 3273064448,
+      "unique_allocated_bytes": 3273064448,
+      "reclaimable_all_links_removed_bytes": 3273064448,
+      "retained_by_other_hardlinks_bytes": 0,
+      "estimated_release_bytes": 3273064448,
+      "current_references": [
+        "Retained offline installer: C:/Users/96451/projects/mmd/torch-2.7.1+cu128-cp310-cp310-win_amd64.whl",
+        "R18 setup/local-wheel-reuse.json records official SHA of retained wheel"
+      ],
+      "basis": "Cache body is the torch2.7.1+cu128 cp310 wheel; size and all 11024 central-directory records match the retained root wheel. Independent NTFS file, nlink=1.",
+      "risk": "Low; lose one HTTP download-cache body only. No full byte equality claimed; installed packages and verified offline wheel remain.",
+      "recoverability": "Offline reinstall from retained root wheel; redownload possible but slow.",
+      "mac_backup": {
+        "status": "not_needed",
+        "reason": "Verified offline wheel stays on Windows; no Mac copy found."
+      },
+      "required_before_any_action": "Separate explicit per-item user approval; recheck current state and file identity; no action performed in this audit.",
+      "r18_approval_bound_path_matches": [],
+      "public_index_path_references": []
+    },
+    {
+      "id": "B02",
+      "machine": "Windows/tianxuan",
+      "classification": "B",
+      "paths": [
+        "C:/Users/96451/projects/mmd/runs/ops/r15-preparation/windows-download-interrupted.partial"
+      ],
+      "type": "interrupted download",
+      "proposed_action": "direct_cleanup",
+      "approved": false,
+      "file_count": 1,
+      "logical_bytes": 36372480,
+      "allocated_bytes_path_sum": 36372480,
+      "unique_allocated_bytes": 36372480,
+      "reclaimable_all_links_removed_bytes": 36372480,
+      "retained_by_other_hardlinks_bytes": 0,
+      "estimated_release_bytes": 36372480,
+      "current_references": [
+        "docs/MMD_R15_admission.md:21",
+        "weights/pretrained/rfdetr/rf-detr-large-2026.pth"
+      ],
+      "basis": "R15 admission explicitly documents interrupted RF download replaced by verified complete official file; partial is not a checkpoint.",
+      "risk": "Low; keep original failure logs and admission records.",
+      "recoverability": "Complete verified model already installed; partial itself has no restart contract.",
+      "mac_backup": {
+        "status": "not_verified",
+        "reason": "No complete Mac payload backup claimed for this item."
+      },
+      "required_before_any_action": "Separate explicit per-item user approval; recheck current state and file identity; no action performed in this audit.",
+      "r18_approval_bound_path_matches": [],
+      "public_index_path_references": []
+    },
+    {
+      "id": "B03",
+      "machine": "Windows/tianxuan",
+      "classification": "B",
+      "paths": [
+        "C:/Users/96451/projects/mmd/runs/val/mmd-r14-astra-artifacts.zip"
+      ],
+      "type": "sealed transfer archive",
+      "proposed_action": "direct_cleanup",
+      "approved": false,
+      "file_count": 1,
+      "logical_bytes": 116303239,
+      "allocated_bytes_path_sum": 116305920,
+      "unique_allocated_bytes": 116305920,
+      "reclaimable_all_links_removed_bytes": 116305920,
+      "retained_by_other_hardlinks_bytes": 0,
+      "estimated_release_bytes": 116305920,
+      "current_references": [
+        "runs/val/mmd-r14-astra/artifact_manifest.json",
+        "Mac runs/val/mmd-r14-astra/local_acceptance.json"
+      ],
+      "basis": "Current Windows archive SHA equals Mac historical acceptance SHA; matching manifest and all 167 Mac payload paths/sizes confirmed; extracted Windows results retained.",
+      "risk": "Low; delete transfer wrapper only, not extracted research or candidate assets.",
+      "recoverability": "Regenerate transfer archive from preserved payload; original bytes identified by SHA.",
+      "mac_backup": {
+        "path": "/Users/hualaiwu/Documents/mmd/runs/val/mmd-r14-astra",
+        "status": "complete_extracted_copy",
+        "manifest_entries": 167,
+        "evidence": "targeted_backup_checks.json; prior full SHA acceptance"
+      },
+      "required_before_any_action": "Separate explicit per-item user approval; recheck current state and file identity; no action performed in this audit.",
+      "r18_approval_bound_path_matches": [],
+      "public_index_path_references": []
+    },
+    {
+      "id": "B04",
+      "machine": "Windows/tianxuan",
+      "classification": "B",
+      "paths": [
+        "C:/Users/96451/projects/mmd/runs/val/mmd-r16-astra/evidence.zip"
+      ],
+      "type": "sealed transfer archive",
+      "proposed_action": "direct_cleanup",
+      "approved": false,
+      "file_count": 1,
+      "logical_bytes": 69953928,
+      "allocated_bytes_path_sum": 69955584,
+      "unique_allocated_bytes": 69955584,
+      "reclaimable_all_links_removed_bytes": 69955584,
+      "retained_by_other_hardlinks_bytes": 0,
+      "estimated_release_bytes": 69955584,
+      "current_references": [
+        "runs/val/mmd-r16-astra/artifact_manifest.json",
+        "Mac runs/val/mmd-r16-astra/local_acceptance.json"
+      ],
+      "basis": "Current Windows and Mac archive SHA both d8b54fa89fd242d82622e35b54dae67a2823537ace8c28843fdb65a00258c994; 84 payload paths/sizes plus prior acceptance.",
+      "risk": "Low; all extracted research assets remain on both machines.",
+      "recoverability": "Exact archive retained on Mac.",
+      "mac_backup": {
+        "path": "/Users/hualaiwu/Documents/mmd/runs/val/mmd-r16-astra/evidence.zip",
+        "status": "exact_sha_verified_copy"
+      },
+      "required_before_any_action": "Separate explicit per-item user approval; recheck current state and file identity; no action performed in this audit.",
+      "r18_approval_bound_path_matches": [],
+      "public_index_path_references": []
+    },
+    {
+      "id": "C01",
+      "machine": "Windows/tianxuan",
+      "classification": "C",
+      "paths": [
+        "C:/Users/96451/projects/mmd/datasets/Train2000.zip"
+      ],
+      "type": "dataset source archive",
+      "proposed_action": "archive_to_mac_then_release",
+      "approved": false,
+      "file_count": 1,
+      "logical_bytes": 12623232865,
+      "allocated_bytes_path_sum": 12623233024,
+      "unique_allocated_bytes": 12623233024,
+      "reclaimable_all_links_removed_bytes": 12623233024,
+      "retained_by_other_hardlinks_bytes": 0,
+      "estimated_release_bytes": 12623233024,
+      "current_references": [
+        "datasets/Train2000 remains A",
+        "runs/data/mmd-r11-coco remains A",
+        "Historical preparation tools may require restoring this exact ZIP path"
+      ],
+      "basis": "Mac Downloads archive same size and all8004 ZIP central-directory records; historical Mac source SHA recorded in R11. R15/R18 use extracted images/COCO manifests, not this ZIP.",
+      "risk": "Medium; a dataset source is valuable. Central-directory equality is not fresh full-payload verification. Never remove extracted data.",
+      "recoverability": "Restore from Mac Downloads to exact Windows path; no new download required after archive acceptance.",
+      "mac_backup": {
+        "path": "/Users/hualaiwu/Downloads/Train2000.zip",
+        "status": "same_size_and_zip_directory_plus_prior_mac_sha",
+        "bytes": 12623232865,
+        "payload_rehashed": false
+      },
+      "required_before_any_action": "Explicit approval; confirm archival payload integrity using existing transfer proof or later targeted full verification before releasing Windows ZIP. Current audit does not authorize deletion.",
+      "r18_approval_bound_path_matches": [],
+      "public_index_path_references": []
+    },
+    {
+      "id": "C02",
+      "machine": "Windows/tianxuan",
+      "classification": "C",
+      "paths": [
+        "C:/Users/96451/projects/mmd/runs/rgbdt/mmd-r12-rf-M-1024-b2-a8-20261127-221714-smoke"
+      ],
+      "type": "historical training directory",
+      "proposed_action": "archive_to_mac_then_release",
+      "approved": false,
+      "file_count": 6,
+      "logical_bytes": 967389035,
+      "allocated_bytes_path_sum": 967398104,
+      "unique_allocated_bytes": 967398104,
+      "reclaimable_all_links_removed_bytes": 967398104,
+      "retained_by_other_hardlinks_bytes": 0,
+      "estimated_release_bytes": 967398104,
+      "current_references": [
+        "docs/MMD_R12_final_admission.md; completed formal R12 model retained",
+        "Candidate banks, scores, source snapshots and job logs remain protected separately."
+      ],
+      "basis": "RF Medium smoke has reproducibility value but is not the current R15/R18 run; retain the full directory and linked job evidence in Mac archive instead of discarding weights.",
+      "risk": "Medium; no complete Mac weight copy confirmed at corresponding path. Old replay may require exact path restore. Name/small score alone is not a deletion reason.",
+      "recoverability": "Archive exact full run plus dependency manifest to Mac, verify, then release Windows after approval.",
+      "mac_backup": {
+        "path": "/Users/hualaiwu/Documents/mmd/runs/rgbdt/mmd-r12-rf-M-1024-b2-a8-20261127-221714-smoke",
+        "status": "weight_payload_missing_at_corresponding_path",
+        "global_mac_search": false
+      },
+      "required_before_any_action": "Archive and verify full run, resolve old smoke completion/recovery references and retain job logs; explicit approval. No training rerun required.",
+      "r18_approval_bound_path_matches": [],
+      "public_index_path_references": []
+    },
+    {
+      "id": "C03",
+      "machine": "Windows/tianxuan",
+      "classification": "C",
+      "paths": [
+        "C:/Users/96451/projects/mmd/runs/rgbdt/mmd-r12-deim-L-1024-b2-20261127-205630-smoke"
+      ],
+      "type": "historical training directory",
+      "proposed_action": "archive_to_mac_then_release",
+      "approved": false,
+      "file_count": 7,
+      "logical_bytes": 501759189,
+      "allocated_bytes_path_sum": 501776384,
+      "unique_allocated_bytes": 501776384,
+      "reclaimable_all_links_removed_bytes": 501776384,
+      "retained_by_other_hardlinks_bytes": 0,
+      "estimated_release_bytes": 501776384,
+      "current_references": [
+        "docs/MMD_R12_final_admission.md:44; historical admission/recovery chain",
+        "Candidate banks, scores, source snapshots and job logs remain protected separately."
+      ],
+      "basis": "DEIM smoke has reproducibility value but is not the current R15/R18 run; retain the full directory and linked job evidence in Mac archive instead of discarding weights.",
+      "risk": "Medium; no complete Mac weight copy confirmed at corresponding path. Old replay may require exact path restore. Name/small score alone is not a deletion reason.",
+      "recoverability": "Archive exact full run plus dependency manifest to Mac, verify, then release Windows after approval.",
+      "mac_backup": {
+        "path": "/Users/hualaiwu/Documents/mmd/runs/rgbdt/mmd-r12-deim-L-1024-b2-20261127-205630-smoke",
+        "status": "weight_payload_missing_at_corresponding_path",
+        "global_mac_search": false
+      },
+      "required_before_any_action": "Archive and verify full run, resolve old smoke completion/recovery references and retain job logs; explicit approval. No training rerun required.",
+      "r18_approval_bound_path_matches": [],
+      "public_index_path_references": []
+    },
+    {
+      "id": "C04",
+      "machine": "Windows/tianxuan",
+      "classification": "C",
+      "paths": [
+        "C:/Users/96451/projects/mmd/runs/rgbdt/mmd-r10-rtdetr-full-20261127-080316-smoke"
+      ],
+      "type": "historical training directory",
+      "proposed_action": "archive_to_mac_then_release",
+      "approved": false,
+      "file_count": 7,
+      "logical_bytes": 395372320,
+      "allocated_bytes_path_sum": 395383616,
+      "unique_allocated_bytes": 395383616,
+      "reclaimable_all_links_removed_bytes": 395383616,
+      "retained_by_other_hardlinks_bytes": 0,
+      "estimated_release_bytes": 395383616,
+      "current_references": [
+        "Completed R10 formal model retained; historical smoke configuration exists",
+        "Candidate banks, scores, source snapshots and job logs remain protected separately."
+      ],
+      "basis": "RT full smoke has reproducibility value but is not the current R15/R18 run; retain the full directory and linked job evidence in Mac archive instead of discarding weights.",
+      "risk": "Medium; no complete Mac weight copy confirmed at corresponding path. Old replay may require exact path restore. Name/small score alone is not a deletion reason.",
+      "recoverability": "Archive exact full run plus dependency manifest to Mac, verify, then release Windows after approval.",
+      "mac_backup": {
+        "path": "/Users/hualaiwu/Documents/mmd/runs/rgbdt/mmd-r10-rtdetr-full-20261127-080316-smoke",
+        "status": "weight_payload_missing_at_corresponding_path",
+        "global_mac_search": false
+      },
+      "required_before_any_action": "Archive and verify full run, resolve old smoke completion/recovery references and retain job logs; explicit approval. No training rerun required.",
+      "r18_approval_bound_path_matches": [],
+      "public_index_path_references": []
+    },
+    {
+      "id": "C05",
+      "machine": "Windows/tianxuan",
+      "classification": "C",
+      "paths": [
+        "C:/Users/96451/projects/mmd/runs/rgbdt/mmd-r7-rtdetr-20261126-100654-smoke"
+      ],
+      "type": "historical training directory",
+      "proposed_action": "archive_to_mac_then_release",
+      "approved": false,
+      "file_count": 7,
+      "logical_bytes": 395328020,
+      "allocated_bytes_path_sum": 395338560,
+      "unique_allocated_bytes": 395338560,
+      "reclaimable_all_links_removed_bytes": 395338560,
+      "retained_by_other_hardlinks_bytes": 0,
+      "estimated_release_bytes": 395338560,
+      "current_references": [
+        "Completed R7 formal model retained; historical smoke configuration exists",
+        "Candidate banks, scores, source snapshots and job logs remain protected separately."
+      ],
+      "basis": "RT smoke has reproducibility value but is not the current R15/R18 run; retain the full directory and linked job evidence in Mac archive instead of discarding weights.",
+      "risk": "Medium; no complete Mac weight copy confirmed at corresponding path. Old replay may require exact path restore. Name/small score alone is not a deletion reason.",
+      "recoverability": "Archive exact full run plus dependency manifest to Mac, verify, then release Windows after approval.",
+      "mac_backup": {
+        "path": "/Users/hualaiwu/Documents/mmd/runs/rgbdt/mmd-r7-rtdetr-20261126-100654-smoke",
+        "status": "weight_payload_missing_at_corresponding_path",
+        "global_mac_search": false
+      },
+      "required_before_any_action": "Archive and verify full run, resolve old smoke completion/recovery references and retain job logs; explicit approval. No training rerun required.",
+      "r18_approval_bound_path_matches": [],
+      "public_index_path_references": []
+    },
+    {
+      "id": "C06",
+      "machine": "Windows/tianxuan",
+      "classification": "C",
+      "paths": [
+        "C:/Users/96451/projects/mmd/runs/rgbdt/mmd-r7-rtdetr-20261125-215359-smoke"
+      ],
+      "type": "historical training directory",
+      "proposed_action": "archive_to_mac_then_release",
+      "approved": false,
+      "file_count": 7,
+      "logical_bytes": 395328020,
+      "allocated_bytes_path_sum": 395338560,
+      "unique_allocated_bytes": 395338560,
+      "reclaimable_all_links_removed_bytes": 395338560,
+      "retained_by_other_hardlinks_bytes": 0,
+      "estimated_release_bytes": 395338560,
+      "current_references": [
+        "R7 recovery history retained; historical run status requires final archive review",
+        "Candidate banks, scores, source snapshots and job logs remain protected separately."
+      ],
+      "basis": "RT earlier smoke has reproducibility value but is not the current R15/R18 run; retain the full directory and linked job evidence in Mac archive instead of discarding weights.",
+      "risk": "Medium; no complete Mac weight copy confirmed at corresponding path. Old replay may require exact path restore. Name/small score alone is not a deletion reason.",
+      "recoverability": "Archive exact full run plus dependency manifest to Mac, verify, then release Windows after approval.",
+      "mac_backup": {
+        "path": "/Users/hualaiwu/Documents/mmd/runs/rgbdt/mmd-r7-rtdetr-20261125-215359-smoke",
+        "status": "weight_payload_missing_at_corresponding_path",
+        "global_mac_search": false
+      },
+      "required_before_any_action": "Archive and verify full run, resolve old smoke completion/recovery references and retain job logs; explicit approval. No training rerun required.",
+      "r18_approval_bound_path_matches": [],
+      "public_index_path_references": []
+    },
+    {
+      "id": "C07",
+      "machine": "Windows/tianxuan",
+      "classification": "C",
+      "paths": [
+        "C:/Users/96451/projects/mmd/runs/rgbdt/mmd-r6-p0-20261125-124253"
+      ],
+      "type": "historical training directory",
+      "proposed_action": "archive_to_mac_then_release",
+      "approved": false,
+      "file_count": 16,
+      "logical_bytes": 267595270,
+      "allocated_bytes_path_sum": 267620768,
+      "unique_allocated_bytes": 267620768,
+      "reclaimable_all_links_removed_bytes": 267620768,
+      "retained_by_other_hardlinks_bytes": 0,
+      "estimated_release_bytes": 267620768,
+      "current_references": [
+        "docs/MMD_R6_post_training_review_claude.md; R14 R6/P0 candidate references",
+        "Candidate banks, scores, source snapshots and job logs remain protected separately."
+      ],
+      "basis": "R6 controlled negative run has reproducibility value but is not the current R15/R18 run; retain the full directory and linked job evidence in Mac archive instead of discarding weights.",
+      "risk": "Medium; no complete Mac weight copy confirmed at corresponding path. Old replay may require exact path restore. Name/small score alone is not a deletion reason.",
+      "recoverability": "Archive exact full run plus dependency manifest to Mac, verify, then release Windows after approval.",
+      "mac_backup": {
+        "path": "/Users/hualaiwu/Documents/mmd/runs/rgbdt/mmd-r6-p0-20261125-124253",
+        "status": "weight_payload_missing_at_corresponding_path",
+        "global_mac_search": false
+      },
+      "required_before_any_action": "Archive and verify full run, resolve old smoke completion/recovery references and retain job logs; explicit approval. No training rerun required. Public index references must remain intact; archive must preserve the referenced weights and their identities, with exact-path restoration available for replay.",
+      "r18_approval_bound_path_matches": [],
+      "public_index_path_references": [
+        {
+          "index": "docs/MMD_R14_assets.json",
+          "path": "runs/rgbdt/mmd-r6-p0-20261125-124253/weights/best.pt"
+        },
+        {
+          "index": "docs/MMD_R14_assets.json",
+          "path": "runs/rgbdt/mmd-r6-p0-20261125-124253/weights/last.pt"
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "machine": "Windows/tianxuan",
+      "classification": "C",
+      "paths": [
+        "C:/Users/96451/projects/mmd/runs/rgbdt/mmd-r6-p3-20261125-124253"
+      ],
+      "type": "historical training directory",
+      "proposed_action": "archive_to_mac_then_release",
+      "approved": false,
+      "file_count": 16,
+      "logical_bytes": 267595261,
+      "allocated_bytes_path_sum": 267620768,
+      "unique_allocated_bytes": 267620768,
+      "reclaimable_all_links_removed_bytes": 267620768,
+      "retained_by_other_hardlinks_bytes": 0,
+      "estimated_release_bytes": 267620768,
+      "current_references": [
+        "docs/MMD_R6_post_training_review_claude.md; R14 R6/P3 candidate references",
+        "Candidate banks, scores, source snapshots and job logs remain protected separately."
+      ],
+      "basis": "R6 controlled negative run has reproducibility value but is not the current R15/R18 run; retain the full directory and linked job evidence in Mac archive instead of discarding weights.",
+      "risk": "Medium; no complete Mac weight copy confirmed at corresponding path. Old replay may require exact path restore. Name/small score alone is not a deletion reason.",
+      "recoverability": "Archive exact full run plus dependency manifest to Mac, verify, then release Windows after approval.",
+      "mac_backup": {
+        "path": "/Users/hualaiwu/Documents/mmd/runs/rgbdt/mmd-r6-p3-20261125-124253",
+        "status": "weight_payload_missing_at_corresponding_path",
+        "global_mac_search": false
+      },
+      "required_before_any_action": "Archive and verify full run, resolve old smoke completion/recovery references and retain job logs; explicit approval. No training rerun required. Public index references must remain intact; archive must preserve the referenced weights and their identities, with exact-path restoration available for replay.",
+      "r18_approval_bound_path_matches": [],
+      "public_index_path_references": [
+        {
+          "index": "docs/MMD_R14_assets.json",
+          "path": "runs/rgbdt/mmd-r6-p3-20261125-124253/weights/best.pt"
+        },
+        {
+          "index": "docs/MMD_R14_assets.json",
+          "path": "runs/rgbdt/mmd-r6-p3-20261125-124253/weights/last.pt"
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "machine": "Windows/tianxuan",
+      "classification": "C",
+      "paths": [
+        "C:/Users/96451/projects/mmd/weights/pretrained/rfdetr/rf-detr-small.pth",
+        "C:/Users/96451/projects/mmd/weights/pretrained/deim/deim_s_coco.pth",
+        "C:/Users/96451/projects/mmd/weights/pretrained/deim/deim_m_coco.pth"
+      ],
+      "type": "official unused-variant weights",
+      "proposed_action": "archive_to_mac_then_release",
+      "approved": false,
+      "file_count": 3,
+      "logical_bytes": 507056842,
+      "allocated_bytes_path_sum": 507064320,
+      "unique_allocated_bytes": 507064320,
+      "reclaimable_all_links_removed_bytes": 507064320,
+      "retained_by_other_hardlinks_bytes": 0,
+      "estimated_release_bytes": 507064320,
+      "current_references": [
+        "weights/pretrained/rfdetr/registry.json",
+        "weights/pretrained/deim/registry.json"
+      ],
+      "basis": "Small/medium variants are registered historical initialization options; current R15/R18 use other exact weights.",
+      "risk": "Medium; registry/replay tools can expect these paths. Keep registry and hashes; restore before using those variants.",
+      "recoverability": "Official URLs in registries or verified Mac archive. Do not assume network availability.",
+      "mac_backup": {
+        "status": "not_fully_verified",
+        "reason": "Not counted as already backed-up."
+      },
+      "required_before_any_action": "Separate explicit per-item user approval; recheck current state and file identity; no action performed in this audit.",
+      "r18_approval_bound_path_matches": [],
+      "public_index_path_references": []
+    },
+    {
+      "id": "C10",
+      "machine": "Windows/tianxuan",
+      "classification": "C",
+      "paths": [
+        "C:/Users/96451/.conda/pkgs"
+      ],
+      "type": "shared package cache",
+      "proposed_action": "manual_review_only",
+      "approved": false,
+      "file_count": 10687,
+      "logical_bytes": 1370954027,
+      "allocated_bytes_path_sum": 1389885392,
+      "unique_allocated_bytes": 1389885392,
+      "reclaimable_all_links_removed_bytes": 1302837064,
+      "retained_by_other_hardlinks_bytes": 87048328,
+      "estimated_release_bytes": 0,
+      "current_references": [
+        "C:/Users/96451/.conda/envs/fusion; shared Python/Tk/OpenSSL payload"
+      ],
+      "basis": "Conda cache has hardlinks to fusion; removing cache paths would release only unshared portions, and non-MMD package ownership remains unknown.",
+      "risk": "Medium; offline recovery cost and shared-user cache. No global cache-clean command recommended.",
+      "recoverability": "Conda package downloads, conditional on network; retain exact environment locks.",
+      "mac_backup": {
+        "status": "not_verified",
+        "reason": "No complete Mac payload backup claimed for this item."
+      },
+      "required_before_any_action": "Separate explicit per-item user approval; recheck current state and file identity; no action performed in this audit."
+    },
+    {
+      "id": "D01",
+      "machine": "Windows/tianxuan",
+      "classification": "D",
+      "paths": [
+        "C:/Users/96451/.cache/huggingface"
+      ],
+      "type": "model cache",
+      "proposed_action": "retain_unknown",
+      "approved": false,
+      "file_count": 23,
+      "logical_bytes": 1214415195,
+      "allocated_bytes_path_sum": 1214440416,
+      "unique_allocated_bytes": 1214440416,
+      "reclaimable_all_links_removed_bytes": 1214440416,
+      "retained_by_other_hardlinks_bytes": 0,
+      "estimated_release_bytes": 0,
+      "current_references": [
+        "Current dependency relation unresolved; .bin and .safetensors not assumed interchangeable"
+      ],
+      "basis": "Two OpenAI CLIP revisions/formats occupy most space. Could relate to installed RF/other tooling; no proven MMD-unused ownership.",
+      "risk": "Unknown; retain.",
+      "recoverability": "Model repository revision if network permits; payload identity not independently checked.",
+      "mac_backup": {
+        "status": "not_verified",
+        "reason": "No complete Mac payload backup claimed for this item."
+      },
+      "required_before_any_action": "Separate explicit per-item user approval; recheck current state and file identity; no action performed in this audit."
+    },
+    {
+      "id": "A01",
+      "machine": "Windows/tianxuan",
+      "classification": "A",
+      "paths": [
+        "C:/Users/96451/projects/mmd/.r11-envs/deim"
+      ],
+      "type": "environment",
+      "proposed_action": "retain",
+      "approved": false,
+      "file_count": 35892,
+      "logical_bytes": 6461221506,
+      "allocated_bytes_path_sum": 6534252016,
+      "unique_allocated_bytes": 6534252016,
+      "reclaimable_all_links_removed_bytes": 704316896,
+      "retained_by_other_hardlinks_bytes": 5829935120,
+      "estimated_release_bytes": 0,
+      "current_references": [
+        "Current R15/R18/production and historical identity chains"
+      ],
+      "basis": "Active DEIMv2; same runtime is R18 C2 fallback.",
+      "risk": "High if changed during active lifecycle.",
+      "recoverability": "Do not rely on reconstruction while tasks are active.",
+      "mac_backup": {
+        "status": "not_verified",
+        "reason": "No complete Mac payload backup claimed for this item."
+      },
+      "required_before_any_action": "Separate explicit per-item user approval; recheck current state and file identity; no action performed in this audit."
+    },
+    {
+      "id": "A02",
+      "machine": "Windows/tianxuan",
+      "classification": "A",
+      "paths": [
+        "C:/Users/96451/projects/mmd/.r12-envs/rfdetr"
+      ],
+      "type": "environment",
+      "proposed_action": "retain",
+      "approved": false,
+      "file_count": 38823,
+      "logical_bytes": 6664155050,
+      "allocated_bytes_path_sum": 6742974152,
+      "unique_allocated_bytes": 6742974152,
+      "reclaimable_all_links_removed_bytes": 913039032,
+      "retained_by_other_hardlinks_bytes": 5829935120,
+      "estimated_release_bytes": 0,
+      "current_references": [
+        "Current R15/R18/production and historical identity chains"
+      ],
+      "basis": "RF native export/replay; R15/R18 upstream evidence and production RF; shared Torch with active DEIM.",
+      "risk": "High if changed during active lifecycle.",
+      "recoverability": "Do not rely on reconstruction while tasks are active.",
+      "mac_backup": {
+        "status": "not_verified",
+        "reason": "No complete Mac payload backup claimed for this item."
+      },
+      "required_before_any_action": "Separate explicit per-item user approval; recheck current state and file identity; no action performed in this audit."
+    },
+    {
+      "id": "A03",
+      "machine": "Windows/tianxuan",
+      "classification": "A",
+      "paths": [
+        "C:/Users/96451/projects/mmd/.r18-envs/cascade"
+      ],
+      "type": "environment",
+      "proposed_action": "retain",
+      "approved": false,
+      "file_count": 34835,
+      "logical_bytes": 6524463312,
+      "allocated_bytes_path_sum": 6592652992,
+      "unique_allocated_bytes": 6592652992,
+      "reclaimable_all_links_removed_bytes": 6592652992,
+      "retained_by_other_hardlinks_bytes": 0,
+      "estimated_release_bytes": 0,
+      "current_references": [
+        "Current R15/R18/production and historical identity chains"
+      ],
+      "basis": "Approved Cascade runtime; independent Torch install currently intentional.",
+      "risk": "High if changed during active lifecycle.",
+      "recoverability": "Do not rely on reconstruction while tasks are active.",
+      "mac_backup": {
+        "status": "not_verified",
+        "reason": "No complete Mac payload backup claimed for this item."
+      },
+      "required_before_any_action": "Separate explicit per-item user approval; recheck current state and file identity; no action performed in this audit."
+    },
+    {
+      "id": "A04",
+      "machine": "Windows/tianxuan",
+      "classification": "A",
+      "paths": [
+        "C:/Users/96451/.conda/envs/fusion"
+      ],
+      "type": "base Conda environment",
+      "proposed_action": "retain",
+      "approved": false,
+      "file_count": 62999,
+      "logical_bytes": 5965222765,
+      "allocated_bytes_path_sum": 6077138256,
+      "unique_allocated_bytes": 6077138256,
+      "reclaimable_all_links_removed_bytes": 5990089928,
+      "retained_by_other_hardlinks_bytes": 87048328,
+      "estimated_release_bytes": 0,
+      "current_references": [
+        "Current R15/R18/production and historical identity chains"
+      ],
+      "basis": "Base interpreter for all three venvs plus CPU scoring; active processes resolve to this python.exe.",
+      "risk": "High if changed during active lifecycle.",
+      "recoverability": "Do not rely on reconstruction while tasks are active.",
+      "mac_backup": {
+        "status": "not_verified",
+        "reason": "No complete Mac payload backup claimed for this item."
+      },
+      "required_before_any_action": "Separate explicit per-item user approval; recheck current state and file identity; no action performed in this audit."
+    },
+    {
+      "id": "A05",
+      "machine": "Windows/tianxuan",
+      "classification": "A",
+      "paths": [
+        "C:/Users/96451/projects/mmd/datasets/Train2000",
+        "C:/Users/96451/projects/mmd/datasets/Test1000"
+      ],
+      "type": "extracted datasets",
+      "proposed_action": "retain",
+      "approved": false,
+      "file_count": 11001,
+      "logical_bytes": 19086180555,
+      "allocated_bytes_path_sum": 19104968120,
+      "unique_allocated_bytes": 19104968120,
+      "reclaimable_all_links_removed_bytes": 12767620536,
+      "retained_by_other_hardlinks_bytes": 6337347584,
+      "estimated_release_bytes": 0,
+      "current_references": [
+        "Current R15/R18/production and historical identity chains"
+      ],
+      "basis": "Current training and future inference inputs; no archive proposal.",
+      "risk": "High if changed during active lifecycle.",
+      "recoverability": "Do not rely on reconstruction while tasks are active.",
+      "mac_backup": {
+        "status": "not_verified",
+        "reason": "No complete Mac payload backup claimed for this item."
+      },
+      "required_before_any_action": "Separate explicit per-item user approval; recheck current state and file identity; no action performed in this audit."
+    },
+    {
+      "id": "A06",
+      "machine": "Windows/tianxuan",
+      "classification": "A",
+      "paths": [
+        "C:/Users/96451/projects/mmd/datasets/Test1000.zip"
+      ],
+      "type": "official source archive",
+      "proposed_action": "retain",
+      "approved": false,
+      "file_count": 1,
+      "logical_bytes": 5791146877,
+      "allocated_bytes_path_sum": 5791150080,
+      "unique_allocated_bytes": 5791150080,
+      "reclaimable_all_links_removed_bytes": 5791150080,
+      "retained_by_other_hardlinks_bytes": 0,
+      "estimated_release_bytes": 0,
+      "current_references": [
+        "Current R15/R18/production and historical identity chains"
+      ],
+      "basis": "r14_v09_submission.py explicitly references this path; production contract depends on it even with Mac metadata-equivalent backup.",
+      "risk": "High if changed during active lifecycle.",
+      "recoverability": "Do not rely on reconstruction while tasks are active.",
+      "mac_backup": {
+        "status": "not_verified",
+        "reason": "No complete Mac payload backup claimed for this item."
+      },
+      "required_before_any_action": "Separate explicit per-item user approval; recheck current state and file identity; no action performed in this audit."
+    },
+    {
+      "id": "A07",
+      "machine": "Windows/tianxuan",
+      "classification": "A",
+      "paths": [
+        "C:/Users/96451/projects/mmd/runs/data"
+      ],
+      "type": "dataset views and manifests",
+      "proposed_action": "retain",
+      "approved": false,
+      "file_count": 2006,
+      "logical_bytes": 6341465079,
+      "allocated_bytes_path_sum": 6345555968,
+      "unique_allocated_bytes": 6345555968,
+      "reclaimable_all_links_removed_bytes": 8208384,
+      "retained_by_other_hardlinks_bytes": 6337347584,
+      "estimated_release_bytes": 0,
+      "current_references": [
+        "Current R15/R18/production and historical identity chains"
+      ],
+      "basis": "RF2000 images are hardlinks, almost no duplicate physical recovery; annotations and splits are active.",
+      "risk": "High if changed during active lifecycle.",
+      "recoverability": "Do not rely on reconstruction while tasks are active.",
+      "mac_backup": {
+        "status": "not_verified",
+        "reason": "No complete Mac payload backup claimed for this item."
+      },
+      "required_before_any_action": "Separate explicit per-item user approval; recheck current state and file identity; no action performed in this audit."
+    },
+    {
+      "id": "A08",
+      "machine": "Windows/tianxuan",
+      "classification": "A",
+      "paths": [
+        "C:/Users/96451/projects/mmd/runs/rgbdt/mmd-r15-deimv2-large-1400-20261129-003315-queue",
+        "C:/Users/96451/projects/mmd/runs/val/mmd-r15-jobs/job-20261129-003315"
+      ],
+      "type": "active run and upstream package",
+      "proposed_action": "retain",
+      "approved": false,
+      "file_count": 1430,
+      "logical_bytes": 5341710511,
+      "allocated_bytes_path_sum": 5343723824,
+      "unique_allocated_bytes": 5343723824,
+      "reclaimable_all_links_removed_bytes": 2165879088,
+      "retained_by_other_hardlinks_bytes": 3177844736,
+      "estimated_release_bytes": 0,
+      "current_references": [
+        "Current R15/R18/production and historical identity chains"
+      ],
+      "basis": "R15 active; R18 verifies both completed RF and later DEIM package including every indexed file.",
+      "risk": "High if changed during active lifecycle.",
+      "recoverability": "Do not rely on reconstruction while tasks are active.",
+      "mac_backup": {
+        "status": "not_verified",
+        "reason": "No complete Mac payload backup claimed for this item."
+      },
+      "required_before_any_action": "Separate explicit per-item user approval; recheck current state and file identity; no action performed in this audit."
+    },
+    {
+      "id": "A09",
+      "machine": "Windows/tianxuan",
+      "classification": "A",
+      "paths": [
+        "C:/Users/96451/projects/mmd/runs/rgbdt/mmd-r15-rf-large-1400-20261129-003315-queue"
+      ],
+      "type": "completed upstream run",
+      "proposed_action": "retain",
+      "approved": false,
+      "file_count": 13,
+      "logical_bytes": 3177820330,
+      "allocated_bytes_path_sum": 3177844736,
+      "unique_allocated_bytes": 3177844736,
+      "reclaimable_all_links_removed_bytes": 0,
+      "retained_by_other_hardlinks_bytes": 3177844736,
+      "estimated_release_bytes": 0,
+      "current_references": [
+        "Current R15/R18/production and historical identity chains"
+      ],
+      "basis": "RF checkpoints hardlinked into protected upstream bundle; removing only this alias does not free payload.",
+      "risk": "High if changed during active lifecycle.",
+      "recoverability": "Do not rely on reconstruction while tasks are active.",
+      "mac_backup": {
+        "status": "not_verified",
+        "reason": "No complete Mac payload backup claimed for this item."
+      },
+      "required_before_any_action": "Separate explicit per-item user approval; recheck current state and file identity; no action performed in this audit."
+    },
+    {
+      "id": "A10",
+      "machine": "Windows/tianxuan",
+      "classification": "A",
+      "paths": [
+        "C:/Users/96451/projects/mmd/runs/ops/r18-jobs",
+        "C:/Users/96451/projects/mmd/runs/ops/r18-approved.json",
+        "C:/Users/96451/projects/mmd/runs/ops/r18-preparation",
+        "C:/Users/96451/projects/mmd/external/mmdetection-r18"
+      ],
+      "type": "approved handoff and preparation",
+      "proposed_action": "retain",
+      "approved": false,
+      "file_count": 2864,
+      "logical_bytes": 604669040,
+      "allocated_bytes_path_sum": 608877528,
+      "unique_allocated_bytes": 608877528,
+      "reclaimable_all_links_removed_bytes": 608877528,
+      "retained_by_other_hardlinks_bytes": 0,
+      "estimated_release_bytes": 0,
+      "current_references": [
+        "Current R15/R18/production and historical identity chains"
+      ],
+      "basis": "All1983 approved identity paths and transitive dependencies remain protected; CPU probe not a cleanup target now.",
+      "risk": "High if changed during active lifecycle.",
+      "recoverability": "Do not rely on reconstruction while tasks are active.",
+      "mac_backup": {
+        "status": "not_verified",
+        "reason": "No complete Mac payload backup claimed for this item."
+      },
+      "required_before_any_action": "Separate explicit per-item user approval; recheck current state and file identity; no action performed in this audit."
+    },
+    {
+      "id": "A11",
+      "machine": "Windows/tianxuan",
+      "classification": "A",
+      "paths": [
+        "C:/Users/96451/projects/mmd/runs/rgbdt/mmd-r15-rf-large-1400-20261128-234914-smoke",
+        "C:/Users/96451/projects/mmd/runs/rgbdt/mmd-r15-deimv2-large-1400-20261129-000712-smoke"
+      ],
+      "type": "current admission runs",
+      "proposed_action": "retain",
+      "approved": false,
+      "file_count": 17,
+      "logical_bytes": 2010606774,
+      "allocated_bytes_path_sum": 2010637520,
+      "unique_allocated_bytes": 2010637520,
+      "reclaimable_all_links_removed_bytes": 2010637520,
+      "retained_by_other_hardlinks_bytes": 0,
+      "estimated_release_bytes": 0,
+      "current_references": [
+        "Current R15/R18/production and historical identity chains"
+      ],
+      "basis": "Current R15 admission/recovery proof; Mac smoke evidence bundles do not include training checkpoint payloads.",
+      "risk": "High if changed during active lifecycle.",
+      "recoverability": "Do not rely on reconstruction while tasks are active.",
+      "mac_backup": {
+        "status": "not_verified",
+        "reason": "No complete Mac payload backup claimed for this item."
+      },
+      "required_before_any_action": "Separate explicit per-item user approval; recheck current state and file identity; no action performed in this audit."
+    },
+    {
+      "id": "A12",
+      "machine": "Windows/tianxuan",
+      "classification": "A",
+      "paths": [
+        "C:/Users/96451/projects/mmd/torch-2.7.1+cu128-cp310-cp310-win_amd64.whl",
+        "C:/Users/96451/projects/mmd/torchvision-0.22.1+cu128-cp310-cp310-win_amd64.whl"
+      ],
+      "type": "offline installers",
+      "proposed_action": "retain",
+      "approved": false,
+      "file_count": 2,
+      "logical_bytes": 3280702805,
+      "allocated_bytes_path_sum": 3280703488,
+      "unique_allocated_bytes": 3280703488,
+      "reclaimable_all_links_removed_bytes": 3280703488,
+      "retained_by_other_hardlinks_bytes": 0,
+      "estimated_release_bytes": 0,
+      "current_references": [
+        "Current R15/R18/production and historical identity chains"
+      ],
+      "basis": "Exact official wheel SHAs already verified by R18 setup; no Mac copy found, network historically slow.",
+      "risk": "High if changed during active lifecycle.",
+      "recoverability": "Do not rely on reconstruction while tasks are active.",
+      "mac_backup": {
+        "status": "not_verified",
+        "reason": "No complete Mac payload backup claimed for this item."
+      },
+      "required_before_any_action": "Separate explicit per-item user approval; recheck current state and file identity; no action performed in this audit."
+    },
+    {
+      "id": "A13",
+      "machine": "Windows/tianxuan",
+      "classification": "A",
+      "paths": [
+        "C:/Users/96451/projects/mmd/DEIM-09d35d53d39ee3145a1e61e3a989b28b9468d1dd.zip",
+        "C:/Users/96451/projects/mmd/runs/ops/r15-research/deimv2",
+        "C:/Users/96451/projects/mmd/external/DEIM"
+      ],
+      "type": "pinned source archives and trees",
+      "proposed_action": "retain",
+      "approved": false,
+      "file_count": 409,
+      "logical_bytes": 7672330,
+      "allocated_bytes_path_sum": 8450864,
+      "unique_allocated_bytes": 8450864,
+      "reclaimable_all_links_removed_bytes": 8450864,
+      "retained_by_other_hardlinks_bytes": 0,
+      "estimated_release_bytes": 0,
+      "current_references": [
+        "Current R15/R18/production and historical identity chains"
+      ],
+      "basis": "R11/R15 loaders validate source archives; extracted source alone does not replace identity contract.",
+      "risk": "High if changed during active lifecycle.",
+      "recoverability": "Do not rely on reconstruction while tasks are active.",
+      "mac_backup": {
+        "status": "not_verified",
+        "reason": "No complete Mac payload backup claimed for this item."
+      },
+      "required_before_any_action": "Separate explicit per-item user approval; recheck current state and file identity; no action performed in this audit."
+    },
+    {
+      "id": "A14",
+      "machine": "Windows/tianxuan",
+      "classification": "A",
+      "paths": [
+        "C:/Users/96451/projects/mmd/.git",
+        "C:/Users/96451/projects/mmd/.e02-split",
+        "C:/Users/96451/projects/mmd/submission"
+      ],
+      "type": "repository split and submission",
+      "proposed_action": "retain",
+      "approved": false,
+      "file_count": 54,
+      "logical_bytes": 2143251,
+      "allocated_bytes_path_sum": 2201240,
+      "unique_allocated_bytes": 2201240,
+      "reclaimable_all_links_removed_bytes": 2201240,
+      "retained_by_other_hardlinks_bytes": 0,
+      "estimated_release_bytes": 0,
+      "current_references": [
+        "Current R15/R18/production and historical identity chains"
+      ],
+      "basis": "Keep history, official split and submission entry assets; no git cleaning.",
+      "risk": "High if changed during active lifecycle.",
+      "recoverability": "Do not rely on reconstruction while tasks are active.",
+      "mac_backup": {
+        "status": "not_verified",
+        "reason": "No complete Mac payload backup claimed for this item."
+      },
+      "required_before_any_action": "Separate explicit per-item user approval; recheck current state and file identity; no action performed in this audit."
+    }
+  ],
+  "future_after_R18_only_not_in_totals": {
+    "paths": [
+      "C:/Users/96451/projects/mmd/runs/rgbdt/mmd-r15-rf-large-1400-20261129-003315-queue",
+      "C:/Users/96451/projects/mmd/runs/val/mmd-r15-jobs/job-20261129-003315/rf-large-1400"
+    ],
+    "file_count": 1337,
+    "logical_bytes": 6409354392,
+    "allocated_bytes_path_sum": 6411232912,
+    "unique_allocated_bytes": 3233388176,
+    "reclaimable_all_links_removed_bytes": 3233388176,
+    "retained_by_other_hardlinks_bytes": 0,
+    "current_classification": "A",
+    "approved": false,
+    "reason": "Both aliases remain required for R18 verification. Mac sealed1323-file bundle is present with metadata and prior SHA acceptance; run-only extras need archive review. Release only after R18 terminal lifecycle and future dependency review."
+  }
+}

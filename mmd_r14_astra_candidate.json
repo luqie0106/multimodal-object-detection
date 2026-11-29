@@ -1,0 +1,45 @@
+{
+  "protocol": "mmd-r14-astra-research-proposal-v1",
+  "status": "proposal_for_three_party_review_not_frozen_production",
+  "experiment_id": "fixed15_F4_n70",
+  "evidence": "runs/val/mmd-r14-astra/scores/fixed15_F4_n70.json",
+  "input_index": "docs/MMD_R14_assets.json",
+  "recipe": {
+    "yolo_f1_channel_order": [
+      "a1024", "b2long_1024", "a1152", "b1152", "b1024_flip", "a1024_flip",
+      "r0_1024", "r1_1280", "r1_1280_flip", "r1_1536", "r1_tiles_2x2", "b2long_1280"
+    ],
+    "yolo_f1_weights": [0.5, 1, 0.5, 1, 1, 0.5, 1, 2, 1, 1, 0.5, 1],
+    "yolo_weight_multiplier": "3/11",
+    "yolo_total_weight": 3,
+    "append_order": ["RT1400-1024", "DEIM-Native-Final", "RF-native-Final"],
+    "append_weights": [4, 4, 4],
+    "class_aware_nms_iou": {"RT1400-1024": 0.7, "DEIM-Native-Final": 0.7, "RF-native-Final": 0.7},
+    "nms_suppression": "strict IoU > threshold",
+    "pre_fusion_top100": false,
+    "total_weight": 15,
+    "wbf": {"iou": 0.75, "conf_type": "avg", "allows_overflow": false, "skip_box_thr": 0.001},
+    "output": "postproc_eval.submit(rows,0)",
+    "evaluation_image_order": ".e02-split/multimodal_val_30.txt"
+  },
+  "rf": {
+    "checkpoint": "runs/rgbdt/mmd-r12-rf-M-1024-b2-a8-20261127-221714-train/last.ckpt",
+    "checkpoint_sha256": "ba464af687a5f6738c31817462f98e9d407ac4db3390b416a22be0232d313896",
+    "state": "final epoch100 EMA, callbacks.average_model_state_dict.module.model",
+    "candidate_sha256": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895",
+    "export_contract": "validated official aspect-preserving validation loader, padded NestedTensor, native FP16 autocast, official postprocessor raw300"
+  },
+  "production_mapping_for_review_only": {
+    "YOLO": "corresponding frozen V08 production checkpoints and views; keep source raw candidates",
+    "RT": "frozen V08 RTfull1024",
+    "DEIM": "same Train1400 final100 Native",
+    "RF": "same Train1400 final100 native export contract",
+    "limitation": "Train1400 proxy gain is not independently measured on full production parents; no Test1000 tuning"
+  },
+  "low_cost_alternative": {
+    "experiment_id": "Final_YOLO3",
+    "yolo_channels": ["b2long_1024", "r0_1024", "r1_1280"],
+    "yolo_weights": [0.75, 0.75, 1.5],
+    "other_members_and_parameters": "same as main proposal"
+  }
+}

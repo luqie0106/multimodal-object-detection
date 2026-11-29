@@ -16,8 +16,7 @@ foreach($required in @(
  'attempt-','Move-Item (Join-Path $job $name)','$plan.code_identity','source-identity')){
  if(!$source.Contains($required)){throw "Missing V08 launcher contract: $required"}
 }
-if($source -notmatch 'while\(!\(Test-Path "\$dependency/exit_code\.txt"\)\)'){throw 'R13 must wait for the R12 pipeline exit marker'}
-if($source -notmatch "exit_code\.txt.*-Raw\)\.Trim\(\) -ne '0'"){throw 'R13 must reject unsuccessful R12 completion'}
+if($source -match 'waiting-for-complete-R12'){throw 'V08 must not depend on unrelated RF scoring'}
 if($source -notmatch 'if\(\$Resume\).*code_identity' -and $source -notmatch '\$plan\.code_identity -ne \$identity'){throw 'Missing source identity validation'}
 if($source -match 'ExecutionTimeLimit.*FromMinutes|DeadlineUtc'){throw 'R13 must not impose a hard workload timeout'}
 if($source -notmatch '\$stage -eq ''collect''\)\{\$python=\$deimPy'){throw 'DEIM native collection must run in the DEIM environment'}

@@ -1,0 +1,36 @@
+{
+  "protocol": "mmd-r15-astra-frozen-exploration-v1",
+  "status": "research only, no official submission",
+  "base": "V09 Train1400 H600 proxy",
+  "primary_new_asset": "RF Large Final100 EMA",
+  "outer_folds": {"count": 5, "scene_disjoint": true, "seed": 1501, "balance": "image counts only"},
+  "model_selection": "none; all parameters fixed before OOF results",
+  "ranking": {
+    "proposals": "V09 pre-submit top200 valid boxes",
+    "target": "mean one-to-one greedy match at ten official IoU thresholds in original V09 score order",
+    "model": "HistGradientBoostingRegressor",
+    "loss": "squared_error",
+    "max_iter": 60,
+    "max_leaf_nodes": 7,
+    "learning_rate": 0.05,
+    "min_samples_leaf": 200,
+    "l2_regularization": 10,
+    "early_stopping": false,
+    "random_state": 1501,
+    "score": "clip(predicted_quality,0.001001,1); original score breaks exact ties only",
+    "large_ablation": "identical OOF model fitted without the eight Large features; no model selection"
+  },
+  "geometry": {
+    "anchors": "V09 submitted top100; class/score unchanged",
+    "donors": ["YOLO twelve raw views", "RT NMS70", "DEIM NMS70", "RF Medium raw Final", "RF Large raw Final"],
+    "association": "same-class maximum IoU>=0.5",
+    "interpolation": [0.5,1.0],
+    "model": "StandardScaler + Ridge",
+    "alpha": 100,
+    "target": "change in mean threshold-hit quality at ten official IoUs",
+    "minimum_predicted_gain": 0.01,
+    "large_ablation": "same fitted all-source model, disable Large options; no retraining or tuning"
+  },
+  "statistics": {"bootstrap_repeats": 300,"seed": 20261124,"largest_scene_omissions":8},
+  "stopping": "No hyperparameter sweep. If no stable gain, report negative result; no full-H600 fit portrayed as validation."
+}

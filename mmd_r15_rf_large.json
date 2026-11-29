@@ -1,0 +1,29 @@
+{
+  "schema": "mmd-r15-rf-v1",
+  "id": "rf-large-1400",
+  "model": "RFDETRLarge",
+  "training_images": 1400,
+  "resolution": 1024,
+  "batch_size": 2,
+  "grad_accum_steps": 8,
+  "gradient_checkpointing": true,
+  "epochs": 100,
+  "initialization": {
+    "path": "weights/pretrained/rfdetr/rf-detr-large-2026.pth",
+    "url": "https://repo.roboflow.com/rfdetr/rf-detr-large-2026.pth",
+    "md5": "5cb72153541cbcb9aa6efa26222acc75"
+  },
+  "train": {
+    "lr": 0.0001, "lr_encoder": 0.00015, "optimizer": "adamw",
+    "weight_decay": 0.0001, "lr_scheduler": "cosine",
+    "lr_scheduler_kwargs": {"min_factor": 0.1}, "warmup_epochs": 2,
+    "amp_dtype": "fp16", "use_ema": true, "multi_scale": false,
+    "expanded_scales": false, "num_workers": 2, "eval_batch_size": 1,
+    "checkpoint_interval": 25, "seed": 0, "run_test": false,
+    "early_stopping": false, "tensorboard": false, "wandb": false,
+    "progress_bar": "tqdm", "eval_max_dets": 100, "eval_interval": 10,
+    "dataset_file": "roboflow", "square_resize_div_64": false
+  },
+  "selection": "fixed final100 EMA primary; H600-selected Best EMA secondary with explicit selection bias",
+  "rationale": "User revised priority: official 2026 Large, pretrained COCO; complete 100-epoch cosine, checkpoint25/50/75/100 and native Best. Preserve official augmentation and 1024 resolution."
+}

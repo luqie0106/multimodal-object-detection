@@ -1,0 +1,1538 @@
+{
+  "protocol": "mmd-r14-common-assets-v1",
+  "date": "2026-11-28",
+  "roots": {
+    "mac": "/Users/hualaiwu/Documents/mmd",
+    "windows": "C:\\Users\\96451\\projects\\mmd",
+    "ssh": "tianxuan"
+  },
+  "official_best": {
+    "version": "V08",
+    "score_percent": 55.2,
+    "source": "User-confirmed successful official submission, 2026-11-28",
+    "tactical_goal": "exceed 56.2%",
+    "medium_goal_percent": 60,
+    "challenge_goal_percent": 70
+  },
+  "scope_note": "No H600 fitting overlap does not mean fresh independent research selection: H600 repeatedly used for model/recipe selection and includes shared scenes. Best RF also H600 checkpoint-selected.",
+  "h600": {
+    "manifest": {
+      "path": ".e02-split/multimodal_val_30.txt",
+      "sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+      "bytes": 44353
+    },
+    "train_manifest": {
+      "path": ".e02-split/multimodal_train_70.txt",
+      "sha256": "096e357be43225c1edbc58f7c416571bcbf6f1308baa623392261af446b602e9",
+      "bytes": 103529
+    },
+    "truth": {
+      "path": "runs/val/mmd-r9b/joint-v1/truth.json.gz",
+      "sha256": "3594c504c0e639baf0ffa68aa3a1f0462392aa50733d4341759e8c129a2cc42d",
+      "bytes": 49629
+    },
+    "truth_selector": "truth",
+    "truth_format": "class, normalized cx cy w h, confidence=1; original GT, not clipped loader GT",
+    "dimensions": {
+      "path": "runs/val/mmd-r9b/joint-v1/dimensions.json",
+      "sha256": "28af2194e8ac9171b8c2eac0cbd2aeb5442cb3280ea3662f7a4ea9656bf74188",
+      "bytes": 26858
+    },
+    "images": 600,
+    "gt_boxes": 4028,
+    "scene_groups": {
+      "path": "runs/val/mmd-r4a-scene-reviewed.json",
+      "sha256": "2f81b0167c74afae5fb2ae193dafdd32b49ffa26d9dcd754158fdb5207e9deb2",
+      "bytes": 693918
+    },
+    "scene_selector": "scene_groups",
+    "holdout_scene_count": 364,
+    "scene_slices": {
+      "path": "runs/val/mmd-r4-claude-diagnostics/scene_lists.json",
+      "sha256": "130c5025503c85d13d6a2634d968052f67df1267370f0b7bd4301837ec4a5964",
+      "bytes": 10176
+    },
+    "local_label_dir": "runs/data/r11-ir-uint8/Train2000/labels",
+    "local_labels_equal_truth_cache": true,
+    "windows_original_label_dir": "datasets/Train2000/labels",
+    "classes": [
+      "person",
+      "boat",
+      "animal",
+      "seat",
+      "sign",
+      "bicycle",
+      "car",
+      "ball",
+      "light",
+      "garbage can",
+      "uav",
+      "tricycle"
+    ]
+  },
+  "train1400_assets": [
+    {
+      "id": "F1/a1024",
+      "candidate": {
+        "path": "runs/val/bt1ab-candidate-eval/candidates.json.gz",
+        "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+        "bytes": 12087800
+      },
+      "json_selector": "members.a1024.predictions",
+      "checkpoint": "runs/rgbdt/bt1-rgbdt-yolo11s-1024-b4-60ep/weights/best.pt",
+      "checkpoint_sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+      "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+      "training_images": 1400,
+      "h600_training_overlap": false,
+      "images": 600,
+      "rows": 48990,
+      "family": "a",
+      "f1_weight": 0.5,
+      "v08_proxy_weight": 0.3181818181818182,
+      "inference": {
+        "imgsz": 1024,
+        "horizontal_flip": false
+      },
+      "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+      "score": {
+        "mAP50-95": 0.4236552086471357,
+        "AP50": 0.680857209161354,
+        "AP75": 0.43609318844260786,
+        "AP90": 0.12018248885070594,
+        "AP95": 0.032824050725835045
+      },
+      "score_source": "R4-B scored/comparison.json or R3 comparison.json: single_a1024",
+      "value": "Frozen F1/V08-proxy raw member; same checkpoint multiview, not an independent model vote"
+    },
+    {
+      "id": "F1/b2long_1024",
+      "candidate": {
+        "path": "runs/val/mmd-r3-r0r1-b2long-150ep-score/b2long_1024_candidates.json.gz",
+        "sha256": "d39513bb3016fc0dfb33fdf6dab395c5d23f3977ec6559a646d0a702f27a7ad7",
+        "bytes": 1650855
+      },
+      "json_selector": null,
+      "checkpoint": "runs/rgbdt/mmd-r3-b2-rgb-1024-b4-150ep-seed1/weights/best.pt",
+      "checkpoint_sha256": "5145b081a3f35bfa455a27c655c0f0b933caa99a2ddf84428a5c4a1ebb55f195",
+      "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+      "training_images": 1400,
+      "h600_training_overlap": false,
+      "images": 600,
+      "rows": 35756,
+      "family": "b2long",
+      "f1_weight": 1,
+      "v08_proxy_weight": 0.6363636363636364,
+      "inference": {
+        "imgsz": 1024
+      },
+      "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+      "score": {
+        "mAP50-95": 0.44027277026934636,
+        "AP50": 0.7074234917101774,
+        "AP75": 0.44385161965863557,
+        "AP90": 0.11943941096735762,
+        "AP95": 0.03384849922329961
+      },
+      "score_source": "R4-B scored/comparison.json or R3 comparison.json: single_b2long_1024",
+      "value": "Frozen F1/V08-proxy raw member; same checkpoint multiview, not an independent model vote"
+    },
+    {
+      "id": "F1/a1152",
+      "candidate": {
+        "path": "runs/val/bt1ab-candidate-eval/candidates.json.gz",
+        "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+        "bytes": 12087800
+      },
+      "json_selector": "members.a1152.predictions",
+      "checkpoint": "runs/rgbdt/bt1-rgbdt-yolo11s-1024-b4-60ep/weights/best.pt",
+      "checkpoint_sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+      "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+      "training_images": 1400,
+      "h600_training_overlap": false,
+      "images": 600,
+      "rows": 44925,
+      "family": "a",
+      "f1_weight": 0.5,
+      "v08_proxy_weight": 0.3181818181818182,
+      "inference": {
+        "imgsz": 1152,
+        "horizontal_flip": false
+      },
+      "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+      "score": {
+        "mAP50-95": 0.4282319148464887,
+        "AP50": 0.6881624710847176,
+        "AP75": 0.4293139376734166,
+        "AP90": 0.1315130428345215,
+        "AP95": 0.03749190048002199
+      },
+      "score_source": "R14 inventory: existing single cache scored once; no fusion search",
+      "value": "Frozen F1/V08-proxy raw member; same checkpoint multiview, not an independent model vote"
+    },
+    {
+      "id": "F1/b1152",
+      "candidate": {
+        "path": "runs/val/bt1ab-candidate-eval/candidates.json.gz",
+        "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+        "bytes": 12087800
+      },
+      "json_selector": "members.b1152.predictions",
+      "checkpoint": "runs/rgbdt/bt1-rgb-yolo11s-1024-b4-60ep/weights/best.pt",
+      "checkpoint_sha256": "537cb7cd3f2e786ef1eceaa06fe2a1076c13911f0f428c9db006a72f5e50369d",
+      "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+      "training_images": 1400,
+      "h600_training_overlap": false,
+      "images": 600,
+      "rows": 52449,
+      "family": "b",
+      "f1_weight": 1,
+      "v08_proxy_weight": 0.6363636363636364,
+      "inference": {
+        "imgsz": 1152,
+        "horizontal_flip": false
+      },
+      "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+      "score": {
+        "mAP50-95": 0.4327577196410713,
+        "AP50": 0.6917134723778348,
+        "AP75": 0.4286899050528079,
+        "AP90": 0.14126977274831928,
+        "AP95": 0.03985258936299557
+      },
+      "score_source": "R4-B scored/comparison.json or R3 comparison.json: single_b1152",
+      "value": "Frozen F1/V08-proxy raw member; same checkpoint multiview, not an independent model vote"
+    },
+    {
+      "id": "F1/b1024_flip",
+      "candidate": {
+        "path": "runs/val/bt1ab-candidate-eval/candidates.json.gz",
+        "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+        "bytes": 12087800
+      },
+      "json_selector": "members.b1024_flip.predictions",
+      "checkpoint": "runs/rgbdt/bt1-rgb-yolo11s-1024-b4-60ep/weights/best.pt",
+      "checkpoint_sha256": "537cb7cd3f2e786ef1eceaa06fe2a1076c13911f0f428c9db006a72f5e50369d",
+      "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+      "training_images": 1400,
+      "h600_training_overlap": false,
+      "images": 600,
+      "rows": 58071,
+      "family": "b",
+      "f1_weight": 1,
+      "v08_proxy_weight": 0.6363636363636364,
+      "inference": {
+        "imgsz": 1024,
+        "horizontal_flip": true
+      },
+      "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+      "score": {
+        "mAP50-95": 0.42333864011582145,
+        "AP50": 0.6846405382903369,
+        "AP75": 0.4476116083407146,
+        "AP90": 0.1307114356214598,
+        "AP95": 0.02773324473479076
+      },
+      "score_source": "R14 inventory: existing single cache scored once; no fusion search",
+      "value": "Frozen F1/V08-proxy raw member; same checkpoint multiview, not an independent model vote"
+    },
+    {
+      "id": "F1/a1024_flip",
+      "candidate": {
+        "path": "runs/val/bt1-followups/tta/a1024_flip.json.gz",
+        "sha256": "b6e65a87d07f1f5c0e08e027d5fc9f6de0576dab3ca0df79b8923cbefb7952e4",
+        "bytes": 2240711
+      },
+      "json_selector": "predictions",
+      "checkpoint": "runs/rgbdt/bt1-rgbdt-yolo11s-1024-b4-60ep/weights/best.pt",
+      "checkpoint_sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+      "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+      "training_images": 1400,
+      "h600_training_overlap": false,
+      "images": 600,
+      "rows": 48682,
+      "family": "a",
+      "f1_weight": 0.5,
+      "v08_proxy_weight": 0.3181818181818182,
+      "inference": {
+        "imgsz": 1024,
+        "horizontal_flip": true
+      },
+      "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+      "score": {
+        "mAP50-95": 0.42514319010358576,
+        "AP50": 0.6869278171458727,
+        "AP75": 0.4229852229584513,
+        "AP90": 0.1315982834038856,
+        "AP95": 0.035098177014809676
+      },
+      "score_source": "R14 inventory: existing single cache scored once; no fusion search",
+      "value": "Frozen F1/V08-proxy raw member; same checkpoint multiview, not an independent model vote"
+    },
+    {
+      "id": "F1/r0_1024",
+      "candidate": {
+        "path": "runs/val/mmd-r3-r0r1-b2long-150ep-score/r0_1024_candidates.json.gz",
+        "sha256": "1b9cd14c614a30ba8d33c3cd0b51c1d90c82045c8cee80ba0ea1b37e662ff491",
+        "bytes": 1435163
+      },
+      "json_selector": null,
+      "checkpoint": "runs/rgbdt/mmd-r3-r0-rgb-1024-b4-150ep-seed0/weights/best.pt",
+      "checkpoint_sha256": "3200a1eb127fbd79e072ae93ddc14bbe7a70ae5d73b2211acda73732927a969d",
+      "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+      "training_images": 1400,
+      "h600_training_overlap": false,
+      "images": 600,
+      "rows": 31060,
+      "family": "r0",
+      "f1_weight": 1,
+      "v08_proxy_weight": 0.6363636363636364,
+      "inference": {
+        "imgsz": 1024
+      },
+      "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+      "score": {
+        "mAP50-95": 0.43839996580298835,
+        "AP50": 0.699098985240085,
+        "AP75": 0.46012424875878055,
+        "AP90": 0.13282072697835823,
+        "AP95": 0.03634770395883707
+      },
+      "score_source": "R4-B scored/comparison.json or R3 comparison.json: single_r0_1024",
+      "value": "Frozen F1/V08-proxy raw member; same checkpoint multiview, not an independent model vote"
+    },
+    {
+      "id": "F1/r1_1280",
+      "candidate": {
+        "path": "runs/val/mmd-r3-r0r1-b2long-150ep-score/r1_1280_candidates.json.gz",
+        "sha256": "b551ce91d7c92f9830802db81d195c7b9183e562c0568ee5ba88ce96f04dcbcb",
+        "bytes": 1241374
+      },
+      "json_selector": null,
+      "checkpoint": "runs/rgbdt/mmd-r3-r1-rgb-1280-b4-150ep-seed0/weights/best.pt",
+      "checkpoint_sha256": "b10daf8eac0c70b1f7302497a810041e5a9487a43fee9c4538958942de1a972b",
+      "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+      "training_images": 1400,
+      "h600_training_overlap": false,
+      "images": 600,
+      "rows": 27027,
+      "family": "r1",
+      "f1_weight": 2,
+      "v08_proxy_weight": 1.2727272727272727,
+      "inference": {
+        "imgsz": 1280
+      },
+      "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+      "score": {
+        "mAP50-95": 0.4526514646858396,
+        "AP50": 0.7129149951288928,
+        "AP75": 0.4677645994750513,
+        "AP90": 0.15197360352338712,
+        "AP95": 0.05657359356600859
+      },
+      "score_source": "R4-B scored/comparison.json or R3 comparison.json: single_r1_1280",
+      "value": "Frozen F1/V08-proxy raw member; same checkpoint multiview, not an independent model vote"
+    },
+    {
+      "id": "F1/r1_1280_flip",
+      "candidate": {
+        "path": "runs/val/mmd-r4b-p0/candidates/r1_1280_flip.json.gz",
+        "sha256": "224384cc4b51c7ff2f413d284994a05faeb59a43ad0c9e9aa8a7306b56f672b0",
+        "bytes": 1230266
+      },
+      "json_selector": null,
+      "checkpoint": "runs/rgbdt/mmd-r3-r1-rgb-1280-b4-150ep-seed0/weights/best.pt",
+      "checkpoint_sha256": "b10daf8eac0c70b1f7302497a810041e5a9487a43fee9c4538958942de1a972b",
+      "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+      "training_images": 1400,
+      "h600_training_overlap": false,
+      "images": 600,
+      "rows": 26807,
+      "family": "r1",
+      "f1_weight": 1,
+      "v08_proxy_weight": 0.6363636363636364,
+      "inference": {
+        "imgsz": 1280,
+        "flip": true,
+        "grid": 0,
+        "inference_options": {
+          "imgsz": 1280,
+          "batch": 1,
+          "rect": true,
+          "half": false,
+          "conf": 0.001,
+          "iou": 0.7,
+          "max_det": 1000,
+          "agnostic_nms": false,
+          "augment": false
+        }
+      },
+      "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+      "score": {
+        "mAP50-95": 0.44486824506896505,
+        "AP50": 0.7151530039028092,
+        "AP75": 0.45038593289615686,
+        "AP90": 0.14348472422538305,
+        "AP95": 0.045395320954947055
+      },
+      "score_source": "R4-B scored/comparison.json or R3 comparison.json: single_r1_1280_flip",
+      "value": "Frozen F1/V08-proxy raw member; same checkpoint multiview, not an independent model vote"
+    },
+    {
+      "id": "F1/r1_1536",
+      "candidate": {
+        "path": "runs/val/mmd-r4b-p0/candidates/r1_1536.json.gz",
+        "sha256": "c73d42a3e4b6bbe77bcaf4918b91a6d5f398e02d7336bb35aadfd36334c5064d",
+        "bytes": 1644144
+      },
+      "json_selector": null,
+      "checkpoint": "runs/rgbdt/mmd-r3-r1-rgb-1280-b4-150ep-seed0/weights/best.pt",
+      "checkpoint_sha256": "b10daf8eac0c70b1f7302497a810041e5a9487a43fee9c4538958942de1a972b",
+      "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+      "training_images": 1400,
+      "h600_training_overlap": false,
+      "images": 600,
+      "rows": 35587,
+      "family": "r1",
+      "f1_weight": 1,
+      "v08_proxy_weight": 0.6363636363636364,
+      "inference": {
+        "imgsz": 1536,
+        "flip": false,
+        "grid": 0,
+        "inference_options": {
+          "imgsz": 1536,
+          "batch": 1,
+          "rect": true,
+          "half": false,
+          "conf": 0.001,
+          "iou": 0.7,
+          "max_det": 1000,
+          "agnostic_nms": false,
+          "augment": false
+        }
+      },
+      "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+      "score": {
+        "mAP50-95": 0.44758257399605317,
+        "AP50": 0.7129627676239038,
+        "AP75": 0.4710587113889047,
+        "AP90": 0.135502370213051,
+        "AP95": 0.047270599232303576
+      },
+      "score_source": "R4-B scored/comparison.json or R3 comparison.json: single_r1_1536",
+      "value": "Frozen F1/V08-proxy raw member; same checkpoint multiview, not an independent model vote"
+    },
+    {
+      "id": "F1/r1_tiles_2x2",
+      "candidate": {
+        "path": "runs/val/mmd-r4b-p0/candidates/r1_tiles_2x2.json.gz",
+        "sha256": "a515a73c0d4abebcc9bee5960cb46b866b5e724fc963a9ae53f481acea1ddee8",
+        "bytes": 1768493
+      },
+      "json_selector": null,
+      "checkpoint": "runs/rgbdt/mmd-r3-r1-rgb-1280-b4-150ep-seed0/weights/best.pt",
+      "checkpoint_sha256": "b10daf8eac0c70b1f7302497a810041e5a9487a43fee9c4538958942de1a972b",
+      "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+      "training_images": 1400,
+      "h600_training_overlap": false,
+      "images": 600,
+      "rows": 38177,
+      "family": "r1",
+      "f1_weight": 0.5,
+      "v08_proxy_weight": 0.3181818181818182,
+      "inference": {
+        "imgsz": 704,
+        "flip": false,
+        "grid": 2,
+        "tile_options": {
+          "overlap": 0.2,
+          "edge_pixels": 1.0,
+          "nms_iou": 0.7
+        },
+        "inference_options": {
+          "imgsz": 704,
+          "batch": 1,
+          "rect": true,
+          "half": false,
+          "conf": 0.001,
+          "iou": 0.7,
+          "max_det": 1000,
+          "agnostic_nms": false,
+          "augment": false
+        }
+      },
+      "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+      "score": {
+        "mAP50-95": 0.3664078751925728,
+        "AP50": 0.6489188136255222,
+        "AP75": 0.3538646794922323,
+        "AP90": 0.08171203194309748,
+        "AP95": 0.03523124945489469
+      },
+      "score_source": "R4-B scored/comparison.json or R3 comparison.json: single_r1_tiles_2x2",
+      "value": "Frozen F1/V08-proxy raw member; same checkpoint multiview, not an independent model vote"
+    },
+    {
+      "id": "F1/b2long_1280",
+      "candidate": {
+        "path": "runs/val/mmd-r4b-p0/candidates/b2long_1280.json.gz",
+        "sha256": "fca713567273d5110f7deb54b0f6e1b091f8f6b5c8e6ab6c71ef120e17c55487",
+        "bytes": 1411273
+      },
+      "json_selector": null,
+      "checkpoint": "runs/rgbdt/mmd-r3-b2-rgb-1024-b4-150ep-seed1/weights/best.pt",
+      "checkpoint_sha256": "5145b081a3f35bfa455a27c655c0f0b933caa99a2ddf84428a5c4a1ebb55f195",
+      "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+      "training_images": 1400,
+      "h600_training_overlap": false,
+      "images": 600,
+      "rows": 30703,
+      "family": "b2long",
+      "f1_weight": 1,
+      "v08_proxy_weight": 0.6363636363636364,
+      "inference": {
+        "imgsz": 1280,
+        "flip": false,
+        "grid": 0,
+        "inference_options": {
+          "imgsz": 1280,
+          "batch": 1,
+          "rect": true,
+          "half": false,
+          "conf": 0.001,
+          "iou": 0.7,
+          "max_det": 1000,
+          "agnostic_nms": false,
+          "augment": false
+        }
+      },
+      "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+      "score": {
+        "mAP50-95": 0.44384333625073996,
+        "AP50": 0.721791187348974,
+        "AP75": 0.4628681922667912,
+        "AP90": 0.12409413966708588,
+        "AP95": 0.03829165867544745
+      },
+      "score_source": "R4-B scored/comparison.json or R3 comparison.json: single_b2long_1280",
+      "value": "Frozen F1/V08-proxy raw member; same checkpoint multiview, not an independent model vote"
+    },
+    {
+      "id": "RF-native-Final",
+      "candidate": {
+        "path": "runs/val/mmd-r12-rf-native/job-20261128-210723/result/candidates.json.gz",
+        "sha256": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895",
+        "bytes": 3838107
+      },
+      "report": {
+        "path": "runs/val/mmd-r12-rf-native/job-20261128-210723/result/report.json",
+        "sha256": "b7678d2e28ef47ff5424a505c5d624e6fb0480acd46a3d90dd0c2759fa042a56",
+        "bytes": 126928
+      },
+      "checkpoint_sha256": "ba464af687a5f6738c31817462f98e9d407ac4db3390b416a22be0232d313896",
+      "training_scope": "Train1400; H600 excluded from fitting; historically reused holdout",
+      "training_images": 1400,
+      "h600_training_overlap": false,
+      "checkpoint_selection_bias": false,
+      "images": 600,
+      "rows": 177926,
+      "inference": {
+        "weights": "final epoch100 EMA",
+        "precision": "native autocast FP16",
+        "threshold": 0.0,
+        "max_rows": 300,
+        "nms": false,
+        "loader": "official validation aspect-preserving PIL resize/normalize/padded NestedTensor",
+        "geometry": "official clamp; reserved/zero-area filter"
+      },
+      "head": null,
+      "nms_in_cache": false,
+      "ema_identity": {
+        "checkpoint_epoch_raw": 99,
+        "completed_epochs": 100,
+        "all_state_tensors_equal": true,
+        "tensors": 510,
+        "loaded_state_sha256": "c304d84af866f949c78089fbfb315b4f538b315b10db51c1c7d8df49b8850ab5",
+        "source": "callbacks.average_model_state_dict.module.model"
+      },
+      "score": {
+        "mAP50-95": 0.5194956162897494,
+        "AP50": 0.792675218637777,
+        "AP75": 0.5302026928877077,
+        "AP90": 0.21487171351918252,
+        "AP95": 0.08124890352146662
+      },
+      "score_source": {
+        "file": "runs/val/mmd-r12-rf-native/job-20261128-210723/result/dual-score.json",
+        "keys": [
+          "competition"
+        ]
+      },
+      "postprocess": "Cache retained before final submission confidence/top100 selection; no added NMS.",
+      "value": "Validated native AMP heterogeneous candidate; fixed epoch100"
+    },
+    {
+      "id": "RF-native-Best",
+      "candidate": {
+        "path": "runs/val/mmd-r12-rf-native/job-20261128-212135/result/candidates.json.gz",
+        "sha256": "fa054c9c1d6d3c329f20f497f178349dc7647e0e90e3911fe45f4346caf42227",
+        "bytes": 4033926
+      },
+      "report": {
+        "path": "runs/val/mmd-r12-rf-native/job-20261128-212135/result/report.json",
+        "sha256": "78bbf772f959b41f0f685491e86331f84e920097b329867f291cfa35c554d896",
+        "bytes": 126768
+      },
+      "checkpoint_sha256": "2e08b764db2ff02d457aafa940b3488e16239453910b822a80656df9387c0331",
+      "training_scope": "Train1400; H600 excluded from fitting; historically reused holdout",
+      "training_images": 1400,
+      "h600_training_overlap": false,
+      "checkpoint_selection_bias": true,
+      "images": 600,
+      "rows": 178823,
+      "inference": {
+        "weights": "best epoch50 EMA",
+        "precision": "native autocast FP16",
+        "threshold": 0.0,
+        "max_rows": 300,
+        "nms": false,
+        "loader": "official validation aspect-preserving PIL resize/normalize/padded NestedTensor",
+        "geometry": "official clamp; reserved/zero-area filter"
+      },
+      "head": null,
+      "nms_in_cache": false,
+      "ema_identity": {
+        "checkpoint_epoch_raw": 49,
+        "completed_epochs": 50,
+        "all_state_tensors_equal": true,
+        "tensors": 510,
+        "loaded_state_sha256": "77fb8c4b882072e75f646dca702ff2653141f5433ce4816b3f73ef5fef4dbf69",
+        "source": "model (official Best EMA)"
+      },
+      "score": {
+        "mAP50-95": 0.5348766859801721,
+        "AP50": 0.8040246903955205,
+        "AP75": 0.5519910532303047,
+        "AP90": 0.2372143773801663,
+        "AP95": 0.08637602441340347
+      },
+      "score_source": {
+        "file": "runs/val/mmd-r12-rf-native/job-20261128-212135/result/dual-score.json",
+        "keys": [
+          "competition"
+        ]
+      },
+      "postprocess": "Cache retained before final submission confidence/top100 selection; no added NMS.",
+      "value": "Validated native AMP heterogeneous candidate; epoch50 H600-selected EMA: checkpoint selection bias"
+    },
+    {
+      "id": "DEIM-Native-Final",
+      "candidate": {
+        "path": "runs/val/mmd-r12-jobs/job-20261127-221714/deim-candidates/native/candidates.json.gz",
+        "sha256": "f2470b0253c23c6d63f5bbc9f050ed83b372e5451529274824f51dd1cbf17c98",
+        "bytes": 5176942
+      },
+      "report": {
+        "path": "runs/val/mmd-r12-jobs/job-20261127-221714/deim-candidates/native/report.json",
+        "sha256": "4780fca6c4bc2b446ad97d4b9a7b60a84a45b46746c0130908d546370e6c8412",
+        "bytes": 13320
+      },
+      "checkpoint_sha256": "7b4be3a3e29f2fef492c1d01bdfe7aaa11808d0d1c011180712f15905ca4874c",
+      "training_scope": "Train1400; H600 excluded from fitting; historically reused holdout",
+      "training_images": 1400,
+      "h600_training_overlap": false,
+      "checkpoint_selection_bias": false,
+      "images": 600,
+      "rows": 180000,
+      "inference": {
+        "imgsz": 1024,
+        "resize": "square scale-fill",
+        "conf": 0.001,
+        "max_queries": 300,
+        "half": false,
+        "single_label_per_query": false
+      },
+      "head": "official-flattened-query-class-top300",
+      "nms_in_cache": false,
+      "ema_identity": null,
+      "score": {
+        "mAP50-95": 0.5097710049573323,
+        "AP50": 0.7687932784004138,
+        "AP75": 0.5285632590381297,
+        "AP90": 0.20294856148128654,
+        "AP95": 0.09968894295946996
+      },
+      "score_source": {
+        "file": "runs/val/mmd-r12-jobs/job-20261127-221714/deim-native-score/comparison.json",
+        "keys": [
+          "metrics",
+          "candidate-single"
+        ]
+      },
+      "postprocess": "RGB1024 square scale-fill FP32; raw top300 conf>=.001; Native flattened query-class vs Plain one class/query; V08-proxy applies class-aware NMS .70 before fusion",
+      "value": "Native is V08-proxy member; plain is existing head-semantics control"
+    },
+    {
+      "id": "DEIM-Plain-Final",
+      "candidate": {
+        "path": "runs/val/mmd-r12-jobs/job-20261127-221714/deim-candidates/candidates.json.gz",
+        "sha256": "40db3285b94973df94bfd404d5049d3632d1c514a8ce21e3f8426a7078a47f64",
+        "bytes": 8173482
+      },
+      "report": {
+        "path": "runs/val/mmd-r12-jobs/job-20261127-221714/deim-candidates/report.json",
+        "sha256": "8ae31447e4d46ca354660097a1fff4f2328150b920175a34b8efdd00fe6980a5",
+        "bytes": 13306
+      },
+      "checkpoint_sha256": "7b4be3a3e29f2fef492c1d01bdfe7aaa11808d0d1c011180712f15905ca4874c",
+      "training_scope": "Train1400; H600 excluded from fitting; historically reused holdout",
+      "training_images": 1400,
+      "h600_training_overlap": false,
+      "checkpoint_selection_bias": false,
+      "images": 600,
+      "rows": 180000,
+      "inference": {
+        "imgsz": 1024,
+        "resize": "square scale-fill",
+        "conf": 0.001,
+        "max_queries": 300,
+        "half": false,
+        "single_label_per_query": true
+      },
+      "head": "one-best-class-per-query",
+      "nms_in_cache": false,
+      "ema_identity": null,
+      "score": {
+        "mAP50-95": 0.5024113898747018,
+        "AP50": 0.7625795171542588,
+        "AP75": 0.5201711192724019,
+        "AP90": 0.19849496214162288,
+        "AP95": 0.09512407440300791
+      },
+      "score_source": {
+        "file": "runs/val/mmd-r12-jobs/job-20261127-221714/deim-score/comparison.json",
+        "keys": [
+          "metrics",
+          "candidate-single"
+        ]
+      },
+      "postprocess": "RGB1024 square scale-fill FP32; raw top300 conf>=.001; Native flattened query-class vs Plain one class/query; V08-proxy applies class-aware NMS .70 before fusion",
+      "value": "Native is V08-proxy member; plain is existing head-semantics control"
+    },
+    {
+      "id": "RT1400-1024",
+      "candidate": {
+        "path": "runs/val/mmd-r7-rtdetr-jobs/job-20261126-101940/candidate-export/candidates.json.gz",
+        "sha256": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725",
+        "bytes": 8209541
+      },
+      "report": {
+        "path": "runs/val/mmd-r7-rtdetr-jobs/job-20261126-101940/candidate-export/report.json",
+        "sha256": "0c532978cec7a21ce7b80c67806a1eda7fd0367097736009dd320d7242384404",
+        "bytes": 20589
+      },
+      "checkpoint_sha256": "ecd11482b80825d7e14c2d2ea321190b61b8dc925961bbd657560bd48bbbe202",
+      "training_scope": "Train1400; H600 excluded from fitting; historically reused holdout",
+      "training_images": 1400,
+      "h600_training_overlap": false,
+      "checkpoint_selection_bias": false,
+      "images": 600,
+      "rows": 180000,
+      "inference": {
+        "imgsz": 1024,
+        "conf": 0.001,
+        "max_det": 300,
+        "batch": 1,
+        "half": false,
+        "rect": false
+      },
+      "head": null,
+      "nms_in_cache": false,
+      "ema_identity": null,
+      "score": {
+        "mAP50-95": 0.49661756210956653,
+        "AP50": 0.7594776325102442,
+        "AP75": 0.5117272565035323,
+        "AP90": 0.17327527526338424,
+        "AP95": 0.06577781827535673
+      },
+      "score_source": {
+        "file": "runs/val/mmd-r12-jobs/job-20261127-194144/rt-views/score.json",
+        "keys": [
+          "cases",
+          "single_view:original1024"
+        ]
+      },
+      "postprocess": "Raw300 FP32/rect=False/conf .001; single score and V08 proxy apply class-aware NMS .70",
+      "value": "V08 independent proxy uses RT1400, not RTfull"
+    },
+    {
+      "id": "RT1400-flip1024",
+      "candidate": {
+        "path": "runs/val/mmd-r12-jobs/job-20261127-194144/rt-views/flip1024/candidates.json.gz",
+        "sha256": "59a8a9dbac4245752351070cc402dac14685426d0ff04abf4c64218370950ecf",
+        "bytes": 8209217
+      },
+      "report": {
+        "path": "runs/val/mmd-r12-jobs/job-20261127-194144/rt-views/flip1024/report.json",
+        "sha256": "dd4dd43d07798f3de6dea2bdd49f79d5606f959667cd1868997f9af2c4de4e0c",
+        "bytes": 14022
+      },
+      "checkpoint_sha256": "ecd11482b80825d7e14c2d2ea321190b61b8dc925961bbd657560bd48bbbe202",
+      "training_scope": "Train1400; H600 excluded from fitting; historically reused holdout",
+      "training_images": 1400,
+      "h600_training_overlap": false,
+      "checkpoint_selection_bias": false,
+      "images": 600,
+      "rows": 180000,
+      "inference": {
+        "conf": 0.001,
+        "max_det": 300,
+        "batch": 1,
+        "half": false,
+        "rect": false,
+        "device": "0",
+        "save": false,
+        "verbose": false,
+        "imgsz": 1024,
+        "horizontal_flip_unwarp": "x1,x2 -> W-x2,W-x1"
+      },
+      "head": null,
+      "nms_in_cache": null,
+      "ema_identity": null,
+      "score": {
+        "mAP50-95": 0.4962283682026726,
+        "AP50": 0.7518930493335999,
+        "AP75": 0.5230478078931263,
+        "AP90": 0.20352022116513868,
+        "AP95": 0.0623385003794474
+      },
+      "score_source": {
+        "file": "runs/val/mmd-r12-jobs/job-20261127-194144/rt-views/score.json",
+        "keys": [
+          "cases",
+          "single_view:flip1024"
+        ]
+      },
+      "postprocess": "Same RT1400 checkpoint, raw300 FP32, flip coordinates restored; each branch NMS .70 before fusion",
+      "value": "Existing view only; dual-scale +0.343819pp vs F1+RT4, scene CI crosses 0; V07 online 53.9% below V06"
+    },
+    {
+      "id": "RT1400-highres1280",
+      "candidate": {
+        "path": "runs/val/mmd-r12-jobs/job-20261127-194144/rt-views/highres1280/candidates.json.gz",
+        "sha256": "45cb40628d7c4d5240ab46d76907087f1494a3855090882ead43c680d3fbe928",
+        "bytes": 8206390
+      },
+      "report": {
+        "path": "runs/val/mmd-r12-jobs/job-20261127-194144/rt-views/highres1280/report.json",
+        "sha256": "251af4c96a484f063ead834ced20841d91aaae1ff18851982f7a03e8016b970e",
+        "bytes": 13972
+      },
+      "checkpoint_sha256": "ecd11482b80825d7e14c2d2ea321190b61b8dc925961bbd657560bd48bbbe202",
+      "training_scope": "Train1400; H600 excluded from fitting; historically reused holdout",
+      "training_images": 1400,
+      "h600_training_overlap": false,
+      "checkpoint_selection_bias": false,
+      "images": 600,
+      "rows": 180000,
+      "inference": {
+        "conf": 0.001,
+        "max_det": 300,
+        "batch": 1,
+        "half": false,
+        "rect": false,
+        "device": "0",
+        "save": false,
+        "verbose": false,
+        "imgsz": 1280
+      },
+      "head": null,
+      "nms_in_cache": null,
+      "ema_identity": null,
+      "score": {
+        "mAP50-95": 0.48726817305335496,
+        "AP50": 0.7500596777649826,
+        "AP75": 0.5092247752677926,
+        "AP90": 0.15986752146407582,
+        "AP95": 0.05082087381593022
+      },
+      "score_source": {
+        "file": "runs/val/mmd-r12-jobs/job-20261127-194144/rt-views/score.json",
+        "keys": [
+          "cases",
+          "single_view:highres1280"
+        ]
+      },
+      "postprocess": "Same RT1400 checkpoint, raw300 FP32, flip coordinates restored; each branch NMS .70 before fusion",
+      "value": "Existing view only; dual-scale +0.343819pp vs F1+RT4, scene CI crosses 0; V07 online 53.9% below V06"
+    },
+    {
+      "id": "YOLO26-o2m",
+      "candidate": {
+        "path": "runs/val/mmd-r8-night/job-20261126-180528/yolo26-candidates/candidates.json.gz",
+        "sha256": "12079ee102a06f12a842e3c9c30dd196e9f847c22c5e657d347302b79aabe6ef",
+        "bytes": 1120380
+      },
+      "report": {
+        "path": "runs/val/mmd-r8-night/job-20261126-180528/yolo26-candidates/report.json",
+        "sha256": "e1ef93cc54f8c75f92a57f59f1cff858221c15b88e03389f9d2f21d9dab266d9",
+        "bytes": 13710
+      },
+      "checkpoint_sha256": "52425cc9169c8ac813a15e4779e2d1a12c565ce813a0cca91ae2350344e7c80f",
+      "training_scope": "Train1400; H600 excluded from fitting; historically reused holdout",
+      "training_images": 1400,
+      "h600_training_overlap": false,
+      "checkpoint_selection_bias": false,
+      "images": 600,
+      "rows": 24297,
+      "inference": {
+        "imgsz": 1024,
+        "conf": 0.001,
+        "iou": 0.7,
+        "max_det": 1000,
+        "batch": 1,
+        "half": false,
+        "rect": true,
+        "nms": true
+      },
+      "head": "one2many",
+      "nms_in_cache": true,
+      "ema_identity": null,
+      "score": {
+        "mAP50-95": 0.4606347993516996,
+        "AP50": 0.7219442863123487,
+        "AP75": 0.48795959384008447,
+        "AP90": 0.1535955615935766,
+        "AP95": 0.04233165061436388
+      },
+      "score_source": {
+        "file": "runs/val/r10-yolo26-cpu/replay.json",
+        "keys": [
+          "cases",
+          "YOLO26"
+        ]
+      },
+      "postprocess": "one2many head; RGB1024 FP32/rect/class-aware NMS .70/conf .001/max_det1000",
+      "value": "R10: replacing two R1 TTA views +0.3957pp vs F1; addition to F1+RT4 only +0.0127pp and AP90 -0.7318pp"
+    }
+  ],
+  "other_existing_candidates": [
+    {
+      "id": "r0_1280",
+      "candidate": {
+        "path": "runs/val/mmd-r4b-p0/candidates/r0_1280.json.gz",
+        "sha256": "16a0512cab7a8c680e4c2bebc981b9c7b8c54cabfb4a0189a5fd009107d89926",
+        "local_available": false,
+        "windows_available": true
+      },
+      "training_scope": "Train1400; no H600 fitting overlap; same parents or two-parent soup",
+      "checkpoint_sha256": "3200a1eb127fbd79e072ae93ddc14bbe7a70ae5d73b2211acda73732927a969d",
+      "inference": {
+        "imgsz": 1280,
+        "flip": false,
+        "grid": 0,
+        "tile_options": null,
+        "inference_options": {
+          "imgsz": 1280,
+          "batch": 1,
+          "rect": true,
+          "half": false,
+          "conf": 0.001,
+          "iou": 0.7,
+          "max_det": 1000,
+          "agnostic_nms": false,
+          "augment": false
+        }
+      },
+      "score": {
+        "mAP50-95": 0.4339102920792973,
+        "AP50": 0.6973122008620318,
+        "AP75": 0.44448488660473057,
+        "AP90": 0.13414059398496175,
+        "AP95": 0.036380932560463375
+      },
+      "value": "Existing negative/boundary control; see R4-B result review; not a new proposed sweep"
+    },
+    {
+      "id": "r1_1024",
+      "candidate": {
+        "path": "runs/val/mmd-r4b-p0/candidates/r1_1024.json.gz",
+        "sha256": "f7245466f188dcae7a10132817b4fb5bcd46780231e08f5025ecdb369329e6cb",
+        "local_available": false,
+        "windows_available": true
+      },
+      "training_scope": "Train1400; no H600 fitting overlap; same parents or two-parent soup",
+      "checkpoint_sha256": "b10daf8eac0c70b1f7302497a810041e5a9487a43fee9c4538958942de1a972b",
+      "inference": {
+        "imgsz": 1024,
+        "flip": false,
+        "grid": 0,
+        "tile_options": null,
+        "inference_options": {
+          "imgsz": 1024,
+          "batch": 1,
+          "rect": true,
+          "half": false,
+          "conf": 0.001,
+          "iou": 0.7,
+          "max_det": 1000,
+          "agnostic_nms": false,
+          "augment": false
+        }
+      },
+      "score": {
+        "mAP50-95": 0.43677044807683163,
+        "AP50": 0.6982230563775186,
+        "AP75": 0.446112417116816,
+        "AP90": 0.13808657161494478,
+        "AP95": 0.043464563840016304
+      },
+      "value": "Existing negative/boundary control; see R4-B result review; not a new proposed sweep"
+    },
+    {
+      "id": "r1_1408",
+      "candidate": {
+        "path": "runs/val/mmd-r4b-p0/candidates/r1_1408.json.gz",
+        "sha256": "3a1e6f54607f329e2c624164ffb0717dbd34d42a985b0a88cda59e92f8b96c1d",
+        "local_available": false,
+        "windows_available": true
+      },
+      "training_scope": "Train1400; no H600 fitting overlap; same parents or two-parent soup",
+      "checkpoint_sha256": "b10daf8eac0c70b1f7302497a810041e5a9487a43fee9c4538958942de1a972b",
+      "inference": {
+        "imgsz": 1408,
+        "flip": false,
+        "grid": 0,
+        "tile_options": null,
+        "inference_options": {
+          "imgsz": 1408,
+          "batch": 1,
+          "rect": true,
+          "half": false,
+          "conf": 0.001,
+          "iou": 0.7,
+          "max_det": 1000,
+          "agnostic_nms": false,
+          "augment": false
+        }
+      },
+      "score": {
+        "mAP50-95": 0.44338938879347867,
+        "AP50": 0.7148185077804217,
+        "AP75": 0.44539402132801026,
+        "AP90": 0.13457968563384803,
+        "AP95": 0.040930066620325826
+      },
+      "value": "Existing negative/boundary control; see R4-B result review; not a new proposed sweep"
+    },
+    {
+      "id": "r1_tiles_3x3",
+      "candidate": {
+        "path": "runs/val/mmd-r4b-p0/candidates/r1_tiles_3x3.json.gz",
+        "sha256": "d3bf2e00877023ea3cff9345782884947f669f2f43f1d31fdf219149173f32a6",
+        "local_available": false,
+        "windows_available": true
+      },
+      "training_scope": "Train1400; no H600 fitting overlap; same parents or two-parent soup",
+      "checkpoint_sha256": "b10daf8eac0c70b1f7302497a810041e5a9487a43fee9c4538958942de1a972b",
+      "inference": {
+        "imgsz": 512,
+        "flip": false,
+        "grid": 3,
+        "tile_options": {
+          "overlap": 0.2,
+          "edge_pixels": 1.0,
+          "nms_iou": 0.7
+        },
+        "inference_options": {
+          "imgsz": 512,
+          "batch": 1,
+          "rect": true,
+          "half": false,
+          "conf": 0.001,
+          "iou": 0.7,
+          "max_det": 1000,
+          "agnostic_nms": false,
+          "augment": false
+        }
+      },
+      "score": {
+        "mAP50-95": 0.2960169669193982,
+        "AP50": 0.5417971627431858,
+        "AP75": 0.290826549483097,
+        "AP90": 0.043674158973003294,
+        "AP95": 0.008787825716602932
+      },
+      "value": "Existing negative/boundary control; see R4-B result review; not a new proposed sweep"
+    },
+    {
+      "id": "soup_r0_r1_1024",
+      "candidate": {
+        "path": "runs/val/mmd-r4b-p0/candidates/soup_r0_r1_1024.json.gz",
+        "sha256": "6de54429e2c74c030635f3231a9eb055a945cba64f3b4618985d66b7a0442d9c",
+        "local_available": false,
+        "windows_available": true
+      },
+      "training_scope": "Train1400; no H600 fitting overlap; same parents or two-parent soup",
+      "checkpoint_sha256": "b8d19f42444e398e9aafe97c12c7d607a41ff3dbf45c15095d90679be2e9ca97",
+      "inference": {
+        "imgsz": 1024,
+        "flip": false,
+        "grid": 0,
+        "tile_options": null,
+        "inference_options": {
+          "imgsz": 1024,
+          "batch": 1,
+          "rect": true,
+          "half": false,
+          "conf": 0.001,
+          "iou": 0.7,
+          "max_det": 1000,
+          "agnostic_nms": false,
+          "augment": false
+        }
+      },
+      "score": {
+        "mAP50-95": 0.32551330214915597,
+        "AP50": 0.5417771057816839,
+        "AP75": 0.3284429330721095,
+        "AP90": 0.08965712861395683,
+        "AP95": 0.020960378370782216
+      },
+      "value": "Existing negative/boundary control; see R4-B result review; not a new proposed sweep"
+    },
+    {
+      "id": "soup_r0_r1_1280",
+      "candidate": {
+        "path": "runs/val/mmd-r4b-p0/candidates/soup_r0_r1_1280.json.gz",
+        "sha256": "6f02f6da55877dd184e01a1f9c47fd0a67000fbd2ce4132e9223b4041a76eb87",
+        "local_available": false,
+        "windows_available": true
+      },
+      "training_scope": "Train1400; no H600 fitting overlap; same parents or two-parent soup",
+      "checkpoint_sha256": "b8d19f42444e398e9aafe97c12c7d607a41ff3dbf45c15095d90679be2e9ca97",
+      "inference": {
+        "imgsz": 1280,
+        "flip": false,
+        "grid": 0,
+        "tile_options": null,
+        "inference_options": {
+          "imgsz": 1280,
+          "batch": 1,
+          "rect": true,
+          "half": false,
+          "conf": 0.001,
+          "iou": 0.7,
+          "max_det": 1000,
+          "agnostic_nms": false,
+          "augment": false
+        }
+      },
+      "score": {
+        "mAP50-95": 0.32697898039892975,
+        "AP50": 0.5358900054168866,
+        "AP75": 0.3384381055018921,
+        "AP90": 0.08220280740762993,
+        "AP95": 0.025465290544499655
+      },
+      "value": "Existing negative/boundary control; see R4-B result review; not a new proposed sweep"
+    },
+    {
+      "id": "soup_r0_b2long_1024",
+      "candidate": {
+        "path": "runs/val/mmd-r4b-p0/candidates/soup_r0_b2long_1024.json.gz",
+        "sha256": "48129382f6786a04a85a5a2358c729bee0cfe273541ed5ad611bc83387371e43",
+        "local_available": false,
+        "windows_available": true
+      },
+      "training_scope": "Train1400; no H600 fitting overlap; same parents or two-parent soup",
+      "checkpoint_sha256": "f2a65bef446308973e0286ed73899ff9d16d700ed695601ec3821b313d7130ac",
+      "inference": {
+        "imgsz": 1024,
+        "flip": false,
+        "grid": 0,
+        "tile_options": null,
+        "inference_options": {
+          "imgsz": 1024,
+          "batch": 1,
+          "rect": true,
+          "half": false,
+          "conf": 0.001,
+          "iou": 0.7,
+          "max_det": 1000,
+          "agnostic_nms": false,
+          "augment": false
+        }
+      },
+      "score": {
+        "mAP50-95": 0.1584722536339576,
+        "AP50": 0.26491988111354725,
+        "AP75": 0.16637085137966454,
+        "AP90": 0.03700133136141605,
+        "AP95": 0.005376109537582874
+      },
+      "value": "Existing negative/boundary control; see R4-B result review; not a new proposed sweep"
+    },
+    {
+      "id": "soup_r0_b2long_1280",
+      "candidate": {
+        "path": "runs/val/mmd-r4b-p0/candidates/soup_r0_b2long_1280.json.gz",
+        "sha256": "b3c6fe1ea210bf16bf2ae25a8820ebb9613d810e569082bd6e14f36c2a2f5420",
+        "local_available": false,
+        "windows_available": true
+      },
+      "training_scope": "Train1400; no H600 fitting overlap; same parents or two-parent soup",
+      "checkpoint_sha256": "f2a65bef446308973e0286ed73899ff9d16d700ed695601ec3821b313d7130ac",
+      "inference": {
+        "imgsz": 1280,
+        "flip": false,
+        "grid": 0,
+        "tile_options": null,
+        "inference_options": {
+          "imgsz": 1280,
+          "batch": 1,
+          "rect": true,
+          "half": false,
+          "conf": 0.001,
+          "iou": 0.7,
+          "max_det": 1000,
+          "agnostic_nms": false,
+          "augment": false
+        }
+      },
+      "score": {
+        "mAP50-95": 0.15838025071310838,
+        "AP50": 0.2609921555160102,
+        "AP75": 0.16611680965014924,
+        "AP90": 0.03616318394064204,
+        "AP95": 0.004957592543813659
+      },
+      "value": "Existing negative/boundary control; see R4-B result review; not a new proposed sweep"
+    },
+    {
+      "id": "R6/P0-best",
+      "candidate": {
+        "path": "runs/val/mmd-r6-score/candidates/39327836f3f018d7c544b34d0eb94e81d21fe4a37163ae7e83a9f1af41ba6acb.json.gz",
+        "sha256": "ef4161f685ae62510e7e2ff955207a1bc7993f7f22fb15b3fa15618e8bfec189",
+        "local_available": false,
+        "windows_available": true
+      },
+      "checkpoint": "runs/rgbdt/mmd-r6-p0-20261125-124253/weights/best.pt",
+      "checkpoint_sha256": "43e9d007eaf79ec6039e8c9079dafb5549025b5fb30221315412445babc315c8",
+      "checkpoint_state_sha256": "39327836f3f018d7c544b34d0eb94e81d21fe4a37163ae7e83a9f1af41ba6acb",
+      "training_scope": "R1 Train1400 parent; post-trained on 1033-image subset of old train; H600 not used for fitting",
+      "h600_training_overlap": false,
+      "inference": {
+        "imgsz": 1280,
+        "batch": 1,
+        "rect": true,
+        "half": false,
+        "conf": 0.001,
+        "iou": 0.7,
+        "max_det": 1000,
+        "agnostic_nms": false,
+        "augment": false
+      },
+      "score": {
+        "mAP50-95": 0.45019761774024436,
+        "AP50": 0.7016528547596528,
+        "AP75": 0.4670137888788274,
+        "AP90": 0.14955480178618333,
+        "AP95": 0.050676828446435174
+      },
+      "value": "Negative post-training control: below R1 parent; F1 replacement near zero and AP90 lower"
+    },
+    {
+      "id": "R6/P0-last",
+      "candidate": {
+        "path": "runs/val/mmd-r6-score/candidates/f9ed6ae747831eb09299346347459dab90fdb71218c7226c98ab56d6bef3e1df.json.gz",
+        "sha256": "471d1b011dc7d4a3e61accbc33fde5ab2b30aff19d0350e3e1da99da9a849946",
+        "local_available": false,
+        "windows_available": true
+      },
+      "checkpoint": "runs/rgbdt/mmd-r6-p0-20261125-124253/weights/last.pt",
+      "checkpoint_sha256": "ec1aca7a1797fbe4e62d60236930191b2ff343ff2146cfdffc94c7eaed535be2",
+      "checkpoint_state_sha256": "f9ed6ae747831eb09299346347459dab90fdb71218c7226c98ab56d6bef3e1df",
+      "training_scope": "R1 Train1400 parent; post-trained on 1033-image subset of old train; H600 not used for fitting",
+      "h600_training_overlap": false,
+      "inference": {
+        "imgsz": 1280,
+        "batch": 1,
+        "rect": true,
+        "half": false,
+        "conf": 0.001,
+        "iou": 0.7,
+        "max_det": 1000,
+        "agnostic_nms": false,
+        "augment": false
+      },
+      "score": {
+        "mAP50-95": 0.44884172793728433,
+        "AP50": 0.7041634031479675,
+        "AP75": 0.4668957638948889,
+        "AP90": 0.1350598726071623,
+        "AP95": 0.052937092739582976
+      },
+      "value": "Negative post-training control: below R1 parent; F1 replacement near zero and AP90 lower"
+    },
+    {
+      "id": "R6/P3-best",
+      "candidate": {
+        "path": "runs/val/mmd-r6-score/candidates/e2c5486ff79f3d964c4fa4ab3df3030ea6006e70d1497ea12b40504d91365de4.json.gz",
+        "sha256": "43d79ae5f94c196f14bd4c7958e39926299a2da8bddbdb97d33813cd154d9cb9",
+        "local_available": false,
+        "windows_available": true
+      },
+      "checkpoint": "runs/rgbdt/mmd-r6-p3-20261125-124253/weights/best.pt",
+      "checkpoint_sha256": "02affb79daf201e5571e28faad971ba631061b069ad34384c61b0a50f7085531",
+      "checkpoint_state_sha256": "e2c5486ff79f3d964c4fa4ab3df3030ea6006e70d1497ea12b40504d91365de4",
+      "training_scope": "R1 Train1400 parent; post-trained on 1033-image subset of old train; H600 not used for fitting",
+      "h600_training_overlap": false,
+      "inference": {
+        "imgsz": 1280,
+        "batch": 1,
+        "rect": true,
+        "half": false,
+        "conf": 0.001,
+        "iou": 0.7,
+        "max_det": 1000,
+        "agnostic_nms": false,
+        "augment": false
+      },
+      "score": {
+        "mAP50-95": 0.44617253369796256,
+        "AP50": 0.7031301116880304,
+        "AP75": 0.45818577752295775,
+        "AP90": 0.14569758902595323,
+        "AP95": 0.04561816145378415
+      },
+      "value": "Negative post-training control: below R1 parent; F1 replacement near zero and AP90 lower"
+    },
+    {
+      "id": "R6/P3-last",
+      "candidate": {
+        "path": "runs/val/mmd-r6-score/candidates/ef74d68c08d1b12d4102e7a593e77a9b472e5501c412ac090fb7c328c05c1251.json.gz",
+        "sha256": "e3c73fc3c3c42860028fe431bb4285cc760ab8d767ed7c83f1edebb71f73669d",
+        "local_available": false,
+        "windows_available": true
+      },
+      "checkpoint": "runs/rgbdt/mmd-r6-p3-20261125-124253/weights/last.pt",
+      "checkpoint_sha256": "4f2579900dfd7d5776d0c8e210ebab9ccee225212eb4839b47bc472e520b4034",
+      "checkpoint_state_sha256": "ef74d68c08d1b12d4102e7a593e77a9b472e5501c412ac090fb7c328c05c1251",
+      "training_scope": "R1 Train1400 parent; post-trained on 1033-image subset of old train; H600 not used for fitting",
+      "h600_training_overlap": false,
+      "inference": {
+        "imgsz": 1280,
+        "batch": 1,
+        "rect": true,
+        "half": false,
+        "conf": 0.001,
+        "iou": 0.7,
+        "max_det": 1000,
+        "agnostic_nms": false,
+        "augment": false
+      },
+      "score": {
+        "mAP50-95": 0.44694582173413167,
+        "AP50": 0.7024904992426192,
+        "AP75": 0.46159018640247995,
+        "AP90": 0.1470468444368193,
+        "AP95": 0.05405539379972452
+      },
+      "value": "Negative post-training control: below R1 parent; F1 replacement near zero and AP90 lower"
+    }
+  ],
+  "baselines": [
+    {
+      "id": "F1",
+      "predictions": {
+        "path": "runs/val/mmd-r13-independent/predictions/F1.json.gz",
+        "sha256": "2ac02cf2a95def3ac3157c96561f6fa0cdf5623b3efa31aaadbb1459bf30cc44",
+        "bytes": 1790822
+      },
+      "config": {
+        "rw": 0
+      },
+      "score": {
+        "mAP50-95": 0.4984485990872848,
+        "AP50": 0.7441422811404,
+        "AP75": 0.5450209644520011,
+        "AP90": 0.1746531091932522,
+        "AP95": 0.059172402517900805
+      },
+      "score_source": "runs/val/mmd-r13-independent/ledger.json#F1",
+      "meaning": "Frozen historical anchor"
+    },
+    {
+      "id": "F1_RT4",
+      "predictions": {
+        "path": "runs/val/mmd-r13-independent/predictions/F1_RT4.json.gz",
+        "sha256": "69e25327cbb0ed5a712d8ecb22c7b640bc14cb161749cd85bfdc6feb1c470482",
+        "bytes": 2796842
+      },
+      "config": {},
+      "score": {
+        "mAP50-95": 0.5298393701059879,
+        "AP50": 0.7776643666463166,
+        "AP75": 0.5762723728454698,
+        "AP90": 0.2059660061202566,
+        "AP95": 0.059834142056221284
+      },
+      "score_source": "runs/val/mmd-r13-independent/ledger.json#F1_RT4",
+      "meaning": "Frozen historical anchor"
+    },
+    {
+      "id": "native_nms0.7_w4",
+      "predictions": {
+        "path": "runs/val/mmd-r13-independent/predictions/native_nms0.7_w4.json.gz",
+        "sha256": "1e444226f3ebc854b27b7c13bd1da0232a740cf02ab8b1a67226c7014905a002",
+        "bytes": 2396327
+      },
+      "config": {
+        "source": "native",
+        "nt": 0.7,
+        "dw": 4,
+        "budget": true
+      },
+      "score": {
+        "mAP50-95": 0.5465620316777892,
+        "AP50": 0.7991294315421806,
+        "AP75": 0.5901955493277721,
+        "AP90": 0.2202587270945057,
+        "AP95": 0.06985174051871514
+      },
+      "score_source": "runs/val/mmd-r13-independent/ledger.json#native_nms0.7_w4",
+      "meaning": "V08 independent H600 proxy; identical fusion recipe, Train1400 parents instead of production Train2000 parents"
+    }
+  ],
+  "excluded_from_independent_h600": [
+    {
+      "id": "R5A-A0-A5",
+      "training_images": 1485,
+      "h600_training_overlap_images": 452,
+      "candidate_paths": [
+        "runs/val/mmd-r5a/candidates/A0.json.gz",
+        "runs/val/mmd-r5a/candidates/A1.json.gz",
+        "runs/val/mmd-r5a/candidates/A2.json.gz",
+        "runs/val/mmd-r5a/candidates/A3.json.gz",
+        "runs/val/mmd-r5a/candidates/A4.json.gz",
+        "runs/val/mmd-r5a/candidates/A5.json.gz"
+      ],
+      "availability": "Windows only",
+      "identity_and_scores": "runs/val/mmd-r5a-r6/job-20261125-124253/score/results/comparison.json",
+      "value": "A-only E300 scene evaluation is valid for its split; H600 mixed-model ranking is training-overlapped"
+    },
+    {
+      "id": "R1-full-four-H600-views",
+      "training_images": 2000,
+      "h600_training_overlap_images": 600,
+      "candidate_paths": [
+        "runs/val/mmd-r13-cache/r1full-holdout/r1full_tiles_2x2.json.gz",
+        "runs/val/mmd-r13-cache/r1full-holdout/r1full_1280.json.gz",
+        "runs/val/mmd-r13-cache/r1full-holdout/r1full_1280_flip.json.gz",
+        "runs/val/mmd-r13-cache/r1full-holdout/r1full_1536.json.gz"
+      ],
+      "production_checkpoint_sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+      "identity_caveat": "Historical transfer record requires exact per-view production identity audit before any diagnostic reuse",
+      "score_evidence": "runs/val/mmd-r13-cpu/e8_partial_v06_transfer.json",
+      "value": "Mechanism diagnostic only; not a blind baseline"
+    },
+    {
+      "id": "R0-full-B2Long-full-RTfull-production",
+      "training_images": 2000,
+      "h600_training_overlap_images": 600,
+      "checkpoint_identity": {
+        "r0_full": "775015f38a0a03a37be7afc7c6922bf7c7cfd83fb15de4823dc1773c383b387b",
+        "b2long_full": "038c6d592f31920e301ffa460d34199ee35cd8fc9487e79f3a3419129bd7ac47",
+        "r1_full": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+        "RTfull": "73dd9f4c594913e9aa32e34872f71ed212303b376c4ec31db014ae5d649045c1"
+      },
+      "manifest": "runs/val/mmd-r13-v08-jobs/job-20261128-202110/V08/submission_manifest.json",
+      "value": "Frozen V08 production assets; do not treat Test1000 or overlapped H600 scores as independent fusion validation"
+    }
+  ],
+  "tools": {
+    "e05_competition_eval.py": {
+      "path": "e05_competition_eval.py",
+      "sha256": "22e1ed8895aa9081875fd4385369caa3cf64fad89a6a3bbbd102f1f57ce728a2",
+      "bytes": 12963
+    },
+    "postproc_eval.py": {
+      "path": "postproc_eval.py",
+      "sha256": "cdb6f6eef11ee59e5a4c010347c018ad7e7bd2529c7c76c9a3803f559675d702",
+      "bytes": 5433
+    },
+    "r9_cpu/d2_rt_duplicates_lib.py": {
+      "path": "r9_cpu/d2_rt_duplicates_lib.py",
+      "sha256": "57a903a5451e3ab2c4992ed86dc4ed98b4dfe59ee84e1b32a9da1ac82528c394",
+      "bytes": 570
+    },
+    "r4b_evaluate.py": {
+      "path": "r4b_evaluate.py",
+      "sha256": "d71ac4eb038f7c57499be1dd4f1cc3854f06ab528a15e3d6a2af482346d01d6c",
+      "bytes": 36910
+    },
+    "r9_validate_cpu.py": {
+      "path": "r9_validate_cpu.py",
+      "sha256": "15fda152ca96cedb992c44c000468e1b3828e7df4e0472c023f97c94b5c905e9",
+      "bytes": 8980
+    },
+    "r13_deim_research.py": {
+      "path": "r13_deim_research.py",
+      "sha256": "27f6e68091912e31d49bc4347f75d0f3fa5bcc0bf5b5ef9f072883c70e0485e7",
+      "bytes": 21319
+    },
+    "r12_rf_native_confirm.py": {
+      "path": "r12_rf_native_confirm.py",
+      "sha256": "230c3a2a34c781d39c943e6de8c6eb5876ab67bb4af5c5340ff5ae954a369605",
+      "bytes": 11827
+    },
+    "r12_rf_parity_evidence.py": {
+      "path": "r12_rf_parity_evidence.py",
+      "sha256": "2968008fd989ce4dd3078af0e1e8aa51184c3e952ceb7dcb393d0d506a58bc1b",
+      "bytes": 11433
+    }
+  },
+  "v08_frozen_recipe": {
+    "protocol": "mmd-r13-v08-frozen-v1",
+    "version": "mmd-r13-v08-f3-rtfull-deim1400-native-nms070-w4",
+    "policy": {
+      "f3_scale": 0.6363636363636364,
+      "yolo_budget": 7,
+      "rt_weight": 4,
+      "rt_nms_iou": 0.7,
+      "deim_weight": 4,
+      "deim_nms_iou": 0.7,
+      "wbf_iou": 0.75,
+      "total_weight": 15,
+      "conf_type": "avg",
+      "allows_overflow": false,
+      "top": 100,
+      "confidence": 0.001
+    },
+    "deim_run": "mmd-r12-deim-L-1024-b2-20261127-221714-train",
+    "deim_checkpoint_sha256": "7b4be3a3e29f2fef492c1d01bdfe7aaa11808d0d1c011180712f15905ca4874c",
+    "prediction_options": {
+      "imgsz": 1024,
+      "resize": "square scale-fill",
+      "conf": 0.001,
+      "max_queries": 300,
+      "half": false,
+      "single_label_per_query": false,
+      "batch": 1
+    }
+  },
+  "v08_manifest": {
+    "path": "runs/val/mmd-r13-v08-jobs/job-20261128-202110/V08/submission_manifest.json",
+    "sha256": "d6470a8b004174f5d64d78520a952658b1fbd354c5af4a24562b77229b3b04db",
+    "bytes": 58186
+  },
+  "verification": {
+    "historical_eight_member_hash_loader_passed": true,
+    "four_added_f1_view_hashes_passed": true,
+    "h600_sets_and_candidate_report_hashes_passed": true,
+    "saved_v08_proxy_score_reproduced": true,
+    "candidate_files_copied": 0
+  }
+}

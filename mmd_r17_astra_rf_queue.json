@@ -1,0 +1,20 @@
+{
+  "schema": "mmd-r15-queue-v1",
+  "status": "proposal_not_approved_for_cuda",
+  "hard_deadline": null,
+  "tasks": [
+    {
+      "id": "r17-astra-rf-medium-conservative-1400",
+      "config": "mmd_r17_astra_rf_conservative.json",
+      "runtime": "r15_rf.py",
+      "python": ".r12-envs/rfdetr/Scripts/python.exe",
+      "slot": "rf"
+    }
+  ],
+  "conditional": [
+    "User approval required; this file is not registered or launched",
+    "Upstream20261129-003315 must have completed all exports/scores with exit0 and released GPU",
+    "Use a new Smoke JobId; formal Queue requires that exact admission JobId",
+    "Healthy100epoch training may exceed the8-10hour planning window"
+  ]
+}
