@@ -16,7 +16,39 @@
 
 本机路径 `D:\mmd-data\`。候选均为 H600（600 图，conf>0.001，未截断）。大小和 SHA-256 前 16 位如下，**不入 Git。**
 
-{{ASSET_TABLE}}
+| 路径 | 字节 | SHA-256 前缀 |
+|---|---:|---|
+| `route2_f1_server2/route2_f1/candidates\route2-e1-rgb-b8-w4.json.gz` | 1,877,540 | `17397c56d8bb9c98` |
+| `route2_f1_server2/route2_f1/candidates\route2-e1-rgbdt-b8-w4.json.gz` | 1,828,007 | `dbef8f2bce2a61d7` |
+| `route2_f1_server2/route2_f1/candidates\route2-e1s1-rgb-b8-w4.json.gz` | 1,819,529 | `4a927e0db0537394` |
+| `route2_f1_server2/route2_f1/candidates\route2-e1s1-rgbdt-b8-w4.json.gz` | 1,846,616 | `a56662f08991bc37` |
+| `route2_f1_server2/route2_f1/candidates\route2-e2s1-rfs010-rgb-b8-w4.json.gz` | 1,844,861 | `43f76cb205253fa0` |
+| `route2_f1_server2/route2_f1/candidates\route2-e4-bal-rgb-b8-w4.json.gz` | 1,475,492 | `da37c139257c9ad1` |
+| `route2_f1_server2/route2_f1/candidates\route2-e4s1-bal-rgb-b8-w4.json.gz` | 2,058,808 | `2f5ed00c5e657e78` |
+| `route2_f1_server2/route2_f1/candidates\route2-iro-s0-ir-b8-w4.json.gz` | 5,722,734 | `eb471d3180f680f9` |
+| `route2_f1_server2/route2_f1/candidates\route2-iro-s1-ir-b8-w4.json.gz` | 5,591,669 | `f9347d6323169f99` |
+| `route2_f1_server2/route2_f1/candidates\route2-m1s0-irbranch-b8-w4.json.gz` | 1,790,684 | `a6326cb23513be81` |
+| `route2_f1_server2/route2_f1/candidates\route2-m2s0-irgate-b8-w4.json.gz` | 1,830,712 | `d40330ad64743666` |
+| `route2_f1_server2/route2_f1/candidates\route2-xd-s0-rgbdepth-b8-w4.json.gz` | 1,851,808 | `419f453556ed571f` |
+| `route2_f1_server2/route2_f1/candidates\route2-xir-s0-rgbir-b8-w4.json.gz` | 1,818,889 | `9159f8fd9fa0b9ca` |
+| `dfine_records/route2_f1/candidates\route2-dfine-s0-bestAP.json.gz` | 5,573,496 | `9e0f407e304e1372` |
+| `dfine_records/route2_f1/candidates\route2-dfine-s0-last.json.gz` | 5,578,023 | `bd135dda113d22d2` |
+| `dfine_s1_records/route2_f1/candidates\route2-dfine-s1-bestAP.json.gz` | 5,517,843 | `0f52f03cf02518e4` |
+| `dfine_s1_records/route2_f1/candidates\route2-dfine-s1-last.json.gz` | 5,515,638 | `1f7555ecbc85a700` |
+| `round4_cands\route2-dfine-l1024_b2_s0-last.json.gz` | 5,094,747 | `8149ec78be7e6cee` |
+| `round4_cands\route2-dfine-l8_s0-last.json.gz` | 5,219,657 | `0360a224c04a6d55` |
+| `round4_cands\route2-iro-s2-ir-b8-w4.json.gz` | 5,294,914 | `9dcbf325ff37a685` |
+| `ckpt\route2-iro-s0-ir.best.pt` | 19,213,011 | `eeb4f1751ff1e0d5` |
+| `ckpt\route2-iro-s1-ir.best.pt` | 19,213,011 | `c734ee2353901f63` |
+| `ckpt\route2-m1s0-irbranch.best.pt` | 19,241,298 | `7293c48723558548` |
+| `ckpt\route2-m2s0-irgate.best.pt` | 19,278,984 | `233b603e2615ad5c` |
+| `ckpt\route2-xd-s0-rgbdepth.best.pt` | 19,213,587 | `4c643a28409f39c1` |
+| `ckpt\route2-xir-s0-rgbir.best.pt` | 19,214,739 | `0aecf79630c4b30d` |
+| `ckpt\dfine_l_coco.pth` | 126,059,754 | `f1d76b20c06610e0` |
+| `ckpt\dfine_m_coco.pth` | 79,108,938 | `b44a7586bf490858` |
+| `ckpt\dfine_s0_best_stg1.pth` | 165,295,610 | `316185395eb61ae1` |
+| `ckpt\dfine_s0_best_stg2.pth` | 165,295,610 | `01d5dd01aec656fd` |
+| `ckpt\dfine_s0_last.pth` | 165,149,150 | `84de1737fbc3c4f1` |
 
 checkpoint 语义（不要把文件名当训练终点）：
 - **D-FINE `last`：** 实际是第 47 轮（`stop_epoch` 48 之后 D-FINE 不再写 `last.pth`），不是训练结束。`best_stg2` 是在 H600 上按 COCO AP 选出的，带选择偏差（s0 对应第 53 轮，s1 对应第 56 轮）。导出用 EMA 权重。
