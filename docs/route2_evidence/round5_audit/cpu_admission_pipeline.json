@@ -1,0 +1,174 @@
+{
+ "images": [
+  "003299",
+  "shuming_1116_00000046",
+  "002996",
+  "000013_023_00000001",
+  "000013_040_suppl_00000333",
+  "000009_034_00000179"
+ ],
+ "inheritance": {
+  "ckpt_keys": 1173,
+  "model_keys": 1330,
+  "ckpt_only": [],
+  "new_fusion_keys": 51,
+  "new_lab_keys": 106,
+  "unexplained_new_keys": [],
+  "shape_mismatch": [
+   "decoder.dec_score_head.0.bias",
+   "decoder.dec_score_head.0.weight",
+   "decoder.dec_score_head.1.bias",
+   "decoder.dec_score_head.1.weight",
+   "decoder.dec_score_head.2.bias",
+   "decoder.dec_score_head.2.weight",
+   "decoder.dec_score_head.3.bias",
+   "decoder.dec_score_head.3.weight",
+   "decoder.dec_score_head.4.bias",
+   "decoder.dec_score_head.4.weight",
+   "decoder.dec_score_head.5.bias",
+   "decoder.dec_score_head.5.weight",
+   "decoder.denoising_class_embed.weight",
+   "decoder.enc_score_head.bias",
+   "decoder.enc_score_head.weight"
+  ]
+ },
+ "init_equivalence_max_abs_diff": 0.0,
+ "batch": {
+  "shape": [
+   2,
+   6,
+   640,
+   640
+  ],
+  "min": 0.0,
+  "max": 1.0,
+  "n_boxes": [
+   8,
+   2
+  ],
+  "target_keys": [
+   "area",
+   "boxes",
+   "idx",
+   "image_id",
+   "image_path",
+   "iscrowd",
+   "labels",
+   "orig_size"
+  ]
+ },
+ "same_geometry_copy_test": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "photometric": {
+  "rgb_changed": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "ir_untouched": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "optimizer_groups": {
+  "groups": [
+   {
+    "n": 171,
+    "lr": 3.125e-06,
+    "has_fusion": false
+   },
+   {
+    "n": 312,
+    "lr": 6.25e-05,
+    "has_fusion": false
+   },
+   {
+    "n": 233,
+    "lr": 6.25e-05,
+    "has_fusion": true
+   }
+  ],
+  "params_in_optimizer": 716,
+  "trainable_params": 716
+ },
+ "steps": [
+  {
+   "loss": 74.86138153076172,
+   "finite": true,
+   "grad_abs_sum": {
+    "proj": 189.3349151611328,
+    "ir_stem": 0.0,
+    "offset": 0.0,
+    "weight": 0.0,
+    "gate": 0.0
+   }
+  },
+  {
+   "loss": 75.90534973144531,
+   "finite": true,
+   "grad_abs_sum": {
+    "proj": 209.38592529296875,
+    "ir_stem": 2.6103689670562744,
+    "offset": 0.851696252822876,
+    "weight": 0.05810363590717316,
+    "gate": 0.0082316929474473
+   }
+  },
+  {
+   "loss": 70.58309173583984,
+   "finite": true,
+   "grad_abs_sum": {
+    "proj": 159.9312286376953,
+    "ir_stem": 1.7610026597976685,
+    "offset": 2.330845832824707,
+    "weight": 0.16030147671699524,
+    "gate": 0.012801095843315125
+   }
+  }
+ ],
+ "weight_change_abs_sum": {
+  "proj": 1.9860223531723022,
+  "ir_stem": 0.037723738700151443,
+  "offset": 0.2626492977142334,
+  "weight": 0.147144615650177,
+  "gate": 0.004919726867228746
+ },
+ "inference": {
+  "image": [
+   1920,
+   1080
+  ],
+  "n": 300,
+  "box_x_max": 2446.6708984375,
+  "box_y_max": 1058.9761962890625,
+  "label_max": 8,
+  "score_range": [
+   0.025440357625484467,
+   0.030842626467347145
+  ]
+ },
+ "roundtrip_load": "<All keys matched successfully>",
+ "roundtrip_max_abs_diff": 0.0,
+ "solver_smoke": {
+  "exit_code": 0,
+  "saved": [
+   "best_stg1.pth",
+   "last.pth"
+  ],
+  "epochs_logged": 1,
+  "train_loss": 72.32632064819336,
+  "coco_ap": 0.0,
+  "ema_has_fusion_keys": true
+ }
+}

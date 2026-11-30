@@ -30,6 +30,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--size", type=int, default=640)
     parser.add_argument("--dataset", type=Path, default=Path("datasets/Train2000"))
+    parser.add_argument("--rgbir", action="store_true", help="6-channel RGB+IR model (DFINERGBIR); the IR image is read from <dataset>/infrared with the same file name")
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--limit", type=int, default=0, help="Debug only: first N images; refused for a real cache")
     args = parser.parse_args()
@@ -37,6 +38,9 @@ def main():
     if candidate.exists() or sidecar.exists():
         raise FileExistsError(candidate)
     sys.path.insert(0, str(DFINE_ROOT))
+    if args.rgbir:  # 6-channel model: register the RGB+IR classes before the config is built
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import dfine_rgbir_model  # noqa: E402
     from src.core import YAMLConfig  # noqa: E402
 
     cfg = YAMLConfig(str(args.config), resume=str(args.checkpoint), eval_spatial_size=[args.size, args.size])
@@ -68,7 +72,7 @@ def main():
     images, image_hash = inputs("holdout", args.dataset.resolve(strict=True))
     if args.limit:
         images = images[:args.limit]
-    transform = T.Compose([T.Resize((args.size, args.size)), T.ToTensor()])
+    transform = T.Compose([T.Resize((args.size, args.size)), T.ToTensor()])  # same direct resize for RGB and IR
     predictions, started = {}, perf_counter()
     if args.device.startswith("cuda"):
         torch.cuda.reset_peak_memory_stats()
@@ -76,8 +80,14 @@ def main():
         for index, image in enumerate(images, 1):
             frame = Image.open(image).convert("RGB")
             w, h = frame.size
-            labels, boxes, scores = model(transform(frame).unsqueeze(0).to(args.device),
-                                          torch.tensor([[w, h]], device=args.device))
+            if args.rgbir:
+                ir = Image.open(image.parent.parent / "infrared" / image.name).convert("RGB")
+                if ir.size != frame.size:
+                    raise ValueError(f"RGB/IR size differ: {image}")
+                x = torch.cat([transform(frame), transform(ir)], 0).unsqueeze(0).to(args.device)
+            else:
+                x = transform(frame).unsqueeze(0).to(args.device)
+            labels, boxes, scores = model(x, torch.tensor([[w, h]], device=args.device))
             rows = []
             for label, box, score in zip(labels[0].tolist(), boxes[0].tolist(), scores[0].tolist()):
                 x1, y1, x2, y2 = min(1.0, max(0.0, box[0] / w)), min(1.0, max(0.0, box[1] / h)), \
@@ -99,7 +109,7 @@ def main():
     staged.replace(candidate)
     counts = [len(rows) for rows in predictions.values()]
     write_json(sidecar, {
-        "status": "complete", "run": args.name, "model": "D-FINE-S (original, COCO-pretrained fine-tune)",
+        "status": "complete", "run": args.name, "model": "D-FINE RGB+IR (DFINERGBIR, 6-channel)" if args.rgbir else "D-FINE (original, COCO-pretrained fine-tune)",
         "checkpoint": args.checkpoint.as_posix(), "checkpoint_sha256": digest(args.checkpoint),
         "config": args.config.as_posix(), "config_sha256": digest(args.config), "imgsz": args.size, "preprocess": "direct resize",
         "image_count": len(images), "image_list_sha256": image_hash, "holdout_sha256": HOLDOUT_HASH,

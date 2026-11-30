@@ -9,8 +9,8 @@
 | 已有历史证据 | R19（`origin/main` 的 `docs/MMD_R19_multimodal_research.md`，只读）；本分支第三、四轮报告；IR-only 三个种子的一致性重排（10 折均值 +0.135/+0.318/+0.283，RGB 对照 −0.090/−0.062） |
 | 本轮新执行 | 目标级配准审计、IR 黑边与全图尺度拟合、资产索引、融合模块原型代码与测试 |
 | 本轮原始结果 | `docs/route2_evidence/round5_audit/`（`target_offsets.csv`、`summary.json`、`border_scale.json`、`offset_montage.jpg`） |
-| 已验证（CPU，单样本） | 融合模块的初始等价、梯度路径、优化器更新、checkpoint 往返（第 5 节） |
-| 未验证 | 错位原因；融合是否带来增益；显存和速度；数据管线 |
+| 已验证（CPU，6 张真实图） | 初始等价、同一几何增强、梯度路径、优化器分组、checkpoint 往返、真实 `train.py` 1 轮（第 5 节） |
+| 未验证 | 错位原因；融合是否带来增益；显存和速度；`dfine_collect.py --rgbir` 端到端 |
 | 无法获取 | 无（AutoDL 实例已由你关机，仍保留，本轮不需要） |
 
 ## 1. 已有模型及候选资产交接索引
@@ -118,7 +118,7 @@ checkpoint 语义（不要把文件名当训练终点）：
 
 ## 4. 模型结构与源码
 
-`tools/teammate/dfine_rgbir.py`（5 个单元测试和真实 D-FINE-L 的 CPU 准入已通过，见第 5 节）：
+`tools/teammate/dfine_rgbir.py`（融合模块）、`dfine_rgbir_model.py`（D-FINE 注册、6 通道数据集与变换、推理核心）、`dfine_l_rgbir_b8.yml`、`train_rgbir.py`（5 个单元测试和真实 D-FINE-L 的 CPU 准入已通过，见第 5 节）：
 - `IRPyramid`：3 通道 IR 经 stride 2 卷积块得到 stride 8/16/32 特征（32/64/96 通道）。
 - `ScaleFusion`（每尺度一个）：RGB 特征降到 32 通道后与 IR 特征拼接，预测 K=4 个采样偏移（`tanh` 限制在 ±`max_shift_px/stride` 个格子）和 K 个 softmax 权重；对 IR 特征 `grid_sample` 后加权求和，1×1 投影到 RGB 通道数，乘门控（初始约 0.88）和无效区掩膜，加到 RGB 特征上。
 - **初始化：** 输出投影、偏移预测、权重预测、门控权重全为零，所以初始输出与 RGB 模型逐位相同。
@@ -130,49 +130,63 @@ checkpoint 语义（不要把文件名当训练终点）：
 
 ## 5. CPU 工程准入：实际结果
 
-在本机独立 venv（`D:\mmd-dataenv_cpu`，torch 2.4.1+cpu，经你批准安装，未动现有环境）里，用**真实 D-FINE-L**（31.24M 参数）、官方 COCO 权重 `dfine_l_coco.pth` 和 **1 个真实 Train2000 训练样本**（`shuming_1116_00000046`，3 个 GT，RGB+IR，640 输入）运行 `tools/teammate/dfine_rgbir_admit.py`。原始结果 `docs/route2_evidence/round5_audit/cpu_admission.json`。没有用 GPU，没有 CUDA。
+环境：本机独立 venv（`D:\mmd-dataenv_cpu`，torch 2.4.1+cpu，经你批准安装，未动现有环境），真实 D-FINE-L（31.24M 参数）、官方 `dfine_l_coco.pth`、Train2000 训练划分里的 6 张真实 RGB+IR 图（32 个框，不含 H600）、640 输入，**没有 GPU、没有 CUDA**。脚本 `tools/teammate/dfine_rgbir_admit.py`，原始结果 `docs/route2_evidence/round5_audit/cpu_admission_pipeline.json`。检查走真实的训练配置、dataloader、criterion、optimizer 和未修改的 `train.py`，不是另写的替身。
 
-| 检查项 | 结果 |
-|---|---|
-| 预训练继承 | 检查点 1173 个键与 12 类模型的键完全一致；形状不符的只有 `decoder.dec_score_head.{0,1,2}` 的分类头（6 个张量，12 类 vs 80 类），其余全部加载 |
-| 初始等价于 RGB | 融合模型与 RGB 单模型的输出最大差 **0.0**（logits 和 boxes） |
-| 真实损失、反向 | 训练模式（含去噪组）损失有限，62.08 → 61.37 → 55.67（3 步，单样本，**不是收敛证据**） |
-| 梯度路径 | 第 0 步只有输出投影有梯度（4.3e+02），IR 编码器、偏移、权重、门控均为 0，与零初始化的代数预期一致；**第 1 步起四者都有梯度**（IR 编码器 1.9e+00，偏移 2.5e+00，权重 2.2e-01，门控 9.0e-03）；RGB 骨干 75/75 个参数有梯度 |
-| 优化器更新 | AdamW 3 步后各权重都有变化（proj 3.0e+00，IR 编码器 3.8e-02，偏移 5.1e-01，权重 2.6e-01，门控 6.1e-03） |
-| IR 被使用 | 更新后，真实 IR 与置零 IR 的输出差：logits 0.96，boxes 1.00。**这只说明更新后的投影让 IR 影响了输出，不说明 IR 有用** |
-| checkpoint 往返 | 保存、重建、严格加载全部键匹配，输出差 0.0；融合模块 0.637M 参数 |
-| 单元测试 | `tests/test_dfine_rgbir.py` 5 项通过（含下面的回归测试） |
+| # | 检查项 | 结果 |
+|---|---|---|
+| 1 | 预训练继承 | 检查点 1173 个键全部在模型里，无多余键。新增键 157 个：`fusion.*` 51 个，以及 `backbone.*.lab.*` 106 个（见下）。形状不符的 15 个全是类别头（`dec_score_head`、`enc_score_head`、`denoising_class_embed`，12 类对 80 类） |
+| 2 | 初始等价于 RGB | 融合模型与 RGB 单模型（同一权重）输出最大差 **0.0** |
+| 3 | 数据管线 | 真实 dataloader 给出 `(B,6,640,640)`，值域 [0,1]，目标里没有残留 `ir`。**同一几何：** 把 IR 文件换成 RGB 的副本、关光度增强后，6 张图的 0–2 通道与 3–5 通道逐位相等（含随机缩小、IoU 裁剪、翻转、缩放）。**光度增强只改 RGB：** 5 次里 RGB 全部改变，IR 全部不变 |
+| 4 | 真实损失与梯度 | 训练模式（含去噪组）损失有限：74.9 → 75.9 → 70.6（3 步，**不是收敛证据**）。第 0 步只有输出投影有梯度（1.9e+02），IR 编码器、偏移、权重、门控均为 0；**第 1 步起四者都有梯度**（IR 编码器 2.6e+00，偏移 8.5e-01，权重 5.8e-02，门控 8.2e-03） |
+| 5 | 优化器分组 | 716 个可训练参数全部进入优化器；融合与 IR 参数落在默认组，学习率 6.25e-05（骨干组 3.125e-06） |
+| 6 | 推理核心 | deploy 模式，直接缩放，300 个查询，标签 0–11，分数有限。后处理输出的是原图像素坐标，**未做裁剪，会超出图像**（例如 x 最大 2446 对宽 1920）；`dfine_collect.py` 已有裁剪到 [0,1] 的逻辑 |
+| 7 | checkpoint 往返 | 保存、重建、严格加载全部键匹配，输出差 0.0 |
+| 8 | 真实 `train.py` 冒烟 | 经 `train_rgbir.py` 跑 1 轮（CPU，6 张图，batch 2）：退出码 0，保存 `last.pth` 和 `best_stg1.pth`，EMA 含 `fusion.*` 键，完成一次 COCO 评估。AP 为 0.0，只说明管线能跑通 |
+| — | 单元测试 | `tests/test_dfine_rgbir.py` 5 项通过 |
 
-**CPU 准入发现并修复的缺陷：** 第一次运行时 K 个采样点初始化完全相同，梯度也相同，所以 K 个点永远一样，softmax 权重的梯度恒为 0（`weight=0.000e+00`）。已给每个采样点不同的初始方向（偏移偏置取 ±0.2，投影仍为零，初始仍与 RGB 逐位相同），并加了回归测试 `test_sampling_points_are_not_symmetric`。
+**准入过程中发现并修复的问题：**
+1. K 个采样点初始化相同，梯度也相同，softmax 权重梯度恒为 0。已给每个点不同的初始偏移方向，投影仍为零，初始等价仍成立；加了回归测试。
+2. IR 分支原用 BatchNorm，batch 只有 2 到 8 时统计量不稳，train/eval 也会不一致，已改成 GroupNorm。
+3. `use_lab: True`（L 的对照运行也是这样）使骨干多出 106 个 LAB 仿射参数，官方 L 权重里没有，按恒等初始化。这与 A 对照一致，但意味着 A 与官方权重也不是逐键相同。
+4. D-FINE 的 `calflops` 统计和样本可视化都假设 3 通道，`train_rgbir.py` 在运行时替换这两个函数（可视化只画 RGB），**没有改 D-FINE 源码**。顺带说明：此前 D-FINE-M 的 smoke 失败是同一个 `calflops` 断言，原因不一定是我当时怀疑的配置缺项，没有再核实。
 
-**没有覆盖（需要数据管线或 GPU）：**
-- RGB 与 IR 同一几何变换的 D-FINE 数据管线**还没有写**。这是目前唯一未解决的工程项。
-- 显存、速度、检测质量；多步训练的稳定性。
-- 推理导出：`dfine_collect.py` 需要改成加载 6 通道，**未改**。
-- 本机 D-FINE 源码是 `dfine_src.tar.gz` 解出的 `D-FINE-master`，没有 git，与服务器上的版本一致性没有逐文件核对。
+**没有覆盖（需要 GPU 或更长训练）：** 显存、速度、AMP、多步稳定性、偏移是否会训练到非零、检测质量。本机的 D-FINE 源码来自 `dfine_src.tar.gz`，没有 git，与服务器上的版本是否逐文件一致没有核对。
 
 ## 6. 尚未解决的工程风险
 
-1. **D-FINE 6 通道数据管线（最大工程量）：** 需要按 stem 显式配对 IR，并让几何增强对两个模态用同一次参数，光度增强只作用 RGB。当前 torchvision v2 变换以单张图为输入，需要自写包装。
-2. **偏移分支可能长期停在零附近**，等价于没有对齐；需要记录偏移的绝对值分布。
-3. **混杂：** 新增参数、额外输入、训练时长都会带来收益，必须有第 7 节的等容量对照。
-4. 训练入口 `train_rgbir.py` 和配置文件**还没有写**。
+1. **偏移分支可能长期停在零附近**，等价于没有对齐；GPU smoke 里要记录偏移绝对值分布和门控均值。
+2. **混杂：** 新增参数、额外输入、训练时长都会带来收益，必须有第 7 节的等容量对照。
+3. **LAB 参数：** B 与官方 L 权重不是逐键相同（第 5 节第 3 点），对照 A 用同一配置所以可比，但与别处的官方 L 数字不可直接比较。
+4. **显存未知：** A 实测 9.8 GB（batch 8），B 多一个 IR 侧路和 4 次 `grid_sample`，可能超过 10.5 GB，需要 smoke 确认，必要时降 batch 并按 batch/32 缩放学习率。
+5. **服务器：** 实例已被你关机、尚未释放，开机后需要确认 `Train2000/infrared`、L 对照的运行目录和 D-FINE 环境还在。
 
-## 7. 后续 GPU 实验方案（只是预案，本轮不执行）
+## 7. 后续 GPU 实验方案（预案，本轮不执行，须你授权）
 
 | 组 | 内容 |
 |---|---|
-| A | D-FINE-L 640，batch 8，60 轮，seed 0（已有 `run_l8_s0`，作强 RGB 对照） |
-| B | 与 A 完全相同，加 `DFINERGBIR`（6 通道输入） |
+| A | D-FINE-L 640，batch 8，60 轮，seed 0（已有 `run_l8_s0`，强 RGB 对照；V07 代理上 last +0.41） |
+| B | 与 A 完全相同，改用 `dfine_l_rgbir_b8.yml`（6 通道，IR 侧路） |
 | C（B 有正向信号后） | RGB+RGB：IR 输入换成 RGB 副本，同等新增参数，检验增益是否来自容量 |
 | D（诊断） | B 的 IR 置零、跨图置换，检验 IR 是否真被使用 |
 
-- 首轮用 640/b8，因为已有 A 对照，且不引入分辨率混杂。
-- CUDA smoke（B）：2 轮，记录峰值显存、单轮耗时、初始化时与 A 的输出差（应为 0）、偏移与门控统计、IR 分支梯度范数。
-- **晋级：** B 在 V07 代理上比 A 高至少 0.2 pp，且 C 不能复现同样增益，且 D 的 IR 置零使增益下降；三条都满足才补第二个种子。
-- **停止：** B 不高于 A，或 IR 置零无影响。此时先查偏移分支是否一直为零，再决定是否换条件备选，不盲目加种子。
-- 资源（**全是估算，没有实测**）：A 的实测显存 9.8 GB、约 2.1 分钟/轮；B 预计更慢，按 1.3 倍估约 2.7 分钟/轮，60 轮约 2.7 小时，显存可能超过 10.5 GB，需要 smoke 确认，必要时降 batch。
-- 启动命令要等 `train_rgbir.py` 和配置写出后才能给出。所有 GPU 实验须经你授权。
+**已就绪的文件：** `tools/teammate/dfine_l_rgbir_b8.yml`、`train_rgbir.py`、`dfine_rgbir_model.py`、`dfine_rgbir.py`；候选导出用 `dfine_collect.py --rgbir`（6 通道推理，**这一条还没有端到端跑过**，第 5 节第 6 项只验证了推理核心）。
+
+**CUDA smoke（B，2 轮）：** 记录峰值显存、单轮耗时、初始化时与 A 的输出差（应为 0）、偏移与门控统计、IR 分支梯度范数、AMP 下是否出现 NaN。
+
+**启动命令（服务器，detached，日志直接重定向）：**
+
+```bash
+cd /root/autodl-tmp/dfine_work/D-FINE && D=/root/autodl-tmp/dfine_work/run_l_rgbir_s0 && mkdir -p $D && DFINE_ROOT=$PWD CUDA_VISIBLE_DEVICES=0 ../venv/bin/python -B -u /root/autodl-tmp/mmd/tools/teammate/train_rgbir.py   -c configs/dfine/custom/dfine_l_rgbir_b8.yml --use-amp --seed=0 -t ../dfine_l_coco.pth --output-dir $D/out   > $D/stdout.log 2> $D/stderr.log; echo $? > $D/exit_code
+```
+
+需先把 `dfine_l_rgbir_b8.yml` 复制到服务器的 `configs/dfine/custom/`，并把 `dfine_rgbir*.py`、`train_rgbir.py` 放到 `/root/autodl-tmp/mmd/tools/teammate/`。**这条命令没有在服务器上运行过。**
+
+**晋级与停止：**
+- 晋级：B 在 V07 代理上的增量比 A 高至少 0.2 pp，且 C 不能复现同样增益，且 D 的 IR 置零使增益下降；三条都满足才补第二个种子。
+- 停止：B 不高于 A，或 IR 置零无影响。先查偏移是否始终为零、门控是否塌缩，再决定是否换条件备选，不盲目加种子。
+- 本地增益只是探索性证据，不用固定比例换算线上成绩。
+
+**资源估算（全是估算，没有实测）：** A 实测约 2.1 分钟/轮、9.8 GB；B 按 1.3 倍估约 2.7 分钟/轮，60 轮约 2.7 小时，含评分约 3 小时；显存见第 6 节第 4 点。服务器单价不在本地，不估算金额。
 
 ## 8. 与队长主线的交接
 
@@ -180,6 +194,6 @@ checkpoint 语义（不要把文件名当训练终点）：
 
 ## 9. 未完成项
 
-- D-FINE 6 通道数据管线、训练入口 `train_rgbir.py`、配置、推理导出适配未写；融合模块在 GPU 上的显存、速度和检测质量未测。
+- 融合模块在 GPU 上的显存、速度、AMP 和检测质量未测；`dfine_collect.py --rgbir` 未端到端运行。
 - 小目标错位量化不可靠，不推断全数据比例；错位原因未知。
 - 没有读取队长 R15/R18 的最新状态，只读了 R19 文档。

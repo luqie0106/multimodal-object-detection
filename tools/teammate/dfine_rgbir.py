@@ -1,5 +1,5 @@
-"""RGB-IR side fusion for D-FINE (offset-tolerant, RGB coordinate system). Prototype: NOT yet executed (no torch on the dev machine
-and the AutoDL server was unreachable when written); tests/test_dfine_rgbir.py is the CPU admission test to run first.
+"""RGB-IR side fusion for D-FINE (offset-tolerant, RGB coordinate system). Pure torch; the D-FINE model/data glue is in dfine_rgbir_model.py.
+CPU admission: tests/test_dfine_rgbir.py (unit) and dfine_rgbir_admit.py (real D-FINE-L, real sample).
 
 Design (one hypothesis, see docs/MMD_route2_multimodal_next_stage.md):
   * RGB path = unchanged pretrained D-FINE backbone/encoder/decoder (full COCO + MMD fine-tune inheritance).
@@ -17,7 +17,8 @@ import torch.nn.functional as F
 
 
 def conv_bn(cin, cout, stride):
-    return nn.Sequential(nn.Conv2d(cin, cout, 3, stride, 1, bias=False), nn.BatchNorm2d(cout), nn.ReLU(inplace=True))
+    # GroupNorm, not BatchNorm: the IR branch is tiny and trained at batch 2-8, where batch statistics are noisy and train/eval differ.
+    return nn.Sequential(nn.Conv2d(cin, cout, 3, stride, 1, bias=False), nn.GroupNorm(8, cout), nn.ReLU(inplace=True))
 
 
 class IRPyramid(nn.Module):
@@ -65,7 +66,7 @@ class ScaleFusion(nn.Module):
         off = torch.tanh(self.offset(joint)).view(b, self.points, 2, h, w) * self.limit
         wgt = torch.softmax(self.weight(joint), 1)
         ys, xs = torch.meshgrid(torch.arange(h, device=f_rgb.device), torch.arange(w, device=f_rgb.device), indexing="ij")
-        base = torch.stack([xs, ys], -1).to(f_rgb.dtype)  # h,w,2 in cells
+        base = torch.stack([xs, ys], -1).float()  # h,w,2 in cells; fp32 so sampling positions stay exact under AMP
         sampled = 0
         for k in range(self.points):
             pos = base[None] + off[:, k].permute(0, 2, 3, 1)  # b,h,w,2
@@ -90,24 +91,3 @@ class RGBIRFusion(nn.Module):
             valid = F.interpolate(valid_px, size=f_rgb.shape[-2:], mode="area")
             out.append(fuse(f_rgb, f_ir, valid))
         return out
-
-
-class DFINERGBIR(nn.Module):
-    """Wraps a built D-FINE (backbone, encoder, decoder). x is a (B,6,H,W) tensor: RGB then IR."""
-
-    def __init__(self, dfine, **kw):
-        super().__init__()
-        self.dfine = dfine
-        bb = dfine.backbone  # HGNetv2 keeps all four stage widths in _out_channels; return_idx picks the three used (strides 8/16/32)
-        channels = kw.pop("rgb_channels", None) or tuple(bb._out_channels[i] for i in bb.return_idx)
-        self.fusion = RGBIRFusion(rgb_channels=channels, **kw)
-
-    def forward(self, x, targets=None):
-        feats = self.dfine.backbone(x[:, :3])
-        feats = self.fusion(feats, x[:, 3:6])
-        return self.dfine.decoder(self.dfine.encoder(feats), targets)
-
-    def deploy(self):
-        self.eval()
-        self.dfine.deploy()
-        return self
