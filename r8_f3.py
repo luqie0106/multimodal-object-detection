@@ -26,7 +26,7 @@ FULL_SPECS = {
     "b2long_1024": ("b2long_full", 1024, False, 0),
     "b2long_1280": ("b2long_full", 1280, False, 0),
 }
-F3_SOURCES = ("r8_f3.py", "r7_f2_runtime.py", "r7_f2_recipe.py", "r7_f2_v1.json",
+F3_SOURCES = ("r8_f3.py", "r14_test_identity.py", "r7_f2_runtime.py", "r7_f2_recipe.py", "r7_f2_v1.json",
               "r4b_collect_candidates.py", "r4b_submission.py", "e05_competition_eval.py",
               "e06_inference_eval.py", "make_results_zip.py", "postproc_eval.py",
               "multimodal_config.py", "train_bt.py", "r5a_f1_replacement.py", "LICENSE")
@@ -102,12 +102,12 @@ def _expected(checkpoint, checkpoint_hash, scope, row, images, image_hash, runti
             "augment": False, "imgsz": row["imgsz"]}, "runtime_sha256": runtime_hash}
 
 
-def _runtime_recipe(checkpoints):
+def _runtime_recipe(checkpoints, historical_source_sha256=None):
     import r4b_collect_candidates as r4b
     config = registration()
     rows = full_rows(config)
     channels = {candidate_id(row): Channel(row["model"], row["imgsz"], row["flip"], row["grid"]) for row in rows}
-    rt = sha256((runtime_sha256(ROOT) + digest(Path(__file__))).encode()).hexdigest()
+    rt = sha256((runtime_sha256(ROOT) + (historical_source_sha256 or digest(Path(__file__)))).encode()).hexdigest()
     config_hash = sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
     return {"version": VERSION, "channels": channels, "weights": [row["weight"] for row in rows],
             "configuration_sha256": config_hash, "runtime_sha256": rt,
@@ -146,8 +146,8 @@ def collect(checkpoints, cache_root, dataset, device="0", stop_file=None):
     return cache_root
 
 
-def load_full(checkpoints, cache_root, images, image_hash, plan):
-    runtime_hash = _runtime_recipe(checkpoints)["runtime_sha256"]
+def load_full(checkpoints, cache_root, images, image_hash, plan, historical_source_sha256=None):
+    runtime_hash = _runtime_recipe(checkpoints, historical_source_sha256)["runtime_sha256"]
     stems = {p.stem for p in images}
     records, members = {}, {}
     for row in full_rows(plan):
@@ -234,10 +234,19 @@ def preflight(checkpoints, r1_checkpoint, old_cache_root, r1_cache_root, dataset
     return len(images)
 
 
-def verify_test1000(result_dir, test_zip, old_cache_root, r1_cache_root, new_cache_root, checkpoints, dataset, r1_checkpoint):
+def verify_test1000(result_dir, test_zip, old_cache_root, r1_cache_root, new_cache_root, checkpoints, dataset, r1_checkpoint, *, test_identity=None):
     from make_results_zip import IMAGE_SUFFIXES, check_archive
-    with ZipFile(test_zip) as zf:
-        ids = sorted(n for n in zf.namelist() if n.startswith("visible/") and PurePosixPath(n).suffix.lower() in IMAGE_SUFFIXES)
+    historical_source_sha256 = None
+    if test_identity is not None:
+        if test_zip is not None:
+            raise ValueError('Choose exactly one official Test1000 identity source')
+        from r14_test_identity import load, historical_f3_sha
+        identity = load(test_identity, dataset)
+        ids = identity['official_visible_ids']
+        historical_source_sha256 = historical_f3_sha(identity)
+    else:
+        with ZipFile(test_zip) as zf:
+            ids = sorted(n for n in zf.namelist() if n.startswith("visible/") and PurePosixPath(n).suffix.lower() in IMAGE_SUFFIXES)
     images, image_hash = inputs("test", dataset)
     validate_test_ids(ids, [p.relative_to(dataset).as_posix() for p in images])
     manifest = json.loads((result_dir / "submission_manifest.json").read_bytes())
@@ -259,7 +268,7 @@ def verify_test1000(result_dir, test_zip, old_cache_root, r1_cache_root, new_cac
         if row.get("source") == "f3_full":
             model = row["model"]
             ckhash, markerhash = checked_full(checkpoints[model], model)
-            expected = _expected(checkpoints[model], ckhash, "test", row, images, image_hash, _runtime_recipe(checkpoints)["runtime_sha256"])
+            expected = _expected(checkpoints[model], ckhash, "test", row, images, image_hash, _runtime_recipe(checkpoints, historical_source_sha256)["runtime_sha256"])
             root = new_cache_root
             if manifest["checkpoints"].get(model) != ckhash or manifest["training_complete_sha256"].get(model) != markerhash:
                 raise ValueError(f"{model} full checkpoint identity differs")

@@ -367,9 +367,11 @@ def parent_check(output, approval, handoff, gate_path):
     require(report['identity']['recipe_sha256'] == sha(ROOT / p['base_recipe'])
             and report['identity']['data_manifest_sha256'] == sha(ROOT / r17.base(p)['data_root'] / 'manifest.json'),
             'Real parent recipe/data manifest identity differs')
+    from r15_deimv2 import run_source_digest  # parent identity records the training-time source hashes
     for name, digest in report['identity']['source_sha256'].items():
         source = (ROOT / name).resolve()
-        require(source.is_relative_to(ROOT) and sha(source) == digest, 'Real parent runtime source differs: ' + name)
+        require(source.is_relative_to(ROOT) and run_source_digest(name) == digest,
+                'Real parent runtime source differs: ' + name)
     ck = torch.load(g['parent']['path'], map_location='cpu', weights_only=False)
     validate_parent_checkpoint(ck, report['identity'])
     del ck

@@ -1,0 +1,39 @@
+{
+  "schema": "mmd-r20-production-v1",
+  "version": "V11",
+  "base_recipe": "mmd_r14_v09.json",
+  "source_v09_job": "runs/val/mmd-r14-v09-jobs/job-20261128-224548",
+  "deimv2": {
+    "checkpoint_sha256": "2a7062702a43803525025bb9ffdc5d9a21b53329ce93fda2f7b49d5f8b6450d4",
+    "checkpoint_epoch": 100,
+    "loaded_ema_sha256": "4e30c64bc076b4515eac353d395e69d48cb257e9b467408fc466233ecabe3d86",
+    "candidate_sha256": "944b0962044725637aa192afb91c9dd7b336f043d36a7e90c8a48f0a6ca2e547"
+  },
+  "run": "mmd-r15-deimv2-large-1400-20261129-003315-queue",
+  "weights": "final",
+  "training_config": "mmd_r15_deimv2.json",
+  "reference_report": "runs/val/mmd-r15-jobs/job-20261129-003315/deimv2-large-1400/final/report.json",
+  "reference_report_sha256": "103d9c7a767ede739892e855ecdd6e620a8f97a09e321e9b9481eb6436f3296d",
+  "policy": {
+    "yolo_budget": 3.5,
+    "f3_scale": 0.3181818181818182,
+    "rt_weight": 2,
+    "deim_weight": 2,
+    "rf_weight": 4,
+    "deimv2_weight": 4,
+    "nms_iou": 0.7,
+    "wbf_iou": 0.75,
+    "conf_type": "avg",
+    "allows_overflow": false,
+    "total_weight": 15.5,
+    "top": 100,
+    "confidence": 0.001
+  },
+  "inference": {
+    "precision": "FP32",
+    "loader": "official validation RGB square1024/ImageNet normalize",
+    "postprocess": "official flattened query-class top300; threshold0; clip boxes, no NMS"
+  },
+  "h600_proxy_percent": 58.233696,
+  "manual_submission_only": true
+}

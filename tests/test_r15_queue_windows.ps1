@@ -9,6 +9,11 @@ $ast=[Management.Automation.Language.Parser]::ParseFile((Join-Path $repo $Runner
 if($errors.Count){throw ($errors.Message -join '; ')}
 $stageAst=$ast.Find({param($node) $node -is [Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Stage'},$true)
 Invoke-Expression $stageAst.Extent.Text
+foreach($fn in 'RecordedHash','SourceMatches'){
+ $def=$ast.Find({param($node) $node -is [Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq $fn},$true)
+ if(!$def){throw "Runner function not found: $fn"}
+ Invoke-Expression $def.Extent.Text
+}
 $job=Join-Path $repo ('runs/ops/r15-queue-test-'+[guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory $job | Out-Null
 $stopFile=Join-Path $job 'stop.requested';$stamp='test';$stages=@{};$code=0;$Resume=$false

@@ -20,7 +20,7 @@ from make_results_zip import write_archive, check_archive
 ROOT = Path(__file__).resolve().parent
 POLICY = {'rt_nms_iou': .70, 'rt_weight': 4, 'wbf_iou': .75,
           'conf_type': 'avg', 'allows_overflow': False, 'top': 100}
-EXTRA = ('r10_joint_submission.py', 'r10_rtdetr_full.py', 'r8_f3.py',
+EXTRA = ('r10_joint_submission.py', 'r10_rtdetr_full.py', 'r8_f3.py', 'r14_test_identity.py',
          'run_mmd_r10_rtdetr_windows.ps1', 'mmd_r10_rtdetr_full.json',
          'run_mmd_r10_joint_cpu.ps1')
 CODE = tuple(sorted(set((*EXTRA, *r9.CODE))))
@@ -31,15 +31,21 @@ def checkpoints(a):
 
 
 def baseline(a, load=True):
+    test_identity = getattr(a, 'test_identity', None)
     record = f3.verify_test1000(a.f3_result, a.test_zip, a.old_cache_root,
-        a.r1_cache_root, a.new_cache_root, checkpoints(a), a.dataset, a.r1_checkpoint)
+        a.r1_cache_root, a.new_cache_root, checkpoints(a), a.dataset, a.r1_checkpoint,
+        test_identity=test_identity)
     images, image_hash = inputs('test', a.dataset)
     stems = [p.stem for p in images]
     ids = json.loads((a.f3_result / 'test_ids.json').read_bytes())
     banks = {}
     plan = f3.registration()
     if load:
-        _, banks = f3.load_full(checkpoints(a), a.new_cache_root, images, image_hash, plan)
+        historical_source_sha256 = None
+        if test_identity is not None:
+            from r14_test_identity import load as load_identity, historical_f3_sha
+            historical_source_sha256 = historical_f3_sha(load_identity(test_identity, a.dataset))
+        _, banks = f3.load_full(checkpoints(a), a.new_cache_root, images, image_hash, plan, historical_source_sha256)
         r1_hash, _ = completed_checkpoint(a.r1_checkpoint)
         _, r1 = load_new_members(a.r1_checkpoint, r1_hash, 'test', a.r1_cache_root,
                                   images, image_hash, f2_registration())

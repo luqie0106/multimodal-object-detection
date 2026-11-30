@@ -39,6 +39,10 @@ function Snapshot([bool]$owned=$false){
  $ids=[Collections.Generic.HashSet[int]]::new()
  foreach($p in $roots){[void]$ids.Add([int]$p.ProcessId)}
  do{$before=$ids.Count;foreach($p in $procs){if($ids.Contains([int]$p.ParentProcessId)){[void]$ids.Add([int]$p.ProcessId)}}}while($ids.Count -gt $before)
+ # This launcher's own descendants (approval/handoff checks, stage children) are never upstream; one that just exited can still be listed with a null command line.
+ $mine=[Collections.Generic.HashSet[int]]::new();[void]$mine.Add([int]$PID)
+ do{$before=$mine.Count;foreach($p in $procs){if($mine.Contains([int]$p.ParentProcessId)){[void]$mine.Add([int]$p.ProcessId)}}}while($mine.Count -gt $before)
+ $ids.ExceptWith($mine)
  $upstream=@($procs | Where-Object {$ids.Contains([int]$_.ProcessId)} | Select-Object ProcessId,ParentProcessId,Name,CommandLine)
  $gpu=@(Get-R18BlockingGpuProcesses)
  $free=$owned

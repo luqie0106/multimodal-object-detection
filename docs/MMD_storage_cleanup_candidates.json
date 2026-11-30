@@ -57,25 +57,31 @@
       {
         "h600_export_set_assumption_gib": 0.1,
         "r18_incremental_peak_gib": 21.1952,
+        "remaining_gib_after_r15_and_r18_without_cleanup": 32.1124,
         "basis": "sensitivity assumption, not measured export size"
       },
       {
         "h600_export_set_assumption_gib": 0.25,
         "r18_incremental_peak_gib": 25.2452,
+        "remaining_gib_after_r15_and_r18_without_cleanup": 28.0624,
         "basis": "sensitivity assumption, not measured export size"
       },
       {
         "h600_export_set_assumption_gib": 0.4,
         "r18_incremental_peak_gib": 29.2952,
+        "remaining_gib_after_r15_and_r18_without_cleanup": 24.0124,
         "basis": "sensitivity assumption, not measured export size"
       },
       {
         "h600_export_set_assumption_gib": 1.25,
         "r18_incremental_peak_gib": 52.2452,
+        "remaining_gib_after_r15_and_r18_without_cleanup": 1.0624,
         "basis": "row-cap near-uncompressed stress envelope"
       }
     ],
-    "not_a_guarantee": "Export compression/row counts unmeasured; no training parameters or retention policy changed."
+    "not_a_guarantee": "Export compression/row counts unmeasured; no training parameters or retention policy changed.",
+    "windows_free_bytes_at_closure": 59386097664,
+    "windows_closure_utc": "2026-11-29T13:11:31.453284+00:00"
   },
   "candidates": [
     {
@@ -1016,5 +1022,30 @@
     "current_classification": "A",
     "approved": false,
     "reason": "Both aliases remain required for R18 verification. Mac sealed1323-file bundle is present with metadata and prior SHA acceptance; run-only extras need archive review. Release only after R18 terminal lifecycle and future dependency review."
-  }
+  },
+  "subsequent_executions": [
+    {
+      "date": "2026-11-29",
+      "ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "C01"
+      ],
+      "status": "deleted",
+      "record": "docs/MMD_storage_cleanup_execution_20261129.json",
+      "released_allocated_bytes": 16118931456
+    },
+    {
+      "date": "2026-11-29",
+      "ids": [
+        "A06"
+      ],
+      "status": "deleted_after_explicit_authorization_and_dependency_decoupling",
+      "record": "docs/MMD_Test1000_zip_decoupling_execution.json",
+      "released_allocated_bytes": 5791150080
+    }
+  ],
+  "historical_audit_note": "Original classifications, approved flags and summaries describe the pre-cleanup audit; subsequent_executions records later explicit user authorizations and completed actions without rewriting that snapshot."
 }

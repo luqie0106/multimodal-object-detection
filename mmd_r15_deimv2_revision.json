@@ -1,0 +1,36 @@
+{
+  "schema": "mmd-r15-deimv2-revision-v1",
+  "job_id": "20261129-003315",
+  "date": "2026-11-30",
+  "authorization": "User explicitly authorized (this conversation, 2026-11-30): plan 1, source-hash and R18 authorization revision limited to the R15 DEIMv2 native-AP acceptance contract repair. Not a general permission.",
+  "reason": "deimv2-large-1400-final-native failed: r15_deimv2.native_score required |export AP - in-training EMA AP| <= 1e-6. COCO AP is rank/IoU-match sensitive, so two different computation paths differ at 1e-4 level. Evidence: runs/ops/r15-fix/diag-small.json (48 images: train-style no_grad, export-style inference_mode and the stored export are bitwise identical in boxes/scores/labels); diag-full-final.json (reloaded Final100 EMA with det_engine.evaluate AP 0.5404320205433708 == export AP; in-training AP 0.5402405025327145; delta 1.9e-4); diag-full-best.json (Best87 reloaded 0.5516608028838274 vs in-training 0.5516275217900282; delta 3.3e-5). Weights, preprocessing, coordinate recovery, class mapping and candidate generation are therefore identical; the difference is the live-EMA vs reloaded-checkpoint path.",
+  "contract_change": "Cross-path checkpoint AP equality (1e-6) replaced by a sanity bound 2e-3 (CHECKPOINT_AP_SANITY_BOUND) that still rejects wrong weights/preprocessing/class/coordinate errors. Raw native AP, checkpoint AP, checkpoint_ap_delta and the bound are all recorded in native-score.json. The conversion AP delta and every other check are unchanged. Original failing native-score.json and failure records are preserved under runs/ops/r15-fix/original-failure-20261129/.",
+  "training_identity": "Checkpoint r15_identity (immutable, unmodified) records the training-time r15_deimv2.py hash. r15_deimv2.run_source_digest maps ONLY r15_deimv2.py, ONLY when its current hash equals files['r15_deimv2.py'].new_sha256 below, to files['r15_deimv2.py'].old_sha256. No generic exemption; any other content is its own identity. launch.json, plan.json, evidence/source copies and the original R18 approval are unmodified.",
+  "files": {
+    "r15_deimv2.py": {
+      "old_sha256": "567f7e98ae852cb07984ec7dad349b5935f44016861b96cecc2f2f84d06a306a",
+      "new_sha256": "d595e3716ff69f5bc5c6751753874752ef4222a4ddebe01353080d259e3c2824",
+      "changes": "CHECKPOINT_AP_SANITY_BOUND=2e-3 replaces the 1e-6 equality in native_score and records checkpoint_ap_sanity_bound; identity() uses run_source_digest (training-time hash for this authorized revision only)."
+    },
+    "r18_handoff.py": {
+      "old_sha256": "7b279fdf8e68a130dc181cce556e010cd1064eb40dfba9e822c7f2b8cd4e6e5e",
+      "new_sha256": "51d33c2e78867bc4d8372810fc0f422d8a58a1ea687efd9abec58dcecbe44430",
+      "changes": "native_check bound 1e-6 -> 2e-3 (same bound as r15_deimv2.CHECKPOINT_AP_SANITY_BOUND); delta consistency 1e-12 unchanged."
+    },
+    "r18_c2.py": {
+      "old_sha256": "708fe6eb5c15577ae585b7983c7d426add7852d6dbece433a0db846bf739f53c",
+      "new_sha256": "1020e31afd89735eda18e97715b8ece2cf4ec1945b0caab4827466f141d1ca0c",
+      "changes": "parent_check compares the parent identity's recorded runtime source hashes through r15_deimv2.run_source_digest instead of the raw file hash."
+    },
+    "run_mmd_r15_windows.ps1": {
+      "old_sha256": "fed8d252a02d2abdb311d697fd1147ff3408c2ebc5dde66176764e358139bd8e",
+      "new_sha256": "f1a91c100c40e2b4103c69a8290efa42a3f1729d346908eaa9bb15239c30c8d7",
+      "changes": "RecordedHash/SourceMatches accept only this record's old->new mapping for launch.json source and the smoke-admission runtime hash; Resume skips a task already sealed completed (RF evidence stays byte-identical)."
+    },
+    "run_mmd_r18_windows.ps1": {
+      "old_sha256": "500438fcdfaa388e1e42fdb8adf541c594c73dcbcf5ce6de0eaad68ee8699a4c",
+      "new_sha256": "aa46cee686b9275a3283b267dff8b080373fcf15978f082abf5ef261e0c0d3ef",
+      "changes": "Snapshot excludes the launcher's own descendant process tree from upstream_processes. Reason: during R18 resume, the launcher's own approval/handoff python children (null CommandLine while exiting) were counted as upstream, failing \"Process/GPU appeared before next R18 stage\" / \"Processes appeared before downstream launch\" (4 failures 2026-11-30 11:43-12:10, 2 of them after a clean handoff). No check was relaxed for real upstream R15 processes or GPU PIDs. Added 2026-11-30 under the user's extended in-Goal engineering authority; R18 approval re-issued as runs/ops/r18-approved-rev2.json with only this hash changed."
+    }
+  }
+}

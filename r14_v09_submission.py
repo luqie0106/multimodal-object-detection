@@ -53,10 +53,11 @@ def stop(a):
     if a.stop_file.exists():raise SystemExit(75)
 
 
-def arguments(job):
+def arguments(job, test_identity=None, source_job=None):
     r10=Path('runs/val/mmd-r10-rtdetr-full-jobs/job-20261127-082551')
-    return SimpleNamespace(job=job,result_dir=job/'V09',rf_cache=job/'rf-test-native',stop_file=job/'stop.requested',
-        v08_result=V08_DIR,v06_result=r10/'F3-RTfull',test_zip=Path('datasets/Test1000.zip'),
+    return SimpleNamespace(job=job,result_dir=job/'V09',rf_cache=(source_job or job)/'rf-test-native',stop_file=job/'stop.requested',
+        v08_result=V08_DIR,v06_result=r10/'F3-RTfull',
+        test_zip=None if test_identity is not None else Path('datasets/Test1000.zip'),test_identity=test_identity,
         training_exit=Path((r10/'training_exit_path.txt').read_text(encoding='utf-8-sig').strip()),
         rt_run='mmd-r10-rtdetr-full-20261127-082551-train',rt_kind='full',rt_cache=r10/'test-candidates',
         deim_cache=V08_DIR.parent/'deim-test-candidates',deim_run=v08.DEIM_RUN,profile='L-1024-b2',
@@ -147,6 +148,9 @@ def rf_cache(a,stems,image_hash):
 
 
 def preflight(a):
+    if getattr(a,'test_identity',None) is not None:
+        from r14_test_identity import load, verify_payloads
+        verify_payloads(load(a.test_identity,a.dataset),a.dataset)
     recipe();rf_reference();data=sources(a);code=code_identity()
     if (a.rf_cache/'report.json').exists():rf_cache(a,data[2],data[4])
     dump(a.job/'preflight.json',{'passed':True,'images':len(data[2]),'raw_yolo_banks':len(data[1]),
@@ -159,12 +163,19 @@ def fused(yolo,weights,rt,deim,rf):
 
 def provenance(a,data,rp):
     checked,_,stems,ids,image_hash,rt,_,deim,_=data
-    return {'protocol':'mmd-r14-v09-submission-v1','version':VERSION,'images':1000,'scope':'Test1000',
+    record = {'protocol':'mmd-r14-v09-submission-v1','version':VERSION,'images':1000,'scope':'Test1000',
         'recipe':recipe(),'policy':POLICY,'recipe_sha256':digest(ROOT/'mmd_r14_v09.json'),
         'experiment_id':a.job.name,'v08_manifest_sha256':digest(a.v08_result/'submission_manifest.json'),
         'members':[{**r,'v09_weight':r['weight']*3.5/11} for r in v08.base.f3.registration()['variants']['F3']['members']],
         'rt_candidate':rt,'deim_candidate':deim,'rf_candidate':rp,'image_list_sha256':image_hash,
-        'code_sha256':code_identity(),'manual_submission_only':True}
+         'code_sha256':code_identity(),'manual_submission_only':True}
+    if getattr(a,'test_identity',None) is not None:
+        from r14_test_identity import load, IDENTITY_SHA256
+        identity=load(a.test_identity,a.dataset)
+        record.update(execution_protocol='mmd-v09-sealed-test-identity-v1',
+            dataset_identity={'sha256':IDENTITY_SHA256,'source_archive':identity['source_archive'],
+                              'image_list_sha256':identity['image_list_sha256']})
+    return record
 
 
 def pack(a):
@@ -182,7 +193,14 @@ def pack(a):
 
 def verify(a):
     data=sources(a,load=False);rp,_=rf_cache(a,data[2],data[4]);r=read(a.result_dir/'submission_manifest.json')
-    if any(r.get(k)!=v for k,v in provenance(a,data,rp).items()):raise ValueError('V09 frozen provenance differs')
+    expected=provenance(a,data,rp)
+    if getattr(a,'historical_package',False):
+        from r14_test_identity import load, historical_v09_code
+        if a.test_identity is None or 'execution_protocol' in r:
+            raise ValueError('Historical verification requires explicit sealed identity and original V09')
+        expected['code_sha256']=historical_v09_code(a.result_dir,load(a.test_identity,a.dataset))
+        del expected['execution_protocol'],expected['dataset_identity']
+    if any(r.get(k)!=v for k,v in expected.items()):raise ValueError('V09 frozen provenance differs')
     if (read(a.result_dir/'test_ids.json')!=data[3] or digest(a.result_dir/'test_ids.json')!=r['test_ids_sha256']
             or digest(a.result_dir/'results.zip')!=r['archive_sha256']):raise ValueError('V09 official IDs/archive changed')
     parsed=check_archive(a.result_dir/'results.zip',data[2])
@@ -208,6 +226,8 @@ def audit(a):
 
 def project(a):
     r=verify(a);files=source_files()
+    if getattr(a,'test_identity',None) is not None:
+        files['test1000_identity.json']=a.test_identity.read_bytes()
     for n in ['submission_manifest.json','test_ids.json','independent_audit.json']:files[n]=(a.result_dir/n).read_bytes()
     files['README.md']=(f'# {VERSION}\n\nFrozen B: twelve raw F3 views x3.5/11 + RTfull2 + DEIM Native2 + RF Final4. '
         'Class NMS .70 then WBF .75, avg/no-overflow, original conf/top100 contract.\n'
@@ -246,10 +266,20 @@ def final(a):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('mode',choices=['source-identity','preflight','collect','validate','pack','verify','audit','project','final'])
-    p.add_argument('--job',type=Path);a=p.parse_args()
+    p.add_argument('--job',type=Path)
+    identity=p.add_mutually_exclusive_group()
+    identity.add_argument('--test-identity',type=Path)
+    identity.add_argument('--test-zip',type=Path)
+    p.add_argument('--source-job',type=Path,help='Existing RF cache for a distinct new CPU production job')
+    p.add_argument('--historical-package',action='store_true',help='Read-only verify of pinned original V09 package')
+    a=p.parse_args()
+    if a.historical_package and (a.mode!='verify' or a.test_identity is None):
+        p.error('--historical-package requires verify and --test-identity')
     if a.mode=='source-identity':recipe();print(json.dumps(code_identity(),sort_keys=True,separators=(',',':')));return
     if a.job is None:p.error('--job required')
-    args=arguments(a.job)
+    args=arguments(a.job,a.test_identity,a.source_job)
+    args.historical_package=a.historical_package
+    if a.test_zip is not None:args.test_zip=a.test_zip
     if a.mode=='collect':
         from r14_v09_rf_native import collect
         collect(args)

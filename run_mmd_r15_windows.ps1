@@ -13,6 +13,18 @@ $repo=$PSScriptRoot;$root='runs/val/mmd-r15-jobs';$pointer="$root/current-job.tx
 if(!$JobId -and $Mode -in @('Status','Stop')){$JobId=(Get-Content $pointer -Raw).Trim()}
 if(!$JobId){$JobId=Get-Date -Format 'yyyyMMdd-HHmmss'}
 $job="$root/job-$JobId";$stopFile="$job/stop.requested"
+# launch.json keeps the original hashes. Only a file named in the authorized revision record, whose recorded
+# old hash equals the launch hash and whose recorded new hash equals the current file, is accepted.
+function RecordedHash([string]$file){
+ $now=(Get-FileHash $file -Algorithm SHA256).Hash
+ if(!(Test-Path 'mmd_r15_deimv2_revision.json')){return $now}
+ $rev=Get-Content 'mmd_r15_deimv2_revision.json' -Raw | ConvertFrom-Json
+ if($rev.schema -ne 'mmd-r15-deimv2-revision-v1' -or $rev.job_id -ne '20261129-003315'){return $now}
+ $f=$rev.files.PSObject.Properties[$file]
+ if($null -ne $f -and $f.Value.new_sha256 -eq $now){return $f.Value.old_sha256}
+ return $now
+}
+function SourceMatches($entry){(RecordedHash $entry.Name) -eq $entry.Value}
 if($Mode -eq 'Status'){
  Get-Content "$job/status.json" -ErrorAction SilentlyContinue
  if(Test-Path "$job/exit_code.txt"){ "Final exit code: $((Get-Content "$job/exit_code.txt" -Raw).Trim())" }
@@ -28,7 +40,7 @@ if($Mode -eq 'Start'){
  if($Resume){
   $saved=Get-Content "$job/launch.json" -Raw | ConvertFrom-Json
   $Kind=$saved.kind;$AdmissionJob=$saved.admission_job
-  foreach($entry in $saved.source.PSObject.Properties){if((Get-FileHash $entry.Name -Algorithm SHA256).Hash -ne $entry.Value){throw "Resume source differs: $($entry.Name)"}}
+  foreach($entry in $saved.source.PSObject.Properties){if(!(SourceMatches $entry)){throw "Resume source differs: $($entry.Name)"}}
   if(Test-Path $stopFile){Remove-Item $stopFile}
   if(Test-Path "$job/exit_code.txt"){Move-Item "$job/exit_code.txt" "$job/exit_code.before-resume-$(Get-Date -Format yyyyMMddHHmmss).txt"}
  }else{
@@ -66,7 +78,7 @@ function Publish([string]$state,[string]$stage=''){
 function CheckStop {if(Test-Path $stopFile){$script:code=75;throw 'Cooperative stop'}}
 function Stage([string]$label,[string]$py,[string[]]$arguments,[int]$expected=0){
  CheckStop
- foreach($entry in $launch.source.PSObject.Properties){if((Get-FileHash $entry.Name -Algorithm SHA256).Hash -ne $entry.Value){throw "Source changed before $label : $($entry.Name)"}}
+ foreach($entry in $launch.source.PSObject.Properties){if(!(SourceMatches $entry)){throw "Source changed before $label : $($entry.Name)"}}
  if($Resume -and $stages.ContainsKey($label) -and $stages[$label].success){return}
  if($Resume -and ($arguments[1] -eq 'collect' -or $arguments[0] -eq 'r15_score.py')){
   $index=[Array]::IndexOf($arguments,'--output')
@@ -86,7 +98,7 @@ function Stage([string]$label,[string]$py,[string[]]$arguments,[int]$expected=0)
 try{
  Publish 'initializing'
  $launch=Get-Content "$job/launch.json" -Raw | ConvertFrom-Json
- foreach($entry in $launch.source.PSObject.Properties){if((Get-FileHash $entry.Name -Algorithm SHA256).Hash -ne $entry.Value){throw "Source changed: $($entry.Name)"}}
+ foreach($entry in $launch.source.PSObject.Properties){if(!(SourceMatches $entry)){throw "Source changed: $($entry.Name)"}}
  $AdmissionJob=$launch.admission_job;$q=Get-Content "$job/plan.json" -Raw | ConvertFrom-Json
  $mutex=[Threading.Mutex]::new($false,'Local\MMD-R5A-GPU')
  while(!$owned){CheckStop;try{$owned=$mutex.WaitOne(1000)}catch [Threading.AbandonedMutexException]{$owned=$true}}
@@ -96,7 +108,10 @@ try{
  Add-Type -Name Power -Namespace MmdR15 -MemberDefinition '[System.Runtime.InteropServices.DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint flags);'
  if([MmdR15.Power]::SetThreadExecutionState(2147483649) -eq 0){throw 'Failed preventing sleep'};$awake=$true
  foreach($t in $q.tasks){
-  CheckStop;$id=$t.id;$stage="$job/$id";New-Item -ItemType Directory $stage -Force | Out-Null
+  CheckStop;$id=$t.id;$stage="$job/$id"
+  # A task already sealed as completed is never re-entered on resume (its delivered evidence stays byte-identical).
+  if($Resume -and (Test-Path "$stage/artifact_index.json") -and (Test-Path "$stage/exit_code.txt") -and (Get-Content "$stage/exit_code.txt" -Raw).Trim() -eq '0' -and (Get-Content "$stage/status.json" -Raw | ConvertFrom-Json).state -eq 'completed'){continue}
+  New-Item -ItemType Directory $stage -Force | Out-Null
   $name="mmd-r15-$id-$JobId-$($Kind.ToLower())";$base=@($t.runtime,'--config',$t.config,'--name',$name)
   try{
    Stage "$id-prepare" $t.python (@($t.runtime,'prepare','--config',$t.config,'--name',"$name-preflight"))
@@ -117,7 +132,7 @@ try{
     $admissionId=if($t.admission_job){[string]$t.admission_job}else{$AdmissionJob}
     $admission="$root/job-$admissionId/$id/admission.json"
     $ad=Get-Content $admission -Raw | ConvertFrom-Json
-    if(!$ad.admitted -or $ad.config_sha256 -ne (Get-FileHash $t.config -Algorithm SHA256).Hash.ToLower() -or $ad.runtime_sha256 -ne (Get-FileHash $t.runtime -Algorithm SHA256).Hash.ToLower()){throw 'No matching CUDA smoke admission'}
+    if(!$ad.admitted -or $ad.config_sha256 -ne (Get-FileHash $t.config -Algorithm SHA256).Hash.ToLower() -or $ad.runtime_sha256 -ne (RecordedHash $t.runtime).ToLower()){throw 'No matching CUDA smoke admission'}
     Copy-Item $admission "$stage/admission.json"
     $args=@($t.runtime,'fit','--config',$t.config,'--name',$name,'--stop-file',$stopFile)
     if($Resume -and (Test-Path "runs/rgbdt/$name/metrics.csv") -and !($stages.ContainsKey("$id-train") -and $stages["$id-train"].success)){

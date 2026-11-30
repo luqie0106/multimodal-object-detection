@@ -383,6 +383,31 @@ class HandoffTests(unittest.TestCase):
         refresh_index(self.job, self.deim)
         self.assert_class(self.inspect(), 'D')
 
+    def shift_native_ap(self, delta):
+        folder = self.job / self.deim
+        native = get(folder, 'final/native-score.json')
+        for key in ('full_post', 'converted'):
+            native[key]['coco_eval_bbox'][0] += delta
+        native['checkpoint_ap_delta'] = native['full_post']['coco_eval_bbox'][0] - .5
+        write(folder, 'final/native-score.json', native)
+        score = get(folder, 'final-score/report.json')
+        score['native_score_artifact']['sha256'] = sha(folder, 'final/native-score.json')
+        write(folder, 'final-score/report.json', score)
+        refresh_index(self.job, self.deim)
+
+    def test_cross_path_native_ap_within_sanity_bound_is_accepted(self):
+        # Observed live-EMA vs reloaded-checkpoint deltas: Final100 1.9e-4, Best87 3.3e-5.
+        self.shift_native_ap(1.9e-4)
+        self.assert_class(self.inspect(), 'B')
+
+    def test_cross_path_native_ap_beyond_sanity_bound_is_rejected(self):
+        self.shift_native_ap(2.1e-3)
+        self.assert_class(self.inspect(), 'D')
+
+    def test_handoff_bound_matches_export_contract(self):
+        import r15_deimv2
+        self.assertEqual(r15_deimv2.CHECKPOINT_AP_SANITY_BOUND, 2e-3)
+
     def test_rf_pre_resume_history_is_verified_using_actual_windows_filename(self):
         folder = self.job / self.rf
         history = 'metrics.before-resume-20261129-170500.csv'
