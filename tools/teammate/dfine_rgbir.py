@@ -45,9 +45,15 @@ class ScaleFusion(nn.Module):
         self.weight = nn.Conv2d(mid + c_ir, points, 3, 1, 1)
         self.gate = nn.Conv2d(mid + c_ir, 1, 1)
         self.proj = nn.Conv2d(c_ir, c_rgb, 1)
-        for m in (self.offset, self.weight):  # start at zero offset, uniform weights
+        for m in (self.offset, self.weight):
             nn.init.zeros_(m.weight)
             nn.init.zeros_(m.bias)
+        # Break the symmetry between the K sampling points: with identical init they get identical gradients, stay identical forever and the
+        # softmax weights never receive a gradient (found by the CPU admission run). Each point starts a small step along its own direction
+        # (pre-tanh 0.2 of the bound); the output projection is still zero, so the model is still exactly RGB-equivalent at init.
+        directions = torch.tensor([(1.0, 0.0), (-1.0, 0.0), (0.0, 1.0), (0.0, -1.0), (0.7, 0.7), (-0.7, -0.7), (0.7, -0.7), (-0.7, 0.7)])
+        with torch.no_grad():
+            self.offset.bias.copy_(0.2 * directions[torch.arange(points) % len(directions)].reshape(-1))
         nn.init.zeros_(self.proj.weight)  # RGB-preserving start
         nn.init.zeros_(self.proj.bias)
         nn.init.zeros_(self.gate.weight)

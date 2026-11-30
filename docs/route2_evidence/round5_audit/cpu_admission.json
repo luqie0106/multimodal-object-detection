@@ -1,0 +1,93 @@
+{
+ "inheritance": {
+  "ckpt_keys": 1173,
+  "model_keys": 1173,
+  "shape_mismatch": [
+   "decoder.dec_score_head.0.bias",
+   "decoder.dec_score_head.0.weight",
+   "decoder.dec_score_head.1.bias",
+   "decoder.dec_score_head.1.weight",
+   "decoder.dec_score_head.2.bias",
+   "decoder.dec_score_head.2.weight",
+   "decoder.dec_score_head.3.bias",
+   "decoder.dec_score_head.3.weight",
+   "decoder.dec_score_head.4.bias",
+   "decoder.dec_score_head.4.weight",
+   "decoder.dec_score_head.5.bias",
+   "decoder.dec_score_head.5.weight",
+   "decoder.denoising_class_embed.weight",
+   "decoder.enc_score_head.bias",
+   "decoder.enc_score_head.weight"
+  ],
+  "ckpt_only": [],
+  "n_ckpt_only": 0,
+  "model_only": [],
+  "n_model_only": 0
+ },
+ "sample": {
+  "stem": "shuming_1116_00000046",
+  "n_gt": 3,
+  "x_shape": [
+   1,
+   6,
+   640,
+   640
+  ]
+ },
+ "init_equivalence_max_abs_diff": 0.0,
+ "steps": [
+  {
+   "loss": 62.07871627807617,
+   "finite": true,
+   "grad_abs_sum": {
+    "proj": 432.7012634277344,
+    "ir_stem": 0.0,
+    "offset": 0.0,
+    "weight": 0.0,
+    "gate": 0.0
+   },
+   "backbone_params_with_grad": 75,
+   "backbone_params_trainable": 75
+  },
+  {
+   "loss": 61.37302017211914,
+   "finite": true,
+   "grad_abs_sum": {
+    "proj": 280.5380859375,
+    "ir_stem": 1.8911426067352295,
+    "offset": 2.5484514236450195,
+    "weight": 0.22001980245113373,
+    "gate": 0.008961663581430912
+   },
+   "backbone_params_with_grad": 75,
+   "backbone_params_trainable": 75
+  },
+  {
+   "loss": 55.667396545410156,
+   "finite": true,
+   "grad_abs_sum": {
+    "proj": 424.96429443359375,
+    "ir_stem": 2.696056604385376,
+    "offset": 3.1880691051483154,
+    "weight": 0.2687120735645294,
+    "gate": 0.013477477245032787
+   },
+   "backbone_params_with_grad": 75,
+   "backbone_params_trainable": 75
+  }
+ ],
+ "weight_change_abs_sum": {
+  "proj": 2.9924211502075195,
+  "ir_stem": 0.03758664056658745,
+  "offset": 0.5117529034614563,
+  "weight": 0.2596352994441986,
+  "gate": 0.00611258577555418
+ },
+ "ir_zero_vs_real_max_abs_diff": {
+  "pred_logits": 0.9601631164550781,
+  "pred_boxes": 1.0043668746948242
+ },
+ "roundtrip_load": "<All keys matched successfully>",
+ "roundtrip_max_abs_diff": 0.0,
+ "checkpoint_bytes": 128090793
+}

@@ -56,3 +56,17 @@ def test_state_dict_roundtrip():
     a.eval(), b.eval()
     f, ir = feats(), torch.rand(2, 3, 64, 64)
     assert all(torch.allclose(x, y) for x, y in zip(a(f, ir), b(f, ir)))
+
+
+def test_sampling_points_are_not_symmetric():
+    """Regression: identical init made the K points identical forever, so the softmax weights never got a gradient."""
+    m, f, ir = make(), feats(), torch.rand(2, 3, 64, 64)
+    bias = m.fuse[0].offset.bias.view(4, 2)
+    assert len({tuple(r.tolist()) for r in bias}) == 4  # distinct directions
+    opt = torch.optim.SGD(m.parameters(), lr=0.1)
+    sum(o.pow(2).mean() for o in m(f, ir)).backward()
+    opt.step()
+    opt.zero_grad()
+    sum(o.pow(2).mean() for o in m(f, ir)).backward()
+    assert m.fuse[0].weight.weight.grad.abs().sum() > 0
+
