@@ -1,0 +1,72 @@
+{
+ "transfer": {
+  "matched": 796,
+  "new_fusion_keys": 51
+ },
+ "iterations_per_epoch": 350,
+ "phases": [
+  {
+   "epoch_index": 5,
+   "batches": 24,
+   "seconds": 23.512165565043688,
+   "seconds_per_microbatch": 0.9796735652101537,
+   "ema_updates": 6,
+   "expected_ema_updates": 6,
+   "loss": 48.41485150655111,
+   "peak_allocated_mib": 7631.92919921875,
+   "peak_reserved_mib": 7786.0,
+   "free_mib_after": 2803.0
+  },
+  {
+   "epoch_index": 60,
+   "batches": 24,
+   "seconds": 23.256885215640068,
+   "seconds_per_microbatch": 0.9690368839850029,
+   "ema_updates": 6,
+   "expected_ema_updates": 6,
+   "loss": 50.85175768534342,
+   "peak_allocated_mib": 7635.4580078125,
+   "peak_reserved_mib": 7786.0,
+   "free_mib_after": 2803.0
+  },
+  {
+   "epoch_index": 95,
+   "batches": 24,
+   "seconds": 15.714518573135138,
+   "seconds_per_microbatch": 0.6547716072139641,
+   "ema_updates": 6,
+   "expected_ema_updates": 6,
+   "loss": 60.39484246571859,
+   "peak_allocated_mib": 7633.16748046875,
+   "peak_reserved_mib": 7786.0,
+   "free_mib_after": 2803.0
+  }
+ ],
+ "fusion_after": {
+  "proj_abs_mean": [
+   0.0007245916640385985,
+   0.0006074450793676078,
+   0.0005944726290181279
+  ],
+  "offset_bias_abs_mean": [
+   0.10005484521389008,
+   0.10015887767076492,
+   0.10020442306995392
+  ],
+  "gate_bias_sigmoid_mean": [
+   0.8809378147125244,
+   0.8808213472366333,
+   0.8808168172836304
+  ]
+ },
+ "ema_eval": {
+  "coco_ap": 0.01577174557319998,
+  "images": 24
+ },
+ "resume": {
+  "model_equal": true,
+  "ema_equal": true,
+  "ema_updates": 18,
+  "file_bytes": 526277318
+ }
+}

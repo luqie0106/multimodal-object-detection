@@ -1,0 +1,217 @@
+== route2-dfine-rgbir-s0-best-prev.json
+{
+  "status": "complete",
+  "run": "route2-dfine-rgbir-s0-best-prev",
+  "model": "D-FINE RGB+IR (DFINERGBIR, 6-channel)",
+  "checkpoint": "/root/autodl-tmp/dfine_work/run_rgbir_s0/out/best_stg2.pth",
+  "checkpoint_sha256": "48e2484819d3a431c47a401d34705f3e6ead46979191cfeb13491aae44738b39",
+  "config": "/root/autodl-tmp/dfine_work/D-FINE/configs/dfine/custom/dfine_l_rgbir_b8.yml",
+  "config_sha256": "b28f1a584ab40a45a5aeb3c3d455fa8004a51ce5ce02a88312aa6bd6f9f54fce",
+  "ir_override": "prev",
+  "imgsz": 640,
+  "preprocess": "direct resize",
+  "image_count": 600,
+  "image_list_sha256": "9355235334b4d26576fb35fa359e6d9db89136eebce4529e10d1a76cce4ed693",
+  "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+  "candidate_sha256": "b0a60e640afc2a1e07ada3859d3b3dee5585da87147a90d055d0e7f1a364c467",
+  "candidate_bytes": 5117941,
+  "candidates_total": 180000,
+  "candidates_mean_per_image": 300.0,
+  "candidates_max_per_image": 300,
+  "inference_seconds": 115.94356710463762,
+  "peak_reserved_bytes": 551550976,
+  "git_commit": "8c9e6a3eff27b5aaee81dd896490a4f80c3d40f6",
+  "num_top_queries": 300,
+  "train_holdout_disjoint": {
+    "train_images": 1400,
+    "holdout_images": 600,
+    "overlap": 0,
+    "source": "COCO JSON from the fixed .e02-split lists"
+  }
+}
+== route2-dfine-rgbir-s0-best-zero.json
+{
+  "status": "complete",
+  "run": "route2-dfine-rgbir-s0-best-zero",
+  "model": "D-FINE RGB+IR (DFINERGBIR, 6-channel)",
+  "checkpoint": "/root/autodl-tmp/dfine_work/run_rgbir_s0/out/best_stg2.pth",
+  "checkpoint_sha256": "48e2484819d3a431c47a401d34705f3e6ead46979191cfeb13491aae44738b39",
+  "config": "/root/autodl-tmp/dfine_work/D-FINE/configs/dfine/custom/dfine_l_rgbir_b8.yml",
+  "config_sha256": "b28f1a584ab40a45a5aeb3c3d455fa8004a51ce5ce02a88312aa6bd6f9f54fce",
+  "ir_override": "zero",
+  "imgsz": 640,
+  "preprocess": "direct resize",
+  "image_count": 600,
+  "image_list_sha256": "9355235334b4d26576fb35fa359e6d9db89136eebce4529e10d1a76cce4ed693",
+  "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+  "candidate_sha256": "fe59a68c64d667f84ff3218c6292a94da9210ca78166e54583674c2cde3bd73e",
+  "candidate_bytes": 5120691,
+  "candidates_total": 180000,
+  "candidates_mean_per_image": 300.0,
+  "candidates_max_per_image": 300,
+  "inference_seconds": 109.08148837834597,
+  "peak_reserved_bytes": 551550976,
+  "git_commit": "8c9e6a3eff27b5aaee81dd896490a4f80c3d40f6",
+  "num_top_queries": 300,
+  "train_holdout_disjoint": {
+    "train_images": 1400,
+    "holdout_images": 600,
+    "overlap": 0,
+    "source": "COCO JSON from the fixed .e02-split lists"
+  }
+}
+== route2-dfine-rgbir-s0-bestAP.json
+{
+  "status": "complete",
+  "run": "route2-dfine-rgbir-s0-bestAP",
+  "model": "D-FINE RGB+IR (DFINERGBIR, 6-channel)",
+  "checkpoint": "/root/autodl-tmp/dfine_work/run_rgbir_s0/out/best_stg2.pth",
+  "checkpoint_sha256": "48e2484819d3a431c47a401d34705f3e6ead46979191cfeb13491aae44738b39",
+  "config": "/root/autodl-tmp/dfine_work/D-FINE/configs/dfine/custom/dfine_l_rgbir_b8.yml",
+  "config_sha256": "b28f1a584ab40a45a5aeb3c3d455fa8004a51ce5ce02a88312aa6bd6f9f54fce",
+  "ir_override": "none",
+  "imgsz": 640,
+  "preprocess": "direct resize",
+  "image_count": 600,
+  "image_list_sha256": "9355235334b4d26576fb35fa359e6d9db89136eebce4529e10d1a76cce4ed693",
+  "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+  "candidate_sha256": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9",
+  "candidate_bytes": 5152480,
+  "candidates_total": 180000,
+  "candidates_mean_per_image": 300.0,
+  "candidates_max_per_image": 300,
+  "inference_seconds": 110.13696403801441,
+  "peak_reserved_bytes": 551550976,
+  "git_commit": "8c9e6a3eff27b5aaee81dd896490a4f80c3d40f6",
+  "num_top_queries": 300,
+  "train_holdout_disjoint": {
+    "train_images": 1400,
+    "holdout_images": 600,
+    "overlap": 0,
+    "source": "COCO JSON from the fixed .e02-split lists"
+  }
+}
+== route2-dfine-rgbir-s0-final-prev.json
+{
+  "status": "complete",
+  "run": "route2-dfine-rgbir-s0-final-prev",
+  "model": "D-FINE RGB+IR (DFINERGBIR, 6-channel)",
+  "checkpoint": "/root/autodl-tmp/dfine_work/run_rgbir_s0/out/final.pth",
+  "checkpoint_sha256": "6dea5265f09ce638dbcf2458ff009783bfd0e4b2647f5d07215db7c26f1ca368",
+  "config": "/root/autodl-tmp/dfine_work/D-FINE/configs/dfine/custom/dfine_l_rgbir_b8.yml",
+  "config_sha256": "b28f1a584ab40a45a5aeb3c3d455fa8004a51ce5ce02a88312aa6bd6f9f54fce",
+  "ir_override": "prev",
+  "imgsz": 640,
+  "preprocess": "direct resize",
+  "image_count": 600,
+  "image_list_sha256": "9355235334b4d26576fb35fa359e6d9db89136eebce4529e10d1a76cce4ed693",
+  "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+  "candidate_sha256": "153174b44fe28e530fa67688050f5af2914ca6f094515c92a5ab7cb765cdce0c",
+  "candidate_bytes": 5139408,
+  "candidates_total": 180000,
+  "candidates_mean_per_image": 300.0,
+  "candidates_max_per_image": 300,
+  "inference_seconds": 110.6342703960836,
+  "peak_reserved_bytes": 551550976,
+  "git_commit": "8c9e6a3eff27b5aaee81dd896490a4f80c3d40f6",
+  "num_top_queries": 300,
+  "train_holdout_disjoint": {
+    "train_images": 1400,
+    "holdout_images": 600,
+    "overlap": 0,
+    "source": "COCO JSON from the fixed .e02-split lists"
+  }
+}
+== route2-dfine-rgbir-s0-final-zero.json
+{
+  "status": "complete",
+  "run": "route2-dfine-rgbir-s0-final-zero",
+  "model": "D-FINE RGB+IR (DFINERGBIR, 6-channel)",
+  "checkpoint": "/root/autodl-tmp/dfine_work/run_rgbir_s0/out/final.pth",
+  "checkpoint_sha256": "6dea5265f09ce638dbcf2458ff009783bfd0e4b2647f5d07215db7c26f1ca368",
+  "config": "/root/autodl-tmp/dfine_work/D-FINE/configs/dfine/custom/dfine_l_rgbir_b8.yml",
+  "config_sha256": "b28f1a584ab40a45a5aeb3c3d455fa8004a51ce5ce02a88312aa6bd6f9f54fce",
+  "ir_override": "zero",
+  "imgsz": 640,
+  "preprocess": "direct resize",
+  "image_count": 600,
+  "image_list_sha256": "9355235334b4d26576fb35fa359e6d9db89136eebce4529e10d1a76cce4ed693",
+  "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+  "candidate_sha256": "13c69fc1768e6f184eb2c51518a74af21f1719cec9dce3e2d17d7aa5ebbf2272",
+  "candidate_bytes": 5137642,
+  "candidates_total": 180000,
+  "candidates_mean_per_image": 300.0,
+  "candidates_max_per_image": 300,
+  "inference_seconds": 109.7297698892653,
+  "peak_reserved_bytes": 551550976,
+  "git_commit": "8c9e6a3eff27b5aaee81dd896490a4f80c3d40f6",
+  "num_top_queries": 300,
+  "train_holdout_disjoint": {
+    "train_images": 1400,
+    "holdout_images": 600,
+    "overlap": 0,
+    "source": "COCO JSON from the fixed .e02-split lists"
+  }
+}
+== route2-dfine-rgbir-s0-final.json
+{
+  "status": "complete",
+  "run": "route2-dfine-rgbir-s0-final",
+  "model": "D-FINE RGB+IR (DFINERGBIR, 6-channel)",
+  "checkpoint": "/root/autodl-tmp/dfine_work/run_rgbir_s0/out/final.pth",
+  "checkpoint_sha256": "6dea5265f09ce638dbcf2458ff009783bfd0e4b2647f5d07215db7c26f1ca368",
+  "config": "/root/autodl-tmp/dfine_work/D-FINE/configs/dfine/custom/dfine_l_rgbir_b8.yml",
+  "config_sha256": "b28f1a584ab40a45a5aeb3c3d455fa8004a51ce5ce02a88312aa6bd6f9f54fce",
+  "ir_override": "none",
+  "imgsz": 640,
+  "preprocess": "direct resize",
+  "image_count": 600,
+  "image_list_sha256": "9355235334b4d26576fb35fa359e6d9db89136eebce4529e10d1a76cce4ed693",
+  "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+  "candidate_sha256": "f99fcdde34d72a53112a5b367083d862e505cdd07b97b670a85bbc295a359ce9",
+  "candidate_bytes": 5163497,
+  "candidates_total": 180000,
+  "candidates_mean_per_image": 300.0,
+  "candidates_max_per_image": 300,
+  "inference_seconds": 116.00616220757365,
+  "peak_reserved_bytes": 551550976,
+  "git_commit": "8c9e6a3eff27b5aaee81dd896490a4f80c3d40f6",
+  "num_top_queries": 300,
+  "train_holdout_disjoint": {
+    "train_images": 1400,
+    "holdout_images": 600,
+    "overlap": 0,
+    "source": "COCO JSON from the fixed .e02-split lists"
+  }
+}
+== route2-dfine-rgbir-s0-last.json
+{
+  "status": "complete",
+  "run": "route2-dfine-rgbir-s0-last",
+  "model": "D-FINE RGB+IR (DFINERGBIR, 6-channel)",
+  "checkpoint": "/root/autodl-tmp/dfine_work/run_rgbir_s0/out/last.pth",
+  "checkpoint_sha256": "6d506c7f4c45fee8ca7070322319d81861036f989c18bc4be8519f5f064960c1",
+  "config": "/root/autodl-tmp/dfine_work/D-FINE/configs/dfine/custom/dfine_l_rgbir_b8.yml",
+  "config_sha256": "b28f1a584ab40a45a5aeb3c3d455fa8004a51ce5ce02a88312aa6bd6f9f54fce",
+  "ir_override": "none",
+  "imgsz": 640,
+  "preprocess": "direct resize",
+  "image_count": 600,
+  "image_list_sha256": "9355235334b4d26576fb35fa359e6d9db89136eebce4529e10d1a76cce4ed693",
+  "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+  "candidate_sha256": "a42568d947c5402792fae63e44d5ddfcab3c454437e61fe140bf470293ef5308",
+  "candidate_bytes": 5163496,
+  "candidates_total": 180000,
+  "candidates_mean_per_image": 300.0,
+  "candidates_max_per_image": 300,
+  "inference_seconds": 110.23110306635499,
+  "peak_reserved_bytes": 551550976,
+  "git_commit": "8c9e6a3eff27b5aaee81dd896490a4f80c3d40f6",
+  "num_top_queries": 300,
+  "train_holdout_disjoint": {
+    "train_images": 1400,
+    "holdout_images": 600,
+    "overlap": 0,
+    "source": "COCO JSON from the fixed .e02-split lists"
+  }
+}

@@ -258,4 +258,5 @@ E2/E3/E4 共用同一基础配方：YOLO11s 预训练迁移、1024、nbs 16、60
 | 2026-11-28 | 第四轮（训练侧）：取消"等三个异构检测器汇总才能做独立训练"的默认限制；+0.3 pp 仅作最终融合方案准入参考；目标区域级模态诊断无预测力（|ρ|≤0.04），模态路由方向关闭；备好的训练实验见第四轮报告，等用户批准启动 | `route2_evidence/round3/modality_region.md` |
 | 2026-11-28 | GPU 队列：S+E4 在 30 分钟后中止，改 D-FINE-L（用户决定减 batch、提分辨率）；L 640/b8 对照、L 1024/b2、IR-only/RGB seed 2 均完成。L 增量 +0.41 到 +0.82（V07 代理/强基线），主要来自模型大小；IR-only s2 10 折 +0.283 对 RGB s2 −0.062，预先登记判据满足 | 报告第四轮 §8；`route2_evidence/round3/dfine_l*`、`rescore_f10_iro2.txt` |
 | 2026-11-29 | 更正：`route2_round4_queue.sh` 的 CPU 阶段用 `export CUDA_VISIBLE_DEVICES=` 污染后续 GPU 阶段，已改为 `env` 前缀；失败目录保留 | 状态日志 20:54–20:55 |
+| 2026-12-01 | RGB+IR D-FINE-L（B 组，640/b8/seed 0/60 轮）正式训练完成，A 为同配方 RGB 对照。单模型 mAP50–95：B_last 51.10 对 A_last 49.35（+1.75，场景级区间 [−0.81,+2.94]），B_best 51.79 对 A_best 49.58（+2.21，[+0.20,+3.26]）；IR 置零/置换回落到约 A 的水平；V10 冻结基线上加入 B 仅 +0.12/+0.22（A +0.02/+0.01）。后处理链首次因缺工作目录失败，已重跑。C 组与第二种子待授权 | `docs/MMD_route2_rgbir_dfine_L_results.md`，`docs/route2_evidence/round6/` |
 

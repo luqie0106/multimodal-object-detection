@@ -16,7 +16,7 @@ from src.misc import dist_utils
 cfg = YAMLConfig(str(a.config), resume=None, tuning=None)
 model = cfg.model.cuda().train()
 state = torch.load(a.checkpoint, map_location="cpu", weights_only=False)
-model.load_state_dict(state["model"] if "model" in state else state["ema"]["module"])
+model.load_state_dict(state["ema"]["module"] if "ema" in state else state["model"])  # the EMA weights are what the candidates are exported from
 crit = cfg.criterion.cuda()
 loader = cfg.train_dataloader
 loader.set_epoch(5)
