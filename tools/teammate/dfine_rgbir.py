@@ -71,8 +71,12 @@ class ScaleFusion(nn.Module):
         for k in range(self.points):
             pos = base[None] + off[:, k].permute(0, 2, 3, 1)  # b,h,w,2
             grid = torch.stack([2 * pos[..., 0] / max(w - 1, 1) - 1, 2 * pos[..., 1] / max(h - 1, 1) - 1], -1)
-            sampled = sampled + wgt[:, k:k + 1] * F.grid_sample(f_ir, grid, mode="bilinear", padding_mode="zeros", align_corners=True)
-        return f_rgb + self.proj(sampled) * torch.sigmoid(self.gate(joint)) * valid
+            # Validity is read at the SAME offset position the IR feature is read from (an RGB location whose sample lands in the black
+            # border or outside the image gets nothing; one whose sample lands on valid IR keeps it). Earlier versions multiplied by the
+            # validity at the RGB position, which is inconsistent as soon as the offset is non-zero.
+            v_k = F.grid_sample(valid.to(f_ir.dtype), grid, mode="bilinear", padding_mode="zeros", align_corners=True)
+            sampled = sampled + wgt[:, k:k + 1] * v_k * F.grid_sample(f_ir, grid, mode="bilinear", padding_mode="zeros", align_corners=True)
+        return f_rgb + self.proj(sampled) * torch.sigmoid(self.gate(joint))
 
 
 class RGBIRFusion(nn.Module):

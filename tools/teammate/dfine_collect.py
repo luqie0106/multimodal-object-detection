@@ -31,6 +31,7 @@ def main():
     parser.add_argument("--size", type=int, default=640)
     parser.add_argument("--dataset", type=Path, default=Path("datasets/Train2000"))
     parser.add_argument("--rgbir", action="store_true", help="6-channel RGB+IR model (DFINERGBIR); the IR image is read from <dataset>/infrared with the same file name")
+    parser.add_argument("--ir-override", choices=("none", "zero", "prev"), default="none", help="--rgbir diagnostics: zero IR, or the previous image's IR")
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--limit", type=int, default=0, help="Debug only: first N images; refused for a real cache")
     args = parser.parse_args()
@@ -76,6 +77,7 @@ def main():
     predictions, started = {}, perf_counter()
     if args.device.startswith("cuda"):
         torch.cuda.reset_peak_memory_stats()
+    prev_ir = None
     with torch.no_grad():
         for index, image in enumerate(images, 1):
             frame = Image.open(image).convert("RGB")
@@ -84,7 +86,12 @@ def main():
                 ir = Image.open(image.parent.parent / "infrared" / image.name).convert("RGB")
                 if ir.size != frame.size:
                     raise ValueError(f"RGB/IR size differ: {image}")
-                x = torch.cat([transform(frame), transform(ir)], 0).unsqueeze(0).to(args.device)
+                ir_t = transform(ir)
+                if args.ir_override == "zero":
+                    ir_t = torch.zeros_like(ir_t)
+                elif args.ir_override == "prev":
+                    ir_t, prev_ir = (prev_ir if prev_ir is not None else ir_t), ir_t
+                x = torch.cat([transform(frame), ir_t], 0).unsqueeze(0).to(args.device)
             else:
                 x = transform(frame).unsqueeze(0).to(args.device)
             labels, boxes, scores = model(x, torch.tensor([[w, h]], device=args.device))
@@ -111,7 +118,7 @@ def main():
     write_json(sidecar, {
         "status": "complete", "run": args.name, "model": "D-FINE RGB+IR (DFINERGBIR, 6-channel)" if args.rgbir else "D-FINE (original, COCO-pretrained fine-tune)",
         "checkpoint": args.checkpoint.as_posix(), "checkpoint_sha256": digest(args.checkpoint),
-        "config": args.config.as_posix(), "config_sha256": digest(args.config), "imgsz": args.size, "preprocess": "direct resize",
+        "config": args.config.as_posix(), "config_sha256": digest(args.config), "ir_override": args.ir_override, "imgsz": args.size, "preprocess": "direct resize",
         "image_count": len(images), "image_list_sha256": image_hash, "holdout_sha256": HOLDOUT_HASH,
         "candidate_sha256": digest(candidate), "candidate_bytes": candidate.stat().st_size,
         "candidates_total": sum(counts), "candidates_mean_per_image": sum(counts) / len(counts),

@@ -7,7 +7,7 @@ import pytest
 
 torch = pytest.importorskip("torch")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools" / "teammate"))
-from dfine_rgbir import RGBIRFusion  # noqa: E402
+from dfine_rgbir import RGBIRFusion, ScaleFusion  # noqa: E402
 
 CH = (16, 24, 32)  # small stand-in for the (512, 1024, 2048) backbone outputs
 
@@ -69,4 +69,20 @@ def test_sampling_points_are_not_symmetric():
     opt.zero_grad()
     sum(o.pow(2).mean() for o in m(f, ir)).backward()
     assert m.fuse[0].weight.weight.grad.abs().sum() > 0
+
+
+def test_validity_is_read_at_the_sampled_position():
+    """Regression for the mask/offset inconsistency: with a +2 cell offset, an RGB cell whose sample lands in the invalid half must get
+    nothing, while an RGB cell that is itself in the invalid half but samples valid IR keeps its contribution."""
+    f = ScaleFusion(c_rgb=4, c_ir=4, stride=8, max_shift_px=16, points=1)
+    with torch.no_grad():
+        f.offset.bias.copy_(torch.tensor([20.0, 0.0]))  # tanh -> +1 -> +2 cells in x, 0 in y
+        f.proj.weight.copy_(torch.eye(4).view(4, 4, 1, 1))
+        f.gate.bias.fill_(20.0)  # gate ~ 1
+    f_rgb, f_ir = torch.zeros(1, 4, 8, 8), torch.ones(1, 4, 8, 8)
+    valid = torch.zeros(1, 1, 8, 8)
+    valid[..., :4] = 1  # IR valid on the left half only
+    out = f(f_rgb, f_ir, valid)[0, 0, 0]  # channel 0, row 0, columns 0..7
+    assert out[:2].min() > 0.9  # sample at x+2 in 2..3 -> valid
+    assert out[2:].abs().max() < 1e-6  # sample at x+2 >= 4 -> invalid (incl. out of image), even for RGB cells 2..3 that are themselves valid
 
