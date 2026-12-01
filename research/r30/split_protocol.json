@@ -1,0 +1,18 @@
+{
+  "id": "R30-E05-metadata-constrained-split",
+  "reason": "E02 fold0 failed representativeness; this is an adaptive metadata-only revision, not blind confirmation",
+  "evaluation_images": [380, 420],
+  "evaluation_scenes_min": 140,
+  "evaluation_class_scenes_min": 4,
+  "training_class_scenes_min": 4,
+  "evaluation_class_objects_min_fraction": 0.10,
+  "evaluation_class_objects_min_absolute": 5,
+  "evaluation_class_objects_max_fraction": 0.40,
+  "evaluation_low_resolution_images": [25, 60],
+  "evaluation_scene_image_cap": 30,
+  "target_fraction": 0.20,
+  "objective": "normalized L1 deviation for image count, scene count, resolution, per-class objects, per-class scene presence and size bands; tiny SHA tie break",
+  "nested_training_fraction": 0.70,
+  "solver": "scipy.optimize.milp/HiGHS, one solve per evaluation and nested subset, time_limit60s, threads2",
+  "policy": "Do not split scenes, do not read model predictions; if infeasible stop. Large scenes forced to training, explicitly report resulting OOD scope limitation. No reroll by AP."
+}

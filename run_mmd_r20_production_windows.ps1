@@ -25,9 +25,22 @@ if($Mode -eq 'Stop'){if(!(Test-Path $job)){throw 'Unknown production job'};Set-C
 $env:OMP_NUM_THREADS='1';$env:MKL_NUM_THREADS='1';$env:OPENBLAS_NUM_THREADS='1';$env:NUMEXPR_NUM_THREADS='1'
 $env:PYTHONUTF8='1';$env:YOLO_OFFLINE='true';$env:YOLO_AUTOINSTALL='false'
 function Assert-R18Complete([string]$path){
- if(!(Test-Path "$path/exit_code.txt") -or (Get-Content "$path/exit_code.txt" -Raw).Trim() -ne '0'){throw 'R18 has not completed successfully; no GPU takeover'}
+ if(!(Test-Path "$path/exit_code.txt") -or !(Test-Path "$path/status.json")){throw 'R18 has no terminal record; no GPU takeover'}
+ $code=(Get-Content "$path/exit_code.txt" -Raw).Trim()
  $s=Get-Content "$path/status.json" -Raw|ConvertFrom-Json
- if($s.state -ne 'completed' -or $s.stage -ne 'terminal'){throw 'R18 must finish training, export, score and sealing'}
+ if($code -eq '0'){
+  if($s.state -ne 'completed' -or $s.stage -ne 'terminal'){throw 'R18 must finish training, export, score and sealing'}
+ }elseif($code -eq '75' -and $s.state -eq 'paused' -and $s.stage -eq 'cascade-train-safe-pause'){
+  # Explicitly authorized, resumable safe pause (not Final48, not a failure). Re-verify the record and checkpoints.
+  $p=Get-Content "$path/safe-pause.json" -Raw|ConvertFrom-Json
+  if($p.schema -ne 'mmd-r18-safe-pause-v1' -or $p.state -ne 'paused' -or $p.resumable -ne $true -or $p.final48_complete -ne $false -or $p.training_failure -ne $false -or $p.stage_exit_code -ne 75 -or $p.stage_cleanup_ok -ne $true){throw 'R18 safe-pause record is not a clean resumable pause'}
+  $st=(Get-Content "$path/stages.json" -Raw|ConvertFrom-Json).'cascade-train'
+  if($st.code -ne 75 -or $st.cleanup -ne $true){throw 'R18 cascade-train stage record differs from safe pause'}
+  foreach($f in $p.files.PSObject.Properties){
+   $file=Join-Path "$path/cascade-train" $f.Name
+   if(!(Test-Path $file) -or (Get-Item $file).Length -ne $f.Value.bytes -or (Get-FileHash $file -Algorithm SHA256).Hash.ToLower() -ne $f.Value.sha256){throw "R18 paused checkpoint/state differs: $($f.Name)"}
+  }
+ }else{throw 'R18 has not completed successfully or been safely paused; no GPU takeover'}
  $tasks=@(Get-ScheduledTask | Where-Object {$_.TaskName -like 'MMD-R18-*' -and $_.State -in @('Running','Queued')})
  if($tasks.Count){throw 'An R18 task is still active; preserved'}
 }

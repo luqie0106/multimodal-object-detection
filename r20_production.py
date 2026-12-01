@@ -139,7 +139,9 @@ def adapter_check(a):
     from itertools import islice
     import r15_deimv2 as deim
     r=recipe(a.version);p=deim.plan(SimpleNamespace(config=ROOT/r['training_config'],name=r['run']));deim.runtime(p)
-    cfg=deim.configuration(p,ROOT/'runs/rgbdt'/r['run']);original=list(islice(cfg.val_dataloader,3))
+    from r12_deim_transforms import configure_workers
+    cfg=deim.configuration(p,ROOT/'runs/rgbdt'/r['run']);configure_workers(cfg)  # spawned Windows workers need the transform adapter
+    original=list(islice(cfg.val_dataloader,3))
     ann=read(ROOT/p['data_root']/'val.json');lookup={v['id']:v for v in ann['images']}
     paths=[Path(cfg.yaml_cfg['val_dataloader']['dataset']['img_folder'])/lookup[int(t[0]['image_id'])]['file_name'] for _,t in original]
     folder=a.result_dir/'adapter-check';folder.mkdir(parents=True,exist_ok=True);dump(folder/'images.json',test_document(paths))

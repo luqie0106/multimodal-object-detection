@@ -1,0 +1,24 @@
+{
+  "id": "R30-astra-20261201",
+  "device": "cpu",
+  "threads": 2,
+  "workers": 0,
+  "seed": 30,
+  "inputs": {
+    "manifest": "runs/val/mmd-r26-local/data/manifest.json",
+    "labels": "runs/data/r11-ir-uint8/Train2000/labels",
+    "truth": "runs/val/mmd-r9b/joint-v1/truth.json.gz",
+    "objects": "runs/research/mmd-r29-astra/objects.json.gz",
+    "train_archive": "/Users/hualaiwu/Downloads/Train2000.zip"
+  },
+  "output": "runs/research/mmd-r30-astra",
+  "experiments": {
+    "E01": "Annotation-only Train1400/H600/Train2000 coverage; original labels retained, historical R29 coverage reused",
+    "E02": "Single frozen GroupKFold(5), fold0, nested 70% training-side scene subset: feasibility of data-volume confirmation, no detector fitting",
+    "E03": "Train1400-only fixed four-window crop-supervision audit; do not fit or score a model",
+    "E04": "One-pass original visible image quality proxies, 256x144; compare original splits and existing scene groups, no image correction"
+  },
+  "crop": {"fraction": 0.625, "network_size": 1024, "partial_definition": "positive intersection but not fully contained in crop; tolerance 0.01 source pixels"},
+  "quality": {"resize": [256, 144], "grayscale": "PIL L", "metrics": ["mean", "std", "laplacian_variance", "dark_lt16_fraction", "bright_gt239_fraction"], "bootstrap": 300, "bootstrap_unit": "scene", "note": "Proxies are not physical blur, illumination, alignment, or causal error measurements"},
+  "limits": {"test1000": "forbidden", "gpu": "forbidden", "weights": "no downloads or model loading", "new_dependencies": false, "windows": "not required if local assets suffice", "overwrite_results": false}
+}

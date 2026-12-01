@@ -1,0 +1,15 @@
+{
+  "schema": "r29-astra-fixed-replacement-review-v1",
+  "output": "runs/research/mmd-r29-astra/supplement",
+  "input": "runs/research/mmd-r29-astra",
+  "cases": ["Replace-A", "Replace-B"],
+  "parent_slot": "W",
+  "parent_weight": 4,
+  "total_weight": 15.5,
+  "nms_iou": 0.7,
+  "wbf_iou": 0.75,
+  "bootstrap": 300,
+  "cpu_seconds_limit": 1800,
+  "threads": 2,
+  "rule": "Reconstruct pre-top100 FullLocal as NMS(raw full + already frozen local NMS). Replace only W. Other slots/order/weights and original admission thresholds unchanged. Diagnose original Add and new Replace cluster membership; no GT-selected prediction, score fitting, threshold or weight sweep."
+}

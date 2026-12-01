@@ -1,0 +1,33 @@
+{
+  "schema": "mmd-r29-astra-v1",
+  "output": "runs/research/mmd-r29-astra",
+  "public_data": "runs/val/mmd-r26/data",
+  "data_root": "datasets/Train2000",
+  "recipe": "mmd_r20_v10.json",
+  "reference_sha256": "4740185dd498b7d49db210f8f525d863cd9b6fdddc11183b4eb7ddeee1943e8e",
+  "reference_map": 0.5846211900083598,
+  "input_size": 1024,
+  "crop_fraction": 0.625,
+  "edge_guard_input_px": 8,
+  "max_box_fraction": 0.6,
+  "nms_iou": 0.7,
+  "candidate_floor": 0.001,
+  "guide_score": 0.05,
+  "guide_effective_side": 96,
+  "adaptive_views": 2,
+  "local_weight": 2,
+  "bootstrap": 300,
+  "threads": 2,
+  "gpu_seconds_limit": 3600,
+  "reserved_gib_limit": 4,
+  "smoke_images": 8,
+  "admission": {
+    "map_delta_pp": 0.3,
+    "ci_lower_pp": 0,
+    "new_raw_union_gt_at_75": 10,
+    "small_medium_coverage75_net": 10,
+    "positive_classes": 3,
+    "positive_scene_folds": 4
+  },
+  "policy": "A: four aspect-preserving context crops. B: two of the identical four views, one candidate-demand view and one independent RGB-detail view. No GT in view selection. B reuses A outputs for research cost accounting. Fixed extra family weight2, no weight/size/overlap sweep. H600 research only; GPU requires explicit authorization and idle serialized R28 schedule."
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "r29b-astra-adaptive-research-v1",
+  "output": "runs/research/mmd-r29b-astra",
+  "r29": "runs/research/mmd-r29-astra",
+  "supplement": "runs/research/mmd-r29-astra/supplement",
+  "cpu_seconds_limit": 7200,
+  "threads": 2,
+  "workers": 0,
+  "bootstrap": 300,
+  "folds": 5,
+  "seed": 29,
+  "stage1": ["Replace-A", "Replace-B"],
+  "stage2": {
+    "architectures": ["Rescue", "Expert", "Expert-Rescue"],
+    "description": "Rescue protects V10 anchors and adds only independently supported novel local objects. Expert uses fresh high-resolution crop geometry, preserves global semantic score; small/effective-medium scale and multi-crop consistency gate. Combined is one mechanism composition, not a parameter grid.",
+    "association_iou": 0.5,
+    "view_agreement_iou": 0.75,
+    "global_protection_score": 0.05,
+    "local_min_score": 0.1,
+    "expert_effective_side_max": 96,
+    "expert_anchor_min_score": 0.03,
+    "local_score_scale": 0.25806451612903225,
+    "minimum_crop_support": 2,
+    "minimum_other_family_support": 1
+  },
+  "stage3": "Conditional, only if diagnostics support a testable next step. Freeze a separate stage config before scoring. Scene-OOF and information controls required for learning.",
+  "stop": "After stage1 and at most three deterministic stage2 cases, at most one bounded learning/alternative stage with information controls. No detector run, no broad weight/threshold scan. Bootstrap is descriptive after adaptive search, never independent confirmation. All final candidates checked against original R29 gates; no automatic production."
+}
