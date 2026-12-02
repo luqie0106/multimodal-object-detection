@@ -10,7 +10,7 @@
 
 对手 56.6%，目前领先 1.8 pp。最新阶段目标 **58.6%**，即在对手成绩不变时领先 2 pp；中期 60%、后续 65%、挑战 70%，截止 2026-12-27。
 
-已冻结下一批 [R32 Cross+XFinal+RealCredit、R31 RealCredit 生产交接](MMD_R32_cross_handoff.md)；两者 H600 历史折外代理为 59.432479%、59.316770%，均非全量部署头的独立成绩。新授权下两亲本各 8 张固定 H600 样本已完成，R6 全部满足数值界限；R7 的 2,365 行中有 1 行框高差 `0.0001440684`，保留原比较结果，已依比赛生产口径准入。Windows 任务 `MMD-R32-Cross-production-07` 已启动。见[近并列准入及生产记录](MMD_R32_neartie_production.md)。
+**V16、V17 正式生产与 Mac 签收已完成**。V16 = R32 Cross+XFinal+RealCredit（H600 历史折外 59.432479%）；V17 = R31 RealCredit（59.316770%）。Windows 任务 `MMD-R32-Cross-production-07` 及全部阶段退出 0，R6/R7 各导出一次、两版共享，V12 和 XFinal 直接复用。两版均未上传，无新线上成绩。四包路径、SHA 和 R7 一行框高差的准入决定见[正式交付记录](MMD_R32_neartie_production.md)。
 
 ## 2026-12-02｜R28 结案、R32 首批正式生产（历史）
 
