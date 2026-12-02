@@ -1,0 +1,29 @@
+{
+  "schema": "r31-research-candidate-v1",
+  "id": "R31-Cross",
+  "base_research": "mmd_r20_v10.json",
+  "intended_production_base": "mmd_r29_v12.json",
+  "V12_verified": false,
+  "V10_map": 0.5880933618448044,
+  "sources": [
+    {
+      "source": "round6/route2-dfine-rgbir-s0-bestAP.json.gz",
+      "weight": 0.5
+    },
+    {
+      "source": "round7/route2-deimv2l-rgbir-1024-final.json.gz",
+      "weight": 0.5
+    }
+  ],
+  "nms_iou": 0.7,
+  "wbf_iou": 0.75,
+  "conf_type": "avg",
+  "allows_overflow": false,
+  "total_weight": 16.5,
+  "top": 100,
+  "confidence": 0.001,
+  "same_source_policy": "True IR only. Zero/prev diagnostic files excluded.",
+  "production_authorized": false,
+  "fallback": "R7 Final only weight1; V12 transfer required before deciding",
+  "stop": "No additional parameter search; migrate only Final/Both/Cross after existing H600 assets arrive"
+}
