@@ -1,0 +1,132 @@
+{
+  "managed_complete": "runs\\ops\\r28-jobs\\mmd-r28-x-1024-cpu3\\managed\\complete.json",
+  "config": {
+    "complete_sha256": "c30d33e84dfa63953ba9e692be80fec1029adb5c572a03ae7976e90aac454d7b",
+    "Final": {
+      "checkpoint_sha256": "592ccd9ca0c2e9bb4d7418f5854584cef18e0416050490514aad0b9271c136ff",
+      "candidate_sha256": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3",
+      "checkpoint_epoch": 100,
+      "report_sha256": "3d9989dbe6d45922ebfaa74afa23cfb9f877c1b57c0bbd6c621783f930552e95",
+      "r28_score_sha256": "f0e76f6e4ca4365de94d159d285f51662296c38fff9d671949c458e4f75b40ba"
+    },
+    "Best": {
+      "checkpoint_sha256": "6f0dbc7d2c6415f7354f20643ad46556a63af6161a812bf6f888667dccdd0555",
+      "candidate_sha256": "31945d1b26f3cf13d79ee4e107f934a414935c71bfddd854761dbdb42aadfee3",
+      "checkpoint_epoch": 93,
+      "report_sha256": "df15c20b07269f02917ec55dca09a39a678d712c57091cf75674a174cdf32c1c",
+      "r28_score_sha256": "37f3f48e123382f40ba42f4ea7913f604446b3d7b55ff38bd4d3938573aef16e"
+    }
+  },
+  "identities": {
+    "Final": {
+      "checkpoint_sha256": "592ccd9ca0c2e9bb4d7418f5854584cef18e0416050490514aad0b9271c136ff",
+      "candidate_sha256": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3",
+      "checkpoint_epoch": 100,
+      "report_sha256": "3d9989dbe6d45922ebfaa74afa23cfb9f877c1b57c0bbd6c621783f930552e95",
+      "r28_score_sha256": "f0e76f6e4ca4365de94d159d285f51662296c38fff9d671949c458e4f75b40ba",
+      "loaded_ema_sha256": "10e3574912bb267dd53327aa7e9599a564b78d7ac31f3ee33b08f41d17f8425c",
+      "checkpoint_path": "C:\\Users\\96451\\projects\\mmd\\runs\\rgbdt\\mmd-r28-x-1024-cpu3\\last.pth",
+      "gate": {
+        "health_only": false,
+        "fusion_eligible": true,
+        "rank_eligible": true,
+        "health_reasons": [],
+        "candidate_hash_verified": true,
+        "checkpoint_hash_verified": true,
+        "checkpoint_hash_source": "checkpoint file",
+        "candidate_coverage_verified": true,
+        "raw_max_rows": 300
+      },
+      "inference": {
+        "precision": "FP32",
+        "loader": "official validation RGB square1024/ImageNet normalize",
+        "postprocess": "official flattened query-class top300; threshold0; clip boxes, no NMS"
+      }
+    },
+    "Best": {
+      "checkpoint_sha256": "6f0dbc7d2c6415f7354f20643ad46556a63af6161a812bf6f888667dccdd0555",
+      "candidate_sha256": "31945d1b26f3cf13d79ee4e107f934a414935c71bfddd854761dbdb42aadfee3",
+      "checkpoint_epoch": 93,
+      "report_sha256": "df15c20b07269f02917ec55dca09a39a678d712c57091cf75674a174cdf32c1c",
+      "r28_score_sha256": "37f3f48e123382f40ba42f4ea7913f604446b3d7b55ff38bd4d3938573aef16e",
+      "loaded_ema_sha256": "56e5e48ff10143ab845d6522a4e21c3ab8a003732262bb1fa7154cc7d3a4347c",
+      "checkpoint_path": "C:\\Users\\96451\\projects\\mmd\\runs\\rgbdt\\mmd-r28-x-1024-cpu3\\best.pth",
+      "gate": {
+        "health_only": false,
+        "fusion_eligible": true,
+        "rank_eligible": true,
+        "health_reasons": [],
+        "candidate_hash_verified": true,
+        "checkpoint_hash_verified": true,
+        "checkpoint_hash_source": "checkpoint file",
+        "candidate_coverage_verified": true,
+        "raw_max_rows": 300
+      },
+      "inference": {
+        "precision": "FP32",
+        "loader": "official validation RGB square1024/ImageNet normalize",
+        "postprocess": "official flattened query-class top300; threshold0; clip boxes, no NMS"
+      }
+    }
+  },
+  "witness_sources": {
+    "R6": {
+      "path": "runs\\research\\mmd-r31-astra\\input\\round6\\route2-dfine-rgbir-s0-bestAP.json.gz",
+      "sidecar_sha256": "7dd3552a30a93c9fbc03085b58e72ff3692aa2e0c54c7e8f2056a66347725cee",
+      "status": "complete",
+      "run": "route2-dfine-rgbir-s0-bestAP",
+      "model": "D-FINE RGB+IR (DFINERGBIR, 6-channel)",
+      "checkpoint": "/root/autodl-tmp/dfine_work/run_rgbir_s0/out/best_stg2.pth",
+      "checkpoint_sha256": "48e2484819d3a431c47a401d34705f3e6ead46979191cfeb13491aae44738b39",
+      "config": "/root/autodl-tmp/dfine_work/D-FINE/configs/dfine/custom/dfine_l_rgbir_b8.yml",
+      "config_sha256": "b28f1a584ab40a45a5aeb3c3d455fa8004a51ce5ce02a88312aa6bd6f9f54fce",
+      "ir_override": "none",
+      "imgsz": 640,
+      "preprocess": "direct resize",
+      "image_count": 600,
+      "image_list_sha256": "9355235334b4d26576fb35fa359e6d9db89136eebce4529e10d1a76cce4ed693",
+      "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+      "candidate_sha256": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9",
+      "candidate_bytes": 5152480,
+      "candidates_total": 180000,
+      "candidates_mean_per_image": 300.0,
+      "candidates_max_per_image": 300,
+      "inference_seconds": 110.13696403801441,
+      "peak_reserved_bytes": 551550976,
+      "git_commit": "8c9e6a3eff27b5aaee81dd896490a4f80c3d40f6",
+      "num_top_queries": 300,
+      "train_holdout_disjoint": {
+        "train_images": 1400,
+        "holdout_images": 600,
+        "overlap": 0,
+        "source": "COCO JSON from the fixed .e02-split lists"
+      }
+    },
+    "R7": {
+      "path": "runs\\research\\mmd-r31-astra\\input\\round7\\route2-deimv2l-rgbir-1024-final.json.gz",
+      "sidecar_sha256": "253ad1332d134fd33a1e4af9d7f9ff8d09c53a870cc5a3d1d4996e780f707721",
+      "status": "complete",
+      "run": "route2-deimv2l-rgbir-1024-final",
+      "model": "DEIMv2-L RGB+IR (fuse)",
+      "checkpoint": "/root/autodl-tmp/deimv2_work/runs/deimv2l_rgbir_fuse_1024/epoch100.pth",
+      "checkpoint_sha256": "0bacecc1eac8cc2c72ac5b018192ba633d7e344b59dcbce8bb478a5725ff02a6",
+      "checkpoint_epoch": 99,
+      "ir_mode": "fuse",
+      "ir_override": "none",
+      "imgsz": 1024,
+      "image_count": 600,
+      "image_list_sha256": "9355235334b4d26576fb35fa359e6d9db89136eebce4529e10d1a76cce4ed693",
+      "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+      "candidate_sha256": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d",
+      "candidates_total": 176361,
+      "inference_seconds": 74.16028326004744,
+      "num_top_queries": 300,
+      "train_holdout_disjoint": {
+        "train_images": 1400,
+        "holdout_images": 600,
+        "overlap": 0
+      }
+    }
+  },
+  "matrix_config_sha256": "305dc0f48ac1518f8ba785f3ab4fdbf5663d39a09fb7a9e707b3ab82c364128f"
+}

@@ -1,0 +1,594 @@
+{
+  "thresholds": [
+    0.5,
+    0.75,
+    0.9,
+    0.95
+  ],
+  "ground_truth": 4028,
+  "baseline": "R29 original raw union + all four accepted-window shards; S = each source raw same-class per-GT maxIoU, prior to NMS",
+  "rows": {
+    "0.5": {
+      "historical": 4014,
+      "native_hits": {
+        "R6": 3766,
+        "R7": 3866,
+        "Final": 3858,
+        "Best": 3889
+      },
+      "route2_new": 1,
+      "best_final_new_intersection": 0,
+      "endpoints": {
+        "Final": {
+          "new_vs_historical": 0,
+          "overlap_route2_union": 0,
+          "overlap_r6": 0,
+          "overlap_r7": 0,
+          "x_only": 0,
+          "route2_only": 1,
+          "union_new": 1,
+          "x_only_gt": [],
+          "top100_hit_of_x_only": {
+            "V12": 0,
+            "Cross": 0,
+            "RealCredit": 0,
+            "LocalCredit-Final": 0,
+            "V12-Final": 0,
+            "Cross-Final": 0,
+            "Refit-Final": 0,
+            "Refit-Final-transfer": 0,
+            "TriCredit-Final": 0,
+            "V12-Best": 0,
+            "Cross-Best": 0,
+            "Refit-Best": 0,
+            "Refit-Best-transfer": 0
+          }
+        },
+        "Best": {
+          "new_vs_historical": 0,
+          "overlap_route2_union": 0,
+          "overlap_r6": 0,
+          "overlap_r7": 0,
+          "x_only": 0,
+          "route2_only": 1,
+          "union_new": 1,
+          "x_only_gt": [],
+          "top100_hit_of_x_only": {
+            "V12": 0,
+            "Cross": 0,
+            "RealCredit": 0,
+            "LocalCredit-Final": 0,
+            "V12-Final": 0,
+            "Cross-Final": 0,
+            "Refit-Final": 0,
+            "Refit-Final-transfer": 0,
+            "TriCredit-Final": 0,
+            "V12-Best": 0,
+            "Cross-Best": 0,
+            "Refit-Best": 0,
+            "Refit-Best-transfer": 0
+          }
+        }
+      }
+    },
+    "0.75": {
+      "historical": 3810,
+      "native_hits": {
+        "R6": 2741,
+        "R7": 2872,
+        "Final": 2853,
+        "Best": 2917
+      },
+      "route2_new": 11,
+      "best_final_new_intersection": 2,
+      "endpoints": {
+        "Final": {
+          "new_vs_historical": 3,
+          "overlap_route2_union": 0,
+          "overlap_r6": 0,
+          "overlap_r7": 0,
+          "x_only": 3,
+          "route2_only": 11,
+          "union_new": 14,
+          "x_only_gt": [
+            [
+              "003979",
+              21
+            ],
+            [
+              "000943",
+              4
+            ],
+            [
+              "hehe_296_000002_074_00000001",
+              12
+            ]
+          ],
+          "top100_hit_of_x_only": {
+            "V12": 0,
+            "Cross": 0,
+            "RealCredit": 0,
+            "LocalCredit-Final": 0,
+            "V12-Final": 0,
+            "Cross-Final": 0,
+            "Refit-Final": 0,
+            "Refit-Final-transfer": 0,
+            "TriCredit-Final": 0,
+            "V12-Best": 1,
+            "Cross-Best": 1,
+            "Refit-Best": 1,
+            "Refit-Best-transfer": 0
+          }
+        },
+        "Best": {
+          "new_vs_historical": 7,
+          "overlap_route2_union": 0,
+          "overlap_r6": 0,
+          "overlap_r7": 0,
+          "x_only": 7,
+          "route2_only": 11,
+          "union_new": 18,
+          "x_only_gt": [
+            [
+              "shuming_740_00000276",
+              5
+            ],
+            [
+              "002912",
+              14
+            ],
+            [
+              "000943",
+              4
+            ],
+            [
+              "hehe_3_00000001",
+              24
+            ],
+            [
+              "000002_080_00000048",
+              1
+            ],
+            [
+              "002380",
+              4
+            ],
+            [
+              "hehe_296_000002_074_00000001",
+              12
+            ]
+          ],
+          "top100_hit_of_x_only": {
+            "V12": 0,
+            "Cross": 0,
+            "RealCredit": 0,
+            "LocalCredit-Final": 0,
+            "V12-Final": 0,
+            "Cross-Final": 0,
+            "Refit-Final": 0,
+            "Refit-Final-transfer": 0,
+            "TriCredit-Final": 0,
+            "V12-Best": 2,
+            "Cross-Best": 2,
+            "Refit-Best": 2,
+            "Refit-Best-transfer": 1
+          }
+        }
+      }
+    },
+    "0.9": {
+      "historical": 2501,
+      "native_hits": {
+        "R6": 1090,
+        "R7": 1167,
+        "Final": 1149,
+        "Best": 1210
+      },
+      "route2_new": 25,
+      "best_final_new_intersection": 4,
+      "endpoints": {
+        "Final": {
+          "new_vs_historical": 12,
+          "overlap_route2_union": 2,
+          "overlap_r6": 2,
+          "overlap_r7": 0,
+          "x_only": 10,
+          "route2_only": 23,
+          "union_new": 35,
+          "x_only_gt": [
+            [
+              "000305",
+              3
+            ],
+            [
+              "001291",
+              12
+            ],
+            [
+              "000005_017_00000205",
+              10
+            ],
+            [
+              "shuming_68_00000033",
+              1
+            ],
+            [
+              "003444",
+              0
+            ],
+            [
+              "002016",
+              0
+            ],
+            [
+              "shuming_425_00000056",
+              2
+            ],
+            [
+              "003317",
+              7
+            ],
+            [
+              "shuming_426_00000088",
+              5
+            ],
+            [
+              "shuming_396_00000045",
+              7
+            ]
+          ],
+          "top100_hit_of_x_only": {
+            "V12": 0,
+            "Cross": 0,
+            "RealCredit": 0,
+            "LocalCredit-Final": 1,
+            "V12-Final": 1,
+            "Cross-Final": 1,
+            "Refit-Final": 1,
+            "Refit-Final-transfer": 1,
+            "TriCredit-Final": 1,
+            "V12-Best": 2,
+            "Cross-Best": 2,
+            "Refit-Best": 2,
+            "Refit-Best-transfer": 2
+          }
+        },
+        "Best": {
+          "new_vs_historical": 18,
+          "overlap_route2_union": 0,
+          "overlap_r6": 0,
+          "overlap_r7": 0,
+          "x_only": 18,
+          "route2_only": 25,
+          "union_new": 43,
+          "x_only_gt": [
+            [
+              "000305",
+              3
+            ],
+            [
+              "000005_017_00000205",
+              10
+            ],
+            [
+              "shuming_1101_00000011",
+              4
+            ],
+            [
+              "000008_004_00000001",
+              4
+            ],
+            [
+              "00000004",
+              10
+            ],
+            [
+              "hehe_232_000002_043_00000181",
+              7
+            ],
+            [
+              "000032",
+              11
+            ],
+            [
+              "000943",
+              1
+            ],
+            [
+              "003444",
+              0
+            ],
+            [
+              "002607",
+              14
+            ],
+            [
+              "shuming_577_00000093",
+              0
+            ],
+            [
+              "shuming_29_00000006",
+              4
+            ],
+            [
+              "002016",
+              0
+            ],
+            [
+              "001305",
+              1
+            ],
+            [
+              "000019_016_00000154",
+              6
+            ],
+            [
+              "002123",
+              9
+            ],
+            [
+              "hehe_296_000002_074_00000001",
+              12
+            ],
+            [
+              "003457",
+              5
+            ]
+          ],
+          "top100_hit_of_x_only": {
+            "V12": 0,
+            "Cross": 0,
+            "RealCredit": 0,
+            "LocalCredit-Final": 2,
+            "V12-Final": 2,
+            "Cross-Final": 2,
+            "Refit-Final": 2,
+            "Refit-Final-transfer": 2,
+            "TriCredit-Final": 2,
+            "V12-Best": 1,
+            "Cross-Best": 1,
+            "Refit-Best": 1,
+            "Refit-Best-transfer": 1
+          }
+        }
+      }
+    },
+    "0.95": {
+      "historical": 1301,
+      "native_hits": {
+        "R6": 436,
+        "R7": 458,
+        "Final": 413,
+        "Best": 464
+      },
+      "route2_new": 26,
+      "best_final_new_intersection": 13,
+      "endpoints": {
+        "Final": {
+          "new_vs_historical": 20,
+          "overlap_route2_union": 0,
+          "overlap_r6": 0,
+          "overlap_r7": 0,
+          "x_only": 20,
+          "route2_only": 26,
+          "union_new": 46,
+          "x_only_gt": [
+            [
+              "003425",
+              8
+            ],
+            [
+              "000017_020_00000001",
+              0
+            ],
+            [
+              "002972",
+              7
+            ],
+            [
+              "hehe_235_000002_044_00000109",
+              0
+            ],
+            [
+              "000005_017_00000205",
+              10
+            ],
+            [
+              "000013_002_00000001",
+              1
+            ],
+            [
+              "000019_028_00000273",
+              1
+            ],
+            [
+              "shuming_68_00000033",
+              6
+            ],
+            [
+              "000984",
+              10
+            ],
+            [
+              "000012_004_00000083",
+              3
+            ],
+            [
+              "000850",
+              4
+            ],
+            [
+              "003157",
+              17
+            ],
+            [
+              "001459",
+              3
+            ],
+            [
+              "001737",
+              3
+            ],
+            [
+              "000022_014_00000068",
+              6
+            ],
+            [
+              "003422",
+              4
+            ],
+            [
+              "shuming_425_00000056",
+              5
+            ],
+            [
+              "shuming_989_00000171",
+              3
+            ],
+            [
+              "shuming_571_00000215",
+              1
+            ],
+            [
+              "001616",
+              1
+            ]
+          ],
+          "top100_hit_of_x_only": {
+            "V12": 1,
+            "Cross": 0,
+            "RealCredit": 0,
+            "LocalCredit-Final": 1,
+            "V12-Final": 1,
+            "Cross-Final": 2,
+            "Refit-Final": 2,
+            "Refit-Final-transfer": 2,
+            "TriCredit-Final": 2,
+            "V12-Best": 1,
+            "Cross-Best": 1,
+            "Refit-Best": 1,
+            "Refit-Best-transfer": 1
+          }
+        },
+        "Best": {
+          "new_vs_historical": 25,
+          "overlap_route2_union": 2,
+          "overlap_r6": 1,
+          "overlap_r7": 1,
+          "x_only": 23,
+          "route2_only": 24,
+          "union_new": 49,
+          "x_only_gt": [
+            [
+              "000017_020_00000001",
+              0
+            ],
+            [
+              "002972",
+              24
+            ],
+            [
+              "002972",
+              26
+            ],
+            [
+              "hehe_235_000002_044_00000109",
+              0
+            ],
+            [
+              "000013_002_00000001",
+              1
+            ],
+            [
+              "003124",
+              0
+            ],
+            [
+              "000019_028_00000273",
+              1
+            ],
+            [
+              "000984",
+              10
+            ],
+            [
+              "shuming_842_00000030",
+              0
+            ],
+            [
+              "000012_004_00000083",
+              3
+            ],
+            [
+              "000850",
+              4
+            ],
+            [
+              "003157",
+              17
+            ],
+            [
+              "001737",
+              3
+            ],
+            [
+              "000022_014_00000068",
+              6
+            ],
+            [
+              "002380",
+              6
+            ],
+            [
+              "shuming_425_00000056",
+              5
+            ],
+            [
+              "shuming_837_00000121",
+              0
+            ],
+            [
+              "shuming_571_00000215",
+              1
+            ],
+            [
+              "003457",
+              8
+            ],
+            [
+              "000016_034_00000265",
+              5
+            ],
+            [
+              "hehe_290_000002_071_00000051",
+              5
+            ],
+            [
+              "000883",
+              9
+            ],
+            [
+              "001616",
+              1
+            ]
+          ],
+          "top100_hit_of_x_only": {
+            "V12": 1,
+            "Cross": 0,
+            "RealCredit": 0,
+            "LocalCredit-Final": 1,
+            "V12-Final": 1,
+            "Cross-Final": 2,
+            "Refit-Final": 2,
+            "Refit-Final-transfer": 2,
+            "TriCredit-Final": 2,
+            "V12-Best": 1,
+            "Cross-Best": 1,
+            "Refit-Best": 1,
+            "Refit-Best-transfer": 1
+          }
+        }
+      }
+    }
+  }
+}
