@@ -1,0 +1,94 @@
+{
+  "utc": "2026-12-02T05:34:32.732280+00:00",
+  "epoch": 93,
+  "best": {
+    "epoch": 93,
+    "native_coco_ap": 0.5620507787507104
+  },
+  "bytes": 819516948,
+  "sha256": "6f0dbc7d2c6415f7354f20643ad46556a63af6161a812bf6f888667dccdd0555",
+  "source": "C:\\Users\\96451\\projects\\mmd\\runs\\rgbdt\\mmd-r28-x-1024-cpu3\\best.pth",
+  "retained_hardlink": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r32-archive\\mmd-r28-x-1024-cpu3\\best-epoch093-6f0dbc7d2c6415f7354f20643ad46556a63af6161a812bf6f888667dccdd0555.pth",
+  "windows_readonly": true,
+  "complete_training_state": true,
+  "checks": {
+    "separate_live_and_ema": true,
+    "adamw_moments_steps_groups": true,
+    "scheduler_at_best_epoch": true,
+    "gradscaler": true,
+    "ema_count": true,
+    "rng": true
+  },
+  "keys": [
+    "date",
+    "last_epoch",
+    "model",
+    "criterion",
+    "postprocessor",
+    "ema",
+    "scaler",
+    "optimizer",
+    "lr_scheduler",
+    "lr_warmup_scheduler",
+    "r15_identity",
+    "rng",
+    "r15_best",
+    "r15_telemetry"
+  ],
+  "live_keys": 989,
+  "ema_keys": 989,
+  "different_tensor": "backbone.dinov3.cls_token",
+  "optimizer_states": 685,
+  "min_max_steps": [
+    8175.0,
+    8175.0
+  ],
+  "group_lrs": [
+    2.5e-06,
+    2.5e-06,
+    0.000125,
+    0.000125
+  ],
+  "scheduler": {
+    "spec": {
+      "lr_gamma": 0.5,
+      "iter_per_epoch": 700,
+      "total_epochs": 100,
+      "warmup_iter": 2100,
+      "flat_epochs": 50,
+      "no_aug_epochs": 8
+    },
+    "base_lrs": [
+      5e-06,
+      5e-06,
+      0.00025,
+      0.00025
+    ],
+    "min_lrs": [
+      2.5e-06,
+      2.5e-06,
+      0.000125,
+      0.000125
+    ],
+    "last_iter": 65099
+  },
+  "scaler": {
+    "scale": 1024.0,
+    "growth_factor": 2.0,
+    "backoff_factor": 0.5,
+    "growth_interval": 2000,
+    "_growth_tracker": 856
+  },
+  "ema_updates": 8184,
+  "rng_lengths": {
+    "python": 3,
+    "numpy": 5,
+    "torch": 5056,
+    "cuda": 1
+  },
+  "cuda_rng_bytes": [
+    16
+  ],
+  "cuda_initialized": false,
+  "resumed_training": false
+}
