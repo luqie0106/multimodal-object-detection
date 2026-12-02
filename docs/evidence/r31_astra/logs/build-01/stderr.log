@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\96451\projects\mmd\r31_astra.py", line 204, in <module>
+    with threadpool_limits(limits=2): {'build':build,'study':study}[phase]()
+  File "C:\Users\96451\projects\mmd\r31_astra.py", line 82, in build
+    new = [source(k,stems) for k in ('R6','R7')]
+  File "C:\Users\96451\projects\mmd\r31_astra.py", line 82, in <listcomp>
+    new = [source(k,stems) for k in ('R6','R7')]
+  File "C:\Users\96451\projects\mmd\r31_astra.py", line 50, in source
+    assert P.sha(p) == m['candidate_sha256'] == h and m['checkpoint_sha256'] == cp
+AssertionError
