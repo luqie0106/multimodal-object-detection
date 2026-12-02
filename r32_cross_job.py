@@ -14,6 +14,7 @@ IDENTITY = Path('runs/data/mmd-test1000-identity/identity.json')
 X_ARCHIVE = Path('runs/ops/r15-research/deimv2/DEIMv2-f005f50ce565e63f6c298feccb51901a98c3d035.zip')
 DEFAULT_PY = ROOT/'.r11-envs/deim/Scripts/python.exe'
 FUSION_PY = 'C:/Users/96451/.conda/envs/fusion/python.exe'
+PARITY = BASE/'parity'
 LEARNED = {'V16':'cross-x-realcredit', 'V17':'cross-realcredit'}
 FIXED = {'V18':'codex-cross'}
 
@@ -100,6 +101,9 @@ def build(a):
         path='tools/route2_frozen/'+n; checked(ROOT/path,h); code[path]=h
     for n,h in code.items(): checked(ROOT/n,h)
     stages=[]
+    local_pair=all(v['mode']=='collect' for v in parents.values())
+    if local_pair:
+        stages.append(dict(id='parity-both',python=FUSION_PY,gpu=True,argv=['r32_cross_job.py','parity-both','--plan',str(plan)]))
     for k,source in parents.items():
         py=str(getattr(a,k.lower()+'_python') or DEFAULT_PY) if source['mode']=='collect' else FUSION_PY
         require(Path(py).is_file(),'Missing selected parent environment: '+py)
@@ -130,6 +134,29 @@ def verify_provenance(p,k,record):
         patch=native['r7_server_patch']; require(patch['server_sha256']==p['r7_patch']['sha256'] and patch['target']==p['r7_patch_target'], 'R7 patch differs from plan')
 
 
+def native_args(p,k):
+    s=p['parents'][k]; archive=p['archives'][k]
+    common=['--source',k,'--checkpoint',s['checkpoint'],'--archive',bound(archive),'--archive-sha256',archive['sha256']]
+    if k=='R7': common+=['--r7-patch',bound(p['r7_patch']),'--r7-patch-target',p['r7_patch_target'],'--r7-patch-sha256',p['r7_patch']['sha256']]
+    return common
+
+
+def parity_pair(p):
+    failed=[]
+    for k in ('R6','R7'):
+        anchor=PARITY/(k+'.json'); s=p['parents'][k]
+        try:
+            if not anchor.exists():
+                py=next(st['python'] for st in p['stages'] if st['id']==k)
+                args=['parity',*native_args(p,k),'--train-root','datasets/Train2000','--h600',s['h600'],'--out',anchor]
+                subprocess.run([py,'-B','r32_route2_export.py',*map(str,args)],check=True)
+            report=read(anchor); E.production_provenance(k,report);verify_provenance(p,k,report)
+            checked(anchor.with_suffix('.actual.json'),report['actual_bank_sha256'])
+        except (subprocess.CalledProcessError,ValueError,OSError,KeyError) as exc:
+            print(f'{k} parity failed: {exc}',file=sys.stderr,flush=True);failed.append(k)
+    require(not failed,'Native parity refused: '+','.join(failed))
+
+
 def parent(p,k):
     cache=BASE/'cache'/k; s=p['parents'][k]; archive=p['archives'][k]
     if receipt(k).is_file():
@@ -139,8 +166,7 @@ def parent(p,k):
         run_export(['import','--source',k,'--input',s['input'],'--report-sha256',s['report_sha256'],'--identity',IDENTITY,'--out',cache])
         h=s['report_sha256']
     else:
-        anchor=BASE/'parity'/(k+'.json'); common=['--source',k,'--checkpoint',s['checkpoint'],'--archive',bound(archive),'--archive-sha256',archive['sha256']]
-        if k=='R7': common+=['--r7-patch',bound(p['r7_patch']),'--r7-patch-target',p['r7_patch_target'],'--r7-patch-sha256',p['r7_patch']['sha256']]
+        anchor=PARITY/(k+'.json'); common=native_args(p,k)
         if not anchor.exists():
             run_export(['parity',*common,'--train-root','datasets/Train2000','--h600',s['h600'],'--out',anchor])
         verify_provenance(p,k,read(anchor))
@@ -181,12 +207,13 @@ def main():
     for k in ('r6','r7'):
         b.add_argument('--'+k+'-python',type=Path); b.add_argument('--'+k+'-import',type=Path); b.add_argument('--'+k+'-report-sha256')
     par=cmd.add_parser('parent');par.add_argument('--source',choices=['R6','R7'],required=True)
-    for m in (par,cmd.add_parser('finish')): m.add_argument('--plan',required=True,type=Path)
+    for m in (par,cmd.add_parser('finish'),cmd.add_parser('parity-both')): m.add_argument('--plan',required=True,type=Path)
     a=parser.parse_args(); require(__debug__ and os.name=='nt' and Path.cwd()==ROOT,'Windows project root required')
     if a.action=='build': return build(a)
     checked(a.plan,os.environ['MMD_CROSS_AUTH_PLAN_SHA']); p=read(a.plan)
     require(p['versions'] in (LEARNED,FIXED),'Unfrozen recipes')
-    if a.action=='parent': parent(p,a.source)
+    if a.action=='parity-both': parity_pair(p)
+    elif a.action=='parent': parent(p,a.source)
     else: finish(p,a.plan)
 
 

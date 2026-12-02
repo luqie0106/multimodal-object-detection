@@ -130,14 +130,15 @@ class SyntheticDelivery(unittest.TestCase):
 
     def test_mixed_native_parity_and_attested_import(self):
         # R6 locally admitted vs R7 originally attested. Preserve evidence per source, not per job.
-        names=[Path(n).name for n in self.ids[:600]]; sample={n:dict(count=300,input_sha256=['a'*64,'b'*64],
-            reference_rows_sha256='c'*64,actual_rows_sha256='d'*64,max_abs_xywh=0.,max_abs_score=0.) for n in names[::75]}
+        names=[Path(n).name for n in self.ids[:600]]; rows=[[0,.5,.5,.1,.1,.9-i/1000] for i in range(300)]
+        sample={n:dict(count=300,input_sha256=['a'*64,'b'*64],reference_rows_sha256=P.E.fp(rows),
+                       actual_rows_sha256=P.E.fp(rows),**P.E.compare_rows(rows,rows)) for n in names[::75]}
         key=P.E.fp({n:v['reference_rows_sha256'] for n,v in sample.items()})
         with patch.object(P.E,'h600_names',return_value=names),patch.dict(P.E.PARENTS['R6'],sample_hashes=key):
             path=Path(self.reports['R6']['path']); prov=P.parse(path.read_bytes())['provenance']; prov['contract']=P.E.contract('R6')
-            parity=path.with_name('parity.json'); parity.write_bytes(P.encode(dict(schema='mmd-r32-route2-native-h600-v1',
+            parity=path.with_name('parity.json'); parity.write_bytes(P.encode(dict(schema=P.E.PARITY_SCHEMA,
                 passed=True,source='R6',provenance=prov,split_sha256=P.E.HOLDOUT,atol_xywh=P.E.ATOL,atol_score=P.E.ATOL,
-                rtol=0,row_alignment='exact native rank and class',sample=sample)))
+                rtol=0,row_alignment=P.E.ROW_ALIGNMENT,actual_bank_sha256='e'*64,sample=sample)))
             rep=P.E.binding('R6',prov,P.sha(parity)); rep.update(candidate_sha256='a'*64,index_sha256='b'*64)
             path.write_bytes(P.encode(rep)); self.reports['R6']=self.ref(path); self.assets.write_bytes(P.encode(self.meta))
             P.package('V18',self.out,self.freeze,self.assets,txt_dir=self.txt)

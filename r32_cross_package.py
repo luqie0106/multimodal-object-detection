@@ -274,9 +274,8 @@ def content_check(files, arm, f, a):
         else:
             require(rep['schema']=='mmd-r32-route2-native-export-v1' and E.valid_sha(rep['parity_sha256']) and name in files,
                     'Missing native parity evidence or unknown producer schema: '+k)
-            par=files[name]; receipt=parse(par); require(sha256(par).hexdigest()==rep['parity_sha256'] and receipt['provenance']==prov,
-                                                       'Native parity receipt differs: '+k)
-            E.validate_parity(k,receipt)
+            par=files[name]; receipt=parse(par); require(sha256(par).hexdigest()==rep['parity_sha256'] and E.production_provenance(k,receipt)==prov,
+                                                        'Native parity receipt differs: '+k)
         require(all(type(rep.get(n)) is type(v) and rep[n]==v for n,v in required.items()), 'Wrong production report: '+k)
         check_hash(rep['candidate_sha256']); check_hash(rep['index_sha256'])
     for name,h in {**E.FILES, **EXTRA_TEAM}.items():

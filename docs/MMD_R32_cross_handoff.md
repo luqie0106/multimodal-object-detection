@@ -1,5 +1,7 @@
 # R31/R32 双亲本正式生产交接
 
+**更新：** 下文的严格同序阻塞是历史状态。经用户修改跨设备准入要求，已完成双亲本各八张复核并启动正式生产；见[最新生产记录](MMD_R32_neartie_production.md)。
+
 **资产取得进展（取代下文准备阶段的缺件描述）：** Windows 已实际签收两个 checkpoint、R6 原版源码包及 R7 服务器改动的 `engine/backbone/dinov3/layers/block.py`。[实机长度和 SHA](evidence/r32_cross/windows_asset_receipt.json)。R6 包完整 SHA 为 `d44c292aa6994743f4ae0e5e4ed90e91cf073b0c820354b713063feb466e5c81`；早期 S 模型台账的后缀有误，源机归档中 `src`/`configs` 下 112 个 Python/YAML 文件与实际运行树逐文件一致。定向核对的队友候选目录中是原 H600 导出；未取得合格 Test1000 亲本。`native-01` 在固定 H600 首图的原始行回放失败，未开始 Test 推理。
 
 **正式生产被两个亲本的原生顺序检查阻止，尚无新 Test1000 推理或 V16/V17 提交包。** 源端原环境为 RTX 2080 Ti（无 TF32）、torch 2.1.2+cu121。天选 RTX 5050 关闭 cuDNN 和 matmul TF32 后，R6 首图通过，第二图失败。R7 单独启动，首图失败。原 `rtol=0`、`atol=1e-4` 和逐行同序要求均未更改。

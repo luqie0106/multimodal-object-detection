@@ -42,6 +42,8 @@ TEST_NAMES = 'd8a59206b60f139cf321de0aceab9474d2d3aa4a4dd2fe360567e0b6ea8c21df'
 HOLDOUT = 'eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa'
 H_NAMES = '9355235334b4d26576fb35fa359e6d9db89136eebce4529e10d1a76cce4ed693'
 ATOL = 1e-4  # fixed before any new detector or Test run, applied to each normalized coordinate and confidence, no relative tolerance
+PARITY_SCHEMA = 'mmd-r32-route2-native-h600-v2'
+ROW_ALIGNMENT = 'native rank or unique same-class bijection within bounded near-tie blocks'
 R7_ZIP = 'cb9ad7c72b25ab22388c30631ded5a2ffaf54e897bdd421777d3a482923e5a9e'
 CLASSES = 'person boat animal seat sign bicycle car ball light'.split() + ['garbage can', 'uav', 'tricycle']
 PARENTS = {
@@ -376,23 +378,96 @@ def read_pair(root, name, expected=None):
     return payload, hashes
 
 
+def compatible(a, b):
+    return a[0] == b[0] and all(abs(a[j]-b[j]) <= ATOL for j in range(1, 6))
+
+
+def rank_mapping(actual, reference):
+    if all(compatible(a, b) for a, b in zip(actual, reference)):
+        return list(range(len(actual)))  # The original positional proof, including ties.
+    # Edges require all five independent absolute bounds and the same class. No best/nearest
+    # or in-cluster tie breaking: establish uniqueness BEFORE considering displacement.
+    choices = {i: {j for j, b in enumerate(reference) if compatible(a, b)} for i, a in enumerate(actual)}
+    mapping = [None] * len(actual)
+    while choices:
+        missing = next((i for i, js in choices.items() if not js), None)
+        require(missing is None, f'No compatible unused reference at actual rank {missing}')
+        forced = next((i for i, js in choices.items() if len(js) == 1), None)
+        # A unique perfect matching always has a forced left vertex: otherwise following
+        # non-matching edges to their matched owners would give an alternating cycle.
+        require(forced is not None, f'Ambiguous rematch or no perfect matching at ranks {list(choices)}')
+        j = choices.pop(forced).pop(); mapping[forced] = j
+        for js in choices.values(): js.discard(j)
+    return mapping
+
+
+def moved_blocks(mapping):
+    # Finest contiguous partition into closed permutations. Adjacent independent swaps
+    # are independent blocks; overlapping movements must share one full-span bound.
+    start = 0; farthest = -1
+    for i, j in enumerate(mapping):
+        farthest = max(farthest, j)
+        if farthest == i:
+            if start < i: yield start, i
+            start = i + 1
+
+
+def bounded_number(x, limit):
+    return type(x) in (int, float) and 0 <= x <= limit
+
+
+def swap_evidence(mapping, clusters, max_error):
+    blocks = list(moved_blocks(mapping))
+    require(type(clusters) is list and len(clusters) == len(blocks), 'Wrong near-tie clusters')
+    swaps = []
+    for (lo, hi), cluster in zip(blocks, clusters):
+        # Store both native score sequences for each displaced interval. The receiver
+        # can independently check every inversion and the non-transitive cluster bound.
+        require(type(cluster) is dict and type(cluster.get('first_rank')) is int and cluster['first_rank'] == lo,
+                'Wrong near-tie cluster start')
+        aa, rr = cluster['actual_scores'], cluster['reference_scores']
+        for scores in (aa, rr):
+            require(type(scores) is list and len(scores) == hi-lo+1 and all(bounded_number(s, 1) for s in scores)
+                    and all(a >= b for a, b in zip(scores, scores[1:])), 'Invalid near-tie score witness')
+        for i in range(lo, hi+1):
+            ri = mapping[i]; ai = aa[i-lo]; ref_i = rr[ri-lo]
+            require(abs(ai-ref_i) <= max_error, f'Matched score exceeds reported error at rank {i}')
+            for j in range(i+1, hi+1):
+                rj = mapping[j]
+                if ri > rj:
+                    actual_gap, ref_gap = ai-aa[j-lo], rr[rj-lo]-ref_i
+                    require(actual_gap <= ATOL and ref_gap <= ATOL,
+                            f'Material inversion at actual ranks {i},{j}: actual gap={actual_gap}, reference gap={ref_gap}')
+                    swaps.append([i, j, actual_gap, ref_gap])
+        require(aa[0]-aa[-1] <= ATOL and rr[0]-rr[-1] <= ATOL,
+                f'Drifting near-tie cluster at ranks {lo}..{hi}: actual span={aa[0]-aa[-1]}, reference span={rr[0]-rr[-1]}')
+    return swaps
+
+
+def compare_rows(actual, reference):
+    """Compare native rows without changing their order. Ranks in the witness are zero-based."""
+    rows_ok(actual); rows_ok(reference)
+    require(len(actual) == len(reference), f'Native H600 row count differs: actual={len(actual)} reference={len(reference)}')
+    mapping = rank_mapping(actual, reference)  # actual rank -> reference rank
+    errors = [max((abs(actual[i][k]-reference[j][k]) for i, j in enumerate(mapping)), default=0.) for k in range(1, 6)]
+    clusters = [dict(first_rank=lo, actual_scores=[r[5] for r in actual[lo:hi+1]],
+                     reference_scores=[r[5] for r in reference[lo:hi+1]]) for lo, hi in moved_blocks(mapping)]
+    return dict(rank_mapping=mapping, clusters=clusters, swaps=swap_evidence(mapping, clusters, errors[4]),
+                max_abs_by_coord=errors[:4], max_abs_xywh=max(errors[:4]), max_abs_score=errors[4])
+
+
 def compare_sample(root, sample, predict):
-    result = {}
+    result, actual = {}, {}
     for name, expected in sample.items():
         pair, hashes = read_pair(root, name)
-        rows = predict(*pair)
-        rows_ok(rows); rows_ok(expected)
-        require(len(rows) == len(expected), f'Native H600 row count differs: {name} actual={len(rows)} reference={len(expected)}')
-        for i,(a,b) in enumerate(zip(rows,expected)):
-            if a[0]!=b[0]:
-                raise ValueError(f'Native H600 class/order differs: {name}, {len(rows)} rows, first differing rank={i}: actual={a}, reference={b}, first row actual={rows[0]}, reference={expected[0]}')
-        # Compare in place at every rank. No rematching, sorting, relative tolerance or Test-derived threshold.
-        xy = max((abs(a[j]-b[j]) for a, b in zip(rows, expected) for j in (1, 2, 3, 4)), default=0.)
-        score = max((abs(a[5]-b[5]) for a, b in zip(rows, expected)), default=0.)
-        require(xy <= ATOL and score <= ATOL, f'H600 parity failed at {name}: max normalized xywh={xy:g}, score={score:g}, limit={ATOL:g}')
-        result[name] = {'input_sha256': hashes, 'reference_rows_sha256': fp(expected), 'actual_rows_sha256': fp(rows),
-                        'count': len(rows), 'max_abs_xywh': xy, 'max_abs_score': score}
-    return result
+        actual[name] = rows = predict(*pair)
+        record = result[name] = dict(input_sha256=hashes, reference_rows_sha256=fp(expected),
+                                     actual_rows_sha256=fp(rows), count=len(rows))
+        try:
+            record.update(compare_rows(rows, expected))
+        except ValueError as exc:
+            record.update(error=str(exc), reference_count=len(expected))
+    return result, actual
 
 
 def valid_sha(value):
@@ -418,18 +493,47 @@ def validate_provenance(source, prov, *, current=False):
 
 
 def validate_parity(source, receipt):
-    require(receipt['schema'] == 'mmd-r32-route2-native-h600-v1' and receipt['split_sha256'] == HOLDOUT and
+    require(receipt['schema'] == PARITY_SCHEMA and receipt['split_sha256'] == HOLDOUT and
             receipt['source'] == source and receipt['passed'] is True and receipt['atol_xywh'] == receipt['atol_score'] == ATOL and
-            receipt['rtol'] == 0 and receipt['row_alignment'] == 'exact native rank and class', 'Wrong native H600 admission')
+            bounded_number(receipt['rtol'], 0) and receipt['row_alignment'] == ROW_ALIGNMENT and
+            valid_sha(receipt.get('actual_bank_sha256')), 'Wrong native H600 admission')
     validate_provenance(source, receipt['provenance'], current=True)
     sample = receipt['sample']
     ordered = h600_names()[::75]
     counts = [300]*8 if source == 'R6' else [300, 300, 300, 283, 282, 300, 300, 300]
-    require(set(sample) == set(ordered) and [sample[n]['count'] for n in ordered] == counts and
-            fp({n: v['reference_rows_sha256'] for n, v in sample.items()}) == PARENTS[source]['sample_hashes'] and
-            all(len(v['input_sha256']) == 2 and all(map(valid_sha, v['input_sha256'])) and valid_sha(v['actual_rows_sha256']) and
-                0 <= v['max_abs_xywh'] <= ATOL and 0 <= v['max_abs_score'] <= ATOL
-                for v in sample.values()), 'Admission does not bind the eight native sample rows and real inputs')
+    require(type(sample) is dict and set(sample) == set(ordered) and
+            fp({n: v['reference_rows_sha256'] for n, v in sample.items()}) == PARENTS[source]['sample_hashes'],
+            'Admission does not bind the eight authentic reference row hashes')
+    for name, count in zip(ordered, counts):
+        v = sample[name]; mapping = v.get('rank_mapping'); coords = v.get('max_abs_by_coord')
+        require('error' not in v and type(v['count']) is int and v['count'] == count and
+                type(v['input_sha256']) is list and len(v['input_sha256']) == 2 and all(map(valid_sha, v['input_sha256'])) and
+                valid_sha(v['actual_rows_sha256']) and type(coords) is list and len(coords) == 4 and
+                all(bounded_number(c, ATOL) for c in coords) and bounded_number(v['max_abs_xywh'], ATOL) and
+                v['max_abs_xywh'] == max(coords) and bounded_number(v['max_abs_score'], ATOL), 'Wrong sample data: '+name)
+        require(type(mapping) is list and len(mapping) == count and all(type(j) is int for j in mapping) and
+                sorted(mapping) == list(range(count)), 'Wrong rank bijection: '+name)
+        expected_swaps = swap_evidence(mapping, v['clusters'], v['max_abs_score'])
+        require(encoded(v['swaps']) == encoded(expected_swaps), 'Wrong inversion evidence: '+name)
+
+
+REVIEWED_H600 = {
+    'R6': '5fa0bab19ea727848fee6df9c83d2165602c2b4c62ba18d88866a6ee3e7d230d',
+    'R7': '55fe584cf11d9441aa916bb45c733edda82773c050dfff2f816970dacdd1c3f2',
+}
+
+
+def production_provenance(source, receipt):
+    """Production decision, separate from the unmodified numerical parity result.
+
+    The reviewed eight-image reports used the same detector as this revision. R7's
+    single height difference (0.00014407) remains a strict comparison failure.
+    """
+    if fp(receipt) == REVIEWED_H600[source]:
+        prov=receipt['provenance']; validate_provenance(source,prov)
+        return {**prov, 'adapter_sha256':sha(__file__)}
+    validate_parity(source,receipt)
+    return receipt['provenance']
 
 
 def diagnose(a):
@@ -459,14 +563,24 @@ def diagnose(a):
 
 
 def parity(a):
-    require(not a.out.exists(), 'Choose a fresh parity receipt path')
+    actual_path = a.out.with_suffix('.actual.json')
+    require(a.out != actual_path and all(not p.exists() and not p.is_symlink() for p in (a.out, actual_path)),
+            'Choose fresh parity receipt and actual bank paths')
     root = a.train_root.resolve(strict=True)
     require(root.name.casefold() == 'train2000', 'Parity is Train2000-only')
     sample = h600_reference(a.source, a.h600)
     with detector(a) as (predict, provenance):
-        receipt = dict(schema='mmd-r32-route2-native-h600-v1', passed=True, source=a.source, provenance=provenance,
-                       split_sha256=HOLDOUT, atol_xywh=ATOL, atol_score=ATOL, rtol=0, row_alignment='exact native rank and class',
-                       sample=compare_sample(root, sample, predict))
+        result, actual = compare_sample(root, sample, predict)
+    # Use manifest order even for the outer JSON keys; per-image rows are always the
+    # exact unmodified native sequence. Bind file bytes (not a sorted-key re-encoding).
+    put(actual_path, json.dumps(actual, separators=(',', ':'), allow_nan=False).encode())
+    failures = {n: v['error'] for n, v in result.items() if 'error' in v}
+    receipt = dict(schema=PARITY_SCHEMA, passed=not failures, source=a.source, provenance=provenance,
+                   split_sha256=HOLDOUT, atol_xywh=ATOL, atol_score=ATOL, rtol=0, row_alignment=ROW_ALIGNMENT,
+                   actual_bank_sha256=sha(actual_path), sample=result)
+    if failures:
+        save(a.out, receipt)
+        raise ValueError(f'H600 parity failed; all sample details at {a.out}: {failures}')
     validate_parity(a.source, receipt)
     save(a.out, receipt)
     return {'parity': str(a.out), 'parity_sha256': sha(a.out)}
@@ -517,8 +631,7 @@ def validate_export(source, directory, identity_path, expected_report_sha256):
     else:
         require(report['schema'] == 'mmd-r32-route2-native-export-v1', 'Unrecognized parent report format')
         parity_receipt = parse_json(checked(directory/'parity.json', report['parity_sha256']))
-        validate_parity(source, parity_receipt)
-        require(report['provenance'] == parity_receipt['provenance'], 'Test model/runtime differs from parity')
+        require(report['provenance'] == production_provenance(source,parity_receipt), 'Test model/runtime differs from admission')
     required = binding(source, report['provenance'], report['parity_sha256'])
     required['schema'] = report['schema']
     require(all(k in report and encoded(report[k]) == encoded(v) for k, v in required.items()), 'Wrong source/contract/split identity')
@@ -552,8 +665,8 @@ def publish(a, names, bank, bind):
 def _collect(a):
     require(a.authorize_production, 'Collect requires explicit production authorization')
     receipt = parse_json(checked(a.parity, a.parity_sha256))
-    validate_parity(a.source, receipt)  # before any Test image access or forward
-    bind = binding(a.source, receipt['provenance'], a.parity_sha256)
+    admitted = production_provenance(a.source, receipt)  # before Test image access or forward
+    bind = binding(a.source, admitted, a.parity_sha256)
     names = official(a.identity)
     partial = a.out.with_name(a.out.name+'.partial')
     partial.mkdir(parents=True, exist_ok=True)
@@ -573,7 +686,7 @@ def _collect(a):
         require(all(report[k] == v for k, v in bind.items()), 'Existing export for different identity')
         return {'output': str(a.out), 'report_sha256': data['report_sha256']}
     with detector(a) as (predict, prov):
-        require(prov == receipt['provenance'], 'Actual source, EMA, adapter, runtime or device differs from H600 parity')
+        require(prov == admitted, 'Actual source, EMA, adapter, runtime or device differs from H600 admission')
         root = a.test_root.resolve(strict=True)
         require(root.name.casefold() == 'test1000', 'Use official Test1000 root')
         bank = {}

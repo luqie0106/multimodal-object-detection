@@ -63,17 +63,95 @@ class NativeContracts(unittest.TestCase):
 
     def test_native_gate_checks_rank_and_frozen_abs_error(self):
         rows = [[2, .3, .3, .1, .2, .5], [5, .6, .4, .4, .5, .5]]
-        with patch.object(E, 'read_pair', return_value=([b'rgb', b'ir'], ['0'*64, '1'*64])):
-            rec = E.compare_sample(None, {'a.png': rows}, lambda *_: rows)
-            self.assertEqual(rec['a.png']['reference_rows_sha256'], E.fp(rows))
-            close = copy.deepcopy(rows); close[0][1] += 8e-5; close[0][5] += 6e-5
-            rec = E.compare_sample(None, {'a.png': rows}, lambda *_: close)['a.png']
-            self.assertNotEqual(rec['reference_rows_sha256'], rec['actual_rows_sha256'])
-            self.assertAlmostEqual(rec['max_abs_score'], 6e-5); self.assertAlmostEqual(rec['max_abs_xywh'], 8e-5)
-            xy = copy.deepcopy(rows); xy[0][1] += .000101
-            score = copy.deepcopy(rows); score[0][5] += .000101
-            for wrong in (rows[::-1], rows[:1], xy, score):
-                with self.assertRaises(ValueError): E.compare_sample(None, {'a.png': rows}, lambda *_: wrong)
+        close = copy.deepcopy(rows); close[0][1] += 8e-5; close[0][5] += 6e-5
+        rec = E.compare_rows(close, rows)
+        self.assertEqual(rec['rank_mapping'], [0, 1]); self.assertEqual(rec['swaps'], [])
+        self.assertAlmostEqual(rec['max_abs_score'], 6e-5); self.assertAlmostEqual(rec['max_abs_xywh'], 8e-5)
+        self.assertEqual(rec['max_abs_by_coord'], [rec['max_abs_xywh'], 0., 0., 0.])
+        for k in range(1, 6):
+            changed = copy.deepcopy(rows); changed[0][k] += .000101
+            with self.subTest(k=k), self.assertRaisesRegex(ValueError, 'No compatible'): E.compare_rows(changed, rows)
+        with self.assertRaisesRegex(ValueError, 'row count'): E.compare_rows(rows[:1], rows)
+        changed = copy.deepcopy(rows); changed[1][0] = 2
+        with self.assertRaisesRegex(ValueError, 'No compatible'): E.compare_rows(changed, rows)
+
+    def test_inversions_checked_on_both_sides_and_interior_pairs(self):
+        # One class, unrelated boxes. Every row's score change is in bounds in all cases.
+        r = [[2, x, .4, .1, .2, .5] for x in (.2, .4, .6)]
+        a = copy.deepcopy(r[::-1]); a[1][1] += 8e-5
+        a[0][5] += 4e-5; a[2][5] -= 4e-5
+        rec = E.compare_rows(a, r)
+        self.assertEqual(rec['rank_mapping'], [2, 1, 0])
+        self.assertEqual([s[:2] for s in rec['swaps']], [[0, 1], [0, 2], [1, 2]])
+        self.assertAlmostEqual(rec['swaps'][1][2], 8e-5); self.assertEqual(rec['swaps'][1][3], 0.)
+        a[0][5] += 3e-5  # Adjacent gaps still pass, but the inverted outer pair fails.
+        for x, y in ((a, r), (r, a)):
+            with self.assertRaisesRegex(ValueError, 'Material inversion'): E.compare_rows(x, y)
+
+    def test_displacement_is_not_transitive_through_near_ties(self):
+        r = [[k, .4, .4, .1, .2, .5 + (3-k)*4e-5] for k in range(4)]
+        a = [r[k][:5]+[.50006] for k in (2, 0, 3, 1)]
+        # Every inverted pair passes on both sides; the overlap joins all four ranks,
+        # whose reference score span is 1.2e-4. Swapping the inputs tests the other span.
+        for x, y in ((a, r), (r, a)):
+            with self.assertRaisesRegex(ValueError, 'Drifting'): E.compare_rows(x, y)
+        # Two independent swaps in distant score ranges are fine, even without a fixed rank between.
+        for row, s in zip(r, (.8, .8, .5, .5)): row[5] = s
+        a = [r[k] for k in (1, 0, 3, 2)]
+        self.assertEqual([c['first_rank'] for c in E.compare_rows(a, r)['clusters']], [0, 2])
+
+    def test_duplicate_miss_ambiguous_and_forced_rematch(self):
+        box = [0, .3, .3, .1, .2, .5]; other = [1, .6, .4, .4, .5, .5]
+        self.assertEqual(E.compare_rows([box, box], [box, box])['rank_mapping'], [0, 1])
+        with self.assertRaisesRegex(ValueError, 'No compatible'):
+            E.compare_rows([box, box], [box, other])  # missing identity, same total length
+        with self.assertRaisesRegex(ValueError, 'Ambiguous'):
+            E.compare_rows([other, box, box], [box, box, other])  # two possible bijections
+        shifted = box.copy(); shifted[1] += .00015
+        midpoint = box.copy(); midpoint[1] += .000075  # could map to either box
+        self.assertEqual(E.compare_rows([midpoint, box], [box, shifted])['rank_mapping'], [1, 0])
+
+    def test_all_eight_raw_outputs_and_receipt_validation_without_sidecar(self):
+        names = E.h600_names()[::75]
+        rows = [[k%12, .2+k*.001, .4, .1, .2, .5] for k in range(300)]
+        reference = {n: rows for n in names}; actual = copy.deepcopy(reference)
+        actual[names[0]] = [rows[1], rows[0], *rows[2:]]
+        key = E.fp({n:E.fp(v) for n,v in reference.items()})
+        with tempfile.TemporaryDirectory() as td, patch.dict(E.PARENTS['R6'], sample_hashes=key):
+            root = Path(td)/'Train2000'; root.mkdir()
+            prov = dict(contract=E.contract('R6'), adapter_sha256=E.sha(E.__file__), loaded_ema_sha256='a'*64,
+                        archive_sha256='d44c292aa6994743f4ae0e5e4ed90e91cf073b0c820354b713063feb466e5c81', r7_server_patch=None,
+                        runtime=dict(device='cpu', **dict.fromkeys(('python','platform','torch','torchvision','pillow','numpy','hardware'), 'fixture')))
+            a = SimpleNamespace(source='R6', h600=None, train_root=root, out=root.parent/'receipt.json')
+            calls = []
+            def predict(name, _):
+                calls.append(name); return actual[name]
+            with patch.object(E, 'h600_reference', return_value=reference), \
+                    patch.object(E, 'read_pair', side_effect=lambda _, n: ([n, b'ir'], ['a'*64, 'b'*64])), \
+                    patch.object(E, 'detector', side_effect=lambda _: contextlib.nullcontext((predict, prov))):
+                E.parity(a); self.assertEqual(calls, names)
+                receipt = E.parse_json(a.out); bank = a.out.with_suffix('.actual.json')
+                self.assertEqual(receipt['actual_bank_sha256'], E.sha(bank))
+                self.assertEqual(list(E.parse_json(bank)), names); self.assertEqual(E.parse_json(bank), actual)
+                # Receiver has only a receipt; bank is separately staged for joint replay.
+                bank.unlink(); E.validate_parity('R6', receipt)
+                for k, value in [('reference_rows_sha256','e'*64), ('rank_mapping',[0]*300), ('swaps',[]),
+                                 ('max_abs_by_coord',[0., 0., 2e-4, 0.]), ('clusters',[])]:
+                    bad = copy.deepcopy(receipt); bad['sample'][names[0]][k] = value
+                    with self.subTest(k=k), self.assertRaises(ValueError): E.validate_parity('R6', bad)
+                bad = copy.deepcopy(receipt); bad['sample'][names[0]]['clusters'][0]['actual_scores'][0] += .0002
+                with self.assertRaises(ValueError): E.validate_parity('R6', bad)
+                for k, value in [('schema','mmd-r32-route2-native-h600-v1'), ('actual_bank_sha256',''), ('rtol',1e-8)]:
+                    with self.subTest(k=k), self.assertRaises(ValueError): E.validate_parity('R6', {**receipt,k:value})
+                with self.assertRaisesRegex(ValueError, 'fresh'): E.parity(a)
+                a.out = root.parent/'failure.json'; calls.clear()
+                actual[names[0]] = rows[:-1]; actual[names[3]] = [rows[0], *rows[:-1]]
+                with self.assertRaisesRegex(ValueError, 'H600 parity failed'): E.parity(a)
+                self.assertEqual(calls, names); refused = E.parse_json(a.out)
+                self.assertIs(refused['passed'], False)
+                self.assertEqual({n for n,v in refused['sample'].items() if 'error' in v}, {names[0], names[3]})
+                self.assertEqual(E.parse_json(a.out.with_suffix('.actual.json')), actual)
+                with self.assertRaises(ValueError): E.validate_parity('R6', refused)
 
     def test_resume_after_interrupt_binds_both_inputs_and_receipt(self):
         with tempfile.TemporaryDirectory() as td:
