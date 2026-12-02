@@ -1,0 +1,22 @@
+{
+  "schema": "mmd-r33-c1x-serial-v1",
+  "r33_attempt": "attempt-20261202T102144613Z-a363f687",
+  "r33_root": "runs/ops/r33-best93",
+  "block_epochs": 5,
+  "maximum_extension_epoch": 120,
+  "trend_points": 3,
+  "minimum_native_trend_pp": 0.1,
+  "minimum_ap75_trend_pp": -0.1,
+  "minimum_fusion_vs_v16_pp": -0.1,
+  "minimum_single_vs_old_final_pp": 0.0,
+  "later_minimum_fusion_increment_pp": 0.05,
+  "later_minimum_single_increment_pp": 0.05,
+  "retain_fusion_delta_pp_above": 0.0,
+  "extension_lr_end_multiplier": 0.5,
+  "extension_augmentation": "medium CopyBlend 0.5; Mosaic/MixUp off; keep all state and save every epoch",
+  "c1": "existing Train2000 natural Final100 EMA; run existing real dense strong-stage GPU smoke first; no H600 checkpoint selection",
+  "budget_if_still_improving": "retain and stop at epoch120; do not force-switch a still-improving R33 to C1",
+  "failure": "stop controller, preserve logs and exit code; no automatic retry, parameter fallback, model download or dependency installation",
+  "maximum_native_below_window_best_pp": 0.05,
+  "initial_extension_reason": "one bounded5-epoch opportunity for a recovering model; subsequent blocks need measured single and fusion increments"
+}
