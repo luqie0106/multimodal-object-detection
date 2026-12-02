@@ -1,4 +1,6 @@
-# V12 H600 缺失资产与同步
+# V12 H600 初始缺失资产与同步记录
+
+**2026-12-02 更新：用户已完成同步，601个文件、40,181,290字节均通过大小/SHA核验；V12基准及三项迁移已完成。以下清单保留生成时的缺失快照，`present=false`不代表当前仍缺失。当前结果见研究报告§10与`migration_input_verification.json`。**
 
 来源：既有 R29 `execution_manifest.json`，本地保存于 `runs/research/mmd-r29b-astra/windows-evidence/external/mmd-r29-astra-execution_manifest.json`。本清单是封存时的精确大小与 SHA，不冒称本次 Windows 实时 stat。只读 SSH 元数据查询被本机网络权限阻止；没有运行 Windows 工作负载。
 
