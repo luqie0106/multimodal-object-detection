@@ -104,7 +104,7 @@ class NativeContracts(unittest.TestCase):
             bank = {Path(n).stem: [[0, .5, .5, 1., 1., .5]]*300 for n in names}
             E.put(d/'candidates.json.gz', gzip.compress(E.encoded(bank))); E.save(d/'index.json', E.metadata_for(names, bank))
             prov = dict(contract=E.contract(source), adapter_sha256='6'*64, loaded_ema_sha256='a'*64,
-                        archive_sha256='d44c292aa6994743'+'0'*43+'c5e81', r7_server_patch=None,
+                        archive_sha256='d44c292aa6994743f4ae0e5e4ed90e91cf073b0c820354b713063feb466e5c81', r7_server_patch=None,
                         runtime=dict(device='cuda', **dict.fromkeys(('python','platform','torch','torchvision','pillow','numpy','hardware'), 'fixture')))
             report = {**E.binding(source, prov, None), 'schema':'mmd-r32-route2-external-native-v1',
                       'producer_completed_export':True, 'producer_checkpoint_sha256_verified':True,

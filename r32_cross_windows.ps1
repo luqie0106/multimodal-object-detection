@@ -61,7 +61,22 @@ try {
         if($s.gpu -and !$owned){
             $mutex=[Threading.Mutex]::new($false,'Local\MMD-R5A-GPU');try{$owned=$mutex.WaitOne(0)}catch [Threading.AbandonedMutexException]{$owned=$true}
             if(!$owned){throw 'GPU mutex busy'}
-            if(@(Get-ScheduledTask | Where-Object {$_.TaskName -match '^MMD-' -and $_.TaskName -ne $task -and $_.State -in @('Running','Queued')}).Count -or @(Get-CimInstance Win32_Process | Where-Object {$_.Name -match '^python(w)?\.exe$'}).Count -or @(Get-R18BlockingGpuProcesses).Count){throw 'Competing workload; no takeover'}
+            $tasks=@(Get-ScheduledTask | Where-Object {$_.TaskName -match '^MMD-' -and $_.TaskName -ne $task -and $_.State -in @('Running','Queued')} | ForEach-Object TaskName)
+            $pids=@(Get-CimInstance Win32_Process | Where-Object {$_.Name -match '^python(w)?\.exe$'} | ForEach-Object ProcessId)
+            $gpuIds=@(Get-R18BlockingGpuProcesses)
+            if(!$tasks.Count -and !$gpuIds.Count -and $pids.Count){
+                # One bounded grace period for a short-lived CPU process. Recheck ALL gates;
+                # never kill, exempt or start on top of a still-active workload.
+                Record "$dir/initial-python.json" @{python=$pids;gpu=$gpuIds;tasks=$tasks}
+                foreach($id in $pids){Wait-Process -Id $id -Timeout 10 -ErrorAction SilentlyContinue}
+                $tasks=@(Get-ScheduledTask | Where-Object {$_.TaskName -match '^MMD-' -and $_.TaskName -ne $task -and $_.State -in @('Running','Queued')} | ForEach-Object TaskName)
+                $pids=@(Get-CimInstance Win32_Process | Where-Object {$_.Name -match '^python(w)?\.exe$'} | ForEach-Object ProcessId)
+                $gpuIds=@(Get-R18BlockingGpuProcesses)
+            }
+            if($tasks.Count -or $pids.Count -or $gpuIds.Count){
+                Record "$dir/competing.json" @{tasks=$tasks;python=$pids;gpu=$gpuIds;processes=@(Get-CimInstance Win32_Process | Where-Object {$_.ProcessId -in ($pids+$gpuIds)} | Select-Object ProcessId,ParentProcessId,Name,ExecutablePath)}
+                throw 'Competing workload; no takeover (see competing.json)'
+            }
         }
         if(!$s.gpu -and $owned){$mutex.ReleaseMutex();$owned=$false;$mutex.Dispose();$mutex=$null}
         if([datetimeoffset]::UtcNow.ToUnixTimeSeconds() -ge $a.deadline){$code=124;throw 'Deadline expired'}

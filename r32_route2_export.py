@@ -192,8 +192,9 @@ def archive_id(source, value):
     if source == 'R7':
         require(value == R7_ZIP, 'Wrong DEIMv2 upstream zip')
     else:
-        # The reports publish only these fragments. Operator must obtain the entire digest from the custodian.
-        require(value.startswith('d44c292aa6994743') and value.endswith('c5e81'), 'Wrong original D-FINE source archive')
+        # Source-host SHA, independently rehashed on receipt; all 112 archived runtime/config files
+        # also match the source host's executed tree. An early S-model ledger transposed the suffix.
+        require(value == 'd44c292aa6994743f4ae0e5e4ed90e91cf073b0c820354b713063feb466e5c81', 'Wrong original D-FINE source archive')
 
 
 def extract_source(source, archive, expected, tmp):
@@ -276,6 +277,9 @@ def detector(a):
         import torchvision
         from PIL import Image
         require(torch.get_default_dtype() == torch.float32, 'Expected FP32 default')
+        # The original 2080 Ti has no TF32 kernels. Keep FP32 convolutions on newer GPUs too.
+        torch.backends.cudnn.allow_tf32 = False
+        torch.backends.cuda.matmul.allow_tf32 = False
         torch.set_num_threads(2)
         # Original collectors use no autocast. No fallback to partial keys, model weights, or COCO initialization.
         core = importlib.import_module(module+'.core')
@@ -378,8 +382,10 @@ def compare_sample(root, sample, predict):
         pair, hashes = read_pair(root, name)
         rows = predict(*pair)
         rows_ok(rows); rows_ok(expected)
-        require(len(rows) == len(expected) and all(a[0] == b[0] for a, b in zip(rows, expected)),
-                f'Native H600 row count/class/order differs: {name}')
+        require(len(rows) == len(expected), f'Native H600 row count differs: {name} actual={len(rows)} reference={len(expected)}')
+        for i,(a,b) in enumerate(zip(rows,expected)):
+            if a[0]!=b[0]:
+                raise ValueError(f'Native H600 class/order differs: {name}, {len(rows)} rows, first differing rank={i}: actual={a}, reference={b}, first row actual={rows[0]}, reference={expected[0]}')
         # Compare in place at every rank. No rematching, sorting, relative tolerance or Test-derived threshold.
         xy = max((abs(a[j]-b[j]) for a, b in zip(rows, expected) for j in (1, 2, 3, 4)), default=0.)
         score = max((abs(a[5]-b[5]) for a, b in zip(rows, expected)), default=0.)
@@ -424,6 +430,32 @@ def validate_parity(source, receipt):
             all(len(v['input_sha256']) == 2 and all(map(valid_sha, v['input_sha256'])) and valid_sha(v['actual_rows_sha256']) and
                 0 <= v['max_abs_xywh'] <= ATOL and 0 <= v['max_abs_score'] <= ATOL
                 for v in sample.values()), 'Admission does not bind the eight native sample rows and real inputs')
+
+
+def diagnose(a):
+    """Explain one already-failed Train2000 image. Cannot issue an admission receipt."""
+    root = a.train_root.resolve(strict=True)
+    require(root.name.casefold() == 'train2000' and not a.out.exists(), 'Fresh diagnostic on Train2000 only')
+    name = {'R6':'hehe_278_000002_066_00000050.png', 'R7':'002687.png'}[a.source]
+    reference = h600_reference(a.source, a.h600)[name]
+    pair, hashes = read_pair(root, name)
+    with detector(a) as (predict, provenance):
+        actual = predict(*pair)
+    rows_ok(actual); rows_ok(reference)
+    # An explanation only, never used to reorder a bank or alter parity().
+    possible = [[j for j,b in enumerate(reference) if arow[0]==b[0] and
+                 max(abs(t-u) for t,u in zip(arow[1:],b[1:]))<=ATOL] for arow in actual]
+    different = [i for i,js in enumerate(possible) if i not in js]
+    unique = [js[0] for js in possible if len(js)==1]
+    result = dict(schema='mmd-h600-failure-diagnostic-v1',admission=False,source=a.source,name=name,
+                  actual_count=len(actual),reference_count=len(reference),input_sha256=hashes,
+                  runtime=provenance['runtime'],actual_sha256=fp(actual),reference_sha256=fp(reference),
+                  same_rank_failures=len(different),unique_bijection=(len(unique)==len(set(unique))==len(actual)==len(reference)),
+                  no_reference_match=sum(not js for js in possible),ambiguous=sum(len(js)>1 for js in possible),
+                  examples=[dict(rank=i,actual=actual[i],same_rank_reference=reference[i] if i<len(reference) else None,
+                                 compatible_reference_ranks=possible[i]) for i in different[:8]])
+    save(a.out,result)
+    return {'diagnostic':str(a.out),'admission':False}
 
 
 def parity(a):
@@ -584,10 +616,10 @@ def import_export(a):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     cmds = parser.add_subparsers(dest='phase', required=True)
-    for phase in ('parity', 'collect', 'verify', 'import'):
+    for phase in ('diagnose', 'parity', 'collect', 'verify', 'import'):
         p = cmds.add_parser(phase)
         p.add_argument('--source', required=True, choices=tuple(PARENTS))
-        if phase in ('parity', 'collect'):
+        if phase in ('diagnose', 'parity', 'collect'):
             p.add_argument('--checkpoint', type=Path, required=True)
             p.add_argument('--archive', type=Path, required=True)
             p.add_argument('--archive-sha256', required=True)
@@ -595,7 +627,7 @@ def main(argv=None):
             p.add_argument('--r7-patch', type=Path)
             p.add_argument('--r7-patch-target')
             p.add_argument('--r7-patch-sha256')
-        if phase == 'parity':
+        if phase in ('parity','diagnose'):
             p.add_argument('--h600', type=Path, required=True)
             p.add_argument('--train-root', type=Path, required=True)
         else: p.add_argument('--identity', type=Path, required=True)
@@ -609,14 +641,14 @@ def main(argv=None):
             p.add_argument('--report-sha256', required=True)
         if phase != 'verify': p.add_argument('--out', type=Path, required=True)
     a = parser.parse_args(argv)
-    if a.phase in ('parity', 'collect'):
+    if a.phase in ('diagnose','parity', 'collect'):
         flags = (a.r7_patch, a.r7_patch_target, a.r7_patch_sha256)
         if (a.source == 'R7' and not all(flags)) or (a.source == 'R6' and any(flags)):
             parser.error('R7 (only) requires --r7-patch, --r7-patch-target and --r7-patch-sha256')
     if a.phase == 'verify':
         report = validate_export(a.source, a.input, a.identity, a.report_sha256)
         result = dict(passed=True, source=a.source, report_sha256=a.report_sha256, candidate_sha256=report['candidate_sha256'])
-    else: result = {'parity': parity, 'collect': collect, 'import': import_export}[a.phase](a)
+    else: result = {'diagnose':diagnose,'parity': parity, 'collect': collect, 'import': import_export}[a.phase](a)
     print(json.dumps(result, sort_keys=True))
 
 
