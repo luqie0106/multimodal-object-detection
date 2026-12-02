@@ -1,0 +1,17 @@
+{
+  "scope": "H600 only; R32 Windows CPU 2 numerical threads; no workers",
+  "r31_code": "6213a9cdc2987bd14e44932b2c84ec0cdff48586e95130019243e48ccbdcb7d4",
+  "r31_config": "b716e2c7e89474924a012b4a99de629fb0c7201734b8da3f66298984cd7ae4a5",
+  "r31_split": "b05532eab1779ced64328d93be1d1024fae4b9011a5d1b438b549a51e05d9e5f",
+  "r31_paired": "67ca342577941f436e547a08a50a0523dfed1a4bc93a6318c52a0d95323aca97",
+  "r31_build": "2c15b6d3ffab5b5380c0ed01560decd6aa25db616f0636e45569bf78c64c1190",
+  "references": {
+    "V12": "e421d60647b71dcdd4be4543ec7d44658cd26ea7c7c7dbacee890ef08ba5b400",
+    "Cross": "a0597c1ef33513a8380977922bde9ceacb18708ec12513c9bbc67ec5c2c45bc4",
+    "RealCredit": "186ab32379d821ad45114f185fcd2e7e3d17bf2ee223dcd928f578dacb1ceaed"
+  },
+  "C": "V12 unchanged pretop, valid above cutoff, stable descending first 200; R31 original real R6/R7 witnesses; same 5 scene folds, target and regressor. C is an ablation.",
+  "X": "Only after both final/best admission. Both checkpoints: fixed V12 plus NMS70 X at w4, Cross plus X last at w4. Original fold head transfer and one same-config OOF fit on new Cross+X proposals. No replacement in the V12 main matrix: its four-window enhanced slot would be lost; rely on original R28 V10 replace4 controls. No best+final mixture or weight sweep.",
+  "deployment": "Only selected OOF-refit arm gets distinct all-H600 deployment head, never score that full head on H600; transferred arm reuses frozen R31 full head. Prefer transfer if refit shows <0.1pp advantage with same checkpoint; prefer Final on near-tie vs H600-selected Best. Cost of X buys approx >=0.1pp over RealCredit or clear complementary evidence.",
+  "statistics": "Fixed predictions, R31 seed 20261124 and 300 scene draws; original scene folds, manifest order, official scorer, pairwise GT-wise same-class max-IoU gain/loss at .50/.75/.90/.95. Raw pool baseline = historical R29 whitelist plus 4 accepted windows; unique sets are nonexclusive geometrical hits, not matching or AP."
+}

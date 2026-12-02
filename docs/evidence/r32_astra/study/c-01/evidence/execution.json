@@ -1,0 +1,48 @@
+{
+  "seconds": 62.79700000002049,
+  "priority": "BelowNormal",
+  "workers": 0,
+  "cuda_visible": "-1",
+  "torch_imported": false,
+  "peak_working_set": 829394944,
+  "threads": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 2,
+      "prefix": "libopenblas",
+      "filepath": "C:\\Users\\96451\\.conda\\envs\\fusion\\Lib\\site-packages\\numpy.libs\\libopenblas64__v0.3.23-293-gc2f4bdbb-gcc_10_3_0-2bde3a66a51006b2b53eb373ff767a3f.dll",
+      "version": "0.3.23.dev",
+      "threading_layer": "pthreads",
+      "architecture": "Cooperlake"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 2,
+      "prefix": "vcomp",
+      "filepath": "C:\\Users\\96451\\.conda\\envs\\fusion\\Lib\\site-packages\\sklearn\\.libs\\vcomp140.dll",
+      "version": null
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 2,
+      "prefix": "libscipy_openblas",
+      "filepath": "C:\\Users\\96451\\.conda\\envs\\fusion\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-f07f5a5d207a3a47104dca54d6d0c86a.dll",
+      "version": "0.3.28",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    }
+  ],
+  "python": "3.10.20 | packaged by Anaconda, Inc. | (main, Jun 11 2026, 15:13:20) [MSC v.1942 64 bit (AMD64)]",
+  "versions": {
+    "numpy": "1.26.4",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.6.0",
+    "ensemble-boxes": "1.0.11"
+  },
+  "code_sha256": "9b961b1baf3587938e347ba207092da2949ba4a7756556a63b37a682c0e17e96",
+  "config_sha256": "60d1440370e1a731026a31f023721d3ecbfdd58f9a24372d0f161d1c8aa134b0",
+  "x_code_sha256": null
+}
