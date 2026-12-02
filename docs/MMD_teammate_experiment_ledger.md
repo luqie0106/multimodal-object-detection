@@ -259,4 +259,4 @@ E2/E3/E4 共用同一基础配方：YOLO11s 预训练迁移、1024、nbs 16、60
 | 2026-11-28 | GPU 队列：S+E4 在 30 分钟后中止，改 D-FINE-L（用户决定减 batch、提分辨率）；L 640/b8 对照、L 1024/b2、IR-only/RGB seed 2 均完成。L 增量 +0.41 到 +0.82（V07 代理/强基线），主要来自模型大小；IR-only s2 10 折 +0.283 对 RGB s2 −0.062，预先登记判据满足 | 报告第四轮 §8；`route2_evidence/round3/dfine_l*`、`rescore_f10_iro2.txt` |
 | 2026-11-29 | 更正：`route2_round4_queue.sh` 的 CPU 阶段用 `export CUDA_VISIBLE_DEVICES=` 污染后续 GPU 阶段，已改为 `env` 前缀；失败目录保留 | 状态日志 20:54–20:55 |
 | 2026-12-01 | RGB+IR D-FINE-L（B 组，640/b8/seed 0/60 轮）正式训练完成，A 为同配方 RGB 对照。单模型 mAP50–95：B_last 51.10 对 A_last 49.35（+1.75，场景级区间 [−0.81,+2.94]），B_best 51.79 对 A_best 49.58（+2.21，[+0.20,+3.26]）；IR 置零/置换回落到约 A 的水平；V10 冻结基线上加入 B 仅 +0.12/+0.22（A +0.02/+0.01）。后处理链首次因缺工作目录失败，已重跑。C 组与第二种子待授权 | `docs/MMD_route2_rgbir_dfine_L_results.md`，`docs/route2_evidence/round6/` |
-
+| 2026-12-02 | DEIMv2-L RGB+IR 1024 正式训练完成（100 轮，有效 batch 16，退出码 0，8.5 小时）。单模型 best 55.65、final 54.98，对队长 RGB DEIMv2-L Best87 的 54.94 为 +0.71 / +0.04，区间跨零；AP95 下降。V10 上加入 best / final 为 +0.250 / +0.264 pp。1280 训练未启动：服务器不可达后被关机。候选只在服务器上 | `docs/MMD_route2_deimv2l_rgbir_1024_results.md`，`docs/route2_evidence/round7/` |
