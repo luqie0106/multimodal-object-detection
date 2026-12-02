@@ -1,0 +1,106 @@
+__include__: [
+  '../../dataset/custom_detection.yml',
+  '../../runtime.yml',
+  '../include/dataloader.yml',
+  '../include/optimizer.yml',
+  '../include/dfine_hgnetv2.yml',
+]
+
+# Route 2 RGB+IR D-FINE-L. Identical to dfine_l_route2_b8.yml (same split, batch 8, lr scaled 8/32, 60 epochs, 640) except:
+#   model DFINERGBIR (IR side branch, tools/teammate/dfine_rgbir*.py), IR read from ir_folder with the same file name,
+#   photometric distortion on RGB only, one StackIR step that makes the (6, H, W) input. Run via tools/teammate/train_rgbir.py.
+output_dir: ./output/route2_dfine_l_rgbir
+
+num_classes: 12
+remap_mscoco_category: False
+
+model: DFINERGBIR
+
+DFINERGBIR:
+  backbone: HGNetv2
+  encoder: HybridEncoder
+  decoder: DFINETransformer
+  max_shift_px: 32
+  points: 4
+
+# NOTE: each top-level key may appear only once; a repeated key silently replaces the earlier block.
+train_dataloader:
+  dataset:
+    type: CocoDetectionRGBIR
+    img_folder: /root/autodl-tmp/mmd/datasets/Train2000/visible
+    ir_folder: /root/autodl-tmp/mmd/datasets/Train2000/infrared
+    ann_file: /root/autodl-tmp/dfine_work/coco/train.json
+    transforms:
+      ops:
+        - {type: RandomPhotometricDistortRGB, p: 0.5}
+        - {type: RandomZoomOut, fill: 0}
+        - {type: RandomIoUCrop, p: 0.8}
+        - {type: SanitizeBoundingBoxes, min_size: 1}
+        - {type: RandomHorizontalFlip}
+        - {type: Resize, size: [640, 640]}
+        - {type: SanitizeBoundingBoxes, min_size: 1}
+        - {type: ConvertPILImage, dtype: 'float32', scale: True}
+        - {type: ConvertBoxes, fmt: 'cxcywh', normalize: True}
+        - {type: StackIR}
+      policy:
+        name: stop_epoch
+        epoch: 48
+        ops: ['RandomPhotometricDistortRGB', 'RandomZoomOut', 'RandomIoUCrop']
+  num_workers: 4
+  total_batch_size: 8
+  collate_fn:
+    stop_epoch: 48
+    ema_restart_decay: 0.998
+    base_size_repeat: 20
+
+val_dataloader:
+  dataset:
+    type: CocoDetectionRGBIR
+    img_folder: /root/autodl-tmp/mmd/datasets/Train2000/visible
+    ir_folder: /root/autodl-tmp/mmd/datasets/Train2000/infrared
+    ann_file: /root/autodl-tmp/dfine_work/coco/val.json
+    transforms:
+      ops:
+        - {type: Resize, size: [640, 640]}
+        - {type: ConvertPILImage, dtype: 'float32', scale: True}
+        - {type: StackIR}
+  num_workers: 4
+  total_batch_size: 8
+
+DFINE:
+  backbone: HGNetv2
+
+HGNetv2:
+  pretrained: False  # the COCO checkpoint (-t) already holds the backbone
+  name: 'B4'
+  return_idx: [1, 2, 3]
+  freeze_stem_only: True
+  freeze_at: 0
+  freeze_norm: True
+  use_lab: True
+
+# Official COCO-L recipe is total batch 32 / lr 0.00025 / backbone 1.25e-05; no gradient accumulation exists in this code base,
+# so batch 8 is used with lr scaled linearly by 8/32. EMA/warmup in updates as in the S run (decay 0.998, 200).
+# The IR branch / fusion parameters match no pattern below, so they train at the base lr (6.25e-05) with the base weight decay.
+optimizer:
+  type: AdamW
+  params:
+    -
+      params: '^(?=.*backbone)(?!.*norm|bn).*$'
+      lr: 3.125e-06
+    -
+      params: '^(?=.*(?:encoder|decoder))(?=.*(?:norm|bn|bias)).*$'
+      weight_decay: 0.
+
+  lr: 6.25e-05
+  betas: [0.9, 0.999]
+  weight_decay: 0.000125
+
+epochs: 60
+
+ema:
+  decay: 0.998
+  warmups: 200
+
+lr_warmup_scheduler:
+  warmup_duration: 200
