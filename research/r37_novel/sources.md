@@ -4,6 +4,10 @@ Retrieved 2026-12-03. Primary papers, official implementations, official project
 
 | Topic | Source | What it supports |
 |---|---|---|
+| EdgeCrafter paper | [arXiv:2603.18739](https://arxiv.org/abs/2603.18739) | Compact task-distilled ViT detector, DINOv3 teacher lineage, COCO-only result scope, architecture and reported results. |
+| EdgeCrafter official model zoo | [Intellindust-AI-Lab/EdgeCrafter README](https://github.com/Intellindust-AI-Lab/EdgeCrafter/blob/main/README.md) | ECDet S/M/L/X checkpoints, 640 resolution, COCO-only vs Objects365 AP and parameter counts. |
+| EdgeCrafter official training/config | [ecdetseg README](https://github.com/Intellindust-AI-Lab/EdgeCrafter/blob/main/ecdetseg/README.md) | Custom COCO-format training guidance, ViT adapter config and four-GPU reproduction command. |
+| EdgeCrafter license | [LICENSE.md](https://github.com/Intellindust-AI-Lab/EdgeCrafter/blob/main/LICENSE.md) | Weights and code limited to non-commercial purposes; license defines academic research, education and benchmarking as non-commercial; third-party DINOv3 terms remain separate. |
 | DINOv3 detection paper | [Meta paper, arXiv HTML](https://arxiv.org/html/2508.10104v1) | Detection training recipe uses Objects365 at 1536/2048 then COCO at 2048; frozen-backbone detector results and evaluation setup. |
 | DINOv3 official detector factory | [facebookresearch/dinov3 detectors.py](https://github.com/facebookresearch/dinov3/blob/main/dinov3/hub/detectors.py) | Published detector factory maps only ViT-7B/16 and ViT-L/16plus; 1500 one-to-one and one-to-many queries, six decoder layers, 91 COCO categories. |
 | DINOv3 model availability | [facebookresearch/dinov3 README](https://github.com/facebookresearch/dinov3/blob/main/README.md) | Official model table lists COCO2017 detector for ViT-7B/16 with LVD-1689M pretraining. |
