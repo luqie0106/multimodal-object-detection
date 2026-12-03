@@ -1,0 +1,15 @@
+{
+  "schema": "r38-r39-evaluation-cpu-admission-v1",
+  "date": "2026-12-03",
+  "python": "/Users/hualaiwu/.conda/envs/fusion/bin/python",
+  "platform": "macOS CPU",
+  "command": "python -m unittest discover -s tests -p test_r38_r39_evaluate.py -v",
+  "tests": 5,
+  "exit_code": 0,
+  "seconds": 1.532,
+  "versions": {"numpy": "1.26.4", "scikit-learn": "1.7.2", "joblib": "1.5.3", "ensemble-boxes": "1.0.11"},
+  "scope": ["historical AST feature expression equality", "portable export and SHA boundary", "near-tie order preservation", "size and added-coverage retention", "V16 stream/fold contracts", "synthetic fusion API"],
+  "full_h600_fusion_run": false,
+  "gpu_run": false,
+  "new_model_predictions": false
+}
