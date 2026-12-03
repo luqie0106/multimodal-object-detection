@@ -275,7 +275,9 @@ def main():
               'limitation': 'Historical H600: image holdout for new Train1400 parent, repeated selection and shared scenes. Train2000 baseline comparisons are training-internal on that baseline side.',
               'results': results, 'coverage': diagnostics, 'baseline_replay': replay,
               'head_fits': 0, 'versions': {n: version(n) for n in ('numpy', 'scikit-learn', 'joblib', 'ensemble-boxes')},
-              'seconds': time.monotonic() - start, 'code_sha256': P.sha(__file__)}
+              'seconds': time.monotonic() - start, 'code_sha256': P.sha(__file__),
+              'source_sha256': {name: P.sha(Path(__file__).with_name(name)) for name in
+                                ('r38_r39_credit.py', 'e05_competition_eval.py', 'postproc_eval.py', 'r15_score.py')}}
     if 'baseline' in results:
         result['delta_vs_baseline_pp'] = {name: {k: 100 * (results[name]['metrics'][k] - results['baseline']['metrics'][k])
                                                 for k in P.KEYS} for name in cases if name != 'baseline'}
