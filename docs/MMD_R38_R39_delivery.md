@@ -50,9 +50,9 @@ CPU证据不替代以下真实设备检查；本次没有执行这些GPU项目�
 最新起点`origin/main=343140fe401c0b5c5cce3856218c3f4424a56ace`，队友`route2-teammate=52ce139d5852688437e17dd70fd576b82cb4567f`、`research/r31-codex-route2=58ebe9d6699a5d0382549518a8d20dff0e1444d0`。C3/C4独立工作树实施，主线原有监控工具及`.gitignore`未提交改动保持用户所有权。`upstream`仍指向Hongyao-Chen/MMD_baseline；项目交付只推个人origin。
 
 
-## 504接管后的最终工程收尾
+## 最终工程收尾与版本
 
-本次只复用既有实现与研究，完成最终修复回执、独立提交、主线集成和交付。R38实现提交为`27a6165`，独立分支`work/r38-c3`冻结于`ff796c0b73e27ad41dac8a1829a2f85b08fccde1`，已快进集成main。R39实现提交为`a8567ba`，独立分支`handoff/r39-c4`冻结于`25e24136fbe5b2b7ad0b39ceaa7ff087e86a7a60`；R39实现保留在独立分支，不将队友工作混入main。两者均继承main最终评分修复`7159c8c`。独立树中原先分别复制的评分提交产生add/add合并冲突，全部以main已验收的最终四个评分文件解冲突，未重新设计评分算法。
+本次复用既有实现与研究，完成最终修复回执、独立提交、主线集成和交付。R38实现提交`27a6165`及最终补充`43b1657`已集成main，后者主线等价提交为`2d4ed70a2074fbab43d5c3c0830255e01936124b`。R39实现提交`a8567ba`、最终修复`784a195`和回执文档修订已交付独立分支 **`handoff/r39-c4=4e8beb0121e163d1f5b32ef56c0f440773adf8cd`**。两者均继承main最终评分修复`7159c8c`。独立树中原先分别复制的评分提交产生add/add合并冲突，全部以main已验收的最终四个评分文件解冲突，未重新设计评分算法。
 
 | 范围 | 复用证据与最后补齐 | 未完成的实际执行 |
 |---|---|---|
@@ -60,10 +60,26 @@ CPU证据不替代以下真实设备检查；本次没有执行这些GPU项目�
 | R38 | 保留原10项本地CPU回执；仅补跑已有MixUp和真实CPU GradScaler溢出/EMA/恢复两项，均通过；[最终回执](evidence/r38/final_fix_cpu.json) | 未找到R38真实Windows loader回执；Windows loader、真实GPU空窗/密集/阶段准入、恢复、100轮及导出评分仍待授权 |
 | R39 | 保留实际模型转移/1024前向/128小模型生命周期、1400/88时钟/尾组/模拟跳步证据；找回真实Windows四批loader回执，核心5文件哈希匹配；仅补跑已有MixUp/官方EMA warmup测试通过 | Linux当前环境、真实FP16/显存/吞吐/两进程恢复、同EMA非方图val/export对齐、Final100及评分仍待授权 |
 
-R39证据位于独立分支`docs/evidence/r39/`，其`delivery_sources.json`明确区分执行时哈希与最终交付哈希。旧模型回执早于EMA warmup覆盖，epoch回执没有执行时源哈希，不补造。Windows loader成功JSON没有本地可配对的最终成功supervisor/exit回执，不能把另一轮exit0监控记录或Windows02失败记录拼成整轮成功。Windows02缺输出目录失败的日志与监控已保留，最终helper已有建目录修复；本次不重新SSH执行。
+R39证据位于独立分支`docs/evidence/r39/`，其`delivery_sources.json`明确区分执行时哈希与最终交付哈希。旧模型回执早于EMA warmup覆盖，epoch旧回执没有执行时源哈希，不补造。最终已归档同一Windows attempt03的loader及`windows03_monitor.json`：exit0、实际子进程峰值RSS594.477MiB、最低可用RAM6079.996MiB、8.063秒、单线程/BelowNormal、CUDA未初始化；四批数据未随机命中Mosaic，密集增强覆盖留给GPU准入。前两次路径分隔符和输出目录失败分别披露，不拼接为成功；R39 CPU计划任务均已注销。`final_checks.json`另存最终窄范围检查与源码身份。
 
 R38的Prepare入口最终为`prepare-loader`，仅真实loader、不建模、不加载checkpoint；原10项回执不冒充最终12项全套运行。最终helper计数更正为12并补runtime哈希。两路线均不把8800累积边界强制当成8800成功EMA更新。
 
-本次未下载、安装依赖、启动GPU、注册任务或连接训练服务器。R34、队友1280运行状态未在本次远程核查，也未作任何干预。监控工具、`.gitignore`原有未提交改动全部保持原字节，未提交到交付中；两个独立工作树的实现已明确提交。`route2-teammate`和`research/r31-codex-route2`不改写，upstream不改动。仅推个人origin的main、work/r38-c3、handoff/r39-c4。
+本任务没有安装依赖、下载数据或新权重、启动GPU，未连接队友Linux服务器。Windows访问限于只读资源/已有缓存传输及上述低负载CPU loader验收；没有改变R34资产、环境、优先级或排程，没有注册R38自动接续任务。监控工具、`.gitignore`原有未提交改动保留且不提交。`route2-teammate`和`research/r31-codex-route2`不改写，upstream不改动。交付仅推个人origin。
 
 队友入口见[MMD_R38_R39_claude_prompt.md](MMD_R38_R39_claude_prompt.md)。R39完整可执行命令在其独立分支的`docs/MMD_R39_claude_handoff.md`。接管收尾至此结案，不自动转入后续实验。最终推送SHA及远端一致性以本次交付消息和`git ls-remote origin`为准。
+
+### 获取与执行入口
+
+```bash
+git fetch origin
+# 当前Mac主线：保留未提交监控工作，检查后只做快进
+git switch main
+git pull --ff-only origin main
+
+# 队友独立目录，不切换1280工作树
+git worktree add -b teammate/r39-c4 ../mmd-r39-c4 origin/handoff/r39-c4
+git -C ../mmd-r39-c4 rev-parse HEAD
+# 应为4e8beb0121e163d1f5b32ef56c0f440773adf8cd
+```
+
+R38精确Prepare/Start/Resume/Status/Stop及结果拉回命令见[MMD_R38_implementation.md](MMD_R38_implementation.md)。Windows部署前仍需保留其工作区并检查差异；只在R34生产结束后更新执行目录并按明确授权启动。R39源码、预训练权重及数据路径、SHA256、CPU/GPU准入、训练恢复、原生导出、立即评分和脱离SSH运行命令全部在独立分支完整handoff中。
