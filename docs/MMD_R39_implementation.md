@@ -30,7 +30,7 @@ excludes torch wheels. No new model framework, Linux scheduler, or legacy file
 edit is introduced. `r39_windows_cpu.*` is a bounded CPU acceptance helper only.
 
 The branch includes parent portable scorer commits340d252/a3e7e6d/bf9e3e6/
-b831739/249f893/f02e783. It does not depend on R38 uncommitted files. Parent
+b831739/249f893/f02e783 and final boundary fix7159c8c. It does not depend on R38 uncommitted files. Parent
 verified actual frozenV16 assets and eight-image19stream/head replay; see
 [shared evaluation](MMD_R38_R39_evaluation.md). No new Final100 endpoint exists,
 so no new C4 H600 metric or end-to-end trained-candidate acceptance is claimed.

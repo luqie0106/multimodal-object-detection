@@ -199,9 +199,10 @@ The original Mac source ZIP and weight already exist at:
 
 ## 4. CPU check, real GPU admission, then complete training
 
-First close the normal-engine/loader acceptance gap. Model-only CPU evidence
-already exists in `docs/evidence/r39/`; do not relabel it as a COCO-loader test.
-The low-resource loader-only option constructs no model:
+Mac model evidence and a bounded Windows official-loader acceptance receipt
+already exist in `docs/evidence/r39/`. They do not establish the current Linux
+environment. Confirm the actual target's loader/dependency path with the
+low-resource loader-only option, which constructs no model:
 
 ```bash
 "$PY" r39_c4.py check_loader "${COMMON[@]}" --workers 0 --threads 1 \
@@ -383,4 +384,4 @@ No new end-to-end Final100 endpoint exists yet. Local tests prove specified
 CPU behavior only. If1280 is more valuable or C4 is not authorized, finish by
 reporting **C4 ready/pending**, without starting the GPU.
 
-Closeout receipts are under `docs/evidence/r39/`. Reuse them within their stated scope: final Windows loader JSON has matching core source hashes, but no paired final supervisor/exit receipt is retained; one older failed Windows launch is retained separately. Do not repeat completed CPU model research. Only fill target-side environment/GPU/parity gaps after explicit authorization. The final shared scorer includes the native EMA/RGB contract and label/dimension override fix from main `7159c8c`.
+Closeout receipts are under `docs/evidence/r39/`. Reuse them within their stated scope: `windows_loader_cpu.json` is paired with attempt03 `windows03_monitor.json` (exit0, actual-child peakRSS594.477MiB, minimum freeRAM6079.996MiB,8.063s). Earlier path-separator/output-directory launch failures are disclosed separately. Four stochastic loader batches happened to observe no Mosaic; dense augmentation remains a GPU admission item. `final_checks.json` records the last narrow EMA/MixUp/epoch checks and CPU-safe RNG correction. Do not repeat completed CPU model research. Only fill target-side environment/GPU/parity gaps after explicit authorization. The final shared scorer includes the native EMA/RGB contract and label/dimension override fix from main `7159c8c`.
