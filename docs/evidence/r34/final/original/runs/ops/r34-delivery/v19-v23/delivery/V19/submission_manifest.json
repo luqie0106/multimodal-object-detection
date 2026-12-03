@@ -1,0 +1,82 @@
+{
+  "schema": "mmd-r34-submission-v1",
+  "version": "V19",
+  "recipe": {
+    "arm": "replace",
+    "members": [
+      "a1024",
+      "f3_b2long_1024",
+      "a1152",
+      "b1152",
+      "b1024_flip",
+      "a1024_flip",
+      "f3_r0_1024",
+      "r1full_1280",
+      "r1full_1280_flip",
+      "r1full_1536",
+      "r1full_tiles_2x2",
+      "f3_b2long_1280",
+      "R",
+      "D",
+      "F",
+      "W",
+      "R6",
+      "R7",
+      "R34"
+    ],
+    "weights": [
+      0.1590909090909091,
+      0.3181818181818182,
+      0.1590909090909091,
+      0.3181818181818182,
+      0.3181818181818182,
+      0.1590909090909091,
+      0.3181818181818182,
+      0.6363636363636364,
+      0.3181818181818182,
+      0.3181818181818182,
+      0.1590909090909091,
+      0.3181818181818182,
+      2,
+      2,
+      4,
+      4,
+      0.5,
+      0.5,
+      4
+    ],
+    "total_weight": 20.5,
+    "recommendation": "First ensemble submission: replace original X slot with fixed Full; retain established production architecture and independent heterogeneous parents",
+    "risk": "Full removes old X unique boxes; H600 favors Full because it is in training; RealCredit proposal distribution shifts"
+  },
+  "freeze_sha256": "f677f09b1b4fc3bb4ec74681e497e589a3a2a367fd6d9333ddf62380044afbb8",
+  "candidate_sha256": "7563fe4ea856b87693c4d1f47d14dee98ae8e95e38abda6a222bfc86bd8460d9",
+  "checkpoint_sha256": "a99c83920c6cf4722b99980f7050fa2f91438b7677e65ede770900d55bf8b57d",
+  "cached_sources": {
+    "R6": {
+      "path": "runs/ops/r32-cross/cache/R6/candidates.json.gz",
+      "sha256": "9feea8f61a3e64e83419f99c4e1098153120c994a354985577c614e7486cec97",
+      "checkpoint_sha256": "48e2484819d3a431c47a401d34705f3e6ead46979191cfeb13491aae44738b39"
+    },
+    "R7": {
+      "path": "runs/ops/r32-cross/cache/R7/candidates.json.gz",
+      "sha256": "d27bba3ad45691be713c41f9f4f72e6ddd48d1ddb9d41be43efedcfde1573578",
+      "checkpoint_sha256": "0bacecc1eac8cc2c72ac5b018192ba633d7e344b59dcbce8bb478a5725ff02a6"
+    },
+    "XFinal": {
+      "path": "runs/ops/r32-production/v14-v15-01/cache/XFinal/candidates.json.gz",
+      "sha256": "4d3cb4ff6660f218a73ea85d5460ad5f5e618bf447abe16aae44d7e7fcf0384b",
+      "checkpoint_sha256": "592ccd9ca0c2e9bb4d7418f5854584cef18e0416050490514aad0b9271c136ff"
+    }
+  },
+  "full_head_sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+  "v16_replay_images": 1000,
+  "archive_sha256": "4b38387c64033f5fae0aec0704d10f429f4094a053c6e1f0bd0c3250dd58d139",
+  "prediction_sha256": "a04552aba1371b0fb080da123d99ed8ea36b88b9c5dba226779e9027c50a66b0",
+  "manual_submission_only": true,
+  "images": 1000,
+  "boxes": 100000,
+  "classes_allowed": 12,
+  "max_boxes_contract": 100,
+  "txt_sha256": "39c22f69f85007dcfa73ec333f42dc382e5624f37403e76db1ae546746cc185e"
+}

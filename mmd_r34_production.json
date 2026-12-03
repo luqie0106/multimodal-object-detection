@@ -1,0 +1,113 @@
+{
+  "schema": "mmd-r34-production-v1",
+  "state": "frozen",
+  "frozen_date": "2026-12-03",
+  "basis_commit": "1d60225",
+  "manual_submission_only": true,
+  "training_overlap": true,
+  "independent_generalization": false,
+  "test_use": "One shared native Full export; frozen inference, packaging and production contract checks only",
+  "native_cache": "runs/ops/r34-delivery/cache/R34-Final100-Test1000",
+  "delivery_root": "runs/ops/r34-delivery/v19-v23/delivery",
+  "model": {
+    "name": "R34-DEIMv2-DINOv3-X-Train2000-Final100-EMA",
+    "checkpoint_path": "runs/ops/r34-x-full/train/final100-ema.pth",
+    "checkpoint_sha256": "a99c83920c6cf4722b99980f7050fa2f91438b7677e65ede770900d55bf8b57d",
+    "complete_sha256": "d8f18d6752415b0239cd25571b7294c224765a4ff2cc6eb18bf7e981590ffd6d",
+    "h600_report_sha256": "62ccc14ba0285b3d0bfb3ac07406390506cc6978f3bc2346448dcbf6719d3348",
+    "h600_candidate_sha256": "ab7bb58659b2bda9abd687ee0b318a08b8c17c3812db7bc8456aebbe5256037b",
+    "loaded_ema_sha256": "2b0ff130f56bb7592a995b8037306be424b49a6da89ac7539fb5a730710aa8c0",
+    "inference": "RGB straight resize1024, ImageNet normalize, FP32, official query-class top300, threshold0, clipped original normalized cxcywh, no native NMS"
+  },
+  "study": {
+    "path": "runs/ops/r34-delivery/study-01/output/report.json",
+    "sha256": "7f4db2ce42322d85fe6b9c036468e176fd94a7cb51a17f67a99c295b4561aa7f"
+  },
+  "anchor_study": {
+    "path": "runs/ops/r34-delivery/anchor-01/output/report.json",
+    "sha256": "1a447fd7015aa7e228a2523f37700e5ffa61b000d7fe801247822cd4e08baa93"
+  },
+  "historical": {
+    "V16_recipe_sha256": "8406bcf24903a06ab8557a1841667c06ab30592bbf03d37e767cd0532f836408",
+    "V16_project_sha256": "e07cc97d7af53fa286b5425719a58211619d4d2eaaf0ea3c4ee339aacc03fd0a",
+    "V16_results_sha256": "c7edb120b20e073ddf711beb821fddd668fde24b49a666bc78e212123120160d",
+    "V12_asset_file": "mmd_r29_production_assets.json",
+    "V12_asset_sha256": "b76825ae1f282ea675c5c4e5801b2c8bddb30aa319ec7f46b2fd4a982253b2d5",
+    "W": "DEIMv2-L Best87 complete four-window enhanced parent before top100, reuse 4000 sealed views",
+    "YOLO_weight_rule": "first 12 original asset weights times 3.5/11",
+    "modalities": "historical RGBDT, RGB, RGBIR streams retain their original preprocessing; new Full reads RGB only"
+  },
+  "test_identity_sha256": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931",
+  "cached_sources": {
+    "R6": {"path": "runs/ops/r32-cross/cache/R6/candidates.json.gz", "sha256": "9feea8f61a3e64e83419f99c4e1098153120c994a354985577c614e7486cec97", "checkpoint_sha256": "48e2484819d3a431c47a401d34705f3e6ead46979191cfeb13491aae44738b39"},
+    "R7": {"path": "runs/ops/r32-cross/cache/R7/candidates.json.gz", "sha256": "d27bba3ad45691be713c41f9f4f72e6ddd48d1ddb9d41be43efedcfde1573578", "checkpoint_sha256": "0bacecc1eac8cc2c72ac5b018192ba633d7e344b59dcbce8bb478a5725ff02a6"},
+    "XFinal": {"path": "runs/ops/r32-production/v14-v15-01/cache/XFinal/candidates.json.gz", "sha256": "4d3cb4ff6660f218a73ea85d5460ad5f5e618bf447abe16aae44d7e7fcf0384b", "checkpoint_sha256": "592ccd9ca0c2e9bb4d7418f5854584cef18e0416050490514aad0b9271c136ff"}
+  },
+  "postprocessing": {
+    "native_parent_nms_iou": 0.7,
+    "wbf_iou": 0.75,
+    "wbf_conf_type": "avg",
+    "allows_overflow": false,
+    "head_path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+    "head_sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+    "witnesses": ["R6-NMS70", "R7-NMS70"],
+    "features": 32,
+    "pretop": 200,
+    "score": "sqrt(WBF confidence * clip(head utility,.001,1))",
+    "cutoff": "confidence > float32(.001)",
+    "cap": 100,
+    "scope": "V19-V21 and V23's V16 fallback; V22 has no NMS/WBF/head"
+  },
+  "versions": {
+    "V19": {
+      "arm": "replace",
+      "members": ["a1024", "f3_b2long_1024", "a1152", "b1152", "b1024_flip", "a1024_flip", "f3_r0_1024", "r1full_1280", "r1full_1280_flip", "r1full_1536", "r1full_tiles_2x2", "f3_b2long_1280", "R", "D", "F", "W", "R6", "R7", "R34"],
+      "weights": [0.1590909090909091, 0.3181818181818182, 0.1590909090909091, 0.3181818181818182, 0.3181818181818182, 0.1590909090909091, 0.3181818181818182, 0.6363636363636364, 0.3181818181818182, 0.3181818181818182, 0.1590909090909091, 0.3181818181818182, 2, 2, 4, 4, 0.5, 0.5, 4],
+      "total_weight": 20.5,
+      "recommendation": "First ensemble submission: replace original X slot with fixed Full; retain established production architecture and independent heterogeneous parents",
+      "risk": "Full removes old X unique boxes; H600 favors Full because it is in training; RealCredit proposal distribution shifts"
+    },
+    "V20": {
+      "arm": "add4",
+      "members": ["a1024", "f3_b2long_1024", "a1152", "b1152", "b1024_flip", "a1024_flip", "f3_r0_1024", "r1full_1280", "r1full_1280_flip", "r1full_1536", "r1full_tiles_2x2", "f3_b2long_1280", "R", "D", "F", "W", "R6", "R7", "XFinal", "R34"],
+      "weights": [0.1590909090909091, 0.3181818181818182, 0.1590909090909091, 0.3181818181818182, 0.3181818181818182, 0.1590909090909091, 0.3181818181818182, 0.6363636363636364, 0.3181818181818182, 0.3181818181818182, 0.1590909090909091, 0.3181818181818182, 2, 2, 4, 4, 0.5, 0.5, 4, 4],
+      "total_weight": 24.5,
+      "recommendation": "Preserve production-proven original X complement and give Full normal strong-parent weight; fewer V16 high-IoU losses than replace in diagnostic",
+      "risk": "Correlated X family occupies 8/24.5; duplicate votes and coordinate dilution remain"
+    },
+    "V21": {
+      "arm": "share2",
+      "members": ["a1024", "f3_b2long_1024", "a1152", "b1152", "b1024_flip", "a1024_flip", "f3_r0_1024", "r1full_1280", "r1full_1280_flip", "r1full_1536", "r1full_tiles_2x2", "f3_b2long_1280", "R", "D", "F", "W", "R6", "R7", "XFinal", "R34"],
+      "weights": [0.1590909090909091, 0.3181818181818182, 0.1590909090909091, 0.3181818181818182, 0.3181818181818182, 0.1590909090909091, 0.3181818181818182, 0.6363636363636364, 0.3181818181818182, 0.3181818181818182, 0.1590909090909091, 0.3181818181818182, 2, 2, 4, 4, 0.5, 0.5, 2, 2],
+      "total_weight": 20.5,
+      "recommendation": "Conservative shared-X budget, preserve both trajectories without increasing X family total weight",
+      "risk": "Two streams still affect WBF support count; halves Full influence and can dilute precise Full coordinates"
+    },
+    "V22": {
+      "arm": "single",
+      "members": ["R34"],
+      "weights": [1],
+      "postprocessing": "native raw query-class top300 -> confidence > float32(.001), valid boxes, stable confidence descending top100; no extra NMS, WBF or learned head",
+      "recommendation": "Independent production mechanism preserving Full geometry and native ranking; full-data training is a reasonable competition hypothesis",
+      "risk": "No heterogeneous/multimodal correction; 77.9591% H600 is training-internal and cannot establish Test superiority"
+    },
+    "V23": {
+      "arm": "anchor",
+      "members": ["R34-native-NMS70", "V16-final-RealCredit"],
+      "weights": [1, 0.5],
+      "postprocessing": "Full native class-NMS .70 once; keep Full coordinates and native scores. Admit V16 final boxes only when maximum same-class IoU with all Full NMS anchors <.50, score multiplied by .5. No coordinate averaging or further learned reranking. Standard cutoff/stable top100 on union.",
+      "V16_fallback_members": ["a1024", "f3_b2long_1024", "a1152", "b1152", "b1024_flip", "a1024_flip", "f3_r0_1024", "r1full_1280", "r1full_1280_flip", "r1full_1536", "r1full_tiles_2x2", "f3_b2long_1280", "R", "D", "F", "W", "R6", "R7", "XFinal"],
+      "V16_fallback_weights": [0.1590909090909091, 0.3181818181818182, 0.1590909090909091, 0.3181818181818182, 0.3181818181818182, 0.1590909090909091, 0.3181818181818182, 0.6363636363636364, 0.3181818181818182, 0.3181818181818182, 0.1590909090909091, 0.3181818181818182, 2, 2, 4, 4, 0.5, 0.5, 4],
+      "recommendation": "Full-led localization preservation with disjoint production-proven heterogeneous fallback; single mechanism, no coefficient search",
+      "risk": "Full false anchors may suppress better V16 boxes; .5 score attenuation is conservative convention, not calibrated probability. Only 396 fallback boxes survive H600 top100 and diagnostic AP gain vs Full-NMS is negligible"
+    }
+  },
+  "code": {
+    "r34_production.py": "65da428ffd5033694e47081ea24d37e6c63c7bb223e249ae211ee5b465a8d204",
+    "r34_test_export.py": "3adfbf63e3fbb305fbed2cd21557e85545362b90d88db02a4652756780becddf",
+    "r34_production_fusion.py": "8879f930f276f67b3ecec8190fc8d9312dbc3c68658b0a89cc5b869b78177156",
+    "r34_anchor.py": "c22acce202e51741b4e73dc74122f71414421f07356a8ea8bb0affcfcb9b4e9d",
+    "r38_r39_credit.py": "d0c24ff909899d9775ebeca9fbf9be78eccb8383faf24cdc6415b416f82fe249",
+    "run_mmd_r34_delivery.ps1": "bb48952b75fdd266d8827b0abf0dea4f7f7b00410da579a3f48d8fc2aa9d35e2"
+  }
+}

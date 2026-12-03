@@ -1,0 +1,46 @@
+{
+  "schema": "mmd-r34-submission-v1",
+  "version": "V22",
+  "recipe": {
+    "arm": "single",
+    "members": [
+      "R34"
+    ],
+    "weights": [
+      1
+    ],
+    "postprocessing": "native raw query-class top300 -> confidence > float32(.001), valid boxes, stable confidence descending top100; no extra NMS, WBF or learned head",
+    "recommendation": "Independent production mechanism preserving Full geometry and native ranking; full-data training is a reasonable competition hypothesis",
+    "risk": "No heterogeneous/multimodal correction; 77.9591% H600 is training-internal and cannot establish Test superiority"
+  },
+  "freeze_sha256": "f677f09b1b4fc3bb4ec74681e497e589a3a2a367fd6d9333ddf62380044afbb8",
+  "candidate_sha256": "7563fe4ea856b87693c4d1f47d14dee98ae8e95e38abda6a222bfc86bd8460d9",
+  "checkpoint_sha256": "a99c83920c6cf4722b99980f7050fa2f91438b7677e65ede770900d55bf8b57d",
+  "cached_sources": {
+    "R6": {
+      "path": "runs/ops/r32-cross/cache/R6/candidates.json.gz",
+      "sha256": "9feea8f61a3e64e83419f99c4e1098153120c994a354985577c614e7486cec97",
+      "checkpoint_sha256": "48e2484819d3a431c47a401d34705f3e6ead46979191cfeb13491aae44738b39"
+    },
+    "R7": {
+      "path": "runs/ops/r32-cross/cache/R7/candidates.json.gz",
+      "sha256": "d27bba3ad45691be713c41f9f4f72e6ddd48d1ddb9d41be43efedcfde1573578",
+      "checkpoint_sha256": "0bacecc1eac8cc2c72ac5b018192ba633d7e344b59dcbce8bb478a5725ff02a6"
+    },
+    "XFinal": {
+      "path": "runs/ops/r32-production/v14-v15-01/cache/XFinal/candidates.json.gz",
+      "sha256": "4d3cb4ff6660f218a73ea85d5460ad5f5e618bf447abe16aae44d7e7fcf0384b",
+      "checkpoint_sha256": "592ccd9ca0c2e9bb4d7418f5854584cef18e0416050490514aad0b9271c136ff"
+    }
+  },
+  "full_head_sha256": null,
+  "v16_replay_images": 1000,
+  "archive_sha256": "4dc2530a296255d71013dd87c84a50b98a4156f38edcdf05fa81f6c453539845",
+  "prediction_sha256": "46a2e56d53aad3e08d05517f9edf6566d0b426940f850caf80a1d5c765ba370f",
+  "manual_submission_only": true,
+  "images": 1000,
+  "boxes": 100000,
+  "classes_allowed": 12,
+  "max_boxes_contract": 100,
+  "txt_sha256": "e777cf1d3b8654ea8b7224d1bcf24fb4346b4dd9c41e9370e9e71b68af42ea27"
+}
