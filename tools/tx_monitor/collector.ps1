@@ -64,7 +64,8 @@ function Get-TxSample($Config, $Remembered) {
             try {
                 . "$PSScriptRoot/mmd.ps1"
                 $processes = @(Get-CimInstance Win32_Process -Filter "Name='python.exe' OR Name='pythonw.exe' OR Name='pwsh.exe' OR Name='powershell.exe'" -OperationTimeoutSec 10)
-                $task = Get-TxTask $Config.project_dir $processes $Remembered
+                $tasks = @(Get-ScheduledTask -TaskName 'MMD*' -ErrorAction SilentlyContinue)
+                $task = Get-TxTask $Config.project_dir $processes $Remembered $tasks
                 $fields = $task.fields; $source = $task.source
             } catch { $fields = @{ status = 'unknown'; reason = 'project_query_failed' } }
         }
@@ -72,6 +73,8 @@ function Get-TxSample($Config, $Remembered) {
     # Project/adapter failure must never suppress GPU collection.
     $gpu = Get-TxGpu
     foreach ($key in $gpu.Keys) { $fields[$key] = $gpu[$key] }
+    $fields.gpu_scope = 'host_device_0'
+    $fields.gpu_task_attribution = 'unknown'
     $fields.sampled_at = [datetime]::UtcNow.ToString('o')
     return @{ fields = $fields; source = $source }
 }
@@ -81,11 +84,15 @@ function ConvertTo-TxPayload($Fields, [switch]$PublicOnly) {
     $allowed = @('status', 'gpu_util', 'gpu_temp', 'vram_used_mb', 'vram_total_mb', 'progress_percent',
         'eta_minutes', 'exit_code', 'sampled_at', 'gpu_power_w', 'experiment', 'attempt', 'stage', 'reason',
         'epoch', 'iteration', 'iterations_per_epoch', 'completed_epochs', 'total_epochs', 'start_epoch',
-        'loss', 'loss_basis', 'eta_basis', 'native_ap', 'progress_age_seconds', 'scores_map50_95')
-    if ($PublicOnly) { $allowed = $allowed[0..7] }
+        'loss', 'loss_basis', 'eta_basis', 'native_ap', 'progress_age_seconds', 'scores_map50_95',
+        'task_name', 'task_scope', 'gpu_scope', 'gpu_task_attribution', 'progress_at', 'progress_freshness',
+        'progress_basis', 'last_epoch_loss', 'last_epoch_loss_basis', 'last_epoch_at', 'last_epoch_age_seconds',
+        'last_epoch_seconds', 'optimizer_steps', 'amp_skips', 'ema_updates', 'boundary_attempts',
+        'amp_skip_ratio', 'counters_basis', 'counters_epoch', 'eta_samples', 'eta_epoch_seconds',
+        'eta_stability', 'estimated_finish_at', 'scores_basis')
     $payload = [ordered]@{}
     foreach ($key in $allowed) {
-        if ($Fields.ContainsKey($key) -and $null -ne $Fields[$key]) { $payload[$key] = $Fields[$key] }
+        $payload[$key] = if ($Fields.ContainsKey($key)) { $Fields[$key] } else { $null }
     }
     $json = ConvertTo-Json -InputObject $payload -Depth 5 -Compress
     if ([Text.Encoding]::UTF8.GetByteCount($json) -gt 8192) { throw 'payload_too_large' }

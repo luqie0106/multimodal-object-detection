@@ -25,7 +25,7 @@ OUT = ROOT / 'runs/ops/r38-c3'
 CPU, RUN = OUT / 'cpu', OUT / 'train'
 RECIPE = ROOT / 'mmd_r38_c3.json'
 SOURCES = (*R.SOURCES, 'r28_managed_worker.py', 'r28_recovery.py', 'research/r37_scale/crop.py',
-           'r38_data.py', 'r38_train.py', 'r38_export.py', 'r38_cpu.py', 'r38_runtime.py',
+           'r38_data.py', 'r38_train.py', 'r38_export.py', 'r38_cpu.py', 'r38_runtime.py', 'r38_gpu_admission.py',
            'run_mmd_r38_windows.ps1', 'r5a_windows_process.ps1', 'r18_windows_gpu.ps1')
 ATTEMPT = re.compile(r'attempt-\d{8}T\d{9}Z-[0-9a-f]{8}')
 
@@ -209,6 +209,8 @@ def smoke(p, spec, ident, log):
     from engine.solver import det_engine
     from r38_data import wrap_loader
     # A new model per stage avoids mixing probe updates into formal training.
+    from r38_gpu_admission import edge_probe, observe
+    edges = edge_probe(p, log)
     phases = []
     epoch_fn, _ = epoch_function(det_engine)
     for epoch in spec['smoke_epochs']:
@@ -229,9 +231,11 @@ def smoke(p, spec, ident, log):
         torch.cuda.reset_peak_memory_stats()
         start = perf_counter()
         counters = new_counters()
-        metrics = epoch_fn(True, sched, s.model, s.criterion, ObservedLoader(loader, rows), s.optimizer,
-            s.device, epoch, max_norm=cfg.clip_max_norm, print_freq=16, ema=s.ema, scaler=s.scaler, accumulate=8,
-            counters=counters)
+        observations = []
+        with observe(s, observations):
+            metrics = epoch_fn(True, sched, s.model, s.criterion, ObservedLoader(loader, rows), s.optimizer,
+                s.device, epoch, max_norm=cfg.clip_max_norm, print_freq=16, ema=s.ema, scaler=s.scaler, accumulate=8,
+                counters=counters)
         torch.cuda.synchronize()
         result = dict(epoch_index=epoch, batches=len(rows), crop_samples=2*sum(r['crop'] for r in rows),
             optimizer_steps=optimizer_steps(s.optimizer), ema_updates=s.ema.updates,
@@ -240,7 +244,10 @@ def smoke(p, spec, ident, log):
             copyblend_samples=sum(r['kinds'].count('copyblend') for r in rows),
             seconds=perf_counter()-start, peak_reserved_mib=torch.cuda.max_memory_reserved()/2**20,
             peak_allocated_mib=torch.cuda.max_memory_allocated()/2**20,
-            minimum_free_mib=min(r['free_mib'] for r in rows), metrics=metrics, counters=counters)
+            minimum_free_mib=min(r['free_mib'] for r in rows), metrics=metrics, counters=counters,
+            max_dn_queries=max(r['dn_queries'] for r in observations),
+            finite_gradient_boundaries=sum(r.get('unscaled_gradients_finite', False) for r in observations))
+        write_json(log / f'probe-{epoch:03}' / 'observations.json', observations)
         validate_counters(counters, s.ema.updates)
         require(len(rows) == 64 and result['crop_samples'] == 32 and counters['boundary_attempts'] == 8 and
                 2 <= result['optimizer_steps'] <= 8 and all(isfinite(float(v)) for v in metrics.values()),
@@ -257,7 +264,7 @@ def smoke(p, spec, ident, log):
             not any(last[k] for k in ('mosaic_samples', 'mixup_samples', 'copyblend_samples')),
             'Smoke did not observe original augmentation stage coverage')
     write_json(OUT / 'smoke.json', dict(passed=True, identity=ident, attempt=log.name,
-        ready_sha256=digest(CPU / 'ready.json'), phases=phases,
+        ready_sha256=digest(CPU / 'ready.json'), phases=phases, edge_probe_sha256=digest(log / 'edge-probe.json'),
         resource_policy='measured only; no automatic batch/input/epoch changes; no fixed free-memory cutoff'))
 
 

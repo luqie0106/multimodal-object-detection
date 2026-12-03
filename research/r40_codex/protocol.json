@@ -1,0 +1,13 @@
+{
+  "protocol": "r40-codex-fixed-attribution-v1",
+  "basis_main": "07c976d8f95002526dc60a3632aa2841e22f88d8",
+  "online_user_report_percent": {"V16":59.1,"V19":59.3,"V20":59.6,"V21":59.3,"V22":56.1,"V23":56.0},
+  "data": "Historical Train1400 detectors on H600 image holdout; original scene-OOF RealCredit predictions. Not a fresh blind holdout.",
+  "arms_fixed_before_execution": {
+    "old_x_anchor": "Exact V23 anchor_union(old X native, V17 OOF). NMS70; same-class all-anchor IoU50 veto; complementary score x.5; original cutoff/top100.",
+    "v16_x_coordinate_only": "Freeze V16 final rows, categories, confidence and order. For a selected WBF cluster containing source18 old X, replace coordinates by its highest weighted-confidence old-X member; ties use original member order. Other coordinates unchanged. No re-clustering, re-ranking, head inference or GT choice."
+  },
+  "controls": ["old X native raw and NMS70 top100", "stored V17 and V16 original OOF", "exact full WBF replay against unmodified fuse on all 600 images"],
+  "resources": {"windows_only":true,"numeric_threads":1,"priority":"BelowNormal","workers":0,"min_available_gib":2,"max_rss_mib":1800,"torch_import_forbidden":true},
+  "stop": "One complete run after implementation checks; no threshold/weight search, head fitting, Test access, new official submission, detector forward or GPU work. Preserve failures."
+}

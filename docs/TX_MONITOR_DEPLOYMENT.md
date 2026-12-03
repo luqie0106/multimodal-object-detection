@@ -5,8 +5,13 @@
 
 ## 当前结论
 
-客户端已安装并由 SYSTEM 独立执行。GPU、当前 R34 状态、5 分钟定时采样、
-项目缺失时的 GPU-only 行为、DPAPI 跨管理员/SYSTEM 读取、限频、锁和日志轮换已验证。
+**2026-12-03 通用任务发现修订**：客户端已从固定R33/R34路径改为运行目录契约发现，
+原公开Worker已由用户在控制台发布新增遥测白名单及过期处理。
+R38当前attempt已通过新客户端只读实采；部署前后训练进程、计划任务和21项冻结源码核验一致。
+端到端结果见文末“通用任务发现部署验收”。
+
+下文02:xx UTC记录为初版R34上线历史，其“8字段/仅本地详情”等描述适用于初版，
+当前接口以 [README](../tools/tx_monitor/README.md) 及 `worker.mjs` 为准。
 
 **网络阻塞已解决，正式 WRITE_TOKEN 已由用户隐藏录入，SYSTEM 真实 POST 返回 HTTP 200。**
 公开 `/summary` 已返回与本地样本一致的 GPU / R34 训练数据；未认证私有读取仍为 401。
@@ -251,3 +256,123 @@ Stop 会禁用代理任务；Start 会重新启用。Uninstall 删除代理任�
 
 未停止、暂停或重启训练；未改配置、权重、融合配方或实验产物；未运行 GPU 训练/推理，
 未修改训练计划任务、Job Object 或 GPU 互斥锁。
+
+## 通用任务发现部署验收（2026-12-03 13:55 UTC）
+
+### 根因与修复范围
+
+完整链路核对发现：
+
+1. 原 `New-TxSource` / `Get-TxTask` 分别枚举固定launcher与R33/R34 pointer，
+   `Get-TxProgress` 固定实验名和100/93端点，阶段逻辑缺少epoch1/epoch2/export。
+2. `collector.ps1 -PublicOnly` 截断为8字段；即使本地识别，身份/loss/AMP也无法上传。
+3. 用户提供的原Worker `/summary` 另有7个数值字段白名单；只检查received_at，
+   stale时仍带回旧GPU、进度和ETA。原R38 epoch记录已有全部累计计数。
+4. 旧ETA强制等3轮，且loss只用单字段覆盖，无法区分当前运行均值和最近完整轮均值。
+
+修订 `mmd.ps1` 使用一层运行根、current pointer、request、真实launcher/子进程和
+计划任务action匹配，阶段由stdout/stderr与退出记录判定。训练bounds来自已有provenance/
+restore；后续缺少bounds的生产者可用request.monitor最小可选声明。
+R38未新增监控元数据、未修改请求或训练代码。只有旧无attempt的串行控制器保留
+显式兼容处理；正常任务发现及进度不依赖固定R编号。
+
+`collector.ps1`扩展安全字段，缺失值null，明确host GPU scope；`monitor.ps1`沿用原调度/
+DPAPI/HTTP/锁/限频。新增 `worker.mjs` 是用户提供原Worker的增量修订，保持原KV及
+READ/WRITE认证边界。写入和读取均过滤字段；15分钟过期清空当前身份与遥测。
+
+### 部署入口确认
+
+- SSH只读检查 `C:\ProgramData`：发现 `TX-Monitor`客户端和`TX-Monitor-Xray`出口，
+  未发现Worker/Wrangler项目或部署入口。两者不等同于Cloudflare服务端。
+- 用户随后提供原Worker代码，并确认在现有Cloudflare控制台发布仓库
+  `tools/tx_monitor/worker.mjs`；实际公开URL响应确认新契约生效。未读取任何令牌内容。
+- Windows先在监控目录的 `staging-contract` 内隔离运行测试，通过后取得
+  `instance.lock`，备份到 `backup-before-contract`，原子替换3个客户端脚本。
+- 首次手动触发13:50:35返回`rate_limited`，正确保留限频；**13:55:19原SYSTEM计划周期
+  自动上传HTTP200**，正文1388字节。不调整调度、时间槽或令牌。
+- 使用FileSystemWatcher一次等待正常周期事件，无新增高频轮询。
+
+### 实际公开接口与数据口径
+
+公开地址：<https://tx-monitor.luchenrui007.workers.dev/summary>。
+同次样本47个静态字段逐项一致；3个动态字段（ETA分钟数、日志年龄、完整记录年龄）
+按GET时间推进。未认证GET `/status` 为401。原始验收文件保留本地忽略目录
+`runs/ops/tx-monitor-verification/`；Windows受限监控目录保存
+`acceptance-contract-deploy.json`、`acceptance-contract-cycle.json`。
+
+| 项 | 13:55:19 UTC采集样本 |
+|---|---|
+| 任务 / 实验 | MMD-R38-C3-X / r38-c3 |
+| attempt | attempt-20261203T130404552Z-332c15d5 |
+| 状态 / 阶段 | training / fit |
+| 最近完整 / 当前epoch | 4 / 5（总100） |
+| 日志iteration / 进度 | 501/700（公开一基）/ 4.716% |
+| 当前loss | 42.1418，current_epoch_running_mean |
+| 最近完整epoch loss | 40.950357528414045，completed_epoch_mean |
+| optimizer / AMP skip / EMA | 346 / 6 / 346，截至完整epoch4的累计值 |
+| 边界尝试 / 跳步比例 | 352 / 0.017045（约1.7045%） |
+| 整机GPU0 | 97%，6659/8151 MiB，60.19°C，47.46W |
+| 任务GPU归属 | unknown；不把整机用量归为任务独占 |
+| ETA | 901.7分钟，最近3轮平均567.788秒，仅训练 |
+| 预计训练完成UTC | 2026-12-04T04:57:00.7288444Z（北京时间12:57；动态估计） |
+| sampled_at | 2026-12-03T13:55:19.5803067Z |
+| received_at | 2026-12-03T13:55:23.680Z（延迟4.100秒） |
+| 采样时日志年龄 | 72秒；新鲜；完整轮次记录年龄489秒 |
+| 评价结果 | null，当前尚未export/score |
+
+最近完整轮次的loss/optimizer/AMP/EMA已与Windows实际 `train/epoch-004.json`
+逐值核验。跳步比例是6/352，既不是microbatch比例也不是当前epoch实时跳步。
+ETA采用完成轮次的测量耗时，不包含checkpoint写入、恢复、export及score时间，
+不承诺固定完成时刻。首轮/两轮估计已由真实资产回放与测试验证，不必等第三轮。
+
+### 阶段与训练连续性证据
+
+- 13:30:58只读实查：epoch1进程13:08:27→13:18:08，epoch2进程13:18:09→13:27:54，
+  两者exit0、CleanupOk=true；fit于13:27:56启动。未为验收触发切换。
+- `test_tx_monitor_replay.ps1`从该真实attempt复制有界日志尾部、请求、provenance及
+  epoch1/2 JSON至临时目录，按已发生阶段回放：epoch1为第1轮iteration700末日志、epoch2识别当前2/
+  完整1且ETA样本1、fit识别当前训练且完整2/ETA样本2。fixture的mtime是回放时间，
+  不是声称曾经在epoch1/2在线部署。
+- 13:30实查fit epoch3；部署后13:50到epoch5 iteration201；13:55到501，训练持续推进。
+- 部署前后均是同一launcher PID22432、创建时间13:04:04.722249 UTC；
+  `MMD-R38-C3-X`持续Running、没有最终退出文件。训练任务XML哈希未变，21项
+  provenance绑定源码哈希全部一致，配方与effective_config哈希未变。
+
+### 必要测试
+
+- Windows `test_tx_monitor_windows.ps1`：R34/R33既有状态约定、GPU解析、字段过滤、
+  有界尾读、隔离网络失败、持久限频、重复锁、日志轮换，全部通过。
+- Windows `test_tx_monitor_contract.ps1`：任意future launcher/run名、任务action身份、
+  epoch1→epoch2→fit、单轮ETA、loss拆分、累计AMP/无效计数、过期日志、旧epoch隔离、
+  export→score→completed/failed、旧终态、未知阶段、无归属Python、pointer/退出冲突、
+  计划任务证据缺失、多个未完成阶段、R33尾段/旧EMA/串行控制器、最小可选契约、
+  新request覆盖remembered旧任务，全部通过。
+- Windows真实资产阶段回放通过；尚未实际发生的export/score/final状态仅称夹具验证。
+- `node --test tests/test_tx_monitor_worker.mjs`：4项通过，覆盖认证/方法/大小上限/KV TTL、
+  白名单、旧KV过滤、延迟/过期样本、过期日志、固定时刻ETA与null。
+- `git diff --check`通过；未导入torch、加载检测器、启动CUDA或读取大型权重。
+
+本次仅交付监控修订；工作区预先存在的R38训练部署修改及R40/R41研究文件原样保留。
+
+### 下一正常周期与最终核验
+
+**14:00:19 UTC第二个正常周期仍为HTTP200 / uploaded（1388字节）**。公开接口已自然
+前进到第6轮iteration201/700、完整epoch5、进度5.287%；当前运行均值loss39.7178，
+完整epoch5 loss41.46263339928218；累计optimizer433、AMP skips7、EMA433、边界440，
+跳步比例0.015909。新增1次跳步来自完整第5轮记录，没有用第6轮iteration推断。
+本轮训练ETA902.6分钟，最近3轮均值571.761秒，预计UTC12月4日05:02:52
+（北京时间13:02:52）。公开GET时剩余分钟数按经过时间递减。
+
+14:00:01再次核验：同一launcher仍在，任务Running，任务XML及21项源码身份未变。
+最终部署脚本SHA与本地逐项一致（`acceptance-contract-hashes.json`）：
+
+| 文件 | SHA256 |
+|---|---|
+| `mmd.ps1` | `bf2835924b9e97f2dbd13bb3642f20f0fc5d165a64b8237b4bc19434f65429be` |
+| `collector.ps1` | `b2a5111be38764e42ca3e4011d3eefc894f7c77241296ce355fea95dd41b2473` |
+| `monitor.ps1` | `7b4e436d9895838eeb64f18c9846d01895833c1dbaa233c205073ead639a1199` |
+| `worker.mjs`（控制台发布源文件） | `0d2a011b484e8e6276a2712d05e24dea9b9ecd4dd73c7c51a915f87bc85a4a9a` |
+
+README、部署记录及Worker源文件副本同步到ProgramData客户端目录用于运维归档；
+这份Worker副本不在Windows执行，实际服务端仍是Cloudflare。未声称取得服务端部署
+制品SHA；以用户发布确认及实际公开响应验收。

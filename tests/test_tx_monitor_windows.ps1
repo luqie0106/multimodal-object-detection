@@ -14,14 +14,16 @@ function Assert($Condition, $Label) { if (!$Condition) { throw "FAIL: $Label" } 
 try {
     Save "$relative/request.json" ('{"attempt":"' + $attempt + '"}')
     Save 'runs/ops/r34-x-full/current_attempt.txt' $attempt
+    Save 'runs/ops/r34-x-full/train/provenance.json' '{"identity":{"recipe":{"epochs":100}}}'
     $launcher = @{ Name = 'pwsh.exe'; ProcessId = 100; ParentProcessId = 1;
-        CommandLine = '"pwsh.exe" "-NoProfile" "-NonInteractive" "-File" "C:\repo\run_mmd_r34_windows.ps1" "-Mode" "Run" "-Attempt" "' + $attempt + '"' }
+        CommandLine = '"pwsh.exe" "-NoProfile" "-NonInteractive" "-File" "' + $root + '/run_mmd_r34_windows.ps1" "-Mode" "Run" "-Attempt" "' + $attempt + '"' }
     $child = @{ Name = 'python.exe'; ProcessId = 101; ParentProcessId = 100; CommandLine = 'opaque base64 bootstrap' }
     $viewer = @{ Name = 'pwsh.exe'; ProcessId = 102; ParentProcessId = 1;
         CommandLine = 'pwsh.exe -Command "Get-Content C:/repo/run_mmd_r34_windows.ps1 -Mode Run"' }
     Assert ($null -eq (Get-TxLauncher $viewer)) 'log viewer is not launcher'
     Assert ((Get-TxLauncher $launcher) -eq 'run_mmd_r34_windows.ps1') 'quoted launcher parsing'
     Save "$relative/fit/stdout.log" "Epoch: [62]  [ 500/1000]  eta: 0:04:00  lr: 0.00001  loss: 25.0 (29.0)`n"
+    Save "$relative/fit/stderr.log" ''
     foreach ($e in 60..62) { Save "runs/ops/r34-x-full/train/epoch-$('{0:000}' -f $e).json" ('{"epoch":' + $e + ',"seconds":600,"train":{"loss":30}}') }
     # An unrelated historical error must not influence the active task.
     Save 'runs/ops/old/exit_code.txt' '80'
@@ -42,10 +44,16 @@ try {
     Assert ((Get-TxTask $root @($child) $null).fields.status -eq 'unknown') 'unattributed Python is unknown'
     $stageLauncher = $launcher.Clone()
     $stageLauncher.CommandLine = $stageLauncher.CommandLine.Replace('run_mmd_r34_windows.ps1', 'run_mmd_r34_stage_windows.ps1')
+    # Independent historical stage attempts have no current pointer. Avoid deliberately
+    # colliding an attempt ID in both containers (that is ambiguous and must be unknown).
+    Remove-Item "$root/$relative" -Recurse -Force
     foreach ($stage in @('collect', 'score', 'prepare')) {
         Save "runs/ops/r34-x-full/stages/$attempt/request.json" ('{"attempt":"' + $attempt + '","stage":"' + $stage + '"}')
+        Save "runs/ops/r34-x-full/stages/$attempt/$stage/stdout.log" ''
+        Save "runs/ops/r34-x-full/stages/$attempt/$stage/stderr.log" ''
         $expected = @{collect='inference';score='evaluating';prepare='running'}[$stage]
         Assert ((Get-TxTask $root @($stageLauncher, $child) $null).fields.status -eq $expected) "stage $stage"
+        Save "runs/ops/r34-x-full/stages/$attempt/$stage/exit_code.txt" '0'
     }
     $gpu = ConvertFrom-TxGpuCsv '91, 52.25, 7117, 8151, 42.88'
     Assert ($gpu.gpu_temp -eq 52.25 -and $gpu.vram_used_mb -eq 7117 -and $gpu.gpu_power_w -eq 42.88) 'nvidia-smi units and decimals'
@@ -54,7 +62,8 @@ try {
     $private = ConvertTo-TxPayload $fields
     $public = ConvertTo-TxPayload $fields -PublicOnly
     Assert ($private -notmatch 'DO_NOT_UPLOAD|C:/private') 'egress allowlist'
-    Assert ($public -notmatch 'attempt|experiment|loss|epoch|path|sampled_at') 'public-only upload'
+    Assert ($public -notmatch 'DO_NOT_UPLOAD|C:/private|CommandLine|request.json') 'public telemetry allowlist'
+    Assert (($public | ConvertFrom-Json).last_epoch_loss -eq 30) 'completed epoch loss separate from current mean'
     Assert ([Text.Encoding]::UTF8.GetByteCount($public) -le 8192) 'payload size'
     Save 'tail.log' ((('x' * 200) + "`n") * 1000 + "last line`n")
     $tail = Read-TxText "$root/tail.log" 1024 -Tail

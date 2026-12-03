@@ -2,13 +2,16 @@
 
 PowerShell 7 + Windows 计划任务，无第三方依赖。正式运行目录为
 `C:\ProgramData\TX-Monitor`；运行时完全不依赖源码仓库或 SSH 会话。
-本目录仅保存可复制部署的源码，三个 `.ps1` 文件可整体移至独立仓库。
+本目录保存可复制部署的源码。Windows 的三个 `.ps1` 与 Cloudflare 的 `worker.mjs`
+分别部署；`C:\ProgramData\TX-Monitor` 是采集客户端，不是 Worker 服务端。
 
 ## 组成与配置
 
 - `monitor.ps1`：HTTPS、计划任务、Windows DPAPI、频率限制和有界日志。
 - `collector.ps1`：通用 `nvidia-smi` 采样、有限文件读取、上传字段白名单。
-- `mmd.ps1`：可选 MMD R33/R34/串行执行器只读解析；不导入训练代码。
+- `mmd.ps1`：可选 MMD 运行契约只读解析；不导入训练代码。
+- `worker.mjs`：现有 Cloudflare Worker 的 `/status` 和 `/summary`，使用原有
+  `MONITOR_KV`、`READ_TOKEN`、`WRITE_TOKEN` 绑定，不增加服务、数据库或命令接口。
 
 正式配置文件 `C:\ProgramData\TX-Monitor\config.json`：
 
@@ -22,8 +25,8 @@ PowerShell 7 + Windows 计划任务，无第三方依赖。正式运行目录为
 
 管理员可直接编辑此文件，下次采样生效。GPU-only 模式使用
 `{"project_dir": "", "adapter": "none"}`。配置缺失、项目目录不存在或适配器读取失败时，
-任务状态为 `unknown`，GPU 采样和上传继续。原因仅记录本地。
-未来支持其他项目时，修改配置及对应日志解析分支即可；没有插件装载机制。
+任务状态为 `unknown`，GPU 采样和上传继续，上传白名单内的固定原因码。
+遵循下述 MMD 运行契约的后续实验无需改采集器；没有插件装载机制。
 
 `http_proxy` 是监控进程的显式 HTTP 代理，不修改系统代理；不配置时沿用原 HTTP 行为。
 天选已部署专用 Xray 出口，见下方说明。修改配置时保留其他字段和 DPAPI 凭据。
@@ -78,15 +81,36 @@ pwsh -NoProfile -File C:\ProgramData\TX-Monitor\monitor.ps1 -Mode Uninstall
 
 ## 数据与安全边界
 
-每次 HTTPS POST `/status` **只发送**以下可公开字段：
+每次 HTTPS POST `/status` 只发送 `collector.ps1` 中的遥测白名单。
+本地 `sample.json` 与上传采用同一字段集合；不能确认的值为 **null**。
+Worker 在写入及公开读取时再次做类型、范围与字段过滤。完整字段定义见
+[`worker.mjs`](worker.mjs)，主要约定：
 
-`status`, `gpu_util`, `gpu_temp`, `vram_used_mb`, `vram_total_mb`,
-`progress_percent`, `eta_minutes`, `exit_code`。
+| 字段 | 口径 |
+|---|---|
+| `task_name`, `experiment`, `attempt` | 计划任务 action 与活动 launcher/attempt 匹配；实验名来自运行根 basename |
+| `status`, `stage`, `reason`, `exit_code` | 活动进程、阶段日志、持久退出记录；unknown 不猜测 |
+| `completed_epochs`, `epoch`, `iteration`, `iterations_per_epoch` | 完整 JSON 的 epoch 与一基日志索引；不是采样瞬间的精确 batch |
+| `start_epoch`, `total_epochs`, `progress_percent`, `progress_basis` | 日程起点一基、终点；完整轮次加最近日志中的 iteration 比例 |
+| `loss`, `loss_basis` | 最近日志中**当前 epoch 的累计均值**，不是单 batch，也不是日志前面的滑动窗口值 |
+| `last_epoch_loss`, `last_epoch_loss_basis`, `last_epoch_seconds` | 最近完整 epoch 的均值、测量耗时，与当前 loss 分开 |
+| `optimizer_steps`, `amp_skips`, `ema_updates`, `boundary_attempts` | **截至 `counters_epoch` 的累计值**，不从 iteration 推算实时更新 |
+| `amp_skip_ratio`, `counters_basis` | 跳步 / 累积边界尝试数，0–1；旧框架无显式跳步计数则 null，不用 EMA 差值猜测 |
+| `gpu_util`, `gpu_temp`, `vram_used_mb`, `vram_total_mb`, `gpu_power_w` | 设备0整机 % / °C / MiB / W；`gpu_scope=host_device_0`，`gpu_task_attribution=unknown`，不冒称该任务独占用量 |
+| `eta_minutes`, `estimated_finish_at`, `eta_basis`, `eta_samples`, `eta_epoch_seconds`, `eta_stability` | 最近最多3个完整 epoch 的平均时间 × 剩余轮数；UTC训练预计结束时间 |
+| `scores_map50_95`, `scores_basis`, `native_ap` | 当前评分 attempt 的 mAP50–95，0–1；原生实时验证 AP（如有）单列，不混用 |
+| `sampled_at`, `received_at` | Windows 采集UTC / Worker服务器接收UTC；客户端不能覆盖后者 |
+| `progress_at`, `last_epoch_at` | 对应日志/完整记录最后写入UTC；另有 `*_age_seconds` |
+| `freshness`, `freshness_basis`, `sample_age_seconds`, `received_age_seconds` | Worker GET 时计算，不由客户端填入 |
 
-缺失值直接省略；显存是 nvidia-smi 的 MiB，进度为 0–100，ETA 为分钟。
-`received_at` 完全由 Worker 生成。每次 UTF-8 JSON 强制不超过 8192 字节。
-详细实验标识、Epoch、Iteration、Loss、功耗、评分只保存在本地 `sample.json`；
-没有向现有公开接口暴露私有字段的可能，也无需改变云端架构。
+采样或接收超过15分钟，公开状态为 `stale`，身份、GPU、loss、进度、ETA和计数
+全部置 null，仅保留时间/新鲜度诊断。采样新鲜但日志过期时，只保留明确标注的完整
+epoch 记录，实时 iteration/loss/ETA 为 null。旧客户端没有 sampled_at 时明确标为
+`receipt_time_only`。KV 仍保留24小时，每次 GET 的 KV 缓存最多60秒，响应 `no-store`。
+
+不上传原始日志、request、命令行、路径、网络信息、PID或凭据。每次 UTF-8 JSON
+强制不超过8192字节；服务端保持 `/status` GET/POST 分离 READ/WRITE_TOKEN 认证，
+`/summary` 仅允许 GET。
 
 GPU 查询指定设备 0、超时 10 秒，不加载 CUDA。HTTP 超时 20 秒，禁止自动重定向，
 仅发一次请求；不记录响应正文、异常正文、认证头或训练日志。
@@ -106,37 +130,70 @@ GPU 查询指定设备 0、超时 10 秒，不加载 CUDA。HTTP 超时 20 秒�
 
 ## MMD 状态依据
 
-1. 以实际 `-File ... -Mode Run` 执行器进程和后代 Python 为活动证据；
-   忽略 SSH 命令包装器、`Get-Content -Wait` 和 `-Mode Wait`。
-2. 匹配当前 attempt 的 `request.json` 与阶段记录；训练、导出、评分分别映射到
-   `training`、`inference`、`evaluating`。启动/切换阶段为 `running`。
-3. 只在当前任务的持久退出码存在且无活动子任务冲突时报告 `completed` / `failed`；
+1. 以项目路径内实际 `-File ... -Mode Run -Attempt ...` 执行器进程和后代 Python 为活动证据；
+    忽略 SSH 命令包装器、`Get-Content -Wait` 和 `-Mode Wait`。
+2. 有界枚举 `runs/ops/*` 的**一层目录**（最多256个），只探测进程指定的
+   `attempts/<attempt>/request.json` / `stages/<attempt>/request.json`，校验请求内 attempt
+   及 `current_attempt.txt`（如有）一致。任务名来自计划任务 action 的同路径/同 attempt
+   匹配，不由 R 编号推导。重复身份、多活动任务、无归属Python返回 unknown。
+3. 阶段只枚举该 attempt 的一层子目录（最多64个）；必须同时有 stdout.log/stderr.log，
+   且无 exit_code.txt 才算活动阶段。probe 输出目录不会被误认。多个未结束阶段为 unknown；
+   `current_stage.txt` 若存在必须不冲突。`epoch1`、`epoch2`、`fit`、`train`、`smoke`
+   映射 training；export/collect/inference 映射 inference；score/evaluate/live/检查阶段
+   映射 evaluating。smoke 不计入正式 epoch；阶段转换为 running。
+4. 只在所选任务的持久退出码存在且无活动执行器冲突时报告 `completed` / `failed`；
    证据缺失、冲突或无归属 Python 为 `unknown`。无任务为 `idle`；超过 24 小时的
    已结束记录不再作为当前完成/失败状态。
-4. 无活动进程时仅检查明确的 current pointer、串行任务记录和上次观察的阶段。
-   不递归扫描历史目录，不解析任意旧日志中的 traceback。
-5. R34 总共 100 Epoch；R33 是 94–100 的 7 Epoch 尾段，进度按尾段计算。
-   DEIM 日志的零基索引转换为一基 Epoch/Iteration。每次最多读取 32 KiB stdout 尾部
-   及 3 个小型 epoch JSON；日志超过 15 分钟不再提供实时 iteration 或 ETA。
-6. ETA 用最近三个完整 Epoch 的平均耗时估算，仅指训练结束，不包含后续导出/评分。
-   日志里的 `eta` 是当前 Epoch ETA，不能直接当总 ETA。时间不足则省略。
-7. 评分只从所选评估 attempt 或完成串行任务指定的 report 中取数值字段。
-   R34 训练阶段没有实时验证分数，不回填历史实验评分。
-8. 已核查 `live.json`：R33 中是一次性评估产物，R18 中是上游准入快照，均不当通用心跳。
+5. 无活动进程时仅检查一层运行根的 current pointer、上次观察的 stage attempt；按请求
+   时间选最近一项，不因旧任务刚写 exit 而覆盖新请求。Running/Queued计划任务却缺少
+   launcher 时先返回unknown。仅旧无attempt串行控制器保留隔离的兼容函数。
+6. 终点来自 `train/provenance.json` 的 `identity.recipe.epochs`；旧尾段来自
+   `train/restore-NNN.json` 的 epoch 和 identity.recipe.endpoint_epoch。如现有元数据不含
+   这些信息，可在新请求中添加最小声明（**不是每个任务都必需**）：
+
+   ```json
+   {"monitor":{"schema":"tx-monitor-v1","start_epoch":0,"total_epochs":100}}
+   ```
+
+   此处 start_epoch 是已完成的零基起点，公开 start_epoch 则为1。R38利用原有provenance，
+   不增加或改写其 request、训练资产。保留 R33 94–100 尾段和 R34 全100轮。
+7. 每轮最多读取32 KiB所选阶段stdout尾部、3个最多64 KiB epoch JSON、少量有界元数据。
+   `train/epoch-NNN.json` 必须与文件epoch一致；共享train目录的记录必须在本attempt请求
+   之后写入，或由本attempt新写的restore.json确认。旧任务数据不能填充新attempt。
+   不读checkpoint，不递归扫描日志，不导入torch。DEIM零基Epoch/Iteration转为一基。
+8. ETA **一个完整 epoch 即可估算**，不足3个标 `unstable_small_sample`；仅计训练，不含
+   后续导出/评分，也不补猜checkpoint持久化/启动开销。不同增强阶段吞吐变化会影响精度。
+   日志里的 `eta` 是当前epoch剩余时间，不能当总ETA。Worker按固定预计完成时间更新
+   剩余分钟数，不在每次GET时延后完成时间。
+9. 评分只从所选attempt的成功score阶段及其report取值，最多1 MiB/16个结果名；老式单目录
+   report须晚于本attempt请求。不回填历史最佳。无法读取或确认则null。
+10. 已核查 `live.json`：R33 中是一次性评估产物，R18 中是上游准入快照，均不当通用心跳。
    `stderr` 中的历史错误也不替代执行器退出码。
 
-未适配的 MMD 执行器只报告 `running`；具体框架字段无可靠依据时省略。
+项目内未遵循attempt契约的未知执行器返回unknown；未定义阶段保持running，具体训练
+字段无可靠依据时null。现有DEIM日志和epoch契约之外的任意框架不做推断。
 
 ## 安全验收
 
 ```powershell
 pwsh -NoProfile -NonInteractive -File C:\Users\96451\projects\mmd\tests\test_tx_monitor_windows.ps1
+pwsh -NoProfile -NonInteractive -File C:\Users\96451\projects\mmd\tests\test_tx_monitor_contract.ps1
+node --test tests/test_tx_monitor_worker.mjs
 Invoke-RestMethod https://tx-monitor.luchenrui007.workers.dev/summary
 ```
 
 测试使用临时目录、合成凭据和关闭的本机端口验证失败/限频/锁/日志轮换，
 不读取正式凭据、不写 Cloudflare、不操作训练任务。
 上线记录见 `docs/TX_MONITOR_DEPLOYMENT.md`。
+
+真实运行资产可用 `tests/test_tx_monitor_replay.ps1 -Repo <repo> -Experiment <run-name>
+-Attempt <attempt>` 只读复制到临时夹具回放epoch1/epoch2/fit；夹具mtime为回放时间，
+不将它冒称历史在线采样。未发生的阶段使用合成测试，不能为验收触发训练。
+
+更新客户端：先将三个脚本暂存到监控目录，跑隔离测试；取得原 `instance.lock` 后备份、
+原子替换脚本，释放锁。短任务下次自然周期加载新代码，无需重启训练或改计划任务。
+手动Start仍受295秒/5分钟时间槽限制。Worker在现有Cloudflare编辑器部署 `worker.mjs`
+全文并保留原绑定；最后必须访问上述实际公开URL核验。
 
 ## 专用网络出口
 

@@ -148,8 +148,13 @@ try {
             if($req.baseline_spec){$argv+=@('--baseline-spec',$req.baseline_spec)}
         }
         $hours=if($stage -eq 'fit'){52}elseif($stage -eq 'smoke'){2}else{3}
+        $telemetry={param($process)
+            $row=@{utc=[datetime]::UtcNow.ToString('o');pid=$process.Id;working_set_bytes=$process.WorkingSet64;
+                gpu=@(Invoke-R5ANvidiaQuery '--query-gpu=memory.used,memory.total,utilization.gpu,temperature.gpu,power.draw,clocks.gr')}
+            Add-Content -LiteralPath "$sd/telemetry.jsonl" -Value (ConvertTo-Json $row -Compress)
+        }
         $r=Invoke-R5AChildProcess -PythonPath $py -PythonArgs $argv -WorkingDirectory $PSScriptRoot `
-            -StdoutPath "$sd/stdout.log" -StderrPath "$sd/stderr.log" -DeadlineUtc ([DateTimeOffset]::UtcNow.AddHours($hours).ToUnixTimeSeconds()) -PollSeconds 10
+            -StdoutPath "$sd/stdout.log" -StderrPath "$sd/stderr.log" -DeadlineUtc ([DateTimeOffset]::UtcNow.AddHours($hours).ToUnixTimeSeconds()) -PollSeconds 10 -OnPoll $telemetry
         Record "$sd/process.json" $r
         $rc=if(!$r.CleanupOk -or $r.ActiveProcessesAfterCleanup -ne 0){81}elseif($r.TimedOut){75}else{[int]$r.Code}
         Record "$sd/exit_code.txt" $rc

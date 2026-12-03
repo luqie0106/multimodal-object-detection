@@ -120,8 +120,7 @@ try {
     $config = Read-TxJson "$homeDir/config.json"
     $sample = Get-TxSample $config (Read-TxJson "$homeDir/source.json")
     [IO.File]::WriteAllText("$homeDir/sample.json", (ConvertTo-TxPayload $sample.fields))
-    # Only the eight documented public fields leave Windows. Richer diagnostics stay local;
-    # this guarantees no disclosure even without access to the deployed Worker source.
+    # Only the documented telemetry allowlist leaves Windows; no raw requests or logs.
     $json = ConvertTo-TxPayload $sample.fields -PublicOnly
     if ($sample.source) { Write-Record "$homeDir/source.json" $sample.source }
     $cycle = @{ at = [datetime]::UtcNow.ToString('o'); status = $sample.fields.status; bytes = [Text.Encoding]::UTF8.GetByteCount($json) }
