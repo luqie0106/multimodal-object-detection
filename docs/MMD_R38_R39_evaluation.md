@@ -8,6 +8,8 @@
 
 同目录`report.json`包含：`split=H600`、`training_images=1400`、`h600_training_overlap=false`、`checkpoint_epoch=100`、`classes`、`images=600`、`image_stems`、`candidate_sha256`、`checkpoint_sha256`及完整`identity`、`inference`。导出端负责读取/核验模型与EMA权重，接收端核验报告和候选字节，**无需原checkpoint路径存在**。
 
+还需导出端写入`candidate_contract`：版本`mmd-native-rgb1024-v1`、模型`R38-DEIMv2-X`或`R39-DEIM-D-FINE-X`、weights=`Final100-EMA`、color=`RGB`、input_size=`[1024,1024]`、precision=`FP32`、topk=`300`、nms=`false`、coordinates=`clipped-original-normalized-cxcywh`；normalization分别为`ImageNet`及`unit-range`。评分端严格核对此最小原生合同，不接受仅有任意非空身份描述的其他导出。
+
 评分不改写真实预测以消除跨设备差异。近并列顺序交换和合理浮点差异保留；模型、输入、类序、坐标及原生流程才是边界契约。基准逐行重放一致图数只作诊断，不作为不同GPU候选逐行相等的门槛。
 
 ## 使用方式
@@ -17,6 +19,10 @@
 ```bash
 # 完整融合资产持有机在正式训练前核对资产字节，不计算AP
 python r38_r39_evaluate.py --check --output runs/evaluation/r38-r39-assets
+
+# 服务器只做单模时，预检查与评分使用相同标签/尺寸输入覆盖
+python r38_r39_evaluate.py --check --single-only --output runs/r39/score-assets \
+  --labels-dir /data/Train2000/labels --dimensions-from-coco /data/mmd-coco/val.json
 
 # 模型所在服务器：训练后立即单模统一评分，使用原始YOLO标签而非被裁剪过的COCO框
 python r38_r39_evaluate.py --candidates runs/r39/endpoint \
@@ -50,7 +56,7 @@ Train1400的H600仍具图像留出价值，但有历史选择及共享场景偏�
 
 ## 本地准入
 
-`tests/test_r38_r39_evaluate.py`使用已有Mac fusion环境执行，5项通过：从原件AST取出的32维特征逐值相等、无checkpoint跨机候选验证及近并列原序保留、坏SHA/Test/Train2000/非Final拒绝、尺度与新增覆盖留存、原19流权重/五折、可移植融合API（合成预测器fixture）。没有拟合真实头、读取Test1000或新增模型推理。
+`tests/test_r38_r39_evaluate.py`使用已有Mac fusion环境执行，最终6项通过：从原件AST取出的32维特征逐值相等、无checkpoint跨机候选验证及近并列原序保留、坏SHA/Test/Train2000/非Final/错误色序拒绝、尺度与新增覆盖留存、原19流权重/五折、可移植融合与生产API（合成预测器fixture）、单模预检查使用原标签及COCO尺寸覆盖。没有拟合真实头、读取Test1000或新增模型推理。
 
 已只读拉回本地缺少的V16候选及五折头，完整评分资产哈希预检查通过；随后仅用历史固定8图检查移植后的真实19流融合，**8/8图、800框与原V16逐值相等**，8.91秒、峰值RSS约551MiB。原件：[v16_eight_cpu.json](evidence/r38_r39/v16_eight_cpu.json)。没有重算600图AP、拟合头或追加科研矩阵；这项逐值检查验证代码迁移，不施加于不同GPU的新模型导出。WBF保留旧退化框告警并按既有实现处理，没有改写历史候选。
 

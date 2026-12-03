@@ -18,6 +18,10 @@ import r15_score as P
 from e05_competition_eval import Box, CLASSES, read_labels, score_competition, validation_images
 
 DEFAULT_SPEC = Path(__file__).with_name('mmd_r38_r39_v16.json')
+NATIVE_CONTRACT = {'version': 'mmd-native-rgb1024-v1', 'weights': 'Final100-EMA',
+                   'color': 'RGB', 'input_size': [1024, 1024], 'precision': 'FP32',
+                   'topk': 300, 'nms': False, 'coordinates': 'clipped-original-normalized-cxcywh'}
+MODELS = {'R38-DEIMv2-X': 'ImageNet', 'R39-DEIM-D-FINE-X': 'unit-range'}
 
 
 def checked(root, record):
@@ -64,6 +68,11 @@ def export(folder, stems):
             raise ValueError(f'Missing export identity: {key}')
     if not report.get('identity') or not report.get('inference'):
         raise ValueError('Missing model/preprocessing provenance')
+    contract = report.get('candidate_contract', {})
+    model = contract.get('model')
+    if (model not in MODELS or contract != {**NATIVE_CONTRACT, 'model': model,
+                                           'normalization': MODELS.get(model)}):
+        raise ValueError('Not the agreed R38/R39 RGB1024 FP32 native Final100 EMA export contract')
     path = folder / 'candidates.json.gz'
     if P.sha(path) != report['candidate_sha256']:
         raise ValueError('Candidate SHA256 differs from exporter receipt')
@@ -190,9 +199,30 @@ def baseline_streams(spec):
     return records + spec['streams']
 
 
-def check_assets(root, spec, single_only=False):
+def truth_inputs(root, spec, stems, labels_dir=None, dimensions=None, dimensions_from_coco=None):
+    if labels_dir:
+        truth = {s: read_labels(labels_dir / (s + '.txt'))[0] for s in stems}
+    else:
+        truth = asset_bank(root, spec['truth'], stems)
+    if sum(map(len, truth.values())) != 4028:
+        raise ValueError('Expected original H600 4028 GT')
+    if dimensions_from_coco:
+        dims = {Path(im['file_name']).stem: [im['width'], im['height']]
+                for im in P.read(dimensions_from_coco)['images']}
+    else:
+        dims = P.read(dimensions or checked(root, spec['dimensions']))
+    if not set(stems) <= set(dims) or any(len(dims[s]) != 2 or min(dims[s]) <= 0 for s in stems):
+        raise ValueError('Image dimensions do not cover H600')
+    return truth, dims
+
+
+def check_assets(root, spec, single_only=False, labels_dir=None, dimensions=None, dimensions_from_coco=None):
     """Check existing bytes before a long training job, without rescoring H600."""
-    records = [spec['manifest'], spec['truth'], spec['dimensions']]
+    records = [spec['manifest']]
+    if not labels_dir:
+        records.append(spec['truth'])
+    if not dimensions and not dimensions_from_coco:
+        records.append(spec['dimensions'])
     if not single_only:
         records += [spec['folds'], *spec['heads'], *baseline_streams(spec)]
         if spec.get('reference'):
@@ -205,6 +235,13 @@ def check_assets(root, spec, single_only=False):
             continue
         checked(root, record)
         seen[record['path']] = record['sha256']
+    stems = [p.stem for p in validation_images(checked(root, spec['manifest']), Path('.'))]
+    truth_inputs(root, spec, stems, labels_dir, dimensions, dimensions_from_coco)
+    if labels_dir:
+        seen.update({str(labels_dir / (s + '.txt')): P.sha(labels_dir / (s + '.txt')) for s in stems})
+    for path in (dimensions, dimensions_from_coco):
+        if path:
+            seen[str(path)] = P.sha(path)
     return {'passed': True, 'baseline': spec['name'], 'verified': seen,
             'scope': 'asset bytes only; no new predictions or AP'}
 
@@ -234,23 +271,13 @@ def main():
     spec = P.read(args.baseline_spec)
     root = args.asset_root.resolve()
     if args.check:
-        result = check_assets(root, spec, args.single_only)
+        result = check_assets(root, spec, args.single_only, args.labels_dir, args.dimensions, args.dimensions_from_coco)
         args.output.mkdir(parents=True, exist_ok=False)
         P.write(args.output / 'report.json', result)
         print(args.output / 'report.json')
         return
     stems = [p.stem for p in validation_images(checked(root, spec['manifest']), Path('.'))]
-    if args.labels_dir:
-        truth = {s: read_labels(args.labels_dir / (s + '.txt'))[0] for s in stems}
-    else:
-        truth = asset_bank(root, spec['truth'], stems)
-    if sum(map(len, truth.values())) != 4028:
-        raise ValueError('Expected original H600 4028 GT')
-    if args.dimensions_from_coco:
-        dims = {Path(im['file_name']).stem: [im['width'], im['height']]
-                for im in P.read(args.dimensions_from_coco)['images']}
-    else:
-        dims = P.read(args.dimensions or checked(root, spec['dimensions']))
+    truth, dims = truth_inputs(root, spec, stems, args.labels_dir, args.dimensions, args.dimensions_from_coco)
     report, bank, validation = export(args.candidates, stems)
     args.output.mkdir(parents=True, exist_ok=False)
     with threadpool_limits(limits=2):
