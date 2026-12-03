@@ -128,6 +128,9 @@ def fusion(root, spec, stems, candidate, replace_x=False):
     from postproc_eval import fuse
     from r38_r39_credit import credited
 
+    if version('scikit-learn') != '1.7.2':
+        raise RuntimeError('Original RealCredit heads require scikit-learn 1.7.2; use a separate scoring environment')
+
     records = baseline_streams(spec)
     names = [r['name'] for r in records]
     weights = [r['weight'] for r in records]
