@@ -461,7 +461,7 @@ def collect(a):
         'identity': state['identity'], 'export_identity': export_identity, 'loaded_ema_sha256': fingerprint.hexdigest(),
         'dimensions': dimensions, 'records': records, 'elapsed_seconds': perf_counter()-start,
         'candidate_contract': {'version': 'mmd-native-rgb1024-v1', 'model': 'R39-DEIM-D-FINE-X',
-            'weights': 'Final100-EMA', 'color': 'RGB', 'input_size': [1024, 1024], 'precision': 'FP32',
+            'weights': 'Preview2-EMA' if a.preview else 'Final100-EMA', 'color': 'RGB', 'input_size': [1024, 1024], 'precision': 'FP32',
             'topk': 300, 'nms': False, 'coordinates': 'clipped-original-normalized-cxcywh', 'normalization': 'unit-range'},
         'annotation_sha256': digest(a.output / 'annotations.json') if a.split == 'H600' else None,
         'inference': {'precision': 'FP32', 'loader': 'RGB[0,1]; square1024 bilinear PIL; no normalize',

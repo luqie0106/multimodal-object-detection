@@ -1,5 +1,15 @@
 """C4 lifecycle: reuse R11 accumulation, explicit CUDA FP16 API, native FP32 state."""
-from r11_deim_runtime import assert_fp32, capture_rng, cpu_state, restore_rng, tracked_schedule
+from r11_deim_runtime import assert_fp32, cpu_state, restore_rng, tracked_schedule
+
+
+def capture_rng():
+    """Never initialize CUDA merely to snapshot a CPU check's RNG."""
+    import random
+    import numpy as np
+    import torch
+    return {'python': random.getstate(), 'numpy': np.random.get_state(),
+            'torch': torch.get_rng_state(),
+            'cuda': torch.cuda.get_rng_state_all() if torch.cuda.is_initialized() else []}
 
 
 def schedule_class(base):

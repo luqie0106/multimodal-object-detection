@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-03",
+  "interpreter": "/Users/hualaiwu/.conda/envs/fusion/bin/python",
+  "torch": "2.1.2",
+  "torchvision": "0.16.2",
+  "source_sha256": {
+    "r39_c4.py": "281c6e49ae7f0af9a3d6f35254f1cd6c6cc96c06e5ed972c9a341b9a2001ab7f",
+    "r39_runtime.py": "6afbe76617e87039fc013fa95169b37f00be226e8f07a128f48dc5ef859339b7",
+    "tests/r39_epoch_cpu.py": "7b48e4b3eb310af75960ef9239360caea479ae5c09f5136a983199072f1f611b",
+    "tests/r39_mixup_cpu.py": "4129d5b0ab5881ad54e0421c9adddb496b4a0bd73f6d99a209c09151e94edc15"
+  },
+  "checks": {
+    "test_r39_contracts": {"passed": 3, "failed": 0},
+    "test_r38_r39_evaluate": {"passed": 6, "failed": 0},
+    "r39_epoch_cpu": {"exit_code": 0, "boundaries": 88, "tail_images": 8, "first_actual_update_lr": 1.8140589569160998e-9, "zero_warmup_first_lr": 0.000125, "restore_passed": true, "overflow_fixture_attempts": 2, "overflow_fixture_optimizer_steps": 1, "overflow_fixture_ema_updates": 1},
+    "r39_mixup_cpu": {"exit_code": 0, "b1_mixup_probability": 0.0, "b1_labels": [[0]], "b2_mixup_probability": 0.5, "b2_labels": [[0, 1], [1, 0]], "mosaic_retained": true},
+    "official_ema": {"decay": 0.9999, "warmups": 1000, "first_update_weight_from_zero": 0.999000608921051, "expected": 0.9990005997833917},
+    "git_diff_check": "passed"
+  },
+  "windows_loader_attempt": "C:/Users/96451/projects/mmd/runs/ops/r39-cpu-20261203-03",
+  "windows_task_cleanup": "All three R39 CPU task registrations completed and unregistered; artifacts retained; other tasks untouched",
+  "limitations": [
+    "CPU scaler fixture is not real CUDA AMP acceptance.",
+    "Final RNG capture skips CUDA RNG collection if CUDA is uninitialized; epoch CPU check ran after this correction.",
+    "Full model CPU evidence predates the final EMA warmup override; exact official EMA override tested separately.",
+    "Windows loader exercised four real batches but happened to observe no Mosaic; real dense augmentation coverage remains GPU admission work.",
+    "No GPU launch, training, Test1000 research, or current Linux acceptance."
+  ]
+}

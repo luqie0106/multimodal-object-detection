@@ -28,8 +28,8 @@
     "Final source hashes are delivery identity, not a claim that every final byte was exercised by older tests.",
     "Model evidence predates EMA warmup override. Final focused collator/official EMA check passed without rerunning the model.",
     "epoch_cpu.json has no source-at-execution hashes; preserve as historical reported evidence.",
-    "windows_loader_cpu.json passes and its five source hashes match final files. It has no paired successful final monitor/exit receipt in retained artifacts; do not assign windows_initial_monitor.json or failed windows02 monitor to it.",
-    "Windows02 failure was missing output directory; final helper creates it before configuration. No Windows rerun during closeout.",
+    "windows_loader_cpu.json is paired with subsequently retrieved windows03_monitor.json (exit0); source hashes are at that execution. Later RNG/preview corrections are bound by final_checks.json.",
+    "Windows02 failure was missing output directory; helper fixed it before successful Windows03 loader acceptance. All R39 CPU tasks completed/unregistered; artifacts retained.",
     "No GPU admission/training/inference or Linux acceptance."
   ]
 }
