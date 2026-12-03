@@ -165,6 +165,7 @@ def bounded_prepare(p, spec, loader_only=False):
             model='not constructed', loader=records, threads=1, workers=0,
             local_state_evidence='docs/evidence/r38/local_cpu.json',
             local_state_evidence_sha256=T.digest(T.ROOT/'docs/evidence/r38/local_cpu.json'),
+            amp_correction_evidence_sha256=T.digest(T.ROOT/'docs/evidence/r38/final_fix_cpu.json'),
             inherited_model_evidence='docs/MMD_R28_implementation_report.md', gpu_smoke='not_run'))
         return
     from engine.optim import ModelEMA

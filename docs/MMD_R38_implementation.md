@@ -1,6 +1,6 @@
 # R38 C3-X engineering and CPU admission
 
-2026-12-03. **R38 is an independent, fixed Final100 training/export/evaluation implementation. Local CPU component admission passed10/10 in26.05s; real Windows loader admission is a separate bounded command and is not yet claimed passed. No GPU work or task registration has occurred.** [Local receipt](evidence/r38/local_cpu.json).
+2026-12-03. **R38 is an independent, fixed Final100 training/export/evaluation implementation. Local CPU component admission passed10/10 in26.05s; the two final AMP-overflow/EMA-resume and distinct-partner MixUp regressions also passed. Real Windows loader admission is a separate bounded command and is not yet claimed passed. No GPU work or task registration has occurred.** [Local receipt](evidence/r38/local_cpu.json), [final regressions](evidence/r38/final_fix_cpu.json).
 
 ## Frozen experiment
 
@@ -33,6 +33,8 @@ Reuse: `r28_deimv2`, `r15_deimv2`, `r11_deim_runtime`, `r12_deim_transforms`, R3
 Each completed epoch atomically publishes `runs/ops/r38-c3/train/last.pth`, retaining live FP32 model, FP32 EMA and update count, FP32 AdamW moments/native step type, full tracked FlatCosine scheduler, native warmup scheduler, GradScaler, Python/NumPy/torch CPU/CUDA RNG, source/recipe/data identity and telemetry. Restore checks epoch, LRs, scheduler, EMA, scaler and optimizer clocks, plus DINO masks. Fresh spawned workers inherit each restored epoch's RNG; slot schedule derives solely from seed+epoch. No half-state conversion or automatic batch/input changes.
 
 Initial GPU launch first runs three disposable dense128-source pressure phases at epoch indices4/50/92, exercising native augmentation and crop slots with eight accumulated boundaries each. It then fits full epoch1, exits the worker, restores full epoch2 in a new worker, and proceeds to100. These first2 epochs count toward the100, and their full-epoch timings are retained. Smoke allocated/reserved/free memory is recorded without an automatic free-memory threshold or b1 fallback.
+
+**Required future GPU admission checklist (not executed now):** one physical b2 batch containing two real empty crop windows, and one real dense crop batch; native matcher/FGL/full backward with finite losses and unscaled gradients; actual DN query count and peak VRAM recorded. Keep every valid intersecting GT and all empty windows. This checklist is for the next explicitly authorized GPU stage, not a claim of CPU validation of CUDA behavior.
 
 `Stop` requests a committed-epoch pause (exit75); `Start -Resume` retains all previous successful smoke/fit/export outputs and resumes the last complete epoch. Score outputs are attempt-specific. Export validates/reuses an existing complete endpoint. Failed partial export directories remain as evidence. If failure occurred before the first complete epoch, preserve the failed `train` directory under a timestamped sibling before an explicit fresh Start; never silently discard it. Non-OOM errors and OOM both stop for user resource decisions. No automatic retries or model changes.
 

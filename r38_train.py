@@ -358,6 +358,9 @@ def main():
     if a.mode in ('prepare', 'prepare-bounded', 'prepare-loader'):
         require(not a.attempt and not a.resume and not a.stop_after, 'prepare is independent of GPU attempts')
         os.environ['CUDA_VISIBLE_DEVICES'] = '-1'
+        if a.mode in ('prepare-bounded', 'prepare-loader'):
+            for name in ('OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS','NUMEXPR_NUM_THREADS'):
+                os.environ[name] = '1'
         if a.mode in ('prepare-bounded', 'prepare-loader') and os.name == 'nt':
             import ctypes
             kernel = ctypes.WinDLL('kernel32', use_last_error=True)
