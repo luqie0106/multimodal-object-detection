@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-03",
+  "passed": true,
+  "exit_code": 0,
+  "tests": 2,
+  "command": "tests/test_r38_admission.py Admission.test_native_mixup_has_distinct_partner_and_no_singleton Admission.test_r38_amp_overflow_skips_ema_and_restores_counters -v",
+  "python": "/Users/hualaiwu/.conda/envs/py311/bin/python",
+  "cuda_initialized": false,
+  "scope": "Existing two focused final-fix tests only; tiny model and synthetic RGB. Real CPU GradScaler overflow injection; counters and exact state/RNG resume. No full model or real-data rerun.",
+  "sources": {
+    "r38_runtime.py": "2e04215da4aea62dcfaa8db04a04ba4ed1183def222168a022780a47ce47b9cf",
+    "r38_data.py": "079512deb5b9c56eda252d6164a6b9fddea119776c85af89c4d2c32236bd6ccd",
+    "r38_cpu.py": "30a814bf22d34a47357e12ff0d78ed6235d466f426c5fb84538dfebc3e92aea6",
+    "r38_train.py": "c05969dd66f92b3ad701016bf861b4a7da49771edf9dfa7a5add17577155d894",
+    "r38_export.py": "f35fd4b7d9c0cf00964b41e48a4ce5ce1a3acdb820c08e60338f2a991f33fa0b",
+    "mmd_r38_c3.json": "81bdb734e27b0d1fc7f06f5845496be9d439abb1c3959dbc298299355abac520",
+    "run_mmd_r38_windows.ps1": "ed34533c26c012bab2604f3ce71f58c1e98ca56ff840c572b790349b084204a9",
+    "r38_manual_task.xml": "4905f1ed6e079786ad8d824d0a7a2c68a3ce2a8df4ebab0503e51dd232e58564",
+    "r38_local_admission.py": "7159ba967cdd7ad289616cdf3d2f15f7123cf7784acc6d26f6934f7f31bdb701",
+    "tests/test_r38_admission.py": "77d4dbb1149c59110c598f87e3c43ea4cba705a5764c8327732f72290ccf3ffa"
+  },
+  "logs": {
+    "stdout.log": "aaf0aaca9c3fb024e8fddd10a4d07b84d779521e163bc345ee9518d6c158e6f5",
+    "stderr.log": "a5b6b6ebfc79409bb4031e7407a999e9ba82959a8d4191d61eb5447351961010",
+    "exit_code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "limitations": [
+    "Historical local_cpu.json remains original 10-test receipt; it predates these fixes.",
+    "Windows real-data loader receipt not present; pending coordinated target-side acceptance.",
+    "No CUDA, full-X, VRAM, throughput or task registration."
+  ]
+}

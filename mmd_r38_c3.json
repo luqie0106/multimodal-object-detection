@@ -1,0 +1,20 @@
+{
+  "schema": "mmd-r38-c3-v1",
+  "parent_recipe": "mmd_r28_deimv2_x.json",
+  "parent_recipe_sha256": "62e5895001626f01ed8453d6d8dd3962f444056635b76b853aaef106d3db015b",
+  "selection": "fixed Final100 EMA",
+  "crop_fraction": 0.25,
+  "crop_scale": 0.625,
+  "crop_min_side_pixels": 1,
+  "slot_policy": "every fourth b2 minibatch; phase rotates by epoch; shuffled images once per epoch",
+  "corner_policy": "balanced four-corner cycle, offset by epoch; no GT-dependent choice",
+  "crop_transforms": ["Resize", "ConvertPILImage", "Normalize", "ConvertBoxes"],
+  "slot": {"baseline": "V16", "mode": "add", "weight": 4, "readout": "full-image RGB1024"},
+  "training_images": 1400,
+  "checkpoint_epoch": 100,
+  "batch_size": 2,
+  "accumulate": 8,
+  "wall_seconds": 180000,
+  "smoke_epochs": [4, 50, 92],
+  "smoke_batches_per_phase": 64
+}
