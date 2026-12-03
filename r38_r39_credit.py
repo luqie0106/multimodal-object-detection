@@ -59,3 +59,16 @@ def credited(fused, r6, r7, head):
         raise ValueError('Nonfinite RealCredit prediction')
     return submit([Box(b.category, b.xywh, float(np.sqrt(b.confidence * np.clip(u, .001, 1))))
                    for b, u in zip(rows, utility)], 0)
+
+
+def add_parent(per, weights, r6, r7, native, head):
+    """Frozen production image interface: existing post-NMS streams + raw new parent.
+
+    Caller selects the approved production baseline and full deployment head;
+    H600 evaluation uses the original image's OOF head instead. Native rows
+    pass through class-NMS70 once. No image reads, labels, fitting or sorting
+    of the input cache occur here.
+    """
+    from postproc_eval import fuse
+    from r9_cpu.d2_rt_duplicates_lib import nms
+    return credited(fuse([*per, nms(native, .7)], .75, [*weights, 4]), r6, r7, head)

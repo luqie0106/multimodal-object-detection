@@ -31,6 +31,8 @@ python r38_r39_evaluate.py --candidates runs/incoming/r39/endpoint \
 
 `mmd_r38_r39_v16.json`给出完整资产路径及SHA；前15流复用哈希固定的R14索引，后四流是FullLocal-A、R6、R7、XFinal。原19路总权重20.5，新增后24.5。类内NMS .70、新源只一次；WBF .75 avg、R6/R7原证人、原五折RealCredit头、cutoff、pretop200和top100均保持。`r38_r39_credit.py`仅移出原研究脚本内的数值表达式以去掉Windows导入限制；原R31/R32源码保持原样。
 
+生产融合调用接口：`r38_r39_credit.add_parent(per, weights, r6, r7, native, head)`。`per/weights`为已获准生产基准的完整有序post-NMS流，`r6/r7`为已NMS证人，`native`为新源原生未NMS候选；返回最终100框。生产传原全H600部署头，H600评价传对应原折外头，二者不得混用。本次只交付接口，Test1000冻结接入与提交仍需后续授权。
+
 若届时用户明确批准新的生产基准，另存一份`--baseline-spec`，绑定其候选、权重、头、fold及SHA，`training_overlap`如实标为true；不修改旧V16定义。当前接口支持相同RealCredit生产结构的成员更新；生产结构若改变，应按批准方案适配，而非把任意系统冒称V16。R38、R39使用同一份明确基准配置。带R34的H600比较只作比赛探索/训练内诊断，不作独立泛化结论、融合权重搜索或checkpoint选择。
 
 ## 输出与解释
