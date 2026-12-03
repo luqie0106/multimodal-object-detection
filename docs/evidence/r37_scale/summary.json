@@ -1,0 +1,383 @@
+{
+  "status": "PASS",
+  "platform": "win32",
+  "torch": "2.7.1+cu128",
+  "threads": 2,
+  "interop_threads": 2,
+  "priority_class": 16384,
+  "cuda_initialized": false,
+  "train_images": 1400,
+  "train_gt": 10389,
+  "annotation_sha256": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+  "scales": {
+    "1024": {
+      "min_side_lt4": 0,
+      "min_side_lt8": 177,
+      "min_side_lt16": 1649,
+      "quantiles": [
+        6.93332992,
+        12.8,
+        36.2667008
+      ]
+    },
+    "1152": {
+      "min_side_lt4": 0,
+      "min_side_lt8": 117,
+      "min_side_lt16": 1342,
+      "quantiles": [
+        7.79999616,
+        14.4,
+        40.80003840000001
+      ]
+    },
+    "1280": {
+      "min_side_lt4": 0,
+      "min_side_lt8": 47,
+      "min_side_lt16": 1002,
+      "quantiles": [
+        8.6666624,
+        16.0,
+        45.33337600000001
+      ]
+    },
+    "1536": {
+      "min_side_lt4": 0,
+      "min_side_lt8": 26,
+      "min_side_lt16": 579,
+      "quantiles": [
+        10.399994880000001,
+        19.2,
+        54.40005120000001
+      ]
+    }
+  },
+  "real_crop_checks": [
+    {
+      "image_id": 2,
+      "window": [
+        0,
+        0,
+        400,
+        225
+      ],
+      "kept": 3
+    },
+    {
+      "image_id": 2,
+      "window": [
+        240,
+        0,
+        640,
+        225
+      ],
+      "kept": 5
+    },
+    {
+      "image_id": 2,
+      "window": [
+        0,
+        135,
+        400,
+        360
+      ],
+      "kept": 3
+    },
+    {
+      "image_id": 2,
+      "window": [
+        240,
+        135,
+        640,
+        360
+      ],
+      "kept": 5
+    },
+    {
+      "image_id": 6,
+      "window": [
+        0,
+        0,
+        400,
+        225
+      ],
+      "kept": 3
+    },
+    {
+      "image_id": 6,
+      "window": [
+        240,
+        0,
+        640,
+        225
+      ],
+      "kept": 4
+    },
+    {
+      "image_id": 6,
+      "window": [
+        0,
+        135,
+        400,
+        360
+      ],
+      "kept": 5
+    },
+    {
+      "image_id": 6,
+      "window": [
+        240,
+        135,
+        640,
+        360
+      ],
+      "kept": 6
+    },
+    {
+      "image_id": 8,
+      "window": [
+        0,
+        0,
+        400,
+        225
+      ],
+      "kept": 1
+    },
+    {
+      "image_id": 8,
+      "window": [
+        240,
+        0,
+        640,
+        225
+      ],
+      "kept": 2
+    },
+    {
+      "image_id": 8,
+      "window": [
+        0,
+        135,
+        400,
+        360
+      ],
+      "kept": 3
+    },
+    {
+      "image_id": 8,
+      "window": [
+        240,
+        135,
+        640,
+        360
+      ],
+      "kept": 6
+    },
+    {
+      "image_id": 9,
+      "window": [
+        0,
+        0,
+        400,
+        225
+      ],
+      "kept": 3
+    },
+    {
+      "image_id": 9,
+      "window": [
+        240,
+        0,
+        640,
+        225
+      ],
+      "kept": 4
+    },
+    {
+      "image_id": 9,
+      "window": [
+        0,
+        135,
+        400,
+        360
+      ],
+      "kept": 5
+    },
+    {
+      "image_id": 9,
+      "window": [
+        240,
+        135,
+        640,
+        360
+      ],
+      "kept": 7
+    },
+    {
+      "image_id": 1537,
+      "window": [
+        0,
+        0,
+        1200,
+        675
+      ],
+      "kept": 46
+    },
+    {
+      "image_id": 1537,
+      "window": [
+        720,
+        0,
+        1920,
+        675
+      ],
+      "kept": 38
+    },
+    {
+      "image_id": 1537,
+      "window": [
+        0,
+        405,
+        1200,
+        1080
+      ],
+      "kept": 46
+    },
+    {
+      "image_id": 1537,
+      "window": [
+        720,
+        405,
+        1920,
+        1080
+      ],
+      "kept": 38
+    },
+    {
+      "image_id": 1538,
+      "window": [
+        0,
+        0,
+        1200,
+        675
+      ],
+      "kept": 45
+    },
+    {
+      "image_id": 1538,
+      "window": [
+        720,
+        0,
+        1920,
+        675
+      ],
+      "kept": 24
+    },
+    {
+      "image_id": 1538,
+      "window": [
+        0,
+        405,
+        1200,
+        1080
+      ],
+      "kept": 18
+    },
+    {
+      "image_id": 1538,
+      "window": [
+        720,
+        405,
+        1920,
+        1080
+      ],
+      "kept": 13
+    },
+    {
+      "image_id": 1539,
+      "window": [
+        0,
+        0,
+        1200,
+        675
+      ],
+      "kept": 40
+    },
+    {
+      "image_id": 1539,
+      "window": [
+        720,
+        0,
+        1920,
+        675
+      ],
+      "kept": 34
+    },
+    {
+      "image_id": 1539,
+      "window": [
+        0,
+        405,
+        1200,
+        1080
+      ],
+      "kept": 2
+    },
+    {
+      "image_id": 1539,
+      "window": [
+        720,
+        405,
+        1920,
+        1080
+      ],
+      "kept": 2
+    },
+    {
+      "image_id": 1534,
+      "window": [
+        0,
+        0,
+        1200,
+        675
+      ],
+      "kept": 34
+    },
+    {
+      "image_id": 1534,
+      "window": [
+        720,
+        0,
+        1920,
+        675
+      ],
+      "kept": 32
+    },
+    {
+      "image_id": 1534,
+      "window": [
+        0,
+        405,
+        1200,
+        1080
+      ],
+      "kept": 3
+    },
+    {
+      "image_id": 1534,
+      "window": [
+        720,
+        405,
+        1920,
+        1080
+      ],
+      "kept": 21
+    }
+  ],
+  "empty_target_pass": true,
+  "seconds": 2.3028205999871716,
+  "source_sha256": {
+    "research\\r37_scale\\smoke.py": "9ca9835ff204a5db5a6661fb871ee0a4ef34f154b64cb790893ee21fe81817b4",
+    "research\\r37_scale\\crop.py": "0c0101e50feb551884039b767b4fa40c261218fdf10d7488224ef6de4810ec6d"
+  },
+  "limits": "Data contract only. No detector forward/backward, GPU memory/timing, AP or training pipeline admission."
+}
