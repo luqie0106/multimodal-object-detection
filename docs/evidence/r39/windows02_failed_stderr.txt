@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "C:\Users\96451\projects\mmd\runs\ops\r39-cpu-20261203-02\r39_windows_cpu.py", line 154, in <module>
+    main()
+  File "C:\Users\96451\projects\mmd\runs\ops\r39-cpu-20261203-02\r39_windows_cpu.py", line 83, in main
+    cfg = r39_c4.configuration(args, p, args.output)
+  File "C:\Users\96451\projects\mmd\runs\ops\r39-cpu-20261203-02\r39_c4.py", line 160, in configuration
+    write_json(folder / 'effective_config.yml', d)
+  File "C:\Users\96451\projects\mmd\r11_deim.py", line 29, in write_json
+    atomic_write(Path(path), (json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + '\n').encode())
+  File "C:\Users\96451\projects\mmd\train_bt.py", line 151, in atomic_write
+    fd, temporary = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=path.parent)
+  File "C:\Users\96451\.conda\envs\fusion\lib\tempfile.py", line 357, in mkstemp
+    return _mkstemp_inner(dir, prefix, suffix, flags, output_type)
+  File "C:\Users\96451\.conda\envs\fusion\lib\tempfile.py", line 256, in _mkstemp_inner
+    fd = _os.open(file, flags, 0o600)
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r39-cpu-20261203-02\\loader\\effective_config.yml.8cblui2b.tmp'

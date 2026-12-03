@@ -1,0 +1,59 @@
+{
+  "torch": "2.1.2",
+  "runs": [
+    {
+      "disabled_scaler_branch": false,
+      "weight": 0.35624998807907104,
+      "expected": 0.35624999999999996,
+      "ema_updates": 3,
+      "scheduler_calls": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metrics": {
+        "lr": 0.01,
+        "loss": 8.050781059265137,
+        "loss_mal": 8.050781059265137
+      }
+    },
+    {
+      "disabled_scaler_branch": true,
+      "weight": 0.35624998807907104,
+      "expected": 0.35624999999999996,
+      "ema_updates": 3,
+      "scheduler_calls": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "metrics": {
+        "lr": 0.01,
+        "loss": 8.050781059265137,
+        "loss_mal": 8.050781059265137
+      }
+    }
+  ],
+  "gpu_amp": "not tested; disabled real CUDA GradScaler on CPU",
+  "clock": {
+    "boundaries": 88,
+    "tail_images": 8,
+    "first_actual_update_lr": 1.8140589569160998e-09,
+    "tail_mean_gradient": 1.999190092086792,
+    "last_iter": 1399,
+    "zero_warmup_first_lr": 0.000125,
+    "fresh_optimizer_ema_scheduler_restore": true
+  },
+  "overflow_simulation": {
+    "attempted_boundaries": 2,
+    "actual_optimizer_steps": 1,
+    "ema_updates": 1,
+    "real_cuda_amp": "pending, scaler fixture only"
+  },
+  "cuda_initialized": false,
+  "passed": true
+}

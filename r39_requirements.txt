@@ -1,0 +1,14 @@
+# Apply only after inspecting the selected interpreter. Do not upgrade shared torch.
+# Historical server target: torch==2.1.2+cu121, torchvision==0.16.2+cu121.
+# CUDA wheels are intentionally not dependencies of this file.
+numpy>=1.24,<2
+Pillow>=9.4
+PyYAML>=6
+scipy>=1.10,<1.15
+faster-coco-eval>=1.6.5,<2
+tensorboard>=2.14,<3
+calflops==0.3.2
+# calflops imports Transformers utilities; C4 itself has no Transformers backbone.
+transformers==4.51.3
+# Optional asset acquisition only; unnecessary for already supplied hash-pinned files.
+gdown==5.2.0

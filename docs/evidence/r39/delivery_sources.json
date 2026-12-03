@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-03",
+  "sources": {
+    "r39_c4.py": "bbc7fb58fdd3a63bcd723cf6a117c17eecefc8751c18a54408a7238470bea168",
+    "r39_runtime.py": "9970132dde4d77e89ecb5abcb06a278bf3a4bed08cc192316e41fd2fbe0451a3",
+    "r39_assets.py": "f1423e2d285e740d9f7ed8cdd2f61baac0bb64be008224fbabe05ed8937d6d46",
+    "r39_checks.py": "bec8ff5f0737f9e5aaba66bd64ed44fc6744094d87d6f4d74e23aacda1eec318",
+    "mmd_r39_c4.json": "9d97ebed94b863bc6d2c23443a6366f6e8453e36b0cc244a3401137f6509f796",
+    "r39_requirements.txt": "610886d283ec84c27de0cb22d46a8a363cab1cab2d53db7577009361eac60449",
+    "r39_windows_cpu.py": "314684267148351faee03053effcf43d2f0c738ab1fe30ec64182dc325fb39b4",
+    "r39_windows_cpu.ps1": "395b555884cc7dd6945dcd8c84bd9d964a55b23b4a3dfa7111f75ae85f0ad3ac",
+    "tests/r39_epoch_cpu.py": "7b48e4b3eb310af75960ef9239360caea479ae5c09f5136a983199072f1f611b",
+    "tests/r39_model_cpu.py": "0a3cc74f63d7c68ac772b2cc238a320c3633c73073e565fd181663e4b186deb1",
+    "tests/r39_mixup_cpu.py": "4129d5b0ab5881ad54e0421c9adddb496b4a0bd73f6d99a209c09151e94edc15",
+    "tests/test_r39_contracts.py": "b95bd6bb81710ecf517f010457e3830a79ed6af9ddf710643f3c237c0a13e3e4"
+  },
+  "receipt_sha256": {
+    "mixup_cpu_historical.json": "4dffd374a491d7bf31ffd08a4d80ac455dc41531fbf894be0b531f4f5953a4f1",
+    "model_cpu.json": "266914de34f9fbc31656f77abcfd452c96e718c692ae60b2cde00e2d94f1c010",
+    "windows02_failed_stderr.txt": "bf312d95f9a7d0e94380758a9851b368267911b069c2ddf2685b732e5f5079f0",
+    "mixup_ema_final_cpu.json": "d423cfe01fd9ce529b289f586a57a28410de2706855eac863e3992d60fdcef21",
+    "epoch_cpu.json": "7b5c39d0dc8d3243ec1700660edc0d5200de1a14c69499d55f58b6fa943c554d",
+    "windows02_failed_monitor.json": "82311d38d87ea42ba965dbb121451939544b33bd6f36b7603cef01fee4f74f14",
+    "windows_loader_cpu.json": "f6dfff9c624e62ed9bd45c2ff3c545ccac55969f1ab2c7999667cc2c67b900b2",
+    "windows_initial_monitor.json": "d65f1767ad28f5786680ca83e5247fcffe9cdf061f891a653d61b7d16a1e8f19"
+  },
+  "limitations": [
+    "Final source hashes are delivery identity, not a claim that every final byte was exercised by older tests.",
+    "Model evidence predates EMA warmup override. Final focused collator/official EMA check passed without rerunning the model.",
+    "epoch_cpu.json has no source-at-execution hashes; preserve as historical reported evidence.",
+    "windows_loader_cpu.json passes and its five source hashes match final files. It has no paired successful final monitor/exit receipt in retained artifacts; do not assign windows_initial_monitor.json or failed windows02 monitor to it.",
+    "Windows02 failure was missing output directory; final helper creates it before configuration. No Windows rerun during closeout.",
+    "No GPU admission/training/inference or Linux acceptance."
+  ]
+}

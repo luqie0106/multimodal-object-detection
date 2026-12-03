@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "torch": "2.1.2",
+  "cases": [
+    {
+      "physical_batch": 1,
+      "effective_batch": 16,
+      "mixup_prob": 0.0,
+      "labels": [
+        [
+          0
+        ]
+      ],
+      "mosaic_retained": true
+    },
+    {
+      "physical_batch": 2,
+      "effective_batch": 16,
+      "mixup_prob": 0.5,
+      "labels": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "mosaic_retained": true
+    }
+  ],
+  "cuda_initialized": false,
+  "source_sha256": {
+    "r39_c4.py": "01b9493c04886140012dc66ada17e369c5fe70b49671a80c6de21435029ece5a",
+    "mmd_r39_c4.json": "7d3ad552c07aecab2e3b666668734ea90401475539aa822d697c51002ab915dc",
+    "tests/r39_mixup_cpu.py": "17346cec990d6cfca0fb76865f35ac5add6b64743d863a862074a9dc12f117f0"
+  }
+}
