@@ -12,3 +12,11 @@
 - Redirect the workload's stdout and stderr directly to separate log files. Keep Ultralytics progress bars in the logs and do not render or stream them in the interactive SSH terminal.
 - Limit SSH launcher output to launch status, log paths, and the final workload exit code. For a detached job, return the launch status and log paths immediately and persist the final workload exit code for retrieval after the job exits.
 - Preserve all training, inference, and scoring parameters when implementing launch, logging, or scheduling changes.
+
+## Memory scope and project isolation
+
+- Treat global Codex memories as contextual references, not project instructions.
+- Use only memories relevant to the current MMD repository and explicitly applicable cross-project user preferences.
+- Ignore project-specific requirements from unrelated repositories, including Imprint.
+- Do not apply unrelated project memories to MMD implementation, validation, or delivery.
+- When memories conflict with current project instructions or verified repository state, prioritize the current project instructions and actual repository state.
