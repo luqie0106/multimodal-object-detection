@@ -1,7 +1,5 @@
 """CPU contract checks for portable strong-parent evaluation; no model training."""
 import ast
-import copy
-import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -11,7 +9,6 @@ import numpy as np
 import r38_r39_evaluate as E
 import r38_r39_credit as C
 from e05_competition_eval import Box, CLASSES
-from postproc_eval import CUTOFF, submit
 from r9_cpu.util import arr, iou_matrix
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -100,6 +97,8 @@ class EvaluationContract(unittest.TestCase):
             self.assertEqual(len(pool['a']), 3)
             self.assertEqual(cases['add4']['b'], [])
             self.assertAlmostEqual(cases['add4']['a'][0].confidence, np.sqrt(.9*.5), places=6)
+            production = C.add_parent([banks['a']]*3, [1]*3, banks['a'], banks['a'], banks['a'], head)
+            self.assertEqual(production, cases['add4']['a'])
 
 
 if __name__ == '__main__':
