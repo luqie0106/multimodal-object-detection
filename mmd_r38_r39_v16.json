@@ -1,0 +1,28 @@
+{
+  "schema": "mmd-strong-parent-baseline-v1",
+  "name": "V16",
+  "training_overlap": false,
+  "recipe_sha256": "8406bcf24903a06ab8557a1841667c06ab30592bbf03d37e767cd0532f836408",
+  "manifest": {"path": ".e02-split/multimodal_val_30.txt", "sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa"},
+  "truth": {"path": "runs/val/mmd-r9b/joint-v1/truth.json.gz", "sha256": "3594c504c0e639baf0ffa68aa3a1f0462392aa50733d4341759e8c129a2cc42d", "selector": "truth"},
+  "dimensions": {"path": "runs/val/mmd-r9b/joint-v1/dimensions.json", "sha256": "28af2194e8ac9171b8c2eac0cbd2aeb5442cb3280ea3662f7a4ea9656bf74188"},
+  "folds": {"path": "docs/evidence/r31_astra/split.json", "sha256": "b05532eab1779ced64328d93be1d1024fae4b9011a5d1b438b549a51e05d9e5f"},
+  "heads": [
+    {"path": "runs/research/mmd-r31-astra/models/RealCredit-0.joblib", "sha256": "d7235b0403f65a9b020a51109868f8d1be6a44bf356423ae2e0a9a9acd6cfd2c"},
+    {"path": "runs/research/mmd-r31-astra/models/RealCredit-1.joblib", "sha256": "98885bbd1633553e7d78e12faeeeb12b053c8c3af69330c139071ed1e51eb797"},
+    {"path": "runs/research/mmd-r31-astra/models/RealCredit-2.joblib", "sha256": "2309f214bce7ca35a2318e00a7d1f7178f334eac062ede15a844ea8cdffc0787"},
+    {"path": "runs/research/mmd-r31-astra/models/RealCredit-3.joblib", "sha256": "7eccab98c3d2889be08093f88ca24eb46f6421624e1749f5c779ec9952625cb0"},
+    {"path": "runs/research/mmd-r31-astra/models/RealCredit-4.joblib", "sha256": "85b55486d2ff99730797c1a7fc77cc110f1615501ee57c584877420337c6afa7"}
+  ],
+  "witnesses": ["R6", "R7"],
+  "replace_stream": "XFinal",
+  "reference": {"path": "runs/research/mmd-r32-astra/study/x-01/predictions/Refit-Final-transfer.json.gz", "sha256": "626a1f60735ac06fb045ded2898c3bf348dba6ac767c823f2f86d98dedd3acdc"},
+  "streams_from_r14": true,
+  "r14_index_sha256": "037e8951ddf8c8f59c1ccd4711b477168a83c8f1f398524c5cbb2515c79eb461",
+  "streams": [
+    {"name": "FullLocal-A", "path": "runs/research/mmd-r29-astra/supplement/pretop/FullLocal-A.json.gz", "sha256": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798", "weight": 4},
+    {"name": "R6", "path": "runs/research/mmd-r31-astra/input/round6/route2-dfine-rgbir-s0-bestAP.json.gz", "sha256": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9", "weight": 0.5, "nms": 0.7},
+    {"name": "R7", "path": "runs/research/mmd-r31-astra/input/round7/route2-deimv2l-rgbir-1024-final.json.gz", "sha256": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d", "weight": 0.5, "nms": 0.7},
+    {"name": "XFinal", "path": "runs/ops/r28-jobs/mmd-r28-x-1024-cpu3/managed/final/candidates.json.gz", "sha256": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3", "weight": 4, "nms": 0.7}
+  ]
+}
