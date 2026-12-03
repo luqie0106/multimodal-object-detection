@@ -1,0 +1,17 @@
+{
+  "schema": "r38-r39-scoring-assets-check-v1",
+  "date": "2026-12-03",
+  "platform": "macOS CPU",
+  "command": "/Users/hualaiwu/.conda/envs/fusion/bin/python r38_r39_evaluate.py --check --output runs/ops/r38-r39-evaluation-full-assets",
+  "exit_code": 0,
+  "passed": true,
+  "baseline": "V16",
+  "verified_unique_files": 26,
+  "identity_manifest": "mmd_r38_r39_v16.json plus hash-pinned docs/MMD_R14_assets.json",
+  "full_receipt": "runs/ops/r38-r39-evaluation-full-assets/report.json",
+  "source_transfer": "Read-only SCP of existing missing candidate caches and OOF heads; local route2-import caches reused. No images or weights transferred.",
+  "interrupted_transfer": "First foreground transfer timed out; incomplete X candidate rejected by SHA256. Preserved runs/ops/r28-jobs/mmd-r28-x-1024-cpu3/managed/final/candidates.json.interrupted-transfer; replacement fetched to temporary path, hash checked then published.",
+  "gpu_initialized": false,
+  "new_predictions": false,
+  "ap_scoring": false
+}
