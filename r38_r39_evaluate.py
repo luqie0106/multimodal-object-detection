@@ -190,10 +190,30 @@ def baseline_streams(spec):
     return records + spec['streams']
 
 
+def check_assets(root, spec, single_only=False):
+    """Check existing bytes before a long training job, without rescoring H600."""
+    records = [spec['manifest'], spec['truth'], spec['dimensions']]
+    if not single_only:
+        records += [spec['folds'], *spec['heads'], *baseline_streams(spec)]
+        if spec.get('reference'):
+            records.append(spec['reference'])
+    seen = {}
+    for record in records:
+        if record['path'] in seen:
+            if seen[record['path']] != record['sha256']:
+                raise ValueError('Conflicting asset identity: ' + record['path'])
+            continue
+        checked(root, record)
+        seen[record['path']] = record['sha256']
+    return {'passed': True, 'baseline': spec['name'], 'verified': seen,
+            'scope': 'asset bytes only; no new predictions or AP'}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--candidates', required=True, type=Path)
+    p.add_argument('--candidates', type=Path)
     p.add_argument('--output', required=True, type=Path)
+    p.add_argument('--check', action='store_true', help='verify scoring assets before training; no candidate needed')
     p.add_argument('--asset-root', type=Path, default=Path('.'))
     p.add_argument('--baseline-spec', type=Path, default=DEFAULT_SPEC)
     p.add_argument('--single-only', action='store_true')
@@ -202,6 +222,8 @@ def main():
     p.add_argument('--dimensions-from-coco', type=Path, help='image dimensions only; GT still comes from original labels')
     p.add_argument('--replace-x', action='store_true', help='one optional predeclared replacement control')
     args = p.parse_args()
+    if args.check == bool(args.candidates):
+        p.error('choose --check OR --candidates')
     if args.single_only and args.replace_x:
         p.error('--replace-x requires fusion')
     P.configure_cpu_environment()
@@ -211,6 +233,12 @@ def main():
     start = time.monotonic()
     spec = P.read(args.baseline_spec)
     root = args.asset_root.resolve()
+    if args.check:
+        result = check_assets(root, spec, args.single_only)
+        args.output.mkdir(parents=True, exist_ok=False)
+        P.write(args.output / 'report.json', result)
+        print(args.output / 'report.json')
+        return
     stems = [p.stem for p in validation_images(checked(root, spec['manifest']), Path('.'))]
     if args.labels_dir:
         truth = {s: read_labels(args.labels_dir / (s + '.txt'))[0] for s in stems}

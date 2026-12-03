@@ -15,6 +15,9 @@
 项目根目录、可用CPU评分环境（NumPy、ensemble-boxes、scikit-learn、joblib、threadpoolctl）。冻结头由scikit-learn 1.7.2产生，加载它时使用相同版本；生产历史NumPy1.26.4、ensemble-boxes1.0.11、joblib1.6.0，Mac实测joblib1.5.3。无torch依赖，不用训练环境升级这些包。
 
 ```bash
+# 完整融合资产持有机在正式训练前核对资产字节，不计算AP
+python r38_r39_evaluate.py --check --output runs/evaluation/r38-r39-assets
+
 # 模型所在服务器：训练后立即单模统一评分，使用原始YOLO标签而非被裁剪过的COCO框
 python r38_r39_evaluate.py --candidates runs/r39/endpoint \
   --output runs/r39/eval-single --single-only \
