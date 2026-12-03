@@ -40,13 +40,16 @@ class EvaluationContract(unittest.TestCase):
                           checkpoint_epoch=100, classes=list(CLASSES), images=1, image_stems=['a'],
                           checkpoint_path='/unavailable/on/receiver/final100-ema.pth',
                           checkpoint_sha256='a'*64, candidate_sha256=E.P.sha(p / 'candidates.json.gz'),
-                          identity={'model': 'CPU fixture'}, inference={'precision': 'FP32'})
+                          identity={'model': 'CPU fixture'}, inference={'precision': 'FP32'},
+                          candidate_contract={**E.NATIVE_CONTRACT, 'model': 'R38-DEIMv2-X', 'normalization': 'ImageNet'})
             E.P.write(p / 'report.json', report)
             _, actual, receipt = E.export(p, ['a'])
             self.assertEqual(actual, rows)
             self.assertTrue(receipt['candidate_hash_verified'])
             for key, value in [('split', 'Test1000'), ('training_images', 2000),
-                               ('h600_training_overlap', True), ('checkpoint_epoch', 93)]:
+                               ('h600_training_overlap', True), ('checkpoint_epoch', 93),
+                               ('candidate_contract', {**report['candidate_contract'], 'color': 'BGR'}),
+                               ('candidate_contract', {**report['candidate_contract'], 'weights': 'BestEMA'})]:
                 invalid = {**report, key: value}
                 E.P.write(p / 'report.json', invalid)
                 with self.assertRaises(ValueError):
@@ -99,6 +102,26 @@ class EvaluationContract(unittest.TestCase):
             self.assertAlmostEqual(cases['add4']['a'][0].confidence, np.sqrt(.9*.5), places=6)
             production = C.add_parent([banks['a']]*3, [1]*3, banks['a'], banks['a'], banks['a'], head)
             self.assertEqual(production, cases['add4']['a'])
+
+    def test_single_preflight_uses_label_dimension_overrides(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = root / 'manifest.txt'
+            stems = [f'i{i:04d}' for i in range(600)]
+            manifest.write_text(''.join(f'C:/datasets/Train2000/visible/{s}.png\n' for s in stems))
+            labels = root / 'labels'
+            labels.mkdir()
+            for i, s in enumerate(stems):
+                n = 7 if i < 428 else 6
+                (labels / (s + '.txt')).write_text('0 0.5 0.5 0.1 0.1\n' * n)
+            coco = root / 'val.json'
+            E.P.write(coco, {'images': [{'file_name': s + '.png', 'width': 640, 'height': 360} for s in stems]})
+            spec = {'name': 'V16', 'manifest': {'path': 'manifest.txt', 'sha256': E.P.sha(manifest)},
+                    'truth': {'path': 'unavailable.gz', 'sha256': 'a'*64},
+                    'dimensions': {'path': 'unavailable.json', 'sha256': 'b'*64}}
+            receipt = E.check_assets(root, spec, True, labels_dir=labels, dimensions_from_coco=coco)
+            self.assertTrue(receipt['passed'])
+            self.assertNotIn('unavailable.gz', receipt['verified'])
 
 
 if __name__ == '__main__':
