@@ -1,0 +1,60 @@
+{
+  "schema": "mmd-r45-ltdetr-convnext-portable-v1",
+  "source_version": "0.18.0",
+  "source_commit": "0d0ec65bea3ef952ae51f93440d9986333dc5b79",
+  "device": "tianxuan RTX5050 Laptop 8GB only",
+  "priority": "Normal",
+  "selection_order": [
+    "large",
+    "base",
+    "small"
+  ],
+  "selection": "minimum sufficient real1024 admission; actual memory, throughput and training quality cost; no parameter-count exclusion",
+  "initialization": "complete official *-ltdetr-coco; exact SHA from registry; reset MMD semantic score heads and denoising classes only",
+  "data": "original disjoint Train1400/H600; RGB only independent parent",
+  "formal": {
+    "input_size": [
+      1024,
+      1024
+    ],
+    "batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "successful_optimizer_steps": 6300,
+    "source_presentations": 100800,
+    "natural_epochs": 72,
+    "precision": "bf16-mixed",
+    "grad_scaler": false,
+    "optimizer": "native AdamW, foreach disabled to bound temporary memory",
+    "lr_reference_batch32": 0.0005,
+    "native_lr_scaling": "sqrt(effective_batch/32)",
+    "backbone_lr_factor": 0.05,
+    "warmup_steps": 262,
+    "flat_steps": 3150,
+    "no_aug_tail_steps": 700,
+    "ema_decay": 0.9999,
+    "ema_warmup_steps": 2000,
+    "activation_checkpoint": "ConvNeXt Block nonreentrant, preserve_rng_state=true",
+    "frozen_backbone": false,
+    "augmentations": "native photometric/zoom-out/IoUcrop/hflip with native step schedule; fixed1024, no scale jitter/mosaic/mixup/copyblend",
+    "save_every_steps": 175,
+    "validate_every_steps": 437,
+    "primary": "fixed final72 exported EMA",
+    "secondary": "H600-selected best EMA, selection bias disclosed",
+    "early_stop_on_h600": false,
+    "sampler": "SHA256 permutation per epoch, committed cursor excludes prefetch; per-ordinal Albumentations seed",
+    "checkpoint_audit": "all AdamW exp_avg/exp_avg_sq dtype/bitwise fingerprint before save, after disk serialization, and after restore"
+  },
+  "admission": "real80 microbatches=5 optimizer steps at1024; active augmentation; 3 updates/validation+best at 2/safe pause at 3/exit/fresh-process restore/2 updates with best restored; worker-vs-main augmentation replay; EMA; native4-image raw export; source/weights/gradient/update clocks receipts",
+  "export": "all300 query boxes times12 sigmoid class scores; no threshold/topK/NMS; clip valid normalized coordinates; FP32",
+  "continuation": "check exits/checkpoint identity -> final and best H600 export -> unified single model metrics -> fixed traditional WBF and existing expanded candidate diagnostics -> report and hashes",
+  "restrictions": {
+    "train2000": false,
+    "test1000_tuning": false,
+    "automatic_competition_submission": false,
+    "extra_paid_gpu": false
+  },
+  "resume_limit": "self-contained checkpoint: model/EMA/FP32 AdamW/scheduler/all RNG; committed source ordinal+epoch+permutation; deterministic per-ordinal native augmentation; physical dataset/project paths supplied at restore; no DataLoader pickle",
+  "migration_pause": "PAUSE_REQUESTED (optional after_step) -> first optimizer boundary with no native save/validation/final-step work pending -> full portable checkpoint + best archive -> pause_complete.json -> exit75; same6300 total steps on Linux; a request on the final step lets native final save/validation/export finish instead",
+  "resume_best": "checkpoint carries historical best metric record; restored before first validation so native 0.18 cannot overwrite a better best.ckpt/exported_best.pt",
+  "optimizer_identity": "ordered (group,position,parameter name,shape) map stored in checkpoint and compared before restore"
+}

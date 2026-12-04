@@ -1,0 +1,241 @@
+{
+  "schema": "mmd-r45-evaluation-preflight-receipt-v1",
+  "source_sha256": "a23a60c3789b94b72db731d9c97f7d73269387f9c7df573a37cf8869d93a1e16",
+  "exit_code": 0,
+  "stderr_bytes": 0,
+  "windows_run": {
+    "host": "tianxuan",
+    "root": "C:/Users/96451/projects/mmd",
+    "evidence_report": "runs/research/mmd-r45/preflight-20261205-03/evidence/report.json",
+    "stdout_log": "runs/research/mmd-r45/preflight-20261205-03/logs/stdout.log",
+    "stderr_log": "runs/research/mmd-r45/preflight-20261205-03/logs/stderr.log",
+    "exit_code_file": "runs/research/mmd-r45/preflight-20261205-03/logs/exit_code.txt",
+    "stdout_tail": "C:\\Users\\96451\\projects\\mmd\\runs\\research\\mmd-r45\\preflight-20261205-03\\evidence\\report.json"
+  },
+  "report_sha256": "c708a707cff2d5e8b8898fbb56c9cdf2a817c237f597e7e4bb0079a0d51e51a4",
+  "preflight": {
+    "protocol": "mmd-r45-preflight-v1",
+    "source_sha256": "a23a60c3789b94b72db731d9c97f7d73269387f9c7df573a37cf8869d93a1e16",
+    "passed": true,
+    "scope": "frozen H600 paths, bytes, labels, source-bank and OOF-head schemas; no WBF, AP, model forward, or candidate parameter selection",
+    "h600_images": 600,
+    "h600_ground_truth_boxes": 4028,
+    "h600_training_overlap_for_new_parent": false,
+    "recipe_sha256": "1ff2d17fe83375dda9537e5ab0ff04571c7606a276e2c9e978fb26aaf0c21838",
+    "freeze_sha256": "ce14d2307eb324b3c9bc911074bed165aa8c151cb59a01e2113b30b564882ffa",
+    "adaptation_report_sha256": "18fbf9c47c894ae4ef7f7d6bb39db07880850089e4e677e4349ed36a1e48eb33",
+    "asset_check": {
+      "passed": true,
+      "baseline": "V16",
+      "verified": {
+        ".e02-split/multimodal_val_30.txt": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+        "runs/val/mmd-r9b/joint-v1/truth.json.gz": "3594c504c0e639baf0ffa68aa3a1f0462392aa50733d4341759e8c129a2cc42d",
+        "runs/val/mmd-r9b/joint-v1/dimensions.json": "28af2194e8ac9171b8c2eac0cbd2aeb5442cb3280ea3662f7a4ea9656bf74188",
+        "docs/evidence/r31_astra/split.json": "b05532eab1779ced64328d93be1d1024fae4b9011a5d1b438b549a51e05d9e5f",
+        "runs/research/mmd-r31-astra/models/RealCredit-0.joblib": "d7235b0403f65a9b020a51109868f8d1be6a44bf356423ae2e0a9a9acd6cfd2c",
+        "runs/research/mmd-r31-astra/models/RealCredit-1.joblib": "98885bbd1633553e7d78e12faeeeb12b053c8c3af69330c139071ed1e51eb797",
+        "runs/research/mmd-r31-astra/models/RealCredit-2.joblib": "2309f214bce7ca35a2318e00a7d1f7178f334eac062ede15a844ea8cdffc0787",
+        "runs/research/mmd-r31-astra/models/RealCredit-3.joblib": "7eccab98c3d2889be08093f88ca24eb46f6421624e1749f5c779ec9952625cb0",
+        "runs/research/mmd-r31-astra/models/RealCredit-4.joblib": "85b55486d2ff99730797c1a7fc77cc110f1615501ee57c584877420337c6afa7",
+        "runs/val/bt1ab-candidate-eval/candidates.json.gz": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+        "runs/val/mmd-r3-r0r1-b2long-150ep-score/b2long_1024_candidates.json.gz": "d39513bb3016fc0dfb33fdf6dab395c5d23f3977ec6559a646d0a702f27a7ad7",
+        "runs/val/bt1-followups/tta/a1024_flip.json.gz": "b6e65a87d07f1f5c0e08e027d5fc9f6de0576dab3ca0df79b8923cbefb7952e4",
+        "runs/val/mmd-r3-r0r1-b2long-150ep-score/r0_1024_candidates.json.gz": "1b9cd14c614a30ba8d33c3cd0b51c1d90c82045c8cee80ba0ea1b37e662ff491",
+        "runs/val/mmd-r3-r0r1-b2long-150ep-score/r1_1280_candidates.json.gz": "b551ce91d7c92f9830802db81d195c7b9183e562c0568ee5ba88ce96f04dcbcb",
+        "runs/val/mmd-r4b-p0/candidates/r1_1280_flip.json.gz": "224384cc4b51c7ff2f413d284994a05faeb59a43ad0c9e9aa8a7306b56f672b0",
+        "runs/val/mmd-r4b-p0/candidates/r1_1536.json.gz": "c73d42a3e4b6bbe77bcaf4918b91a6d5f398e02d7336bb35aadfd36334c5064d",
+        "runs/val/mmd-r4b-p0/candidates/r1_tiles_2x2.json.gz": "a515a73c0d4abebcc9bee5960cb46b866b5e724fc963a9ae53f481acea1ddee8",
+        "runs/val/mmd-r4b-p0/candidates/b2long_1280.json.gz": "fca713567273d5110f7deb54b0f6e1b091f8f6b5c8e6ab6c71ef120e17c55487",
+        "runs/val/mmd-r7-rtdetr-jobs/job-20261126-101940/candidate-export/candidates.json.gz": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725",
+        "runs/val/mmd-r12-jobs/job-20261127-221714/deim-candidates/native/candidates.json.gz": "f2470b0253c23c6d63f5bbc9f050ed83b372e5451529274824f51dd1cbf17c98",
+        "runs/val/mmd-r12-rf-native/job-20261128-210723/result/candidates.json.gz": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895",
+        "runs/research/mmd-r29-astra/supplement/pretop/FullLocal-A.json.gz": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798",
+        "runs/research/mmd-r31-astra/input/round6/route2-dfine-rgbir-s0-bestAP.json.gz": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9",
+        "runs/research/mmd-r31-astra/input/round7/route2-deimv2l-rgbir-1024-final.json.gz": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d",
+        "runs/ops/r28-jobs/mmd-r28-x-1024-cpu3/managed/final/candidates.json.gz": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3",
+        "runs/research/mmd-r32-astra/study/x-01/predictions/Refit-Final-transfer.json.gz": "626a1f60735ac06fb045ded2898c3bf348dba6ac767c823f2f86d98dedd3acdc"
+      },
+      "scope": "asset bytes only; no new predictions or AP"
+    },
+    "loaded_sources": [
+      {
+        "name": "F1/a1024",
+        "path": "runs/val/bt1ab-candidate-eval/candidates.json.gz",
+        "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+        "images": 600,
+        "rows": 48990
+      },
+      {
+        "name": "F1/b2long_1024",
+        "path": "runs/val/mmd-r3-r0r1-b2long-150ep-score/b2long_1024_candidates.json.gz",
+        "sha256": "d39513bb3016fc0dfb33fdf6dab395c5d23f3977ec6559a646d0a702f27a7ad7",
+        "images": 600,
+        "rows": 35756
+      },
+      {
+        "name": "F1/a1152",
+        "path": "runs/val/bt1ab-candidate-eval/candidates.json.gz",
+        "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+        "images": 600,
+        "rows": 44925
+      },
+      {
+        "name": "F1/b1152",
+        "path": "runs/val/bt1ab-candidate-eval/candidates.json.gz",
+        "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+        "images": 600,
+        "rows": 52449
+      },
+      {
+        "name": "F1/b1024_flip",
+        "path": "runs/val/bt1ab-candidate-eval/candidates.json.gz",
+        "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+        "images": 600,
+        "rows": 58071
+      },
+      {
+        "name": "F1/a1024_flip",
+        "path": "runs/val/bt1-followups/tta/a1024_flip.json.gz",
+        "sha256": "b6e65a87d07f1f5c0e08e027d5fc9f6de0576dab3ca0df79b8923cbefb7952e4",
+        "images": 600,
+        "rows": 48682
+      },
+      {
+        "name": "F1/r0_1024",
+        "path": "runs/val/mmd-r3-r0r1-b2long-150ep-score/r0_1024_candidates.json.gz",
+        "sha256": "1b9cd14c614a30ba8d33c3cd0b51c1d90c82045c8cee80ba0ea1b37e662ff491",
+        "images": 600,
+        "rows": 31060
+      },
+      {
+        "name": "F1/r1_1280",
+        "path": "runs/val/mmd-r3-r0r1-b2long-150ep-score/r1_1280_candidates.json.gz",
+        "sha256": "b551ce91d7c92f9830802db81d195c7b9183e562c0568ee5ba88ce96f04dcbcb",
+        "images": 600,
+        "rows": 27027
+      },
+      {
+        "name": "F1/r1_1280_flip",
+        "path": "runs/val/mmd-r4b-p0/candidates/r1_1280_flip.json.gz",
+        "sha256": "224384cc4b51c7ff2f413d284994a05faeb59a43ad0c9e9aa8a7306b56f672b0",
+        "images": 600,
+        "rows": 26807
+      },
+      {
+        "name": "F1/r1_1536",
+        "path": "runs/val/mmd-r4b-p0/candidates/r1_1536.json.gz",
+        "sha256": "c73d42a3e4b6bbe77bcaf4918b91a6d5f398e02d7336bb35aadfd36334c5064d",
+        "images": 600,
+        "rows": 35587
+      },
+      {
+        "name": "F1/r1_tiles_2x2",
+        "path": "runs/val/mmd-r4b-p0/candidates/r1_tiles_2x2.json.gz",
+        "sha256": "a515a73c0d4abebcc9bee5960cb46b866b5e724fc963a9ae53f481acea1ddee8",
+        "images": 600,
+        "rows": 38177
+      },
+      {
+        "name": "F1/b2long_1280",
+        "path": "runs/val/mmd-r4b-p0/candidates/b2long_1280.json.gz",
+        "sha256": "fca713567273d5110f7deb54b0f6e1b091f8f6b5c8e6ab6c71ef120e17c55487",
+        "images": 600,
+        "rows": 30703
+      },
+      {
+        "name": "RT1400-1024",
+        "path": "runs/val/mmd-r7-rtdetr-jobs/job-20261126-101940/candidate-export/candidates.json.gz",
+        "sha256": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725",
+        "images": 600,
+        "rows": 134019
+      },
+      {
+        "name": "DEIM-Native-Final",
+        "path": "runs/val/mmd-r12-jobs/job-20261127-221714/deim-candidates/native/candidates.json.gz",
+        "sha256": "f2470b0253c23c6d63f5bbc9f050ed83b372e5451529274824f51dd1cbf17c98",
+        "images": 600,
+        "rows": 154998
+      },
+      {
+        "name": "RF-native-Final",
+        "path": "runs/val/mmd-r12-rf-native/job-20261128-210723/result/candidates.json.gz",
+        "sha256": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895",
+        "images": 600,
+        "rows": 163858
+      },
+      {
+        "name": "FullLocal-A",
+        "path": "runs/research/mmd-r29-astra/supplement/pretop/FullLocal-A.json.gz",
+        "sha256": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798",
+        "images": 600,
+        "rows": 447272
+      },
+      {
+        "name": "R6",
+        "path": "runs/research/mmd-r31-astra/input/round6/route2-dfine-rgbir-s0-bestAP.json.gz",
+        "sha256": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9",
+        "images": 600,
+        "rows": 155177
+      },
+      {
+        "name": "R7",
+        "path": "runs/research/mmd-r31-astra/input/round7/route2-deimv2l-rgbir-1024-final.json.gz",
+        "sha256": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d",
+        "images": 600,
+        "rows": 154297
+      },
+      {
+        "name": "XFinal",
+        "path": "runs/ops/r28-jobs/mmd-r28-x-1024-cpu3/managed/final/candidates.json.gz",
+        "sha256": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3",
+        "images": 600,
+        "rows": 161090
+      },
+      {
+        "name": "Best",
+        "path": "cache\\route2-round8\\route2-deimv2l-rgbir-1280-best.json.gz",
+        "sha256": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3",
+        "images": 600,
+        "rows": 178189
+      },
+      {
+        "name": "C4",
+        "path": "runs/incoming/r43-c4/endpoint/candidates.json.gz",
+        "sha256": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08",
+        "images": 600,
+        "rows": 179891
+      }
+    ],
+    "head_sha256": {
+      "V30_ExpandedContext": {
+        "0": "89204ef5fce4c490b4f3fd24851a03efbb95d3ea43f26f97d96d99b657233524",
+        "1": "632b331496e6f04c6e526b68b05f30f70668809d697afa63ae39200c71b3214f",
+        "2": "0135b14eada4705e239b6225a3b7ad41f3d1df3e9e4dc335766c7a5e0a1ff1e2",
+        "3": "7f412edc3faece4e290250b163fce3557c841034905b70dba8a4db71669c0eda",
+        "4": "a9192a03fc5ff767224198ef10d06f0c5250fa472a78a360b15fc19fc28ae061"
+      },
+      "RealCredit": {
+        "0": "d7235b0403f65a9b020a51109868f8d1be6a44bf356423ae2e0a9a9acd6cfd2c",
+        "1": "98885bbd1633553e7d78e12faeeeb12b053c8c3af69330c139071ed1e51eb797",
+        "2": "2309f214bce7ca35a2318e00a7d1f7178f334eac062ede15a844ea8cdffc0787",
+        "3": "7eccab98c3d2889be08093f88ca24eb46f6421624e1749f5c779ec9952625cb0",
+        "4": "85b55486d2ff99730797c1a7fc77cc110f1615501ee57c584877420337c6afa7"
+      }
+    },
+    "folds": 5,
+    "scene_disjoint": true,
+    "candidate": null,
+    "versions": {
+      "numpy": "1.26.4",
+      "scikit-learn": "1.7.2",
+      "joblib": "1.6.0",
+      "ensemble-boxes": "1.0.11"
+    },
+    "workers": 0,
+    "numeric_threads": 1,
+    "test_reads": 0,
+    "gpu_forwards": 0,
+    "exit_code": 0,
+    "seconds": 20.10999999998603
+  }
+}

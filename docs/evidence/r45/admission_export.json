@@ -1,0 +1,95 @@
+{
+  "split": "H600-admission4",
+  "images": 4,
+  "image_stems": [
+    "002687",
+    "000017_010_00000143",
+    "003566",
+    "001924"
+  ],
+  "training_images": 1400,
+  "raw_pairs_per_image": 3600,
+  "emitted_rows": {
+    "002687": 3600,
+    "000017_010_00000143": 3600,
+    "003566": 3600,
+    "001924": 3600
+  },
+  "checkpoint_step": 4,
+  "total_optimizer_steps": 4,
+  "checkpoint_epoch": 0.045714285714285714,
+  "checkpoint_selection": "fixed-final72",
+  "classes": [
+    "person",
+    "boat",
+    "animal",
+    "seat",
+    "sign",
+    "bicycle",
+    "car",
+    "ball",
+    "light",
+    "garbage can",
+    "uav",
+    "tricycle"
+  ],
+  "candidate_sha256": "ca0f1604199136aeb8e56b0c2d49488ca1f499d5072730bd245aab9f5dbc3886",
+  "checkpoint_sha256": "f56649d5e770717a3b8cce5386976538a8e2ec11e236a32c26889531900370f9",
+  "identity": "R45-C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r45\\large-1024-03\\admission\\native\\exported_models\\exported_last.pt",
+  "checkpoint_path": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r45\\large-1024-03\\admission\\native\\exported_models\\exported_last.pt",
+  "h600_training_overlap": false,
+  "historical_h600_selection_bias": true,
+  "dimensions": {
+    "002687": [
+      1920,
+      1080
+    ],
+    "000017_010_00000143": [
+      1920,
+      1080
+    ],
+    "003566": [
+      1920,
+      1080
+    ],
+    "001924": [
+      1920,
+      1080
+    ]
+  },
+  "candidate_contract": {
+    "input_size": [
+      1024,
+      1024
+    ],
+    "normalization": {
+      "mean": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "weights": "native exported EMA",
+    "precision": "FP32",
+    "color": "RGB",
+    "topk": null,
+    "queries": 300,
+    "classes_per_query": 12,
+    "nms": false,
+    "threshold": 0.0,
+    "coordinates": "clipped-original-normalized-cxcywh"
+  },
+  "row_format": [
+    "class",
+    "cx",
+    "cy",
+    "w",
+    "h",
+    "confidence"
+  ]
+}
