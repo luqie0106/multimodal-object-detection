@@ -1,0 +1,82 @@
+{
+  "schema": "mmd-r38-round8-production-v1",
+  "state": "frozen",
+  "frozen_date": "2026-12-04",
+  "baseline": "V20",
+  "baseline_online_percent": 59.6,
+  "test_execution_authorized": false,
+  "manual_submission_only": true,
+  "test_parameter_selection": false,
+  "production_sources": {
+    "path": "research/r38_round8/production_sources.json",
+    "sha256": "d3c2f98d012ee4beb3ba2c31e499563121b90d6eaa68d78009023f29ca344e38"
+  },
+  "joint_evidence": {
+    "path": "runs/research/mmd-r38-round8/joint-01/evidence/report.json",
+    "sha256": "837b33caa6e92b5a15f42463932732730b95b6d9898b0964ea20343db60cd1b3"
+  },
+  "protocol": {
+    "path": "research/r38_round8/protocol.json",
+    "sha256": "7364d1d266bf7d049db64f07954f860c9b640b78f5d4cc8982e9b0ecdc5ff0f7"
+  },
+  "code": {
+    "r38_round8_fusion.py": "9850b2d4709b67c91e8b1ab5c25719df2528bc1cd05ffc7c9fc2fba09e963b9a",
+    "r38_r39_credit.py": "d0c24ff909899d9775ebeca9fbf9be78eccb8383faf24cdc6415b416f82fe249",
+    "postproc_eval.py": "cdb6f6eef11ee59e5a4c010347c018ad7e7bd2529c7c76c9a3803f559675d702",
+    "e05_competition_eval.py": "22e1ed8895aa9081875fd4385369caa3cf64fad89a6a3bbbd102f1f57ce728a2"
+  },
+  "composition_rule": "Each version is the entire ordered_baseline from production_sources, followed by additions in JSON insertion order. No replacement, reweighting or new witnesses. Complete per-version resolved stream records are emitted by research/r38_round8/freeze_check.py.",
+  "versions": {
+    "V24": {
+      "case": "C3-V20", "additions": {"C3": 4}, "members": 21, "total_weight": 28.5,
+      "main_change": "Append only C3 Final100 EMA at weight4 to unchanged V20",
+      "mechanism": "Isolate the new scale-supervised trajectory. C3 has NMS-surviving information beyond old X, Full and both 1280 parents; historical V16 .90 final coverage gains61/losses47 and novel-scene gains18/losses10.",
+      "risk": "C3 residuals remain close to old X; raw small/medium strict localization is not improved overall. V16 mAP is -0.135818pp and V20 .95 coverage gains26/losses47. No online gain established.",
+      "diagnostic_percent": {"V16": 59.296661, "V20_training_overlap": 64.180793},
+      "h600_prediction_sha256": "a7fb93534679a6dbc9d3e4f294462d0592459c47c051f106ebe0a36ae29c946e",
+      "new_test_candidates_required": ["C3"]
+    },
+    "V25": {
+      "case": "CF-V20", "additions": {"C3": 4, "Final": 4}, "members": 22, "total_weight": 32.5,
+      "main_change": "Append fixed C3 Final100 and RGBIR1280 Final100, each weight4",
+      "mechanism": "Combine separate scale-supervised RGB and RGBIR trajectories without Best checkpoint selection. In V16 joint output, .90 novel-source patterns retain4 C3-only,1 Final-only,2 shared GT; .95 raw-new final coverage4, and final .90/.95 net coverage+9/+9.",
+      "risk": "Final and C3 novelty is not additive; V16 AP90 slightly decreases and novel .95 loses3 net. V20 training-overlap .90/.95 net coverage -40/-17 and more high-IoU wrong-class top20 rows. Two new exports needed.",
+      "diagnostic_percent": {"V16": 59.662196, "V20_training_overlap": 63.991783},
+      "h600_prediction_sha256": "d7e0c10788ccf803fec2ba2c05bd25887f06158190a41c19f46634a4e7efe54b",
+      "new_test_candidates_required": ["C3", "Final"]
+    },
+    "V26": {
+      "case": "CB-V20", "additions": {"C3": 4, "Best": 4}, "members": 22, "total_weight": 32.5,
+      "main_change": "Append C3 Final100 and RGBIR1280 Best79, each weight4",
+      "mechanism": "Preserve Best's distinct strict-localization opportunity. V16 .95 final coverage gains52/losses36, medium gains16/losses5, novel gains14/losses12; .90 NMS-new patterns retain5 C3-only,2 Best-only,1 shared. Distinct from V25's fixed-Final mechanism.",
+      "risk": "Best79 has checkpoint-selection bias. Lower V16 mAP than V25 is accepted for a different geometry profile; V20 .75/.90/.95 net losses22/37/22 and substantial ranking shift. No H600 or online superiority claim.",
+      "diagnostic_percent": {"V16": 59.569963, "V20_training_overlap": 63.780286},
+      "h600_prediction_sha256": "87fb967c6b7fa9ecedbcd2b49f35f5363900a350a19cc5ef903620873d1c396d",
+      "new_test_candidates_required": ["C3", "Best"]
+    },
+    "V27": {
+      "case": "BF-V20", "additions": {"Best": 2, "Final": 2}, "members": 22, "total_weight": 28.5,
+      "main_change": "Append both RGBIR1280 endpoints, sharing one new weight4 budget; no C3",
+      "mechanism": "Lower-dose complementary checkpoint mixture without adding another X-family source. V16 NMS-new .90 retains one Best-only and one Final-only GT plus one shared; V20 has .75 net coverage+3 and .90 losses smaller than either previous single-1280 add4 case. Existing weights and witnesses stay fixed.",
+      "risk": "Best/Final residuals are strongly correlated; split weights do not remove WBF source-count effects. V16 .90 net coverage -15, V20 -22; raw novelty mostly lost before final ranking. Highest joint V20 diagnostic mAP is not a production proof.",
+      "diagnostic_percent": {"V16": 59.659669, "V20_training_overlap": 64.689212},
+      "h600_prediction_sha256": "1eca69b80e8a8f11963da68552b6eb4f5c1400c98baf3d0be82002613e110741",
+      "new_test_candidates_required": ["Best", "Final"]
+    }
+  },
+  "not_frozen": {
+    "CBF": "Triple-parent union adds opportunities but actual output does not establish enough extra value over the two-parent mechanisms. V16 .90 NMS novelty61 retains7; Final-only18 retains0, and .95 novelty42 retains4. V20 retains2/1 at .90/.95. Do not create a fifth production candidate merely to include all parents."
+  },
+  "production_priority": ["V25", "V26", "V24", "V27"],
+  "priority_basis": "V25 is the fixed-Final cross-trajectory primary; V26 targets strict geometry, V24 isolates C3, V27 provides a lower-budget RGBIR alternative. Order is a mechanism-based operational preference, not a predicted leaderboard ranking.",
+  "test_assets": {
+    "reuse": "All original V20 caches including 4000 W views and original full RealCredit deployment head; see production_sources and prepare receipt",
+    "C3": {"path": "runs/ops/r38-round8-production/cache/C3-Test1000", "status": "not_exported", "checkpoint_local": true},
+    "Best": {"path": "runs/ops/r38-round8-production/cache/Best1280-Test1000", "status": "not_admitted", "checkpoint_local": false},
+    "Final": {"path": "runs/ops/r38-round8-production/cache/Final1280-Test1000", "status": "not_admitted", "checkpoint_local": false},
+    "sidecar_required": ["split=Test1000", "images=1000", "unique official image_stems", "classes in original order", "checkpoint_sha256 equal frozen parent", "candidate_sha256", "native inference contract", "no source NMS", "original normalized clipped coordinates"],
+    "reuse_across_versions": true
+  },
+  "output_root": "runs/ops/r38-round8-production/v24-v27",
+  "completion_boundary": "Recipes and CPU production interface frozen. Await user authorization for three missing native Test1000 exports, admission and official production. Do not tune on Test1000; do not overwrite V20 or any historical production artifact."
+}

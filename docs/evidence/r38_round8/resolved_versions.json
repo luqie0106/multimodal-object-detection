@@ -1,0 +1,1082 @@
+{
+  "V24": {
+    "streams": [
+      {
+        "id": "a1024",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/bt1-rgbdt-yolo11s-1024-b4-60ep/weights/best.pt",
+          "sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+          "modality": "RGB-IR-Depth",
+          "model": "YOLO11s Best"
+        }
+      },
+      {
+        "id": "f3_b2long_1024",
+        "checkpoint": "B2LongFull",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r8-e1-B2Long-full-20261126-180534-train/weights/last.pt",
+          "sha256": "038c6d592f31920e301ffa460d34199ee35cd8fc9487e79f3a3419129bd7ac47",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "a1152",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/bt1-rgbdt-yolo11s-1024-b4-60ep/weights/best.pt",
+          "sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+          "modality": "RGB-IR-Depth",
+          "model": "YOLO11s Best"
+        }
+      },
+      {
+        "id": "b1152",
+        "checkpoint": "B",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/bt1-rgb-yolo11s-1024-b4-60ep/weights/best.pt",
+          "sha256": "537cb7cd3f2e786ef1eceaa06fe2a1076c13911f0f428c9db006a72f5e50369d",
+          "modality": "RGB",
+          "model": "YOLO11s Best"
+        }
+      },
+      {
+        "id": "b1024_flip",
+        "checkpoint": "B",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/bt1-rgb-yolo11s-1024-b4-60ep/weights/best.pt",
+          "sha256": "537cb7cd3f2e786ef1eceaa06fe2a1076c13911f0f428c9db006a72f5e50369d",
+          "modality": "RGB",
+          "model": "YOLO11s Best"
+        }
+      },
+      {
+        "id": "a1024_flip",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/bt1-rgbdt-yolo11s-1024-b4-60ep/weights/best.pt",
+          "sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+          "modality": "RGB-IR-Depth",
+          "model": "YOLO11s Best"
+        }
+      },
+      {
+        "id": "f3_r0_1024",
+        "checkpoint": "R0Full",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r8-e1-R0-full-20261126-180534-train/weights/last.pt",
+          "sha256": "775015f38a0a03a37be7afc7c6922bf7c7cfd83fb15de4823dc1773c383b387b",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "r1full_1280",
+        "checkpoint": "R1Full",
+        "weight": 0.6363636363636364,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r7-r1-full-20261125-223518-r1-train/weights/last.pt",
+          "sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "r1full_1280_flip",
+        "checkpoint": "R1Full",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r7-r1-full-20261125-223518-r1-train/weights/last.pt",
+          "sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "r1full_1536",
+        "checkpoint": "R1Full",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r7-r1-full-20261125-223518-r1-train/weights/last.pt",
+          "sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "r1full_tiles_2x2",
+        "checkpoint": "R1Full",
+        "weight": 0.1590909090909091,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r7-r1-full-20261125-223518-r1-train/weights/last.pt",
+          "sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "f3_b2long_1280",
+        "checkpoint": "B2LongFull",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r8-e1-B2Long-full-20261126-180534-train/weights/last.pt",
+          "sha256": "038c6d592f31920e301ffa460d34199ee35cd8fc9487e79f3a3419129bd7ac47",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "R",
+        "checkpoint": "R",
+        "weight": 2,
+        "checkpoint_identity": {
+          "sha256": "73dd9f4c594913e9aa32e34872f71ed212303b376c4ec31db014ae5d649045c1",
+          "model": "RT-DETR Train2000",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "D",
+        "checkpoint": "D",
+        "weight": 2,
+        "checkpoint_identity": {
+          "sha256": "7b4be3a3e29f2fef492c1d01bdfe7aaa11808d0d1c011180712f15905ca4874c",
+          "model": "DEIM-L Final100 EMA",
+          "run": "mmd-r12-deim-L-1024-b2-20261127-221714-train",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "F",
+        "checkpoint": "F",
+        "weight": 4,
+        "checkpoint_identity": {
+          "sha256": "ba464af687a5f6738c31817462f98e9d407ac4db3390b416a22be0232d313896",
+          "model": "RF-DETR Final last.ckpt",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "W",
+        "checkpoint": "W",
+        "weight": 4,
+        "checkpoint_identity": {
+          "sha256": "9c07f225367b47120a10c93e588d62f496ebe439d42cd519a017e26293c71eb3",
+          "model": "DEIMv2-L Best87 EMA, complete four-window A",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "R6",
+        "checkpoint": "R6",
+        "weight": 0.5,
+        "checkpoint_identity": {
+          "sha256": "48e2484819d3a431c47a401d34705f3e6ead46979191cfeb13491aae44738b39",
+          "model": "D-FINE-L RGBIR Best",
+          "modality": "RGB-IR"
+        }
+      },
+      {
+        "id": "R7",
+        "checkpoint": "R7",
+        "weight": 0.5,
+        "checkpoint_identity": {
+          "sha256": "0bacecc1eac8cc2c72ac5b018192ba633d7e344b59dcbce8bb478a5725ff02a6",
+          "model": "DEIMv2-L RGBIR 1024 Final100 EMA",
+          "modality": "RGB-IR"
+        }
+      },
+      {
+        "id": "XFinal",
+        "checkpoint": "XFinal",
+        "weight": 4,
+        "checkpoint_identity": {
+          "sha256": "592ccd9ca0c2e9bb4d7418f5854584cef18e0416050490514aad0b9271c136ff",
+          "model": "R28 DEIMv2-X Train1400 Final100 EMA",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "R34",
+        "checkpoint": "R34",
+        "weight": 4,
+        "checkpoint_identity": {
+          "path": "runs/ops/r34-x-full/train/final100-ema.pth",
+          "sha256": "a99c83920c6cf4722b99980f7050fa2f91438b7677e65ede770900d55bf8b57d",
+          "model": "R34 DEIMv2-X Train2000 Final100 EMA",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "C3",
+        "checkpoint": "C3",
+        "weight": 4,
+        "checkpoint_identity": {
+          "path": "runs/ops/r38-c3/train/final100-ema.pth",
+          "sha256": "cb8e887c7579c86ac440701591efd98abe182de867f286fae692eb06d43841be",
+          "model": "R38 DEIMv2-X Train1400 Final100 EMA",
+          "epoch": 100,
+          "ema_updates": 8790,
+          "modality": "RGB",
+          "inference": "RGB straight-resize1024/ImageNet FP32 native query-class top300, threshold0, no NMS, original clipped normalized coordinates",
+          "h600_candidate_sha256": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc"
+        }
+      }
+    ],
+    "total_weight": 28.5,
+    "postprocessing": {
+      "base_builder": "r32_production.base(R29, r29_astra_production), then original R6/R7/XFinal/R34 NMS70 streams in order",
+      "new_parent_nms": 0.7,
+      "wbf_iou": 0.75,
+      "conf_type": "avg",
+      "allows_overflow": false,
+      "witnesses": [
+        "R6-NMS70",
+        "R7-NMS70"
+      ],
+      "features": 32,
+      "head": {
+        "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+        "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78"
+      },
+      "pretop": 200,
+      "score": "sqrt(WBF confidence * clip(head utility,.001,1))",
+      "cutoff": "confidence > float32(.001)",
+      "top": 100,
+      "production_function": "r38_round8_fusion.predict"
+    },
+    "test_candidates": [
+      "C3"
+    ]
+  },
+  "V25": {
+    "streams": [
+      {
+        "id": "a1024",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/bt1-rgbdt-yolo11s-1024-b4-60ep/weights/best.pt",
+          "sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+          "modality": "RGB-IR-Depth",
+          "model": "YOLO11s Best"
+        }
+      },
+      {
+        "id": "f3_b2long_1024",
+        "checkpoint": "B2LongFull",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r8-e1-B2Long-full-20261126-180534-train/weights/last.pt",
+          "sha256": "038c6d592f31920e301ffa460d34199ee35cd8fc9487e79f3a3419129bd7ac47",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "a1152",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/bt1-rgbdt-yolo11s-1024-b4-60ep/weights/best.pt",
+          "sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+          "modality": "RGB-IR-Depth",
+          "model": "YOLO11s Best"
+        }
+      },
+      {
+        "id": "b1152",
+        "checkpoint": "B",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/bt1-rgb-yolo11s-1024-b4-60ep/weights/best.pt",
+          "sha256": "537cb7cd3f2e786ef1eceaa06fe2a1076c13911f0f428c9db006a72f5e50369d",
+          "modality": "RGB",
+          "model": "YOLO11s Best"
+        }
+      },
+      {
+        "id": "b1024_flip",
+        "checkpoint": "B",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/bt1-rgb-yolo11s-1024-b4-60ep/weights/best.pt",
+          "sha256": "537cb7cd3f2e786ef1eceaa06fe2a1076c13911f0f428c9db006a72f5e50369d",
+          "modality": "RGB",
+          "model": "YOLO11s Best"
+        }
+      },
+      {
+        "id": "a1024_flip",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/bt1-rgbdt-yolo11s-1024-b4-60ep/weights/best.pt",
+          "sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+          "modality": "RGB-IR-Depth",
+          "model": "YOLO11s Best"
+        }
+      },
+      {
+        "id": "f3_r0_1024",
+        "checkpoint": "R0Full",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r8-e1-R0-full-20261126-180534-train/weights/last.pt",
+          "sha256": "775015f38a0a03a37be7afc7c6922bf7c7cfd83fb15de4823dc1773c383b387b",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "r1full_1280",
+        "checkpoint": "R1Full",
+        "weight": 0.6363636363636364,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r7-r1-full-20261125-223518-r1-train/weights/last.pt",
+          "sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "r1full_1280_flip",
+        "checkpoint": "R1Full",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r7-r1-full-20261125-223518-r1-train/weights/last.pt",
+          "sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "r1full_1536",
+        "checkpoint": "R1Full",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r7-r1-full-20261125-223518-r1-train/weights/last.pt",
+          "sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "r1full_tiles_2x2",
+        "checkpoint": "R1Full",
+        "weight": 0.1590909090909091,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r7-r1-full-20261125-223518-r1-train/weights/last.pt",
+          "sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "f3_b2long_1280",
+        "checkpoint": "B2LongFull",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r8-e1-B2Long-full-20261126-180534-train/weights/last.pt",
+          "sha256": "038c6d592f31920e301ffa460d34199ee35cd8fc9487e79f3a3419129bd7ac47",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "R",
+        "checkpoint": "R",
+        "weight": 2,
+        "checkpoint_identity": {
+          "sha256": "73dd9f4c594913e9aa32e34872f71ed212303b376c4ec31db014ae5d649045c1",
+          "model": "RT-DETR Train2000",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "D",
+        "checkpoint": "D",
+        "weight": 2,
+        "checkpoint_identity": {
+          "sha256": "7b4be3a3e29f2fef492c1d01bdfe7aaa11808d0d1c011180712f15905ca4874c",
+          "model": "DEIM-L Final100 EMA",
+          "run": "mmd-r12-deim-L-1024-b2-20261127-221714-train",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "F",
+        "checkpoint": "F",
+        "weight": 4,
+        "checkpoint_identity": {
+          "sha256": "ba464af687a5f6738c31817462f98e9d407ac4db3390b416a22be0232d313896",
+          "model": "RF-DETR Final last.ckpt",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "W",
+        "checkpoint": "W",
+        "weight": 4,
+        "checkpoint_identity": {
+          "sha256": "9c07f225367b47120a10c93e588d62f496ebe439d42cd519a017e26293c71eb3",
+          "model": "DEIMv2-L Best87 EMA, complete four-window A",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "R6",
+        "checkpoint": "R6",
+        "weight": 0.5,
+        "checkpoint_identity": {
+          "sha256": "48e2484819d3a431c47a401d34705f3e6ead46979191cfeb13491aae44738b39",
+          "model": "D-FINE-L RGBIR Best",
+          "modality": "RGB-IR"
+        }
+      },
+      {
+        "id": "R7",
+        "checkpoint": "R7",
+        "weight": 0.5,
+        "checkpoint_identity": {
+          "sha256": "0bacecc1eac8cc2c72ac5b018192ba633d7e344b59dcbce8bb478a5725ff02a6",
+          "model": "DEIMv2-L RGBIR 1024 Final100 EMA",
+          "modality": "RGB-IR"
+        }
+      },
+      {
+        "id": "XFinal",
+        "checkpoint": "XFinal",
+        "weight": 4,
+        "checkpoint_identity": {
+          "sha256": "592ccd9ca0c2e9bb4d7418f5854584cef18e0416050490514aad0b9271c136ff",
+          "model": "R28 DEIMv2-X Train1400 Final100 EMA",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "R34",
+        "checkpoint": "R34",
+        "weight": 4,
+        "checkpoint_identity": {
+          "path": "runs/ops/r34-x-full/train/final100-ema.pth",
+          "sha256": "a99c83920c6cf4722b99980f7050fa2f91438b7677e65ede770900d55bf8b57d",
+          "model": "R34 DEIMv2-X Train2000 Final100 EMA",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "C3",
+        "checkpoint": "C3",
+        "weight": 4,
+        "checkpoint_identity": {
+          "path": "runs/ops/r38-c3/train/final100-ema.pth",
+          "sha256": "cb8e887c7579c86ac440701591efd98abe182de867f286fae692eb06d43841be",
+          "model": "R38 DEIMv2-X Train1400 Final100 EMA",
+          "epoch": 100,
+          "ema_updates": 8790,
+          "modality": "RGB",
+          "inference": "RGB straight-resize1024/ImageNet FP32 native query-class top300, threshold0, no NMS, original clipped normalized coordinates",
+          "h600_candidate_sha256": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc"
+        }
+      },
+      {
+        "id": "Final",
+        "checkpoint": "Final",
+        "weight": 4,
+        "checkpoint_identity": {
+          "source_path": "/root/autodl-tmp/deimv2_work/runs/deimv2l_rgbir_fuse_1280/epoch100.pth",
+          "sha256": "e888d72ed1cb1cf7751d115a7648e0059b95c6fca63f933c7f52c10a8b0d45ed",
+          "model": "Round8 DEIMv2-L RGBIR 1280 Final100 EMA",
+          "epoch": 100,
+          "last_epoch_zero_based": 99,
+          "ema_updates": 8800,
+          "modality": "RGB-IR",
+          "inference": "same-name RGB then three-channel IR, 6 channels; straight-resize1280; RGB ImageNet normalization in model; FP32 native query-class top300; ir_override=none; original admitted exporter threshold/clip semantics",
+          "h600_candidate_sha256": "43bfcc617559bb3b35526e3a27f185192cc38503cede74d0c0e3af5b5fef8c98"
+        }
+      }
+    ],
+    "total_weight": 32.5,
+    "postprocessing": {
+      "base_builder": "r32_production.base(R29, r29_astra_production), then original R6/R7/XFinal/R34 NMS70 streams in order",
+      "new_parent_nms": 0.7,
+      "wbf_iou": 0.75,
+      "conf_type": "avg",
+      "allows_overflow": false,
+      "witnesses": [
+        "R6-NMS70",
+        "R7-NMS70"
+      ],
+      "features": 32,
+      "head": {
+        "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+        "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78"
+      },
+      "pretop": 200,
+      "score": "sqrt(WBF confidence * clip(head utility,.001,1))",
+      "cutoff": "confidence > float32(.001)",
+      "top": 100,
+      "production_function": "r38_round8_fusion.predict"
+    },
+    "test_candidates": [
+      "C3",
+      "Final"
+    ]
+  },
+  "V26": {
+    "streams": [
+      {
+        "id": "a1024",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/bt1-rgbdt-yolo11s-1024-b4-60ep/weights/best.pt",
+          "sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+          "modality": "RGB-IR-Depth",
+          "model": "YOLO11s Best"
+        }
+      },
+      {
+        "id": "f3_b2long_1024",
+        "checkpoint": "B2LongFull",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r8-e1-B2Long-full-20261126-180534-train/weights/last.pt",
+          "sha256": "038c6d592f31920e301ffa460d34199ee35cd8fc9487e79f3a3419129bd7ac47",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "a1152",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/bt1-rgbdt-yolo11s-1024-b4-60ep/weights/best.pt",
+          "sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+          "modality": "RGB-IR-Depth",
+          "model": "YOLO11s Best"
+        }
+      },
+      {
+        "id": "b1152",
+        "checkpoint": "B",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/bt1-rgb-yolo11s-1024-b4-60ep/weights/best.pt",
+          "sha256": "537cb7cd3f2e786ef1eceaa06fe2a1076c13911f0f428c9db006a72f5e50369d",
+          "modality": "RGB",
+          "model": "YOLO11s Best"
+        }
+      },
+      {
+        "id": "b1024_flip",
+        "checkpoint": "B",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/bt1-rgb-yolo11s-1024-b4-60ep/weights/best.pt",
+          "sha256": "537cb7cd3f2e786ef1eceaa06fe2a1076c13911f0f428c9db006a72f5e50369d",
+          "modality": "RGB",
+          "model": "YOLO11s Best"
+        }
+      },
+      {
+        "id": "a1024_flip",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/bt1-rgbdt-yolo11s-1024-b4-60ep/weights/best.pt",
+          "sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+          "modality": "RGB-IR-Depth",
+          "model": "YOLO11s Best"
+        }
+      },
+      {
+        "id": "f3_r0_1024",
+        "checkpoint": "R0Full",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r8-e1-R0-full-20261126-180534-train/weights/last.pt",
+          "sha256": "775015f38a0a03a37be7afc7c6922bf7c7cfd83fb15de4823dc1773c383b387b",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "r1full_1280",
+        "checkpoint": "R1Full",
+        "weight": 0.6363636363636364,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r7-r1-full-20261125-223518-r1-train/weights/last.pt",
+          "sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "r1full_1280_flip",
+        "checkpoint": "R1Full",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r7-r1-full-20261125-223518-r1-train/weights/last.pt",
+          "sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "r1full_1536",
+        "checkpoint": "R1Full",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r7-r1-full-20261125-223518-r1-train/weights/last.pt",
+          "sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "r1full_tiles_2x2",
+        "checkpoint": "R1Full",
+        "weight": 0.1590909090909091,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r7-r1-full-20261125-223518-r1-train/weights/last.pt",
+          "sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "f3_b2long_1280",
+        "checkpoint": "B2LongFull",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r8-e1-B2Long-full-20261126-180534-train/weights/last.pt",
+          "sha256": "038c6d592f31920e301ffa460d34199ee35cd8fc9487e79f3a3419129bd7ac47",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "R",
+        "checkpoint": "R",
+        "weight": 2,
+        "checkpoint_identity": {
+          "sha256": "73dd9f4c594913e9aa32e34872f71ed212303b376c4ec31db014ae5d649045c1",
+          "model": "RT-DETR Train2000",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "D",
+        "checkpoint": "D",
+        "weight": 2,
+        "checkpoint_identity": {
+          "sha256": "7b4be3a3e29f2fef492c1d01bdfe7aaa11808d0d1c011180712f15905ca4874c",
+          "model": "DEIM-L Final100 EMA",
+          "run": "mmd-r12-deim-L-1024-b2-20261127-221714-train",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "F",
+        "checkpoint": "F",
+        "weight": 4,
+        "checkpoint_identity": {
+          "sha256": "ba464af687a5f6738c31817462f98e9d407ac4db3390b416a22be0232d313896",
+          "model": "RF-DETR Final last.ckpt",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "W",
+        "checkpoint": "W",
+        "weight": 4,
+        "checkpoint_identity": {
+          "sha256": "9c07f225367b47120a10c93e588d62f496ebe439d42cd519a017e26293c71eb3",
+          "model": "DEIMv2-L Best87 EMA, complete four-window A",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "R6",
+        "checkpoint": "R6",
+        "weight": 0.5,
+        "checkpoint_identity": {
+          "sha256": "48e2484819d3a431c47a401d34705f3e6ead46979191cfeb13491aae44738b39",
+          "model": "D-FINE-L RGBIR Best",
+          "modality": "RGB-IR"
+        }
+      },
+      {
+        "id": "R7",
+        "checkpoint": "R7",
+        "weight": 0.5,
+        "checkpoint_identity": {
+          "sha256": "0bacecc1eac8cc2c72ac5b018192ba633d7e344b59dcbce8bb478a5725ff02a6",
+          "model": "DEIMv2-L RGBIR 1024 Final100 EMA",
+          "modality": "RGB-IR"
+        }
+      },
+      {
+        "id": "XFinal",
+        "checkpoint": "XFinal",
+        "weight": 4,
+        "checkpoint_identity": {
+          "sha256": "592ccd9ca0c2e9bb4d7418f5854584cef18e0416050490514aad0b9271c136ff",
+          "model": "R28 DEIMv2-X Train1400 Final100 EMA",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "R34",
+        "checkpoint": "R34",
+        "weight": 4,
+        "checkpoint_identity": {
+          "path": "runs/ops/r34-x-full/train/final100-ema.pth",
+          "sha256": "a99c83920c6cf4722b99980f7050fa2f91438b7677e65ede770900d55bf8b57d",
+          "model": "R34 DEIMv2-X Train2000 Final100 EMA",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "C3",
+        "checkpoint": "C3",
+        "weight": 4,
+        "checkpoint_identity": {
+          "path": "runs/ops/r38-c3/train/final100-ema.pth",
+          "sha256": "cb8e887c7579c86ac440701591efd98abe182de867f286fae692eb06d43841be",
+          "model": "R38 DEIMv2-X Train1400 Final100 EMA",
+          "epoch": 100,
+          "ema_updates": 8790,
+          "modality": "RGB",
+          "inference": "RGB straight-resize1024/ImageNet FP32 native query-class top300, threshold0, no NMS, original clipped normalized coordinates",
+          "h600_candidate_sha256": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc"
+        }
+      },
+      {
+        "id": "Best",
+        "checkpoint": "Best",
+        "weight": 4,
+        "checkpoint_identity": {
+          "source_path": "/root/autodl-tmp/deimv2_work/runs/deimv2l_rgbir_fuse_1280/best.pth",
+          "sha256": "0f271d57ebcec623ee73eb173cfd2bece4e149db4068676477512fe12d58d5f7",
+          "model": "Round8 DEIMv2-L RGBIR 1280 Best79 EMA",
+          "epoch": 79,
+          "modality": "RGB-IR",
+          "inference": "same-name RGB then three-channel IR, 6 channels; straight-resize1280; RGB ImageNet normalization in model; FP32 native query-class top300; ir_override=none; original admitted exporter threshold/clip semantics",
+          "h600_candidate_sha256": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3"
+        }
+      }
+    ],
+    "total_weight": 32.5,
+    "postprocessing": {
+      "base_builder": "r32_production.base(R29, r29_astra_production), then original R6/R7/XFinal/R34 NMS70 streams in order",
+      "new_parent_nms": 0.7,
+      "wbf_iou": 0.75,
+      "conf_type": "avg",
+      "allows_overflow": false,
+      "witnesses": [
+        "R6-NMS70",
+        "R7-NMS70"
+      ],
+      "features": 32,
+      "head": {
+        "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+        "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78"
+      },
+      "pretop": 200,
+      "score": "sqrt(WBF confidence * clip(head utility,.001,1))",
+      "cutoff": "confidence > float32(.001)",
+      "top": 100,
+      "production_function": "r38_round8_fusion.predict"
+    },
+    "test_candidates": [
+      "C3",
+      "Best"
+    ]
+  },
+  "V27": {
+    "streams": [
+      {
+        "id": "a1024",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/bt1-rgbdt-yolo11s-1024-b4-60ep/weights/best.pt",
+          "sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+          "modality": "RGB-IR-Depth",
+          "model": "YOLO11s Best"
+        }
+      },
+      {
+        "id": "f3_b2long_1024",
+        "checkpoint": "B2LongFull",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r8-e1-B2Long-full-20261126-180534-train/weights/last.pt",
+          "sha256": "038c6d592f31920e301ffa460d34199ee35cd8fc9487e79f3a3419129bd7ac47",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "a1152",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/bt1-rgbdt-yolo11s-1024-b4-60ep/weights/best.pt",
+          "sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+          "modality": "RGB-IR-Depth",
+          "model": "YOLO11s Best"
+        }
+      },
+      {
+        "id": "b1152",
+        "checkpoint": "B",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/bt1-rgb-yolo11s-1024-b4-60ep/weights/best.pt",
+          "sha256": "537cb7cd3f2e786ef1eceaa06fe2a1076c13911f0f428c9db006a72f5e50369d",
+          "modality": "RGB",
+          "model": "YOLO11s Best"
+        }
+      },
+      {
+        "id": "b1024_flip",
+        "checkpoint": "B",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/bt1-rgb-yolo11s-1024-b4-60ep/weights/best.pt",
+          "sha256": "537cb7cd3f2e786ef1eceaa06fe2a1076c13911f0f428c9db006a72f5e50369d",
+          "modality": "RGB",
+          "model": "YOLO11s Best"
+        }
+      },
+      {
+        "id": "a1024_flip",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/bt1-rgbdt-yolo11s-1024-b4-60ep/weights/best.pt",
+          "sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+          "modality": "RGB-IR-Depth",
+          "model": "YOLO11s Best"
+        }
+      },
+      {
+        "id": "f3_r0_1024",
+        "checkpoint": "R0Full",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r8-e1-R0-full-20261126-180534-train/weights/last.pt",
+          "sha256": "775015f38a0a03a37be7afc7c6922bf7c7cfd83fb15de4823dc1773c383b387b",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "r1full_1280",
+        "checkpoint": "R1Full",
+        "weight": 0.6363636363636364,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r7-r1-full-20261125-223518-r1-train/weights/last.pt",
+          "sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "r1full_1280_flip",
+        "checkpoint": "R1Full",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r7-r1-full-20261125-223518-r1-train/weights/last.pt",
+          "sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "r1full_1536",
+        "checkpoint": "R1Full",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r7-r1-full-20261125-223518-r1-train/weights/last.pt",
+          "sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "r1full_tiles_2x2",
+        "checkpoint": "R1Full",
+        "weight": 0.1590909090909091,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r7-r1-full-20261125-223518-r1-train/weights/last.pt",
+          "sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "f3_b2long_1280",
+        "checkpoint": "B2LongFull",
+        "weight": 0.3181818181818182,
+        "checkpoint_identity": {
+          "path": "runs/rgbdt/mmd-r8-e1-B2Long-full-20261126-180534-train/weights/last.pt",
+          "sha256": "038c6d592f31920e301ffa460d34199ee35cd8fc9487e79f3a3419129bd7ac47",
+          "modality": "RGB",
+          "model": "YOLO11s Train2000 Final150"
+        }
+      },
+      {
+        "id": "R",
+        "checkpoint": "R",
+        "weight": 2,
+        "checkpoint_identity": {
+          "sha256": "73dd9f4c594913e9aa32e34872f71ed212303b376c4ec31db014ae5d649045c1",
+          "model": "RT-DETR Train2000",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "D",
+        "checkpoint": "D",
+        "weight": 2,
+        "checkpoint_identity": {
+          "sha256": "7b4be3a3e29f2fef492c1d01bdfe7aaa11808d0d1c011180712f15905ca4874c",
+          "model": "DEIM-L Final100 EMA",
+          "run": "mmd-r12-deim-L-1024-b2-20261127-221714-train",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "F",
+        "checkpoint": "F",
+        "weight": 4,
+        "checkpoint_identity": {
+          "sha256": "ba464af687a5f6738c31817462f98e9d407ac4db3390b416a22be0232d313896",
+          "model": "RF-DETR Final last.ckpt",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "W",
+        "checkpoint": "W",
+        "weight": 4,
+        "checkpoint_identity": {
+          "sha256": "9c07f225367b47120a10c93e588d62f496ebe439d42cd519a017e26293c71eb3",
+          "model": "DEIMv2-L Best87 EMA, complete four-window A",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "R6",
+        "checkpoint": "R6",
+        "weight": 0.5,
+        "checkpoint_identity": {
+          "sha256": "48e2484819d3a431c47a401d34705f3e6ead46979191cfeb13491aae44738b39",
+          "model": "D-FINE-L RGBIR Best",
+          "modality": "RGB-IR"
+        }
+      },
+      {
+        "id": "R7",
+        "checkpoint": "R7",
+        "weight": 0.5,
+        "checkpoint_identity": {
+          "sha256": "0bacecc1eac8cc2c72ac5b018192ba633d7e344b59dcbce8bb478a5725ff02a6",
+          "model": "DEIMv2-L RGBIR 1024 Final100 EMA",
+          "modality": "RGB-IR"
+        }
+      },
+      {
+        "id": "XFinal",
+        "checkpoint": "XFinal",
+        "weight": 4,
+        "checkpoint_identity": {
+          "sha256": "592ccd9ca0c2e9bb4d7418f5854584cef18e0416050490514aad0b9271c136ff",
+          "model": "R28 DEIMv2-X Train1400 Final100 EMA",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "R34",
+        "checkpoint": "R34",
+        "weight": 4,
+        "checkpoint_identity": {
+          "path": "runs/ops/r34-x-full/train/final100-ema.pth",
+          "sha256": "a99c83920c6cf4722b99980f7050fa2f91438b7677e65ede770900d55bf8b57d",
+          "model": "R34 DEIMv2-X Train2000 Final100 EMA",
+          "modality": "RGB"
+        }
+      },
+      {
+        "id": "Best",
+        "checkpoint": "Best",
+        "weight": 2,
+        "checkpoint_identity": {
+          "source_path": "/root/autodl-tmp/deimv2_work/runs/deimv2l_rgbir_fuse_1280/best.pth",
+          "sha256": "0f271d57ebcec623ee73eb173cfd2bece4e149db4068676477512fe12d58d5f7",
+          "model": "Round8 DEIMv2-L RGBIR 1280 Best79 EMA",
+          "epoch": 79,
+          "modality": "RGB-IR",
+          "inference": "same-name RGB then three-channel IR, 6 channels; straight-resize1280; RGB ImageNet normalization in model; FP32 native query-class top300; ir_override=none; original admitted exporter threshold/clip semantics",
+          "h600_candidate_sha256": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3"
+        }
+      },
+      {
+        "id": "Final",
+        "checkpoint": "Final",
+        "weight": 2,
+        "checkpoint_identity": {
+          "source_path": "/root/autodl-tmp/deimv2_work/runs/deimv2l_rgbir_fuse_1280/epoch100.pth",
+          "sha256": "e888d72ed1cb1cf7751d115a7648e0059b95c6fca63f933c7f52c10a8b0d45ed",
+          "model": "Round8 DEIMv2-L RGBIR 1280 Final100 EMA",
+          "epoch": 100,
+          "last_epoch_zero_based": 99,
+          "ema_updates": 8800,
+          "modality": "RGB-IR",
+          "inference": "same-name RGB then three-channel IR, 6 channels; straight-resize1280; RGB ImageNet normalization in model; FP32 native query-class top300; ir_override=none; original admitted exporter threshold/clip semantics",
+          "h600_candidate_sha256": "43bfcc617559bb3b35526e3a27f185192cc38503cede74d0c0e3af5b5fef8c98"
+        }
+      }
+    ],
+    "total_weight": 28.5,
+    "postprocessing": {
+      "base_builder": "r32_production.base(R29, r29_astra_production), then original R6/R7/XFinal/R34 NMS70 streams in order",
+      "new_parent_nms": 0.7,
+      "wbf_iou": 0.75,
+      "conf_type": "avg",
+      "allows_overflow": false,
+      "witnesses": [
+        "R6-NMS70",
+        "R7-NMS70"
+      ],
+      "features": 32,
+      "head": {
+        "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+        "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78"
+      },
+      "pretop": 200,
+      "score": "sqrt(WBF confidence * clip(head utility,.001,1))",
+      "cutoff": "confidence > float32(.001)",
+      "top": 100,
+      "production_function": "r38_round8_fusion.predict"
+    },
+    "test_candidates": [
+      "Best",
+      "Final"
+    ]
+  }
+}

@@ -1,0 +1,488 @@
+{
+  "results": {
+    "CB-V16": {
+      "interpretation": "historical image holdout, repeated selection/shared-scene bias",
+      "unique_observables": {
+        "0.5": {
+          "nms_unique_gt": 0,
+          "in_saved_candidate_rows": 0,
+          "missing_from_gt_best_candidate_rows": 0,
+          "observable": {
+            "rows": 0,
+            "scenes": 0,
+            "images": 0,
+            "high_score": 0,
+            "two_witnesses": 0,
+            "both": 0,
+            "x_agree_ge90": 0,
+            "sizes": {},
+            "slices": {}
+          },
+          "current_final_retained": 0,
+          "saved_target_bound_clusters": 0,
+          "target_bound_clusters_final_selected": 0,
+          "c3_hit_fused_miss": 0,
+          "relative_witness_margin_ge005": 0,
+          "full_coordinate_condition": 0
+        },
+        "0.75": {
+          "nms_unique_gt": 8,
+          "in_saved_candidate_rows": 8,
+          "missing_from_gt_best_candidate_rows": 0,
+          "observable": {
+            "rows": 8,
+            "scenes": 8,
+            "images": 8,
+            "high_score": 3,
+            "two_witnesses": 4,
+            "both": 3,
+            "x_agree_ge90": 1,
+            "sizes": {
+              "small": 3,
+              "medium": 3,
+              "large": 2
+            },
+            "slices": {
+              "novel": 3,
+              "shared": 5
+            }
+          },
+          "current_final_retained": 2,
+          "saved_target_bound_clusters": 8,
+          "target_bound_clusters_final_selected": 5,
+          "c3_hit_fused_miss": 4,
+          "relative_witness_margin_ge005": 0,
+          "full_coordinate_condition": 0
+        },
+        "0.9": {
+          "nms_unique_gt": 21,
+          "in_saved_candidate_rows": 21,
+          "missing_from_gt_best_candidate_rows": 0,
+          "observable": {
+            "rows": 21,
+            "scenes": 20,
+            "images": 21,
+            "high_score": 17,
+            "two_witnesses": 20,
+            "both": 17,
+            "x_agree_ge90": 12,
+            "sizes": {
+              "medium": 14,
+              "large": 5,
+              "small": 2
+            },
+            "slices": {
+              "shared": 16,
+              "novel": 5
+            }
+          },
+          "current_final_retained": 5,
+          "saved_target_bound_clusters": 20,
+          "target_bound_clusters_final_selected": 19,
+          "c3_hit_fused_miss": 14,
+          "relative_witness_margin_ge005": 0,
+          "full_coordinate_condition": 0
+        },
+        "0.95": {
+          "nms_unique_gt": 19,
+          "in_saved_candidate_rows": 19,
+          "missing_from_gt_best_candidate_rows": 0,
+          "observable": {
+            "rows": 19,
+            "scenes": 17,
+            "images": 19,
+            "high_score": 19,
+            "two_witnesses": 19,
+            "both": 19,
+            "x_agree_ge90": 14,
+            "sizes": {
+              "medium": 7,
+              "large": 12
+            },
+            "slices": {
+              "shared": 12,
+              "novel": 7
+            }
+          },
+          "current_final_retained": 2,
+          "saved_target_bound_clusters": 19,
+          "target_bound_clusters_final_selected": 19,
+          "c3_hit_fused_miss": 17,
+          "relative_witness_margin_ge005": 0,
+          "full_coordinate_condition": 0
+        }
+      },
+      "high_score_two_witnesses": {
+        "n": 4628,
+        "scenes": 361,
+        "images": 593,
+        "coverage_rows": {
+          "0.5": 3425,
+          "0.75": 2541,
+          "0.9": 1039,
+          "0.95": 386
+        },
+        "distinct_gt": {
+          "0.5": 3385,
+          "0.75": 2541,
+          "0.9": 1039,
+          "0.95": 386
+        },
+        "classification_ge50": 40,
+        "low_same_and_other": 735,
+        "existing_final_agreement_ge50": 4620
+      },
+      "coordinate_condition_all_saved": {
+        "rows": 0,
+        "fused_matched": 0,
+        "c3_matched": 0,
+        "final_selected": 0
+      },
+      "c3_vs_family": {
+        "XFinal": {
+          "all": {
+            "n": 3990,
+            "mean_c3_minus_source": -0.0010342340398218875,
+            "better_001": 1447,
+            "worse_001": 1470,
+            "changes": {
+              "0.5": {
+                "gained": 84,
+                "lost": 105
+              },
+              "0.75": {
+                "gained": 125,
+                "lost": 142
+              },
+              "0.9": {
+                "gained": 172,
+                "lost": 187
+              },
+              "0.95": {
+                "gained": 104,
+                "lost": 103
+              }
+            },
+            "note": "Same real cluster and same fused-bound GT; confidence-selected members, not GT-best candidates. Different rows can share a GT."
+          },
+          "high_score": {
+            "n": 3381,
+            "mean_c3_minus_source": -0.0008606116387384995,
+            "better_001": 1181,
+            "worse_001": 1207,
+            "changes": {
+              "0.5": {
+                "gained": 20,
+                "lost": 32
+              },
+              "0.75": {
+                "gained": 97,
+                "lost": 117
+              },
+              "0.9": {
+                "gained": 161,
+                "lost": 173
+              },
+              "0.95": {
+                "gained": 104,
+                "lost": 97
+              }
+            },
+            "note": "Same real cluster and same fused-bound GT; confidence-selected members, not GT-best candidates. Different rows can share a GT."
+          }
+        },
+        "Full": {
+          "all": {
+            "n": 0
+          },
+          "high_score": {
+            "n": 0
+          }
+        }
+      }
+    },
+    "CB-V20": {
+      "interpretation": "V26 H600 proxy; Full overlaps all evaluation images",
+      "unique_observables": {
+        "0.5": {
+          "nms_unique_gt": 0,
+          "in_saved_candidate_rows": 0,
+          "missing_from_gt_best_candidate_rows": 0,
+          "observable": {
+            "rows": 0,
+            "scenes": 0,
+            "images": 0,
+            "high_score": 0,
+            "two_witnesses": 0,
+            "both": 0,
+            "x_agree_ge90": 0,
+            "sizes": {},
+            "slices": {}
+          },
+          "current_final_retained": 0,
+          "saved_target_bound_clusters": 0,
+          "target_bound_clusters_final_selected": 0,
+          "c3_hit_fused_miss": 0,
+          "relative_witness_margin_ge005": 0,
+          "full_coordinate_condition": 0
+        },
+        "0.75": {
+          "nms_unique_gt": 3,
+          "in_saved_candidate_rows": 3,
+          "missing_from_gt_best_candidate_rows": 0,
+          "observable": {
+            "rows": 3,
+            "scenes": 3,
+            "images": 3,
+            "high_score": 1,
+            "two_witnesses": 1,
+            "both": 1,
+            "x_agree_ge90": 0,
+            "sizes": {
+              "medium": 2,
+              "large": 1
+            },
+            "slices": {
+              "shared": 3
+            }
+          },
+          "current_final_retained": 0,
+          "saved_target_bound_clusters": 3,
+          "target_bound_clusters_final_selected": 2,
+          "c3_hit_fused_miss": 2,
+          "relative_witness_margin_ge005": 0,
+          "full_coordinate_condition": 0
+        },
+        "0.9": {
+          "nms_unique_gt": 8,
+          "in_saved_candidate_rows": 8,
+          "missing_from_gt_best_candidate_rows": 0,
+          "observable": {
+            "rows": 8,
+            "scenes": 7,
+            "images": 8,
+            "high_score": 6,
+            "two_witnesses": 7,
+            "both": 6,
+            "x_agree_ge90": 3,
+            "sizes": {
+              "medium": 7,
+              "small": 1
+            },
+            "slices": {
+              "shared": 7,
+              "novel": 1
+            }
+          },
+          "current_final_retained": 1,
+          "saved_target_bound_clusters": 7,
+          "target_bound_clusters_final_selected": 6,
+          "c3_hit_fused_miss": 5,
+          "relative_witness_margin_ge005": 0,
+          "full_coordinate_condition": 0
+        },
+        "0.95": {
+          "nms_unique_gt": 11,
+          "in_saved_candidate_rows": 11,
+          "missing_from_gt_best_candidate_rows": 0,
+          "observable": {
+            "rows": 11,
+            "scenes": 9,
+            "images": 11,
+            "high_score": 11,
+            "two_witnesses": 11,
+            "both": 11,
+            "x_agree_ge90": 8,
+            "sizes": {
+              "medium": 6,
+              "large": 5
+            },
+            "slices": {
+              "shared": 9,
+              "novel": 2
+            }
+          },
+          "current_final_retained": 1,
+          "saved_target_bound_clusters": 11,
+          "target_bound_clusters_final_selected": 11,
+          "c3_hit_fused_miss": 10,
+          "relative_witness_margin_ge005": 0,
+          "full_coordinate_condition": 0
+        }
+      },
+      "high_score_two_witnesses": {
+        "n": 4628,
+        "scenes": 361,
+        "images": 593,
+        "coverage_rows": {
+          "0.5": 3425,
+          "0.75": 2541,
+          "0.9": 1039,
+          "0.95": 386
+        },
+        "distinct_gt": {
+          "0.5": 3385,
+          "0.75": 2541,
+          "0.9": 1039,
+          "0.95": 386
+        },
+        "classification_ge50": 40,
+        "low_same_and_other": 735,
+        "existing_final_agreement_ge50": 4623
+      },
+      "coordinate_condition_all_saved": {
+        "rows": 1,
+        "fused_matched": 1,
+        "c3_matched": 1,
+        "final_selected": 1
+      },
+      "c3_vs_family": {
+        "XFinal": {
+          "all": {
+            "n": 3976,
+            "mean_c3_minus_source": -0.0008260616144348019,
+            "better_001": 1439,
+            "worse_001": 1462,
+            "changes": {
+              "0.5": {
+                "gained": 82,
+                "lost": 97
+              },
+              "0.75": {
+                "gained": 123,
+                "lost": 138
+              },
+              "0.9": {
+                "gained": 172,
+                "lost": 189
+              },
+              "0.95": {
+                "gained": 104,
+                "lost": 103
+              }
+            },
+            "note": "Same real cluster and same fused-bound GT; confidence-selected members, not GT-best candidates. Different rows can share a GT."
+          },
+          "high_score": {
+            "n": 3379,
+            "mean_c3_minus_source": -0.0010553278797045664,
+            "better_001": 1177,
+            "worse_001": 1208,
+            "changes": {
+              "0.5": {
+                "gained": 19,
+                "lost": 31
+              },
+              "0.75": {
+                "gained": 96,
+                "lost": 118
+              },
+              "0.9": {
+                "gained": 161,
+                "lost": 174
+              },
+              "0.95": {
+                "gained": 104,
+                "lost": 97
+              }
+            },
+            "note": "Same real cluster and same fused-bound GT; confidence-selected members, not GT-best candidates. Different rows can share a GT."
+          }
+        },
+        "Full": {
+          "all": {
+            "n": 3999,
+            "mean_c3_minus_source": -0.04208787998006246,
+            "better_001": 515,
+            "worse_001": 2867,
+            "changes": {
+              "0.5": {
+                "gained": 70,
+                "lost": 137
+              },
+              "0.75": {
+                "gained": 32,
+                "lost": 424
+              },
+              "0.9": {
+                "gained": 47,
+                "lost": 739
+              },
+              "0.95": {
+                "gained": 37,
+                "lost": 526
+              }
+            },
+            "note": "Same real cluster and same fused-bound GT; confidence-selected members, not GT-best candidates. Different rows can share a GT."
+          },
+          "high_score": {
+            "n": 3300,
+            "mean_c3_minus_source": -0.04359754383405194,
+            "better_001": 320,
+            "worse_001": 2418,
+            "changes": {
+              "0.5": {
+                "gained": 17,
+                "lost": 35
+              },
+              "0.75": {
+                "gained": 21,
+                "lost": 351
+              },
+              "0.9": {
+                "gained": 42,
+                "lost": 669
+              },
+              "0.95": {
+                "gained": 37,
+                "lost": 492
+              }
+            },
+            "note": "Same real cluster and same fused-bound GT; confidence-selected members, not GT-best candidates. Different rows can share a GT."
+          }
+        }
+      }
+    }
+  },
+  "source_report_sha256": "fefa64ea953d682ddea0d71f71acdf29b59dfa70f723d11961e6096b570992dd",
+  "source_sha256": "64c2d11d82f96b88bec0b997317ea640c984a0e37116108f0ec9a8a99e3bd484",
+  "seconds": 1.6719999999040738,
+  "resource": {
+    "priority": "Priority.BELOW_NORMAL_PRIORITY_CLASS",
+    "peak_wset": 503427072,
+    "threads": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libopenblas",
+        "filepath": "C:\\Users\\96451\\.conda\\envs\\fusion\\Lib\\site-packages\\numpy.libs\\libopenblas64__v0.3.23-293-gc2f4bdbb-gcc_10_3_0-2bde3a66a51006b2b53eb373ff767a3f.dll",
+        "version": "0.3.23.dev",
+        "threading_layer": "pthreads",
+        "architecture": "Cooperlake"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "vcomp",
+        "filepath": "C:\\Users\\96451\\.conda\\envs\\fusion\\Lib\\site-packages\\sklearn\\.libs\\vcomp140.dll",
+        "version": null
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "C:\\Users\\96451\\.conda\\envs\\fusion\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-f07f5a5d207a3a47104dca54d6d0c86a.dll",
+        "version": "0.3.28",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      }
+    ],
+    "torch_imported": false,
+    "available_memory": 6374387712
+  },
+  "exit_code": 0,
+  "note": "Post-audit descriptive summaries of saved rows only. No new signals, thresholds, scores or interventions."
+}

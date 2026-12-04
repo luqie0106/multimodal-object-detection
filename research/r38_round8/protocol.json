@@ -1,0 +1,43 @@
+{
+  "schema": "mmd-r38-round8-bounded-joint-v1",
+  "decision_date": "2026-12-04",
+  "increment": {
+    "path": "runs/research/mmd-r38-round8/increment-01/evidence",
+    "report_sha256": "0cc6606b71dbf9b47a0cb8171eeb9b138568b31a0d31da8854ded77489a6765f"
+  },
+  "basis": "C3 retains 20/19 NMS .90/.95 GT not in V16 pool or either 1280 parent. Best and Final retain distinct .90/.95 opportunities. Test all five distinct mechanisms once, each under historical V16 and mixed-training V20. C3-V16 is lineage-only replay of existing evaluation; nine new scores, zero baseline scores or bootstrap.",
+  "dose": "C3=4 follows predeclared R38 strong-parent dose. A sole 1280 parent=4 follows frozen Round8. Best+Final share one new weight-4 budget (2 each) because they are checkpoints of one run; avoid blindly allocating 8 to that correlated trajectory. Preserve all V20 old weights. This budget convention is not a claim of independent votes or optimality. No alternate dose after results.",
+  "source_sha256": {
+    "research/r38_round8/joint.py": "3e025708dba164cbbd25e3f1e7cf05b28e1d6a2c5219859ac95f9bcdc2ead1b7",
+    "r38_round8_fusion.py": "9850b2d4709b67c91e8b1ab5c25719df2528bc1cd05ffc7c9fc2fba09e963b9a",
+    "research/round8/box_api.py": "63d67343b94aad3a66344987b94769348ef9d381ed7ca91d49519f51f1147f27",
+    "r38_r39_credit.py": "d0c24ff909899d9775ebeca9fbf9be78eccb8383faf24cdc6415b416f82fe249",
+    "postproc_eval.py": "cdb6f6eef11ee59e5a4c010347c018ad7e7bd2529c7c76c9a3803f559675d702",
+    "e05_competition_eval.py": "22e1ed8895aa9081875fd4385369caa3cf64fad89a6a3bbbd102f1f57ce728a2"
+  },
+  "cases": {
+    "C3-V16": {
+      "base": "V16", "additions": {"C3": 4},
+      "cached": {
+        "path": "runs/ops/r38-c3/evaluations/attempt-20261203T130404552Z-332c15d5/add4.json.gz",
+        "sha256": "2d80fd911d615d9cc2463799cf64b6c8d4f7ebee7a9e5b202c9d77373a28d8f4"
+      },
+      "cached_score": {
+        "path": "runs/ops/r38-c3/evaluations/attempt-20261203T130404552Z-332c15d5/report.json",
+        "sha256": "c50491dea16ba9f314e79004f4b253fbbe4060360923e2369839da644fd30e86", "key": "add4"
+      }
+    },
+    "C3-V20": {"base": "V20", "additions": {"C3": 4}},
+    "CF-V16": {"base": "V16", "additions": {"C3": 4, "Final": 4}},
+    "CF-V20": {"base": "V20", "additions": {"C3": 4, "Final": 4}},
+    "CB-V16": {"base": "V16", "additions": {"C3": 4, "Best": 4}},
+    "CB-V20": {"base": "V20", "additions": {"C3": 4, "Best": 4}},
+    "CBF-V16": {"base": "V16", "additions": {"C3": 4, "Best": 2, "Final": 2}},
+    "CBF-V20": {"base": "V20", "additions": {"C3": 4, "Best": 2, "Final": 2}},
+    "BF-V16": {"base": "V16", "additions": {"Best": 2, "Final": 2}},
+    "BF-V20": {"base": "V20", "additions": {"Best": 2, "Final": 2}}
+  },
+  "contract": "new native class-NMS .70 once; append in JSON order; WBF .75/avg/no overflow; original R6/R7 witnesses and 32-feature OOF head; cutoff float32(.001), pre200, final100. Production uses original full deployment head.",
+  "resources": {"host": "Windows tianxuan", "process_workers": 4, "numeric_threads_per_worker": 2, "priority": "Normal", "cuda": false, "mps": false},
+  "stop": "After one bounded joint run, freeze mechanism-supported V24+ candidates and production assets. No weight rescue, new architecture, C4 wait, Test selection or Test inference. H600 is diagnostic, not an absolute admission gate."
+}

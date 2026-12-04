@@ -1,0 +1,67 @@
+{
+  "version": "V27",
+  "exit_code": 0,
+  "freeze_sha256": "f97c1937166a7f2deca61a4cc5fac49ca5140af184a48a7106c471c02d2ef5e7",
+  "images": 1000,
+  "boxes": 100000,
+  "classes_allowed": 12,
+  "max_boxes_contract": 100,
+  "txt_sha256": "0b5ed6b5fcafca9c12ac49740a67d99a751f1c0b275942650c97ad9c2d32ef2f",
+  "started_utc": "2026-12-04T07:20:29.686212+00:00",
+  "completed_utc": "2026-12-04T07:25:32.333028+00:00",
+  "results_sha256": "059d5f83cc67f1830ccbeaa29f8b66596b88d80e60f50428ef55b51db1e909d5",
+  "results_bytes": 2503623,
+  "project_sha256": "230a792350d253a751e227b988bbdd3998f67e1012fa4b94752f8566e92d241f",
+  "project_bytes": 183496,
+  "project_files": 99,
+  "recursive_extracted_files": 99,
+  "compact_replay_images": 1000,
+  "compact_replay_exit_code": 0,
+  "no_nested_archives": true,
+  "shared_native_candidates": true,
+  "threads": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 2,
+      "prefix": "libopenblas",
+      "filepath": "C:\\Users\\96451\\.conda\\envs\\fusion\\Lib\\site-packages\\numpy.libs\\libopenblas64__v0.3.23-293-gc2f4bdbb-gcc_10_3_0-2bde3a66a51006b2b53eb373ff767a3f.dll",
+      "version": "0.3.23.dev",
+      "threading_layer": "pthreads",
+      "architecture": "Cooperlake"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 2,
+      "prefix": "vcomp",
+      "filepath": "C:\\Users\\96451\\.conda\\envs\\fusion\\Lib\\site-packages\\sklearn\\.libs\\vcomp140.dll",
+      "version": null
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 2,
+      "prefix": "libscipy_openblas",
+      "filepath": "C:\\Users\\96451\\.conda\\envs\\fusion\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-f07f5a5d207a3a47104dca54d6d0c86a.dll",
+      "version": "0.3.28",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    }
+  ],
+  "packaging_only": true,
+  "original_project_sha256": "30ae0d5724e6a0ae0ad7d558782d4ac63284f33e35234f94a44121eeb93f105a",
+  "removed_files": [
+    "vendor/deimv2/engine/solver/__init__.py",
+    "vendor/deimv2/engine/solver/_solver.py",
+    "vendor/deimv2/engine/solver/clas_engine.py",
+    "vendor/deimv2/engine/solver/clas_solver.py",
+    "vendor/deimv2/engine/solver/det_engine.py",
+    "vendor/deimv2/engine/solver/det_solver.py",
+    "configs/C3.json"
+  ],
+  "upstream_license_sha256": "b37be47a42584f1dd7d90654a7ee1de83225a0a6e398238871cb0155a41733e6",
+  "native_import_check_exit": 0,
+  "model_forwards_during_packaging": 0,
+  "packaged_utc": "2026-12-04T07:38:40.539454+00:00"
+}

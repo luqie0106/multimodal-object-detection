@@ -1,0 +1,21 @@
+{
+  "schema": "mmd-r42-fixed-family-budget-v1",
+  "date": "2026-12-04",
+  "authorization": "After accepting the conditional audit's negative result, user explicitly requested the original finite family-budget controls. Conditional failure does not veto this study. No further signals or weight search.",
+  "cases": {
+    "current": {"XFinal": 4, "Full": 4, "C3": 4},
+    "A": {"XFinal": 4, "Full": 4, "C3": 2},
+    "B": {"XFinal": 2, "Full": 4, "C3": 2},
+    "C": {"XFinal": 3, "Full": 4, "C3": 3},
+    "noC3": {"XFinal": 4, "Full": 4, "C3": 0},
+    "oldX6": {"XFinal": 6, "Full": 4, "C3": 0}
+  },
+  "contexts": {"withFull": "V26 H600 proxy, Full trained on every H600 image", "withoutFull": "Same cases omit Full; historical image holdout with selection/shared-scene bias"},
+  "contrasts": {"A-current": "C3 dose 4 to 2, family budget 12 to 10", "B-current": "oldX/C3 share original weight4, family budget 12 to 8", "C-current": "oldX/C3 share weight6 equally, family budget12 to10", "C-A": "same total10 and Full4, move one weight from oldX to C3", "B-noC3": "same total8 and Full4, split oldX4 into oldX2+C3 2", "A-oldX6": "same total10 and Full4, split oldX6 into oldX4+C3 2", "C-oldX6": "same total10 and Full4, split oldX6 into oldX3+C3 3", "oldX6-noC3": "budget-only increase using existing oldX; no new candidate information", "C-B": "constant oldX:C3 ratio1:1 and Full4, increase shared portion4 to6"},
+  "contract": "Complete ordered V16 historical proxy sources; Full when present; C3 when present; Best1280x4 last. Exactly one NMS70 per native source. WBF75/avg/no-overflow, original R6/R7 witnesses, 32-feature original OOF heads, cutoff/pre200/top100 unchanged. Production uses original full deployment head.",
+  "reuse": "Replay current and noC3 against sealed 600-image outputs, reuse their AP. Eight new AP evaluations. Reuse original GT, NMS novelty/stage arrays and all raw parent diagnostics. No new raw-parent survey, inference, head fit or bootstrap.",
+  "analysis": "Actual cluster membership signatures invariant to source weight; same-membership coordinate and pre200 RealCredit-feature changes; member/fused same-GT geometry; NMS-unique C3 stage retention; final coverage by size and scene. No GT chooses any output.",
+  "interpretation": "Weights alter score-weighted greedy association, coordinate average, WBF confidence, cutoff/top200 and RealCredit inputs. Same total weight does not make one versus two streams identical. Matched-cluster comparisons are conditional, not additive AP attribution. Full-overlap H600 AP cannot select the winner.",
+  "stop": "Run this finite matrix once. Freeze V28+ only if observable actual complementarity and reduced disturbance support it across the historical holdout and training-overlap diagnostics. No score rescue, new weights/signals, Test1000 use or formal production.",
+  "resources": {"host": "Windows tianxuan CPU", "workers": 4, "numeric_threads": 1, "priority": "BelowNormal"}
+}
