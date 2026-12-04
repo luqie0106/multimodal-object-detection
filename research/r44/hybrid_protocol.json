@@ -1,0 +1,11 @@
+{
+ "schema":"mmd-r44-semantic-calibrated-vote-v1",
+ "reason":"CalibratedSoft->CalibratedVote gains1.472331pp and family cap adds .528080pp, but native-only ranking remains2.925595pp below baseline. Test coordinate operator alone with the stronger expanded semantic anchors. Unlike failed absolute-quality argmax, this is narrow continuous kernel voting with fold-local source calibration and bounded family mass.",
+ "methods":{"TransferCalibratedVote":"TransferExpanded scores/classes/order/count, calibrated native family-capped coordinate voting","ContextCalibratedVote":"ExpandedContext scores/classes/order/count, identical coordinate voting"},
+ "inputs":"Saved architecture-01 anchors and calibrated-01 native tables/OOF scores, same600 original scene folds. No refits, label access in voting, new detector forwards, Test or Full candidates.",
+ "vote_sigma":0.04,
+ "association":"Same class IoU>.01 and score*exp(-(1-IoU)^2/.04); source family sum capped at maximum member kernel mass. Preserve selected scores and count; no second NMS. Kernel and capacity unchanged from calibrated-01, no threshold/weight search.",
+ "evaluation":"Original merged600 AP, class/slice geometry and top20 errors, relative to original baseline and each semantic anchor. Repeated historical H600 selection and shared-scene limitations remain.",
+ "stop":"This completes the evidence-driven combinations of the current round. Retain original TransferExpanded/ExpandedContext if voting harms them; no kernel, weight or threshold rescue sweep.",
+ "resources":{"host":"Windows tianxuan","cuda":false,"workers":1,"numeric_threads":1,"priority":"BelowNormal"}
+}

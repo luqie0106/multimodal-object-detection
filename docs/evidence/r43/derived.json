@@ -1,0 +1,466 @@
+{
+  "cases": {
+    "V16-C4": {
+      "novelty": {
+        "0.5": {
+          "raw": {
+            "opportunities": 1,
+            "baseline_already": 0,
+            "final_retained": 0,
+            "newly_covered_vs_baseline": 0,
+            "previously_covered_lost": 0
+          },
+          "nms": {
+            "opportunities": 0,
+            "baseline_already": 0,
+            "final_retained": 0,
+            "newly_covered_vs_baseline": 0,
+            "previously_covered_lost": 0
+          }
+        },
+        "0.75": {
+          "raw": {
+            "opportunities": 28,
+            "baseline_already": 1,
+            "final_retained": 3,
+            "newly_covered_vs_baseline": 2,
+            "previously_covered_lost": 0
+          },
+          "nms": {
+            "opportunities": 14,
+            "baseline_already": 1,
+            "final_retained": 3,
+            "newly_covered_vs_baseline": 2,
+            "previously_covered_lost": 0
+          }
+        },
+        "0.9": {
+          "raw": {
+            "opportunities": 83,
+            "baseline_already": 0,
+            "final_retained": 9,
+            "newly_covered_vs_baseline": 9,
+            "previously_covered_lost": 0
+          },
+          "nms": {
+            "opportunities": 37,
+            "baseline_already": 0,
+            "final_retained": 7,
+            "newly_covered_vs_baseline": 7,
+            "previously_covered_lost": 0
+          }
+        },
+        "0.95": {
+          "raw": {
+            "opportunities": 53,
+            "baseline_already": 1,
+            "final_retained": 1,
+            "newly_covered_vs_baseline": 1,
+            "previously_covered_lost": 1
+          },
+          "nms": {
+            "opportunities": 21,
+            "baseline_already": 0,
+            "final_retained": 0,
+            "newly_covered_vs_baseline": 0,
+            "previously_covered_lost": 0
+          }
+        }
+      },
+      "class_delta_pp": {
+        "person": 0.5177653333822807,
+        "boat": 0.43541323379124863,
+        "animal": 0.49321658584351447,
+        "seat": 0.2506057599277134,
+        "sign": 0.554766575398935,
+        "bicycle": 0.5303475467688445,
+        "car": 0.2965076951483625,
+        "ball": -0.4342816229142954,
+        "light": 0.7599522989998442,
+        "garbage can": 0.3271756755042543,
+        "uav": -0.31987457787885365,
+        "tricycle": 0.7209292357807207
+      },
+      "leave_one_named_rare_class_out_delta_pp": {
+        "ball": 0.4151641238788058,
+        "light": 0.3065974037047932,
+        "garbage can": 0.3459407331134832,
+        "uav": 0.4047634834210385,
+        "tricycle": 0.31014495490653177
+      },
+      "top20_error_delta": {
+        "0.5": {
+          "TP": 2,
+          "localization": -107,
+          "classification": 160,
+          "duplicate": -15,
+          "background": -33,
+          "class_and_localization": -7
+        },
+        "0.75": {
+          "TP": 3,
+          "localization": -120,
+          "classification": 157,
+          "duplicate": -4,
+          "background": -33,
+          "class_and_localization": -3
+        },
+        "0.9": {
+          "TP": 8,
+          "localization": -127,
+          "classification": 76,
+          "background": -33,
+          "class_and_localization": 76
+        },
+        "0.95": {
+          "TP": 21,
+          "localization": -136,
+          "classification": 32,
+          "background": -33,
+          "class_and_localization": 116
+        }
+      },
+      "fold_net": {
+        "0": {
+          "0.5": -1,
+          "0.75": 7,
+          "0.9": 0,
+          "0.95": -1
+        },
+        "1": {
+          "0.5": 0,
+          "0.75": 6,
+          "0.9": 0,
+          "0.95": 1
+        },
+        "2": {
+          "0.5": 0,
+          "0.75": 1,
+          "0.9": -3,
+          "0.95": 7
+        },
+        "3": {
+          "0.5": 1,
+          "0.75": 2,
+          "0.9": -2,
+          "0.95": 5
+        },
+        "4": {
+          "0.5": 3,
+          "0.75": 0,
+          "0.9": 7,
+          "0.95": 8
+        }
+      }
+    },
+    "CB-V16-C4": {
+      "novelty": {
+        "0.5": {
+          "raw": {
+            "opportunities": 1,
+            "baseline_already": 0,
+            "final_retained": 0,
+            "newly_covered_vs_baseline": 0,
+            "previously_covered_lost": 0
+          },
+          "nms": {
+            "opportunities": 0,
+            "baseline_already": 0,
+            "final_retained": 0,
+            "newly_covered_vs_baseline": 0,
+            "previously_covered_lost": 0
+          }
+        },
+        "0.75": {
+          "raw": {
+            "opportunities": 26,
+            "baseline_already": 0,
+            "final_retained": 1,
+            "newly_covered_vs_baseline": 1,
+            "previously_covered_lost": 0
+          },
+          "nms": {
+            "opportunities": 13,
+            "baseline_already": 0,
+            "final_retained": 1,
+            "newly_covered_vs_baseline": 1,
+            "previously_covered_lost": 0
+          }
+        },
+        "0.9": {
+          "raw": {
+            "opportunities": 71,
+            "baseline_already": 0,
+            "final_retained": 4,
+            "newly_covered_vs_baseline": 4,
+            "previously_covered_lost": 0
+          },
+          "nms": {
+            "opportunities": 31,
+            "baseline_already": 0,
+            "final_retained": 3,
+            "newly_covered_vs_baseline": 3,
+            "previously_covered_lost": 0
+          }
+        },
+        "0.95": {
+          "raw": {
+            "opportunities": 44,
+            "baseline_already": 1,
+            "final_retained": 1,
+            "newly_covered_vs_baseline": 1,
+            "previously_covered_lost": 1
+          },
+          "nms": {
+            "opportunities": 16,
+            "baseline_already": 0,
+            "final_retained": 0,
+            "newly_covered_vs_baseline": 0,
+            "previously_covered_lost": 0
+          }
+        }
+      },
+      "class_delta_pp": {
+        "person": 0.2678469890850965,
+        "boat": 1.0817049437318427,
+        "animal": 0.16239653647158736,
+        "seat": 0.11908706140857372,
+        "sign": 0.12122779277884965,
+        "bicycle": 0.28777066733758905,
+        "car": 0.11681277711631521,
+        "ball": -0.28732120940558326,
+        "light": 0.5826148046912172,
+        "garbage can": 0.6306832150179131,
+        "uav": 0.19177707817265022,
+        "tricycle": -0.5014787193004966
+      },
+      "leave_one_named_rare_class_out_delta_pp": {
+        "ball": 0.2782221042282853,
+        "light": 0.19913701203766704,
+        "garbage can": 0.19476715655342194,
+        "uav": 0.23466771444844586,
+        "tricycle": 0.2976909687641865
+      },
+      "top20_error_delta": {
+        "0.5": {
+          "TP": 3,
+          "localization": -86,
+          "classification": 66,
+          "duplicate": 44,
+          "background": -26,
+          "class_and_localization": -1
+        },
+        "0.75": {
+          "TP": 25,
+          "localization": -69,
+          "classification": 59,
+          "duplicate": 3,
+          "background": -26,
+          "class_and_localization": 8
+        },
+        "0.9": {
+          "TP": 18,
+          "localization": -56,
+          "classification": 15,
+          "background": -26,
+          "class_and_localization": 49
+        },
+        "0.95": {
+          "TP": 0,
+          "localization": -39,
+          "classification": -15,
+          "background": -26,
+          "class_and_localization": 80
+        }
+      },
+      "fold_net": {
+        "0": {
+          "0.5": -1,
+          "0.75": 2,
+          "0.9": -6,
+          "0.95": -2
+        },
+        "1": {
+          "0.5": -3,
+          "0.75": 8,
+          "0.9": 3,
+          "0.95": 3
+        },
+        "2": {
+          "0.5": 1,
+          "0.75": 1,
+          "0.9": 0,
+          "0.95": -2
+        },
+        "3": {
+          "0.5": -3,
+          "0.75": -3,
+          "0.9": 6,
+          "0.95": -3
+        },
+        "4": {
+          "0.5": 2,
+          "0.75": 5,
+          "0.9": 7,
+          "0.95": 4
+        }
+      }
+    },
+    "V26-C4": {
+      "novelty": {
+        "0.5": {
+          "raw": {
+            "opportunities": 1,
+            "baseline_already": 0,
+            "final_retained": 0,
+            "newly_covered_vs_baseline": 0,
+            "previously_covered_lost": 0
+          },
+          "nms": {
+            "opportunities": 0,
+            "baseline_already": 0,
+            "final_retained": 0,
+            "newly_covered_vs_baseline": 0,
+            "previously_covered_lost": 0
+          }
+        },
+        "0.75": {
+          "raw": {
+            "opportunities": 12,
+            "baseline_already": 0,
+            "final_retained": 0,
+            "newly_covered_vs_baseline": 0,
+            "previously_covered_lost": 0
+          },
+          "nms": {
+            "opportunities": 6,
+            "baseline_already": 0,
+            "final_retained": 0,
+            "newly_covered_vs_baseline": 0,
+            "previously_covered_lost": 0
+          }
+        },
+        "0.9": {
+          "raw": {
+            "opportunities": 40,
+            "baseline_already": 1,
+            "final_retained": 3,
+            "newly_covered_vs_baseline": 2,
+            "previously_covered_lost": 0
+          },
+          "nms": {
+            "opportunities": 15,
+            "baseline_already": 1,
+            "final_retained": 1,
+            "newly_covered_vs_baseline": 0,
+            "previously_covered_lost": 0
+          }
+        },
+        "0.95": {
+          "raw": {
+            "opportunities": 24,
+            "baseline_already": 1,
+            "final_retained": 0,
+            "newly_covered_vs_baseline": 0,
+            "previously_covered_lost": 1
+          },
+          "nms": {
+            "opportunities": 12,
+            "baseline_already": 0,
+            "final_retained": 0,
+            "newly_covered_vs_baseline": 0,
+            "previously_covered_lost": 0
+          }
+        }
+      },
+      "class_delta_pp": {
+        "person": 0.07056128615918755,
+        "boat": -0.3493788496817807,
+        "animal": -0.27306649816311035,
+        "seat": -0.3696354394171819,
+        "sign": -0.6007532694917161,
+        "bicycle": 0.016662280131041207,
+        "car": 0.12140966015069532,
+        "ball": -1.6725336478331965,
+        "light": 0.0641158870831382,
+        "garbage can": 0.3001616912003402,
+        "uav": -0.1998179531648714,
+        "tricycle": 0.08100810081008714
+      },
+      "leave_one_named_rare_class_out_delta_pp": {
+        "ball": -0.1035211913076519,
+        "light": -0.26139842175459144,
+        "garbage can": -0.2828571312197916,
+        "uav": -0.23740443627749963,
+        "tricycle": -0.2629340775479504
+      },
+      "top20_error_delta": {
+        "0.5": {
+          "TP": -13,
+          "localization": -77,
+          "classification": 82,
+          "duplicate": 44,
+          "background": -38,
+          "class_and_localization": 2
+        },
+        "0.75": {
+          "TP": 0,
+          "localization": -59,
+          "classification": 51,
+          "duplicate": 13,
+          "background": -38,
+          "class_and_localization": 33
+        },
+        "0.9": {
+          "TP": -9,
+          "localization": -35,
+          "classification": 29,
+          "background": -38,
+          "class_and_localization": 53
+        },
+        "0.95": {
+          "TP": 3,
+          "localization": -47,
+          "classification": 4,
+          "background": -38,
+          "class_and_localization": 78
+        }
+      },
+      "fold_net": {
+        "0": {
+          "0.5": 0,
+          "0.75": -1,
+          "0.9": 1,
+          "0.95": -4
+        },
+        "1": {
+          "0.5": 0,
+          "0.75": -3,
+          "0.9": -8,
+          "0.95": -3
+        },
+        "2": {
+          "0.5": 0,
+          "0.75": 6,
+          "0.9": -7,
+          "0.95": 2
+        },
+        "3": {
+          "0.5": -1,
+          "0.75": -1,
+          "0.9": 6,
+          "0.95": 2
+        },
+        "4": {
+          "0.5": 2,
+          "0.75": 7,
+          "0.9": 2,
+          "0.95": 5
+        }
+      }
+    }
+  },
+  "method": "Saved stage/GT arrays and saved class AP only; no new fusion, IoU or AP computation",
+  "limitation": "Final newly covered GT is not a causal attribution to an original C4 box",
+  "exit_code": 0
+}

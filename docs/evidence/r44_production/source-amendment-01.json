@@ -1,0 +1,15 @@
+{
+  "recipe_sha256": "1ff2d17fe83375dda9537e5ab0ff04571c7606a276e2c9e978fb26aaf0c21838",
+  "initial_freeze_sha256": "a4f916be2ece1b0d168f305f72342996113cbe4847d853edaba91c9aefb107ec",
+  "changes": {
+    "research/r44_production/adapt.py": {
+      "before": "6224f8a7c47b6a90fc1f17a1cda3900f05134a4cb447f01075239ada26f204c4",
+      "after": "8c8e279f56ee3a09f2b3b33315267556403d81f54461fcef4c3cd21cfd138e9a"
+    },
+    "research/r44_production/receipt.py": {
+      "before": "db9c960d7e0200ed108f81ded1692d3fde225c990f5250dd2647659ef630a2bd",
+      "after": "387e76ab8812ce1b7373ad2d9bdd21479e2f98f11acb4a0f304c2d92fe5648f3"
+    }
+  },
+  "reason": "Windows separator normalization and exact saved-shard recovery; algorithms/parameters/recipes unchanged; failed attempt retained"
+}

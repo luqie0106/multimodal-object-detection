@@ -1,0 +1,206 @@
+{
+  "checked_date": "2026-12-04",
+  "scope": "Read-only primary papers and selected official source files; no package installation, checkpoint/data download, or forced full-paper reproduction",
+  "sources": [
+    {
+      "id": "F2Net-RGBT",
+      "title": "Mitigating Spectral Imbalance and Detail Attenuation in RGB-Thermal Object Detection via Frequency-Guided Multimodal Fusion",
+      "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13364440/",
+      "doi": "10.3390/s26134145",
+      "year": 2026,
+      "code_status": "No official code URL found in full primary article or targeted title/author search; not the medical segmentation F2Net or CVPR2026 remote-sensing segmentation F2Net",
+      "mechanisms": [
+        "DBCM separate low/high-frequency fusion with magnitude gates and complex phase retained",
+        "FISRU regularized spectral compensation after upsample",
+        "DCFL training-only correspondence regularization"
+      ],
+      "read_limits": "Publisher MDPI endpoint403; complete PMC article read. Article sensitivity table reports .680 while main abstract reports .621 mAP50-95; do not mix table values or assume transferable gain."
+    },
+    {
+      "id": "COMO",
+      "paper": "https://arxiv.org/html/2412.18076v1",
+      "repository": "https://github.com/luluyuu/COMO",
+      "commit": "1b8ef3ba4e22e60c374de2ba603fe59fb5e819d4",
+      "paths": [
+        "README.md",
+        "ultralytics/nn/modules/block.py",
+        "ssm/mamba_simple.py"
+      ],
+      "mechanisms": [
+        "high-level cross-Mamba interaction",
+        "global/local scan",
+        "high-level-guided FPN/PAN low-level fusion"
+      ],
+      "implementation": "FusionMamba pools to a fixed grid, single/cross-Mamba blocks, interpolates back; custom causal_conv1d/selective-scan/Triton stack. Offset-guided is not explicit image-flow warp.",
+      "license_observation": "block.py declares inherited AGPL-3.0; custom Mamba file retains original copyright; no whole-project license assertion from missing root license"
+    },
+    {
+      "id": "MCF-Net",
+      "paper": "https://www.mdpi.com/2079-9292/15/18/4316",
+      "repository": "https://github.com/neulmc/MCF",
+      "commit": "ed57b2fa43cbf88ff4c1c0c72d34cbb8f62bc505",
+      "paths": [
+        "README.md",
+        "LICENSE",
+        "ultralytics/nn/modules/lmc_multi.py",
+        "ultralytics/nn/tasks.py"
+      ],
+      "mechanisms": [
+        "asymmetric IR/Depth branch channel ratio0.5",
+        "central/angular/radial difference convolution",
+        "pooled-grid cross-modal attention",
+        "spatial cross-modulation with zero-initialized interaction residual gates"
+      ],
+      "implementation": "InputSel uses RGB0:3, Depth3:6, IR6:; three modality RGB-like encodings9 channels, incompatible with existing7-channel RGB/IR/Depth order without explicit adapter. Attention code is grid token LxL interaction despite channel-attention wording in docstring.",
+      "license_observation": "root LICENSE AGPL-3.0",
+      "read_limits": "Primary publisher403; official README, core code and license independently inspected. Official AIC2026 results are a different split/training/scoring setting, not our leaderboard comparator."
+    },
+    {
+      "id": "FD2-Net",
+      "paper": "https://arxiv.org/html/2412.09258v1",
+      "year": 2025,
+      "mechanisms": [
+        "DCT high-frequency attention",
+        "parallel low-frequency dilated context",
+        "cross-band complementary transfer",
+        "training reconstruction with complementary masks"
+      ],
+      "code_status": "Official source not established in bounded targeted search; paper-level mechanism only",
+      "distinction": "Different paper from user-registered F2Net-RGBT; abstract mAP numbers are AP50, not current competition mAP50-95"
+    },
+    {
+      "id": "ProbEn",
+      "paper": "https://arxiv.org/abs/2104.02904",
+      "repository": "https://github.com/Jamie725/RGBT-detection",
+      "commit": "65494f9a16e18fb5c2688bb48ea0adc63ac6ffb6",
+      "paths": [
+        "demo/FLIR/demo_probEn.py"
+      ],
+      "mechanisms": [
+        "product of class probabilities with background",
+        "missing detection marginalization",
+        "score or variance weighted box fusion"
+      ],
+      "implementation": "demo uses full multiclass probability vector and vars, class-offset IoU clustering .5; background1-sum(probs). Our6-column caches are sigmoid query-class topk and have neither normalized full class posterior nor calibrated regression variance. Cannot substitute score or 1-score as if contract matched."
+    },
+    {
+      "id": "DBF",
+      "paper": "https://arxiv.org/abs/2204.02890",
+      "doi": "10.1109/TPAMI.2019.2952847",
+      "mechanisms": [
+        "per-detector PR-based score reliability",
+        "target/non-target/ignorance belief masses",
+        "Dempster combination"
+      ],
+      "application": "Train-fold-only calibration and missing/uncertain evidence handling can be adapted to cached detections; no official source implementation verified in this investigation."
+    },
+    {
+      "id": "AR-WBF",
+      "paper": "https://doi.org/10.1016/j.procs.2026.04.145",
+      "repository": "https://github.com/alaa-daoud/AR-WBF",
+      "commit": "891c758700f68b4c6fc47d518ba4172a5e80a1cd",
+      "paths": [
+        "README.md",
+        "reliability_experiments/fusion/ar_wbf.py",
+        "reliability_experiments/bench/calibrate_reliabilities.py"
+      ],
+      "mechanisms": [
+        "validation reliability weights",
+        "category-average-size adaptive association threshold"
+      ],
+      "implementation_caveats": [
+        "Inspected implementation multiplies reliability before clustering, so not merely post-cluster confidence correction",
+        "adaptive threshold computes normalized box area divided by pixel image area when image_shape is supplied: adjustment nearly vanishes",
+        "local implementation omits project's standard final cluster confidence rescale and labels an internal clone-equivalence test as WBF parity",
+        "agreement calibration uses one global scalar; this is no causal identification",
+        "GT calibration must occur only within training folds"
+      ]
+    },
+    {
+      "id": "MoCaE",
+      "paper": "https://arxiv.org/html/2309.14976v3",
+      "repository": "https://github.com/fiveai/MoCaE",
+      "commit": "10048aa0adfb61cd0064a74c821764abdc6f9ad6",
+      "paths": [
+        "tools/analysis_tools/model_calibration.py",
+        "mmdet/apis/mixture_of_experts.py"
+      ],
+      "mechanisms": [
+        "per-source class-agnostic maximum-IoU isotonic calibration",
+        "linear Soft-NMS .65 then score voting sigma .04"
+      ],
+      "boundary": "R44 implements cache-native adaptation with existing parent suppression and optional family capacity; no full MMDetection reproduction.",
+      "provenance": "Inherited Astra review in docs/MMD_R44_external_fusion.md; registry reconciled during takeover without new download or repeated literature search."
+    },
+    {
+      "id": "DRAFE",
+      "paper": "https://arxiv.org/html/2608.16632v1",
+      "repository": "https://github.com/dyagbobli/VisionOps-Trainer",
+      "commit": "8b499009e341295572ac25975e0edd3414e6fa78",
+      "paths": [
+        "scripts/ensemble_eval.py"
+      ],
+      "mechanisms": [
+        "greedy primary/support matching, one unused same-class box per support source",
+        "retain unmatched support detections"
+      ],
+      "boundary": "Original .55 match / .97 unmatched / source bonus / Top300 not copied into R44.",
+      "provenance": "Inherited Astra review in docs/MMD_R44_external_fusion.md; registry reconciled during takeover without new download or repeated literature search."
+    },
+    {
+      "id": "HERO",
+      "paper": "https://media.eventhosts.cc/Conferences/ECCV2026/pdfs/11460.pdf",
+      "doi": "10.1007/978-3-032-37467-7_33",
+      "local_files": {
+        "runs/ops/r44-literature/HERO.pdf": {
+          "bytes": 5997431,
+          "sha256": "0e825c2018cf1f43c2e50064ce775f751a38546e8523dc92df43135d36d643c0"
+        },
+        "runs/ops/r44-literature/HERO.txt": {
+          "bytes": 44280,
+          "sha256": "c3757b2a79ee5da9237679461fa31c6320bceedf31d20c0b5c256bc9fa9c2d36"
+        }
+      },
+      "boundary": "Beta/NIG outputs require trained evidence heads. Existing caches support only original semantic/geometry separation adaptation, not HERO replication.",
+      "provenance": "Inherited Astra review in docs/MMD_R44_external_fusion.md; registry reconciled during takeover without new download or repeated literature search."
+    },
+    {
+      "id": "UniKF",
+      "paper": "https://arxiv.org/html/2507.03381v1",
+      "boundary": "Time/BEV/covariance assumptions and controlled noise evaluation do not transfer to static2D six-column caches.",
+      "provenance": "Inherited Astra review in docs/MMD_R44_external_fusion.md; registry reconciled during takeover without new download or repeated literature search."
+    },
+    {
+      "id": "DPP-RPN",
+      "paper": "https://arxiv.org/html/2008.11451v2",
+      "boundary": "Proposal-stage evaluation, not final multi-detector Top100 AP evidence.",
+      "provenance": "Inherited Astra review in docs/MMD_R44_external_fusion.md; registry reconciled during takeover without new download or repeated literature search."
+    },
+    {
+      "id": "SBF",
+      "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11977190/",
+      "boundary": "Hard majority may discard the minority-source strict geometry sought here; source independence not established.",
+      "provenance": "Inherited Astra review in docs/MMD_R44_external_fusion.md; no repeated search or download."
+    },
+    {
+      "id": "ALFA",
+      "paper": "https://arxiv.org/html/1907.06067v1",
+      "repository": "https://github.com/IuliiaSaveleva/ALFA",
+      "commit": "70536001209d4d7c30d9af815f3b4feaff88db06",
+      "paths": [
+        "bbox_clustering.py"
+      ],
+      "boundary": "Complete-link geometry and per-source capacity are compatible; full class posterior and background distribution are absent in six-column caches.",
+      "provenance": "Inherited Astra review in docs/MMD_R44_external_fusion.md; no repeated search or download."
+    }
+  ],
+  "action": "Use feature-level papers to prioritize future selective-detail and alignment modules, rather than pretending their feature mechanisms act on six-column boxes. Current actionable late-fusion extensions are calibrated uncertain evidence, full-pool cross-class competition, geometry/ranking decoupling and structured local/global fusion. Select experiments after initial evidence; do not cap research at five mechanisms.",
+  "takeover_cache_inventory": {
+    "complete_reused": [
+      "runs/ops/r44-literature/HERO.pdf",
+      "runs/ops/r44-literature/HERO.txt",
+      "runs/research/mmd-r30-astra/literature/como_paper.html"
+    ],
+    "other_new_paper_local_copies": "No additional complete R44 paper files found under inspected repository runs/research/external locations or Windows runs/ops literature directories. Existing review and pinned source references retained; no repeated downloads."
+  }
+}

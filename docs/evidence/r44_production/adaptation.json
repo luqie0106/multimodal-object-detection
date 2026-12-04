@@ -1,0 +1,2173 @@
+{
+  "recipe_sha256": "1ff2d17fe83375dda9537e5ab0ff04571c7606a276e2c9e978fb26aaf0c21838",
+  "freeze_sha256": "1ff2d17fe83375dda9537e5ab0ff04571c7606a276e2c9e978fb26aaf0c21838",
+  "protocol_sha256": "1f0bfb4c2749d5b2d742670d7e38c91e2db92cd0f5b2dcf6a2d109266be6126c",
+  "source_sha256": "c4901ab7ef79e64f33e1a3203fb76707ccc69b4d7ebd66ff11c57df72851e864",
+  "target_source_sha256": "c65c9a19f516740de4d7c2856b13cb799dda8dc5555812060e34d2371ef44333",
+  "feature_source_sha256": "9f5d9b0ba0b1bdf2b6e4c9e129459058d404b34868b79b964ef1eafbbbfa887b",
+  "context_input_identities": {
+    "V28": {
+      "base_streams": [
+        {
+          "name": "F1/a1024",
+          "weight": 0.1590909090909091,
+          "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f"
+        },
+        {
+          "name": "F1/b2long_1024",
+          "weight": 0.3181818181818182,
+          "sha256": "d39513bb3016fc0dfb33fdf6dab395c5d23f3977ec6559a646d0a702f27a7ad7"
+        },
+        {
+          "name": "F1/a1152",
+          "weight": 0.1590909090909091,
+          "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f"
+        },
+        {
+          "name": "F1/b1152",
+          "weight": 0.3181818181818182,
+          "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f"
+        },
+        {
+          "name": "F1/b1024_flip",
+          "weight": 0.3181818181818182,
+          "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f"
+        },
+        {
+          "name": "F1/a1024_flip",
+          "weight": 0.1590909090909091,
+          "sha256": "b6e65a87d07f1f5c0e08e027d5fc9f6de0576dab3ca0df79b8923cbefb7952e4"
+        },
+        {
+          "name": "F1/r0_1024",
+          "weight": 0.3181818181818182,
+          "sha256": "1b9cd14c614a30ba8d33c3cd0b51c1d90c82045c8cee80ba0ea1b37e662ff491"
+        },
+        {
+          "name": "F1/r1_1280",
+          "weight": 0.6363636363636364,
+          "sha256": "b551ce91d7c92f9830802db81d195c7b9183e562c0568ee5ba88ce96f04dcbcb"
+        },
+        {
+          "name": "F1/r1_1280_flip",
+          "weight": 0.3181818181818182,
+          "sha256": "224384cc4b51c7ff2f413d284994a05faeb59a43ad0c9e9aa8a7306b56f672b0"
+        },
+        {
+          "name": "F1/r1_1536",
+          "weight": 0.3181818181818182,
+          "sha256": "c73d42a3e4b6bbe77bcaf4918b91a6d5f398e02d7336bb35aadfd36334c5064d"
+        },
+        {
+          "name": "F1/r1_tiles_2x2",
+          "weight": 0.1590909090909091,
+          "sha256": "a515a73c0d4abebcc9bee5960cb46b866b5e724fc963a9ae53f481acea1ddee8"
+        },
+        {
+          "name": "F1/b2long_1280",
+          "weight": 0.3181818181818182,
+          "sha256": "fca713567273d5110f7deb54b0f6e1b091f8f6b5c8e6ab6c71ef120e17c55487"
+        },
+        {
+          "name": "RT1400-1024",
+          "weight": 2,
+          "sha256": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725"
+        },
+        {
+          "name": "DEIM-Native-Final",
+          "weight": 2,
+          "sha256": "f2470b0253c23c6d63f5bbc9f050ed83b372e5451529274824f51dd1cbf17c98"
+        },
+        {
+          "name": "RF-native-Final",
+          "weight": 4,
+          "sha256": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895"
+        },
+        {
+          "name": "FullLocal-A",
+          "weight": 4,
+          "sha256": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798"
+        },
+        {
+          "name": "R6",
+          "weight": 0.5,
+          "sha256": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9"
+        },
+        {
+          "name": "R7",
+          "weight": 0.5,
+          "sha256": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d"
+        },
+        {
+          "name": "XFinal",
+          "weight": 4,
+          "sha256": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3"
+        }
+      ],
+      "additions": {
+        "C3": 4,
+        "Best": 4,
+        "C4": 4
+      },
+      "addition_sources": {
+        "C3": {
+          "path": "runs/ops/r38-c3/endpoint/candidates.json.gz",
+          "sha256": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc"
+        },
+        "Best": {
+          "path": "cache\\route2-round8\\route2-deimv2l-rgbir-1280-best.json.gz",
+          "sha256": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3"
+        },
+        "C4": {
+          "path": "runs/incoming/r43-c4/endpoint/candidates.json.gz",
+          "sha256": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08"
+        }
+      },
+      "pool_contract": {
+        "fused": "Frozen actual production composition WBF75/avg/no-overflow, score>.float32(.001),valid,pre200",
+        "native": "C4 NMS90 and Best NMS70 valid rows above original cutoff, class+exact-coordinate dedup by highest initial score",
+        "native_confidence": "native_score * actual_source_weight / sum(all WBF source weights); C4 weight4, Best4 forV28/V30 andBest2 forV32",
+        "kind": "0 WBF,1 C4,2 Best; Final and C3 contribute to WBF only; never alias Final asBest",
+        "selection": "sqrt(initial_score*clip(utility,.001,1)), class-NMS90,Top100,8-decimal TXT"
+      },
+      "proxy_total_weight": 32.5,
+      "best_weight": 4
+    },
+    "V30": {
+      "base_streams": [
+        {
+          "name": "F1/a1024",
+          "weight": 0.1590909090909091,
+          "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f"
+        },
+        {
+          "name": "F1/b2long_1024",
+          "weight": 0.3181818181818182,
+          "sha256": "d39513bb3016fc0dfb33fdf6dab395c5d23f3977ec6559a646d0a702f27a7ad7"
+        },
+        {
+          "name": "F1/a1152",
+          "weight": 0.1590909090909091,
+          "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f"
+        },
+        {
+          "name": "F1/b1152",
+          "weight": 0.3181818181818182,
+          "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f"
+        },
+        {
+          "name": "F1/b1024_flip",
+          "weight": 0.3181818181818182,
+          "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f"
+        },
+        {
+          "name": "F1/a1024_flip",
+          "weight": 0.1590909090909091,
+          "sha256": "b6e65a87d07f1f5c0e08e027d5fc9f6de0576dab3ca0df79b8923cbefb7952e4"
+        },
+        {
+          "name": "F1/r0_1024",
+          "weight": 0.3181818181818182,
+          "sha256": "1b9cd14c614a30ba8d33c3cd0b51c1d90c82045c8cee80ba0ea1b37e662ff491"
+        },
+        {
+          "name": "F1/r1_1280",
+          "weight": 0.6363636363636364,
+          "sha256": "b551ce91d7c92f9830802db81d195c7b9183e562c0568ee5ba88ce96f04dcbcb"
+        },
+        {
+          "name": "F1/r1_1280_flip",
+          "weight": 0.3181818181818182,
+          "sha256": "224384cc4b51c7ff2f413d284994a05faeb59a43ad0c9e9aa8a7306b56f672b0"
+        },
+        {
+          "name": "F1/r1_1536",
+          "weight": 0.3181818181818182,
+          "sha256": "c73d42a3e4b6bbe77bcaf4918b91a6d5f398e02d7336bb35aadfd36334c5064d"
+        },
+        {
+          "name": "F1/r1_tiles_2x2",
+          "weight": 0.1590909090909091,
+          "sha256": "a515a73c0d4abebcc9bee5960cb46b866b5e724fc963a9ae53f481acea1ddee8"
+        },
+        {
+          "name": "F1/b2long_1280",
+          "weight": 0.3181818181818182,
+          "sha256": "fca713567273d5110f7deb54b0f6e1b091f8f6b5c8e6ab6c71ef120e17c55487"
+        },
+        {
+          "name": "RT1400-1024",
+          "weight": 2,
+          "sha256": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725"
+        },
+        {
+          "name": "DEIM-Native-Final",
+          "weight": 2,
+          "sha256": "f2470b0253c23c6d63f5bbc9f050ed83b372e5451529274824f51dd1cbf17c98"
+        },
+        {
+          "name": "RF-native-Final",
+          "weight": 4,
+          "sha256": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895"
+        },
+        {
+          "name": "FullLocal-A",
+          "weight": 4,
+          "sha256": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798"
+        },
+        {
+          "name": "R6",
+          "weight": 0.5,
+          "sha256": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9"
+        },
+        {
+          "name": "R7",
+          "weight": 0.5,
+          "sha256": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d"
+        },
+        {
+          "name": "XFinal",
+          "weight": 4,
+          "sha256": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3"
+        }
+      ],
+      "additions": {
+        "Best": 4,
+        "C4": 4
+      },
+      "addition_sources": {
+        "Best": {
+          "path": "cache\\route2-round8\\route2-deimv2l-rgbir-1280-best.json.gz",
+          "sha256": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3"
+        },
+        "C4": {
+          "path": "runs/incoming/r43-c4/endpoint/candidates.json.gz",
+          "sha256": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08"
+        }
+      },
+      "pool_contract": {
+        "fused": "Frozen actual production composition WBF75/avg/no-overflow, score>.float32(.001),valid,pre200",
+        "native": "C4 NMS90 and Best NMS70 valid rows above original cutoff, class+exact-coordinate dedup by highest initial score",
+        "native_confidence": "native_score * actual_source_weight / sum(all WBF source weights); C4 weight4, Best4 forV28/V30 andBest2 forV32",
+        "kind": "0 WBF,1 C4,2 Best; Final and C3 contribute to WBF only; never alias Final asBest",
+        "selection": "sqrt(initial_score*clip(utility,.001,1)), class-NMS90,Top100,8-decimal TXT"
+      },
+      "proxy_total_weight": 28.5,
+      "best_weight": 4
+    },
+    "V32": {
+      "base_streams": [
+        {
+          "name": "F1/a1024",
+          "weight": 0.1590909090909091,
+          "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f"
+        },
+        {
+          "name": "F1/b2long_1024",
+          "weight": 0.3181818181818182,
+          "sha256": "d39513bb3016fc0dfb33fdf6dab395c5d23f3977ec6559a646d0a702f27a7ad7"
+        },
+        {
+          "name": "F1/a1152",
+          "weight": 0.1590909090909091,
+          "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f"
+        },
+        {
+          "name": "F1/b1152",
+          "weight": 0.3181818181818182,
+          "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f"
+        },
+        {
+          "name": "F1/b1024_flip",
+          "weight": 0.3181818181818182,
+          "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f"
+        },
+        {
+          "name": "F1/a1024_flip",
+          "weight": 0.1590909090909091,
+          "sha256": "b6e65a87d07f1f5c0e08e027d5fc9f6de0576dab3ca0df79b8923cbefb7952e4"
+        },
+        {
+          "name": "F1/r0_1024",
+          "weight": 0.3181818181818182,
+          "sha256": "1b9cd14c614a30ba8d33c3cd0b51c1d90c82045c8cee80ba0ea1b37e662ff491"
+        },
+        {
+          "name": "F1/r1_1280",
+          "weight": 0.6363636363636364,
+          "sha256": "b551ce91d7c92f9830802db81d195c7b9183e562c0568ee5ba88ce96f04dcbcb"
+        },
+        {
+          "name": "F1/r1_1280_flip",
+          "weight": 0.3181818181818182,
+          "sha256": "224384cc4b51c7ff2f413d284994a05faeb59a43ad0c9e9aa8a7306b56f672b0"
+        },
+        {
+          "name": "F1/r1_1536",
+          "weight": 0.3181818181818182,
+          "sha256": "c73d42a3e4b6bbe77bcaf4918b91a6d5f398e02d7336bb35aadfd36334c5064d"
+        },
+        {
+          "name": "F1/r1_tiles_2x2",
+          "weight": 0.1590909090909091,
+          "sha256": "a515a73c0d4abebcc9bee5960cb46b866b5e724fc963a9ae53f481acea1ddee8"
+        },
+        {
+          "name": "F1/b2long_1280",
+          "weight": 0.3181818181818182,
+          "sha256": "fca713567273d5110f7deb54b0f6e1b091f8f6b5c8e6ab6c71ef120e17c55487"
+        },
+        {
+          "name": "RT1400-1024",
+          "weight": 2,
+          "sha256": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725"
+        },
+        {
+          "name": "DEIM-Native-Final",
+          "weight": 2,
+          "sha256": "f2470b0253c23c6d63f5bbc9f050ed83b372e5451529274824f51dd1cbf17c98"
+        },
+        {
+          "name": "RF-native-Final",
+          "weight": 4,
+          "sha256": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895"
+        },
+        {
+          "name": "FullLocal-A",
+          "weight": 4,
+          "sha256": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798"
+        },
+        {
+          "name": "R6",
+          "weight": 0.5,
+          "sha256": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9"
+        },
+        {
+          "name": "R7",
+          "weight": 0.5,
+          "sha256": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d"
+        },
+        {
+          "name": "XFinal",
+          "weight": 4,
+          "sha256": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3"
+        }
+      ],
+      "additions": {
+        "Best": 2,
+        "Final": 2,
+        "C4": 4
+      },
+      "addition_sources": {
+        "Best": {
+          "path": "cache\\route2-round8\\route2-deimv2l-rgbir-1280-best.json.gz",
+          "sha256": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3"
+        },
+        "Final": {
+          "path": "cache\\route2-round8\\route2-deimv2l-rgbir-1280-final.json.gz",
+          "sha256": "43bfcc617559bb3b35526e3a27f185192cc38503cede74d0c0e3af5b5fef8c98"
+        },
+        "C4": {
+          "path": "runs/incoming/r43-c4/endpoint/candidates.json.gz",
+          "sha256": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08"
+        }
+      },
+      "pool_contract": {
+        "fused": "Frozen actual production composition WBF75/avg/no-overflow, score>.float32(.001),valid,pre200",
+        "native": "C4 NMS90 and Best NMS70 valid rows above original cutoff, class+exact-coordinate dedup by highest initial score",
+        "native_confidence": "native_score * actual_source_weight / sum(all WBF source weights); C4 weight4, Best4 forV28/V30 andBest2 forV32",
+        "kind": "0 WBF,1 C4,2 Best; Final and C3 contribute to WBF only; never alias Final asBest",
+        "selection": "sqrt(initial_score*clip(utility,.001,1)), class-NMS90,Top100,8-decimal TXT"
+      },
+      "proxy_total_weight": 28.5,
+      "best_weight": 2
+    }
+  },
+  "fold_manifest": {
+    "path": "docs/evidence/r31_astra/split.json",
+    "sha256": "b05532eab1779ced64328d93be1d1024fae4b9011a5d1b438b549a51e05d9e5f"
+  },
+  "folds": 5,
+  "scene_disjoint": true,
+  "resumed_saved_shards": true,
+  "models": {
+    "V28": {
+      "context": "V28",
+      "method": "ExpandedContext",
+      "path": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r44-production\\adaptation\\models\\V28-full.joblib",
+      "sha256": "2c8b561483863948d3516f501c282b31c949dc6af7e5b79c91aa1d54351d0dde",
+      "bytes": 212160,
+      "n_features": 35,
+      "params": {
+        "max_iter": 80,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1,
+        "learning_rate": 0.08,
+        "early_stopping": false,
+        "random_state": 44
+      },
+      "train_rows": 401647,
+      "input_sha256": "082447feabebc76ac03d2ce2fb71839dc9c558dceba51616a664dabae5f839e1",
+      "training_overlap": "no Full parent; historical H600 selection remains",
+      "total_weight": 32.5,
+      "proxy_total_weight": 32.5,
+      "production_total_weight": 36.5,
+      "best_weight": 4.0
+    },
+    "V30": {
+      "context": "V30",
+      "method": "ExpandedContext",
+      "path": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r44-production\\adaptation\\models\\V30-full.joblib",
+      "sha256": "d7781dc605b36aef54997a76e30826ef929890c1312e471a0613287389395724",
+      "bytes": 212160,
+      "n_features": 35,
+      "params": {
+        "max_iter": 80,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1,
+        "learning_rate": 0.08,
+        "early_stopping": false,
+        "random_state": 44
+      },
+      "train_rows": 401536,
+      "input_sha256": "f3c9f2fb627d60b6f0f0931c38a5a4137347abc8a196b354411fa1c1d435989c",
+      "training_overlap": "no Full parent; historical H600 selection remains",
+      "total_weight": 28.5,
+      "proxy_total_weight": 28.5,
+      "production_total_weight": 32.5,
+      "best_weight": 4.0
+    },
+    "V32": {
+      "context": "V32",
+      "method": "ExpandedContext",
+      "path": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r44-production\\adaptation\\models\\V32-full.joblib",
+      "sha256": "45506a0eb191523913a136a1611fc3e0e4b435bd21e4c52de9cb3b4b8f6f2f55",
+      "bytes": 212144,
+      "n_features": 35,
+      "params": {
+        "max_iter": 80,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1,
+        "learning_rate": 0.08,
+        "early_stopping": false,
+        "random_state": 44
+      },
+      "train_rows": 402480,
+      "input_sha256": "c9d3716a0a84d73acf77a7f343746a5d1e279e2f74282af3ea705eaf8e4bd81e",
+      "training_overlap": "no Full parent; historical H600 selection remains",
+      "total_weight": 28.5,
+      "proxy_total_weight": 28.5,
+      "production_total_weight": 32.5,
+      "best_weight": 2.0
+    }
+  },
+  "heads": {
+    "V28": {
+      "context": "V28",
+      "method": "ExpandedContext",
+      "path": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r44-production\\adaptation\\models\\V28-full.joblib",
+      "sha256": "2c8b561483863948d3516f501c282b31c949dc6af7e5b79c91aa1d54351d0dde",
+      "bytes": 212160,
+      "n_features": 35,
+      "params": {
+        "max_iter": 80,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1,
+        "learning_rate": 0.08,
+        "early_stopping": false,
+        "random_state": 44
+      },
+      "train_rows": 401647,
+      "input_sha256": "082447feabebc76ac03d2ce2fb71839dc9c558dceba51616a664dabae5f839e1",
+      "training_overlap": "no Full parent; historical H600 selection remains",
+      "total_weight": 32.5,
+      "proxy_total_weight": 32.5,
+      "production_total_weight": 36.5,
+      "best_weight": 4.0
+    },
+    "V30": {
+      "context": "V30",
+      "method": "ExpandedContext",
+      "path": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r44-production\\adaptation\\models\\V30-full.joblib",
+      "sha256": "d7781dc605b36aef54997a76e30826ef929890c1312e471a0613287389395724",
+      "bytes": 212160,
+      "n_features": 35,
+      "params": {
+        "max_iter": 80,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1,
+        "learning_rate": 0.08,
+        "early_stopping": false,
+        "random_state": 44
+      },
+      "train_rows": 401536,
+      "input_sha256": "f3c9f2fb627d60b6f0f0931c38a5a4137347abc8a196b354411fa1c1d435989c",
+      "training_overlap": "no Full parent; historical H600 selection remains",
+      "total_weight": 28.5,
+      "proxy_total_weight": 28.5,
+      "production_total_weight": 32.5,
+      "best_weight": 4.0
+    },
+    "V32": {
+      "context": "V32",
+      "method": "ExpandedContext",
+      "path": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r44-production\\adaptation\\models\\V32-full.joblib",
+      "sha256": "45506a0eb191523913a136a1611fc3e0e4b435bd21e4c52de9cb3b4b8f6f2f55",
+      "bytes": 212144,
+      "n_features": 35,
+      "params": {
+        "max_iter": 80,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1,
+        "learning_rate": 0.08,
+        "early_stopping": false,
+        "random_state": 44
+      },
+      "train_rows": 402480,
+      "input_sha256": "c9d3716a0a84d73acf77a7f343746a5d1e279e2f74282af3ea705eaf8e4bd81e",
+      "training_overlap": "no Full parent; historical H600 selection remains",
+      "total_weight": 28.5,
+      "proxy_total_weight": 28.5,
+      "production_total_weight": 32.5,
+      "best_weight": 2.0
+    }
+  },
+  "oof_models": [
+    {
+      "context": "V30",
+      "path": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r44-production\\adaptation\\models\\V30-fold-0.joblib",
+      "sha256": "89204ef5fce4c490b4f3fd24851a03efbb95d3ea43f26f97d96d99b657233524",
+      "train_rows": 320623,
+      "heldout_rows": 80913,
+      "n_features": 35,
+      "input_sha256": "f3c9f2fb627d60b6f0f0931c38a5a4137347abc8a196b354411fa1c1d435989c",
+      "held_fold": 0
+    },
+    {
+      "context": "V30",
+      "path": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r44-production\\adaptation\\models\\V30-fold-1.joblib",
+      "sha256": "632b331496e6f04c6e526b68b05f30f70668809d697afa63ae39200c71b3214f",
+      "train_rows": 320960,
+      "heldout_rows": 80576,
+      "n_features": 35,
+      "input_sha256": "f3c9f2fb627d60b6f0f0931c38a5a4137347abc8a196b354411fa1c1d435989c",
+      "held_fold": 1
+    },
+    {
+      "context": "V30",
+      "path": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r44-production\\adaptation\\models\\V30-fold-2.joblib",
+      "sha256": "0135b14eada4705e239b6225a3b7ad41f3d1df3e9e4dc335766c7a5e0a1ff1e2",
+      "train_rows": 322077,
+      "heldout_rows": 79459,
+      "n_features": 35,
+      "input_sha256": "f3c9f2fb627d60b6f0f0931c38a5a4137347abc8a196b354411fa1c1d435989c",
+      "held_fold": 2
+    },
+    {
+      "context": "V30",
+      "path": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r44-production\\adaptation\\models\\V30-fold-3.joblib",
+      "sha256": "7f412edc3faece4e290250b163fce3557c841034905b70dba8a4db71669c0eda",
+      "train_rows": 321394,
+      "heldout_rows": 80142,
+      "n_features": 35,
+      "input_sha256": "f3c9f2fb627d60b6f0f0931c38a5a4137347abc8a196b354411fa1c1d435989c",
+      "held_fold": 3
+    },
+    {
+      "context": "V30",
+      "path": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r44-production\\adaptation\\models\\V30-fold-4.joblib",
+      "sha256": "a9192a03fc5ff767224198ef10d06f0c5250fa472a78a360b15fc19fc28ae061",
+      "train_rows": 321090,
+      "heldout_rows": 80446,
+      "n_features": 35,
+      "input_sha256": "f3c9f2fb627d60b6f0f0931c38a5a4137347abc8a196b354411fa1c1d435989c",
+      "held_fold": 4
+    },
+    {
+      "context": "V32",
+      "path": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r44-production\\adaptation\\models\\V32-fold-0.joblib",
+      "sha256": "719ddae54557fa4e65e40301a8fb438a9ce6c374298b8832c3c0e7b8df5795cc",
+      "train_rows": 321390,
+      "heldout_rows": 81090,
+      "n_features": 35,
+      "input_sha256": "c9d3716a0a84d73acf77a7f343746a5d1e279e2f74282af3ea705eaf8e4bd81e",
+      "held_fold": 0
+    },
+    {
+      "context": "V32",
+      "path": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r44-production\\adaptation\\models\\V32-fold-1.joblib",
+      "sha256": "e46cc40e7667dd9a8ef1e69e028b84ba5c6178941c1cb10111b9d782773588c2",
+      "train_rows": 321683,
+      "heldout_rows": 80797,
+      "n_features": 35,
+      "input_sha256": "c9d3716a0a84d73acf77a7f343746a5d1e279e2f74282af3ea705eaf8e4bd81e",
+      "held_fold": 1
+    },
+    {
+      "context": "V32",
+      "path": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r44-production\\adaptation\\models\\V32-fold-2.joblib",
+      "sha256": "27caff4de3c5f15d615bf99e835af3918fdb0e7f5502ec4245d71fe3c131e969",
+      "train_rows": 322810,
+      "heldout_rows": 79670,
+      "n_features": 35,
+      "input_sha256": "c9d3716a0a84d73acf77a7f343746a5d1e279e2f74282af3ea705eaf8e4bd81e",
+      "held_fold": 2
+    },
+    {
+      "context": "V32",
+      "path": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r44-production\\adaptation\\models\\V32-fold-3.joblib",
+      "sha256": "5812bfaf37296f5cad91fc098cc9d5cc94941e2e25da5c46e8439d1a09c233e0",
+      "train_rows": 322149,
+      "heldout_rows": 80331,
+      "n_features": 35,
+      "input_sha256": "c9d3716a0a84d73acf77a7f343746a5d1e279e2f74282af3ea705eaf8e4bd81e",
+      "held_fold": 3
+    },
+    {
+      "context": "V32",
+      "path": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r44-production\\adaptation\\models\\V32-fold-4.joblib",
+      "sha256": "539f3ce72b8f01f0053a7a26d1fe3debedc04d5c4836e850783314096bf4119e",
+      "train_rows": 321888,
+      "heldout_rows": 80592,
+      "n_features": 35,
+      "input_sha256": "c9d3716a0a84d73acf77a7f343746a5d1e279e2f74282af3ea705eaf8e4bd81e",
+      "held_fold": 4
+    }
+  ],
+  "results": {
+    "V28": {
+      "reused": true,
+      "source_report_sha256": "a168718a3902ba8bc1e10e589ab54b533d9edcd239edc8cd148247a9bf7f2f66",
+      "source_receipt_sha256": "5eee1cc20711ef898f33967a38414f8dd018c6e1f74eb5075557a3791497f4f1",
+      "source_training_sha256": "082447feabebc76ac03d2ce2fb71839dc9c558dceba51616a664dabae5f839e1",
+      "source_training_rows": 401647,
+      "source_features": 35,
+      "oof_metrics": {
+        "mAP50": 0.8517855287595055,
+        "mAP50-95": 0.6004225564041257,
+        "AP75": 0.6483933497842516,
+        "by_iou": {
+          "0.50": 0.8517855287595055,
+          "0.55": 0.8453946702368584,
+          "0.60": 0.8132978910369237,
+          "0.65": 0.7839575866913737,
+          "0.70": 0.7390164463494433,
+          "0.75": 0.6483933497842516,
+          "0.80": 0.5389541716822049,
+          "0.85": 0.4039612385593974,
+          "0.90": 0.2855885021377747,
+          "0.95": 0.09387617880352314
+        },
+        "per_class": {
+          "person": {
+            "AP50": 0.8797259511076615,
+            "AP50-95": 0.5771378653530842,
+            "AP75": 0.6175284833897268,
+            "by_iou": {
+              "0.50": 0.8797259511076615,
+              "0.55": 0.8578645794190416,
+              "0.60": 0.822265992885871,
+              "0.65": 0.7758248945547821,
+              "0.70": 0.7112629064104716,
+              "0.75": 0.6175284833897268,
+              "0.80": 0.5028178544460187,
+              "0.85": 0.35697727236217763,
+              "0.90": 0.19399695055345687,
+              "0.95": 0.05311376840163469
+            }
+          },
+          "boat": {
+            "AP50": 0.9081828883524115,
+            "AP50-95": 0.6682180215413723,
+            "AP75": 0.7384002337921799,
+            "by_iou": {
+              "0.50": 0.9081828883524115,
+              "0.55": 0.9081828883524115,
+              "0.60": 0.8629703121662131,
+              "0.65": 0.8017163991743907,
+              "0.70": 0.7728678755552739,
+              "0.75": 0.7384002337921799,
+              "0.80": 0.6789863526836056,
+              "0.85": 0.5067704691541985,
+              "0.90": 0.41499388529194986,
+              "0.95": 0.0891089108910891
+            }
+          },
+          "animal": {
+            "AP50": 0.9148193726516047,
+            "AP50-95": 0.6309789269956189,
+            "AP75": 0.7020071361837524,
+            "by_iou": {
+              "0.50": 0.9148193726516047,
+              "0.55": 0.9038369396000341,
+              "0.60": 0.8782768631242215,
+              "0.65": 0.8463819990767865,
+              "0.70": 0.7869760227030446,
+              "0.75": 0.7020071361837524,
+              "0.80": 0.5595794472238506,
+              "0.85": 0.4218364711511871,
+              "0.90": 0.23519037543958762,
+              "0.95": 0.06088464280211949
+            }
+          },
+          "seat": {
+            "AP50": 0.9051705617615953,
+            "AP50-95": 0.7869606970481101,
+            "AP75": 0.8481037246001992,
+            "by_iou": {
+              "0.50": 0.9051705617615953,
+              "0.55": 0.9037593346660351,
+              "0.60": 0.8965991221206151,
+              "0.65": 0.8889842752790287,
+              "0.70": 0.8658352665667474,
+              "0.75": 0.8481037246001992,
+              "0.80": 0.8223265825680935,
+              "0.85": 0.7688044671164918,
+              "0.90": 0.6796209244800882,
+              "0.95": 0.29040271132220674
+            }
+          },
+          "sign": {
+            "AP50": 0.6907030822877951,
+            "AP50-95": 0.46758628586225853,
+            "AP75": 0.47690215511624007,
+            "by_iou": {
+              "0.50": 0.6907030822877951,
+              "0.55": 0.6824483438146518,
+              "0.60": 0.6610688285415306,
+              "0.65": 0.6065383775933126,
+              "0.70": 0.5615099276048539,
+              "0.75": 0.47690215511624007,
+              "0.80": 0.4247335910269664,
+              "0.85": 0.3156538349005673,
+              "0.90": 0.21000817325234244,
+              "0.95": 0.04629654448432526
+            }
+          },
+          "bicycle": {
+            "AP50": 0.7763480089654725,
+            "AP50-95": 0.5008045002564563,
+            "AP75": 0.5328632834676412,
+            "by_iou": {
+              "0.50": 0.7763480089654725,
+              "0.55": 0.7663243400713627,
+              "0.60": 0.7301575875640747,
+              "0.65": 0.6982650457872022,
+              "0.70": 0.6059668695012611,
+              "0.75": 0.5328632834676412,
+              "0.80": 0.4233685971134957,
+              "0.85": 0.31492494594947207,
+              "0.90": 0.13097985026488987,
+              "0.95": 0.02884647387969106
+            }
+          },
+          "car": {
+            "AP50": 0.8558098149239838,
+            "AP50-95": 0.5807073341433037,
+            "AP75": 0.6383064197425187,
+            "by_iou": {
+              "0.50": 0.8558098149239838,
+              "0.55": 0.847332401003721,
+              "0.60": 0.8389904561054496,
+              "0.65": 0.7885290773016868,
+              "0.70": 0.7312460634977185,
+              "0.75": 0.6383064197425187,
+              "0.80": 0.5313362783479759,
+              "0.85": 0.3625198662822056,
+              "0.90": 0.16991536335766005,
+              "0.95": 0.04308760087011688
+            }
+          },
+          "ball": {
+            "AP50": 0.6456606798606727,
+            "AP50-95": 0.3315461503477003,
+            "AP75": 0.3133267949793565,
+            "by_iou": {
+              "0.50": 0.6456606798606727,
+              "0.55": 0.6454901349932909,
+              "0.60": 0.4861780290361981,
+              "0.65": 0.4844937724365972,
+              "0.70": 0.4207538316678652,
+              "0.75": 0.3133267949793565,
+              "0.80": 0.1403223578186776,
+              "0.85": 0.09012699179325598,
+              "0.90": 0.0891089108910891,
+              "0.95": 0.0
+            }
+          },
+          "light": {
+            "AP50": 0.7978096148383057,
+            "AP50-95": 0.574272113169823,
+            "AP75": 0.6751871437888138,
+            "by_iou": {
+              "0.50": 0.7978096148383057,
+              "0.55": 0.7857074670337268,
+              "0.60": 0.7767677823674543,
+              "0.65": 0.7636964404494886,
+              "0.70": 0.7266133826840883,
+              "0.75": 0.6751871437888138,
+              "0.80": 0.5826007798900257,
+              "0.85": 0.39711195547366734,
+              "0.90": 0.19131500302974513,
+              "0.95": 0.04591156214291418
+            }
+          },
+          "garbage can": {
+            "AP50": 0.9050050143926546,
+            "AP50-95": 0.648559904040156,
+            "AP75": 0.6776021143022736,
+            "by_iou": {
+              "0.50": 0.9050050143926546,
+              "0.55": 0.9015982579161164,
+              "0.60": 0.8897981857742353,
+              "0.65": 0.8627782184530788,
+              "0.70": 0.8204641664560692,
+              "0.75": 0.6776021143022736,
+              "0.80": 0.5924739592151339,
+              "0.85": 0.41107009890061835,
+              "0.90": 0.2801755357227199,
+              "0.95": 0.14463348926865932
+            }
+          },
+          "uav": {
+            "AP50": 0.9610932461609282,
+            "AP50-95": 0.5977233026769401,
+            "AP75": 0.740566965474059,
+            "by_iou": {
+              "0.50": 0.9610932461609282,
+              "0.55": 0.9610932461609282,
+              "0.60": 0.93540342294624,
+              "0.65": 0.90918443037915,
+              "0.70": 0.8836029337349443,
+              "0.75": 0.740566965474059,
+              "0.80": 0.41682505193182323,
+              "0.85": 0.10965928170813535,
+              "0.90": 0.03967784544897549,
+              "0.95": 0.020126602824216848
+            }
+          },
+          "tricycle": {
+            "AP50": 0.9810981098109811,
+            "AP50-95": 0.8405755754146843,
+            "AP75": 0.8199257425742574,
+            "by_iou": {
+              "0.50": 0.9810981098109811,
+              "0.55": 0.9810981098109811,
+              "0.60": 0.9810981098109811,
+              "0.65": 0.9810981098109811,
+              "0.70": 0.9810981098109811,
+              "0.75": 0.8199257425742574,
+              "0.80": 0.7920792079207921,
+              "0.85": 0.7920792079207921,
+              "0.90": 0.7920792079207921,
+              "0.95": 0.3041018387553041
+            }
+          }
+        },
+        "AP50": 0.8517855287595055,
+        "AP90": 0.2855885021377747,
+        "AP95": 0.09387617880352314
+      },
+      "oof_delta_pp": {
+        "mAP50-95": 0.24119897916843325,
+        "AP50": 0.20693448244124557,
+        "AP75": 0.7963673029671381,
+        "AP90": 0.10405725502504737,
+        "AP95": -0.0588477946155741
+      },
+      "oof_prediction_sha256": "c257422ebc5749b402cee7fa2deda165ce29664e533efdd9abce5e7faef2fe8b",
+      "transfer_metrics": {
+        "mAP50": 0.8501827103195814,
+        "mAP50-95": 0.6002551382222773,
+        "AP75": 0.6478517746246487,
+        "by_iou": {
+          "0.50": 0.8501827103195814,
+          "0.55": 0.8437239994108334,
+          "0.60": 0.8124919152677629,
+          "0.65": 0.783461170976467,
+          "0.70": 0.7380722653874517,
+          "0.75": 0.6478517746246487,
+          "0.80": 0.540602001698566,
+          "0.85": 0.405334709029334,
+          "0.90": 0.28660699928147076,
+          "0.95": 0.09422383622665705
+        },
+        "per_class": {
+          "person": {
+            "AP50": 0.880364621484162,
+            "AP50-95": 0.5770820136814231,
+            "AP75": 0.6179759786177206,
+            "by_iou": {
+              "0.50": 0.880364621484162,
+              "0.55": 0.8588991723470536,
+              "0.60": 0.823162811577727,
+              "0.65": 0.7757685970352531,
+              "0.70": 0.7100038030858483,
+              "0.75": 0.6179759786177206,
+              "0.80": 0.5033385033595671,
+              "0.85": 0.35679251490679403,
+              "0.90": 0.19257056148278745,
+              "0.95": 0.05194357291731732
+            }
+          },
+          "boat": {
+            "AP50": 0.9064269677084672,
+            "AP50-95": 0.6699472147048482,
+            "AP75": 0.737385506740223,
+            "by_iou": {
+              "0.50": 0.9064269677084672,
+              "0.55": 0.9064269677084672,
+              "0.60": 0.8620899659664493,
+              "0.65": 0.8047048836297912,
+              "0.70": 0.7738208981924926,
+              "0.75": 0.737385506740223,
+              "0.80": 0.6819887390894055,
+              "0.85": 0.5113833093542113,
+              "0.90": 0.4161407125250761,
+              "0.95": 0.0991041961338991
+            }
+          },
+          "animal": {
+            "AP50": 0.9149813717609049,
+            "AP50-95": 0.6325427000265318,
+            "AP75": 0.7023272034573294,
+            "by_iou": {
+              "0.50": 0.9149813717609049,
+              "0.55": 0.9043979751694362,
+              "0.60": 0.878405161237407,
+              "0.65": 0.8460161409624964,
+              "0.70": 0.786143622695685,
+              "0.75": 0.7023272034573294,
+              "0.80": 0.5620974442331717,
+              "0.85": 0.42514534702632406,
+              "0.90": 0.2403881160953827,
+              "0.95": 0.06552461762718044
+            }
+          },
+          "seat": {
+            "AP50": 0.9029354823471009,
+            "AP50-95": 0.7847572526898365,
+            "AP75": 0.8457610959967471,
+            "by_iou": {
+              "0.50": 0.9029354823471009,
+              "0.55": 0.9018697712850254,
+              "0.60": 0.8956586899886485,
+              "0.65": 0.8880001140679906,
+              "0.70": 0.8647043521234608,
+              "0.75": 0.8457610959967471,
+              "0.80": 0.8206194164039234,
+              "0.85": 0.7682053491432873,
+              "0.90": 0.6782796332531299,
+              "0.95": 0.28153862228905135
+            }
+          },
+          "sign": {
+            "AP50": 0.691050742824933,
+            "AP50-95": 0.46778949973718104,
+            "AP75": 0.47883985592831474,
+            "by_iou": {
+              "0.50": 0.691050742824933,
+              "0.55": 0.6819484936767215,
+              "0.60": 0.6585685796830892,
+              "0.65": 0.6092982945945132,
+              "0.70": 0.5620396028581178,
+              "0.75": 0.47883985592831474,
+              "0.80": 0.426470422656937,
+              "0.85": 0.31710695207714573,
+              "0.90": 0.20929550451764906,
+              "0.95": 0.043276548554388845
+            }
+          },
+          "bicycle": {
+            "AP50": 0.779069927758882,
+            "AP50-95": 0.5049709487691835,
+            "AP75": 0.5384919278965863,
+            "by_iou": {
+              "0.50": 0.779069927758882,
+              "0.55": 0.7707700192249414,
+              "0.60": 0.7362645658736714,
+              "0.65": 0.7037839693184145,
+              "0.70": 0.6124185463035817,
+              "0.75": 0.5384919278965863,
+              "0.80": 0.42875322769346896,
+              "0.85": 0.3198674564420916,
+              "0.90": 0.13095444076007223,
+              "0.95": 0.029335406420124572
+            }
+          },
+          "car": {
+            "AP50": 0.8588725502277471,
+            "AP50-95": 0.5824744067085171,
+            "AP75": 0.6400108352374477,
+            "by_iou": {
+              "0.50": 0.8588725502277471,
+              "0.55": 0.8496566111095735,
+              "0.60": 0.8419285809574808,
+              "0.65": 0.791399892617817,
+              "0.70": 0.7331702587782716,
+              "0.75": 0.6400108352374477,
+              "0.80": 0.5323906269451,
+              "0.85": 0.3633392871520839,
+              "0.90": 0.1706379964294537,
+              "0.95": 0.04333742763019641
+            }
+          },
+          "ball": {
+            "AP50": 0.6356463531238989,
+            "AP50-95": 0.326857973021854,
+            "AP75": 0.2997205948506885,
+            "by_iou": {
+              "0.50": 0.6356463531238989,
+              "0.55": 0.6354773382530305,
+              "0.60": 0.48361385409108226,
+              "0.65": 0.48311711114426764,
+              "0.70": 0.4161992888857098,
+              "0.75": 0.2997205948506885,
+              "0.80": 0.1381356482628199,
+              "0.85": 0.08893848713277361,
+              "0.90": 0.08773105447426872,
+              "0.95": 0.0
+            }
+          },
+          "light": {
+            "AP50": 0.7913235254253893,
+            "AP50-95": 0.5704117487049246,
+            "AP75": 0.6714393358723132,
+            "by_iou": {
+              "0.50": 0.7913235254253893,
+              "0.55": 0.7780617130930293,
+              "0.60": 0.7691396978593394,
+              "0.65": 0.7554210285971529,
+              "0.70": 0.7213323247255014,
+              "0.75": 0.6714393358723132,
+              "0.80": 0.5800551232131376,
+              "0.85": 0.3989583827550767,
+              "0.90": 0.19234317015246533,
+              "0.95": 0.046043185355841204
+            }
+          },
+          "garbage can": {
+            "AP50": 0.8965093126683031,
+            "AP50-95": 0.6455039641813255,
+            "AP75": 0.6778832636491927,
+            "by_iou": {
+              "0.50": 0.8965093126683031,
+              "0.55": 0.8921682625575357,
+              "0.60": 0.8810624841266014,
+              "0.65": 0.8528188042174925,
+              "0.70": 0.8129740868239566,
+              "0.75": 0.6778832636491927,
+              "0.80": 0.594544103971067,
+              "0.85": 0.41085867457958936,
+              "0.90": 0.282774520445149,
+              "0.95": 0.1534461287743681
+            }
+          },
+          "uav": {
+            "AP50": 0.9639135586942064,
+            "AP50-95": 0.6007657470743782,
+            "AP75": 0.7435616793635613,
+            "by_iou": {
+              "0.50": 0.9639135586942064,
+              "0.55": 0.9639135586942064,
+              "0.60": 0.9389104820406774,
+              "0.65": 0.9101071057214334,
+              "0.70": 0.8829622903658149,
+              "0.75": 0.7435616793635613,
+              "0.80": 0.42675155663340164,
+              "0.85": 0.11134153986183855,
+              "0.90": 0.04608907332142272,
+              "0.95": 0.020106626047220105
+            }
+          },
+          "tricycle": {
+            "AP50": 0.9810981098109811,
+            "AP50-95": 0.8399581893673238,
+            "AP75": 0.8208240178856595,
+            "by_iou": {
+              "0.50": 0.9810981098109811,
+              "0.55": 0.9810981098109811,
+              "0.60": 0.9810981098109811,
+              "0.65": 0.9810981098109811,
+              "0.70": 0.9810981098109811,
+              "0.75": 0.8208240178856595,
+              "0.80": 0.7920792079207921,
+              "0.85": 0.7920792079207921,
+              "0.90": 0.7920792079207921,
+              "0.95": 0.297029702970297
+            }
+          }
+        },
+        "AP50": 0.8501827103195814,
+        "AP90": 0.28660699928147076,
+        "AP95": 0.09422383622665705
+      },
+      "transfer_delta_pp": {
+        "mAP50-95": 0.22445716098359325,
+        "AP50": 0.04665263844882972,
+        "AP75": 0.7422097870068534,
+        "AP90": 0.20590696939465358,
+        "AP95": -0.024082052302183687
+      },
+      "transfer_prediction_sha256": "96874b17aaef1a0b738ff9e381f22c5c6e7c803f572a07eb09351f18a3900346"
+    },
+    "V30": {
+      "reused": false,
+      "proxy_total_weight": 28.5,
+      "best_weight": 4,
+      "rows": 401536,
+      "feature_columns": 35,
+      "training_sha256": "f3c9f2fb627d60b6f0f0931c38a5a4137347abc8a196b354411fa1c1d435989c",
+      "oof_metrics": {
+        "mAP50": 0.8505693380130661,
+        "mAP50-95": 0.5980704418609136,
+        "AP75": 0.6448821598651617,
+        "by_iou": {
+          "0.50": 0.8505693380130661,
+          "0.55": 0.8445269484123089,
+          "0.60": 0.8112548079803037,
+          "0.65": 0.7857052336132068,
+          "0.70": 0.7311817067631233,
+          "0.75": 0.6448821598651617,
+          "0.80": 0.5394690601096972,
+          "0.85": 0.39982236013262634,
+          "0.90": 0.28078426140248375,
+          "0.95": 0.09250854231715877
+        },
+        "per_class": {
+          "person": {
+            "AP50": 0.8817020685233903,
+            "AP50-95": 0.5783124643529248,
+            "AP75": 0.6129825921154042,
+            "by_iou": {
+              "0.50": 0.8817020685233903,
+              "0.55": 0.8579397500242686,
+              "0.60": 0.822762177270421,
+              "0.65": 0.7812143863501614,
+              "0.70": 0.7136450693814765,
+              "0.75": 0.6129825921154042,
+              "0.80": 0.5058386844053793,
+              "0.85": 0.35926435100931864,
+              "0.90": 0.19247330963196826,
+              "0.95": 0.0553022548174603
+            }
+          },
+          "boat": {
+            "AP50": 0.9036359578498592,
+            "AP50-95": 0.6610572134637908,
+            "AP75": 0.7204991456178976,
+            "by_iou": {
+              "0.50": 0.9036359578498592,
+              "0.55": 0.9036359578498592,
+              "0.60": 0.8564564488339518,
+              "0.65": 0.8084792841144749,
+              "0.70": 0.756535706935461,
+              "0.75": 0.7204991456178976,
+              "0.80": 0.6796975237001455,
+              "0.85": 0.4858715346847497,
+              "0.90": 0.40264412054891574,
+              "0.95": 0.09311645450259312
+            }
+          },
+          "animal": {
+            "AP50": 0.9145154996357246,
+            "AP50-95": 0.6306463700176547,
+            "AP75": 0.6975635317921925,
+            "by_iou": {
+              "0.50": 0.9145154996357246,
+              "0.55": 0.9046690380983125,
+              "0.60": 0.8795520664214898,
+              "0.65": 0.8504195704043271,
+              "0.70": 0.7835967277318252,
+              "0.75": 0.6975635317921925,
+              "0.80": 0.5596412111358686,
+              "0.85": 0.41964492107758045,
+              "0.90": 0.23533376935548725,
+              "0.95": 0.06152736452373873
+            }
+          },
+          "seat": {
+            "AP50": 0.9050006604086368,
+            "AP50-95": 0.7878256982895626,
+            "AP75": 0.8471192793717023,
+            "by_iou": {
+              "0.50": 0.9050006604086368,
+              "0.55": 0.9037508195276404,
+              "0.60": 0.8973900435332145,
+              "0.65": 0.8894806498878641,
+              "0.70": 0.8652472273772823,
+              "0.75": 0.8471192793717023,
+              "0.80": 0.8277758393100065,
+              "0.85": 0.7709497979409661,
+              "0.90": 0.6746777605454882,
+              "0.95": 0.29686490499282486
+            }
+          },
+          "sign": {
+            "AP50": 0.6906851106183044,
+            "AP50-95": 0.46573874605178406,
+            "AP75": 0.4751989616795946,
+            "by_iou": {
+              "0.50": 0.6906851106183044,
+              "0.55": 0.6801595903752806,
+              "0.60": 0.6532446659932081,
+              "0.65": 0.610835073423852,
+              "0.70": 0.5581330507150373,
+              "0.75": 0.4751989616795946,
+              "0.80": 0.4221730314994902,
+              "0.85": 0.31166302095560433,
+              "0.90": 0.21169837741146244,
+              "0.95": 0.043596577846006665
+            }
+          },
+          "bicycle": {
+            "AP50": 0.771505291481276,
+            "AP50-95": 0.5008681869258872,
+            "AP75": 0.5295038629476982,
+            "by_iou": {
+              "0.50": 0.771505291481276,
+              "0.55": 0.7689796773889298,
+              "0.60": 0.7336909741934351,
+              "0.65": 0.7058617828148164,
+              "0.70": 0.6086641455216553,
+              "0.75": 0.5295038629476982,
+              "0.80": 0.42893691128899,
+              "0.85": 0.30711818214048486,
+              "0.90": 0.12590386514521645,
+              "0.95": 0.02851717633637002
+            }
+          },
+          "car": {
+            "AP50": 0.8616641628636174,
+            "AP50-95": 0.5857229524389455,
+            "AP75": 0.6482005847161392,
+            "by_iou": {
+              "0.50": 0.8616641628636174,
+              "0.55": 0.8521475589306543,
+              "0.60": 0.8429727539648391,
+              "0.65": 0.794123561066645,
+              "0.70": 0.7489758342692827,
+              "0.75": 0.6482005847161392,
+              "0.80": 0.5359918144380768,
+              "0.85": 0.36315478674738255,
+              "0.90": 0.16578353541546426,
+              "0.95": 0.04421493197735375
+            }
+          },
+          "ball": {
+            "AP50": 0.6425645940617217,
+            "AP50-95": 0.3243271827590785,
+            "AP75": 0.310524065359315,
+            "by_iou": {
+              "0.50": 0.6425645940617217,
+              "0.55": 0.6423111433695323,
+              "0.60": 0.48383079870552703,
+              "0.65": 0.48154055377017874,
+              "0.70": 0.3663603432542795,
+              "0.75": 0.310524065359315,
+              "0.80": 0.1383920625224037,
+              "0.85": 0.08940097027973881,
+              "0.90": 0.08834729626808835,
+              "0.95": 0.0
+            }
+          },
+          "light": {
+            "AP50": 0.7897810195523046,
+            "AP50-95": 0.5655359929849948,
+            "AP75": 0.6627105018649732,
+            "by_iou": {
+              "0.50": 0.7897810195523046,
+              "0.55": 0.7808099692892055,
+              "0.60": 0.7706245280825558,
+              "0.65": 0.7526158644851094,
+              "0.70": 0.7152874264904302,
+              "0.75": 0.6627105018649732,
+              "0.80": 0.5648544551510394,
+              "0.85": 0.38394632053731226,
+              "0.90": 0.19169969842857254,
+              "0.95": 0.04303014596844518
+            }
+          },
+          "garbage can": {
+            "AP50": 0.8968065233812719,
+            "AP50-95": 0.6393935737403048,
+            "AP75": 0.6743169339057408,
+            "by_iou": {
+              "0.50": 0.8968065233812719,
+              "0.55": 0.891469421541685,
+              "0.60": 0.879821663365053,
+              "0.65": 0.8482217350151057,
+              "0.70": 0.8074180423577473,
+              "0.75": 0.6743169339057408,
+              "0.80": 0.5757586502066311,
+              "0.85": 0.40914991851386096,
+              "0.90": 0.26815106693773477,
+              "0.95": 0.1428217821782178
+            }
+          },
+          "uav": {
+            "AP50": 0.9588721578796958,
+            "AP50-95": 0.5946511268694495,
+            "AP75": 0.7400407164370264,
+            "by_iou": {
+              "0.50": 0.9588721578796958,
+              "0.55": 0.9583514446513482,
+              "0.60": 0.9246125654989592,
+              "0.65": 0.9155713321249562,
+              "0.70": 0.8602178972220123,
+              "0.75": 0.7400407164370264,
+              "0.80": 0.4424893297375435,
+              "0.85": 0.10562530978372563,
+              "0.90": 0.02061912922061437,
+              "0.95": 0.020111386138613862
+            }
+          },
+          "tricycle": {
+            "AP50": 0.9900990099009901,
+            "AP50-95": 0.8427657944365865,
+            "AP75": 0.8199257425742574,
+            "by_iou": {
+              "0.50": 0.9900990099009901,
+              "0.55": 0.9900990099009901,
+              "0.60": 0.9900990099009901,
+              "0.65": 0.9900990099009901,
+              "0.70": 0.9900990099009901,
+              "0.75": 0.8199257425742574,
+              "0.80": 0.7920792079207921,
+              "0.85": 0.7920792079207921,
+              "0.90": 0.7920792079207921,
+              "0.95": 0.280999528524281
+            }
+          }
+        },
+        "AP50": 0.8505693380130661,
+        "AP90": 0.28078426140248375,
+        "AP95": 0.09250854231715877
+      },
+      "oof_delta_pp": {
+        "mAP50-95": 0.04006123549608054,
+        "AP50": -0.04532321657116922,
+        "AP75": 0.49872438672808883,
+        "AP90": -0.03353361231879792,
+        "AP95": -0.30278063721552867
+      },
+      "transfer_metrics": {
+        "mAP50": 0.8503566953798188,
+        "mAP50-95": 0.5992429396760496,
+        "AP75": 0.6460862958530936,
+        "by_iou": {
+          "0.50": 0.8503566953798188,
+          "0.55": 0.8442268551972999,
+          "0.60": 0.8111652273398992,
+          "0.65": 0.7864316262779065,
+          "0.70": 0.731958046925226,
+          "0.75": 0.6460862958530936,
+          "0.80": 0.5428747002334657,
+          "0.85": 0.4019630124580191,
+          "0.90": 0.2826667324855602,
+          "0.95": 0.09470020461020659
+        },
+        "per_class": {
+          "person": {
+            "AP50": 0.8819070364082369,
+            "AP50-95": 0.5781434149502326,
+            "AP75": 0.6125976964977812,
+            "by_iou": {
+              "0.50": 0.8819070364082369,
+              "0.55": 0.8575843016272277,
+              "0.60": 0.8226896639029968,
+              "0.65": 0.7811207778312174,
+              "0.70": 0.7129042489671005,
+              "0.75": 0.6125976964977812,
+              "0.80": 0.5066303160018326,
+              "0.85": 0.35961727551003847,
+              "0.90": 0.19249877110524197,
+              "0.95": 0.05388406165065265
+            }
+          },
+          "boat": {
+            "AP50": 0.9034462201391155,
+            "AP50-95": 0.6675601941679512,
+            "AP75": 0.7296304190722648,
+            "by_iou": {
+              "0.50": 0.9034462201391155,
+              "0.55": 0.9034462201391155,
+              "0.60": 0.859447604969075,
+              "0.65": 0.8188187500480056,
+              "0.70": 0.7630253364326671,
+              "0.75": 0.7296304190722648,
+              "0.80": 0.6909369533795647,
+              "0.85": 0.4930464375701173,
+              "0.90": 0.41001320418334486,
+              "0.95": 0.1037907957462413
+            }
+          },
+          "animal": {
+            "AP50": 0.9154666753203428,
+            "AP50-95": 0.632750948242067,
+            "AP75": 0.6998459208542188,
+            "by_iou": {
+              "0.50": 0.9154666753203428,
+              "0.55": 0.9047353504337778,
+              "0.60": 0.8798068490444727,
+              "0.65": 0.8503740857935064,
+              "0.70": 0.7840395296301753,
+              "0.75": 0.6998459208542188,
+              "0.80": 0.5626373737708742,
+              "0.85": 0.4215930206390324,
+              "0.90": 0.2416546940221859,
+              "0.95": 0.06735598291208343
+            }
+          },
+          "seat": {
+            "AP50": 0.9040793414454187,
+            "AP50-95": 0.7864543863585235,
+            "AP75": 0.8467096683839218,
+            "by_iou": {
+              "0.50": 0.9040793414454187,
+              "0.55": 0.9032822278357526,
+              "0.60": 0.8978747124138029,
+              "0.65": 0.8896132627962913,
+              "0.70": 0.8651320734507075,
+              "0.75": 0.8467096683839218,
+              "0.80": 0.8284624275735213,
+              "0.85": 0.772338721487865,
+              "0.90": 0.6722659574618571,
+              "0.95": 0.28478547073609706
+            }
+          },
+          "sign": {
+            "AP50": 0.690651405710396,
+            "AP50-95": 0.4661589342386529,
+            "AP75": 0.4763760043554734,
+            "by_iou": {
+              "0.50": 0.690651405710396,
+              "0.55": 0.6795604688910014,
+              "0.60": 0.6519804972563887,
+              "0.65": 0.6099785215645712,
+              "0.70": 0.5588548966236018,
+              "0.75": 0.4763760043554734,
+              "0.80": 0.42368667829417456,
+              "0.85": 0.3129272934637181,
+              "0.90": 0.2131878782824395,
+              "0.95": 0.04438569794476416
+            }
+          },
+          "bicycle": {
+            "AP50": 0.773305161792406,
+            "AP50-95": 0.5045982014933831,
+            "AP75": 0.5351153584893953,
+            "by_iou": {
+              "0.50": 0.773305161792406,
+              "0.55": 0.7710176689904737,
+              "0.60": 0.735077757801202,
+              "0.65": 0.7073225359036014,
+              "0.70": 0.6143009582473995,
+              "0.75": 0.5351153584893953,
+              "0.80": 0.43688716791375287,
+              "0.85": 0.3144480579500953,
+              "0.90": 0.1309322032342689,
+              "0.95": 0.02757514461123532
+            }
+          },
+          "car": {
+            "AP50": 0.8585826108698608,
+            "AP50-95": 0.5840290227350022,
+            "AP75": 0.6443003524331604,
+            "by_iou": {
+              "0.50": 0.8585826108698608,
+              "0.55": 0.8488570545929349,
+              "0.60": 0.840720039593809,
+              "0.65": 0.7933561544788552,
+              "0.70": 0.7461156765835182,
+              "0.75": 0.6443003524331604,
+              "0.80": 0.5332671755992929,
+              "0.85": 0.36376323623577944,
+              "0.90": 0.16747044387817184,
+              "0.95": 0.043857483084639125
+            }
+          },
+          "ball": {
+            "AP50": 0.6479822776535649,
+            "AP50-95": 0.32403815000311437,
+            "AP75": 0.299963003912725,
+            "by_iou": {
+              "0.50": 0.6479822776535649,
+              "0.55": 0.6477298912588676,
+              "0.60": 0.48243860878740963,
+              "0.65": 0.4815100599280964,
+              "0.70": 0.36357121834364825,
+              "0.75": 0.299963003912725,
+              "0.80": 0.1403031112040155,
+              "0.85": 0.08911325638900226,
+              "0.90": 0.08777007255381408,
+              "0.95": 0.0
+            }
+          },
+          "light": {
+            "AP50": 0.7930311460240401,
+            "AP50-95": 0.569004587250552,
+            "AP75": 0.6673738778376573,
+            "by_iou": {
+              "0.50": 0.7930311460240401,
+              "0.55": 0.7826858539017737,
+              "0.60": 0.7737678873306257,
+              "0.65": 0.7556708665073855,
+              "0.70": 0.7207221588187966,
+              "0.75": 0.6673738778376573,
+              "0.80": 0.5693022752361385,
+              "0.85": 0.3913985735566913,
+              "0.90": 0.19360849296347582,
+              "0.95": 0.04248474032893535
+            }
+          },
+          "garbage can": {
+            "AP50": 0.8954399901754996,
+            "AP50-95": 0.641723412039277,
+            "AP75": 0.6784677579086442,
+            "by_iou": {
+              "0.50": 0.8954399901754996,
+              "0.55": 0.891944355462237,
+              "0.60": 0.8814308155909121,
+              "0.65": 0.8495877379502066,
+              "0.70": 0.8093033542019861,
+              "0.75": 0.6784677579086442,
+              "0.80": 0.5790031409305869,
+              "0.85": 0.4110278030214733,
+              "0.90": 0.2698778000147097,
+              "0.95": 0.15115136513651364
+            }
+          },
+          "uav": {
+            "AP50": 0.9592903692079641,
+            "AP50-95": 0.5965856627976556,
+            "AP75": 0.7427297479176241,
+            "by_iou": {
+              "0.50": 0.9592903692079641,
+              "0.55": 0.9587807594234562,
+              "0.60": 0.9276501815771139,
+              "0.65": 0.9187286527221596,
+              "0.70": 0.8644290019921305,
+              "0.75": 0.7427297479176241,
+              "0.80": 0.45130057497704307,
+              "0.85": 0.10220326575162383,
+              "0.90": 0.020642064206420643,
+              "0.95": 0.020102010201020103
+            }
+          },
+          "tricycle": {
+            "AP50": 0.9810981098109811,
+            "AP50-95": 0.8398683618361836,
+            "AP75": 0.8199257425742574,
+            "by_iou": {
+              "0.50": 0.9810981098109811,
+              "0.55": 0.9810981098109811,
+              "0.60": 0.9810981098109811,
+              "0.65": 0.9810981098109811,
+              "0.70": 0.9810981098109811,
+              "0.75": 0.8199257425742574,
+              "0.80": 0.7920792079207921,
+              "0.85": 0.7920792079207921,
+              "0.90": 0.7920792079207921,
+              "0.95": 0.297029702970297
+            }
+          }
+        },
+        "AP50": 0.8503566953798188,
+        "AP90": 0.2826667324855602,
+        "AP95": 0.09470020461020659
+      },
+      "transfer_delta_pp": {
+        "mAP50-95": 0.15731101700967587,
+        "AP50": -0.06658747989589653,
+        "AP75": 0.6191379855212786,
+        "AP90": 0.1547134959888452,
+        "AP95": -0.08361440791074676
+      },
+      "expanded_vs_transfer_pp": {
+        "mAP50-95": -0.11724978151359533,
+        "AP50": 0.021264263324727306,
+        "AP75": -0.1204135987931898,
+        "AP90": -0.18824710830764313,
+        "AP95": -0.2191662293047819
+      },
+      "expanded_prediction_sha256": "ff3f523ac713a8a267c166d9963d3c0bcca7bcbb359174f966933ab9d6e056ea",
+      "transfer_prediction_sha256": "1aa0e17cc1453fa883f8e842149559a0a687e3ce91d0aba15fb077d05f8c4451",
+      "wbf_prediction_sha256": "14dbe8d9c3754f52cf6a22b3a9da05df193b10ccaa20fd368a0ef0c75963bc91"
+    },
+    "V32": {
+      "reused": false,
+      "proxy_total_weight": 28.5,
+      "best_weight": 2,
+      "rows": 402480,
+      "feature_columns": 35,
+      "training_sha256": "c9d3716a0a84d73acf77a7f343746a5d1e279e2f74282af3ea705eaf8e4bd81e",
+      "oof_metrics": {
+        "mAP50": 0.8522810271988293,
+        "mAP50-95": 0.5994704802628963,
+        "AP75": 0.6457088274762088,
+        "by_iou": {
+          "0.50": 0.8522810271988293,
+          "0.55": 0.846313869007065,
+          "0.60": 0.8141238647165426,
+          "0.65": 0.7863693184713727,
+          "0.70": 0.734935744063263,
+          "0.75": 0.6457088274762088,
+          "0.80": 0.5377791703685482,
+          "0.85": 0.4024048130528587,
+          "0.90": 0.2831194543269391,
+          "0.95": 0.09166871394733546
+        },
+        "per_class": {
+          "person": {
+            "AP50": 0.8803945306144756,
+            "AP50-95": 0.577265299648609,
+            "AP75": 0.6099684652416462,
+            "by_iou": {
+              "0.50": 0.8803945306144756,
+              "0.55": 0.8576800051927824,
+              "0.60": 0.8222052248043843,
+              "0.65": 0.7759276156470125,
+              "0.70": 0.7123802866712355,
+              "0.75": 0.6099684652416462,
+              "0.80": 0.510828154258604,
+              "0.85": 0.3590921956348581,
+              "0.90": 0.1890244370019357,
+              "0.95": 0.0551520814191558
+            }
+          },
+          "boat": {
+            "AP50": 0.89741245442913,
+            "AP50-95": 0.6628728203019889,
+            "AP75": 0.7270802533034296,
+            "by_iou": {
+              "0.50": 0.89741245442913,
+              "0.55": 0.89741245442913,
+              "0.60": 0.8522903230509078,
+              "0.65": 0.804160248420656,
+              "0.70": 0.7641311635226568,
+              "0.75": 0.7270802533034296,
+              "0.80": 0.6854036909483812,
+              "0.85": 0.48850016647267264,
+              "0.90": 0.40478462419498307,
+              "0.95": 0.10755282424794203
+            }
+          },
+          "animal": {
+            "AP50": 0.9141489315282271,
+            "AP50-95": 0.6303949192042299,
+            "AP75": 0.7003287675865832,
+            "by_iou": {
+              "0.50": 0.9141489315282271,
+              "0.55": 0.9054385247794812,
+              "0.60": 0.8795935245515674,
+              "0.65": 0.8487828468037489,
+              "0.70": 0.7837953237142568,
+              "0.75": 0.7003287675865832,
+              "0.80": 0.5554025872915479,
+              "0.85": 0.414953648493861,
+              "0.90": 0.2380883447785035,
+              "0.95": 0.06341669251452106
+            }
+          },
+          "seat": {
+            "AP50": 0.9048853284210759,
+            "AP50-95": 0.7866358760575624,
+            "AP75": 0.8477027219592785,
+            "by_iou": {
+              "0.50": 0.9048853284210759,
+              "0.55": 0.9036702478966301,
+              "0.60": 0.896507222594974,
+              "0.65": 0.8888010931337796,
+              "0.70": 0.8646454252270409,
+              "0.75": 0.8477027219592785,
+              "0.80": 0.8285479392134827,
+              "0.85": 0.7707659980685834,
+              "0.90": 0.6759549726896008,
+              "0.95": 0.28487781137117796
+            }
+          },
+          "sign": {
+            "AP50": 0.6894967573369469,
+            "AP50-95": 0.46544115415186227,
+            "AP75": 0.4756402775527722,
+            "by_iou": {
+              "0.50": 0.6894967573369469,
+              "0.55": 0.679420669469134,
+              "0.60": 0.6516388085615255,
+              "0.65": 0.6105225608348219,
+              "0.70": 0.5660067435015903,
+              "0.75": 0.4756402775527722,
+              "0.80": 0.42091810287420056,
+              "0.85": 0.3187174786303853,
+              "0.90": 0.20256716953718254,
+              "0.95": 0.039482973220063215
+            }
+          },
+          "bicycle": {
+            "AP50": 0.7730358635275935,
+            "AP50-95": 0.4986538624023644,
+            "AP75": 0.5223572201308296,
+            "by_iou": {
+              "0.50": 0.7730358635275935,
+              "0.55": 0.7683860009571595,
+              "0.60": 0.7356149528439433,
+              "0.65": 0.7010188445269001,
+              "0.70": 0.603752912645561,
+              "0.75": 0.5223572201308296,
+              "0.80": 0.42955172890196847,
+              "0.85": 0.3112944796505643,
+              "0.90": 0.12258306845279773,
+              "0.95": 0.018943552386326716
+            }
+          },
+          "car": {
+            "AP50": 0.8638404926989901,
+            "AP50-95": 0.5883605815064855,
+            "AP75": 0.6510931528251205,
+            "by_iou": {
+              "0.50": 0.8638404926989901,
+              "0.55": 0.8562037993414421,
+              "0.60": 0.8463099049596439,
+              "0.65": 0.7954815932429911,
+              "0.70": 0.7505946882409834,
+              "0.75": 0.6510931528251205,
+              "0.80": 0.5392573043452018,
+              "0.85": 0.36359064039511435,
+              "0.90": 0.17297737056564563,
+              "0.95": 0.04425686844972252
+            }
+          },
+          "ball": {
+            "AP50": 0.6451383166957242,
+            "AP50-95": 0.31972204799885373,
+            "AP75": 0.2709010557497621,
+            "by_iou": {
+              "0.50": 0.6451383166957242,
+              "0.55": 0.6449479607263683,
+              "0.60": 0.4834413798958711,
+              "0.65": 0.4781097533415704,
+              "0.70": 0.35683241786962694,
+              "0.75": 0.2709010557497621,
+              "0.80": 0.13672709938791544,
+              "0.85": 0.09323964654529969,
+              "0.90": 0.08788284977639942,
+              "0.95": 0.0
+            }
+          },
+          "light": {
+            "AP50": 0.8067322505559907,
+            "AP50-95": 0.5803824054454731,
+            "AP75": 0.6800981435825973,
+            "by_iou": {
+              "0.50": 0.8067322505559907,
+              "0.55": 0.7954274044877272,
+              "0.60": 0.7872817023876629,
+              "0.65": 0.7715576634240858,
+              "0.70": 0.7343135396217586,
+              "0.75": 0.6800981435825973,
+              "0.80": 0.5852861318184244,
+              "0.85": 0.40300728165308236,
+              "0.90": 0.19611437106979052,
+              "0.95": 0.04400556585361128
+            }
+          },
+          "garbage can": {
+            "AP50": 0.902046377906368,
+            "AP50-95": 0.6467494723416382,
+            "AP75": 0.671077896796831,
+            "by_iou": {
+              "0.50": 0.902046377906368,
+              "0.55": 0.8974827759237003,
+              "0.60": 0.8974827759237003,
+              "0.65": 0.8562494355025181,
+              "0.70": 0.8048605012729786,
+              "0.75": 0.671077896796831,
+              "0.80": 0.5911140686768988,
+              "0.85": 0.41113340078890104,
+              "0.90": 0.2948271185872818,
+              "0.95": 0.14122037203720372
+            }
+          },
+          "uav": {
+            "AP50": 0.9601420127704386,
+            "AP50-95": 0.5936218266888044,
+            "AP75": 0.7645352027084279,
+            "by_iou": {
+              "0.50": 0.9601420127704386,
+              "0.55": 0.9595975749802339,
+              "0.60": 0.9270215471233416,
+              "0.65": 0.9157211568773975,
+              "0.70": 0.8878169165704769,
+              "0.75": 0.7645352027084279,
+              "0.80": 0.37823402878516027,
+              "0.85": 0.10248361238019,
+              "0.90": 0.020549917348356317,
+              "0.95": 0.020116297344020116
+            }
+          },
+          "tricycle": {
+            "AP50": 0.9900990099009901,
+            "AP50-95": 0.8435454974068836,
+            "AP75": 0.8277227722772277,
+            "by_iou": {
+              "0.50": 0.9900990099009901,
+              "0.55": 0.9900990099009901,
+              "0.60": 0.9900990099009901,
+              "0.65": 0.9900990099009901,
+              "0.70": 0.9900990099009901,
+              "0.75": 0.8277227722772277,
+              "0.80": 0.7920792079207921,
+              "0.85": 0.7920792079207921,
+              "0.90": 0.7920792079207921,
+              "0.95": 0.280999528524281
+            }
+          }
+        },
+        "AP50": 0.8522810271988293,
+        "AP90": 0.2831194543269391,
+        "AP95": 0.09166871394733546
+      },
+      "oof_delta_pp": {
+        "mAP50-95": 0.11087666146450958,
+        "AP50": 0.0611040386488626,
+        "AP75": 0.5346936617185327,
+        "AP90": 0.033327927833354254,
+        "AP95": -0.19574294934116276
+      },
+      "transfer_metrics": {
+        "mAP50": 0.8511084910842514,
+        "mAP50-95": 0.5998335980760774,
+        "AP75": 0.6467247869137516,
+        "by_iou": {
+          "0.50": 0.8511084910842514,
+          "0.55": 0.8452835126165509,
+          "0.60": 0.8136843723967726,
+          "0.65": 0.7862028969959126,
+          "0.70": 0.7348877084001783,
+          "0.75": 0.6467247869137516,
+          "0.80": 0.5403018558305288,
+          "0.85": 0.4034057585369593,
+          "0.90": 0.28388409529935255,
+          "0.95": 0.09285250268651636
+        },
+        "per_class": {
+          "person": {
+            "AP50": 0.8813742820138809,
+            "AP50-95": 0.5778586440691695,
+            "AP75": 0.6110715263052487,
+            "by_iou": {
+              "0.50": 0.8813742820138809,
+              "0.55": 0.8581093630995247,
+              "0.60": 0.822498924529617,
+              "0.65": 0.7768574187208045,
+              "0.70": 0.7128464391262261,
+              "0.75": 0.6110715263052487,
+              "0.80": 0.5123695258701064,
+              "0.85": 0.3598372845673826,
+              "0.90": 0.1905263445751411,
+              "0.95": 0.05309533188376349
+            }
+          },
+          "boat": {
+            "AP50": 0.9050940043147787,
+            "AP50-95": 0.6670073605809653,
+            "AP75": 0.7309947095740319,
+            "by_iou": {
+              "0.50": 0.9050940043147787,
+              "0.55": 0.9050940043147787,
+              "0.60": 0.8607927159382055,
+              "0.65": 0.8078527573970575,
+              "0.70": 0.7639744425094934,
+              "0.75": 0.7309947095740319,
+              "0.80": 0.691872484415981,
+              "0.85": 0.4924861093807154,
+              "0.90": 0.4078959186263695,
+              "0.95": 0.10401645933824151
+            }
+          },
+          "animal": {
+            "AP50": 0.914967958126508,
+            "AP50-95": 0.6319392569941449,
+            "AP75": 0.7022473003718943,
+            "by_iou": {
+              "0.50": 0.914967958126508,
+              "0.55": 0.9061057893217066,
+              "0.60": 0.8794359376492591,
+              "0.65": 0.8488475578318856,
+              "0.70": 0.7836668263656688,
+              "0.75": 0.7022473003718943,
+              "0.80": 0.5583694999649372,
+              "0.85": 0.41799735721707987,
+              "0.90": 0.24115767124617737,
+              "0.95": 0.06659667184633183
+            }
+          },
+          "seat": {
+            "AP50": 0.9037275571805139,
+            "AP50-95": 0.7860091731476228,
+            "AP75": 0.8479513024947469,
+            "by_iou": {
+              "0.50": 0.9037275571805139,
+              "0.55": 0.9026161664516079,
+              "0.60": 0.8977688753164785,
+              "0.65": 0.8892270342962092,
+              "0.70": 0.8644879337995964,
+              "0.75": 0.8479513024947469,
+              "0.80": 0.8293529581260352,
+              "0.85": 0.7727256486803232,
+              "0.90": 0.6731901528601922,
+              "0.95": 0.279044102270524
+            }
+          },
+          "sign": {
+            "AP50": 0.689585005487574,
+            "AP50-95": 0.467448986058678,
+            "AP75": 0.4772742075924239,
+            "by_iou": {
+              "0.50": 0.689585005487574,
+              "0.55": 0.6800552740746731,
+              "0.60": 0.6535792317748856,
+              "0.65": 0.6116048225340955,
+              "0.70": 0.5679297417599393,
+              "0.75": 0.4772742075924239,
+              "0.80": 0.4234530497132592,
+              "0.85": 0.32186547374051866,
+              "0.90": 0.2043963753976045,
+              "0.95": 0.04474667851180653
+            }
+          },
+          "bicycle": {
+            "AP50": 0.7723923381903551,
+            "AP50-95": 0.5011902538136787,
+            "AP75": 0.5292230773289577,
+            "by_iou": {
+              "0.50": 0.7723923381903551,
+              "0.55": 0.7686286924490596,
+              "0.60": 0.735915457876088,
+              "0.65": 0.7050976861822134,
+              "0.70": 0.6093436182700517,
+              "0.75": 0.5292230773289577,
+              "0.80": 0.43358531855129784,
+              "0.85": 0.3158084606733338,
+              "0.90": 0.12755677608482127,
+              "0.95": 0.014351112530607899
+            }
+          },
+          "car": {
+            "AP50": 0.8648730751225648,
+            "AP50-95": 0.589152500013346,
+            "AP75": 0.6497394586267985,
+            "by_iou": {
+              "0.50": 0.8648730751225648,
+              "0.55": 0.8566647986788287,
+              "0.60": 0.8478262426536188,
+              "0.65": 0.7979470811191629,
+              "0.70": 0.7518545864249465,
+              "0.75": 0.6497394586267985,
+              "0.80": 0.5402682896380587,
+              "0.85": 0.3656159610474473,
+              "0.90": 0.17328893427167522,
+              "0.95": 0.04344657255035756
+            }
+          },
+          "ball": {
+            "AP50": 0.638919017598166,
+            "AP50-95": 0.31818035441760956,
+            "AP75": 0.2701317207440343,
+            "by_iou": {
+              "0.50": 0.638919017598166,
+              "0.55": 0.6387309584356123,
+              "0.60": 0.47870143857192415,
+              "0.65": 0.47776073993274076,
+              "0.70": 0.35729854100746233,
+              "0.75": 0.2701317207440343,
+              "0.80": 0.13976405361566355,
+              "0.85": 0.09269425143501715,
+              "0.90": 0.08780282283547504,
+              "0.95": 0.0
+            }
+          },
+          "light": {
+            "AP50": 0.8025240536906271,
+            "AP50-95": 0.5764641616389246,
+            "AP75": 0.6760530564380748,
+            "by_iou": {
+              "0.50": 0.8025240536906271,
+              "0.55": 0.7916982537290198,
+              "0.60": 0.7828883390602326,
+              "0.65": 0.7673860025538586,
+              "0.70": 0.7305508525254626,
+              "0.75": 0.6760530564380748,
+              "0.80": 0.5811796020084911,
+              "0.85": 0.39830361001140385,
+              "0.90": 0.19356435592214655,
+              "0.95": 0.04049349044992902
+            }
+          },
+          "garbage can": {
+            "AP50": 0.897423224234726,
+            "AP50-95": 0.6466038890010518,
+            "AP75": 0.6759050357277904,
+            "by_iou": {
+              "0.50": 0.897423224234726,
+              "0.55": 0.8938081547319346,
+              "0.60": 0.8938081547319346,
+              "0.65": 0.8518065864546732,
+              "0.70": 0.8057691834645371,
+              "0.75": 0.6759050357277904,
+              "0.80": 0.5921149549363351,
+              "0.85": 0.4094807423967899,
+              "0.90": 0.29461495364647955,
+              "0.95": 0.15130789968531738
+            }
+          },
+          "uav": {
+            "AP50": 0.9613232672403405,
+            "AP50-95": 0.5962802353415545,
+            "AP75": 0.7701803051867594,
+            "by_iou": {
+              "0.50": 0.9613232672403405,
+              "0.55": 0.9607925863008836,
+              "0.60": 0.9298990408480464,
+              "0.65": 0.9189489671172691,
+              "0.70": 0.8898322257377743,
+              "0.75": 0.7701803051867594,
+              "0.80": 0.3892133252053876,
+              "0.85": 0.1019749953727079,
+              "0.90": 0.0205356302053563,
+              "0.95": 0.020102010201020103
+            }
+          },
+          "tricycle": {
+            "AP50": 0.9810981098109811,
+            "AP50-95": 0.8398683618361836,
+            "AP75": 0.8199257425742574,
+            "by_iou": {
+              "0.50": 0.9810981098109811,
+              "0.55": 0.9810981098109811,
+              "0.60": 0.9810981098109811,
+              "0.65": 0.9810981098109811,
+              "0.70": 0.9810981098109811,
+              "0.75": 0.8199257425742574,
+              "0.80": 0.7920792079207921,
+              "0.85": 0.7920792079207921,
+              "0.90": 0.7920792079207921,
+              "0.95": 0.297029702970297
+            }
+          }
+        },
+        "AP50": 0.8511084910842514,
+        "AP90": 0.28388409529935255,
+        "AP95": 0.09285250268651636
+      },
+      "transfer_delta_pp": {
+        "mAP50-95": 0.14718844278261978,
+        "AP50": -0.05614957280892785,
+        "AP75": 0.6362896054728062,
+        "AP90": 0.10979202507470087,
+        "AP95": -0.07736407542307255
+      },
+      "expanded_vs_transfer_pp": {
+        "mAP50-95": -0.03631178131811019,
+        "AP50": 0.11725361145779045,
+        "AP75": -0.1015959437542735,
+        "AP90": -0.07646409724134662,
+        "AP95": -0.11837887391809021
+      },
+      "expanded_prediction_sha256": "43ffbdf0e81a3da61710aaed36ed70d9a49a36bb03c4caf604c14202340b2736",
+      "transfer_prediction_sha256": "f4c68ba42df26182fe1cd4a4fea086921d4d7ca1456919f2afa70943a541af96",
+      "wbf_prediction_sha256": "c0048011f5a8fadba34e9002ede709ec4455a4e17c03e7046ae8cd2483636fd9"
+    }
+  },
+  "verified_assets": {
+    "passed": true,
+    "baseline": "V16",
+    "verified": {
+      ".e02-split/multimodal_val_30.txt": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+      "runs/val/mmd-r9b/joint-v1/truth.json.gz": "3594c504c0e639baf0ffa68aa3a1f0462392aa50733d4341759e8c129a2cc42d",
+      "runs/val/mmd-r9b/joint-v1/dimensions.json": "28af2194e8ac9171b8c2eac0cbd2aeb5442cb3280ea3662f7a4ea9656bf74188",
+      "docs/evidence/r31_astra/split.json": "b05532eab1779ced64328d93be1d1024fae4b9011a5d1b438b549a51e05d9e5f",
+      "runs/research/mmd-r31-astra/models/RealCredit-0.joblib": "d7235b0403f65a9b020a51109868f8d1be6a44bf356423ae2e0a9a9acd6cfd2c",
+      "runs/research/mmd-r31-astra/models/RealCredit-1.joblib": "98885bbd1633553e7d78e12faeeeb12b053c8c3af69330c139071ed1e51eb797",
+      "runs/research/mmd-r31-astra/models/RealCredit-2.joblib": "2309f214bce7ca35a2318e00a7d1f7178f334eac062ede15a844ea8cdffc0787",
+      "runs/research/mmd-r31-astra/models/RealCredit-3.joblib": "7eccab98c3d2889be08093f88ca24eb46f6421624e1749f5c779ec9952625cb0",
+      "runs/research/mmd-r31-astra/models/RealCredit-4.joblib": "85b55486d2ff99730797c1a7fc77cc110f1615501ee57c584877420337c6afa7",
+      "runs/val/bt1ab-candidate-eval/candidates.json.gz": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+      "runs/val/mmd-r3-r0r1-b2long-150ep-score/b2long_1024_candidates.json.gz": "d39513bb3016fc0dfb33fdf6dab395c5d23f3977ec6559a646d0a702f27a7ad7",
+      "runs/val/bt1-followups/tta/a1024_flip.json.gz": "b6e65a87d07f1f5c0e08e027d5fc9f6de0576dab3ca0df79b8923cbefb7952e4",
+      "runs/val/mmd-r3-r0r1-b2long-150ep-score/r0_1024_candidates.json.gz": "1b9cd14c614a30ba8d33c3cd0b51c1d90c82045c8cee80ba0ea1b37e662ff491",
+      "runs/val/mmd-r3-r0r1-b2long-150ep-score/r1_1280_candidates.json.gz": "b551ce91d7c92f9830802db81d195c7b9183e562c0568ee5ba88ce96f04dcbcb",
+      "runs/val/mmd-r4b-p0/candidates/r1_1280_flip.json.gz": "224384cc4b51c7ff2f413d284994a05faeb59a43ad0c9e9aa8a7306b56f672b0",
+      "runs/val/mmd-r4b-p0/candidates/r1_1536.json.gz": "c73d42a3e4b6bbe77bcaf4918b91a6d5f398e02d7336bb35aadfd36334c5064d",
+      "runs/val/mmd-r4b-p0/candidates/r1_tiles_2x2.json.gz": "a515a73c0d4abebcc9bee5960cb46b866b5e724fc963a9ae53f481acea1ddee8",
+      "runs/val/mmd-r4b-p0/candidates/b2long_1280.json.gz": "fca713567273d5110f7deb54b0f6e1b091f8f6b5c8e6ab6c71ef120e17c55487",
+      "runs/val/mmd-r7-rtdetr-jobs/job-20261126-101940/candidate-export/candidates.json.gz": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725",
+      "runs/val/mmd-r12-jobs/job-20261127-221714/deim-candidates/native/candidates.json.gz": "f2470b0253c23c6d63f5bbc9f050ed83b372e5451529274824f51dd1cbf17c98",
+      "runs/val/mmd-r12-rf-native/job-20261128-210723/result/candidates.json.gz": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895",
+      "runs/research/mmd-r29-astra/supplement/pretop/FullLocal-A.json.gz": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798",
+      "runs/research/mmd-r31-astra/input/round6/route2-dfine-rgbir-s0-bestAP.json.gz": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9",
+      "runs/research/mmd-r31-astra/input/round7/route2-deimv2l-rgbir-1024-final.json.gz": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d",
+      "runs/ops/r28-jobs/mmd-r28-x-1024-cpu3/managed/final/candidates.json.gz": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3",
+      "runs/research/mmd-r32-astra/study/x-01/predictions/Refit-Final-transfer.json.gz": "626a1f60735ac06fb045ded2898c3bf348dba6ac767c823f2f86d98dedd3acdc"
+    },
+    "scope": "asset bytes only; no new predictions or AP"
+  },
+  "asset_pins": {
+    "runs\\research\\mmd-round8-box\\lineage-02\\evidence\\aligned_gt.npz": "6754f6f399dd906fe0d5b68376b10590a7f5c93ce44482f3d8cd0ec710e0fa01",
+    "runs\\research\\mmd-round8-box\\lineage-02\\evidence\\clusters.jsonl.gz": "47db8d263ab73ddb944a42d92026c02c0571a0eff0daedb2ef5c052fe4517e55",
+    "runs\\research\\mmd-round8-box\\lineage-02\\evidence\\derived.json": "7480676fee5685ed1c2adcbcec26ecfa1f09462877a330e5ff80afbf8c13f7c5",
+    "runs\\research\\mmd-round8-box\\lineage-02\\evidence\\detections.jsonl.gz": "b7b539b1728631578fbd3fd3387541ee46ea70c9b98ae4d5d64514b2e6916746",
+    "runs\\research\\mmd-round8-box\\lineage-02\\evidence\\localization_arrays.npz": "c0a8808cadcf27e64c12098829327d4e67547eebc88d423d9b83458623c5d8b4",
+    "runs\\research\\mmd-round8-box\\lineage-02\\evidence\\localization.json": "4029b5dc8d935102aac20b52bca34b95e935f01d462c7638551735d2ebcc2668",
+    "runs\\research\\mmd-round8-box\\lineage-02\\evidence\\objects.jsonl.gz": "0bb0431deff805161cc1f17a9408de48a3597a82d3092eafe5627ef5142a0a9f",
+    "runs\\research\\mmd-round8-box\\lineage-02\\evidence\\summary.json": "db6706de3583d121a20e41baf49d4a937826fc497039b3d6ff61e64c72ace9cb"
+  },
+  "detector_forwards": 0,
+  "test_reads": 0,
+  "full_candidate_reads": 0,
+  "resources": {
+    "priority": "Priority.BELOW_NORMAL_PRIORITY_CLASS",
+    "peak_wset": 678215680,
+    "threads": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libopenblas",
+        "filepath": "C:\\Users\\96451\\.conda\\envs\\fusion\\Lib\\site-packages\\numpy.libs\\libopenblas64__v0.3.23-293-gc2f4bdbb-gcc_10_3_0-2bde3a66a51006b2b53eb373ff767a3f.dll",
+        "version": "0.3.23.dev",
+        "threading_layer": "pthreads",
+        "architecture": "Cooperlake"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "vcomp",
+        "filepath": "C:\\Users\\96451\\.conda\\envs\\fusion\\Lib\\site-packages\\sklearn\\.libs\\vcomp140.dll",
+        "version": null
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "C:\\Users\\96451\\.conda\\envs\\fusion\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-f07f5a5d207a3a47104dca54d6d0c86a.dll",
+        "version": "0.3.28",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      }
+    ],
+    "torch_imported": false,
+    "available_memory": 6529642496
+  },
+  "seconds": 97.93799999996554,
+  "exit_code": 0
+}

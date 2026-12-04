@@ -1,0 +1,21 @@
+{
+  "schema": "mmd-r44-open-fusion-v1",
+  "phase": "open architecture research after V28-V33 production delivery",
+  "goal": "Actual competition gain; architecture diversity and mechanism evidence, not a mandatory positive H600 gate or arbitrary candidate count cap",
+  "context": "Historical CB-V16+C4 (V28 minus Full), all detector parents Train1400; original shared-scene and repeated H600-selection limitations remain. Full-overlap results never used as standalone veto.",
+  "assets": "Frozen R43 H600 C4, old V16 banks, C3 and Best; original 600/4028 and scene fold manifest. Reuse completed R43 scores. Never read Test1000 candidates, predictions, labels or online feedback in this study.",
+  "mechanisms": {
+    "FamilyCap": "Retain frozen actual WBF association, but balance localization votes per family: XY coordinates use at most max native score*weight mass per YOLO multi-view family and oldX/C3 family. Preserve original WBF score, then original RealCredit. Targets correlated geometry multiplicity, not total source-weight sweep.",
+    "FamilyMedoid": "Same actual clusters and scores; choose one actual member maximizing family-capped IoU agreement with all cluster members, stable first member on ties. Preserves a real native box without GT-directed selection or unconditional C4 privilege.",
+    "ExpandedContext": "Joint candidate selection: WBF pre200 plus C4-NMS90 and Best-NMS70 native alternatives, exact geometry dedup. Fixed original32 RealCredit/context features plus source-kind; scene-OOF HGB estimates initial-order marginal ten-threshold TP utility. Score sqrt(proposal confidence*utility), final NMS90/top100.",
+    "ExpandedFamilyCredit": "Same proposals/target/head as ExpandedContext; add capacity-limited evidence from C3/C4/Best and family-max support from YOLO/RT/DEIM/RF/W/Route2/X/C4. Tests whether extra cross-family witnesses can select strict native geometry more effectively than old two-witness head.",
+    "ExpandedQuality": "Same expanded proposals and family features, but target absolute ten-threshold localization utility then NMS90 handles duplicate competition. Separates localization quality from initial-order greedy TP responsibility; not a calibrated probability or direct AP optimizer."
+  },
+  "pool": "All valid WBF pre200 plus valid native C4-NMS90 and Best-NMS70 rows at score>.001; native confidence scaled by existing weight4/32.5 (CB-V16-C4 total), then one shared initial descending order; exact class+coordinate duplicates merge by highest initial score. No GT candidate filtering.",
+  "family_groups": "12 YOLO views together; RT; DEIM; RF; complete W; R6/R7/Best (route2, not claimed statistically independent); oldX/C3; C4. Full absent.",
+  "head": {"max_iter":80,"max_leaf_nodes":15,"min_samples_leaf":100,"l2_regularization":1,"learning_rate":0.08,"early_stopping":false,"random_state":44},
+  "evaluation": "Original scene-disjoint five folds; all labels and learned parameters restricted to the training folds. Pool and deployment features GT-free. Merged600 OOF scoring, 12 classes and ten IoUs; per-class and size/scene geometry, final top20 errors, inference cost. No class-specific test-time recipe selection.",
+  "followup": "Open to a materially different mechanism if data identify one; do not rescue these methods through threshold/weight/capacity sweeps. No mandatory AP increment or CI hurdle. Preserve negative results and weigh actual gain, robustness, deployability and cost.",
+  "resources": {"host":"Windows tianxuan","cuda":false,"workers":4,"numeric_threads":1,"priority":"BelowNormal"},
+  "production_boundary": "V28-V33 recipes and packages are already sealed. R44 does not alter them or automatically generate/submit additional Test results. Any later production candidate receives a new frozen identity."
+}
