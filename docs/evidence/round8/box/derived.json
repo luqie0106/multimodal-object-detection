@@ -1,0 +1,313 @@
+{
+  "post_nms_new_information": {
+    "V16": {
+      "0.5": {
+        "best_only_new": 1,
+        "final_only_new": 0,
+        "both_new": 0,
+        "union_new": 1
+      },
+      "0.75": {
+        "best_only_new": 5,
+        "final_only_new": 3,
+        "both_new": 3,
+        "union_new": 11
+      },
+      "0.9": {
+        "best_only_new": 9,
+        "final_only_new": 19,
+        "both_new": 13,
+        "union_new": 41
+      },
+      "0.95": {
+        "best_only_new": 14,
+        "final_only_new": 5,
+        "both_new": 4,
+        "union_new": 23
+      }
+    },
+    "V20": {
+      "0.5": {
+        "best_only_new": 0,
+        "final_only_new": 0,
+        "both_new": 0,
+        "union_new": 0
+      },
+      "0.75": {
+        "best_only_new": 3,
+        "final_only_new": 1,
+        "both_new": 0,
+        "union_new": 4
+      },
+      "0.9": {
+        "best_only_new": 5,
+        "final_only_new": 11,
+        "both_new": 5,
+        "union_new": 21
+      },
+      "0.95": {
+        "best_only_new": 10,
+        "final_only_new": 3,
+        "both_new": 1,
+        "union_new": 14
+      }
+    }
+  },
+  "ir_dependence": {
+    "Best": {
+      "zero": {
+        "0.5": {
+          "true_only": 4,
+          "control_only": 5,
+          "both": 3904,
+          "true_new_vs_V16": 0,
+          "true_new_vs_V20": 0
+        },
+        "0.75": {
+          "true_only": 34,
+          "control_only": 28,
+          "both": 2995,
+          "true_new_vs_V16": 1,
+          "true_new_vs_V20": 1
+        },
+        "0.9": {
+          "true_only": 37,
+          "control_only": 30,
+          "both": 1222,
+          "true_new_vs_V16": 11,
+          "true_new_vs_V20": 9
+        },
+        "0.95": {
+          "true_only": 25,
+          "control_only": 20,
+          "both": 464,
+          "true_new_vs_V16": 10,
+          "true_new_vs_V20": 7
+        }
+      },
+      "prev": {
+        "0.5": {
+          "true_only": 4,
+          "control_only": 5,
+          "both": 3904,
+          "true_new_vs_V16": 0,
+          "true_new_vs_V20": 0
+        },
+        "0.75": {
+          "true_only": 28,
+          "control_only": 29,
+          "both": 3001,
+          "true_new_vs_V16": 2,
+          "true_new_vs_V20": 1
+        },
+        "0.9": {
+          "true_only": 32,
+          "control_only": 26,
+          "both": 1227,
+          "true_new_vs_V16": 8,
+          "true_new_vs_V20": 7
+        },
+        "0.95": {
+          "true_only": 15,
+          "control_only": 19,
+          "both": 474,
+          "true_new_vs_V16": 4,
+          "true_new_vs_V20": 2
+        }
+      }
+    },
+    "Final": {
+      "zero": {
+        "0.5": {
+          "true_only": 15,
+          "control_only": 7,
+          "both": 3874,
+          "true_new_vs_V16": 0,
+          "true_new_vs_V20": 0
+        },
+        "0.75": {
+          "true_only": 61,
+          "control_only": 55,
+          "both": 2873,
+          "true_new_vs_V16": 2,
+          "true_new_vs_V20": 0
+        },
+        "0.9": {
+          "true_only": 84,
+          "control_only": 58,
+          "both": 1110,
+          "true_new_vs_V16": 12,
+          "true_new_vs_V20": 7
+        },
+        "0.95": {
+          "true_only": 55,
+          "control_only": 28,
+          "both": 412,
+          "true_new_vs_V16": 8,
+          "true_new_vs_V20": 3
+        }
+      },
+      "prev": {
+        "0.5": {
+          "true_only": 16,
+          "control_only": 9,
+          "both": 3873,
+          "true_new_vs_V16": 0,
+          "true_new_vs_V20": 0
+        },
+        "0.75": {
+          "true_only": 72,
+          "control_only": 61,
+          "both": 2862,
+          "true_new_vs_V16": 1,
+          "true_new_vs_V20": 0
+        },
+        "0.9": {
+          "true_only": 118,
+          "control_only": 75,
+          "both": 1076,
+          "true_new_vs_V16": 16,
+          "true_new_vs_V20": 11
+        },
+        "0.95": {
+          "true_only": 71,
+          "control_only": 25,
+          "both": 396,
+          "true_new_vs_V16": 11,
+          "true_new_vs_V20": 6
+        }
+      }
+    }
+  },
+  "center_direction": {
+    "Best__Final": {
+      "common_nonzero": 3863,
+      "opposite_halfplane": 333,
+      "same_halfplane": 3530,
+      "mean_cosine": 0.7781595509789185
+    },
+    "Best__R7": {
+      "common_nonzero": 3830,
+      "opposite_halfplane": 520,
+      "same_halfplane": 3310,
+      "mean_cosine": 0.6611897411429984
+    },
+    "Final__R7": {
+      "common_nonzero": 3819,
+      "opposite_halfplane": 512,
+      "same_halfplane": 3307,
+      "mean_cosine": 0.6634891960043878
+    },
+    "Best__Full": {
+      "common_nonzero": 3901,
+      "opposite_halfplane": 680,
+      "same_halfplane": 3221,
+      "mean_cosine": 0.5824656837980856
+    },
+    "Final__Full": {
+      "common_nonzero": 3882,
+      "opposite_halfplane": 675,
+      "same_halfplane": 3207,
+      "mean_cosine": 0.5822406161320356
+    },
+    "Final__Final_zero": {
+      "common_nonzero": 3874,
+      "opposite_halfplane": 77,
+      "same_halfplane": 3797,
+      "mean_cosine": 0.9423928123220907
+    },
+    "Final__Final_prev": {
+      "common_nonzero": 3873,
+      "opposite_halfplane": 92,
+      "same_halfplane": 3781,
+      "mean_cosine": 0.9322661675138922
+    }
+  },
+  "top20_error_delta_vs_archived_V16": {
+    "Best-V16": {
+      "0.5": {
+        "duplicate": -67,
+        "background": -35,
+        "TP": 8,
+        "classification": 92,
+        "class_and_localization": 2,
+        "localization": 0
+      },
+      "0.75": {
+        "duplicate": -1,
+        "background": -35,
+        "TP": 2,
+        "classification": 93,
+        "class_and_localization": 1,
+        "localization": -60
+      },
+      "0.9": {
+        "background": -35,
+        "TP": 4,
+        "classification": 58,
+        "class_and_localization": 35,
+        "localization": -62
+      },
+      "0.95": {
+        "background": -35,
+        "TP": 1,
+        "classification": 50,
+        "class_and_localization": 42,
+        "localization": -58
+      }
+    },
+    "Final-V16": {
+      "0.5": {
+        "duplicate": -41,
+        "background": -137,
+        "TP": 2,
+        "classification": 203,
+        "class_and_localization": 0,
+        "localization": -27
+      },
+      "0.75": {
+        "duplicate": 2,
+        "background": -137,
+        "TP": -1,
+        "classification": 195,
+        "class_and_localization": 7,
+        "localization": -66
+      },
+      "0.9": {
+        "background": -137,
+        "TP": -4,
+        "classification": 109,
+        "class_and_localization": 93,
+        "localization": -61
+      },
+      "0.95": {
+        "background": -137,
+        "TP": 10,
+        "classification": 70,
+        "class_and_localization": 131,
+        "localization": -74
+      }
+    }
+  },
+  "source_summary_sha256": "db6706de3583d121a20e41baf49d4a937826fc497039b3d6ff61e64c72ace9cb",
+  "source_arrays_sha256": "6754f6f399dd906fe0d5b68376b10590a7f5c93ce44482f3d8cd0ec710e0fa01",
+  "derive_source_sha256": "ce00636c1eb15d28a56e7369d330f848017ee3f1489b3f0deaa5729f91bd3998",
+  "resource": {
+    "threads": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libopenblas",
+        "filepath": "C:\\Users\\96451\\.conda\\envs\\fusion\\Lib\\site-packages\\numpy.libs\\libopenblas64__v0.3.23-293-gc2f4bdbb-gcc_10_3_0-2bde3a66a51006b2b53eb373ff767a3f.dll",
+        "version": "0.3.23.dev",
+        "threading_layer": "pthreads",
+        "architecture": "Cooperlake"
+      }
+    ],
+    "workers": 0,
+    "priority": "Priority.BELOW_NORMAL_PRIORITY_CLASS",
+    "torch_imported": false
+  },
+  "exit_code": 0
+}

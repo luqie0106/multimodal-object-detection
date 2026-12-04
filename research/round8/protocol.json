@@ -1,0 +1,13 @@
+{
+  "protocol": "round8-fixed-cpu-v1",
+  "frozen_before_scores": true,
+  "holdout": "V16 historical image-held-out H600, 600 images/4028 GT, 364 scene groups; shared scenes and repeated historical selection remain",
+  "diagnostic": "V20 includes Full trained on H600; never independent generalization or basis for checkpoint selection",
+  "primary_endpoint": "1280 Final100 EMA; Best79 exploratory with checkpoint selection bias",
+  "primary_rule": "append one new stream weight4, class NMS70 once, WBF75 avg, unchanged R6/R7 witnesses and 32-feature original OOF heads",
+  "secondary_rule": "true-IR Best/Final proposal-only substitution of R7 at original weight0.5; original R7 witness retained",
+  "controls": "zero and prev same checkpoint, fixed add4 only; interpret as inference dependence with distribution shift",
+  "historical_1024": "Best/Final actual-IR fixed add4 comparators; different training trajectory, batch/accumulation and offset limit, not resolution-only ablation",
+  "limits": "Windows CPU, numeric_threads1, workers0, BelowNormal, no torch import/CUDA/GPU inference/Test1000/head fitting/weight search",
+  "stop": "Deliver production admission decision after fixed contrasts and 300 conditional scene resamples; no rescue sweeps"
+}

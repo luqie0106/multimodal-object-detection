@@ -1,0 +1,10 @@
+{
+  "scope": "Open box-information investigation authorized after fixed Round8 scoring; H600 mAP auxiliary only",
+  "reuse": ["original admitted candidates", "30 completed score/prediction caches", "R35 pinned V16 per-GT census", "unchanged WBF trace semantics and OOF heads"],
+  "new_work": ["GT-wise geometry and normalized residuals for Best/Final, true/zero/prev, 1024, old X and Full", "actual new-involved WBF membership and geometry changes", "raw/NMS/prefilter/WBF/pre200/final retention and diagnostic error taxonomy", "descriptive Best/Final information overlap with baseline and scene/size/class slices"],
+  "no_new_arms": "Trace existing four Best/Final add4 outputs only; no Best+Final joint fusion, dose or weight search",
+  "bias": "V16 historical image holdout; shared scenes and historical selection. V20 contains Full trained on all H600. Per-GT best geometry and pair correlations are diagnostic, not recall/AP or independence",
+  "limits": "Windows CPU only, numeric_threads1, workers0, BelowNormal, no torch/detector inference/CUDA/Test1000, keep R38 unchanged",
+  "delivery": "Retain aligned GT NPZ/JSONL, candidate/source SHA manifest, actual cluster lineage and final detection tables; common Box schema and geometry API for future C3 adapter",
+  "stop": "Deliver when fixed evidence traces distinguish available information from NMS/WBF/ranking loss; leave unidentified causes explicit. No production freeze; C3 joint investigation waits for its complete native exports and unified scores"
+}

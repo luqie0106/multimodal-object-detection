@@ -1,0 +1,150 @@
+== route2-deimv2l-rgbir-1280-best-prev.json
+{
+  "status": "complete",
+  "run": "route2-deimv2l-rgbir-1280-best-prev",
+  "model": "DEIMv2-L RGB+IR (fuse)",
+  "checkpoint": "/root/autodl-tmp/deimv2_work/runs/deimv2l_rgbir_fuse_1280/best.pth",
+  "checkpoint_sha256": "0f271d57ebcec623ee73eb173cfd2bece4e149db4068676477512fe12d58d5f7",
+  "checkpoint_epoch": 79,
+  "ir_mode": "fuse",
+  "ir_override": "prev",
+  "imgsz": 1280,
+  "image_count": 600,
+  "image_list_sha256": "9355235334b4d26576fb35fa359e6d9db89136eebce4529e10d1a76cce4ed693",
+  "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+  "candidate_sha256": "63b0e5916c6f4ff0d974b273354779a50108d802046cdb6bb3ba516366fccff0",
+  "candidates_total": 178155,
+  "inference_seconds": 150.3782130330801,
+  "num_top_queries": 300,
+  "train_holdout_disjoint": {
+    "train_images": 1400,
+    "holdout_images": 600,
+    "overlap": 0
+  }
+}
+
+== route2-deimv2l-rgbir-1280-best-zero.json
+{
+  "status": "complete",
+  "run": "route2-deimv2l-rgbir-1280-best-zero",
+  "model": "DEIMv2-L RGB+IR (fuse)",
+  "checkpoint": "/root/autodl-tmp/deimv2_work/runs/deimv2l_rgbir_fuse_1280/best.pth",
+  "checkpoint_sha256": "0f271d57ebcec623ee73eb173cfd2bece4e149db4068676477512fe12d58d5f7",
+  "checkpoint_epoch": 79,
+  "ir_mode": "fuse",
+  "ir_override": "zero",
+  "imgsz": 1280,
+  "image_count": 600,
+  "image_list_sha256": "9355235334b4d26576fb35fa359e6d9db89136eebce4529e10d1a76cce4ed693",
+  "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+  "candidate_sha256": "4df4bd32ee72d1ec61474629c610c11ec5f7ee9f5be17465c04a4089b4b6471f",
+  "candidates_total": 178055,
+  "inference_seconds": 150.79003742337227,
+  "num_top_queries": 300,
+  "train_holdout_disjoint": {
+    "train_images": 1400,
+    "holdout_images": 600,
+    "overlap": 0
+  }
+}
+
+== route2-deimv2l-rgbir-1280-best.json
+{
+  "status": "complete",
+  "run": "route2-deimv2l-rgbir-1280-best",
+  "model": "DEIMv2-L RGB+IR (fuse)",
+  "checkpoint": "/root/autodl-tmp/deimv2_work/runs/deimv2l_rgbir_fuse_1280/best.pth",
+  "checkpoint_sha256": "0f271d57ebcec623ee73eb173cfd2bece4e149db4068676477512fe12d58d5f7",
+  "checkpoint_epoch": 79,
+  "ir_mode": "fuse",
+  "ir_override": "none",
+  "imgsz": 1280,
+  "image_count": 600,
+  "image_list_sha256": "9355235334b4d26576fb35fa359e6d9db89136eebce4529e10d1a76cce4ed693",
+  "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+  "candidate_sha256": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3",
+  "candidates_total": 178189,
+  "inference_seconds": 150.94416435062885,
+  "num_top_queries": 300,
+  "train_holdout_disjoint": {
+    "train_images": 1400,
+    "holdout_images": 600,
+    "overlap": 0
+  }
+}
+
+== route2-deimv2l-rgbir-1280-final-prev.json
+{
+  "status": "complete",
+  "run": "route2-deimv2l-rgbir-1280-final-prev",
+  "model": "DEIMv2-L RGB+IR (fuse)",
+  "checkpoint": "/root/autodl-tmp/deimv2_work/runs/deimv2l_rgbir_fuse_1280/epoch100.pth",
+  "checkpoint_sha256": "e888d72ed1cb1cf7751d115a7648e0059b95c6fca63f933c7f52c10a8b0d45ed",
+  "checkpoint_epoch": 99,
+  "ir_mode": "fuse",
+  "ir_override": "prev",
+  "imgsz": 1280,
+  "image_count": 600,
+  "image_list_sha256": "9355235334b4d26576fb35fa359e6d9db89136eebce4529e10d1a76cce4ed693",
+  "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+  "candidate_sha256": "744ed87e3ccff19bb8c9273e23161ce084eb8ff578e0992be302fffc31249082",
+  "candidates_total": 179984,
+  "inference_seconds": 151.95500475168228,
+  "num_top_queries": 300,
+  "train_holdout_disjoint": {
+    "train_images": 1400,
+    "holdout_images": 600,
+    "overlap": 0
+  }
+}
+
+== route2-deimv2l-rgbir-1280-final-zero.json
+{
+  "status": "complete",
+  "run": "route2-deimv2l-rgbir-1280-final-zero",
+  "model": "DEIMv2-L RGB+IR (fuse)",
+  "checkpoint": "/root/autodl-tmp/deimv2_work/runs/deimv2l_rgbir_fuse_1280/epoch100.pth",
+  "checkpoint_sha256": "e888d72ed1cb1cf7751d115a7648e0059b95c6fca63f933c7f52c10a8b0d45ed",
+  "checkpoint_epoch": 99,
+  "ir_mode": "fuse",
+  "ir_override": "zero",
+  "imgsz": 1280,
+  "image_count": 600,
+  "image_list_sha256": "9355235334b4d26576fb35fa359e6d9db89136eebce4529e10d1a76cce4ed693",
+  "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+  "candidate_sha256": "c4c8aa2df03e48153c66d580755d9c26e9afa98f67fc119a700a566169a26877",
+  "candidates_total": 179948,
+  "inference_seconds": 151.76889170706272,
+  "num_top_queries": 300,
+  "train_holdout_disjoint": {
+    "train_images": 1400,
+    "holdout_images": 600,
+    "overlap": 0
+  }
+}
+
+== route2-deimv2l-rgbir-1280-final.json
+{
+  "status": "complete",
+  "run": "route2-deimv2l-rgbir-1280-final",
+  "model": "DEIMv2-L RGB+IR (fuse)",
+  "checkpoint": "/root/autodl-tmp/deimv2_work/runs/deimv2l_rgbir_fuse_1280/epoch100.pth",
+  "checkpoint_sha256": "e888d72ed1cb1cf7751d115a7648e0059b95c6fca63f933c7f52c10a8b0d45ed",
+  "checkpoint_epoch": 99,
+  "ir_mode": "fuse",
+  "ir_override": "none",
+  "imgsz": 1280,
+  "image_count": 600,
+  "image_list_sha256": "9355235334b4d26576fb35fa359e6d9db89136eebce4529e10d1a76cce4ed693",
+  "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+  "candidate_sha256": "43bfcc617559bb3b35526e3a27f185192cc38503cede74d0c0e3af5b5fef8c98",
+  "candidates_total": 179956,
+  "inference_seconds": 152.58200976252556,
+  "num_top_queries": 300,
+  "train_holdout_disjoint": {
+    "train_images": 1400,
+    "holdout_images": 600,
+    "overlap": 0
+  }
+}
+

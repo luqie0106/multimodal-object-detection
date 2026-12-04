@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "mode": "train",
+  "src": "/root/autodl-tmp/deimv2_work/DEIMv2-f005f50ce565e63f6c298feccb51901a98c3d035",
+  "weights": "/root/autodl-tmp/deimv2_work/ckpt/deimv2_l_coco_model.safetensors",
+  "dataset": "/root/autodl-tmp/mmd/datasets/Train2000",
+  "coco": "/root/autodl-tmp/dfine_work/coco",
+  "runs": "/root/autodl-tmp/deimv2_work/runs",
+  "name": "deimv2l_rgbir_fuse_1280",
+  "ir_mode": "fuse",
+  "device": "cuda",
+  "no_amp": false,
+  "imgsz": 1280,
+  "batch_size": 2,
+  "accumulate": 8,
+  "epochs": 100,
+  "flat_epoch": 50,
+  "no_aug_epoch": 8,
+  "matcher_change_epoch": 77,
+  "warmup_epochs": 3,
+  "lr_reference_batch": 32,
+  "ema_decay": 0.99995,
+  "ema_warmups": 2000,
+  "training_images": 1400,
+  "workers": 4,
+  "seed": 0,
+  "max_shift_px": 80,
+  "points": 4,
+  "resume": false,
+  "stop_after_epoch": 0,
+  "batches": 24,
+  "smoke_val_images": 24,
+  "checkpoint": null,
+  "candidate_name": null,
+  "ir_override": "none",
+  "candidate_out": "/root/autodl-tmp/mmd/runs/route2_f1/candidates",
+  "holdout_list": "/root/autodl-tmp/mmd/.e02-split/multimodal_val_30.txt"
+ },
+ "transfer": {
+  "matched": 796,
+  "skipped": [
+   "decoder.anchors",
+   "decoder.valid_mask",
+   "decoder.denoising_class_embed.weight",
+   "decoder.enc_score_head.weight",
+   "decoder.enc_score_head.bias",
+   "decoder.dec_score_head.0.weight",
+   "decoder.dec_score_head.0.bias",
+   "decoder.dec_score_head.1.weight",
+   "decoder.dec_score_head.1.bias",
+   "decoder.dec_score_head.2.weight",
+   "decoder.dec_score_head.2.bias",
+   "decoder.dec_score_head.3.weight",
+   "decoder.dec_score_head.3.bias"
+  ],
+  "new_fusion_keys": 51
+ },
+ "optimizer_groups": [
+  {
+   "n": 76,
+   "lr": 1.2500000000000001e-08
+  },
+  {
+   "n": 99,
+   "lr": 1.2500000000000001e-08
+  },
+  {
+   "n": 226,
+   "lr": 5e-07
+  },
+  {
+   "n": 205,
+   "lr": 5e-07
+  }
+ ],
+ "iterations_per_epoch": 700,
+ "optimizer_updates_per_epoch": 88
+}
