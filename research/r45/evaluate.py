@@ -15,7 +15,7 @@ from collections import defaultdict
 from importlib.metadata import version
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import re
 import sys
 import time
@@ -42,12 +42,39 @@ THRESHOLDS = (0.5, 0.75, 0.9, 0.95)
 
 
 def checked(root: Path, record: dict) -> Path:
-    path = Path(record["path"])
+    raw = record["path"]
+    windows = PureWindowsPath(raw)
+    # Historical R44 receipts retain their original Windows locations and hashes.
+    # Relocate only assets under the known repository, never guess by basename.
+    if windows.is_absolute() and os.name != "nt":
+        parts = windows.parts
+        anchors = [i for i in range(len(parts) - 2)
+                   if tuple(p.lower() for p in parts[i:i + 3]) == ("projects", "mmd", "runs")]
+        if len(anchors) != 1 or ".." in parts:
+            raise ValueError(f"Cannot relocate Windows asset outside projects/mmd/runs: {raw}")
+        path = Path(*parts[anchors[0] + 2:])
+    else:
+        path = Path(raw.replace("\\", "/"))
     if not path.is_absolute():
         path = root / path
     if P.sha(path) != record["sha256"]:
         raise ValueError(f"Asset SHA256 mismatch: {path}")
     return path
+
+
+def frozen_assets(root: Path):
+    """R44's frozen() checks with portable paths; never rewrite the sealed sources."""
+    seal = P.read(root / "runs/ops/r44-production/freeze.json")
+    recipe_path = checked(root, {"path": "research/r44_production/recipes.json",
+                                 "sha256": seal["recipe_sha256"]})
+    for path, sha256 in seal["sources"].items():
+        checked(root, {"path": path, "sha256": sha256})
+    adaptation = P.read(root / "runs/ops/r44-production/adaptation/report.json")
+    if adaptation["exit_code"] != 0 or adaptation["recipe_sha256"] != seal["recipe_sha256"]:
+        raise ValueError("R44 adaptation does not match the frozen recipe")
+    checked(root, {"path": "research/r44_production/adapt.py", "sha256": adaptation["source_sha256"]})
+    checked(root, {"path": "research/r44_production/fusion.py", "sha256": adaptation["feature_source_sha256"]})
+    return P.read(recipe_path), seal
 
 
 def validate_candidate(path: Path, report_path: Path, stems: list[str]):
@@ -170,7 +197,6 @@ def preflight(args):
     started = time.monotonic()
     import gc
     import joblib
-    from research.r44_production.common import frozen
     from threadpoolctl import threadpool_limits
 
     root = args.asset_root.resolve()
@@ -183,7 +209,7 @@ def preflight(args):
     if len(stems) != 600 or len(set(stems)) != 600:
         raise ValueError("Expected the fixed 600-image H600 manifest")
     truth, _dims = E.truth_inputs(root, spec, stems)
-    recipe, seal = frozen(require_adaptation=True)
+    recipe, seal = frozen_assets(root)
     if recipe["contexts"][CONTEXT]["additions"] != {"Best": 4, "C4": 4}:
         raise ValueError("Frozen V30 proxy composition changed")
     adaptation = P.read(ADAPTATION)
@@ -313,7 +339,6 @@ def main(args):
     # Use the exact frozen no-Full proxy that produced the V35 context OOF
     # heads: base V16 records + Best4 + C4_4, sum weight 28.5. The omitted
     # R34 Full parent is trained on H600, and remains outside this diagnostic.
-    from research.r44_production.common import frozen
     from research.r44_production.fusion import make_pool, rerank_pool
     from postproc_eval import fuse
     from r38_r39_credit import credited
@@ -322,7 +347,7 @@ def main(args):
     import numpy as np
     from threadpoolctl import threadpool_limits
 
-    recipe, seal = frozen(require_adaptation=True)
+    recipe, seal = frozen_assets(root)
     if recipe["contexts"][CONTEXT]["additions"] != {"Best": 4, "C4": 4}:
         raise ValueError("Frozen V30 proxy composition changed")
     adaptation = P.read(ADAPTATION)
