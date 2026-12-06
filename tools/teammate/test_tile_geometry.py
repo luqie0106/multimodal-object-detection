@@ -47,5 +47,26 @@ class TileGeometry(unittest.TestCase):
         self.assertEqual(g.edge_touch((100, 0, 200, 300), last, 768, 1920, 1080), (True, False))  # top internal
 
 
+class FallbackContract(unittest.TestCase):
+    GOOD = {"status": "complete", "checkpoint_sha256": "c", "imgsz": 768, "holdout_sha256": "h", "image_list_sha256": "i", "candidate_sha256": "x"}
+
+    def test_match_passes(self):
+        g.check_fallback_contract(dict(self.GOOD), {k: v for k, v in self.GOOD.items() if k != "status"})
+
+    def test_each_mismatch_raises(self):
+        expect = {k: v for k, v in self.GOOD.items() if k != "status"}
+        for k in expect:
+            with self.assertRaises(ValueError):
+                g.check_fallback_contract({**self.GOOD, k: "other"}, expect)
+        with self.assertRaises(ValueError):
+            g.check_fallback_contract({**self.GOOD, "ir_override": "zero"}, expect)
+
+    def test_fallback_images_get_base_output_exactly(self):
+        base = {"a": ["base_a"], "b": ["base_b"]}
+        fused = {"a": ["fused_a"], "b": ["fused_b"]}
+        out = g.merge_without_fallback(base, fused, {"b"})
+        self.assertEqual(out, {"a": ["fused_a"], "b": ["base_b"]})  # fallback image b identical before/after adding the slice arm
+
+
 if __name__ == "__main__":
     unittest.main()

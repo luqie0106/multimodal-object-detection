@@ -72,3 +72,22 @@ def dedup(rows, threshold=0.70):
             group.append(row)
             kept.append(row)
     return kept
+
+
+def check_fallback_contract(sidecar, expect):
+    """Whole-image fallback cache must be the same model/preprocess/data as the tile run, or refuse.
+
+    sidecar: dict read from <cache>.json; expect: dict with checkpoint_sha256, imgsz, holdout_sha256, image_list_sha256, candidate_sha256
+    (the last one is the hash of the cache file actually being read). Raises ValueError listing every mismatch."""
+    bad = [f"{k}: sidecar={sidecar.get(k)!r} expected={v!r}" for k, v in expect.items() if sidecar.get(k) != v]
+    if sidecar.get("status") != "complete":
+        bad.append(f"status: {sidecar.get('status')!r}")
+    if sidecar.get("ir_override", "none") != "none":
+        bad.append(f"ir_override: {sidecar.get('ir_override')!r}")
+    if bad:
+        raise ValueError("fallback cache contract mismatch: " + "; ".join(bad))
+
+
+def merge_without_fallback(base, with_slice, fallback_stems):
+    """Fusion-arm assembly: images that fell back to a whole-image result get EXACTLY the base arm's output (no extra vote)."""
+    return {s: (base[s] if s in fallback_stems else with_slice[s]) for s in base}
