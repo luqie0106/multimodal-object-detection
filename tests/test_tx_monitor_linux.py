@@ -13,7 +13,26 @@ class LinuxTelemetryTest(unittest.TestCase):
     def runner(self, command, **kwargs):
         if command[0] == "nvidia-smi":
             return "98, 70, 7120, 8151, 98.5\n"
-        return "ActiveState=" + self.active + "\nExecMainStatus=0\n"
+        return "LoadState=loaded\nActiveState=" + self.active + "\nExecMainStatus=0\n"
+
+    def test_unit_manager_and_lookup_failures(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as directory:
+            for scope, prefix in (("user", ["systemctl", "--user"]), ("system", ["systemctl"])):
+                calls = []
+                def runner(command, **kwargs):
+                    calls.append(command)
+                    return "" if command[0] == "nvidia-smi" else "LoadState=not-found\nActiveState=inactive\n"
+                sample = monitor.collect({"run_dir": directory, "unit_scope": scope}, runner)
+                self.assertEqual(calls[-1][:len(prefix)], prefix)
+                self.assertEqual(calls[-1][len(prefix)], "show")
+                self.assertEqual(sample["status"], "unknown")
+                self.assertEqual(sample["reason"], "unit_not_loaded")
+            def failed(command, **kwargs):
+                raise subprocess.CalledProcessError(1, command)
+            self.assertEqual(monitor.collect({"run_dir": directory}, failed)["reason"], "unit_query_failed")
+            with self.assertRaisesRegex(ValueError, "unit_scope"):
+                monitor.collect({"run_dir": directory, "unit_scope": "invalid"}, runner)
 
     def test_paused_is_not_training_and_no_private_fields(self):
         with tempfile.TemporaryDirectory() as directory:

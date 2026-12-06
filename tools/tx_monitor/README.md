@@ -197,6 +197,27 @@ Invoke-RestMethod https://tx-monitor.luchenrui007.workers.dev/summary
 
 ## 专用网络出口
 
+Linux 采集器 `linux.py` 使用 `~/.config/tx-monitor/config.json`。
+`unit_scope` 可选 `user`（默认，兼容旧配置）或 `system`，明确选择 systemd 管理器；
+查询失败或单元未加载时报告 `unknown`，不推断为空闲。当前 NVMe 配置为：
+
+```json
+{
+  "run_dir": "/mnt/mmdtraining/r45-large-1616-01",
+  "unit": "mmd-r45-nvme.service",
+  "unit_scope": "system",
+  "http_proxy": "http://127.0.0.1:18797"
+}
+```
+
+Linux 独立用户服务 `tx-monitor-xray.service` 随已启用 linger 的用户管理器开机启动，
+使用 `~/.local/share/tx-monitor-xray/xray` 和 `~/.config/tx-monitor-xray/config.json`。
+配置直接复制 Windows 原 JSON，保持精确域名白名单；凭据文件权限为 0600。
+Linux 版本固定为原 Windows 已核验的 v25.3.6 对应版本，归档按官方 `.dgst` 校验，
+并通过 Linux 配置测试及实际网络测试。采样器仍由原五分钟 timer 调用。
+上传显式发送 `User-Agent: TX-Monitor/1.0`，避免默认 Python UA 被 Cloudflare
+以 403 / error 1010 拒绝；不改变认证方式或上传字段。
+
 正式目录 `C:\ProgramData\TX-Monitor-Xray`，SYSTEM 计划任务 `TX-Monitor-Xray`。
 独立 Xray Core 客户端通过已有 VPS 的 VLESS + REALITY 出口访问 Worker。
 只监听 `127.0.0.1:18797`，HTTP CONNECT 仅允许精确域名

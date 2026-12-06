@@ -78,8 +78,19 @@ def collect(config, runner=subprocess.check_output):
     unit = config.get("unit", "mmd-r45.service")
     if not re.fullmatch(r"[A-Za-z0-9_.-]+\.service", unit):
         raise ValueError("invalid unit")
-    raw = runner(["systemctl", "--user", "show", unit, "-p", "ActiveState", "-p", "ExecMainStatus"], text=True, timeout=10)
+    scope = config.get("unit_scope", "user")
+    if scope not in ("system", "user"):
+        raise ValueError("invalid unit_scope")
+    command = ["systemctl"] + (["--user"] if scope == "user" else [])
+    try:
+        raw = runner(command + ["show", unit, "-p", "LoadState", "-p", "ActiveState", "-p", "ExecMainStatus"], text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        sample["reason"] = "unit_query_failed"
+        return sample
     state = dict(line.split("=", 1) for line in raw.splitlines() if "=" in line)
+    if state.get("LoadState") != "loaded":
+        sample["reason"] = "unit_not_loaded"
+        return sample
     active = state.get("ActiveState") in ("active", "activating")
     formal = run / "formal"
     request = read(formal / "request.json")
@@ -175,7 +186,8 @@ def cycle(config_path=CONFIG, state_dir=HOME, token_path=TOKEN, upload=False):
                     proxy = config.get("http_proxy")
                     opener = urllib.request.build_opener(NoRedirect, urllib.request.ProxyHandler({"https": proxy} if proxy else {}))
                     request = urllib.request.Request(ENDPOINT, data=payload, method="POST",
-                              headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"})
+                              headers={"Authorization": "Bearer " + token, "Content-Type": "application/json",
+                                       "User-Agent": "TX-Monitor/1.0"})
                     try:
                         with opener.open(request, timeout=20) as response:
                             result.update(result="uploaded", http_status=response.status)
