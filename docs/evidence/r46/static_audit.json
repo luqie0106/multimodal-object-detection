@@ -1,0 +1,129 @@
+{
+  "schema": "mmd-r46-static-audit-v1",
+  "scope": "Read-only audit of the frozen RGBIR model/training source and already completed Round7/Round8 evidence. No checkpoint was loaded and no scoring or inference was run.",
+  "source_identity": {
+    "training_commit": "c5d38821f13ded0ac08c649bc61665aa7b8e3095",
+    "source_sha256": {
+      "tools/route2_frozen/train_deimv2_rgbir.py": "98bbb8a6c6b2f55af4aa71503a09c0b016f31b8bb3d261a276fc162798910626",
+      "tools/route2_frozen/deimv2_rgbir_model.py": "f277f25fd7b62fc50e99a26cfc1f64acf24182e093ba858e5d43d2b14c7eadea",
+      "tools/route2_frozen/dfine_rgbir.py": "80b60490687b0d386c23c1f485aac0a5790f20aeb8a4a6c156c8dcb1d9cd5fa3"
+    },
+    "teammate_source_hashes_match": true
+  },
+  "architecture_facts": [
+    {
+      "claim": "Six-channel input order is RGB then same-name IR; the RGB backbone only consumes RGB, while the IR pyramid is injected at strides 8, 16, and 32.",
+      "evidence": [
+        {"path": "tools/route2_frozen/deimv2_rgbir_model.py", "lines": "127-133"},
+        {"path": "tools/route2_frozen/dfine_rgbir.py", "lines": "82-97"}
+      ]
+    },
+    {
+      "claim": "Each scale uses four bounded-offset IR samples, softmax point weights, a sample-position validity mask, a learned sigmoid gate, and an additive output projection.",
+      "evidence": [{"path": "tools/route2_frozen/dfine_rgbir.py", "lines": "40-79"}]
+    },
+    {
+      "claim": "Initialization is RGB-preserving: projection is zero, gate bias is 2, and offset point biases use small distinct directions. This delays gradients outside the projection through the first optimizer update, then opens the branch; it is a one-step staged start, not a permanently blocked path.",
+      "evidence": [{"path": "tools/route2_frozen/dfine_rgbir.py", "lines": "9-10,49-61,63-79"}],
+      "status": "Source-confirmed mechanism; checkpoint gradient magnitudes not observed"
+    },
+    {
+      "claim": "COCO transfer accepts all compatible backbone/encoder/decoder tensors except class heads and size-derived buffers, and creates 51 new fusion state keys; DINOv3 is configured finetune=True.",
+      "evidence": [
+        {"path": "tools/route2_frozen/train_deimv2_rgbir.py", "lines": "74-77"},
+        {"path": "tools/route2_frozen/train_deimv2_rgbir.py", "lines": "116-143"},
+        {"path": "origin/route2-teammate:c5d3882:docs/route2_evidence/round8/provenance.json", "lines": "39-56"}
+      ]
+    }
+  ],
+  "optimizer_and_training": {
+    "config": {
+      "optimizer": "AdamW",
+      "global_lr": 0.00025,
+      "global_weight_decay": 0.000125,
+      "betas": [0.9, 0.999],
+      "dinov3_lr": 0.00000625,
+      "lr_scaling": "batch_size * accumulate / lr_reference_batch = 2*8/32 = 0.5",
+      "fusion_specific_group": false,
+      "clip_max_norm": 0.1,
+      "evidence": [
+        {"path": "origin/route2-teammate:c5d3882:docs/route2_evidence/round8/effective_config.yml", "lines": "190-212"},
+        {"path": "tools/route2_frozen/train_deimv2_rgbir.py", "lines": "80-84,146-171,235-240"}
+      ]
+    },
+    "observed_optimizer_groups": {
+      "tensor_counts": [76, 99, 226, 205],
+      "epoch100_lr": [0.000003125, 0.000003125, 0.000125, 0.000125],
+      "evidence": [
+        {"path": "origin/route2-teammate:c5d3882:docs/route2_evidence/round8/provenance.json", "lines": "58-77"},
+        {"path": "origin/route2-teammate:c5d3882:docs/route2_evidence/round8/epochs.jsonl", "line": 100}
+      ],
+      "interpretation": "Two runtime groups are at the default LR, 40x the two DINOv3 groups. fusion.* does not match the three explicit parameter-name regexes, so assignment to the default LR/decay path is the best-supported inference. Provenance does not preserve the parameter-name-to-group mapping; exact tensor membership and weight decay were not directly verified."
+    },
+    "clip_history": {
+      "configured_threshold": 0.1,
+      "clip_applies_at_optimizer_boundary": true,
+      "trigger_count_available": false,
+      "reason": "Saved epoch rows contain loss/LR/runtime metrics but no pre-clip norm, post-clip norm, or clip count.",
+      "evidence": [{"path": "tools/route2_frozen/train_deimv2_rgbir.py", "lines": "146-171,235-259"}]
+    },
+    "parameter_delta_or_gradient_receipt": null
+  },
+  "checkpoint_and_ablation_evidence": {
+    "best79": {
+      "checkpoint_sha256": "0f271d57ebcec623ee73eb173cfd2bece4e149db4068676477512fe12d58d5f7",
+      "epoch": 79,
+      "real_vs_zero_or_prev": "On the fixed 1280 holdout, zero and previous-image IR slightly increase Best mAP (55.48/55.52 vs 55.42); paired intervals cross zero. Overall evidence indicates weak and unstable IR dependence.",
+      "high_iou_vs_rgb": "AP75 +1.43 pp, AP90 +1.51 pp, AP95 -3.72 pp; AP95 scene interval [-4.60,-0.10] pp.",
+      "evidence": [
+        {"path": "origin/route2-teammate:c5d3882:docs/MMD_route2_deimv2l_rgbir_1280_results.md", "lines": "60-83"},
+        {"path": "docs/MMD_Round8_fusion_evaluation.md", "lines": "67-69"}
+      ]
+    },
+    "final100": {
+      "checkpoint_sha256": "e888d72ed1cb1cf7751d115a7648e0059b95c6fca63f933c7f52c10a8b0d45ed",
+      "epoch": 100,
+      "ema_updates": 8800,
+      "real_vs_zero_or_prev": "Real IR improves single-model mAP over same-checkpoint zero/prev controls by +1.20/+1.71 pp; intervals cross zero. On V16 add4 it is +0.275/+0.354 pp over controls; on V20 the pattern is not stable.",
+      "high_iou": "At raw IoU>=0.90, real IR has 84 GT not covered by zero while zero has 58 not covered by real. This is local conditional candidate change, not a general localization gain.",
+      "evidence": [
+        {"path": "origin/route2-teammate:c5d3882:docs/MMD_route2_deimv2l_rgbir_1280_results.md", "lines": "39-45,67-83"},
+        {"path": "docs/MMD_Round8_fusion_evaluation.md", "lines": "67-69"},
+        {"path": "docs/MMD_Round8_box_information.md", "lines": "117-130"}
+      ]
+    },
+    "existing_1024_control": {
+      "status": "Already completed and reused by R31/Round8; do not repeat IR-zero export.",
+      "real_ir_vs_zero_credit_delta_pp": 0.403692,
+      "scene_interval_pp": [0.009818, 0.731045],
+      "limitation": "Conditional on fixed H600 predictions; historical checkpoint/selection and shared-scene effects remain.",
+      "evidence": [{"path": "docs/MMD_R31_astra_research.md", "lines": "35-44"}]
+    },
+    "high_iou_fusion_behavior": {
+      "finding": "Best-V16 AP90/AP95 did not improve; Final-V16 AP75/AP95 improved but AP90 declined. Most .90 novel GT coverage was lost around NMS/WBF. V20 Full results overlap training images.",
+      "interpretation": "The evidence implicates the proposal/fusion path as a possible high-IoU bottleneck but does not isolate the IR side branch as its cause.",
+      "evidence": [
+        {"path": "docs/MMD_Round8_fusion_evaluation.md", "lines": "56-75"},
+        {"path": "docs/MMD_Round8_box_information.md", "lines": "56-68,78-100"}
+      ]
+    }
+  },
+  "confirmed": [
+    "The RGBIR path is architecturally connected and is used by Final100 under same-checkpoint input intervention.",
+    "Best79 has little stable aggregate dependence on IR; Final100 shows stronger but conditional dependence.",
+    "The zero-projection initialization delays non-projection branch gradients by one optimizer step.",
+    "There is no fusion-specific optimizer group or persisted per-parameter group audit in the available evidence.",
+    "Gradient clipping threshold is configured, but historical clip activation frequency is unavailable."
+  ],
+  "not_established": [
+    "Checkpoint side-branch parameter changes, norms, zero fractions, or gradient magnitudes.",
+    "Whether AdamW weight decay on fusion normalization/bias tensors materially weakened IR learning.",
+    "Whether bounded offsets saturated, or whether offset saturation explains AP95 degradation.",
+    "Whether AP95 loss is caused by IR residual geometry, class-score ranking, WBF coordinate mixing, other training differences, or seed variance.",
+    "Whether an RPSB pretrained IR semantic tower improves held-out detector quality."
+  ],
+  "decision": {
+    "same_architecture_retrain": "Do not start from static evidence alone. First inspect existing checkpoint tensors/forward diagnostics; if a concrete low-cost defect is confirmed, run one controlled same-recipe correction experiment.",
+    "rpsb": "Sufficient evidence to include as a bounded candidate arm in the next-round design, not sufficient evidence to replace the current architecture without a controlled comparison."
+  }
+}

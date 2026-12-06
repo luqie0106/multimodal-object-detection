@@ -1,0 +1,20 @@
+{
+  "name": "R46 existing RGBIR zero-training autopsy",
+  "compute": "Tianxuan Linux CPU, no CUDA initialization, no training, no Test1000",
+  "initial_probe": {"images": 2, "manifest_ordinals": [0, 75]},
+  "bounded_extension": {"images": 6, "manifest_ordinals": [150, 225, 300, 375, 450, 525]},
+  "threads": 2,
+  "affinity": [6, 7],
+  "nice": 19,
+  "ionice": "idle class 3",
+  "modes": ["actual", "prev", "off8", "off16", "off32"],
+  "zero": "reuse existing full-H600 controls, do not recollect",
+  "prev": "preceding full H600 manifest image; wrap at ordinal zero",
+  "stop": {"memory_available_gib_below": 3, "own_rss_gib_above": 4,
+           "r45_consecutive_updates": 5, "r45_slowdown_fraction": 0.25,
+           "per_attempt_wall_seconds": 1800},
+  "storage": {"durable": "runs/ops/r46 on Linux and runs/research/r46 on Mac",
+              "temporary": "bounded original source extraction in /dev/shm; no checkpoints in tmpfs"},
+  "scoring": "small-sample paired diagnostics, fixed V30 no-Full pool and frozen OOF heads; no fitting or parameter search",
+  "decision": "Stop after eight-image telemetry and existing full-H600 controls support resource choice. No retraining."
+}
