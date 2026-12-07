@@ -89,6 +89,8 @@ def main():
     ap.add_argument("--candidate", action="append", default=[], metavar="LABEL=PATH")
     ap.add_argument("--fallback-list", type=Path, help="stems that get NO extra vote from candidates whose label starts with 'R10'")
     ap.add_argument("--tol", type=float, default=1e-7, help="baseline admission tolerance (mAP fraction); raw difference is always recorded")
+    ap.add_argument("--weight", type=float, default=1.0, help="fixed WBF weight of the added stream (no search); R45 first round: 4.0, same as C4/Best")
+    ap.add_argument("--r45-report", type=Path, help="R45 report.json: run research.r45.evaluate.validate_candidate (identity, 3600 rows/image, order, SHA) before use")
     ap.add_argument("--only-method", choices=("TransferExpanded", "ExpandedContext"))
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
@@ -120,12 +122,16 @@ def main():
         E.save_bank(a.out / f"{a.context}-{m}-baseline.json.gz", pred)
     for item in a.candidate:
         label, path = item.split("=", 1)
-        bank = load({"path": path}, stems)
+        if a.r45_report and label.startswith("R45"):
+            from research.r45.evaluate import validate_candidate
+            _report, bank = validate_candidate(Path(path), a.r45_report, stems)
+        else:
+            bank = load({"path": path}, stems)
         bank = {s: nms(bank[s], .7) for s in stems}
         skip = frozenset(a.fallback_list.read_text().split()) if (a.fallback_list and label.startswith("R10")) else frozenset()
         for m in methods:
             t0 = time.time()
-            pred, _, st = ctx.run(m, bank, 1.0, skip)
+            pred, _, st = ctx.run(m, bank, a.weight, skip)
             met = E.metrics(truth, pred)
             E.save_bank(a.out / f"{a.context}-{m}-{label}.json.gz", pred)
             result["candidates"][f"{label}|{m}"] = {"version": VERSION[(a.context, m)], **{k: met[k] for k in P.KEYS}, "per_class": met.get("per_class"),
