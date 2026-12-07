@@ -90,3 +90,18 @@ CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=
 |---|---|
 | `research/rpsb/model.py` | `7fee979c6a125c6263b72683d3d210d13a23816c5db46ef38edf63d533310bb8` |
 | `research/rpsb/preflight.py` | `7fc022030d5a9859efbba560852aca41e56355d1dbfde567f066261cb1c5ffc6` |
+
+## 真实检测两次更新准入结果(2026-12-07,R45 结束后)
+
+入口 `research/rpsb_detect_admission.py`,启动脚本 `research/rpsb/launch_real_admission.sh`,天选 RTX 5050,R38-C3 Final100 EMA 母体,Train1400 的两张有标注真实 RGB/IR 图(1024²),配置内 `DEIMCriterion` 与 AMP/GradScaler,AdamW 参数组沿用 C3 配置。不保存 checkpoint,不读 H600 图像/标注,不碰 Test1000。
+
+**attempt05 通过,退出码 0**(`evidence/spatial_rgbir_20261207/rpsb-real-two-update-attempt05-receipt.json`)。
+- 第 1 次真实 update:零初始化 projection 的 6 个张量获得非零梯度,IR patch 梯度为 0(零初始化下预期),共享 DINOv3 trunk 无梯度。
+- 第 2 次真实 update:IR patch 的 2 个张量获得非零梯度(参数最大变化 3.7e-6),共享 trunk 仍无梯度。
+- 总 loss 约 28.7 和 29.9(attempt04 因目标框是绝对 xyxy 像素而约 1.5e5,已判无效)。
+- 峰值显存已分配 2783 MiB、保留 2910 MiB;峰值 RSS 2924 MiB;总用时约 7 秒;可训练参数 23,281,761,冻结 DINOv3 trunk 28,697,472。
+- GradScaler 前 6 次尝试因初始 scale 65536 溢出而跳步(65536→1024),均写入回执;第 7、8 次尝试完成两次真实 update。
+
+前序尝试保留在天选 `runs/ops/rpsb-real1024-two-update-20261207/`:attempt01(启动脚本缺 PYTHONPATH)、attempt02(上游 `Compose` 读 `policy['epoch']`)、attempt03(把 AMP 溢出当致命错误)均为工程故障,退出 1;attempt04 退出 0 但无效(缺 `ConvertBoxes`),附 `invalid_note.txt`,不可引用。
+
+**边界**:这只是工程准入。batch 为 1(两张图依次),不是正式 b2,所以 b2 显存峰值与吞吐未验证;两次 update 不能说明收益,未评分任何检测结果;预训练权重的比赛资格仍未向组委会确认。

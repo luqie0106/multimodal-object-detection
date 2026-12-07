@@ -324,7 +324,14 @@ def run(args) -> dict:
         ops.append(operation)
     if not any(operation.get("type") == "Resize" for operation in ops):
         raise RuntimeError("C3 validation transform has no 1024 Resize")
-    transform = Compose(ops, policy={"name": "default"})
+    # The validation pipeline leaves boxes as absolute xyxy pixels; the training pipeline ends with ConvertBoxes
+    # (cxcywh, normalized), which DEIMCriterion expects. Reuse the frozen training op verbatim, exactly once.
+    convert = [op for op in config["train_dataloader"]["dataset"]["transforms"].get("ops", [])
+               if op.get("type") == "ConvertBoxes"]
+    if len(convert) != 1 or convert[0].get("fmt") != "cxcywh" or convert[0].get("normalize") is not True:
+        raise RuntimeError("C3 training transform no longer ends with one normalized cxcywh ConvertBoxes")
+    ops.append(deepcopy(convert[0]))
+    transform = Compose(ops, policy=None)  # None -> {"name": "default"}; a non-None policy makes upstream read policy["epoch"]
     dataset = PairedCocoDataset(str(img_folder), str(ann_file), transform, str(ir_folder))
     samples = choose_two_samples(dataset)
     for sample in samples:
@@ -414,7 +421,8 @@ def run(args) -> dict:
     update_records = []
     successful_updates = 0
     attempts = 0
-    max_attempts = 4
+    max_attempts = 12  # AMP overflow retries (GradScaler halves the scale per skipped step); 2 real updates still required
+    amp_skipped = []
     torch.cuda.reset_peak_memory_stats(device)
 
     while successful_updates < 2 and attempts < max_attempts:
@@ -443,8 +451,35 @@ def run(args) -> dict:
         else:
             total_loss.backward()
 
-        if any(p.grad is not None and not torch.isfinite(p.grad).all() for p in model.parameters()):
-            raise RuntimeError(f"Non-finite parameter gradient at attempt {attempts}")
+        nonfinite = [name for name, p in model.named_parameters()
+                     if p.grad is not None and not torch.isfinite(p.grad).all()]
+        if nonfinite:
+            # GradScaler's initial scale (65536) routinely overflows fp16 gradients on the first steps; the scaler
+            # then skips the step and halves the scale. That is expected AMP behaviour, not a model fault, so record
+            # it and retry the same sample. Without a scaler, or after max_attempts, a non-finite gradient is fatal.
+            if scaler is None:
+                raise RuntimeError(f"Non-finite parameter gradient at attempt {attempts} without AMP")
+            scale_before = float(scaler.get_scale())
+            step_before = optimizer.state.get(projection_weight, {}).get("step", 0)
+            step_before = int(step_before.item()) if torch.is_tensor(step_before) else int(step_before)
+            scaler.step(optimizer)  # inf found by unscale_ -> optimizer step is skipped
+            scaler.update()
+            step_after = optimizer.state.get(projection_weight, {}).get("step", 0)
+            step_after = int(step_after.item()) if torch.is_tensor(step_after) else int(step_after)
+            if step_after != step_before:
+                raise RuntimeError("GradScaler applied an optimizer step despite non-finite gradients")
+            by_prefix = {}
+            for name in nonfinite:
+                key = ".".join(name.split(".")[:3])
+                by_prefix[key] = by_prefix.get(key, 0) + 1
+            amp_skipped.append({"attempt": attempts, "sample": sample["name"], "scale_before": scale_before,
+                                "scale_after": float(scaler.get_scale()), "nonfinite_parameter_tensors": len(nonfinite),
+                                "nonfinite_by_prefix": dict(sorted(by_prefix.items())[:30]),
+                                "total_loss": float(total_loss.detach())})
+            print(f"attempt {attempts}: AMP overflow, step skipped, scale {scale_before} -> {scaler.get_scale()}", flush=True)
+            attempts += 1
+            optimizer.zero_grad(set_to_none=True)
+            continue
         groups = {
             "rpsb_output_projection": grad_report([layer.proj.weight for layer in bridge.fusion] +
                                                    [layer.proj.bias for layer in bridge.fusion]),
@@ -511,6 +546,7 @@ def run(args) -> dict:
     reserved_after = torch.cuda.memory_reserved(device)
     receipt.update({
         "status": "complete", "passed": True, "finished_unix": time.time(), "exit_code": 0,
+        "amp_overflow_skipped_attempts": amp_skipped,
         "mother_tensor_sha256_before": mother_sha_before, "mother_tensor_changed_by_training": True,
         "optimizer": {"class": type(optimizer).__name__, "parameter_groups": [
             {"parameters": sum(p.numel() for p in group["params"]), "lr": group["lr"],

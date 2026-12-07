@@ -1,0 +1,810 @@
+{
+  "schema": "mmd-rpsb-real-detection-admission-v1",
+  "experiment_id": "rpsb-real1024-two-update",
+  "status": "complete",
+  "started_unix": 1796639743.9491832,
+  "host": "luqie-TX-linux",
+  "git_commit": "2083d5b92b1c7edcd2a7e19880832fbc9caa95e1",
+  "checkpoint": "runs/ops/r38-c3/train/final100-ema.pth",
+  "checkpoint_sha256": "cb8e887c7579c86ac440701591efd98abe182de867f286fae692eb06d43841be",
+  "effective_config": "runs/ops/r38-c3/train/effective_config.yml",
+  "effective_config_sha256": "68892c5af15958de287252dfae6845eb48c1eb3f60e7e6d2e96edc3f92d1ed99",
+  "source_archive_sha256": "cb9ad7c72b25ab22388c30631ded5a2ffaf54e897bdd421777d3a482923e5a9e",
+  "device": "cuda",
+  "gpu_before": {
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+        "utilization_percent": 0,
+        "memory_used_mib": 12,
+        "memory_total_mib": 8151
+      }
+    ],
+    "command": "nvidia-smi --query-gpu=name,utilization.gpu,memory.used,memory.total"
+  },
+  "control": {
+    "real_samples": 2,
+    "optimizer_updates_required": 2,
+    "input_hw": [
+      1024,
+      1024
+    ],
+    "criterion": "configured DEIMCriterion(outputs, targets, epoch=0, step=update_index, global_step=update_index, epoch_step=2)",
+    "optimizer": "configured AdamW; existing groups from frozen C3 config; RPSB IR patch uses the matching pretrained DINO LR group; new bridge tensors use base LR",
+    "amp": true,
+    "no_checkpoint_write": true,
+    "no_H600_images_or_annotations": true,
+    "no_Test1000_contents": true,
+    "reads_H600_filename_manifest_for_overlap_audit": true
+  },
+  "passed": true,
+  "finished_unix": 1796639751.2742493,
+  "exit_code": 0,
+  "amp_overflow_skipped_attempts": [
+    {
+      "attempt": 0,
+      "sample": "00000008.jpg",
+      "scale_before": 65536.0,
+      "scale_after": 32768.0,
+      "nonfinite_parameter_tensors": 524,
+      "nonfinite_by_prefix": {
+        "bridge.fusion.0": 10,
+        "bridge.fusion.1": 10,
+        "bridge.fusion.2": 10,
+        "bridge.semantic.ir_patch_embed": 2,
+        "bridge.semantic_projection.0": 2,
+        "bridge.semantic_projection.1": 2,
+        "bridge.semantic_projection.2": 2,
+        "detector.backbone.convs": 3,
+        "detector.backbone.norms": 6,
+        "detector.backbone.sta": 12,
+        "detector.decoder.dec_bbox_head": 36,
+        "detector.decoder.dec_score_head": 12,
+        "detector.decoder.decoder": 126,
+        "detector.decoder.denoising_class_embed": 1,
+        "detector.decoder.enc_bbox_head": 6,
+        "detector.decoder.enc_score_head": 2,
+        "detector.decoder.pre_bbox_head": 6,
+        "detector.decoder.query_pos_head": 6,
+        "detector.encoder.downsample_convs": 12,
+        "detector.encoder.encoder": 12,
+        "detector.encoder.fpn_blocks": 120,
+        "detector.encoder.lateral_convs": 6,
+        "detector.encoder.pan_blocks": 120
+      },
+      "total_loss": 28.74082374572754
+    },
+    {
+      "attempt": 1,
+      "sample": "00000008.jpg",
+      "scale_before": 32768.0,
+      "scale_after": 16384.0,
+      "nonfinite_parameter_tensors": 524,
+      "nonfinite_by_prefix": {
+        "bridge.fusion.0": 10,
+        "bridge.fusion.1": 10,
+        "bridge.fusion.2": 10,
+        "bridge.semantic.ir_patch_embed": 2,
+        "bridge.semantic_projection.0": 2,
+        "bridge.semantic_projection.1": 2,
+        "bridge.semantic_projection.2": 2,
+        "detector.backbone.convs": 3,
+        "detector.backbone.norms": 6,
+        "detector.backbone.sta": 12,
+        "detector.decoder.dec_bbox_head": 36,
+        "detector.decoder.dec_score_head": 12,
+        "detector.decoder.decoder": 126,
+        "detector.decoder.denoising_class_embed": 1,
+        "detector.decoder.enc_bbox_head": 6,
+        "detector.decoder.enc_score_head": 2,
+        "detector.decoder.pre_bbox_head": 6,
+        "detector.decoder.query_pos_head": 6,
+        "detector.encoder.downsample_convs": 12,
+        "detector.encoder.encoder": 12,
+        "detector.encoder.fpn_blocks": 120,
+        "detector.encoder.lateral_convs": 6,
+        "detector.encoder.pan_blocks": 120
+      },
+      "total_loss": 28.576107025146484
+    },
+    {
+      "attempt": 2,
+      "sample": "00000008.jpg",
+      "scale_before": 16384.0,
+      "scale_after": 8192.0,
+      "nonfinite_parameter_tensors": 514,
+      "nonfinite_by_prefix": {
+        "bridge.fusion.0": 10,
+        "bridge.fusion.1": 10,
+        "bridge.fusion.2": 10,
+        "bridge.semantic.ir_patch_embed": 2,
+        "bridge.semantic_projection.0": 2,
+        "bridge.semantic_projection.1": 2,
+        "bridge.semantic_projection.2": 2,
+        "detector.backbone.convs": 3,
+        "detector.backbone.norms": 6,
+        "detector.backbone.sta": 12,
+        "detector.decoder.dec_bbox_head": 36,
+        "detector.decoder.dec_score_head": 12,
+        "detector.decoder.decoder": 126,
+        "detector.decoder.denoising_class_embed": 1,
+        "detector.decoder.enc_bbox_head": 1,
+        "detector.decoder.enc_score_head": 2,
+        "detector.decoder.pre_bbox_head": 1,
+        "detector.decoder.query_pos_head": 6,
+        "detector.encoder.downsample_convs": 12,
+        "detector.encoder.encoder": 12,
+        "detector.encoder.fpn_blocks": 120,
+        "detector.encoder.lateral_convs": 6,
+        "detector.encoder.pan_blocks": 120
+      },
+      "total_loss": 28.968385696411133
+    },
+    {
+      "attempt": 3,
+      "sample": "00000008.jpg",
+      "scale_before": 8192.0,
+      "scale_after": 4096.0,
+      "nonfinite_parameter_tensors": 513,
+      "nonfinite_by_prefix": {
+        "bridge.fusion.0": 10,
+        "bridge.fusion.1": 10,
+        "bridge.fusion.2": 10,
+        "bridge.semantic.ir_patch_embed": 2,
+        "bridge.semantic_projection.0": 2,
+        "bridge.semantic_projection.1": 2,
+        "bridge.semantic_projection.2": 2,
+        "detector.backbone.convs": 3,
+        "detector.backbone.norms": 6,
+        "detector.backbone.sta": 12,
+        "detector.decoder.dec_bbox_head": 36,
+        "detector.decoder.dec_score_head": 12,
+        "detector.decoder.decoder": 126,
+        "detector.decoder.denoising_class_embed": 1,
+        "detector.decoder.enc_score_head": 2,
+        "detector.decoder.pre_bbox_head": 1,
+        "detector.decoder.query_pos_head": 6,
+        "detector.encoder.downsample_convs": 12,
+        "detector.encoder.encoder": 12,
+        "detector.encoder.fpn_blocks": 120,
+        "detector.encoder.lateral_convs": 6,
+        "detector.encoder.pan_blocks": 120
+      },
+      "total_loss": 28.604001998901367
+    },
+    {
+      "attempt": 4,
+      "sample": "00000008.jpg",
+      "scale_before": 4096.0,
+      "scale_after": 2048.0,
+      "nonfinite_parameter_tensors": 512,
+      "nonfinite_by_prefix": {
+        "bridge.fusion.0": 10,
+        "bridge.fusion.1": 10,
+        "bridge.fusion.2": 10,
+        "bridge.semantic.ir_patch_embed": 2,
+        "bridge.semantic_projection.0": 2,
+        "bridge.semantic_projection.1": 2,
+        "bridge.semantic_projection.2": 2,
+        "detector.backbone.convs": 3,
+        "detector.backbone.norms": 6,
+        "detector.backbone.sta": 12,
+        "detector.decoder.dec_bbox_head": 36,
+        "detector.decoder.dec_score_head": 12,
+        "detector.decoder.decoder": 126,
+        "detector.decoder.denoising_class_embed": 1,
+        "detector.decoder.enc_score_head": 2,
+        "detector.decoder.query_pos_head": 6,
+        "detector.encoder.downsample_convs": 12,
+        "detector.encoder.encoder": 12,
+        "detector.encoder.fpn_blocks": 120,
+        "detector.encoder.lateral_convs": 6,
+        "detector.encoder.pan_blocks": 120
+      },
+      "total_loss": 28.80501937866211
+    },
+    {
+      "attempt": 5,
+      "sample": "00000008.jpg",
+      "scale_before": 2048.0,
+      "scale_after": 1024.0,
+      "nonfinite_parameter_tensors": 512,
+      "nonfinite_by_prefix": {
+        "bridge.fusion.0": 10,
+        "bridge.fusion.1": 10,
+        "bridge.fusion.2": 10,
+        "bridge.semantic.ir_patch_embed": 2,
+        "bridge.semantic_projection.0": 2,
+        "bridge.semantic_projection.1": 2,
+        "bridge.semantic_projection.2": 2,
+        "detector.backbone.convs": 3,
+        "detector.backbone.norms": 6,
+        "detector.backbone.sta": 12,
+        "detector.decoder.dec_bbox_head": 36,
+        "detector.decoder.dec_score_head": 12,
+        "detector.decoder.decoder": 126,
+        "detector.decoder.denoising_class_embed": 1,
+        "detector.decoder.enc_score_head": 2,
+        "detector.decoder.query_pos_head": 6,
+        "detector.encoder.downsample_convs": 12,
+        "detector.encoder.encoder": 12,
+        "detector.encoder.fpn_blocks": 120,
+        "detector.encoder.lateral_convs": 6,
+        "detector.encoder.pan_blocks": 120
+      },
+      "total_loss": 28.697185516357422
+    }
+  ],
+  "mother_tensor_sha256_before": "7244d8ddb7a7e1d5bab66e4dc82104a61b126f50631be9f3259876f2c5ff1b5d",
+  "mother_tensor_changed_by_training": true,
+  "optimizer": {
+    "class": "AdamW",
+    "parameter_groups": [
+      {
+        "parameters": 0,
+        "lr": 5e-06,
+        "weight_decay": 0.000125
+      },
+      {
+        "parameters": 0,
+        "lr": 5e-06,
+        "weight_decay": 0.0
+      },
+      {
+        "parameters": 74362,
+        "lr": 0.00025,
+        "weight_decay": 0.0
+      },
+      {
+        "parameters": 22300160,
+        "lr": 0.00025,
+        "weight_decay": 0.000125
+      },
+      {
+        "parameters": 295296,
+        "lr": 5e-06,
+        "weight_decay": 0.000125
+      },
+      {
+        "parameters": 611943,
+        "lr": 0.00025,
+        "weight_decay": 0.000125
+      }
+    ],
+    "trainable_parameter_count": 23281761,
+    "frozen_shared_dinov3_parameters": 28697472
+  },
+  "criterion": {
+    "class": "DEIMCriterion",
+    "called_for_every_attempt": true,
+    "targets_have_real_gt": true,
+    "detection_head_forward_mode": "train; targets passed to decoder for denoising"
+  },
+  "data": {
+    "dataset_class": "_PairedCocoDataset",
+    "training_image_folder": "/home/luqie/projects/mmd/datasets/Train2000/visible",
+    "infrared_folder": "/home/luqie/projects/mmd/datasets/Train2000/infrared",
+    "annotation_file": "/home/luqie/projects/mmd/runs/data/mmd-r11-coco/train.json",
+    "annotation_audit": {
+      "training_images": 1400,
+      "classes": 12,
+      "h600_training_overlap": 0,
+      "h600_manifest_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+      "annotation_path": "/home/luqie/projects/mmd/runs/data/mmd-r11-coco/train.json",
+      "annotation_sha256": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+      "class_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "transform_source": "frozen 1024 validation transform operators, Normalize and StackIR removed; RGB normalized in detector wrapper and IR in RPSB bridge",
+    "samples": [
+      {
+        "name": "00000008.jpg",
+        "dataset_index": 0,
+        "ground_truth_count": 9,
+        "input_sha256": {
+          "rgb": "94a177857c89a6a21b1911f86afc18869ba91305a243b1e8434d1248f6bacfd3",
+          "ir": "964e30ab1ec90a8bb41fc8bee7790c9c0362d35c0b89c72f0d5d7a5670542b6e"
+        }
+      },
+      {
+        "name": "00000033.jpg",
+        "dataset_index": 1,
+        "ground_truth_count": 7,
+        "input_sha256": {
+          "rgb": "33e77efdea9fb9e5ed93eda9f501726d89f8f57a36075f84f82116e2e427ad15",
+          "ir": "e8753b818a4c3d64b3a60a529f5825615e6bf1836c6d03c9727ffe0e9ee599f1"
+        }
+      }
+    ]
+  },
+  "bridge": {
+    "extra_trainable_parameters": 907239,
+    "ir_patch_embed_parameters": 295296,
+    "shared_trunk_frozen": true,
+    "projection_zero_init": true,
+    "first_step_patch_zero_expected": true,
+    "second_update_patch_nonzero_real_detection_gradient": true
+  },
+  "updates": [
+    {
+      "attempt": 6,
+      "successful_update_index": 1,
+      "optimizer_step_counter": 1,
+      "sample": "00000008.jpg",
+      "gt_count": 9,
+      "losses": {
+        "loss_mal": 0.5517578125,
+        "loss_bbox": 0.06299877166748047,
+        "loss_giou": 0.34534552693367004,
+        "loss_fgl": 1.1911576986312866,
+        "loss_mal_aux_0": 0.595703125,
+        "loss_bbox_aux_0": 0.0572921559214592,
+        "loss_giou_aux_0": 0.35980895161628723,
+        "loss_fgl_aux_0": 1.189131498336792,
+        "loss_ddf_aux_0": 0.036475688219070435,
+        "loss_mal_aux_1": 0.5859375,
+        "loss_bbox_aux_1": 0.06539301574230194,
+        "loss_giou_aux_1": 0.35947385430336,
+        "loss_fgl_aux_1": 1.2104798555374146,
+        "loss_ddf_aux_1": 0.009382256306707859,
+        "loss_mal_aux_2": 0.58056640625,
+        "loss_bbox_aux_2": 0.062464453279972076,
+        "loss_giou_aux_2": 0.3491869568824768,
+        "loss_fgl_aux_2": 1.1991466283798218,
+        "loss_ddf_aux_2": 0.00376974418759346,
+        "loss_mal_aux_3": 0.583984375,
+        "loss_bbox_aux_3": 0.062275487929582596,
+        "loss_giou_aux_3": 0.3413488566875458,
+        "loss_fgl_aux_3": 1.1903150081634521,
+        "loss_ddf_aux_3": 0.0013515468453988433,
+        "loss_mal_aux_4": 0.56005859375,
+        "loss_bbox_aux_4": 0.06293558329343796,
+        "loss_giou_aux_4": 0.3453373908996582,
+        "loss_fgl_aux_4": 1.190826416015625,
+        "loss_ddf_aux_4": 0.00010037542961072177,
+        "loss_mal_pre": 0.5908203125,
+        "loss_bbox_pre": 0.054318614304065704,
+        "loss_giou_pre": 0.35156962275505066,
+        "loss_mal_enc_0": 0.609375,
+        "loss_bbox_enc_0": 0.0632191151380539,
+        "loss_giou_enc_0": 0.36231905221939087,
+        "loss_mal_dn_0": 0.62744140625,
+        "loss_bbox_dn_0": 0.05966887250542641,
+        "loss_giou_dn_0": 0.344210684299469,
+        "loss_fgl_dn_0": 1.1967390775680542,
+        "loss_ddf_dn_0": 0.2137371301651001,
+        "loss_mal_dn_1": 0.53564453125,
+        "loss_bbox_dn_1": 0.05429241433739662,
+        "loss_giou_dn_1": 0.3093840181827545,
+        "loss_fgl_dn_1": 1.1501545906066895,
+        "loss_ddf_dn_1": 0.020463235676288605,
+        "loss_mal_dn_2": 0.51904296875,
+        "loss_bbox_dn_2": 0.04948335140943527,
+        "loss_giou_dn_2": 0.2997024357318878,
+        "loss_fgl_dn_2": 1.1428015232086182,
+        "loss_ddf_dn_2": 0.005370644852519035,
+        "loss_mal_dn_3": 0.51025390625,
+        "loss_bbox_dn_3": 0.049724090844392776,
+        "loss_giou_dn_3": 0.2942475974559784,
+        "loss_fgl_dn_3": 1.1379162073135376,
+        "loss_ddf_dn_3": 0.0006668681744486094,
+        "loss_mal_dn_4": 0.51123046875,
+        "loss_bbox_dn_4": 0.05047876760363579,
+        "loss_giou_dn_4": 0.2968977987766266,
+        "loss_fgl_dn_4": 1.137868881225586,
+        "loss_ddf_dn_4": 9.358501301903743e-06,
+        "loss_mal_dn_5": 0.51123046875,
+        "loss_bbox_dn_5": 0.05050724372267723,
+        "loss_giou_dn_5": 0.2970358431339264,
+        "loss_fgl_dn_5": 1.137988567352295,
+        "loss_mal_dn_pre": 0.6240234375,
+        "loss_bbox_dn_pre": 0.059513598680496216,
+        "loss_giou_dn_pre": 0.34212416410446167
+      },
+      "total_loss": 28.725481033325195,
+      "gradients": {
+        "rpsb_output_projection": {
+          "parameter_count": 6,
+          "parameters_with_grad": 6,
+          "finite": true,
+          "nonzero_gradient_tensors": 6,
+          "aggregate_l2_norm": 7.6234670903389485,
+          "max_tensor_l2_norm": 5.393662452697754
+        },
+        "rpsb_gate_offset_weights": {
+          "parameter_count": 18,
+          "parameters_with_grad": 18,
+          "finite": true,
+          "nonzero_gradient_tensors": 0,
+          "aggregate_l2_norm": 0.0,
+          "max_tensor_l2_norm": 0.0
+        },
+        "rpsb_semantic_projection": {
+          "parameter_count": 6,
+          "parameters_with_grad": 6,
+          "finite": true,
+          "nonzero_gradient_tensors": 0,
+          "aggregate_l2_norm": 0.0,
+          "max_tensor_l2_norm": 0.0
+        },
+        "ir_patch_embed": {
+          "parameter_count": 2,
+          "parameters_with_grad": 2,
+          "finite": true,
+          "nonzero_gradient_tensors": 0,
+          "aggregate_l2_norm": 0.0,
+          "max_tensor_l2_norm": 0.0
+        },
+        "shared_dinov3_trunk": {
+          "parameter_count": 199,
+          "parameters_with_grad": 0,
+          "finite": true,
+          "nonzero_gradient_tensors": 0,
+          "aggregate_l2_norm": 0.0,
+          "max_tensor_l2_norm": 0.0
+        },
+        "mother_backbone_nontrunk": {
+          "parameter_count": 21,
+          "parameters_with_grad": 21,
+          "finite": true,
+          "nonzero_gradient_tensors": 21,
+          "aggregate_l2_norm": 23.971778633638845,
+          "max_tensor_l2_norm": 20.77072525024414
+        },
+        "mother_encoder": {
+          "parameter_count": 270,
+          "parameters_with_grad": 270,
+          "finite": true,
+          "nonzero_gradient_tensors": 270,
+          "aggregate_l2_norm": 18.85170783160178,
+          "max_tensor_l2_norm": 7.163654804229736
+        },
+        "mother_decoder": {
+          "parameter_count": 197,
+          "parameters_with_grad": 195,
+          "finite": true,
+          "nonzero_gradient_tensors": 195,
+          "aggregate_l2_norm": 28.87169869293115,
+          "max_tensor_l2_norm": 10.887842178344727
+        }
+      },
+      "parameter_deltas": {
+        "rpsb_output_projection_weight": {
+          "max_abs": 0.0002500000118743628,
+          "mean_abs": 0.0002499988186173141,
+          "changed_values": 65536,
+          "numel": 65536
+        },
+        "ir_patch_embed_weight": {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "changed_values": 0,
+          "numel": 294912
+        }
+      },
+      "optimizer_state": {
+        "rpsb_output_projection": {
+          "step": {
+            "shape": [],
+            "dtype": "torch.float32",
+            "finite": true,
+            "abs_max": 1.0
+          },
+          "exp_avg": {
+            "shape": [
+              256,
+              256,
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "abs_max": 0.013903808780014515
+          },
+          "exp_avg_sq": {
+            "shape": [
+              256,
+              256,
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "abs_max": 1.9331590010551736e-05
+          }
+        },
+        "ir_patch_embed": {
+          "step": {
+            "shape": [],
+            "dtype": "torch.float32",
+            "finite": true,
+            "abs_max": 1.0
+          },
+          "exp_avg": {
+            "shape": [
+              384,
+              3,
+              16,
+              16
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "abs_max": 0.0
+          },
+          "exp_avg_sq": {
+            "shape": [
+              384,
+              3,
+              16,
+              16
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "abs_max": 0.0
+          }
+        }
+      },
+      "seconds": 0.5204453189944616,
+      "cuda_allocated_mib": 517.3876953125,
+      "cuda_reserved_mib": 2858.0,
+      "amp_scale": 1024.0
+    },
+    {
+      "attempt": 7,
+      "successful_update_index": 2,
+      "optimizer_step_counter": 2,
+      "sample": "00000033.jpg",
+      "gt_count": 7,
+      "losses": {
+        "loss_mal": 0.59326171875,
+        "loss_bbox": 0.07880591601133347,
+        "loss_giou": 0.3455781936645508,
+        "loss_fgl": 1.1946150064468384,
+        "loss_mal_aux_0": 0.60546875,
+        "loss_bbox_aux_0": 0.07885794341564178,
+        "loss_giou_aux_0": 0.3718012571334839,
+        "loss_fgl_aux_0": 1.1966984272003174,
+        "loss_ddf_aux_0": 0.06728636473417282,
+        "loss_mal_aux_1": 0.60400390625,
+        "loss_bbox_aux_1": 0.07756169140338898,
+        "loss_giou_aux_1": 0.35285115242004395,
+        "loss_fgl_aux_1": 1.1939187049865723,
+        "loss_ddf_aux_1": 0.020925426855683327,
+        "loss_mal_aux_2": 0.59814453125,
+        "loss_bbox_aux_2": 0.08106936514377594,
+        "loss_giou_aux_2": 0.3746064305305481,
+        "loss_fgl_aux_2": 1.2079936265945435,
+        "loss_ddf_aux_2": 0.01649518869817257,
+        "loss_mal_aux_3": 0.61328125,
+        "loss_bbox_aux_3": 0.07981906831264496,
+        "loss_giou_aux_3": 0.3510529398918152,
+        "loss_fgl_aux_3": 1.1968237161636353,
+        "loss_ddf_aux_3": 0.001069886377081275,
+        "loss_mal_aux_4": 0.60205078125,
+        "loss_bbox_aux_4": 0.0788993090391159,
+        "loss_giou_aux_4": 0.3462473154067993,
+        "loss_fgl_aux_4": 1.1949259042739868,
+        "loss_ddf_aux_4": 5.290818808134645e-05,
+        "loss_mal_pre": 0.6025390625,
+        "loss_bbox_pre": 0.08001507073640823,
+        "loss_giou_pre": 0.3779752552509308,
+        "loss_mal_enc_0": 0.70751953125,
+        "loss_bbox_enc_0": 0.08948878198862076,
+        "loss_giou_enc_0": 0.43914446234703064,
+        "loss_mal_dn_0": 0.6279296875,
+        "loss_bbox_dn_0": 0.07976158708333969,
+        "loss_giou_dn_0": 0.3699937164783478,
+        "loss_fgl_dn_0": 1.225199818611145,
+        "loss_ddf_dn_0": 0.30366480350494385,
+        "loss_mal_dn_1": 0.541015625,
+        "loss_bbox_dn_1": 0.06934837996959686,
+        "loss_giou_dn_1": 0.2931711971759796,
+        "loss_fgl_dn_1": 1.1683576107025146,
+        "loss_ddf_dn_1": 0.028410019353032112,
+        "loss_mal_dn_2": 0.525390625,
+        "loss_bbox_dn_2": 0.07200590521097183,
+        "loss_giou_dn_2": 0.29788047075271606,
+        "loss_fgl_dn_2": 1.173573613166809,
+        "loss_ddf_dn_2": 0.017185920849442482,
+        "loss_mal_dn_3": 0.53271484375,
+        "loss_bbox_dn_3": 0.07283713668584824,
+        "loss_giou_dn_3": 0.29874151945114136,
+        "loss_fgl_dn_3": 1.171151876449585,
+        "loss_ddf_dn_3": 0.0003391818900126964,
+        "loss_mal_dn_4": 0.537109375,
+        "loss_bbox_dn_4": 0.07260315120220184,
+        "loss_giou_dn_4": 0.29925286769866943,
+        "loss_fgl_dn_4": 1.1713860034942627,
+        "loss_ddf_dn_4": 4.705003448179923e-06,
+        "loss_mal_dn_5": 0.54052734375,
+        "loss_bbox_dn_5": 0.07261431962251663,
+        "loss_giou_dn_5": 0.2992573380470276,
+        "loss_fgl_dn_5": 1.1715565919876099,
+        "loss_mal_dn_pre": 0.6279296875,
+        "loss_bbox_dn_pre": 0.08009903132915497,
+        "loss_giou_dn_pre": 0.3712361454963684
+      },
+      "total_loss": 29.93310546875,
+      "gradients": {
+        "rpsb_output_projection": {
+          "parameter_count": 6,
+          "parameters_with_grad": 6,
+          "finite": true,
+          "nonzero_gradient_tensors": 6,
+          "aggregate_l2_norm": 12.495135773272297,
+          "max_tensor_l2_norm": 8.311895370483398
+        },
+        "rpsb_gate_offset_weights": {
+          "parameter_count": 18,
+          "parameters_with_grad": 18,
+          "finite": true,
+          "nonzero_gradient_tensors": 18,
+          "aggregate_l2_norm": 3.118845779671876,
+          "max_tensor_l2_norm": 2.440474271774292
+        },
+        "rpsb_semantic_projection": {
+          "parameter_count": 6,
+          "parameters_with_grad": 6,
+          "finite": true,
+          "nonzero_gradient_tensors": 6,
+          "aggregate_l2_norm": 0.6174598794858491,
+          "max_tensor_l2_norm": 0.4853817820549011
+        },
+        "ir_patch_embed": {
+          "parameter_count": 2,
+          "parameters_with_grad": 2,
+          "finite": true,
+          "nonzero_gradient_tensors": 2,
+          "aggregate_l2_norm": 1.0296931728418517,
+          "max_tensor_l2_norm": 1.0292264223098755
+        },
+        "shared_dinov3_trunk": {
+          "parameter_count": 199,
+          "parameters_with_grad": 0,
+          "finite": true,
+          "nonzero_gradient_tensors": 0,
+          "aggregate_l2_norm": 0.0,
+          "max_tensor_l2_norm": 0.0
+        },
+        "mother_backbone_nontrunk": {
+          "parameter_count": 21,
+          "parameters_with_grad": 21,
+          "finite": true,
+          "nonzero_gradient_tensors": 21,
+          "aggregate_l2_norm": 37.41987823979779,
+          "max_tensor_l2_norm": 30.868484497070312
+        },
+        "mother_encoder": {
+          "parameter_count": 270,
+          "parameters_with_grad": 270,
+          "finite": true,
+          "nonzero_gradient_tensors": 270,
+          "aggregate_l2_norm": 31.78464022782998,
+          "max_tensor_l2_norm": 13.72352123260498
+        },
+        "mother_decoder": {
+          "parameter_count": 197,
+          "parameters_with_grad": 195,
+          "finite": true,
+          "nonzero_gradient_tensors": 195,
+          "aggregate_l2_norm": 48.501068379154475,
+          "max_tensor_l2_norm": 19.87757110595703
+        }
+      },
+      "parameter_deltas": {
+        "rpsb_output_projection_weight": {
+          "max_abs": 0.00025033936253748834,
+          "mean_abs": 0.00013136783672962338,
+          "changed_values": 65536,
+          "numel": 65536
+        },
+        "ir_patch_embed_weight": {
+          "max_abs": 3.725290298461914e-06,
+          "mean_abs": 3.720413360497332e-06,
+          "changed_values": 294912,
+          "numel": 294912
+        }
+      },
+      "optimizer_state": {
+        "rpsb_output_projection": {
+          "step": {
+            "shape": [],
+            "dtype": "torch.float32",
+            "finite": true,
+            "abs_max": 2.0
+          },
+          "exp_avg": {
+            "shape": [
+              256,
+              256,
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "abs_max": 0.023759156465530396
+          },
+          "exp_avg_sq": {
+            "shape": [
+              256,
+              256,
+              1,
+              1
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "abs_max": 0.00011483009438961744
+          }
+        },
+        "ir_patch_embed": {
+          "step": {
+            "shape": [],
+            "dtype": "torch.float32",
+            "finite": true,
+            "abs_max": 2.0
+          },
+          "exp_avg": {
+            "shape": [
+              384,
+              3,
+              16,
+              16
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "abs_max": 0.001826477120630443
+          },
+          "exp_avg_sq": {
+            "shape": [
+              384,
+              3,
+              16,
+              16
+            ],
+            "dtype": "torch.float32",
+            "finite": true,
+            "abs_max": 3.33601860802446e-07
+          }
+        }
+      },
+      "seconds": 0.31332420799299143,
+      "cuda_allocated_mib": 517.0859375,
+      "cuda_reserved_mib": 2910.0,
+      "amp_scale": 1024.0
+    }
+  ],
+  "resources": {
+    "torch_threads": 2,
+    "peak_rss_mib": 2924.234375,
+    "peak_cuda_allocated_mib": 2783.14013671875,
+    "peak_cuda_reserved_mib": 2910.0,
+    "cuda_allocated_after_mib": 426.01611328125,
+    "cuda_reserved_after_mib": 2910.0,
+    "wall_seconds": 7.328287768992595
+  },
+  "runtime_compatibility": {
+    "alias_installed": true,
+    "purpose": "existing pycocotools symbols for unused eager imports only",
+    "evaluator_instantiated": false,
+    "dependency_installs": 0
+  },
+  "limitations": [
+    "Two update engineering admission only; no long training or AP claim",
+    "R38 C3 mother includes its fixed crop-slot recipe",
+    "H600 filename manifest is read only for split-overlap audit; no H600 image or annotation read",
+    "No Test1000 content is opened",
+    "No checkpoint or formal model source write"
+  ]
+}
