@@ -1,0 +1,276 @@
+{
+  "schema": "mmd-rpsb-batchN-bf16-admission-v1",
+  "status": "complete",
+  "passed": true,
+  "exit_code": 0,
+  "batch": 2,
+  "accumulate": 1,
+  "effective_batch": 2,
+  "precision": "BF16 autocast, no GradScaler; criterion in FP32",
+  "input_hw": [
+    1024,
+    1024
+  ],
+  "augmentation": "frozen C3 train ops (IR-aware Mosaic/PhotometricDistort/IoUCrop/ZoomOut/Flip), MixUp/CopyBlend collate, policy epoch setting 10",
+  "policy": {
+    "name": "stop_epoch",
+    "epoch": [
+      4,
+      50,
+      92
+    ],
+    "ops": [
+      "Mosaic",
+      "RandomPhotometricDistort",
+      "RandomZoomOut",
+      "RandomIoUCrop"
+    ]
+  },
+  "collate": {
+    "base_size": 1024,
+    "base_size_repeat": null,
+    "stop_epoch": 92,
+    "mixup_prob": 0.5,
+    "mixup_epochs": [
+      4,
+      50
+    ],
+    "copyblend_prob": 0.5,
+    "copyblend_epochs": [
+      4,
+      92
+    ],
+    "area_threshold": 100,
+    "num_objects": 3,
+    "with_expand": true,
+    "expand_ratios": [
+      0.1,
+      0.25
+    ],
+    "ema_restart_decay": 0.9999,
+    "data_vis": false,
+    "vis_save": "/home/luqie/projects/mmd/runs/ops/rpsb-batch2-20261208/full-e10/results/augmentation-vis"
+  },
+  "route2_frozen_sha256": {
+    "deimv2_rgbir_model.py": "f277f25fd7b62fc50e99a26cfc1f64acf24182e093ba858e5d43d2b14c7eadea",
+    "dfine_rgbir.py": "80b60490687b0d386c23c1f485aac0a5790f20aeb8a4a6c156c8dcb1d9cd5fa3"
+  },
+  "data": {
+    "annotation_audit": {
+      "training_images": 1400,
+      "classes": 12,
+      "h600_training_overlap": 0,
+      "h600_manifest_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+      "annotation_path": "/home/luqie/projects/mmd/runs/data/mmd-r11-coco/train.json",
+      "annotation_sha256": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+      "class_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "density": {
+      "images": 1400,
+      "mean_gt": 7.420714285714285,
+      "max_gt": 66,
+      "dense_subset": 140,
+      "dense_min_gt": 15
+    }
+  },
+  "git_commit": "2083d5b92b1c7edcd2a7e19880832fbc9caa95e1",
+  "torch": "2.7.1+cu128",
+  "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "gpu_before": {
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+        "utilization_percent": 0,
+        "memory_used_mib": 12,
+        "memory_total_mib": 8151
+      }
+    ],
+    "command": "nvidia-smi --query-gpu=name,utilization.gpu,memory.used,memory.total"
+  },
+  "total_real_updates": 200,
+  "skipped_nonfinite_total": 0,
+  "phases": [
+    {
+      "phase": "formal",
+      "epoch_setting": 10,
+      "updates": 100,
+      "skipped_nonfinite": 0,
+      "update_seconds": {
+        "n": 100,
+        "mean": 0.5584927364102623,
+        "median": 0.5314929524975014,
+        "p95": 0.5408598799986066,
+        "max": 3.105207796994364,
+        "min": 0.5188395509903785
+      },
+      "update_seconds_excl_first2": {
+        "n": 98,
+        "mean": 0.5328342060309631,
+        "median": 0.5314929524975014,
+        "p95": 0.5402585700066993,
+        "max": 0.6823444010078674,
+        "min": 0.5188395509903785
+      },
+      "images_per_s_excl_first2": 3.753512776324611,
+      "loss": {
+        "n": 100,
+        "mean": 34.10513982772827,
+        "median": 34.37308883666992,
+        "p95": 41.35723114013672,
+        "max": 50.12954330444336,
+        "min": 22.452438354492188
+      },
+      "grad_norm": {
+        "n": 100,
+        "mean": 35.47542558670044,
+        "median": 34.3651123046875,
+        "p95": 65.27753448486328,
+        "max": 87.64724731445312,
+        "min": 16.070722579956055
+      },
+      "gt_per_update": {
+        "n": 100,
+        "mean": 47.92,
+        "median": 37.0,
+        "p95": 110,
+        "max": 246,
+        "min": 6
+      },
+      "peak_allocated_mib": 5525.8251953125,
+      "peak_reserved_mib": 5624.0,
+      "gpu": {
+        "samples": 112,
+        "util_percent": {
+          "mean": 77.83035714285714,
+          "max": 100.0
+        },
+        "memory_used_mib": {
+          "mean": 5678.232142857143,
+          "max": 5788.0
+        },
+        "power_w": {
+          "mean": 62.34276785714286,
+          "max": 69.06
+        },
+        "sm_clock_mhz": {
+          "mean": 2688.4910714285716,
+          "max": 2752.0
+        },
+        "temperature_c": {
+          "mean": 50.73321428571428,
+          "max": 60.0
+        }
+      },
+      "wall_seconds": 55.94139742851257
+    },
+    {
+      "phase": "dense",
+      "epoch_setting": 10,
+      "updates": 100,
+      "skipped_nonfinite": 0,
+      "update_seconds": {
+        "n": 100,
+        "mean": 0.5568920886488923,
+        "median": 0.5445865414949367,
+        "p95": 0.5842702130030375,
+        "max": 1.1713020929892082,
+        "min": 0.5163481399940792
+      },
+      "update_seconds_excl_first2": {
+        "n": 98,
+        "mean": 0.553798509427591,
+        "median": 0.5445865414949367,
+        "p95": 0.5787739869992947,
+        "max": 1.1713020929892082,
+        "min": 0.5163481399940792
+      },
+      "images_per_s_excl_first2": 3.6114217823865404,
+      "loss": {
+        "n": 100,
+        "mean": 38.37573844909668,
+        "median": 37.96688270568848,
+        "p95": 43.07609939575195,
+        "max": 44.73814392089844,
+        "min": 30.151708602905273
+      },
+      "grad_norm": {
+        "n": 100,
+        "mean": 19.24581515312195,
+        "median": 17.361845016479492,
+        "p95": 31.71735382080078,
+        "max": 44.92653274536133,
+        "min": 9.694662094116211
+      },
+      "gt_per_update": {
+        "n": 100,
+        "mean": 187.15,
+        "median": 176.0,
+        "p95": 368,
+        "max": 474,
+        "min": 33
+      },
+      "peak_allocated_mib": 5906.91748046875,
+      "peak_reserved_mib": 6054.0,
+      "gpu": {
+        "samples": 111,
+        "util_percent": {
+          "mean": 81.36936936936937,
+          "max": 100.0
+        },
+        "memory_used_mib": {
+          "mean": 6101.0990990990995,
+          "max": 6218.0
+        },
+        "power_w": {
+          "mean": 65.19549549549549,
+          "max": 70.43
+        },
+        "sm_clock_mhz": {
+          "mean": 2697.936936936937,
+          "max": 2745.0
+        },
+        "temperature_c": {
+          "mean": 61.32414414414414,
+          "max": 64.41
+        }
+      },
+      "wall_seconds": 55.8781201839447
+    }
+  ],
+  "contracts": {
+    "zero_init_bridge_max_diff": 0.0,
+    "trunk_frozen_and_unchanged": true,
+    "mother_changed_by_training": true,
+    "ema_updates": 200,
+    "ema_param_max_delta": 0.007859542965888977,
+    "ema_finite": true,
+    "scheduler": "MultiStepLR + LinearWarmup(500) stepped once per real update",
+    "lr_after_run": [
+      0.0001005,
+      2.0100000000000002e-06,
+      0.0001005
+    ],
+    "trainable_parameters": 23281761,
+    "frozen_trunk_parameters": 28697472
+  },
+  "peak_rss_mib": 2867.39453125,
+  "wall_seconds": 117.09344005584717,
+  "limitations": [
+    "engineering admission: no checkpoint, no scoring, no gain evidence",
+    "LR is inside the 500-update warmup, so step sizes are small; throughput and memory are the evidence",
+    "dense phase samples the top-N GT-count images; Mosaic caches draw from the full set"
+  ]
+}
