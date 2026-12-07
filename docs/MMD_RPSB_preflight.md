@@ -1,6 +1,6 @@
 # RPSB-minimal 架构预研与 CPU 准入
 
-状态：**静态实现完成；天选 Linux systemd CPU 准入结果待本轮总任务执行后补入。** 当前文档不把合成小图前向等同真实数据训练准入，也不把 RPSB 定为下一轮正式主线。
+状态：**RPSB-minimal 合成 CPU 前向/反向准入通过；真实数据、真实检测 loss、optimizer update 和 GPU 显存准入尚未完成。** 当前结果不把合成小图前向等同真实训练准入，也不把 RPSB 定为下一轮正式主线。
 
 ## 决策边界
 
@@ -24,7 +24,7 @@ RPSB分支持有母体 DINOv3 trunk 的弱引用，因此不会在新模块 stat
 
 IR和RGB输入均按母体unit-range输入约定处理。当前最小假设是对3通道IR也应用同一组ImageNet mean/std；有效像素mask仍从归一化前的原始IR生成。这是待真实数据链路核实的候选预处理，不能由合成输入证明适用。
 
-梯度准入使用两次不改参数值的backward。第一遍在真实零投影下运行完整bridge和检测head loss，要求output projection收到梯度；此时IR patch embedding梯度为0是零残差初始化的预期首步屏蔽。第二遍对IR语义图及三个语义projection输出乘固定非均匀探针张量构造loss，要求梯度穿过共享冻结DINO block到独立patch embedding，同时trunk全部参数保持无梯度。之后核对bridge参数和母体全部tensor前后hash相等。探针不创建optimizer，不执行 `step`，不使用`.data`或参数赋值；这证明IR patch的autograd路径能工作，也区分“首步被零投影屏蔽”和“冻结trunk+no_grad导致永久断梯度”。
+代码核查发现原准入说明把第一遍 loss 错写成检测 head loss。`research/rpsb/preflight.py` 实际先在 `torch.no_grad()` 下计算融合前后两次检测 head 输出，只检查零残差输出与 RGB 母体逐张量相等；真正的第一次 backward 则只计算 `sum(feature.float().square().mean() for feature in bridge(...))`，没有调用 `DEIMCriterion` 或任何真实标签。零初始化 projection 因此拿到梯度，而 IR patch embedding 梯度为零，符合零残差初始化下该步的路径屏蔽现象。第二次 backward 也不是 optimizer 第二步：它对 IR 语义图经过三个语义 projection 后乘固定非均匀 `linspace` 探针，构造人工目标，单独检查 patch embedding 的 autograd 路径。该次非零梯度证明梯度可以穿过共享冻结 trunk，但不证明真实检测 loss 会提供同样方向或幅度的梯度。过程未创建 optimizer、未执行 `step`，母体与 bridge 参数前后 SHA 相同。
 
 ## 参数、计算与8GB风险估算
 
@@ -57,11 +57,32 @@ python -B research/rpsb/preflight.py --root /home/luqie/projects/mmd \
 
 运行产物预期位于 `runs/ops/r47-prep-04/rpsb/results/`：`preflight.json`、source archive抽取与独立兼容补丁回执、eager evaluator import兼容回执，以及systemd单独stdout/stderr和退出码。代码先核对R38 checkpoint SHA和receipt，再从R15固定DEIMv2 archive校验SHA并仅在结果目录展开；只对这份副本应用已登记的DINOv3 torch._dynamo兼容补丁。缺失的 `faster_coco_eval` 仅通过现有pycocotools为未调用的上游eager import提供别名，不安装依赖，也不实例化evaluator。
 
-CPU准入结果：**待attempt04执行并回填。** attempt01在R47总队列构建元数据时因未定义的 `model` 引用失败；attempt02在RPSB阶段前停止。attempt03已加载母体并执行到64×64合成检测head比较，但上游encoder用母体1024缓存位置嵌入时与小输入token数不匹配（`with_pos_embed`尺寸错误），因此没有完成RPSB准入。修复是在母体strict-load后仅对该CPU小尺寸检查实例将encoder与decoder的 `eval_spatial_size` 设为 `None`，使用DEIMv2上游支持的动态位置/anchor路径；模型和checkpoint tensor保持不变。probe尺寸改为128×128，stride8/16/32共336个anchor位置，足以保留母体的300-query输出。attempt04复用已成功的R47阶段并重跑准入；不单独启动或监视该阶段。原始结果证据、退出码、R45运行快照及resource telemetry由R47总任务统一归档；不会在本机Mac运行模型。
+CPU合成准入实际由天选 Linux 的 R47 `attempt04` 执行，命令与归档路径见上文。它复用已完成的前序阶段；attempt01–03 的启动/动态形状失败均保留在各自原始目录，attempt04 的准入结果为 `exit_code=0`。回执记录 CPU、CUDA 未初始化、2 个数值线程、合成输入 `128×128`，stage 用时 `10.0644 s`，峰值 RSS `1065.78 MiB`。R38-C3 Final100 EMA 的 SHA 与预登记值相符；checkpoint strict-load 后，CPU 小形状检查实例将 encoder 和 decoder 的 `eval_spatial_size` 置为 `None`，使其走动态正弦位置编码和动态 anchors。三个融合特征及检测 head 的 RGB/零残差输出完全相等；这两组 head 前向比较位于 `torch.no_grad()` 中。首个平方均值 backward 的融合 projection 梯度范数为 `6.97494`，IR patch 梯度为 `0`；第二个语义人工探针 backward 的 IR patch 梯度范数为 `0.363382`，共享 trunk 参数无梯度。bridge 共有 `907,239` 个额外参数，母体与 bridge 的 tensor SHA 均未变化。
+
+上述回执通过的是**合成128输入下的模块接口和 autograd smoke**，并非真实训练准入：没有真实样本/标签、真实数据变换或 `DEIMCriterion`，没有对检测 loss 执行 backward，没有 optimizer 状态或参数 update，因此不构成“第二步 IR patch 已获得真实检测梯度”的证据。也没有检查正式1024配置的真实梯度、吞吐或 CUDA 显存。继续做真实训练准入时，必须使用真实样本和正式1024管线，让 RPSB 输出经过训练态母体 encoder/decoder，并把输出交给配置中的 `DEIMCriterion(outputs, targets, epoch=...)`；连续完成至少两次 optimizer update。记录首步和第二步关键参数组梯度、有限性、参数变化、Adam 状态、loss、吞吐和峰值 allocated/reserved。零 projection 初始化会屏蔽首步到 IR patch 的梯度；应观察 projection 更新后第二步是否出现有效梯度，不应把首步强制设为非零。
 
 此前完成的本地静态检查：`python3 -m py_compile research/rpsb/model.py research/rpsb/preflight.py` 成功；`git diff --check` 成功。它们只检查Python语法和文本空白。
 
 本任务不读Test1000、不用真实图像或标签、不开始训练、不调用CUDA、不执行optimizer update；不评分，也不测真实1024显存。即使128×128合成CPU前后向全部通过，仍只证明当前母体接口下共享冻结trunk、patch梯度及零残差路径可运行。实际数据预处理、IR有效区分布、真实样本梯度、GPU吞吐/显存、完整提交资格与最终融合价值仍未由该准入回答。
+
+## 真实检测准入入口（已准备，尚未运行）
+
+为补齐真实训练证据，新增独立入口 [`research/rpsb_detect_admission.py`](../research/rpsb_detect_admission.py)。它不改生产模型或冻结配置，使用 R38-C3 Final100 EMA 与其固定 1024 有效配置，从配置绑定的 Train1400 RGB/IR 配对路径读取两张有标注训练图，套用配置中的 1024 验证预处理以避免随机增强干扰。桥接接在实际 `DEIM.forward` 的同一模块顺序 `backbone → encoder → decoder(targets)` 中；检测器保持 train 模式，真实 targets 传入 decoder 的 denoising 路径，配置内的 `DEIMCriterion` 对真实输出执行反传。
+
+该准入使用 C3 配置里的 AdamW 参数组。DINOv3 共享 trunk 按 RPSB 设计冻结；其余母体参数沿用原配置可训练状态。复制的 IR patch embedding 使用原配置中 DINOv3 patch embedding 对应的低学习率/weight-decay 规则，其余新增 bridge 参数使用原配置全局 AdamW 学习率与衰减。入口要求每个 trainable 参数恰好进入一个 optimizer group，并记录实际梯度、有限性、参数变化、Adam 状态和 RPSB关键子模块。首个真实检测 update 要求零初始化 projection 获得梯度，并允许 IR patch 梯度为零；projection 更新后，第二个真实检测 update 要求 IR patch 获得有限非零梯度。若 AMP 跳步或梯度不符，入口失败退出，不把 attempt 计作 optimizer update。
+
+仅在 R45 正式训练释放 GPU、GPU 利用率低于5%、已用显存不高于1GiB时运行。入口遇到仍在执行的 R45 large 训练进程或 GPU 资源不空闲会在初始化模型前失败。准备好的命令如下；运行前先检查 R45 已退出训练并确认正式评分没有待执行：
+
+```bash
+CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 NUMBA_NUM_THREADS=1 \
+  /home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python -B research/rpsb_detect_admission.py \
+  --root /home/luqie/projects/mmd \
+  --output /home/luqie/projects/mmd/runs/ops/rpsb-real1024-two-update-01
+```
+
+天选上的只读数据路径审计已完成，机器回执为 [rpsb_data_audit_20261207.json](evidence/rpsb_data_audit_20261207.json)：原配置中的 Windows 路径已按 `projects/mmd` 后缀映射到当前 Linux checkout；visible、infrared 和 COCO train annotation 均存在；annotation 是 1,400 张、12 类（ID 0–11），与 H600 manifest 的文件名交集为0；两张有标注样本的 RGB/IR 文件都可读。该配置的验证变换是直接 Resize 到1024、ConvertPILImage、Normalize，入口会去掉共同预处理里的 Normalize，再按真实模型契约分别归一化 RGB 和 IR。此项只读取配置、COCO JSON、split manifest 与两对文件元数据，没有构造 detector、调用 CUDA 或执行 loss。
+
+截至本报告，真实训练入口只完成代码准备、静态语法检查和只读数据路径审计，尚未调用 CUDA、构造真实训练计算图或 optimizer，也未执行更新。它仅读取 H600 文件名 manifest 做零重叠校验，不读取 H600 图像/标注，也不打开 Test1000 内容。因此真实检测 loss 两步、GPU峰值显存、吞吐以及8GiB适配仍为**资源待释放、未验证**；该入口不是正式长训授权或收益证据。
 
 代码SHA256（本地静态版本，systemd交付回执另核）：
 

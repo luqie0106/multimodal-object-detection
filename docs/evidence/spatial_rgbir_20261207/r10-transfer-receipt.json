@@ -1,0 +1,98 @@
+{
+  "started_at": "2026-12-07T12:22:13.103062+08:00",
+  "transport": "AutoDL directly to Tianxuan via scp; no Mac candidate/cache transit",
+  "files": [
+    {
+      "source": "runs/route2_r10/candidates/route2-r10-a0-whole768.json",
+      "destination": "/home/luqie/projects/mmd/runs/ops/spatial-edge-20261207/inputs/route2-r10-a0-whole768.json",
+      "bytes": 1425,
+      "sha256": "9549c13ae8faee468a6d7bae346f4029e33420e9f02738dbd5238514a32eb3cc"
+    },
+    {
+      "source": "runs/route2_r10/candidates/route2-r10-a0-whole768.json.gz",
+      "destination": "/home/luqie/projects/mmd/runs/ops/spatial-edge-20261207/inputs/route2-r10-a0-whole768.json.gz",
+      "bytes": 5137250,
+      "sha256": "e5bfcb9947070a3c2abc48b6e20eb51876223d95ff22b9eb5d93648de9893e8c"
+    },
+    {
+      "source": "runs/route2_r10/candidates/route2-r10-a1-tile768.json",
+      "destination": "/home/luqie/projects/mmd/runs/ops/spatial-edge-20261207/inputs/route2-r10-a1-tile768.json",
+      "bytes": 1572,
+      "sha256": "db23baba6262a0ee47fd560acb7a7980173d0d873a36ec7bb2a8a10c707e5d6c"
+    },
+    {
+      "source": "runs/route2_r10/candidates/route2-r10-a1-tile768.json.gz",
+      "destination": "/home/luqie/projects/mmd/runs/ops/spatial-edge-20261207/inputs/route2-r10-a1-tile768.json.gz",
+      "bytes": 6217989,
+      "sha256": "f2e43382792362b1d680fb9621f474acc113d1569fa8d06156464cdc2b2b6604"
+    },
+    {
+      "source": "runs/route2_r10/candidates/route2-r10-a1-tile768.raw.json.gz",
+      "destination": "/home/luqie/projects/mmd/runs/ops/spatial-edge-20261207/inputs/route2-r10-a1-tile768.raw.json.gz",
+      "bytes": 15316544,
+      "sha256": "399e1da09c1004da3d4e3db0287d86884ad3bf804b4536ceb18f121fa43e7c78"
+    },
+    {
+      "source": "runs/route2_f1/candidates/route2-dfine-l8_s0-last.json",
+      "destination": "/home/luqie/projects/mmd/runs/ops/spatial-edge-20261207/inputs/route2-dfine-l8_s0-last.json",
+      "bytes": 1266,
+      "sha256": "9405a9f30c5cc5cccb661c9b1647c6cb72910e54d3a0576512bd680b9f7afaa8"
+    },
+    {
+      "source": "runs/route2_f1/candidates/route2-dfine-l8_s0-last.json.gz",
+      "destination": "/home/luqie/projects/mmd/runs/ops/spatial-edge-20261207/inputs/route2-dfine-l8_s0-last.json.gz",
+      "bytes": 5219657,
+      "sha256": "0360a224c04a6d55a54ab9341da21ee2b9cc3476ca54d3e054ab58a3c4f926db"
+    },
+    {
+      "source": "runs/route2_r10/fix2/r10_fix.json",
+      "destination": "/home/luqie/projects/mmd/runs/ops/spatial-edge-20261207/inputs/historical-r10_fix.json",
+      "bytes": 13518,
+      "sha256": "57922a4a6d51ddc1c291346d2b0d7dae6fb2890ca5b31ae69cabf9131afe3885"
+    },
+    {
+      "source": "tools/teammate/r10_fix.py",
+      "destination": "/home/luqie/projects/mmd/runs/ops/spatial-edge-20261207/inputs/source/r10_fix.py",
+      "bytes": 11876,
+      "sha256": "96a70c68bf055e8e71caf9e3187dcdacc09e20f512b70d584624682d0f553db2"
+    },
+    {
+      "source": "tools/teammate/r10_score.py",
+      "destination": "/home/luqie/projects/mmd/runs/ops/spatial-edge-20261207/inputs/source/r10_score.py",
+      "bytes": 10088,
+      "sha256": "ec70f8802e5fd8bcd0229beddb9d6bb4e570e4491623dbd2a3de8ed6370cbd64"
+    },
+    {
+      "source": "tools/teammate/dfine_localization.py",
+      "destination": "/home/luqie/projects/mmd/runs/ops/spatial-edge-20261207/inputs/source/dfine_localization.py",
+      "bytes": 23217,
+      "sha256": "e5d9e4d2193cd816349cdfbc5ffd5037ec2af805c07860db50f623b428ff0b95"
+    },
+    {
+      "source": "tools/teammate/dfine_bootstrap.py",
+      "destination": "/home/luqie/projects/mmd/runs/ops/spatial-edge-20261207/inputs/source/dfine_bootstrap.py",
+      "bytes": 9870,
+      "sha256": "bd1ea3ae1b662d2c3c9cd127f511a9ace10d5cc6ac4d77a938825659c77eb581"
+    },
+    {
+      "source": "tools/teammate/area_ap.py",
+      "destination": "/home/luqie/projects/mmd/runs/ops/spatial-edge-20261207/inputs/source/area_ap.py",
+      "bytes": 5555,
+      "sha256": "07b23a3b559ef2ed3b76a49792c9f910ae831f8d57176d815bfb0c4dec647915"
+    },
+    {
+      "source": "tools/teammate/tile_geometry.py",
+      "destination": "/home/luqie/projects/mmd/runs/ops/spatial-edge-20261207/inputs/source/tile_geometry.py",
+      "bytes": 4222,
+      "sha256": "58a17fae9720558a15672edd04801d5130b17488b0643de947c031bbf81f5eaa"
+    },
+    {
+      "source": "tools/teammate/dfine_collect.py",
+      "destination": "/home/luqie/projects/mmd/runs/ops/spatial-edge-20261207/inputs/source/dfine_collect.py",
+      "bytes": 13569,
+      "sha256": "261bcdc276c21b38f2e2253fc7c992c3156b00d07575b9f20c172262a6631f3b"
+    }
+  ],
+  "exit_code": 0,
+  "ended_at": "2026-12-07T12:22:54.382188+08:00"
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "mmd-rpsb-training-data-audit-v1",
+  "created_utc": "2026-12-07T04:33:03.167720+00:00",
+  "host": "luqie-TX-linux",
+  "config_path": "/home/luqie/projects/mmd/runs/ops/r38-c3/train/effective_config.yml",
+  "config_sha256": "68892c5af15958de287252dfae6845eb48c1eb3f60e7e6d2e96edc3f92d1ed99",
+  "frozen_config_paths": {
+    "img_folder_raw": "C:\\Users\\96451\\projects\\mmd\\datasets\\Train2000\\visible",
+    "img_folder_resolved": "/home/luqie/projects/mmd/datasets/Train2000/visible",
+    "ir_folder_resolved": "/home/luqie/projects/mmd/datasets/Train2000/infrared",
+    "ann_file_raw": "C:\\Users\\96451\\projects\\mmd\\runs\\data\\mmd-r11-coco\\train.json",
+    "ann_file_resolved": "/home/luqie/projects/mmd/runs/data/mmd-r11-coco/train.json"
+  },
+  "train_images": 1400,
+  "categories": 12,
+  "category_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "annotations_sha256": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+  "h600_manifest_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+  "train_h600_filename_overlap": 0,
+  "first_two_annotated_rgb_ir_pairs": [
+    {
+      "name": "shuming_1344_00000167.png",
+      "rgb_exists": true,
+      "ir_exists": true,
+      "rgb_bytes": 2482097,
+      "ir_bytes": 2011981
+    },
+    {
+      "name": "003299.png",
+      "rgb_exists": true,
+      "ir_exists": true,
+      "rgb_bytes": 2816130,
+      "ir_bytes": 1458814
+    }
+  ],
+  "c3_receipt": {
+    "training_images": 1400,
+    "checkpoint_epoch": 100,
+    "ema_sha256": "cb8e887c7579c86ac440701591efd98abe182de867f286fae692eb06d43841be"
+  },
+  "validation_transforms": [
+    {
+      "type": "Resize",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "type": "ConvertPILImage",
+      "size": null
+    },
+    {
+      "type": "Normalize",
+      "size": null
+    }
+  ],
+  "interpretation": "Path rebasing and dataset/split identity verified; no detector/model/CUDA/loss/optimizer executed."
+}

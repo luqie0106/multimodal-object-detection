@@ -1,0 +1,31 @@
+{
+  "schema": "mmd-c4-import-preflight-v1",
+  "host": "luqie-TX-linux",
+  "source_root": "runs/ops/r43-production/source/DEIM/engine",
+  "method": "stdlib AST scan across pinned engine Python sources; importlib spec lookup only",
+  "external_import_roots_scanned": 37,
+  "missing_roots": {
+    "calflops": {
+      "source": "engine/misc/profiler_utils.py",
+      "use": "optional FLOPs reporter imported through engine.misc package init",
+      "handling": "in-memory function stub raises if called; detector inference does not invoke profiler"
+    },
+    "defusedxml": {
+      "source": "engine/data/dataset/voc_detection.py",
+      "use": "VOC XML dataset parser imported by broad dataset package init",
+      "handling": "in-memory parse stub raises if called; C4 inference does not instantiate VOC dataset"
+    },
+    "faster_coco_eval": {
+      "source": "engine/data/dataset/coco_dataset.py, coco_eval.py, coco_utils.py",
+      "use": "eager dataset/evaluator symbols; C4 inference does not instantiate evaluator or read annotations",
+      "handling": "existing pycocotools symbols aliased through research/rpsb/preflight.py; no install"
+    },
+    "timm": {
+      "source": "engine/backbone/timm_model.py",
+      "use": "import occurs inside TimmModel.__init__, not module load",
+      "handling": "no stub; frozen C4 config constructs HGNetv2-B5, not TimmModel"
+    }
+  },
+  "core_model_dependency_missing": false,
+  "torch_or_cuda_smoke": false
+}
