@@ -4,7 +4,7 @@ Date: 2026-12-07. Experiment identity: `spatial-edge-20261207` (descriptive ID; 
 
 ## Current delivery status
 
-R10 input transfer is complete: 17 existing files were copied directly from AutoDL to Tianxuan, never through Mac. The actual raw audit passed: 991800 rows, 551 tiled images and 49 fallback images, matching SHA and window metadata. The complete original B0/B1/B2 replay with 600 scene draws finished with exit0 at `runs/ops/spatial-edge-20261207/r10-replay-01/results/r10_fix.json`. The table below matches this actual replay. B3 core and synthetic checks are complete, but its end-to-end scoring runner and actual B3 results are **NOT COMPLETE** at final delivery. No independent B3 task is confirmed scheduled; the next session must finish the fixed-cluster adapter, then score using the existing inputs and completed controls. Do not rerun the old bootstrap. V35–V38 B3 production-pool scoring is NOT RUN.
+R10 input transfer is complete: 17 existing files were copied directly from AutoDL to Tianxuan, never through Mac. The actual raw audit passed: 991800 rows, 551 tiled images and 49 fallback images, matching SHA and window metadata. The complete original B0/B1/B2 replay with 600 scene draws finished with exit0 at `runs/ops/spatial-edge-20261207/r10-replay-01/results/r10_fix.json`. The table below matches this actual replay. B3 is now **COMPLETE on the single-model H600 replay** (exit0, 85 s; see "B3 actual result" below). V35–V38 B3 production-pool scoring is **NOT RUN** (see the limitation there). Do not rerun the old bootstrap.
 
 The asset-access section below records the earlier failed Windows lookup, before the user supplied the working AutoDL connection. Its missing-cache statements apply only to that earlier stage. Current inputs are on Tianxuan at `runs/ops/spatial-edge-20261207/inputs/`; transfer and audit receipts are retained there.
 
@@ -27,7 +27,55 @@ The committed raw identity is SHA-256 `399e1da09c1004da3d4e3db0287d86884ad3bf804
 
 R10 raw rows contain both pre-clip tile-pixel boxes and pre-clip original-pixel boxes. `r10_member_from_raw_row` preserves those coordinates and does not clip them implicitly. The legacy B0 adapter clipped original coordinates to image bounds before filtering zero-area rows; `clip_r10_original_box` exposes that same operation and the sides it clipped so a future runner can count it. That runner must compute visibility from the raw tile-pixel coordinates, record pre-clip overhangs, apply the frozen B0 NMS/top-300 path, freeze B0 WBF cluster membership and confidence, then call `fuse_frozen_cluster` without rematching.
 
-The current core consumes a frozen cluster; it is not a data loader or end-to-end WBF trace exporter. Actual R10 rows are now available and validated, but the fixed-cluster end-to-end adapter is unfinished, so **B3 was not scored** and no strong-pool gain is claimed. V35–V38 production delivery archives contain final competition packages; this task did not read those predictions.
+The core consumes a frozen cluster; the end-to-end adapter that traces B0 WBF membership lives in [run_r10_b3.py](../research/spatial_edge/run_r10_b3.py). V35–V38 production delivery archives contain final competition packages; this task did not read those predictions.
+
+## B3 actual result (single D-FINE-L, historical H600)
+
+Experiment `spatial-edge-20261207-r10-b3`. Scope: A0 whole-image 768 + R10 raw tiles, one checkpoint, H600 only. **Not a V35–V38 production result.** GT is read only by the scorer; it never takes part in candidate selection or coordinate fusion. Clusters are the B0 WBF clusters, traced rather than rematched.
+
+### Adapter gate (run before B3)
+
+`--b0-only`, attempt02, exit0, 44.2 s, peak RSS 810,416 KiB. Passed all of: traced WBF equals the real `postproc_eval.fuse()` on all 551 tiled images (275,922 clusters); raw geometry equals `asset-audit.json` (9 reversed or zero-area rows, 77,852 rows outside the image before clipping); A0 / B0raw / B2 mAP equal the completed replay with delta 0.0 pp. attempt01 failed (exit1, kept at `b3-01-b0check-attempt01-failed-visibility-rounding`): on 94 of 991,791 rows the collector decided edge contact on unrounded values and stored 2-decimal coordinates, so a stored 2.00 or 766.00 can be a rounded 1.996 / 766.004. Rows whose stored internal-touch flag is 1 are treated as touching on that rounded boundary (`visibility_rounding_resolved`); flag-0 rows keep the strict `<2 px` rule. After this, reconstructed visibility agrees with the stored flag on every NMS survivor. Image-border contact stays visible.
+
+### Scores (mAP and AP in %, scene bootstrap 600 draws, seed 20261206)
+
+| Arm | mAP50–95 | AP50 | AP75 | AP90 | AP95 |
+|---|---:|---:|---:|---:|---:|
+| A0 whole image | 50.0677 | 74.9386 | 51.1836 | 21.1631 | 8.7070 |
+| B0raw | 48.4201 | 73.3640 | 49.8291 | 18.7352 | 5.4362 |
+| B2 | 50.2694 | 75.4427 | 51.3945 | 20.1162 | 7.9695 |
+| B3dropOnly (B3 deletion set, B0 coordinates) | 49.9185 | 75.3751 | 51.4061 | 19.4451 | 5.5552 |
+| **B3** | **50.3782** | 75.3517 | 51.3376 | 20.4049 | 8.6352 |
+
+| Paired difference (pp) | mAP50–95 | AP75 | AP90 | AP95 |
+|---|---|---|---|---|
+| B3 − B0raw | +1.958 [+0.971, +3.672] | +1.509 [+0.371, +2.868] | +1.670 [−0.706, +6.328] | +3.199 [+0.832, +8.247] |
+| B3 − A0 | +0.311 [−1.459, +1.288] | +0.154 [−1.579, +1.874] | −0.758 [−2.283, +0.872] | −0.072 [−2.420, +1.534] |
+| B3 − B2 | +0.109 [−1.054, +0.664] | −0.057 [−1.287, +0.614] | +0.289 [−0.790, +1.004] | +0.666 [−0.744, +1.309] |
+| B3dropOnly − B0raw | +1.498 [+0.515, +2.852] | +1.577 [+0.409, +2.983] | +0.710 [+0.145, +2.345] | +0.119 [+0.001, +2.119] |
+| B3 − B3dropOnly | +0.460 [+0.024, +1.183] | −0.068 [−0.280, +0.103] | +0.960 [−1.276, +5.419] | +3.080 [+0.724, +7.698] |
+
+### Candidate deletion and coordinate change
+
+- 47,581 of 275,922 clusters (17.2%) have an edge no tile member sees and no whole-image anchor, so B3 drops them. Their B0 confidence is low (mean 0.056, median 0.037, p95 0.159), but 11,474 of them sat in the B0 final top100. Every image is saturated at 100 boxes in every arm (60,000 boxes each), so deletion frees slots for lower-ranked clusters rather than shrinking the output. All 551 tiled images lost at least one cluster. Missing edges: left 12,823, top 18,276, right 12,235, bottom 12,754.
+- Because deletion occurred, `B3dropOnly` was added as required. Of the +1.958 pp B0→B3 gain, +1.498 pp (about 76%) is already obtained by deletion alone and +0.460 pp (about 24%, lower CI bound +0.024) by coordinates.
+- Coordinates changed on 2,761 clusters (left 648, top 879, right 538, bottom 827). Almost all came from the whole-image anchor (647/878/535/825), so B3 mostly replaces a cut tile edge by the A0 edge. Mean edge shift 14.6–25.1 px (median 6.3–12.1); mean B0-vs-B3 box IoU on changed clusters 0.947.
+- Top-100 greedy matches vs B0raw: IoU.90 B3 +47/−8 (990→1029), B2 +47/−12, A0 972; IoU.95 B3 +44/−2 (314→356), B2 350, A0 335. dropOnly adds almost none (IoU.90 +1/−0, IoU.95 +0/−0), so the high-IoU hits come from the coordinate change.
+- GT cohorts (4,028 GT): GT crossing an interior window edge (1,789) IoU.95 matches B0 238 → B3 280 (A0 265); non-crossing GT (2,239) B0 76 → B3 76 (A0 70). Area and aspect cohorts are in the JSON.
+- By area (standard COCO groups): small AP A0 24.63 → B3 28.04; large AP A0 67.17, B0raw 61.77, B3 64.63. Tiles help small objects; whole image is still better on large ones.
+- Per class, the B0→B3 gain is concentrated in tricycle: 51.83 → 66.00 (+14.17, about 1.18 pp of the 1.96 pp mean) while A0 has 71.42. Excluding tricycle, B3 − B0raw is about +0.8 pp. Against A0, B3 is lower on seat (−2.6), tricycle (−5.4), boat (−1.0) and sign (−1.0), higher on person (+2.5).
+
+### Interpretation
+
+B3 clearly beats B0 and the CI excludes zero, and it recovers the AP95 that tile cutting destroyed (8.64 vs A0 8.71). It does **not** separate from A0 (+0.31 pp, CI crosses zero, AP90 −0.76 pp) or from the cheaper B2 deletion control (+0.11 pp, CI crosses zero). Most of the mAP gain comes from deleting clusters, which B2 already does without per-edge logic, and a single rare class carries about 60% of it. Per-edge fusion contributes a real but small, high-IoU localization gain (AP95 +3.08 pp, +44 IoU.95 matches against 2 lost). **This does not show that the slicing route is effective**; it shows that the cut-edge damage in B0 is repairable. Single checkpoint, one holdout, exploratory.
+
+### V35–V38 limitation
+
+Not run, for two reasons. (1) The task only calls for the strong-pool marginal check if the result supports the per-edge mechanism; B3 does not separate from A0 or B2, so the condition is not met. (2) The R10 raw rows are tile detections from one D-FINE-L checkpoint, and the fixed-cluster adapter needs tiled raw rows with tile ids. I did not find such rows for V35–V38 pool members, but I only inspected the R47 preflight JSON (it does not carry the R10 holdout SHA) and did not search every asset, so "absent" is not established. Producing them would need new tiled GPU inference, which is outside this task. No V35–V38 gain is claimed.
+
+### Reproduction
+
+Units: `mmd-spatial-edge-r10-b3-b0check-20261207` (exit1, kept), `...-attempt02` (exit0), `mmd-spatial-edge-r10-b3-full-20261207` (exit0, 85.18 s, peak RSS 817,296 KiB, CPU5, nice 19, one thread, MemoryMax 3G, no GPU). Launcher [launch_r10_b3.sh](../research/spatial_edge/launch_r10_b3.sh) with `b0check` or `full`; outputs under `runs/ops/spatial-edge-20261207/b3-01-{b0check,full}/` on Tianxuan. Hashes: runner `359b3c89d9eebda092c3a0c25a76e5698f07383d850152cad47460ad94efad80`, launcher `ad0e50167eb8707eaa13183ee3dd5271fc7896da71fb9bb2fc1cda3f10b8e4c8`, `fusion.py` `7b81b1417b2cc41d2160456953ec6ec339d7882b95de76ffcb41e5fc85a0288e`, raw `399e1da0…ee7c78`, A0 cache `e5bfcb99…e93e8c`, completed replay `r10_fix.json` `57922a4a…b3885`, result `b3_results.json` `ba0d430f0e9b77456d5e9d8ae5b31d2223ed7cdaecbec8db9a21303a82535514`. R45 was not signalled; its step moved 5949 → 5951 during the run. Evidence: [r10-b3-full-results.json](evidence/spatial_rgbir_20261207/r10-b3-full-results.json), [r10-b3-b0-adapter-check.json](evidence/spatial_rgbir_20261207/r10-b3-b0-adapter-check.json).
 
 ## Asset access and storage evidence
 
@@ -50,5 +98,5 @@ python3 -m unittest discover -s research/spatial_edge -p 'test_*.py' -v
 | Direction | Baseline | New result | Strong-pool net gain | Cost | Evidence | Next step |
 |---|---|---|---|---|---|---|
 | R10 B0/B1/B2 review | Historical A0+A1 H600 mAP 48.4201 / 48.9814 / 50.2694 | Actual complete 600-draw CPU replay exit0; B2 mAP CI crosses zero and AP90 remains −1.0470 pp | Not applicable; this is a single-model legacy pool | Historical GPU inference plus CPU scoring; current task performed complete CPU replay | Historical H600, one D-FINE-L checkpoint | Keep as mechanism context; do not call a production result |
-| B3 edge-visible fusion | Historical B0, mAP 48.4201 | Core and synthetic contracts complete; raw experiment NOT RUN | NOT RUN | 0 GPU; <0.1 s synthetic CPU on TX | Engineering contract only | Raw cache is available; finish the B0 fixed-cluster trace adapter and actual B3 scorer |
-| V35–V38 strong pools | Frozen no-Full H600 proxy pools | NOT RUN | NOT RUN | 0 | Outer fixed-cluster B3 scoring is not implemented | Do not infer a V35–V38 gain from legacy R10 |
+| B3 edge-visible fusion | Historical B0, mAP 48.4201 | 50.3782 (+1.958 vs B0, CI [+0.971, +3.672]); vs A0 +0.311 and vs B2 +0.109, both CIs cross zero; deletion alone gives +1.498, coordinates +0.460 | Not applicable; single-model H600 | 0 GPU; 85 s CPU on TX | Complete, exit0, adapter parity gate passed | Do not claim the slicing route works; mechanism is repairable cut-edge damage, mostly deletion |
+| V35–V38 strong pools | Frozen no-Full H600 proxy pools | NOT RUN | NOT RUN | 0 | Trigger not met (B3 does not beat A0/B2); tiled raw rows for pool members not found, search not exhaustive | Do not infer a V35–V38 gain from legacy R10 |
