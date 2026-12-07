@@ -1,0 +1,38 @@
+{
+  "utc": "2026-12-07T10:18:59.267715+00:00",
+  "authorization": "User updated tx scheduling policy: remove binding/quota, relax memory online; preserve numeric protocol and priority",
+  "memory_kib": {
+    "MemAvailable": 6293948,
+    "SwapFree": 10930972
+  },
+  "pid": 84225,
+  "affinity_before": [
+    2
+  ],
+  "before": "MemoryCurrent=5172858880\nCPUQuotaPerSecUSec=1s\nMemoryHigh=5368709120\nMemoryMax=6442450944\n",
+  "affinity_after": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "threads_unbound": [
+    84225,
+    84228
+  ],
+  "nice": 19,
+  "after": "MemoryCurrent=5172858880\nCPUQuotaPerSecUSec=infinity\nMemoryHigh=8589934592\nMemoryMax=9663676416\n",
+  "numeric_threads_note": "Existing initialized one-thread numerical environment retained; no unsafe runtime injection or restart; future launchers let Linux schedule without binding/quota."
+}

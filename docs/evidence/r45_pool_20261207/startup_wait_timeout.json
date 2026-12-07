@@ -1,0 +1,55 @@
+{
+  "captured_utc": "2026-12-07T10:03:15.042063+00:00",
+  "unit": "mmd-r45-strong-pool-20261207-attempt-01.service",
+  "wait_invoked": true,
+  "wait_timed_out": true,
+  "before": {
+    "returncode": 0,
+    "stdout": "ActiveState=active\nSubState=running\nResult=success\nExecMainStartTimestamp=Mon 2026-12-07 17:58:29 CST\nExecMainExitTimestamp=\nExecMainCode=0\nExecMainStatus=0\nStandardOutput=journal\nStandardError=inherit\n",
+    "stderr": "",
+    "properties": {
+      "ActiveState": "active",
+      "SubState": "running",
+      "Result": "success",
+      "ExecMainStartTimestamp": "Mon 2026-12-07 17:58:29 CST",
+      "ExecMainExitTimestamp": "",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "StandardOutput": "journal",
+      "StandardError": "inherit"
+    }
+  },
+  "start_wait": {
+    "returncode": 124,
+    "stdout": "",
+    "stderr": "",
+    "command": "timeout --signal=TERM --kill-after=5s 180s systemctl --user start --wait mmd-r45-strong-pool-20261207-attempt-01.service"
+  },
+  "after": {
+    "returncode": 0,
+    "stdout": "ActiveState=active\nSubState=running\nResult=success\nExecMainStartTimestamp=Mon 2026-12-07 17:58:29 CST\nExecMainExitTimestamp=\nExecMainCode=0\nExecMainStatus=0\nStandardOutput=journal\nStandardError=inherit\n",
+    "stderr": "",
+    "properties": {
+      "ActiveState": "active",
+      "SubState": "running",
+      "Result": "success",
+      "ExecMainStartTimestamp": "Mon 2026-12-07 17:58:29 CST",
+      "ExecMainExitTimestamp": "",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "StandardOutput": "journal",
+      "StandardError": "inherit"
+    }
+  },
+  "journal_tail_stderr_evidence": {
+    "returncode": 0,
+    "text": "2026-12-07T17:58:29+08:00 luqie-TX-linux systemd[2156]: Starting mmd-r45-strong-pool-20261207-attempt-01.service - [systemd-run] /bin/bash /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/src/launch.sh /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01 2...\n2026-12-07T17:58:29+08:00 luqie-TX-linux systemd[2156]: Started mmd-r45-strong-pool-20261207-attempt-01.service - [systemd-run] /bin/bash /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/src/launch.sh /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01 2.\n",
+    "stderr": ""
+  },
+  "unit_definition": {
+    "returncode": 0,
+    "text": "# /run/user/1000/systemd/transient/mmd-r45-strong-pool-20261207-attempt-01.service\n# This is a transient unit file, created programmatically via the systemd API. Do not edit.\n[Unit]\nDescription=[systemd-run] /bin/bash /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/src/launch.sh /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01 2\n\n[Service]\nType=exec\nRestart=no\nKillMode=control-group\nNice=19\nIOSchedulingClass=idle\nMemoryHigh=4294967296\nMemoryMax=5368709120\nCPUQuota=100.00%\nExecStart=\nExecStart=\"/bin/bash\" \"/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/src/launch.sh\" \"/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01\" \"2\"\n",
+    "stderr": ""
+  },
+  "interpretation": "The 180-second wait client timed out while the already-active service continued with the same start timestamp. This was not an experiment failure or restart; the workload later completed exit0."
+}

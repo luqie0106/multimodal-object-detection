@@ -1,0 +1,98 @@
+{
+  "captured_utc": "2026-12-07T10:17:42.883207+00:00",
+  "unit": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "MainPID": "84223",
+    "Result": "success",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-r45-strong-pool-20261207-attempt-01.service",
+    "MemoryHigh": "5368709120",
+    "MemoryMax": "6442450944"
+  },
+  "process_tree": [
+    {
+      "pid": 84223,
+      "ppid": 2156,
+      "psr": 0,
+      "nice": 19,
+      "pcpu": 0,
+      "pmem": 0,
+      "rss_kib": 3736,
+      "command": "/bin/bash /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/src/launch.sh /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01 2"
+    },
+    {
+      "pid": 84225,
+      "ppid": 84223,
+      "psr": 2,
+      "nice": 19,
+      "pcpu": 99.6,
+      "pmem": 33,
+      "rss_kib": 4995240,
+      "command": "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python -B -u /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/src/run.py --root /home/luqie/projects/mmd --output /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/results"
+    }
+  ],
+  "runner": {
+    "affinity": [
+      2
+    ],
+    "status": {
+      "Name": "python",
+      "State": "R (running)",
+      "VmHWM": "5353884 kB",
+      "VmRSS": "4995240 kB",
+      "Threads": "2",
+      "Cpus_allowed_list": "2"
+    },
+    "io": "rchar: 2232216919\nwchar: 43164471\nsyscr: 150848\nsyscw: 13526\nread_bytes: 14121230336\nwrite_bytes: 44933120\ncancelled_write_bytes: 0\n",
+    "ps": {
+      "pid": 84225,
+      "ppid": 84223,
+      "psr": 2,
+      "nice": 19,
+      "pcpu": 99.6,
+      "pmem": 33,
+      "rss_kib": 4995240,
+      "command": "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python -B -u /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/src/run.py --root /home/luqie/projects/mmd --output /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/results"
+    }
+  },
+  "cgroup": {
+    "memory.current": "5012692992",
+    "memory.peak": "5370322944",
+    "memory.high": "5368709120",
+    "memory.max": "6442450944",
+    "memory.events": "low 0\nhigh 17928\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "cpu.stat": "usage_usec 1149442269\nuser_usec 1105253217\nsystem_usec 44189051\nnice_usec 1105401000\ncore_sched.force_idle_usec 0\nnr_periods 11533\nnr_throttled 164\nthrottled_usec 26392\nnr_bursts 0\nburst_usec 0",
+    "io.stat": "[Errno 2] No such file or directory: /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-r45-strong-pool-20261207-attempt-01.service/io.stat"
+  },
+  "pressure": {
+    "cpu": [
+      "some avg10=0.00 avg60=0.07 avg300=0.08 total=64955750",
+      "full avg10=0.00 avg60=0.00 avg300=0.00 total=0"
+    ],
+    "memory": [
+      "some avg10=0.01 avg60=1.00 avg300=1.91 total=37778120",
+      "full avg10=0.01 avg60=1.00 avg300=1.90 total=37690341"
+    ],
+    "io": [
+      "some avg10=0.00 avg60=0.20 avg300=0.27 total=439285853",
+      "full avg10=0.00 avg60=0.20 avg300=0.27 total=433606904"
+    ]
+  },
+  "memory": {
+    "MemTotal_kB": 15102824,
+    "MemFree_kB": 2684356,
+    "MemAvailable_kB": 7438588,
+    "SwapTotal_kB": 11745272,
+    "SwapFree_kB": 10766836
+  },
+  "adjustment_receipt": {
+    "utc": "2026-12-07T10:15:37.206047+00:00",
+    "memory_kib": {
+      "MemAvailable": 7672820,
+      "SwapFree": 9338228
+    },
+    "reason": "Observed cgroup memory.high reclaim pressure; no OOM; raise only our own service limits",
+    "before": "MemoryCurrent=4294782976\nMemoryPeak=4297023488\nMemoryHigh=4294967296\nMemoryMax=5368709120\n",
+    "after": "MemoryCurrent=4294782976\nMemoryPeak=4297023488\nMemoryHigh=5368709120\nMemoryMax=6442450944\n"
+  }
+}

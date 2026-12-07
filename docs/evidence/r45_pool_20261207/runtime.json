@@ -1,0 +1,1330 @@
+{
+  "schema": "mmd-r45-strong-pool-runtime-v1",
+  "initial_midflight": {
+    "captured_utc": "2026-12-07T10:04:00.075162+00:00",
+    "unit": {
+      "ActiveState": "active",
+      "SubState": "running",
+      "MainPID": "84223",
+      "Result": "success",
+      "ExecMainStartTimestamp": "Mon 2026-12-07 17:58:29 CST",
+      "ExecMainExitTimestamp": "",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "ExecStart": "{ path=/bin/bash ; argv[]=/bin/bash /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/src/launch.sh /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01 2 ; ignore_errors=no ; start_time=[Mon 2026-12-07 17:58:29 CST] ; stop_time=[n/a] ; pid=84223 ; code=(null) ; status=0/0 }",
+      "WorkingDirectory": "!/home/luqie",
+      "StandardOutput": "journal",
+      "StandardError": "inherit"
+    },
+    "main_process": "  84223    2156   0  19  0.0  0.0  4008 /bin/bash /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/src/launch.sh /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01 2\n",
+    "process_status": {
+      "Name": "bash",
+      "State": "S (sleeping)",
+      "VmHWM": "4008 kB",
+      "VmRSS": "4008 kB",
+      "Threads": "1",
+      "Cpus_allowed_list": "0-15"
+    },
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "memory": {
+      "MemTotal_kB": 15102824,
+      "MemFree_kB": 203908,
+      "MemAvailable_kB": 4993188,
+      "SwapTotal_kB": 11745272,
+      "SwapFree_kB": 10959472
+    },
+    "pressure": {
+      "cpu": [
+        "some avg10=0.00 avg60=0.00 avg300=0.00 total=62338409",
+        "full avg10=0.00 avg60=0.00 avg300=0.00 total=0"
+      ],
+      "memory": [
+        "some avg10=0.00 avg60=0.00 avg300=0.00 total=18638718",
+        "full avg10=0.00 avg60=0.00 avg300=0.00 total=18599808"
+      ],
+      "io": [
+        "some avg10=0.00 avg60=0.00 avg300=0.00 total=435897195",
+        "full avg10=0.00 avg60=0.00 avg300=0.00 total=430220214"
+      ]
+    },
+    "run_files": [
+      {
+        "path": "/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/CLAIM.txt",
+        "relative": "CLAIM.txt",
+        "bytes": 171
+      },
+      {
+        "path": "/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/logs/stdout.log",
+        "relative": "attempt-01/logs/stdout.log",
+        "bytes": 45
+      },
+      {
+        "path": "/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/results/run.json",
+        "relative": "attempt-01/results/run.json",
+        "bytes": 2206
+      },
+      {
+        "path": "/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/results/candidates.json",
+        "relative": "attempt-01/results/candidates.json",
+        "bytes": 884
+      },
+      {
+        "path": "/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/results/V35/R45Final/result.json",
+        "relative": "attempt-01/results/V35/R45Final/result.json",
+        "bytes": 50260
+      },
+      {
+        "path": "/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/results/V35/R45Final/exit_code.json",
+        "relative": "attempt-01/results/V35/R45Final/exit_code.json",
+        "bytes": 147
+      },
+      {
+        "path": "/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/results/V35/baseline/result.json",
+        "relative": "attempt-01/results/V35/baseline/result.json",
+        "bytes": 19543
+      },
+      {
+        "path": "/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/results/V35/baseline/exit_code.json",
+        "relative": "attempt-01/results/V35/baseline/exit_code.json",
+        "bytes": 146
+      }
+    ],
+    "journal": "2026-12-07T17:58:29+08:00 luqie-TX-linux systemd[2156]: Starting mmd-r45-strong-pool-20261207-attempt-01.service - [systemd-run] /bin/bash /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/src/launch.sh /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01 2...\n2026-12-07T17:58:29+08:00 luqie-TX-linux systemd[2156]: Started mmd-r45-strong-pool-20261207-attempt-01.service - [systemd-run] /bin/bash /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/src/launch.sh /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01 2.\n"
+  },
+  "actual_runner_sample": {
+    "captured_utc": "2026-12-07T10:14:33.976191+00:00",
+    "unit": {
+      "ActiveState": "active",
+      "SubState": "running",
+      "MainPID": "84223",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-r45-strong-pool-20261207-attempt-01.service"
+    },
+    "process_tree": [
+      {
+        "pid": 84223,
+        "ppid": 2156,
+        "psr": 0,
+        "nice": 19,
+        "pcpu": 0,
+        "pmem": 0,
+        "rss_kib": 3732,
+        "command": "/bin/bash /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/src/launch.sh /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01 2"
+      },
+      {
+        "pid": 84225,
+        "ppid": 84223,
+        "psr": 2,
+        "nice": 19,
+        "pcpu": 99.6,
+        "pmem": 28.3,
+        "rss_kib": 4279444,
+        "command": "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python -B -u /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/src/run.py --root /home/luqie/projects/mmd --output /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/results"
+      }
+    ],
+    "runner_pid": 84225,
+    "runner_affinity": [
+      2
+    ],
+    "runner_status": {
+      "Name": "python",
+      "State": "R (running)",
+      "VmHWM": "4311460 kB",
+      "VmRSS": "4279448 kB",
+      "Threads": "2",
+      "Cpus_allowed_list": "2"
+    },
+    "runner_io": "rchar: 2157452890\nwchar: 36410470\nsyscr: 142025\nsyscw: 11331\nread_bytes: 10853752832\nwrite_bytes: 37920768\ncancelled_write_bytes: 0\n",
+    "pidstat_1sample": {
+      "rc": 0,
+      "stdout": "Linux 7.0.0-44-generic (luqie-TX-linux) \t12/07/26 \t_x86_64_\t(16 CPU)\n\n18:14:32      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command\n18:14:33     1000     84225  101.00    0.00    0.00    0.00  101.00     2  python\n\n18:14:32      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command\n18:14:33     1000     84225      0.00      3.00 6413516 4279324  28.33  python\n\n18:14:32      UID       PID   kB_rd/s   kB_wr/s kB_ccwr/s iodelay  Command\n18:14:33     1000     84225     12.00      0.00      0.00       0  python\n\nAverage:      UID       PID    %usr %system  %guest   %wait    %CPU   CPU  Command\nAverage:     1000     84225  101.00    0.00    0.00    0.00  101.00     -  python\n\nAverage:      UID       PID  minflt/s  majflt/s     VSZ     RSS   %MEM  Command\nAverage:     1000     84225      0.00      3.00 6413516 4279324  28.33  python\n\nAverage:      UID       PID   kB_rd/s   kB_wr/s kB_ccwr/s iodelay  Command\nAverage:     1000     84225     12.00      0.00      0.00       0  python\n",
+      "stderr": ""
+    },
+    "cgroup": {
+      "memory.peak": "4297023488",
+      "memory.events": "low 0\nhigh 15667\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "cpu.stat": "usage_usec 960979639\nuser_usec 923776299\nsystem_usec 37203340\nnice_usec 923891000\ncore_sched.force_idle_usec 0\nnr_periods 9643\nnr_throttled 151\nthrottled_usec 24246\nnr_bursts 0\nburst_usec 0",
+      "io.stat": "[Errno 2] No such file or directory: '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-r45-strong-pool-20261207-attempt-01.service/io.stat'"
+    },
+    "pressure": {
+      "cpu": [
+        "some avg10=0.31 avg60=0.17 avg300=0.09 total=64412829",
+        "full avg10=0.00 avg60=0.00 avg300=0.00 total=0"
+      ],
+      "memory": [
+        "some avg10=6.44 avg60=3.78 avg300=2.42 total=34515397",
+        "full avg10=6.44 avg60=3.78 avg300=2.41 total=34437023"
+      ],
+      "io": [
+        "some avg10=0.08 avg60=0.20 avg300=0.38 total=438905099",
+        "full avg10=0.08 avg60=0.20 avg300=0.38 total=433226286"
+      ]
+    }
+  },
+  "resource_after_adjustment": {
+    "captured_utc": "2026-12-07T10:17:42.883207+00:00",
+    "unit": {
+      "ActiveState": "active",
+      "SubState": "running",
+      "MainPID": "84223",
+      "Result": "success",
+      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-r45-strong-pool-20261207-attempt-01.service",
+      "MemoryHigh": "5368709120",
+      "MemoryMax": "6442450944"
+    },
+    "process_tree": [
+      {
+        "pid": 84223,
+        "ppid": 2156,
+        "psr": 0,
+        "nice": 19,
+        "pcpu": 0,
+        "pmem": 0,
+        "rss_kib": 3736,
+        "command": "/bin/bash /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/src/launch.sh /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01 2"
+      },
+      {
+        "pid": 84225,
+        "ppid": 84223,
+        "psr": 2,
+        "nice": 19,
+        "pcpu": 99.6,
+        "pmem": 33,
+        "rss_kib": 4995240,
+        "command": "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python -B -u /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/src/run.py --root /home/luqie/projects/mmd --output /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/results"
+      }
+    ],
+    "runner": {
+      "affinity": [
+        2
+      ],
+      "status": {
+        "Name": "python",
+        "State": "R (running)",
+        "VmHWM": "5353884 kB",
+        "VmRSS": "4995240 kB",
+        "Threads": "2",
+        "Cpus_allowed_list": "2"
+      },
+      "io": "rchar: 2232216919\nwchar: 43164471\nsyscr: 150848\nsyscw: 13526\nread_bytes: 14121230336\nwrite_bytes: 44933120\ncancelled_write_bytes: 0\n",
+      "ps": {
+        "pid": 84225,
+        "ppid": 84223,
+        "psr": 2,
+        "nice": 19,
+        "pcpu": 99.6,
+        "pmem": 33,
+        "rss_kib": 4995240,
+        "command": "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python -B -u /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/src/run.py --root /home/luqie/projects/mmd --output /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/results"
+      }
+    },
+    "cgroup": {
+      "memory.current": "5012692992",
+      "memory.peak": "5370322944",
+      "memory.high": "5368709120",
+      "memory.max": "6442450944",
+      "memory.events": "low 0\nhigh 17928\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "cpu.stat": "usage_usec 1149442269\nuser_usec 1105253217\nsystem_usec 44189051\nnice_usec 1105401000\ncore_sched.force_idle_usec 0\nnr_periods 11533\nnr_throttled 164\nthrottled_usec 26392\nnr_bursts 0\nburst_usec 0",
+      "io.stat": "[Errno 2] No such file or directory: '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-r45-strong-pool-20261207-attempt-01.service/io.stat'"
+    },
+    "pressure": {
+      "cpu": [
+        "some avg10=0.00 avg60=0.07 avg300=0.08 total=64955750",
+        "full avg10=0.00 avg60=0.00 avg300=0.00 total=0"
+      ],
+      "memory": [
+        "some avg10=0.01 avg60=1.00 avg300=1.91 total=37778120",
+        "full avg10=0.01 avg60=1.00 avg300=1.90 total=37690341"
+      ],
+      "io": [
+        "some avg10=0.00 avg60=0.20 avg300=0.27 total=439285853",
+        "full avg10=0.00 avg60=0.20 avg300=0.27 total=433606904"
+      ]
+    },
+    "memory": {
+      "MemTotal_kB": 15102824,
+      "MemFree_kB": 2684356,
+      "MemAvailable_kB": 7438588,
+      "SwapTotal_kB": 11745272,
+      "SwapFree_kB": 10766836
+    },
+    "adjustment_receipt": {
+      "utc": "2026-12-07T10:15:37.206047+00:00",
+      "memory_kib": {
+        "MemAvailable": 7672820,
+        "SwapFree": 9338228
+      },
+      "reason": "Observed cgroup memory.high reclaim pressure; no OOM; raise only our own service limits",
+      "before": "MemoryCurrent=4294782976\nMemoryPeak=4297023488\nMemoryHigh=4294967296\nMemoryMax=5368709120\n",
+      "after": "MemoryCurrent=4294782976\nMemoryPeak=4297023488\nMemoryHigh=5368709120\nMemoryMax=6442450944\n"
+    }
+  },
+  "resource_policy_update_path": "/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/resource_policy_update.json",
+  "process_wait": {
+    "captured_utc": "2026-12-07T10:25:54.277143+00:00",
+    "unit": "mmd-r45-strong-pool-20261207-attempt-01.service",
+    "before": {
+      "returncode": 0,
+      "stdout": "ActiveState=active\nSubState=running\nMainPID=84223\nResult=success\nExecMainStartTimestamp=Mon 2026-12-07 17:58:29 CST\nExecMainExitTimestamp=\nExecMainCode=0\nExecMainStatus=0\n",
+      "stderr": "",
+      "fields": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "MainPID": "84223",
+        "Result": "success",
+        "ExecMainStartTimestamp": "Mon 2026-12-07 17:58:29 CST",
+        "ExecMainExitTimestamp": "",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0"
+      }
+    },
+    "wait": {
+      "method": "Linux pidfd syscall + select.select",
+      "timeout_seconds": 1800,
+      "pid": 84223,
+      "architecture": "x86_64",
+      "event": "process_exit",
+      "elapsed_seconds": 1211.57
+    },
+    "after": {
+      "returncode": 0,
+      "stdout": "ActiveState=inactive\nSubState=dead\nMainPID=0\nResult=success\nExecMainStartTimestamp=\nExecMainExitTimestamp=\nExecMainCode=0\nExecMainStatus=0\n",
+      "stderr": "",
+      "fields": {
+        "ActiveState": "inactive",
+        "SubState": "dead",
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStartTimestamp": "",
+        "ExecMainExitTimestamp": "",
+        "ExecMainCode": "0",
+        "ExecMainStatus": "0"
+      }
+    },
+    "remaining_main_process": {},
+    "journal_tail": "2026-12-07T17:58:29+08:00 luqie-TX-linux systemd[2156]: Starting mmd-r45-strong-pool-20261207-attempt-01.service - [systemd-run] /bin/bash /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/src/launch.sh /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01 2...\n2026-12-07T17:58:29+08:00 luqie-TX-linux systemd[2156]: Started mmd-r45-strong-pool-20261207-attempt-01.service - [systemd-run] /bin/bash /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/src/launch.sh /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01 2.\n2026-12-07T18:25:54+08:00 luqie-TX-linux systemd[2156]: mmd-r45-strong-pool-20261207-attempt-01.service: Consumed 27min 20.600s CPU time over 27min 24.757s wall clock time, 5.6G memory peak, 1.6G memory swap peak.\n",
+    "journal_stderr": ""
+  },
+  "final": {
+    "captured_utc": "2026-12-07T10:29:49.727363+00:00",
+    "host": "luqie-TX-linux",
+    "unit": "mmd-r45-strong-pool-20261207-attempt-01.service",
+    "unit_final": {
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestamp": "",
+      "ExecMainExitTimestamp": "",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0"
+    },
+    "result_groups": [
+      {
+        "version": "V35",
+        "arm": "R45Best",
+        "exit_receipt": {
+          "exit_code": 0,
+          "result_sha256": "070657934057b2aebeb07406a228c10e0c9b38418acbd75a15cacddee467571e",
+          "finished_unix": 1796637927.9724128
+        },
+        "exit_receipt_sha256": "bbc6db45702f3a2a0d0522a7a54ebf234a08c7f27162ad4bfe9cbcb053527ed7",
+        "result_exists": true,
+        "result_sha256": "070657934057b2aebeb07406a228c10e0c9b38418acbd75a15cacddee467571e",
+        "metrics": {
+          "mAP50": 0.8519101160660197,
+          "mAP50-95": 0.6008377268880548,
+          "AP75": 0.6521183001550118,
+          "AP90": 0.28288682876537713,
+          "AP95": 0.09525575226208528,
+          "by_iou": {
+            "0.50": 0.8519101160660197,
+            "0.55": 0.8462127113140281,
+            "0.60": 0.8162038956086468,
+            "0.65": 0.7856917923425544,
+            "0.70": 0.733851978156277,
+            "0.75": 0.6521183001550118,
+            "0.80": 0.5383857750791352,
+            "0.85": 0.405860119131413,
+            "0.90": 0.28288682876537713,
+            "0.95": 0.09525575226208528
+          }
+        },
+        "asset_hashes": {
+          "prediction_sha256": "a5ad2411f21c2468f71dd41f8db0094b47451f3a458c9be96cee6881e27bfe63",
+          "candidate_sha256": "47fb54e05e2ac2791a36b35351096a55f996482a4f40180a369b44e5ead78c25",
+          "source_sha256": {
+            "F1/a1024": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b2long_1024": "d39513bb3016fc0dfb33fdf6dab395c5d23f3977ec6559a646d0a702f27a7ad7",
+            "F1/a1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1024_flip": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/a1024_flip": "b6e65a87d07f1f5c0e08e027d5fc9f6de0576dab3ca0df79b8923cbefb7952e4",
+            "F1/r0_1024": "1b9cd14c614a30ba8d33c3cd0b51c1d90c82045c8cee80ba0ea1b37e662ff491",
+            "F1/r1_1280": "b551ce91d7c92f9830802db81d195c7b9183e562c0568ee5ba88ce96f04dcbcb",
+            "F1/r1_1280_flip": "224384cc4b51c7ff2f413d284994a05faeb59a43ad0c9e9aa8a7306b56f672b0",
+            "F1/r1_1536": "c73d42a3e4b6bbe77bcaf4918b91a6d5f398e02d7336bb35aadfd36334c5064d",
+            "F1/r1_tiles_2x2": "a515a73c0d4abebcc9bee5960cb46b866b5e724fc963a9ae53f481acea1ddee8",
+            "F1/b2long_1280": "fca713567273d5110f7deb54b0f6e1b091f8f6b5c8e6ab6c71ef120e17c55487",
+            "RT1400-1024": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725",
+            "DEIM-Native-Final": "f2470b0253c23c6d63f5bbc9f050ed83b372e5451529274824f51dd1cbf17c98",
+            "RF-native-Final": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895",
+            "FullLocal-A": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798",
+            "R6": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9",
+            "R7": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d",
+            "XFinal": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3",
+            "Best": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3",
+            "C4": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08"
+          }
+        }
+      },
+      {
+        "version": "V35",
+        "arm": "R45Final",
+        "exit_receipt": {
+          "exit_code": 0,
+          "result_sha256": "12857adb3a92fc83ec7e4ed843f4d7bce91eb1927cec92a38b2044a562e90f99",
+          "finished_unix": 1796637766.5019867
+        },
+        "exit_receipt_sha256": "384245562994b948cdfc9a38f4cbc061be96b47daeefd8e4c4ed7ee3bf1de8a6",
+        "result_exists": true,
+        "result_sha256": "12857adb3a92fc83ec7e4ed843f4d7bce91eb1927cec92a38b2044a562e90f99",
+        "metrics": {
+          "mAP50": 0.8514965195622128,
+          "mAP50-95": 0.5997463780214741,
+          "AP75": 0.6518808911295139,
+          "AP90": 0.2801749567597824,
+          "AP95": 0.09250728886716506,
+          "by_iou": {
+            "0.50": 0.8514965195622128,
+            "0.55": 0.8458278102427008,
+            "0.60": 0.816071761222641,
+            "0.65": 0.7854554020719176,
+            "0.70": 0.7331446019622057,
+            "0.75": 0.6518808911295139,
+            "0.80": 0.538979123576515,
+            "0.85": 0.401925424820087,
+            "0.90": 0.2801749567597824,
+            "0.95": 0.09250728886716506
+          }
+        },
+        "asset_hashes": {
+          "prediction_sha256": "dca2d2dc31c54ac5160154398945d352d3c1aff21491426385da626c437cdaab",
+          "candidate_sha256": "c97cd7e69eadae23276f79ab63069b0791ab165762d7bc0f74fdeef814cbe4dc",
+          "source_sha256": {
+            "F1/a1024": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b2long_1024": "d39513bb3016fc0dfb33fdf6dab395c5d23f3977ec6559a646d0a702f27a7ad7",
+            "F1/a1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1024_flip": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/a1024_flip": "b6e65a87d07f1f5c0e08e027d5fc9f6de0576dab3ca0df79b8923cbefb7952e4",
+            "F1/r0_1024": "1b9cd14c614a30ba8d33c3cd0b51c1d90c82045c8cee80ba0ea1b37e662ff491",
+            "F1/r1_1280": "b551ce91d7c92f9830802db81d195c7b9183e562c0568ee5ba88ce96f04dcbcb",
+            "F1/r1_1280_flip": "224384cc4b51c7ff2f413d284994a05faeb59a43ad0c9e9aa8a7306b56f672b0",
+            "F1/r1_1536": "c73d42a3e4b6bbe77bcaf4918b91a6d5f398e02d7336bb35aadfd36334c5064d",
+            "F1/r1_tiles_2x2": "a515a73c0d4abebcc9bee5960cb46b866b5e724fc963a9ae53f481acea1ddee8",
+            "F1/b2long_1280": "fca713567273d5110f7deb54b0f6e1b091f8f6b5c8e6ab6c71ef120e17c55487",
+            "RT1400-1024": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725",
+            "DEIM-Native-Final": "f2470b0253c23c6d63f5bbc9f050ed83b372e5451529274824f51dd1cbf17c98",
+            "RF-native-Final": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895",
+            "FullLocal-A": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798",
+            "R6": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9",
+            "R7": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d",
+            "XFinal": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3",
+            "Best": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3",
+            "C4": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08"
+          }
+        }
+      },
+      {
+        "version": "V35",
+        "arm": "baseline",
+        "exit_receipt": {
+          "exit_code": 0,
+          "result_sha256": "df56a9dc0c2a8dbd7fecf0f18f95806a23b5446c1abec829e9a30927c687c921",
+          "finished_unix": 1796637619.805281
+        },
+        "exit_receipt_sha256": "ab7ee8ee5b3ca6cf5898ddddb534e5a5a1b9aab35e77c3e35b3222370c678709",
+        "result_exists": true,
+        "result_sha256": "df56a9dc0c2a8dbd7fecf0f18f95806a23b5446c1abec829e9a30927c687c921",
+        "metrics": {
+          "mAP50": 0.8505693380130661,
+          "mAP50-95": 0.5980704418609136,
+          "AP75": 0.6448821598651617,
+          "AP90": 0.28078426140248375,
+          "AP95": 0.09250854231715877,
+          "by_iou": {
+            "0.50": 0.8505693380130661,
+            "0.55": 0.8445269484123089,
+            "0.60": 0.8112548079803037,
+            "0.65": 0.7857052336132068,
+            "0.70": 0.7311817067631233,
+            "0.75": 0.6448821598651617,
+            "0.80": 0.5394690601096972,
+            "0.85": 0.39982236013262634,
+            "0.90": 0.28078426140248375,
+            "0.95": 0.09250854231715877
+          }
+        },
+        "asset_hashes": {
+          "prediction_sha256": "6ae3db0d9cb8a4efe0fbd6b6c97d82c93dc8c5c44361ddac0ffc3768d690877e",
+          "source_sha256": {
+            "F1/a1024": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b2long_1024": "d39513bb3016fc0dfb33fdf6dab395c5d23f3977ec6559a646d0a702f27a7ad7",
+            "F1/a1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1024_flip": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/a1024_flip": "b6e65a87d07f1f5c0e08e027d5fc9f6de0576dab3ca0df79b8923cbefb7952e4",
+            "F1/r0_1024": "1b9cd14c614a30ba8d33c3cd0b51c1d90c82045c8cee80ba0ea1b37e662ff491",
+            "F1/r1_1280": "b551ce91d7c92f9830802db81d195c7b9183e562c0568ee5ba88ce96f04dcbcb",
+            "F1/r1_1280_flip": "224384cc4b51c7ff2f413d284994a05faeb59a43ad0c9e9aa8a7306b56f672b0",
+            "F1/r1_1536": "c73d42a3e4b6bbe77bcaf4918b91a6d5f398e02d7336bb35aadfd36334c5064d",
+            "F1/r1_tiles_2x2": "a515a73c0d4abebcc9bee5960cb46b866b5e724fc963a9ae53f481acea1ddee8",
+            "F1/b2long_1280": "fca713567273d5110f7deb54b0f6e1b091f8f6b5c8e6ab6c71ef120e17c55487",
+            "RT1400-1024": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725",
+            "DEIM-Native-Final": "f2470b0253c23c6d63f5bbc9f050ed83b372e5451529274824f51dd1cbf17c98",
+            "RF-native-Final": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895",
+            "FullLocal-A": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798",
+            "R6": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9",
+            "R7": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d",
+            "XFinal": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3",
+            "Best": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3",
+            "C4": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08"
+          }
+        }
+      },
+      {
+        "version": "V36",
+        "arm": "R45Best",
+        "exit_receipt": {
+          "exit_code": 0,
+          "result_sha256": "3f8fbf71eaa82cc108827a0b57856b9b9e940185b6f98976014ae021502a7091",
+          "finished_unix": 1796638349.4725437
+        },
+        "exit_receipt_sha256": "532e707e44eaf541d84939bd87142c9b0f5eff7c57a6540796223f0bb96a4274",
+        "result_exists": true,
+        "result_sha256": "3f8fbf71eaa82cc108827a0b57856b9b9e940185b6f98976014ae021502a7091",
+        "metrics": {
+          "mAP50": 0.8526529059056124,
+          "mAP50-95": 0.6034659313024405,
+          "AP75": 0.653153732444379,
+          "AP90": 0.2841748005699469,
+          "AP95": 0.09747508053591045,
+          "by_iou": {
+            "0.50": 0.8526529059056124,
+            "0.55": 0.847001967770518,
+            "0.60": 0.8186301683177822,
+            "0.65": 0.7888756303755182,
+            "0.70": 0.7380003730884596,
+            "0.75": 0.653153732444379,
+            "0.80": 0.5448484534199542,
+            "0.85": 0.409846200596324,
+            "0.90": 0.2841748005699469,
+            "0.95": 0.09747508053591045
+          }
+        },
+        "asset_hashes": {
+          "prediction_sha256": "3997eef352e63182040d3421e8c7688bcf678a46e591c6e8836ff6281880355e",
+          "candidate_sha256": "47fb54e05e2ac2791a36b35351096a55f996482a4f40180a369b44e5ead78c25",
+          "source_sha256": {
+            "F1/a1024": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b2long_1024": "d39513bb3016fc0dfb33fdf6dab395c5d23f3977ec6559a646d0a702f27a7ad7",
+            "F1/a1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1024_flip": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/a1024_flip": "b6e65a87d07f1f5c0e08e027d5fc9f6de0576dab3ca0df79b8923cbefb7952e4",
+            "F1/r0_1024": "1b9cd14c614a30ba8d33c3cd0b51c1d90c82045c8cee80ba0ea1b37e662ff491",
+            "F1/r1_1280": "b551ce91d7c92f9830802db81d195c7b9183e562c0568ee5ba88ce96f04dcbcb",
+            "F1/r1_1280_flip": "224384cc4b51c7ff2f413d284994a05faeb59a43ad0c9e9aa8a7306b56f672b0",
+            "F1/r1_1536": "c73d42a3e4b6bbe77bcaf4918b91a6d5f398e02d7336bb35aadfd36334c5064d",
+            "F1/r1_tiles_2x2": "a515a73c0d4abebcc9bee5960cb46b866b5e724fc963a9ae53f481acea1ddee8",
+            "F1/b2long_1280": "fca713567273d5110f7deb54b0f6e1b091f8f6b5c8e6ab6c71ef120e17c55487",
+            "RT1400-1024": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725",
+            "DEIM-Native-Final": "f2470b0253c23c6d63f5bbc9f050ed83b372e5451529274824f51dd1cbf17c98",
+            "RF-native-Final": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895",
+            "FullLocal-A": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798",
+            "R6": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9",
+            "R7": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d",
+            "XFinal": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3",
+            "Best": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3",
+            "Final": "43bfcc617559bb3b35526e3a27f185192cc38503cede74d0c0e3af5b5fef8c98",
+            "C4": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08"
+          }
+        }
+      },
+      {
+        "version": "V36",
+        "arm": "R45Final",
+        "exit_receipt": {
+          "exit_code": 0,
+          "result_sha256": "53e2d0f3a10974bbc7d2b482a023cbde202b00ed9162d12cb43c52c0c00f4bc7",
+          "finished_unix": 1796638197.9751318
+        },
+        "exit_receipt_sha256": "42284f2fcd98bdc7f90837af4477e4eb985bb6f9fcef0c182f984818a3e2daf1",
+        "result_exists": true,
+        "result_sha256": "53e2d0f3a10974bbc7d2b482a023cbde202b00ed9162d12cb43c52c0c00f4bc7",
+        "metrics": {
+          "mAP50": 0.8523688011536646,
+          "mAP50-95": 0.6026039910046758,
+          "AP75": 0.6522946214312256,
+          "AP90": 0.282670583115879,
+          "AP95": 0.09683433085991527,
+          "by_iou": {
+            "0.50": 0.8523688011536646,
+            "0.55": 0.8468362003217341,
+            "0.60": 0.8185964715475396,
+            "0.65": 0.7871836720326312,
+            "0.70": 0.7421230055969872,
+            "0.75": 0.6522946214312256,
+            "0.80": 0.5409561510374643,
+            "0.85": 0.40617607294971697,
+            "0.90": 0.282670583115879,
+            "0.95": 0.09683433085991527
+          }
+        },
+        "asset_hashes": {
+          "prediction_sha256": "8e01483dde964e5dd1d4b8319aadfcd70b57148cea16384143796470c463230c",
+          "candidate_sha256": "c97cd7e69eadae23276f79ab63069b0791ab165762d7bc0f74fdeef814cbe4dc",
+          "source_sha256": {
+            "F1/a1024": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b2long_1024": "d39513bb3016fc0dfb33fdf6dab395c5d23f3977ec6559a646d0a702f27a7ad7",
+            "F1/a1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1024_flip": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/a1024_flip": "b6e65a87d07f1f5c0e08e027d5fc9f6de0576dab3ca0df79b8923cbefb7952e4",
+            "F1/r0_1024": "1b9cd14c614a30ba8d33c3cd0b51c1d90c82045c8cee80ba0ea1b37e662ff491",
+            "F1/r1_1280": "b551ce91d7c92f9830802db81d195c7b9183e562c0568ee5ba88ce96f04dcbcb",
+            "F1/r1_1280_flip": "224384cc4b51c7ff2f413d284994a05faeb59a43ad0c9e9aa8a7306b56f672b0",
+            "F1/r1_1536": "c73d42a3e4b6bbe77bcaf4918b91a6d5f398e02d7336bb35aadfd36334c5064d",
+            "F1/r1_tiles_2x2": "a515a73c0d4abebcc9bee5960cb46b866b5e724fc963a9ae53f481acea1ddee8",
+            "F1/b2long_1280": "fca713567273d5110f7deb54b0f6e1b091f8f6b5c8e6ab6c71ef120e17c55487",
+            "RT1400-1024": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725",
+            "DEIM-Native-Final": "f2470b0253c23c6d63f5bbc9f050ed83b372e5451529274824f51dd1cbf17c98",
+            "RF-native-Final": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895",
+            "FullLocal-A": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798",
+            "R6": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9",
+            "R7": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d",
+            "XFinal": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3",
+            "Best": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3",
+            "Final": "43bfcc617559bb3b35526e3a27f185192cc38503cede74d0c0e3af5b5fef8c98",
+            "C4": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08"
+          }
+        }
+      },
+      {
+        "version": "V36",
+        "arm": "baseline",
+        "exit_receipt": {
+          "exit_code": 0,
+          "result_sha256": "8cf80703e68ba835eaf85d94937750b90aea68aed76becbd5a3128d931003c1a",
+          "finished_unix": 1796638046.3959422
+        },
+        "exit_receipt_sha256": "7b2f26b9bbe0da1f2fcbde6073f9043082e41424893eea933c8386b707c29239",
+        "result_exists": true,
+        "result_sha256": "8cf80703e68ba835eaf85d94937750b90aea68aed76becbd5a3128d931003c1a",
+        "metrics": {
+          "mAP50": 0.8511084910842514,
+          "mAP50-95": 0.5998335980760774,
+          "AP75": 0.6467247869137516,
+          "AP90": 0.28388409529935255,
+          "AP95": 0.09285250268651636,
+          "by_iou": {
+            "0.50": 0.8511084910842514,
+            "0.55": 0.8452835126165509,
+            "0.60": 0.8136843723967726,
+            "0.65": 0.7862028969959126,
+            "0.70": 0.7348877084001783,
+            "0.75": 0.6467247869137516,
+            "0.80": 0.5403018558305288,
+            "0.85": 0.4034057585369593,
+            "0.90": 0.28388409529935255,
+            "0.95": 0.09285250268651636
+          }
+        },
+        "asset_hashes": {
+          "prediction_sha256": "6d1976559420e8bf05b0ea770865d0c8962ad49b3b850aaf1bb66e30efbaa191",
+          "source_sha256": {
+            "F1/a1024": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b2long_1024": "d39513bb3016fc0dfb33fdf6dab395c5d23f3977ec6559a646d0a702f27a7ad7",
+            "F1/a1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1024_flip": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/a1024_flip": "b6e65a87d07f1f5c0e08e027d5fc9f6de0576dab3ca0df79b8923cbefb7952e4",
+            "F1/r0_1024": "1b9cd14c614a30ba8d33c3cd0b51c1d90c82045c8cee80ba0ea1b37e662ff491",
+            "F1/r1_1280": "b551ce91d7c92f9830802db81d195c7b9183e562c0568ee5ba88ce96f04dcbcb",
+            "F1/r1_1280_flip": "224384cc4b51c7ff2f413d284994a05faeb59a43ad0c9e9aa8a7306b56f672b0",
+            "F1/r1_1536": "c73d42a3e4b6bbe77bcaf4918b91a6d5f398e02d7336bb35aadfd36334c5064d",
+            "F1/r1_tiles_2x2": "a515a73c0d4abebcc9bee5960cb46b866b5e724fc963a9ae53f481acea1ddee8",
+            "F1/b2long_1280": "fca713567273d5110f7deb54b0f6e1b091f8f6b5c8e6ab6c71ef120e17c55487",
+            "RT1400-1024": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725",
+            "DEIM-Native-Final": "f2470b0253c23c6d63f5bbc9f050ed83b372e5451529274824f51dd1cbf17c98",
+            "RF-native-Final": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895",
+            "FullLocal-A": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798",
+            "R6": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9",
+            "R7": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d",
+            "XFinal": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3",
+            "Best": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3",
+            "Final": "43bfcc617559bb3b35526e3a27f185192cc38503cede74d0c0e3af5b5fef8c98",
+            "C4": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08"
+          }
+        }
+      },
+      {
+        "version": "V37",
+        "arm": "R45Best",
+        "exit_receipt": {
+          "exit_code": 0,
+          "result_sha256": "a87a8bb02371b98f6bab2cd7ee7aa647cf84926b858c9f33808efc34fa8b38af",
+          "finished_unix": 1796638750.06478
+        },
+        "exit_receipt_sha256": "7704e12f2fac27d23fcfd1e0a43951ad5c4dc24d9caf93ea88a75c3c1bff9a0c",
+        "result_exists": true,
+        "result_sha256": "a87a8bb02371b98f6bab2cd7ee7aa647cf84926b858c9f33808efc34fa8b38af",
+        "metrics": {
+          "mAP50": 0.8530718683755038,
+          "mAP50-95": 0.6024644612903605,
+          "AP75": 0.6523806777704669,
+          "AP90": 0.28355747274333604,
+          "AP95": 0.09422465371124605,
+          "by_iou": {
+            "0.50": 0.8530718683755038,
+            "0.55": 0.8476354217185513,
+            "0.60": 0.8184342232079445,
+            "0.65": 0.7880779612205447,
+            "0.70": 0.7359404371303016,
+            "0.75": 0.6523806777704669,
+            "0.80": 0.5425943279710643,
+            "0.85": 0.40872756905464525,
+            "0.90": 0.28355747274333604,
+            "0.95": 0.09422465371124605
+          }
+        },
+        "asset_hashes": {
+          "prediction_sha256": "b645172bbde55e69b7b31eb00471b2b7de6ed43056b95bce6fdcb2403d9224d5",
+          "candidate_sha256": "47fb54e05e2ac2791a36b35351096a55f996482a4f40180a369b44e5ead78c25",
+          "source_sha256": {
+            "F1/a1024": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b2long_1024": "d39513bb3016fc0dfb33fdf6dab395c5d23f3977ec6559a646d0a702f27a7ad7",
+            "F1/a1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1024_flip": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/a1024_flip": "b6e65a87d07f1f5c0e08e027d5fc9f6de0576dab3ca0df79b8923cbefb7952e4",
+            "F1/r0_1024": "1b9cd14c614a30ba8d33c3cd0b51c1d90c82045c8cee80ba0ea1b37e662ff491",
+            "F1/r1_1280": "b551ce91d7c92f9830802db81d195c7b9183e562c0568ee5ba88ce96f04dcbcb",
+            "F1/r1_1280_flip": "224384cc4b51c7ff2f413d284994a05faeb59a43ad0c9e9aa8a7306b56f672b0",
+            "F1/r1_1536": "c73d42a3e4b6bbe77bcaf4918b91a6d5f398e02d7336bb35aadfd36334c5064d",
+            "F1/r1_tiles_2x2": "a515a73c0d4abebcc9bee5960cb46b866b5e724fc963a9ae53f481acea1ddee8",
+            "F1/b2long_1280": "fca713567273d5110f7deb54b0f6e1b091f8f6b5c8e6ab6c71ef120e17c55487",
+            "RT1400-1024": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725",
+            "DEIM-Native-Final": "f2470b0253c23c6d63f5bbc9f050ed83b372e5451529274824f51dd1cbf17c98",
+            "RF-native-Final": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895",
+            "FullLocal-A": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798",
+            "R6": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9",
+            "R7": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d",
+            "XFinal": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3",
+            "Best": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3",
+            "Final": "43bfcc617559bb3b35526e3a27f185192cc38503cede74d0c0e3af5b5fef8c98",
+            "C4": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08"
+          }
+        }
+      },
+      {
+        "version": "V37",
+        "arm": "R45Final",
+        "exit_receipt": {
+          "exit_code": 0,
+          "result_sha256": "3988568f55896f28e29795badf911dc6ac2691a93b558d97ac43874926c65833",
+          "finished_unix": 1796638602.2234235
+        },
+        "exit_receipt_sha256": "7bcc1492c2b4bc668d95a73a8df9171ff084031d10dcfe6b9c2a4ff9d6fb5ce7",
+        "result_exists": true,
+        "result_sha256": "3988568f55896f28e29795badf911dc6ac2691a93b558d97ac43874926c65833",
+        "metrics": {
+          "mAP50": 0.8526423768210509,
+          "mAP50-95": 0.6015716147040253,
+          "AP75": 0.6505409633936278,
+          "AP90": 0.28200895960377603,
+          "AP95": 0.09245715234031396,
+          "by_iou": {
+            "0.50": 0.8526423768210509,
+            "0.55": 0.8468977376163945,
+            "0.60": 0.8186044894697112,
+            "0.65": 0.7868602543652581,
+            "0.70": 0.7412473575403418,
+            "0.75": 0.6505409633936278,
+            "0.80": 0.5395288621425441,
+            "0.85": 0.4049279937472346,
+            "0.90": 0.28200895960377603,
+            "0.95": 0.09245715234031396
+          }
+        },
+        "asset_hashes": {
+          "prediction_sha256": "1ef095324c490a9f763bd41e55cb878a6f8d13576fd2febe331146acf50bed03",
+          "candidate_sha256": "c97cd7e69eadae23276f79ab63069b0791ab165762d7bc0f74fdeef814cbe4dc",
+          "source_sha256": {
+            "F1/a1024": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b2long_1024": "d39513bb3016fc0dfb33fdf6dab395c5d23f3977ec6559a646d0a702f27a7ad7",
+            "F1/a1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1024_flip": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/a1024_flip": "b6e65a87d07f1f5c0e08e027d5fc9f6de0576dab3ca0df79b8923cbefb7952e4",
+            "F1/r0_1024": "1b9cd14c614a30ba8d33c3cd0b51c1d90c82045c8cee80ba0ea1b37e662ff491",
+            "F1/r1_1280": "b551ce91d7c92f9830802db81d195c7b9183e562c0568ee5ba88ce96f04dcbcb",
+            "F1/r1_1280_flip": "224384cc4b51c7ff2f413d284994a05faeb59a43ad0c9e9aa8a7306b56f672b0",
+            "F1/r1_1536": "c73d42a3e4b6bbe77bcaf4918b91a6d5f398e02d7336bb35aadfd36334c5064d",
+            "F1/r1_tiles_2x2": "a515a73c0d4abebcc9bee5960cb46b866b5e724fc963a9ae53f481acea1ddee8",
+            "F1/b2long_1280": "fca713567273d5110f7deb54b0f6e1b091f8f6b5c8e6ab6c71ef120e17c55487",
+            "RT1400-1024": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725",
+            "DEIM-Native-Final": "f2470b0253c23c6d63f5bbc9f050ed83b372e5451529274824f51dd1cbf17c98",
+            "RF-native-Final": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895",
+            "FullLocal-A": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798",
+            "R6": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9",
+            "R7": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d",
+            "XFinal": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3",
+            "Best": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3",
+            "Final": "43bfcc617559bb3b35526e3a27f185192cc38503cede74d0c0e3af5b5fef8c98",
+            "C4": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08"
+          }
+        }
+      },
+      {
+        "version": "V37",
+        "arm": "baseline",
+        "exit_receipt": {
+          "exit_code": 0,
+          "result_sha256": "2dd1d29dede3b04fe732adb450f837af0c8fa054ea1c045e293c98a163b6c516",
+          "finished_unix": 1796638455.9584167
+        },
+        "exit_receipt_sha256": "9696e8cda0466bae420433d2959f6247260f73e30d4498410624e1ee72f87103",
+        "result_exists": true,
+        "result_sha256": "2dd1d29dede3b04fe732adb450f837af0c8fa054ea1c045e293c98a163b6c516",
+        "metrics": {
+          "mAP50": 0.8522810271988293,
+          "mAP50-95": 0.5994704493351277,
+          "AP75": 0.6457088274762088,
+          "AP90": 0.2831194543269391,
+          "AP95": 0.09166871394733546,
+          "by_iou": {
+            "0.50": 0.8522810271988293,
+            "0.55": 0.846313869007065,
+            "0.60": 0.8141238647165426,
+            "0.65": 0.7863693184713727,
+            "0.70": 0.734935744063263,
+            "0.75": 0.6457088274762088,
+            "0.80": 0.5377791703685482,
+            "0.85": 0.40240450377517306,
+            "0.90": 0.2831194543269391,
+            "0.95": 0.09166871394733546
+          }
+        },
+        "asset_hashes": {
+          "prediction_sha256": "4eb43462e70fd39731926cd2752d1d014b621292c3451fc2d4a857a102446751",
+          "source_sha256": {
+            "F1/a1024": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b2long_1024": "d39513bb3016fc0dfb33fdf6dab395c5d23f3977ec6559a646d0a702f27a7ad7",
+            "F1/a1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1024_flip": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/a1024_flip": "b6e65a87d07f1f5c0e08e027d5fc9f6de0576dab3ca0df79b8923cbefb7952e4",
+            "F1/r0_1024": "1b9cd14c614a30ba8d33c3cd0b51c1d90c82045c8cee80ba0ea1b37e662ff491",
+            "F1/r1_1280": "b551ce91d7c92f9830802db81d195c7b9183e562c0568ee5ba88ce96f04dcbcb",
+            "F1/r1_1280_flip": "224384cc4b51c7ff2f413d284994a05faeb59a43ad0c9e9aa8a7306b56f672b0",
+            "F1/r1_1536": "c73d42a3e4b6bbe77bcaf4918b91a6d5f398e02d7336bb35aadfd36334c5064d",
+            "F1/r1_tiles_2x2": "a515a73c0d4abebcc9bee5960cb46b866b5e724fc963a9ae53f481acea1ddee8",
+            "F1/b2long_1280": "fca713567273d5110f7deb54b0f6e1b091f8f6b5c8e6ab6c71ef120e17c55487",
+            "RT1400-1024": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725",
+            "DEIM-Native-Final": "f2470b0253c23c6d63f5bbc9f050ed83b372e5451529274824f51dd1cbf17c98",
+            "RF-native-Final": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895",
+            "FullLocal-A": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798",
+            "R6": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9",
+            "R7": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d",
+            "XFinal": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3",
+            "Best": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3",
+            "Final": "43bfcc617559bb3b35526e3a27f185192cc38503cede74d0c0e3af5b5fef8c98",
+            "C4": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08"
+          }
+        }
+      },
+      {
+        "version": "V38",
+        "arm": "R45Best",
+        "exit_receipt": {
+          "exit_code": 0,
+          "result_sha256": "560924cb7101bcb73a2b34b67d890fef359f81b59ac2f58d0ba7836030832aa7",
+          "finished_unix": 1796639151.995901
+        },
+        "exit_receipt_sha256": "7acc9a18f70b10357e515b7595d05e1202064bb0187806808595098119031d44",
+        "result_exists": true,
+        "result_sha256": "560924cb7101bcb73a2b34b67d890fef359f81b59ac2f58d0ba7836030832aa7",
+        "metrics": {
+          "mAP50": 0.8501638492338419,
+          "mAP50-95": 0.601400037689496,
+          "AP75": 0.6517200835396209,
+          "AP90": 0.2841435343294297,
+          "AP95": 0.09563354437167412,
+          "by_iou": {
+            "0.50": 0.8501638492338419,
+            "0.55": 0.8444417306422086,
+            "0.60": 0.8154648647688746,
+            "0.65": 0.7845278104446106,
+            "0.70": 0.7379229702315725,
+            "0.75": 0.6517200835396209,
+            "0.80": 0.5411733334387829,
+            "0.85": 0.4088086558943447,
+            "0.90": 0.2841435343294297,
+            "0.95": 0.09563354437167412
+          }
+        },
+        "asset_hashes": {
+          "prediction_sha256": "53af6a1a579e67b5c2f80cda2abc35f69124620f03f81f74ebd387fdb61c628e",
+          "candidate_sha256": "47fb54e05e2ac2791a36b35351096a55f996482a4f40180a369b44e5ead78c25",
+          "source_sha256": {
+            "F1/a1024": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b2long_1024": "d39513bb3016fc0dfb33fdf6dab395c5d23f3977ec6559a646d0a702f27a7ad7",
+            "F1/a1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1024_flip": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/a1024_flip": "b6e65a87d07f1f5c0e08e027d5fc9f6de0576dab3ca0df79b8923cbefb7952e4",
+            "F1/r0_1024": "1b9cd14c614a30ba8d33c3cd0b51c1d90c82045c8cee80ba0ea1b37e662ff491",
+            "F1/r1_1280": "b551ce91d7c92f9830802db81d195c7b9183e562c0568ee5ba88ce96f04dcbcb",
+            "F1/r1_1280_flip": "224384cc4b51c7ff2f413d284994a05faeb59a43ad0c9e9aa8a7306b56f672b0",
+            "F1/r1_1536": "c73d42a3e4b6bbe77bcaf4918b91a6d5f398e02d7336bb35aadfd36334c5064d",
+            "F1/r1_tiles_2x2": "a515a73c0d4abebcc9bee5960cb46b866b5e724fc963a9ae53f481acea1ddee8",
+            "F1/b2long_1280": "fca713567273d5110f7deb54b0f6e1b091f8f6b5c8e6ab6c71ef120e17c55487",
+            "RT1400-1024": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725",
+            "DEIM-Native-Final": "f2470b0253c23c6d63f5bbc9f050ed83b372e5451529274824f51dd1cbf17c98",
+            "RF-native-Final": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895",
+            "FullLocal-A": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798",
+            "R6": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9",
+            "R7": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d",
+            "XFinal": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3",
+            "C3": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc",
+            "Best": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3",
+            "C4": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08"
+          }
+        }
+      },
+      {
+        "version": "V38",
+        "arm": "R45Final",
+        "exit_receipt": {
+          "exit_code": 0,
+          "result_sha256": "59e28670cb20b50c1345748a59bf0ccb4244d5ddf720a370ade1394e8acd348d",
+          "finished_unix": 1796639001.3749828
+        },
+        "exit_receipt_sha256": "935671e59c204a77b5c7999968100259c8bace058c2fdb724f3f67174264200d",
+        "result_exists": true,
+        "result_sha256": "59e28670cb20b50c1345748a59bf0ccb4244d5ddf720a370ade1394e8acd348d",
+        "metrics": {
+          "mAP50": 0.8492185044957565,
+          "mAP50-95": 0.6019134184591732,
+          "AP75": 0.6535380919312185,
+          "AP90": 0.2819410661578964,
+          "AP95": 0.09706810172199976,
+          "by_iou": {
+            "0.50": 0.8492185044957565,
+            "0.55": 0.8432377358578598,
+            "0.60": 0.8151913232437342,
+            "0.65": 0.7845239781528581,
+            "0.70": 0.7451296576426707,
+            "0.75": 0.6535380919312185,
+            "0.80": 0.539648418847811,
+            "0.85": 0.40963730653992697,
+            "0.90": 0.2819410661578964,
+            "0.95": 0.09706810172199976
+          }
+        },
+        "asset_hashes": {
+          "prediction_sha256": "577a3a78520450aa0193efc22892b30d3adcc5a9a84644119e70f8e6fb69dfd7",
+          "candidate_sha256": "c97cd7e69eadae23276f79ab63069b0791ab165762d7bc0f74fdeef814cbe4dc",
+          "source_sha256": {
+            "F1/a1024": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b2long_1024": "d39513bb3016fc0dfb33fdf6dab395c5d23f3977ec6559a646d0a702f27a7ad7",
+            "F1/a1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1024_flip": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/a1024_flip": "b6e65a87d07f1f5c0e08e027d5fc9f6de0576dab3ca0df79b8923cbefb7952e4",
+            "F1/r0_1024": "1b9cd14c614a30ba8d33c3cd0b51c1d90c82045c8cee80ba0ea1b37e662ff491",
+            "F1/r1_1280": "b551ce91d7c92f9830802db81d195c7b9183e562c0568ee5ba88ce96f04dcbcb",
+            "F1/r1_1280_flip": "224384cc4b51c7ff2f413d284994a05faeb59a43ad0c9e9aa8a7306b56f672b0",
+            "F1/r1_1536": "c73d42a3e4b6bbe77bcaf4918b91a6d5f398e02d7336bb35aadfd36334c5064d",
+            "F1/r1_tiles_2x2": "a515a73c0d4abebcc9bee5960cb46b866b5e724fc963a9ae53f481acea1ddee8",
+            "F1/b2long_1280": "fca713567273d5110f7deb54b0f6e1b091f8f6b5c8e6ab6c71ef120e17c55487",
+            "RT1400-1024": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725",
+            "DEIM-Native-Final": "f2470b0253c23c6d63f5bbc9f050ed83b372e5451529274824f51dd1cbf17c98",
+            "RF-native-Final": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895",
+            "FullLocal-A": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798",
+            "R6": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9",
+            "R7": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d",
+            "XFinal": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3",
+            "C3": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc",
+            "Best": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3",
+            "C4": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08"
+          }
+        }
+      },
+      {
+        "version": "V38",
+        "arm": "baseline",
+        "exit_receipt": {
+          "exit_code": 0,
+          "result_sha256": "bc9b93d976c1c66ca0f3257dfe240d083200bcc0a7750587d016837b92f15ca8",
+          "finished_unix": 1796638862.492244
+        },
+        "exit_receipt_sha256": "1aad412780960705beccb6fa73f782340c2d53a116650979fffb9db38242364f",
+        "result_exists": true,
+        "result_sha256": "bc9b93d976c1c66ca0f3257dfe240d083200bcc0a7750587d016837b92f15ca8",
+        "metrics": {
+          "mAP50": 0.8501827103195814,
+          "mAP50-95": 0.600255140182288,
+          "AP75": 0.6478517942247559,
+          "AP90": 0.28660699928147076,
+          "AP95": 0.09422383622665705,
+          "by_iou": {
+            "0.50": 0.8501827103195814,
+            "0.55": 0.8437239994108334,
+            "0.60": 0.8124919152677629,
+            "0.65": 0.783461170976467,
+            "0.70": 0.7380722653874517,
+            "0.75": 0.6478517942247559,
+            "0.80": 0.540602001698566,
+            "0.85": 0.405334709029334,
+            "0.90": 0.28660699928147076,
+            "0.95": 0.09422383622665705
+          }
+        },
+        "asset_hashes": {
+          "prediction_sha256": "fd8c417f5b46133dbc5fe683b609f1ed64ad88370b711a2a76ef43e8e121ad55",
+          "source_sha256": {
+            "F1/a1024": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b2long_1024": "d39513bb3016fc0dfb33fdf6dab395c5d23f3977ec6559a646d0a702f27a7ad7",
+            "F1/a1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1152": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/b1024_flip": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+            "F1/a1024_flip": "b6e65a87d07f1f5c0e08e027d5fc9f6de0576dab3ca0df79b8923cbefb7952e4",
+            "F1/r0_1024": "1b9cd14c614a30ba8d33c3cd0b51c1d90c82045c8cee80ba0ea1b37e662ff491",
+            "F1/r1_1280": "b551ce91d7c92f9830802db81d195c7b9183e562c0568ee5ba88ce96f04dcbcb",
+            "F1/r1_1280_flip": "224384cc4b51c7ff2f413d284994a05faeb59a43ad0c9e9aa8a7306b56f672b0",
+            "F1/r1_1536": "c73d42a3e4b6bbe77bcaf4918b91a6d5f398e02d7336bb35aadfd36334c5064d",
+            "F1/r1_tiles_2x2": "a515a73c0d4abebcc9bee5960cb46b866b5e724fc963a9ae53f481acea1ddee8",
+            "F1/b2long_1280": "fca713567273d5110f7deb54b0f6e1b091f8f6b5c8e6ab6c71ef120e17c55487",
+            "RT1400-1024": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725",
+            "DEIM-Native-Final": "f2470b0253c23c6d63f5bbc9f050ed83b372e5451529274824f51dd1cbf17c98",
+            "RF-native-Final": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895",
+            "FullLocal-A": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798",
+            "R6": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9",
+            "R7": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d",
+            "XFinal": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3",
+            "C3": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc",
+            "Best": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3",
+            "C4": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08"
+          }
+        }
+      }
+    ],
+    "group_counts": {
+      "expected": 12,
+      "completed_exit0": 12,
+      "missing": [],
+      "receipts_found": 12
+    },
+    "run_receipt_path": "/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/results/run.json",
+    "run_receipt_sha256": "0c2651d078527bb4c72fd25a23aab17cea9d5557c4e7ed269027ca409466259c",
+    "run_receipt_summary": {
+      "schema": "mmd-r45-strong-pool-v1",
+      "weight": 4.0,
+      "r45_nms": 0.7,
+      "wbf_iou": 0.75,
+      "candidate_root": "/mnt/mmdtraining/r45-large-1616-01",
+      "recipe_sha256": "1ff2d17fe83375dda9537e5ab0ff04571c7606a276e2c9e978fb26aaf0c21838",
+      "freeze_sha256": "ce14d2307eb324b3c9bc911074bed165aa8c151cb59a01e2113b30b564882ffa",
+      "adaptation_sha256": "18fbf9c47c894ae4ef7f7d6bb39db07880850089e4e677e4349ed36a1e48eb33",
+      "test_reads": 0,
+      "gpu_forwards": 0,
+      "training": false
+    },
+    "current_stage": {
+      "path": "/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/logs/current_stage.txt",
+      "value": {
+        "error": "[Errno 2] No such file or directory: '/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/logs/current_stage.txt'"
+      }
+    },
+    "log_manifest": [
+      {
+        "name": "eligible-prep.stderr.log",
+        "bytes": 0
+      },
+      {
+        "name": "eligible-prep.stdout.log",
+        "bytes": 71
+      },
+      {
+        "name": "stderr.log",
+        "bytes": 4839948
+      },
+      {
+        "name": "stdout.log",
+        "bytes": 439
+      }
+    ],
+    "claude_wbf_processes": [],
+    "pressure_at_final": {
+      "cpu": [
+        "some avg10=0.00 avg60=0.00 avg300=0.00 total=65355581",
+        "full avg10=0.00 avg60=0.00 avg300=0.00 total=0"
+      ],
+      "memory": [
+        "some avg10=0.00 avg60=0.00 avg300=0.12 total=37778903",
+        "full avg10=0.00 avg60=0.00 avg300=0.12 total=37691123"
+      ],
+      "io": [
+        "some avg10=0.03 avg60=0.58 avg300=0.31 total=441701696",
+        "full avg10=0.03 avg60=0.58 avg300=0.31 total=436014772"
+      ]
+    }
+  },
+  "captured_utc": "2026-12-07T10:29:49.727363+00:00",
+  "supplement": {
+    "captured_utc": "2026-12-07T10:31:23.933881+00:00",
+    "preflight_reasons": [],
+    "primary_unit_result": {
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestamp": "",
+      "ExecMainExitTimestamp": "",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "ControlGroup": "",
+      "MemoryHigh": "infinity",
+      "MemoryMax": "infinity",
+      "Nice": "0",
+      "IOSchedulingClass": "2"
+    },
+    "receipt_groups": [
+      {
+        "version": "V35",
+        "arm": "baseline",
+        "exit_receipt_exists": true,
+        "result_exists": true,
+        "exit_code": 0
+      },
+      {
+        "version": "V35",
+        "arm": "R45Final",
+        "exit_receipt_exists": true,
+        "result_exists": true,
+        "exit_code": 0
+      },
+      {
+        "version": "V35",
+        "arm": "R45Best",
+        "exit_receipt_exists": true,
+        "result_exists": true,
+        "exit_code": 0
+      },
+      {
+        "version": "V36",
+        "arm": "baseline",
+        "exit_receipt_exists": true,
+        "result_exists": true,
+        "exit_code": 0
+      },
+      {
+        "version": "V36",
+        "arm": "R45Final",
+        "exit_receipt_exists": true,
+        "result_exists": true,
+        "exit_code": 0
+      },
+      {
+        "version": "V36",
+        "arm": "R45Best",
+        "exit_receipt_exists": true,
+        "result_exists": true,
+        "exit_code": 0
+      },
+      {
+        "version": "V37",
+        "arm": "baseline",
+        "exit_receipt_exists": true,
+        "result_exists": true,
+        "exit_code": 0
+      },
+      {
+        "version": "V37",
+        "arm": "R45Final",
+        "exit_receipt_exists": true,
+        "result_exists": true,
+        "exit_code": 0
+      },
+      {
+        "version": "V37",
+        "arm": "R45Best",
+        "exit_receipt_exists": true,
+        "result_exists": true,
+        "exit_code": 0
+      },
+      {
+        "version": "V38",
+        "arm": "baseline",
+        "exit_receipt_exists": true,
+        "result_exists": true,
+        "exit_code": 0
+      },
+      {
+        "version": "V38",
+        "arm": "R45Final",
+        "exit_receipt_exists": true,
+        "result_exists": true,
+        "exit_code": 0
+      },
+      {
+        "version": "V38",
+        "arm": "R45Best",
+        "exit_receipt_exists": true,
+        "result_exists": true,
+        "exit_code": 0
+      }
+    ],
+    "receipt_group_count": 12,
+    "global_memory_kB": {
+      "MemTotal_kB": 15102824,
+      "MemFree_kB": 6470752,
+      "MemAvailable_kB": 12419124
+    },
+    "launch": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Running as unit: mmd-r45-strong-pool-20261207-analysis.service; invocation ID: e4f468da0523471bb40d3b984bfabe1a\n",
+      "attempted": true,
+      "settings": {
+        "Nice": 19,
+        "IOSchedulingClass": "idle",
+        "MemoryHigh": "4G",
+        "MemoryMax": "6G",
+        "CPUQuota": null,
+        "affinity": null
+      }
+    },
+    "wait": {
+      "method": "pidfd syscall + select",
+      "timeout_seconds": 1800,
+      "pid": 87546,
+      "started_unit": {
+        "query": {
+          "returncode": 0,
+          "stdout": "ActiveState=active\nSubState=running\nMainPID=87546\nResult=success\nExecMainStartTimestamp=Mon 2026-12-07 18:31:23 CST\nExecMainExitTimestamp=\nExecMainCode=0\nExecMainStatus=0\nControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-r45-strong-pool-20261207-analysis.service\nMemoryHigh=4294967296\nMemoryMax=6442450944\nNice=19\nIOSchedulingClass=3\n",
+          "stderr": ""
+        },
+        "fields": {
+          "ActiveState": "active",
+          "SubState": "running",
+          "MainPID": "87546",
+          "Result": "success",
+          "ExecMainStartTimestamp": "Mon 2026-12-07 18:31:23 CST",
+          "ExecMainExitTimestamp": "",
+          "ExecMainCode": "0",
+          "ExecMainStatus": "0",
+          "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-r45-strong-pool-20261207-analysis.service",
+          "MemoryHigh": "4294967296",
+          "MemoryMax": "6442450944",
+          "Nice": "19",
+          "IOSchedulingClass": "3"
+        }
+      },
+      "event": "process_exit",
+      "elapsed_seconds": 0.3
+    },
+    "final_unit": {
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestamp": "",
+      "ExecMainExitTimestamp": "",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "ControlGroup": "",
+      "MemoryHigh": "infinity",
+      "MemoryMax": "infinity",
+      "Nice": "0",
+      "IOSchedulingClass": "2"
+    },
+    "supplement_exit_file": "/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/supplement.exit_code.txt",
+    "supplement_exit_code": "0",
+    "report_path": "/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/REPORT.md",
+    "report_exists": true,
+    "report_bytes": 8623,
+    "report_sha256": "d5872125ef35f9e7ff9f4dc1d0a635bdd7b152634e656ad647c479d8aa40abc8",
+    "journal_tail": "2026-12-07T18:31:23+08:00 luqie-TX-linux systemd[2156]: Starting mmd-r45-strong-pool-20261207-analysis.service - [systemd-run] /bin/bash /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/src/supplement.sh /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01...\n2026-12-07T18:31:23+08:00 luqie-TX-linux systemd[2156]: Started mmd-r45-strong-pool-20261207-analysis.service - [systemd-run] /bin/bash /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/src/supplement.sh /home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01.\n"
+  },
+  "archive": {
+    "captured_utc": "2026-12-07T10:32:30.971691+00:00",
+    "returncode": 0,
+    "stdout_path": "/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/logs/archive.stdout.log",
+    "stderr_path": "/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/logs/archive.stderr.log",
+    "stdout": "{\"archive\": \"/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/receipts.tar.gz\", \"bytes\": 93087, \"groups\": 12}",
+    "stderr": "",
+    "path": "/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/receipts.tar.gz",
+    "bytes": 93087,
+    "sha256": "b1b18389b081aac8263fa86a3b2fcd4c2e66f7dadd78ffd9abee8aa8dd9d6208",
+    "groups": 12,
+    "members": [
+      "results/run.json",
+      "results/eligible_coverage.json",
+      "results/complete.json",
+      "results/candidates.json",
+      "results/V36/R45Final/result.json",
+      "results/V36/R45Final/exit_code.json",
+      "results/V36/R45Best/result.json",
+      "results/V36/R45Best/exit_code.json",
+      "results/V36/baseline/result.json",
+      "results/V36/baseline/exit_code.json",
+      "results/V37/R45Final/result.json",
+      "results/V37/R45Final/exit_code.json",
+      "results/V37/R45Best/result.json",
+      "results/V37/R45Best/exit_code.json",
+      "results/V37/baseline/result.json",
+      "results/V37/baseline/exit_code.json",
+      "results/V35/R45Final/result.json",
+      "results/V35/R45Final/exit_code.json",
+      "results/V35/R45Best/result.json",
+      "results/V35/R45Best/exit_code.json",
+      "results/V35/baseline/result.json",
+      "results/V35/baseline/exit_code.json",
+      "results/V38/R45Final/result.json",
+      "results/V38/R45Final/exit_code.json",
+      "results/V38/R45Best/result.json",
+      "results/V38/R45Best/exit_code.json",
+      "results/V38/baseline/result.json",
+      "results/V38/baseline/exit_code.json",
+      "REPORT.md",
+      "archive.json",
+      "exit_code.txt",
+      "supplement.exit_code.txt",
+      "resource_adjustment.json",
+      "resource_policy_update.json"
+    ],
+    "candidate_assets_included": false
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-07T10:15:37.206047+00:00",
+  "memory_kib": {
+    "MemAvailable": 7672820,
+    "SwapFree": 9338228
+  },
+  "reason": "Observed cgroup memory.high reclaim pressure; no OOM; raise only our own service limits",
+  "before": "MemoryCurrent=4294782976\nMemoryPeak=4297023488\nMemoryHigh=4294967296\nMemoryMax=5368709120\n",
+  "after": "MemoryCurrent=4294782976\nMemoryPeak=4297023488\nMemoryHigh=5368709120\nMemoryMax=6442450944\n"
+}

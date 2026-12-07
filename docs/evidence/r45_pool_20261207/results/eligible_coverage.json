@@ -1,0 +1,320 @@
+{
+  "scope": "H600; no fusion or AP recomputation; existing stage GT qualities reused",
+  "threshold": 0.001,
+  "source_sha256": "257baa4f8deb1a9ffa6c7717131f7b5d69e7af6f3df8ece8ea69a0a3d585fe5b",
+  "definition": "R45 source rows admitted to WBF (confidence >= skip_box_thr) then NMS70; unique relative to the stored full old-input union. This is a conservative unique-coverage reference; subthreshold old rows remain in the reference. Stage retention is GT coverage, not candidate lineage.",
+  "groups": {
+    "V35/R45Final": {
+      "candidate_sha256": "c97cd7e69eadae23276f79ab63069b0791ab165762d7bc0f74fdeef814cbe4dc",
+      "source_rows": {
+        "raw_rows": 2160000,
+        "source_admitted_rows": 2157289,
+        "admitted_nms70_rows": 868437
+      },
+      "stage_quality_sha256": "706d0ee867d323856a0249b993800e27446357dbe829ca68beb9a02e01b6c341",
+      "by_iou": {
+        "0.50": {
+          "admitted_nms_unique": 1,
+          "wbf_added": 0,
+          "pool_added": 0,
+          "quality_nms_pre_top100_added": 0,
+          "top100_added": 0
+        },
+        "0.75": {
+          "admitted_nms_unique": 12,
+          "wbf_added": 6,
+          "pool_added": 2,
+          "quality_nms_pre_top100_added": 2,
+          "top100_added": 2
+        },
+        "0.90": {
+          "admitted_nms_unique": 28,
+          "wbf_added": 4,
+          "pool_added": 5,
+          "quality_nms_pre_top100_added": 5,
+          "top100_added": 4
+        },
+        "0.95": {
+          "admitted_nms_unique": 25,
+          "wbf_added": 2,
+          "pool_added": 2,
+          "quality_nms_pre_top100_added": 2,
+          "top100_added": 2
+        }
+      }
+    },
+    "V36/R45Final": {
+      "candidate_sha256": "c97cd7e69eadae23276f79ab63069b0791ab165762d7bc0f74fdeef814cbe4dc",
+      "source_rows": {
+        "raw_rows": 2160000,
+        "source_admitted_rows": 2157289,
+        "admitted_nms70_rows": 868437
+      },
+      "stage_quality_sha256": "9bf33e3119f0e2c2852d82c3e16334ad48c16d2e779fd6cbd0d8b644c65e8749",
+      "by_iou": {
+        "0.50": {
+          "admitted_nms_unique": 1,
+          "wbf_added": 0,
+          "pool_added": 0,
+          "quality_nms_pre_top100_added": 0,
+          "top100_added": 0
+        },
+        "0.75": {
+          "admitted_nms_unique": 10,
+          "wbf_added": 6,
+          "pool_added": 2,
+          "quality_nms_pre_top100_added": 2,
+          "top100_added": 2
+        },
+        "0.90": {
+          "admitted_nms_unique": 27,
+          "wbf_added": 3,
+          "pool_added": 4,
+          "quality_nms_pre_top100_added": 4,
+          "top100_added": 3
+        },
+        "0.95": {
+          "admitted_nms_unique": 25,
+          "wbf_added": 2,
+          "pool_added": 2,
+          "quality_nms_pre_top100_added": 2,
+          "top100_added": 2
+        }
+      }
+    },
+    "V37/R45Final": {
+      "candidate_sha256": "c97cd7e69eadae23276f79ab63069b0791ab165762d7bc0f74fdeef814cbe4dc",
+      "source_rows": {
+        "raw_rows": 2160000,
+        "source_admitted_rows": 2157289,
+        "admitted_nms70_rows": 868437
+      },
+      "stage_quality_sha256": "8026205804195d803324ce421e545657a88e7603f61292a9145f3ad3c69402b6",
+      "by_iou": {
+        "0.50": {
+          "admitted_nms_unique": 1,
+          "wbf_added": 0,
+          "pool_added": 0,
+          "quality_nms_pre_top100_added": 0,
+          "top100_added": 0
+        },
+        "0.75": {
+          "admitted_nms_unique": 10,
+          "wbf_added": 6,
+          "pool_added": 2,
+          "quality_nms_pre_top100_added": 2,
+          "top100_added": 2
+        },
+        "0.90": {
+          "admitted_nms_unique": 27,
+          "wbf_added": 3,
+          "pool_added": 4,
+          "quality_nms_pre_top100_added": 4,
+          "top100_added": 3
+        },
+        "0.95": {
+          "admitted_nms_unique": 25,
+          "wbf_added": 2,
+          "pool_added": 2,
+          "quality_nms_pre_top100_added": 2,
+          "top100_added": 2
+        }
+      }
+    },
+    "V38/R45Final": {
+      "candidate_sha256": "c97cd7e69eadae23276f79ab63069b0791ab165762d7bc0f74fdeef814cbe4dc",
+      "source_rows": {
+        "raw_rows": 2160000,
+        "source_admitted_rows": 2157289,
+        "admitted_nms70_rows": 868437
+      },
+      "stage_quality_sha256": "195e46a9494bca4452d6daf532e41c32c420060fe5c5c92822fedb1801214de6",
+      "by_iou": {
+        "0.50": {
+          "admitted_nms_unique": 1,
+          "wbf_added": 0,
+          "pool_added": 0,
+          "quality_nms_pre_top100_added": 0,
+          "top100_added": 0
+        },
+        "0.75": {
+          "admitted_nms_unique": 12,
+          "wbf_added": 6,
+          "pool_added": 2,
+          "quality_nms_pre_top100_added": 2,
+          "top100_added": 2
+        },
+        "0.90": {
+          "admitted_nms_unique": 26,
+          "wbf_added": 4,
+          "pool_added": 4,
+          "quality_nms_pre_top100_added": 4,
+          "top100_added": 3
+        },
+        "0.95": {
+          "admitted_nms_unique": 24,
+          "wbf_added": 2,
+          "pool_added": 2,
+          "quality_nms_pre_top100_added": 2,
+          "top100_added": 2
+        }
+      }
+    },
+    "V35/R45Best": {
+      "candidate_sha256": "47fb54e05e2ac2791a36b35351096a55f996482a4f40180a369b44e5ead78c25",
+      "source_rows": {
+        "raw_rows": 2160000,
+        "source_admitted_rows": 2158954,
+        "admitted_nms70_rows": 1148214
+      },
+      "stage_quality_sha256": "0cf13076030821e9075cc41322bf11a9cbd6baeb52ec40e8e072e8cb315b7d83",
+      "by_iou": {
+        "0.50": {
+          "admitted_nms_unique": 5,
+          "wbf_added": 4,
+          "pool_added": 0,
+          "quality_nms_pre_top100_added": 0,
+          "top100_added": 0
+        },
+        "0.75": {
+          "admitted_nms_unique": 9,
+          "wbf_added": 7,
+          "pool_added": 3,
+          "quality_nms_pre_top100_added": 3,
+          "top100_added": 3
+        },
+        "0.90": {
+          "admitted_nms_unique": 21,
+          "wbf_added": 1,
+          "pool_added": 3,
+          "quality_nms_pre_top100_added": 2,
+          "top100_added": 2
+        },
+        "0.95": {
+          "admitted_nms_unique": 32,
+          "wbf_added": 2,
+          "pool_added": 2,
+          "quality_nms_pre_top100_added": 2,
+          "top100_added": 2
+        }
+      }
+    },
+    "V36/R45Best": {
+      "candidate_sha256": "47fb54e05e2ac2791a36b35351096a55f996482a4f40180a369b44e5ead78c25",
+      "source_rows": {
+        "raw_rows": 2160000,
+        "source_admitted_rows": 2158954,
+        "admitted_nms70_rows": 1148214
+      },
+      "stage_quality_sha256": "0f4675e4d9d3b0df9b0bfda5492996458d098940e85859c9a306c05c3205dd22",
+      "by_iou": {
+        "0.50": {
+          "admitted_nms_unique": 5,
+          "wbf_added": 4,
+          "pool_added": 0,
+          "quality_nms_pre_top100_added": 0,
+          "top100_added": 0
+        },
+        "0.75": {
+          "admitted_nms_unique": 9,
+          "wbf_added": 7,
+          "pool_added": 3,
+          "quality_nms_pre_top100_added": 3,
+          "top100_added": 2
+        },
+        "0.90": {
+          "admitted_nms_unique": 19,
+          "wbf_added": 1,
+          "pool_added": 3,
+          "quality_nms_pre_top100_added": 2,
+          "top100_added": 2
+        },
+        "0.95": {
+          "admitted_nms_unique": 32,
+          "wbf_added": 2,
+          "pool_added": 2,
+          "quality_nms_pre_top100_added": 2,
+          "top100_added": 2
+        }
+      }
+    },
+    "V37/R45Best": {
+      "candidate_sha256": "47fb54e05e2ac2791a36b35351096a55f996482a4f40180a369b44e5ead78c25",
+      "source_rows": {
+        "raw_rows": 2160000,
+        "source_admitted_rows": 2158954,
+        "admitted_nms70_rows": 1148214
+      },
+      "stage_quality_sha256": "4f4f957e750d7871fcbe02452224449a029db0324747453c95f63e0d90fcbd93",
+      "by_iou": {
+        "0.50": {
+          "admitted_nms_unique": 5,
+          "wbf_added": 4,
+          "pool_added": 0,
+          "quality_nms_pre_top100_added": 0,
+          "top100_added": 0
+        },
+        "0.75": {
+          "admitted_nms_unique": 9,
+          "wbf_added": 7,
+          "pool_added": 3,
+          "quality_nms_pre_top100_added": 3,
+          "top100_added": 2
+        },
+        "0.90": {
+          "admitted_nms_unique": 19,
+          "wbf_added": 1,
+          "pool_added": 3,
+          "quality_nms_pre_top100_added": 2,
+          "top100_added": 2
+        },
+        "0.95": {
+          "admitted_nms_unique": 32,
+          "wbf_added": 2,
+          "pool_added": 2,
+          "quality_nms_pre_top100_added": 2,
+          "top100_added": 2
+        }
+      }
+    },
+    "V38/R45Best": {
+      "candidate_sha256": "47fb54e05e2ac2791a36b35351096a55f996482a4f40180a369b44e5ead78c25",
+      "source_rows": {
+        "raw_rows": 2160000,
+        "source_admitted_rows": 2158954,
+        "admitted_nms70_rows": 1148214
+      },
+      "stage_quality_sha256": "1c58d85102d3a7c80009a34a567ddc9ae5ccf44ac782fdce62506ca1718f7866",
+      "by_iou": {
+        "0.50": {
+          "admitted_nms_unique": 5,
+          "wbf_added": 4,
+          "pool_added": 0,
+          "quality_nms_pre_top100_added": 0,
+          "top100_added": 0
+        },
+        "0.75": {
+          "admitted_nms_unique": 9,
+          "wbf_added": 7,
+          "pool_added": 3,
+          "quality_nms_pre_top100_added": 3,
+          "top100_added": 2
+        },
+        "0.90": {
+          "admitted_nms_unique": 20,
+          "wbf_added": 1,
+          "pool_added": 2,
+          "quality_nms_pre_top100_added": 1,
+          "top100_added": 1
+        },
+        "0.95": {
+          "admitted_nms_unique": 29,
+          "wbf_added": 3,
+          "pool_added": 3,
+          "quality_nms_pre_top100_added": 3,
+          "top100_added": 3
+        }
+      }
+    }
+  }
+}
