@@ -1,0 +1,480 @@
+{
+  "resource_snapshot": {
+    "captured_utc": "2026-12-07T11:16:03.988199+00:00",
+    "host": "luqie-TX-linux",
+    "unit": {
+      "ActiveState": "active",
+      "SubState": "running",
+      "MainPID": "90297",
+      "Result": "success",
+      "ExecMainStartTimestamp": "Mon 2026-12-07 19:14:10 CST",
+      "ExecMainExitTimestamp": "",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0",
+      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-r45-joint-production-20261207-attempt-02.service",
+      "CPUQuotaPerSecUSec": "infinity",
+      "MemoryHigh": "8589934592",
+      "MemoryMax": "9663676416",
+      "Nice": "19",
+      "IOSchedulingClass": "3"
+    },
+    "process_tree": [
+      {
+        "pid": 90297,
+        "ppid": 2156,
+        "psr": 1,
+        "nice": 19,
+        "pcpu": 0.0,
+        "pmem": 0.0,
+        "rss_kib": 3980,
+        "command": "/bin/bash /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/launch.sh /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02"
+      },
+      {
+        "pid": 90299,
+        "ppid": 90297,
+        "psr": 3,
+        "nice": 19,
+        "pcpu": 86.7,
+        "pmem": 19.7,
+        "rss_kib": 2985604,
+        "command": "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python -B -u /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/run.py --root /home/luqie/projects/mmd --plan /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/plan.json --output /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/results --stage all --workers 4"
+      },
+      {
+        "pid": 90381,
+        "ppid": 90299,
+        "psr": 1,
+        "nice": 19,
+        "pcpu": 98.8,
+        "pmem": 19.5,
+        "rss_kib": 2953532,
+        "command": "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python -B -u /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/run.py --root /home/luqie/projects/mmd --plan /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/plan.json --output /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/results --stage all --workers 4"
+      },
+      {
+        "pid": 90382,
+        "ppid": 90299,
+        "psr": 12,
+        "nice": 19,
+        "pcpu": 99.1,
+        "pmem": 19.5,
+        "rss_kib": 2953532,
+        "command": "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python -B -u /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/run.py --root /home/luqie/projects/mmd --plan /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/plan.json --output /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/results --stage all --workers 4"
+      },
+      {
+        "pid": 90383,
+        "ppid": 90299,
+        "psr": 14,
+        "nice": 19,
+        "pcpu": 99.6,
+        "pmem": 19.5,
+        "rss_kib": 2953940,
+        "command": "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python -B -u /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/run.py --root /home/luqie/projects/mmd --plan /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/plan.json --output /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/results --stage all --workers 4"
+      },
+      {
+        "pid": 90384,
+        "ppid": 90299,
+        "psr": 11,
+        "nice": 19,
+        "pcpu": 100.0,
+        "pmem": 19.5,
+        "rss_kib": 2959628,
+        "command": "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python -B -u /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/run.py --root /home/luqie/projects/mmd --plan /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/plan.json --output /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/results --stage all --workers 4"
+      }
+    ],
+    "runner": {
+      "process": {
+        "pid": 90384,
+        "ppid": 90299,
+        "psr": 11,
+        "nice": 19,
+        "pcpu": 100.0,
+        "pmem": 19.5,
+        "rss_kib": 2959628,
+        "command": "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python -B -u /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/run.py --root /home/luqie/projects/mmd --plan /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/plan.json --output /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/results --stage all --workers 4"
+      },
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "status": {
+        "Name": "python",
+        "State": "R (running)",
+        "VmHWM": "2959628 kB",
+        "VmRSS": "2959628 kB",
+        "Threads": "1",
+        "Cpus_allowed_list": "0-15"
+      },
+      "io": "rchar: 2642027\nwchar: 397608\nsyscr: 423\nsyscw: 103\nread_bytes: 0\nwrite_bytes: 24576\ncancelled_write_bytes: 0\n"
+    },
+    "cgroup": {
+      "memory.current": "6575321088",
+      "memory.peak": "6575333376",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "cpu.stat": "usage_usec 155751702\nuser_usec 146499413\nsystem_usec 9252289\nnice_usec 146478000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+      "io.stat": "[Errno 2] No such file or directory: '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-r45-joint-production-20261207-attempt-02.service/io.stat'"
+    },
+    "memory": {
+      "MemTotal_kB": 15102824,
+      "MemFree_kB": 252736,
+      "MemAvailable_kB": 5945352,
+      "SwapTotal_kB": 11745272,
+      "SwapFree_kB": 10963060
+    },
+    "pressure": {
+      "cpu": [
+        "some avg10=0.00 avg60=0.00 avg300=0.00 total=66900273",
+        "full avg10=0.00 avg60=0.00 avg300=0.00 total=0"
+      ],
+      "memory": [
+        "some avg10=0.00 avg60=0.00 avg300=0.00 total=37781621",
+        "full avg10=0.00 avg60=0.00 avg300=0.00 total=37693838"
+      ],
+      "io": [
+        "some avg10=0.00 avg60=0.10 avg300=0.06 total=446210687",
+        "full avg10=0.00 avg60=0.10 avg300=0.06 total=440495390"
+      ]
+    },
+    "active_parallel_relevant": [
+      {
+        "pid": 90299,
+        "ppid": 90297,
+        "psr": 3,
+        "nice": 19,
+        "pcpu": 86.7,
+        "pmem": 19.7,
+        "rss_kib": 2985604,
+        "command": "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python -B -u /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/run.py --root /home/luqie/projects/mmd --plan /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/plan.json --output /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/results --stage all --workers 4"
+      },
+      {
+        "pid": 90381,
+        "ppid": 90299,
+        "psr": 1,
+        "nice": 19,
+        "pcpu": 98.8,
+        "pmem": 19.5,
+        "rss_kib": 2953532,
+        "command": "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python -B -u /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/run.py --root /home/luqie/projects/mmd --plan /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/plan.json --output /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/results --stage all --workers 4"
+      },
+      {
+        "pid": 90382,
+        "ppid": 90299,
+        "psr": 12,
+        "nice": 19,
+        "pcpu": 99.1,
+        "pmem": 19.5,
+        "rss_kib": 2953532,
+        "command": "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python -B -u /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/run.py --root /home/luqie/projects/mmd --plan /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/plan.json --output /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/results --stage all --workers 4"
+      },
+      {
+        "pid": 90383,
+        "ppid": 90299,
+        "psr": 14,
+        "nice": 19,
+        "pcpu": 99.6,
+        "pmem": 19.5,
+        "rss_kib": 2953940,
+        "command": "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python -B -u /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/run.py --root /home/luqie/projects/mmd --plan /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/plan.json --output /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/results --stage all --workers 4"
+      },
+      {
+        "pid": 90384,
+        "ppid": 90299,
+        "psr": 11,
+        "nice": 19,
+        "pcpu": 100.0,
+        "pmem": 19.5,
+        "rss_kib": 2959628,
+        "command": "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python -B -u /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/run.py --root /home/luqie/projects/mmd --plan /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/src/plan.json --output /home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/results --stage all --workers 4"
+      }
+    ]
+  },
+  "final_run": {
+    "captured_utc": "2026-12-07T11:30:00.209513+00:00",
+    "wait": {
+      "method": "pidfd_open syscall + select.select",
+      "timeout_seconds": 1800,
+      "pid": 90297,
+      "event": "process_exit",
+      "elapsed_seconds": 836.208
+    },
+    "unit_final": {
+      "ActiveState": "active",
+      "SubState": "exited",
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStartTimestamp": "Mon 2026-12-07 19:14:10 CST",
+      "ExecMainExitTimestamp": "Mon 2026-12-07 19:30:00 CST",
+      "ExecMainCode": "1",
+      "ExecMainStatus": "0",
+      "ControlGroup": "",
+      "CPUQuotaPerSecUSec": "infinity",
+      "MemoryHigh": "8589934592",
+      "MemoryMax": "9663676416",
+      "Nice": "19",
+      "IOSchedulingClass": "3"
+    },
+    "groups": [
+      {
+        "group": "V35/Geo",
+        "exit_code": 0,
+        "receipt": "results/V35/Geo/exit_code.json",
+        "result_exists": true
+      },
+      {
+        "group": "V35/Legacy",
+        "exit_code": 0,
+        "receipt": "results/V35/Legacy/exit_code.json",
+        "result_exists": true
+      },
+      {
+        "group": "V35/Tau005Geo",
+        "exit_code": 0,
+        "receipt": "results/V35/Tau005Geo/exit_code.json",
+        "result_exists": true
+      },
+      {
+        "group": "V35/Tau005R45",
+        "exit_code": 0,
+        "receipt": "results/V35/Tau005R45/exit_code.json",
+        "result_exists": true
+      },
+      {
+        "group": "V35/dual22",
+        "exit_code": 0,
+        "receipt": "results/V35/dual22/exit_code.json",
+        "result_exists": true
+      },
+      {
+        "group": "V35/dual44",
+        "exit_code": 0,
+        "receipt": "results/V35/dual44/exit_code.json",
+        "result_exists": true
+      },
+      {
+        "group": "V36/Geo",
+        "exit_code": 0,
+        "receipt": "results/V36/Geo/exit_code.json",
+        "result_exists": true
+      },
+      {
+        "group": "V36/GeoActual",
+        "exit_code": 0,
+        "receipt": "results/V36/GeoActual/exit_code.json",
+        "result_exists": true
+      },
+      {
+        "group": "V36/GeoBiasfix",
+        "exit_code": 0,
+        "receipt": "results/V36/GeoBiasfix/exit_code.json",
+        "result_exists": true
+      },
+      {
+        "group": "V36/Legacy",
+        "exit_code": 0,
+        "receipt": "results/V36/Legacy/exit_code.json",
+        "result_exists": true
+      },
+      {
+        "group": "V36/dual22",
+        "exit_code": 0,
+        "receipt": "results/V36/dual22/exit_code.json",
+        "result_exists": true
+      },
+      {
+        "group": "V36/dual44",
+        "exit_code": 0,
+        "receipt": "results/V36/dual44/exit_code.json",
+        "result_exists": true
+      },
+      {
+        "group": "V37/Geo",
+        "exit_code": 0,
+        "receipt": "results/V37/Geo/exit_code.json",
+        "result_exists": true
+      },
+      {
+        "group": "V37/GeoActual",
+        "exit_code": 0,
+        "receipt": "results/V37/GeoActual/exit_code.json",
+        "result_exists": true
+      },
+      {
+        "group": "V37/GeoBiasfix",
+        "exit_code": 0,
+        "receipt": "results/V37/GeoBiasfix/exit_code.json",
+        "result_exists": true
+      },
+      {
+        "group": "V37/Legacy",
+        "exit_code": 0,
+        "receipt": "results/V37/Legacy/exit_code.json",
+        "result_exists": true
+      },
+      {
+        "group": "V37/dual22",
+        "exit_code": 0,
+        "receipt": "results/V37/dual22/exit_code.json",
+        "result_exists": true
+      },
+      {
+        "group": "V37/dual44",
+        "exit_code": 0,
+        "receipt": "results/V37/dual44/exit_code.json",
+        "result_exists": true
+      },
+      {
+        "group": "V38/Geo",
+        "exit_code": 0,
+        "receipt": "results/V38/Geo/exit_code.json",
+        "result_exists": true
+      },
+      {
+        "group": "V38/Legacy",
+        "exit_code": 0,
+        "receipt": "results/V38/Legacy/exit_code.json",
+        "result_exists": true
+      },
+      {
+        "group": "V38/dual22",
+        "exit_code": 0,
+        "receipt": "results/V38/dual22/exit_code.json",
+        "result_exists": true
+      },
+      {
+        "group": "V38/dual44",
+        "exit_code": 0,
+        "receipt": "results/V38/dual44/exit_code.json",
+        "result_exists": true
+      }
+    ],
+    "group_counts": {
+      "expected": 22,
+      "receipts": 22,
+      "results_exit0": 22
+    },
+    "top_exit_code": "0"
+  },
+  "postprocess": {
+    "attempted": true,
+    "returncode": 0,
+    "stdout_path": "/home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/logs/postprocess.stdout.log",
+    "stderr_path": "/home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/logs/postprocess.stderr.log"
+  },
+  "report": {
+    "path": "/home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/delivery/REPORT.md",
+    "bytes": 9920,
+    "sha256": "78db209946efc33fa852805666570306cf6deeb6be3894919ff49a1c3f5bbab5",
+    "first_three_tables": [
+      "|基底|Final4 %|Best4 %|F2+B2 %|F4+B4 %|dual22较佳单路 Δpp|选定R45对照|\n|---|---:|---:|---:|---:|---:|---|\n|V35|59.974638|60.083773|60.149217|60.024436|+0.065445|dual22|\n|V36|60.260399|60.346593|60.350244|60.197174|+0.003651|dual22|\n|V37|60.157161|60.246446|60.263927|60.097968|+0.017480|dual22|\n|V38|60.191342|60.140004|60.236059|60.175758|+0.044717|dual22|",
+      "|基底|R45对照 %|Legacy %|Δ对R45 pp|Geo %|Δ对R45 pp|Geo−Legacy pp|\n|---|---:|---:|---:|---:|---:|---:|\n|V35|60.149217|60.124714|-0.024503|60.129186|-0.020032|+0.004472|\n|V36|60.350244|60.231589|-0.118656|60.241866|-0.108378|+0.010277|\n|V37|60.263927|60.154296|-0.109631|60.154952|-0.108975|+0.000656|\n|V38|60.236059|60.153349|-0.082710|60.165161|-0.070898|+0.011812|",
+      "|基底|Geo原缓存 %|Geo CPU actual %|Geo biasfix %|actual−原缓存 pp|fix−actual pp|\n|---|---:|---:|---:|---:|---:|\n|V36|60.241866|60.242082|60.249604|+0.000216|+0.007522|\n|V37|60.154952|60.155443|60.165577|+0.000491|+0.010134|"
+    ]
+  },
+  "archive": {
+    "attempted": true,
+    "returncode": 0,
+    "path": "/home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/receipts.tar.gz",
+    "stdout_path": "/home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/logs/archive.stdout.log",
+    "stderr_path": "/home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/logs/archive.stderr.log",
+    "bytes": 223533,
+    "sha256": "d82cbe826d2fa84bc4a58ceab1e75a190b34debc0d70678921fbbcdbd06e2832",
+    "members": [
+      "results/stage-complete.json",
+      "results/selection.json",
+      "results/preflight.json",
+      "results/manifest.json",
+      "results/V36/GeoActual/result.json",
+      "results/V36/GeoActual/exit_code.json",
+      "results/V36/GeoActual/started.json",
+      "results/V36/dual44/result.json",
+      "results/V36/dual44/exit_code.json",
+      "results/V36/dual44/started.json",
+      "results/V36/dual22/result.json",
+      "results/V36/dual22/exit_code.json",
+      "results/V36/dual22/started.json",
+      "results/V36/GeoBiasfix/result.json",
+      "results/V36/GeoBiasfix/exit_code.json",
+      "results/V36/GeoBiasfix/started.json",
+      "results/V36/Geo/result.json",
+      "results/V36/Geo/exit_code.json",
+      "results/V36/Geo/started.json",
+      "results/V36/Legacy/result.json",
+      "results/V36/Legacy/exit_code.json",
+      "results/V36/Legacy/started.json",
+      "results/V37/GeoActual/result.json",
+      "results/V37/GeoActual/exit_code.json",
+      "results/V37/GeoActual/started.json",
+      "results/V37/dual44/result.json",
+      "results/V37/dual44/exit_code.json",
+      "results/V37/dual44/started.json",
+      "results/V37/dual22/result.json",
+      "results/V37/dual22/exit_code.json",
+      "results/V37/dual22/started.json",
+      "results/V37/GeoBiasfix/result.json",
+      "results/V37/GeoBiasfix/exit_code.json",
+      "results/V37/GeoBiasfix/started.json",
+      "results/V37/Geo/result.json",
+      "results/V37/Geo/exit_code.json",
+      "results/V37/Geo/started.json",
+      "results/V37/Legacy/result.json",
+      "results/V37/Legacy/exit_code.json",
+      "results/V37/Legacy/started.json",
+      "results/prepared/L1024-nms70.json.receipt.json",
+      "results/prepared/R45Best-nms70.json.receipt.json",
+      "results/prepared/B3-nms70.json.receipt.json",
+      "results/prepared/bias_actual-nms70.json.receipt.json",
+      "results/prepared/biasfix-nms70.json.receipt.json",
+      "results/prepared/R45Final-nms70.json.receipt.json",
+      "results/prepared/A0-nms70.json.receipt.json",
+      "results/V35/dual44/result.json",
+      "results/V35/dual44/exit_code.json",
+      "results/V35/dual44/started.json",
+      "results/V35/dual22/result.json",
+      "results/V35/dual22/exit_code.json",
+      "results/V35/dual22/started.json",
+      "results/V35/Tau005Geo/result.json",
+      "results/V35/Tau005Geo/exit_code.json",
+      "results/V35/Tau005Geo/started.json",
+      "results/V35/Geo/result.json",
+      "results/V35/Geo/exit_code.json",
+      "results/V35/Geo/started.json",
+      "results/V35/Legacy/result.json",
+      "results/V35/Legacy/exit_code.json",
+      "results/V35/Legacy/started.json",
+      "results/V35/Tau005R45/result.json",
+      "results/V35/Tau005R45/exit_code.json",
+      "results/V35/Tau005R45/started.json",
+      "results/V38/dual44/result.json",
+      "results/V38/dual44/exit_code.json",
+      "results/V38/dual44/started.json",
+      "results/V38/dual22/result.json",
+      "results/V38/dual22/exit_code.json",
+      "results/V38/dual22/started.json",
+      "results/V38/Geo/result.json",
+      "results/V38/Geo/exit_code.json",
+      "results/V38/Geo/started.json",
+      "results/V38/Legacy/result.json",
+      "results/V38/Legacy/exit_code.json",
+      "results/V38/Legacy/started.json",
+      "delivery/REPORT.md",
+      "delivery/production-recipes.json",
+      "archive.json",
+      "exit_code.txt",
+      "postprocess.exit_code.txt"
+    ],
+    "candidate_assets_included": false
+  },
+  "error_tails": []
+}

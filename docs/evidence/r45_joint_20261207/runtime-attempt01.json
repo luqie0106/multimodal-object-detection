@@ -1,0 +1,67 @@
+{
+  "schema": "mmd-r45-joint-production-runtime-v1",
+  "captured_utc": "2026-12-07T11:11:28.620167+00:00",
+  "host": "luqie-TX-linux",
+  "unit": "mmd-r45-joint-production-20261207-attempt-01.service",
+  "wait": {
+    "method": "pidfd_open syscall + select.select",
+    "timeout_seconds": 1800,
+    "event": "already_terminal_at_snapshot",
+    "main_pid": 0
+  },
+  "unit_final": {
+    "active_state": "failed",
+    "sub_state": "failed",
+    "result": "exit-code",
+    "exec_main_code": "1",
+    "exec_main_status": 1,
+    "started": "Mon 2026-12-07 19:09:37 CST",
+    "exited": "Mon 2026-12-07 19:10:33 CST",
+    "memory_high_bytes": 8589934592,
+    "memory_max_bytes": 9663676416,
+    "nice": 19,
+    "io_scheduling_class": "idle"
+  },
+  "exit_code": 1,
+  "groups": {
+    "expected": 22,
+    "receipt_count": 0,
+    "results_exit0": 0
+  },
+  "one_resource_snapshot": {
+    "captured_utc": "2026-12-07T11:11:28.611377+00:00",
+    "process_tree": [],
+    "runner": null,
+    "mem_available_kB": 12405864,
+    "psi": {
+      "cpu": {
+        "some_avg10": 0,
+        "full_avg10": 0
+      },
+      "memory": {
+        "some_avg10": 0,
+        "full_avg10": 0
+      },
+      "io": {
+        "some_avg10": 0.01,
+        "full_avg10": 0.01
+      }
+    }
+  },
+  "stderr_tail": [
+    "Traceback (most recent call last):",
+    "  File \"/home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-01/src/run.py\", line 471, in <module>",
+    "    if __name__==\"__main__\": main()",
+    "  File \"/home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-01/src/run.py\", line 286, in main",
+    "    _bank,rec=prepared_asset(name,assets[name],root,out,stems,Eval,P,E,nms,parse_rows,code_sha); prep_receipts[name]=rec",
+    "  File \"/home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-01/src/run.py\", line 120, in prepared_asset",
+    "    if sha(report_path) != rep[\"sha256\"]: raise ValueError(f\"{name} report SHA mismatch\")",
+    "  File \"/home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-01/src/run.py\", line 26, in sha",
+    "    with Path(p).open(\"rb\") as f:",
+    "  File \"/home/luqie/miniconda3/envs/fusion/lib/python3.10/pathlib.py\", line 1119, in open",
+    "    return self._accessor.open(self, mode, buffering, encoding, errors,",
+    "FileNotFoundError: [Errno 2] No such file or directory: '/home/luqie/projects/mmd/runs/ops/spatial-rgbir-20261207/evidence/runs/ops/r47-prep-04/h600-final-actual-score/results/score_subset.json'"
+  ],
+  "postprocess_attempted": false,
+  "archive_attempted": false
+}

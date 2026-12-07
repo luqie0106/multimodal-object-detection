@@ -1,0 +1,458 @@
+{
+  "schema": "mmd-r45-joint-assets-plan-v1",
+  "verified_utc": "2026-12-07T10:50:03.139613+00:00",
+  "reuse_root": "/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/results",
+  "scope": {
+    "split": "H600",
+    "read_test_prediction_contents": false,
+    "downloaded_assets": false,
+    "read_only_inventory": true
+  },
+  "assets": {
+    "R45Final": {
+      "path": "/mnt/mmdtraining/r45-large-1616-01/endpoint-final/candidates.json.gz",
+      "sha256": "c97cd7e69eadae23276f79ab63069b0791ab165762d7bc0f74fdeef814cbe4dc",
+      "format": "r45-candidates",
+      "report": {
+        "path": "/mnt/mmdtraining/r45-large-1616-01/endpoint-final/report.json",
+        "sha256": "dd88f90ceb59731824b5850c034bb3e61a28755f8048163aa8d27920fdeed804"
+      },
+      "metadata": {
+        "split": "H600",
+        "images": 600,
+        "rows_per_image": 3600,
+        "checkpoint_selection": "fixed-final72",
+        "checkpoint_step": 6300,
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "training_overlap": false
+      }
+    },
+    "R45Best": {
+      "path": "/mnt/mmdtraining/r45-large-1616-01/endpoint-best/candidates.json.gz",
+      "sha256": "47fb54e05e2ac2791a36b35351096a55f996482a4f40180a369b44e5ead78c25",
+      "format": "r45-candidates",
+      "report": {
+        "path": "/mnt/mmdtraining/r45-large-1616-01/endpoint-best/report.json",
+        "sha256": "5c0a8b25d80120856fa94fe1284eb311c60155ff0fae3e22af933878a3f9e45c"
+      },
+      "metadata": {
+        "split": "H600",
+        "images": 600,
+        "rows_per_image": 3600,
+        "checkpoint_selection": "h600-selected-best",
+        "checkpoint_step": 5244,
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "training_overlap": false,
+        "h600_selection_bias": true
+      }
+    },
+    "L1024": {
+      "path": "/home/luqie/projects/mmd/runs/ops/spatial-edge-20261207/inputs/route2-dfine-l8_s0-last.json.gz",
+      "sha256": "0360a224c04a6d55a54ab9341da21ee2b9cc3476ca54d3e054ab58a3c4f926db",
+      "format": "candidate-bank",
+      "report": {
+        "path": "/home/luqie/projects/mmd/runs/ops/spatial-edge-20261207/inputs/route2-dfine-l8_s0-last.json",
+        "sha256": "9405a9f30c5cc5cccb661c9b1647c6cb72910e54d3a0576512bd680b9f7afaa8"
+      },
+      "metadata": {
+        "checkpoint_sha256": "3a76a83cfcfef73d9081b166997c7cd6fcd1bb3c2871634babe6b8c01a7e3758",
+        "h600_cached": true
+      }
+    },
+    "A0": {
+      "path": "/home/luqie/projects/mmd/runs/ops/spatial-edge-20261207/inputs/route2-r10-a0-whole768.json.gz",
+      "sha256": "e5bfcb9947070a3c2abc48b6e20eb51876223d95ff22b9eb5d93648de9893e8c",
+      "format": "candidate-bank",
+      "report": {
+        "path": "/home/luqie/projects/mmd/runs/ops/spatial-edge-20261207/inputs/route2-r10-a0-whole768.json",
+        "sha256": "9549c13ae8faee468a6d7bae346f4029e33420e9f02738dbd5238514a32eb3cc"
+      },
+      "metadata": {
+        "checkpoint_sha256": "3a76a83cfcfef73d9081b166997c7cd6fcd1bb3c2871634babe6b8c01a7e3758",
+        "h600_cached": true
+      }
+    },
+    "B3": {
+      "path": "/home/luqie/projects/mmd/runs/ops/spatial-edge-20261207/b3-02-dump/results/B3-candidates.json.gz",
+      "sha256": "a652de130ca88985ad580c7cfee753b3533e2c17cfce5bc1ee38ee94f2615bd7",
+      "format": "candidate-bank",
+      "report": {
+        "path": "/home/luqie/projects/mmd/runs/ops/spatial-edge-20261207/b3-02-dump/results/b3_results.json",
+        "sha256": "c7ec103cd8dcc5e29fe4c8b87213df86b977dfaeb726e118c89a5d1ca5dd9336"
+      },
+      "metadata": {
+        "raw_bank_sha256": "a652de130ca88985ad580c7cfee753b3533e2c17cfce5bc1ee38ee94f2615bd7",
+        "h600_cached": true,
+        "final_rows": 60000
+      }
+    },
+    "bias_actual": {
+      "path": "/home/luqie/projects/mmd/runs/ops/r47-prep-04/h600-final-actual/results/Final100-candidates.json",
+      "sha256": "ded3c9b23c8eb56913469cbf39656a8c1c31b5f8d168d3b0675580655ce68f79",
+      "format": "r47-score-subset",
+      "report": {
+        "path": "/home/luqie/projects/mmd/runs/ops/r47-prep-04/h600-final-actual-score/results/score_subset.json",
+        "sha256": "1ec02fdd112193e6490e066afe5a895779483bdf8368897b7e4d438e1e38821b",
+        "role": "Final100",
+        "mode": "actual"
+      }
+    },
+    "biasfix": {
+      "path": "/home/luqie/projects/mmd/runs/ops/r47-prep-04/h600-final-biasfix/results/Final100-candidates.json",
+      "sha256": "1d0df51801a219cbdc82044a64b47dcc071d2f650b800fc46405e69a86cbe56b",
+      "format": "r47-score-subset",
+      "report": {
+        "path": "/home/luqie/projects/mmd/runs/ops/r47-prep-04/h600-final-biasfix-score/results/score_subset.json",
+        "sha256": "896f01b918b73f7f7c7b2366aeb82fc5a3bd3cd8e1328e20ea2e9e3b22d80529",
+        "role": "Final100",
+        "mode": "biasfix"
+      }
+    }
+  },
+  "prior_integration": {
+    "report": {
+      "path": "/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/REPORT.md",
+      "sha256": "d5872125ef35f9e7ff9f4dc1d0a635bdd7b152634e656ad647c479d8aa40abc8"
+    },
+    "complete_groups": 12,
+    "exit_code": 0,
+    "active": false,
+    "method": {
+      "r45_entry": "WBF stream only",
+      "per_r45_weight": 4,
+      "source_nms_iou": 0.7,
+      "wbf_iou": 0.75,
+      "confidence_aggregation": "avg",
+      "quality_head": "frozen, context-specific original OOF head",
+      "head_refit": false
+    },
+    "head_mapping": {
+      "V35": "35D ExpandedContext",
+      "V36": "32D TransferExpanded",
+      "V37": "35D ExpandedContext",
+      "V38": "32D TransferExpanded"
+    },
+    "mAP_percent": {
+      "V35": {
+        "baseline": 59.807044,
+        "R45Final": 59.974638,
+        "delta_final_pp": 0.167594,
+        "R45Best": 60.083773,
+        "delta_best_pp": 0.276729
+      },
+      "V36": {
+        "baseline": 59.98336,
+        "R45Final": 60.260399,
+        "delta_final_pp": 0.277039,
+        "R45Best": 60.346593,
+        "delta_best_pp": 0.363233
+      },
+      "V37": {
+        "baseline": 59.947045,
+        "R45Final": 60.157161,
+        "delta_final_pp": 0.210117,
+        "R45Best": 60.246446,
+        "delta_best_pp": 0.299401
+      },
+      "V38": {
+        "baseline": 60.025514,
+        "R45Final": 60.191342,
+        "delta_final_pp": 0.165828,
+        "R45Best": 60.140004,
+        "delta_best_pp": 0.11449
+      }
+    },
+    "positive_arms": "All eight R45 weight-4 single-add arms were positive; this is historical H600 evidence, not the new paired/joint result."
+  },
+  "wbf_tau": {
+    "historical_report": {
+      "path": "/Users/hualaiwu/Documents/mmd/docs/evidence/wbf_conf_20261207/thresholds-v35-v38.json",
+      "sha256": "f23ef29a1d424b9efc9231d7012a7246d7a5a60de6fb0943cc75a7808b54ea9f"
+    },
+    "source_document": {
+      "path": "/Users/hualaiwu/Documents/mmd/docs/MMD_wbf_conf_phase1.md",
+      "sha256": "c209db75357ac2f81a3a5cafc9768e988f57a326e6f7741db7b69a00a3927aa9"
+    },
+    "implementation": {
+      "tau": "WBF skip_box_thr=0.05, applied after each stream's NMS; equivalent to a per-stream floor for greedy NMS",
+      "conf_type": "AVG",
+      "cut": "post-WBF confidence > 0.001, before ranking/pool scoring",
+      "head": "frozen context-specific OOF head; no refit",
+      "wbf_iou": 0.75
+    },
+    "V35_h600": {
+      "baseline_mAP_percent": 59.807044,
+      "tau_005_cut_001_mAP_percent": 59.853298,
+      "delta_pp": 0.046254,
+      "ci95_pp": [
+        -0.055756,
+        0.155064
+      ]
+    },
+    "other_context_delta_pp": {
+      "V36": 0.002946,
+      "V37": -0.019364,
+      "V38": -0.023096
+    },
+    "reuse_limit": "The tau study scores the frozen R44 no-Full proxy pool without R45. Reuse its implementation and historical result; rerun scoring for any changed joint pool."
+  },
+  "prior_A0_B3": {
+    "report": {
+      "path": "/Users/hualaiwu/Documents/mmd/docs/evidence/spatial_rgbir_20261207/r10-b3-dump-results.json",
+      "sha256": "c7ec103cd8dcc5e29fe4c8b87213df86b977dfaeb726e118c89a5d1ca5dd9336"
+    },
+    "B3_only_pool_delta_pp": {
+      "V35": 0.001,
+      "V36": 0.024,
+      "V37": -0.032,
+      "V38": 0.059
+    },
+    "confidence_interval_scope": "All cited B3-vs-B3dropOnly intervals cross zero.",
+    "reusability": "H600 candidate banks and prior pool-rescore prediction caches exist. They are historical outputs; combine raw cached members and rescore the new candidate pool rather than treating an old fused Top100 as raw input."
+  },
+  "prior_R47_biasfix": {
+    "report": {
+      "path": "/Users/hualaiwu/Documents/mmd/docs/evidence/spatial_rgbir_20261207/r47-strongpool-20arms.json",
+      "sha256": "85aad6b594efb5cd5c49cc47e1c8d8020bfa92707dd58aa796dce595a52f445f"
+    },
+    "delta_vs_actual_pp": {
+      "V36": 0.0141,
+      "V37": 0.0137,
+      "V35": 0.0365,
+      "V38": 0.0248
+    },
+    "evidence_limit": "V35/V38 results were Best-slot donor diagnostics; do not reuse as a direct production-best effect. New preregistration excludes their Best-donor biasfix arms."
+  },
+  "preregistered_22_arm_design": {
+    "source": "Primary-agent fixed plan; no additional arms added.",
+    "families": [
+      {
+        "name": "core",
+        "count": 8,
+        "contexts": [
+          "V35",
+          "V36",
+          "V37",
+          "V38"
+        ],
+        "pairs": [
+          {
+            "R45Final": 2,
+            "R45Best": 2
+          },
+          {
+            "R45Final": 4,
+            "R45Best": 4
+          }
+        ]
+      },
+      {
+        "name": "joint_legacy",
+        "count": 4,
+        "contexts": [
+          "V35",
+          "V36",
+          "V37",
+          "V38"
+        ],
+        "sources": {
+          "L1024": 1,
+          "A0": 1
+        }
+      },
+      {
+        "name": "joint_geo",
+        "count": 4,
+        "contexts": [
+          "V35",
+          "V36",
+          "V37",
+          "V38"
+        ],
+        "sources": {
+          "L1024": 1,
+          "B3": 1
+        }
+      },
+      {
+        "name": "geo_actual_biasfix",
+        "count": 4,
+        "contexts": [
+          "V36",
+          "V37"
+        ],
+        "modes": [
+          "actual",
+          "biasfix"
+        ],
+        "head_refit": false
+      },
+      {
+        "name": "V35_tau",
+        "count": 2,
+        "context": "V35",
+        "conf_type": "AVG",
+        "head_refit": false,
+        "tau_reference": 0.001,
+        "tau_positive": 0.05,
+        "cut": 0.001
+      }
+    ],
+    "total": 22,
+    "exclusions": [
+      "No V35 or V38 Best-slot biasfix donor arm",
+      "No new weight/context thresholds beyond these 22 arms"
+    ]
+  },
+  "integration_notes": {
+    "do_not_refit_quality_head": true,
+    "no_test_metrics_for_selection": true,
+    "R45_entries_only_via_WBF": true,
+    "R45_previously_weight4_per_single_stream": true,
+    "source_nms_iou": 0.7,
+    "wbf_iou": 0.75,
+    "weighted_avg": true,
+    "additional_L1024_A0_B3_weights": 1,
+    "R45 paired core weights": "2+2 and 4+4 as listed; preserve pool order and context-specific frozen heads",
+    "legacy_joint": "L1024+ A0 each at fixed weight 1",
+    "geo_joint": "L1024+ B3 each at fixed weight 1",
+    "biasfix": "Only V36/V37 actual-vs-biasfix geography arms; do not add V35/V38 Best donors"
+  },
+  "direct_reuse": {
+    "raw_assets": [
+      "R45Final",
+      "R45Best",
+      "L1024",
+      "A0",
+      "B3",
+      "bias_actual",
+      "biasfix"
+    ],
+    "reuse_historical_outputs": [
+      "R45 attempt-01 report/12 scores",
+      "A0/B3 V35-V38 pool-rescore outputs",
+      "R47 actual/biasfix H600 candidate banks and score_subset reports",
+      "V35 tau report"
+    ],
+    "must_rescore": "Any joint pool changed by adding members/weights needs its own H600 WBF/frozen-head score; historical fused Top100 outputs are not raw inputs.",
+    "1024Last_status": "Raw H600 cache plus sidecar exists; no `out_V32b` derived output directory exists in current TX project root, so do not claim a full V36+1024Last WBF result is reusable."
+  },
+  "production_readiness": {
+    "checked_utc": "2026-12-07T10:50:03.139613+00:00",
+    "known_directories_checked": true,
+    "h600_assets_only": true,
+    "test1000_export_or_report_found": false,
+    "test_prediction_contents_read": false,
+    "statement": "Only H600 endpoints and H600 candidate/result directories were found in the explicitly enumerated caches. No Test1000 prediction export/report sidecar is present in those known directories. After H600 recipes are frozen, matching Test caches must be generated/located; no Test metrics may select arms."
+  },
+  "current_parallel_status": {
+    "captured_utc": "2026-12-07T10:44:15.607424+00:00",
+    "host": "luqie-TX-linux",
+    "cpu": {
+      "logical": 16,
+      "physical": 8,
+      "topology": "0-7 paired with 8-15",
+      "vmstat_idle_percent": 92
+    },
+    "memory": {
+      "total_bytes": 15465291776,
+      "available_bytes": 11306631168,
+      "used_bytes": 4158660608
+    },
+    "psi": {
+      "cpu": {
+        "avg10": 0,
+        "avg60": 0,
+        "avg300": 0
+      },
+      "memory": {
+        "avg10": 0,
+        "avg60": 0,
+        "avg300": 0
+      },
+      "io": {
+        "avg10": 0,
+        "avg60": 0.4,
+        "avg300": 0.52
+      }
+    },
+    "r45_training_unit": "mmd-r45-nvme.service inactive",
+    "previous_r45_joint_attempt": "attempt-01 completed 12/12 groups exit0; no same R45 joint combination active at snapshot",
+    "active_parallel_job": {
+      "pid": 88662,
+      "kind": "R47 H600 actual GPU scoring",
+      "command": "research/r47/diagnose.py --root ... --selection h600 --role Final100 --modes actual --device cuda --budget-minutes 120"
+    },
+    "wbf_conf_tasks": "historical thr-02-V35/V37 and phase1b complete; no active WBF process",
+    "rpsb_query": "no active matching process; prior listed user units are failed/inactive and were not waited on",
+    "rationale": "Current resources allow CPU work; no task was stopped or modified."
+  },
+  "production_directory_inventory": {
+    "endpoint_final": [
+      "candidates.json.gz",
+      "report.json"
+    ],
+    "endpoint_best": [
+      "candidates.json.gz",
+      "report.json"
+    ],
+    "route2_inputs": [
+      "route2-dfine-l8_s0-last.json.gz",
+      "route2-r10-a0-whole768.json.gz",
+      "route2-r10-a1-tile768.raw.json.gz",
+      "route2-r10-a1-tile768.json.gz"
+    ],
+    "b3_dump": [
+      "B0raw-candidates.json.gz",
+      "B3-candidates.json.gz",
+      "B3dropOnly-candidates.json.gz",
+      "b3_results.json"
+    ],
+    "r47_final_actual": [
+      "Final100-candidates.json",
+      "Final100-complete.json"
+    ],
+    "r47_final_biasfix": [
+      "Final100-candidates.json",
+      "Final100-complete.json"
+    ],
+    "no_test1000_prediction_or_report_names_found": true,
+    "note": "A `source/test_fusion.py` file exists in the input directory; it is source code only, not a Test1000 prediction artifact."
+  },
+  "evidence_refs": [
+    {
+      "path": "origin/route2-teammate@cddda20:docs/route2_evidence/r45_prep/REPORT.md",
+      "scope": "R45 candidate contract, weight-4 WBF-only entry and frozen-head plan; R45 integration had been NOT RUN there"
+    },
+    {
+      "path": "/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/REPORT.md",
+      "sha256": "d5872125ef35f9e7ff9f4dc1d0a635bdd7b152634e656ad647c479d8aa40abc8",
+      "scope": "completed 12-arm H600 R45 core run"
+    },
+    {
+      "path": "/Users/hualaiwu/Documents/mmd/docs/evidence/wbf_conf_20261207/thresholds-v35-v38.json",
+      "sha256": "f23ef29a1d424b9efc9231d7012a7246d7a5a60de6fb0943cc75a7808b54ea9f",
+      "scope": "exact V35 AVG tau/cut result"
+    },
+    {
+      "path": "/Users/hualaiwu/Documents/mmd/docs/evidence/spatial_rgbir_20261207/r10-b3-dump-results.json",
+      "sha256": "c7ec103cd8dcc5e29fe4c8b87213df86b977dfaeb726e118c89a5d1ca5dd9336",
+      "scope": "R10 A0/B3 H600 source bank and score report"
+    },
+    {
+      "path": "/Users/hualaiwu/Documents/mmd/docs/evidence/spatial_rgbir_20261207/r47-strongpool-analysis.json",
+      "sha256": "c9b4b20745ecab3dcfc56dccfa6a1f5c2bb1d691f4e4d15989101c788b71b4aa",
+      "scope": "R47 actual/biasfix H600 evidence and source results"
+    },
+    {
+      "path": "/Users/hualaiwu/Documents/mmd/docs/evidence/spatial_rgbir_20261207/r47-strongpool-20arms.json",
+      "sha256": "85aad6b594efb5cd5c49cc47e1c8d8020bfa92707dd58aa796dce595a52f445f",
+      "scope": "R47 four-context frozen-pool donor effects"
+    },
+    {
+      "path": "/Users/hualaiwu/Documents/mmd/docs/MMD_wbf_conf_phase1.md",
+      "sha256": "c209db75357ac2f81a3a5cafc9768e988f57a326e6f7741db7b69a00a3927aa9",
+      "scope": "WBF tau/cut implementation semantics"
+    }
+  ]
+}

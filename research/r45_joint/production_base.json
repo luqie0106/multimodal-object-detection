@@ -1,0 +1,83 @@
+{
+  "verified_on": "tx via existing frozen SHA records; metadata only, no Test prediction reads",
+  "recipe_sha256": "1ff2d17fe83375dda9537e5ab0ff04571c7606a276e2c9e978fb26aaf0c21838",
+  "adaptation_sha256": "18fbf9c47c894ae4ef7f7d6bb39db07880850089e4e677e4349ed36a1e48eb33",
+  "full_parent": {
+    "id": "R34",
+    "weight": 4,
+    "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+  },
+  "versions": {
+    "V35": {
+      "context": "V30",
+      "method": "ExpandedContext",
+      "head": {
+        "path": "runs/ops/r44-production/adaptation/models/V30-full.joblib",
+        "sha256": "d7781dc605b36aef54997a76e30826ef929890c1312e471a0613287389395724",
+        "n_features": 35,
+        "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+      },
+      "base_production_weight": 32.5,
+      "base_proxy_weight": 28.5,
+      "old_additions": {
+        "Best": 4,
+        "C4": 4
+      },
+      "best_weight": 4
+    },
+    "V36": {
+      "context": "V32",
+      "method": "TransferExpanded",
+      "head": {
+        "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+        "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+        "n_features": 32,
+        "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+      },
+      "base_production_weight": 32.5,
+      "base_proxy_weight": 28.5,
+      "old_additions": {
+        "Best": 2,
+        "Final": 2,
+        "C4": 4
+      },
+      "best_weight": 2
+    },
+    "V37": {
+      "context": "V32",
+      "method": "ExpandedContext",
+      "head": {
+        "path": "runs/ops/r44-production/adaptation/models/V32-full.joblib",
+        "sha256": "45506a0eb191523913a136a1611fc3e0e4b435bd21e4c52de9cb3b4b8f6f2f55",
+        "n_features": 35,
+        "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+      },
+      "base_production_weight": 32.5,
+      "base_proxy_weight": 28.5,
+      "old_additions": {
+        "Best": 2,
+        "Final": 2,
+        "C4": 4
+      },
+      "best_weight": 2
+    },
+    "V38": {
+      "context": "V28",
+      "method": "TransferExpanded",
+      "head": {
+        "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+        "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+        "n_features": 32,
+        "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+      },
+      "base_production_weight": 36.5,
+      "base_proxy_weight": 32.5,
+      "old_additions": {
+        "C3": 4,
+        "Best": 4,
+        "C4": 4
+      },
+      "best_weight": 4
+    }
+  }
+}
