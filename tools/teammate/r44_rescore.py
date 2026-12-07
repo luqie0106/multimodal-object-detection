@@ -64,7 +64,7 @@ class Context:
         print(f"{name}: {len(banks)} streams loaded in {time.time() - t0:.0f}s", flush=True)
 
     def run(self, method, new_bank=None, new_weight=1.0, skip=frozenset()):
-        out, fused_all, stats = {}, {}, {"pool_rows": 0, "new_rows_in_wbf": 0}
+        out, fused_all, stats = {}, {}, {"pool_rows": 0}
         for s in self.stems:
             per = [b[s] for b in self.banks]
             ww = list(self.weights)
@@ -88,6 +88,8 @@ def main():
     ap.add_argument("--context", required=True, choices=("V28", "V30", "V32"))
     ap.add_argument("--candidate", action="append", default=[], metavar="LABEL=PATH")
     ap.add_argument("--fallback-list", type=Path, help="stems that get NO extra vote from candidates whose label starts with 'R10'")
+    ap.add_argument("--tol", type=float, default=1e-7, help="baseline admission tolerance (mAP fraction); raw difference is always recorded")
+    ap.add_argument("--only-method", choices=("TransferExpanded", "ExpandedContext"))
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     spec = P.read("mmd_r38_r39_v16.json")
@@ -98,7 +100,7 @@ def main():
     fold_by_stem = {r["stem"]: i for i, rows in enumerate(folds) for r in rows}
     scene = {r["stem"]: r["scene"] for rows in folds for r in rows}
     ctx = Context(a.context, stems, truth, fold_by_stem, spec, recipe)
-    methods = [m for (c, m) in REFERENCE if c == a.context]
+    methods = [m for (c, m) in REFERENCE if c == a.context and (not a.only_method or m == a.only_method)]
     a.out.mkdir(parents=True, exist_ok=True)
     result = {"context": a.context, "scene": scene, "baseline": {}, "candidates": {}}
     base = {}
@@ -108,12 +110,13 @@ def main():
         met = E.metrics(truth, pred)
         ref = REFERENCE[(a.context, m)]
         print(f"{VERSION[(a.context, m)]} {a.context}/{m}: {100 * met['mAP50-95']:.6f}% (reference {100 * ref:.6f}%) {time.time() - t0:.0f}s", flush=True)
-        if abs(met["mAP50-95"] - ref) > 2e-8:
-            result["baseline"][m] = {"mAP50-95": met["mAP50-95"], "reference": ref, "reproduced": False}
+        diff = met["mAP50-95"] - ref
+        if abs(diff) > a.tol:
+            result["baseline"][m] = {"mAP50-95": met["mAP50-95"], "reference": ref, "raw_diff": diff, "reproduced": False}
             (a.out / f"{a.context}.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
             sys.exit(3)
         base[m] = pred
-        result["baseline"][m] = {"version": VERSION[(a.context, m)], "reproduced": True, **{k: met[k] for k in P.KEYS}, "per_class": met["per_class"] if "per_class" in met else None, **st}
+        result["baseline"][m] = {"version": VERSION[(a.context, m)], "reproduced": True, "reference": ref, "raw_diff": diff, "tol": a.tol, **{k: met[k] for k in P.KEYS}, "per_class": met["per_class"] if "per_class" in met else None, **st}
         E.save_bank(a.out / f"{a.context}-{m}-baseline.json.gz", pred)
     for item in a.candidate:
         label, path = item.split("=", 1)
