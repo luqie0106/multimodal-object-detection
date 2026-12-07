@@ -71,7 +71,19 @@ B3 clearly beats B0 and the CI excludes zero, and it recovers the AP95 that tile
 
 ### V35–V38 limitation
 
-Not run, for two reasons. (1) The task only calls for the strong-pool marginal check if the result supports the per-edge mechanism; B3 does not separate from A0 or B2, so the condition is not met. (2) The R10 raw rows are tile detections from one D-FINE-L checkpoint, and the fixed-cluster adapter needs tiled raw rows with tile ids. I did not find such rows for V35–V38 pool members, but I only inspected the R47 preflight JSON (it does not carry the R10 holdout SHA) and did not search every asset, so "absent" is not established. Producing them would need new tiled GPU inference, which is outside this task. No V35–V38 gain is claimed.
+Not run. The reviewer asked to keep the strong-pool check open on the strength of the coordinate contribution (+0.460 pp vs B3dropOnly, CI excludes 0; AP95 +3.08 pp), so the assets were checked. Two experiments must not be confused.
+
+**CPU-A: reuse B3 as an extra candidate stream (no new inference).**
+- Same images: the R10 manifest and the pinned pool H600 manifest (`mmd_r38_r39_v16.json` → `.e02-split/multimodal_val_30.txt`) share all 600 stems (intersection 600/600).
+- **Blocking gap: per-box B3 predictions were never persisted.** `b3_results.json` holds only aggregates; the runner kept the B3 boxes in memory and wrote nothing else (`b3-01-full` has no prediction file). Persisting them means re-running the unchanged runner with a dump (about 85 s CPU, bit-identical by the parity gate), which the reviewer excluded as "do not recompute B3". Not done; needs a decision.
+- Contract limits even with boxes: V36/V38 use the 32-D TransferExpanded head, which is kind-independent, and `research/r45/evaluate.py::add_native_rows` already appends an extra raw stream as kind −1, so a B3 stream could be added there. V35/V37 use the 35-D head with a 3-kind one-hot (WBF/C4/Best); a new kind is outside the frozen head, and V37 explicitly forbids relabeling a stream as an unseen kind. Putting B3 inside the frozen WBF would change the frozen stream list and weights. So CPU-A could cover V36/V38 only, as an added native stream.
+- The B3 stream comes from one D-FINE-L RGB checkpoint (`3a76a83c…`) at mAP 50.38, against about 59.9 for the pools. Its checkpoint SHA does not appear in the frozen pool spec; I did not verify whether it is related to the pool's RGBIR D-FINE stream R6.
+
+**GPU-B: regenerate tiled candidates for the strong parents.** The 19 frozen base streams contain one tiled stream (`F1/r1_tiles_2x2`), none for Final/Best/C4 or the D-FINE-L parent with R10 geometry. Per-edge fusion on them needs raw rows with tile ids and pre-clip coordinates from new tiled GPU inference on H600, plus the same on Test1000 for any submission. NOT RUN; R45 owns the GPU.
+
+**Production path.** The R10 A0/A1 caches are H600-only. A `find / -xdev` by the names `route2-dfine-l8_s0*` and `route2-r10-*` found nothing on Tianxuan outside `inputs/`; I did not search for Test1000 candidates or the checkpoint by content, so their absence is not established. A positive CPU-A result would remain an H600 proxy; a submission would need tiled Test1000 candidates, which as far as examined means GPU inference.
+
+No V35–V38 gain is claimed.
 
 ### Reproduction
 
@@ -99,4 +111,4 @@ python3 -m unittest discover -s research/spatial_edge -p 'test_*.py' -v
 |---|---|---|---|---|---|---|
 | R10 B0/B1/B2 review | Historical A0+A1 H600 mAP 48.4201 / 48.9814 / 50.2694 | Actual complete 600-draw CPU replay exit0; B2 mAP CI crosses zero and AP90 remains −1.0470 pp | Not applicable; this is a single-model legacy pool | Historical GPU inference plus CPU scoring; current task performed complete CPU replay | Historical H600, one D-FINE-L checkpoint | Keep as mechanism context; do not call a production result |
 | B3 edge-visible fusion | Historical B0, mAP 48.4201 | 50.3782 (+1.958 vs B0, CI [+0.971, +3.672]); vs A0 +0.311 and vs B2 +0.109, both CIs cross zero; deletion alone gives +1.498, coordinates +0.460 | Not applicable; single-model H600 | 0 GPU; 85 s CPU on TX | Complete, exit0, adapter parity gate passed | Do not claim the slicing route works; mechanism is repairable cut-edge damage, mostly deletion |
-| V35–V38 strong pools | Frozen no-Full H600 proxy pools | NOT RUN | NOT RUN | 0 | Trigger not met (B3 does not beat A0/B2); tiled raw rows for pool members not found, search not exhaustive | Do not infer a V35–V38 gain from legacy R10 |
+| V35–V38 strong pools | Frozen no-Full H600 proxy pools | NOT RUN | NOT RUN | 0 | CPU-A blocked: per-box B3 predictions not persisted (re-dump = recompute B3, needs a decision) and only V36/V38 32-D could take it; GPU-B needs new tiled inference; Test1000 tiled candidates not found (search by name only) | Do not infer a V35–V38 gain from legacy R10 |
