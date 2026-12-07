@@ -1,0 +1,73 @@
+{
+ "scope": "R47 Final100 same-backend GPU replay, full H600 (600 img, 4028 GT), V30 no-Full pool slot replacement; frozen heads; no CI computed; no Test1000",
+ "gpu_runs": {
+  "h600-actual": "exit 0",
+  "h600-biasfix": "exit 0",
+  "score-actual": "exit 0",
+  "score-biasfix": "exit 0"
+ },
+ "actual": {
+  "native": {
+   "mAP50-95": 0.5476498978775615,
+   "AP50": 0.8083830485068361,
+   "AP75": 0.5707673741005986,
+   "AP90": 0.2556049867117353,
+   "AP95": 0.08565452977991797
+  },
+  "fused_pool": {
+   "mAP50-95": 0.597449972584882,
+   "AP50": 0.8508272530561395,
+   "AP75": 0.6376738983030887,
+   "AP90": 0.281385614449352,
+   "AP95": 0.09397415173186965
+  }
+ },
+ "biasfix": {
+  "native": {
+   "mAP50-95": 0.547174185167682,
+   "AP50": 0.8084293711164338,
+   "AP75": 0.5709422237351577,
+   "AP90": 0.25559897150518907,
+   "AP95": 0.08091343900605756
+  },
+  "fused_pool": {
+   "mAP50-95": 0.5979554755324434,
+   "AP50": 0.8511975966644187,
+   "AP75": 0.6379951522682167,
+   "AP90": 0.2820465123614196,
+   "AP95": 0.09419311268653283
+  }
+ },
+ "biasfix_delta_vs_actual": {
+  "native": {
+   "mAP50-95": -0.00047571270987945,
+   "AP50": 4.632260959769319e-05,
+   "AP75": 0.0001748496345590489,
+   "AP90": -6.015206546250429e-06,
+   "AP95": -0.00474109077386041
+  },
+  "fused_pool": {
+   "mAP50-95": 0.0005055029475614647,
+   "AP50": 0.0003703436082792555,
+   "AP75": 0.00032125396512794335,
+   "AP90": 0.0006608979120675817,
+   "AP95": 0.00021896095466317211
+  }
+ },
+ "gpu_actual_vs_historical_cache": {
+  "cpu_rows": 179956,
+  "historical_rows": 179956,
+  "same_class_matches": 179933,
+  "unmatched_cpu_rows": 23,
+  "unmatched_historical_rows": 23,
+  "max_abs_score": 0.009329596534371376,
+  "median_matched_iou": 0.9999923245668357
+ },
+ "cpu_r47_reference": {
+  "pool_actual": 0.597439,
+  "pool_biasfix": 0.597961,
+  "pool_delta_pp": 0.0522,
+  "single_actual": 0.547616,
+  "single_biasfix": 0.547412
+ }
+}

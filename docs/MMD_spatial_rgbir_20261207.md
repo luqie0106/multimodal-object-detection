@@ -67,8 +67,20 @@ Query诊断已在天选实际跑通历史准入四图，exit0；正式600图缓�
 | Query预算 | 历史四图original300 mAP .34154% | query-first300 .33057%，只作代码准入 | 尚未完成 | CPU .1644秒，RSS42.05MiB | 四图流程证据，不代表正式模型 | 原评分结束后CPU缓存诊断；信息不足则停止 |
 | Patch相位、IR受控平移 | — | 未执行 | 未知 | 0 | 前置条件未满足 | 暂缓，不抢正式任务资源 |
 
-交付边界：R10 B3单模型H600已完成；四池B3净收益NOT RUN。矩形C4 GPU准入与配对推理、biasfix生产验证、RPSB两步准入均为NOT RUN，等R45正式训练及评分链结束后按GPU串行顺序执行。
+交付边界：R10 B3单模型H600已完成；四池B3净收益NOT RUN。R45结束后已完成：C4矩形GPU全H600配对推理(−3.6pp，不进强池)、RPSB真实检测两次update工程准入(attempt05)、R47 Final100同后端GPU重放actual/biasfix(见下)。仍NOT RUN：RPSB b2显存/吞吐与收益评分、矩形重训。
 
 ## 最终验收更新
 
 矩形CPU attempt05已完成，systemd ExecMainStatus=0、receipt passed=true。1张原始1024方形与适配后同CPU输出逐项完全一致；16张1344×768矩形均完成。总耗时86.780秒、矩形平均4.523秒/图、峰值RSS1887.74MiB。feature shapes为96×168、48×84、24×42，anchors21168。此为CPU工程准入通过，未评分AP、未运行GPU或完整H600，不能据此认定算法收益。机器回执：[rect-cpu-attempt05.json](evidence/spatial_rgbir_20261207/rect-cpu-attempt05.json)。
+
+
+## R47 同后端 GPU 重放(2026-12-07,R45 结束后)
+
+天选 RTX 5050,FP32、TF32 关闭,Final100,全 H600(600 图,4028 GT),V30 无 Full 池 Best 槽位替换,冻结头,无 CI,不读 Test1000。四个阶段(`h600-actual`、`h600-biasfix`、`score-actual`、`score-biasfix`)退出码均为 0。
+
+| 臂 | 强池 mAP50-95 | AP90 | AP95 | 单模型 mAP50-95 |
+|---|---|---|---|---|
+| actual | 59.745 | 28.139 | 9.397 | 54.765 |
+| biasfix | 59.796 | 28.205 | 9.419 | 54.717 |
+
+biasfix 相对 actual:强池 +0.051 pp,单模型 −0.048 pp。CPU 版 R47 为强池 +0.052 pp,与之吻合。GPU actual 与历史缓存逐行匹配 179,933/179,956,23 行未匹配,已匹配 IoU 中位 0.99999。这是单一 V30 池、无 CI 的微弱正向,按候选准入原则只作试验配方保留,不称稳定增益;V35/V38 的 donor 探针性质不变。机器记录:`evidence/spatial_rgbir_20261207/r47-gpu-h600-actual-biasfix.json`;启动脚本 `research/r47/launch_gpu.sh`;天选 `runs/ops/r47-gpu-20261207/`。
