@@ -1,0 +1,100 @@
+{
+  "schema": "mmd-spatial-rect-c4-gpu-h600-v1",
+  "status": "complete",
+  "passed": true,
+  "exit_code": 0,
+  "git_commit": "2083d5b92b1c7edcd2a7e19880832fbc9caa95e1",
+  "host": "luqie-TX-linux",
+  "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "torch": "2.7.1+cu128",
+  "torchvision": "0.22.1+cu128",
+  "fp32": true,
+  "tf32": false,
+  "batch": 1,
+  "images": 600,
+  "limit": 0,
+  "h600_manifest_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+  "checkpoint_sha256": "ce9127da2f044c1d6c0602391f1267d1abe604c5b0be99f141c9cb838175d12c",
+  "loaded_ema_sha256": "a9c0bdfaa3d76d4059d7c967170564d7d56239aa1ea55ea3a2e8be627a4964ea",
+  "frozen_cache_sha256": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08",
+  "square_hw": [
+    1024,
+    1024
+  ],
+  "rectangle_hw": [
+    768,
+    1344
+  ],
+  "feature_shapes_h_w": [
+    [
+      96,
+      168
+    ],
+    [
+      48,
+      84
+    ],
+    [
+      24,
+      42
+    ]
+  ],
+  "anchor_count": 21168,
+  "position_extension": {
+    "patch_scope": "in-memory only; C4 source files and checkpoint untouched",
+    "original_square_encoding_exact": true,
+    "rectangular_order": "feature H-major/W-minor row-major",
+    "square_axis_convention_preserved": true
+  },
+  "adapter_parity": {
+    "images": 16,
+    "exact": true,
+    "max_abs_delta": 0.0,
+    "tolerance": 1e-06
+  },
+  "square_vs_frozen_cache": {
+    "images": 600,
+    "same_length": 599,
+    "mean_rank_class_agreement": 0.9566058771477427,
+    "max_abs_delta_cxcywh_score": [
+      0.951104008158048,
+      0.964563517217283,
+      0.8730585555235545,
+      0.9819586727354261,
+      0.009000390768051147
+    ],
+    "scope": "same-GPU square vs frozen historical cache; cross-device diagnostic only"
+  },
+  "rows": {
+    "square": 179892,
+    "rect": 179918
+  },
+  "seconds_per_image": {
+    "square": 0.1477856738416934,
+    "rect": 0.1453454477898049
+  },
+  "peak_cuda_allocated_mib": 628.1650390625,
+  "peak_cuda_reserved_mib": 766.0,
+  "vram_free_at_start_mib": 7664.125,
+  "peak_rss_mib": 2078.8359375,
+  "wall_seconds": 213.2320103009988,
+  "runtime_compatibility": {
+    "alias_installed": true,
+    "purpose": "existing pycocotools symbols for unused eager imports only",
+    "evaluator_instantiated": false,
+    "dependency_installs": 0
+  },
+  "optional_stubs": {
+    "calflops": true,
+    "defusedxml": true
+  },
+  "artifacts": {
+    "square": "square_gpu.json.gz",
+    "rect": "rect_gpu.json.gz"
+  },
+  "limitations": [
+    "no labels/AP in this stage",
+    "square control is the same-GPU run, not the frozen cache",
+    "rectangle uses the in-memory position/anchor adapter admitted on CPU (attempt05)"
+  ]
+}
