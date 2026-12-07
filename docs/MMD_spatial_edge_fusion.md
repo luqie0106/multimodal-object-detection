@@ -69,7 +69,7 @@ Experiment `spatial-edge-20261207-r10-b3`. Scope: A0 whole-image 768 + R10 raw t
 
 B3 clearly beats B0 and the CI excludes zero, and it recovers the AP95 that tile cutting destroyed (8.64 vs A0 8.71). It does **not** separate from A0 (+0.31 pp, CI crosses zero, AP90 −0.76 pp) or from the cheaper B2 deletion control (+0.11 pp, CI crosses zero). Most of the mAP gain comes from deleting clusters, which B2 already does without per-edge logic, and a single rare class carries about 60% of it. Per-edge fusion contributes a real but small, high-IoU localization gain (AP95 +3.08 pp, +44 IoU.95 matches against 2 lost). **This does not show that the slicing route is effective**; it shows that the cut-edge damage in B0 is repairable. Single checkpoint, one holdout, exploratory.
 
-### V35–V38 limitation
+### V35–V38 limitation (asset check before the approved re-dump; resolved by the next section for H600)
 
 Not run. The reviewer asked to keep the strong-pool check open on the strength of the coordinate contribution (+0.460 pp vs B3dropOnly, CI excludes 0; AP95 +3.08 pp), so the assets were checked. Two experiments must not be confused.
 
@@ -84,6 +84,28 @@ Not run. The reviewer asked to keep the strong-pool check open on the strength o
 **Production path.** The R10 A0/A1 caches are H600-only. A `find / -xdev` by the names `route2-dfine-l8_s0*` and `route2-r10-*` found nothing on Tianxuan outside `inputs/`; I did not search for Test1000 candidates or the checkpoint by content, so their absence is not established. A positive CPU-A result would remain an H600 proxy; a submission would need tiled Test1000 candidates, which as far as examined means GPU inference.
 
 No V35–V38 gain is claimed.
+
+### B3 as an extra WBF stream in V35–V38 (approved CPU rescoring, H600 only)
+
+Experiment `spatial-edge-20261207-b3-pool-rescore`. The approved re-dump (`b3-02-dump`, exit0, 86 s) persisted per-box B0raw / B3 / B3dropOnly banks; every metric equals `b3-01-full` (only 13 cohort floats differ, at most 2.2e-16). Wiring follows the teammate-verified `tools/teammate/r44_rescore.py`: rebuild the frozen no-Full proxy, reproduce the recorded baseline (tolerance 1e-7 mAP fraction; all four reproduced, V37 −3.07e-8 as the teammate also saw), append **one extra WBF stream** (class-aware NMS 0.70, fixed weight 1, never aliased as C4/Best/Final/C3), WBF total weight becomes base+1, frozen scene-fold OOF heads, no refit, no weight search. This is a new WBF stream, not a new native alternative source, so no 35-D one-hot kind is needed or invented. The teammate script itself cannot run on Tianxuan (its imports require Windows), so [rescore_pools.py](../research/spatial_edge/rescore_pools.py) re-implements the same wiring on the portable R47 loading path. Cross-check: V36+A0 +0.031 and V36+A1 −0.006 equal the teammate's numbers.
+
+Δ mAP50–95 vs the frozen baseline, pp (scene bootstrap, 600 draws, seed 20261207); baselines V35 59.8070, V36 59.9834, V37 59.9470, V38 60.0255:
+
+| Stream | V36 (32-D) | V38 (32-D) | V35 (35-D) | V37 (35-D) |
+|---|---|---|---|---|
+| A0 whole 768 | +0.031 [−0.09, +0.17] | +0.007 [−0.05, +0.09] | −0.039 [−0.22, +0.07] | +0.003 [−0.15, +0.13] |
+| A1 tile 768 | −0.006 [−0.11, +0.12] | +0.003 [−0.12, +0.13] | −0.087 [−0.22, +0.01] | −0.018 [−0.13, +0.24] |
+| B0raw | +0.001 [−0.11, +0.15] | +0.054 [−0.04, +0.16] | −0.013 [−0.19, +0.06] | −0.041 [−0.14, +0.25] |
+| B3dropOnly | +0.026 [−0.09, +0.16] | +0.058 [−0.04, +0.16] | −0.011 [−0.19, +0.07] | −0.032 [−0.13, +0.26] |
+| **B3** | **+0.024** [−0.09, +0.16] | **+0.059** [−0.04, +0.16] | **+0.001** [−0.18, +0.08] | **−0.032** [−0.13, +0.26] |
+
+Paired differences of B3 (pp): vs B3dropOnly −0.002 / +0.001 / +0.012 / −0.000 (V36/V38/V35/V37; every CI contains 0); vs B0raw +0.024 [−0.002, +0.048] / +0.005 / +0.014 / +0.009; vs A0 −0.007 / +0.051 / +0.040 / −0.035; vs A1 +0.030 / +0.056 / +0.088 / −0.014. All CIs cross zero.
+
+Top-100 same-class IoU coverage, B3 vs baseline (new/lost GT): IoU.90 +27/−14 (V36), +19/−9 (V38), +22/−14 (V35), +27/−15 (V37); IoU.95 +8/−4, +6/−7, +4/−5, +8/−5. AP90 for B3: +0.176 / −0.017 / +0.104 / +0.177 pp.
+
+Reading. (1) Inside the strong pools B3 is at most a weak positive: +0.059 (V38) and +0.024 (V36), ≈0 on V35 and negative on V37; mean over the four 0.013 pp. (2) The B3 − B3dropOnly difference is ≈0 everywhere, so the coordinate repair that was worth +0.46 pp on the single model contributes essentially nothing once the stream is one of 20+ WBF votes; the single-model AP95 gain does not carry over. (3) B3 is not reliably better than simply adding A0 (better on V38/V35, worse on V36/V37). (4) The size of these deltas is within the range the H600 proxy overstates online (earlier rounds measured a roughly 0.45 factor), so no stable gain is claimed. Under the production-admission rule (cheap candidate, weak positive allowed, never described as stable) B3 as a weight-1 WBF stream qualifies for a trial recipe on V38 (+0.059) and, more weakly, V36 (+0.024); V35 and V37 do not. Caveat that blocks any submission: the stream needs the same D-FINE-L RGB checkpoint run at whole-image 768 and in 768 tiles on Test1000. The H600 caches cannot be reused, and that inference is GPU work I have not scheduled behind R45. I did not check that Test1000 inputs or the checkpoint file are in place.
+
+Operational notes. First attempt `pool-rescore-01` scored V36 completely, then exited 1 on a key typo in my progress print (score.json was already saved and is valid); the fix reran only V38, V35, V37 as `pool-rescore-02` (exit0, 1379 s, peak RSS 1.73 GB, CPU5, nice 19, one thread, MemoryMax 3G, no GPU; R45 step 5998 → 6063 meanwhile, not signalled). Evidence: [V36](evidence/spatial_rgbir_20261207/b3-pool-rescore-V36.json), [V38/V35/V37](evidence/spatial_rgbir_20261207/b3-pool-rescore-V38-V35-V37.json), [dump results](evidence/spatial_rgbir_20261207/r10-b3-dump-results.json). Bank SHAs: B0raw `3bb53342…c56be4e`, B3 `a652de13…2615bd7`, B3dropOnly `75425efc…483f43`; `rescore_pools.py` `5c7041377339522ebd84c11e56a4a1bef4a10a25946f28a0528d470e0e6b5fc2`; score.json V36 `edc2c87b…242007`, others `764af941…ee505e`.
 
 ### Reproduction
 
@@ -111,4 +133,4 @@ python3 -m unittest discover -s research/spatial_edge -p 'test_*.py' -v
 |---|---|---|---|---|---|---|
 | R10 B0/B1/B2 review | Historical A0+A1 H600 mAP 48.4201 / 48.9814 / 50.2694 | Actual complete 600-draw CPU replay exit0; B2 mAP CI crosses zero and AP90 remains −1.0470 pp | Not applicable; this is a single-model legacy pool | Historical GPU inference plus CPU scoring; current task performed complete CPU replay | Historical H600, one D-FINE-L checkpoint | Keep as mechanism context; do not call a production result |
 | B3 edge-visible fusion | Historical B0, mAP 48.4201 | 50.3782 (+1.958 vs B0, CI [+0.971, +3.672]); vs A0 +0.311 and vs B2 +0.109, both CIs cross zero; deletion alone gives +1.498, coordinates +0.460 | Not applicable; single-model H600 | 0 GPU; 85 s CPU on TX | Complete, exit0, adapter parity gate passed | Do not claim the slicing route works; mechanism is repairable cut-edge damage, mostly deletion |
-| V35–V38 strong pools | Frozen no-Full H600 proxy pools | NOT RUN | NOT RUN | 0 | CPU-A blocked: per-box B3 predictions not persisted (re-dump = recompute B3, needs a decision) and only V36/V38 32-D could take it; GPU-B needs new tiled inference; Test1000 tiled candidates not found (search by name only) | Do not infer a V35–V38 gain from legacy R10 |
+| V35–V38 strong pools (H600 proxy, B3 as one weight-1 WBF stream) | Frozen no-Full baselines 59.807 / 59.983 / 59.947 / 60.026 | B3 Δ: V35 +0.001, V36 +0.024, V37 −0.032, V38 +0.059 pp; all CIs cross 0; B3 − B3dropOnly ≈ 0 everywhere | Weak positive on V38/V36 only; not a stable gain | 0 GPU; CPU 1379 s + 86 s re-dump | H600 proxy, 4 pools, one checkpoint; baselines reproduced | Trial-recipe candidate on V38 (then V36) under the production-admission rule; Test1000 needs D-FINE-L whole+tile inference (GPU), not scheduled |

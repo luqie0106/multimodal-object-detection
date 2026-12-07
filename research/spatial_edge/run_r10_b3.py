@@ -261,6 +261,13 @@ def cohort_summary(system_stats, targets):
             "matched_gt": {f"{t:.2f}": len(matches[t] & targets) for t in IOU_THRESHOLDS}}
 
 
+def write_bank(path: Path, predictions) -> str:
+    """Persist per-box predictions in the save_bank layout read by the R44 rescoring tools."""
+    raw = {stem: [[b.category, *b.xywh, b.confidence] for b in boxes] for stem, boxes in predictions.items()}
+    path.write_bytes(gzip.compress(json.dumps(raw, allow_nan=False).encode(), mtime=0))
+    return digest(path)
+
+
 def point_scores(prep, ones):
     m = prep.evaluate(ones)
     return {"mAP50-95": float(m.mean() * 100), **{k: float(m[i] * 100) for k, i in METRIC_INDEX.items()}}
@@ -411,6 +418,12 @@ def main():
               "b3_audit": b3_audit, "parity_vs_completed_replay": parity, "parity_tolerance_pp": PARITY_TOL_PP,
               "runner_sha256": digest(Path(__file__).resolve())}
     args.output.mkdir(parents=True, exist_ok=False)
+    bank_sha = {}
+    if not args.b0_only:
+        for name in ("B0raw", "B3", "B3dropOnly"):
+            if name in preds:
+                bank_sha[name] = write_bank(args.output / f"{name}-candidates.json.gz", preds[name])
+    common["candidate_banks_sha256"] = bank_sha
     if args.b0_only:
         common["seconds"] = monotonic() - started
         (args.output / "b0_adapter_check.json").write_text(json.dumps(common, indent=2) + "\n", encoding="utf-8")

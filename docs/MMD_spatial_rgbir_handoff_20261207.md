@@ -48,6 +48,6 @@ ssh tx 'cat /home/luqie/projects/mmd/runs/ops/spatial-query-20261207/formal-foll
 
 ## 最终交付补充
 
-R10 B0/B1/B2完整回放已exit0；B3单模型H600已于2026-12-07完成（适配器门禁`b3-01-b0check`、完整`b3-01-full`均在天选`runs/ops/spatial-edge-20261207/`，exit0），结果见[逐边融合专项](MMD_spatial_edge_fusion.md)。禁止重新研究或重跑旧CI与B3。V35–V38 B3为NOT RUN。矩形attempt05与Query正式后续服务已经独立启动，继续由systemd持有，不依赖本次会话；以各自退出码/receipt验收，active不等于passed。RPSB GPU留后续，没有排队新GPU任务。
+R10 B0/B1/B2完整回放已exit0；B3单模型H600已于2026-12-07完成（适配器门禁`b3-01-b0check`、完整`b3-01-full`均在天选`runs/ops/spatial-edge-20261207/`，exit0），结果见[逐边融合专项](MMD_spatial_edge_fusion.md)。禁止重新研究或重跑旧CI与B3。V35–V38 H600代理复评已完成（B3逐框预测已导出到`b3-02-dump`，复评`pool-rescore-01/02`，exit0），结果见专项文档；Test1000所需GPU推理NOT RUN。矩形attempt05与Query正式后续服务已经独立启动，继续由systemd持有，不依赖本次会话；以各自退出码/receipt验收，active不等于passed。RPSB GPU留后续，没有排队新GPU任务。
 
 最终状态：矩形attempt05已完成exit0（86.780秒，RSS1887.74MiB），无需重跑。R45原服务与独立Query后续服务由systemd持有，可在会话结束后继续，Linger=yes。B3已完成，无需接续。剩余GPU工作按顺序：R45正式训练及评分 → C4矩形准入与配对推理 → 必要的biasfix验证 → RPSB两步准入，均为NOT RUN。
