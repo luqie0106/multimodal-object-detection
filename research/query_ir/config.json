@@ -1,0 +1,23 @@
+{
+  "schema": "mmd-query-ir-v1",
+  "source": "ir",
+  "head": {"width": 128, "heads": 4, "grid": 9, "corners": false},
+  "split": "fit",
+  "holdout_fold": 0,
+  "p1_plan": "runs/research/align_next_p1_20261208/plan.json",
+  "seed": 20261208,
+  "updates": 1000,
+  "accumulate": 2,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.0001,
+  "warmup": 100,
+  "clip_norm": 1.0,
+  "aux_weight": 0.1,
+  "ema_decay": 0.999,
+  "ema_warmups": 100,
+  "primary_weights": "raw",
+  "checkpoint_every": 250,
+  "wall_seconds": 1800,
+  "precision": "bf16",
+  "note": "Prepared mechanism screen, NOT a formal training approval. Same config with source=rgb is the capacity control; corners=true enables native FDR. GPU guard consumes completed P0/P1/P2 receipts or an explicit owner release, plus idle-process checks."
+}
