@@ -1,0 +1,8 @@
+P0-B run record (2026-12-08). All compute on tx (ssh tx), nice -n 10 ionice -c3, scripts in /tmp/align_p0b/ (copied from research/align_study/p0b_*.py).
+Python: /home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python  3.10.20, cv2 5.1.0, numpy 2.2.6, scipy 1.15.3, PIL 12.3.0 (no installs made).
+Seed: 20261208 (all sampling; per-image rng f"{seed}-{stem}").
+Inputs: .e02-split/multimodal_train_70.txt sha256 096e357be43225c1edbc58f7c416571bcbf6f1308baa623392261af446b602e9 (1400 Train images);
+        runs/val/mmd-r4a-scene-reviewed.json sha256 2f81b0167c74afae5fb2ae193dafdd32b49ffa26d9dcd754158fdb5207e9deb2 (scene groups).
+Order: p0b_inventory.py inventory.json -> p0b_control.py control.json 20261208 -> p0b_run.py run.jsonl --workers 4 (attempt1 had a KeyError bug on 15 images, fixed, rerun clean: run_attempt1.out kept)
+       -> p0b_analyze.py run.jsonl out -> p0b_border.py run.jsonl border.json out/global_items.csv -> p0b_scale.py run.jsonl scale.json -> p0b_sheets.py run.jsonl out/summary.json sheets
+Peak resource: 4 workers, MemAvailable stayed >=10.6 GB, memory PSI 0 throughout. No GPU, no H600/Test1000 data. mmd-* units untouched.

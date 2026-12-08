@@ -1,0 +1,20 @@
+P1-IR evidence commands (all computation on tx; Mac only wrote text)
+
+1. Script (this repo): research/align_study/p1_ir_stats.py  -> scp to tx:/tmp/align_p1ir/
+   scp research/align_study/p1_ir_stats.py tx:/tmp/align_p1ir/
+
+2. Run on tx (CPU, numpy only, nice 10 / ionice idle, memory pressure checked = 0 before run, 3 s wall, peak << 1 GB):
+   cd /tmp/align_p1ir
+   nice -n 10 ionice -c3 /home/luqie/miniconda3/envs/fusion/bin/python -B p1_ir_stats.py \
+     --evidence /home/luqie/projects/mmd/runs/research/mmd-round8-box/lineage-02/evidence \
+     --out /tmp/align_p1ir/out/p1_ir_stats.json > out/stdout.log 2> out/stderr.log
+   exit code: out/exit_code.txt (0)
+
+3. Input (read-only, SEALED, not modified): Round8 box-lineage arrays on tx
+   ~/projects/mmd/runs/research/mmd-round8-box/lineage-02/evidence/{aligned_gt.npz,objects.jsonl.gz}
+   (4028 H600 GT, 364 scenes; per-bank GT-best same-class IoU `q__BANK` and GT-best-box residual `residual__BANK`)
+
+4. Hashes: SHA256SUMS in this directory, computed on tx (sha256sum) over the same bytes.
+
+Not used: GPU, training, Test1000, any write under ~/projects/mmd, any mmd-* systemd unit.
+H600 is diagnostic only; no parameter was selected.

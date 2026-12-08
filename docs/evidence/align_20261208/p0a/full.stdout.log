@@ -1,0 +1,26 @@
+[    3.2s] autocorr {'0': 1.0000001192092896, '0.25': 0.9847836494445801, '0.5': 0.9353485107421875, '1': 0.7497736811637878, '1.5': 0.5609514713287354, '2': 0.2996135652065277, '3': 0.04998888075351715, '4': 0.000319338811095804, '5': 4.703609738498926e-05, '6': -7.412256672978401e-05, '8': 0.0007932318258099258}
+[    4.6s] sweep oracle {'0': 0.0, '0.25': 0.0, '0.5': 0.0, '1': 0.0, '2': 0.0, '3': 0.0, '4': 0.0, '5': 0.0, '6': 0.0, '7.195': 0.0}
+[    5.9s] sweep zero {'0': 0.0, '0.25': 4.0, '0.5': 8.0, '1': 16.0, '2': 32.0, '3': 48.0, '4': 64.0, '5': 80.0, '6': 96.0, '7.195': 115.12}
+[    9.2s] sweep random {'0': 63.84, '0.25': 63.79, '0.5': 63.85, '1': 63.83, '2': 66.74, '3': 72.85, '4': 80.82, '5': 93.28, '6': 107.11, '7.195': 124.42}
+[  322.0s] sweep match_cos_R5 {'0': 1.36, '0.25': 1.49, '0.5': 1.2, '1': 1.36, '2': 1.36, '3': 1.36, '4': 1.36, '5': 0.95, '6': 16.03, '7.195': 35.18}
+[ 1121.5s] sweep match_cos_R8 {'0': 1.36, '0.25': 1.49, '0.5': 1.2, '1': 1.36, '2': 1.36, '3': 1.36, '4': 1.36, '5': 1.36, '6': 1.36, '7.195': 1.46}
+[ 1159.2s] V0_orig_tanh_softmax(mech.py protocol) 100 {'epe_median_px': 32.009, 'epe_mean_px': 37.001, 'success_le4px': 0.007, 'success_le8px': 0.022, 'rec_cos': 0.378, 'nocorr_cos': 0.35} 38s
+[ 1195.6s] V0_orig_tanh_softmax(mech.py protocol) 101 {'epe_median_px': 32.006, 'epe_mean_px': 36.947, 'success_le4px': 0.006, 'success_le8px': 0.019, 'rec_cos': 0.375, 'nocorr_cos': 0.35} 36s
+[ 1234.1s] V0_orig_softsign_softmax 100 {'epe_median_px': 32.158, 'epe_mean_px': 37.009, 'success_le4px': 0.006, 'success_le8px': 0.019, 'rec_cos': 0.378, 'nocorr_cos': 0.35} 38s
+[ 1271.1s] V0_orig_softsign_softmax 101 {'epe_median_px': 32.116, 'epe_mean_px': 36.964, 'success_le4px': 0.005, 'success_le8px': 0.016, 'rec_cos': 0.375, 'nocorr_cos': 0.35} 37s
+[ 1290.1s] V0_L1only_tanh 100 {'epe_median_px': 32.001, 'epe_mean_px': 37.007, 'success_le4px': 0.007, 'success_le8px': 0.019, 'rec_cos': 0.373, 'nocorr_cos': 0.35} 19s
+[ 1309.0s] V0_L1only_tanh 101 {'epe_median_px': 32.001, 'epe_mean_px': 36.936, 'success_le4px': 0.006, 'success_le8px': 0.017, 'rec_cos': 0.37, 'nocorr_cos': 0.35} 19s
+[ 1462.1s] V0L_long_highLR_continuous_shifts 100 {'epe_median_px': 32.0, 'epe_mean_px': 37.431, 'success_le4px': 0.001, 'success_le8px': 0.002, 'rec_cos': 0.353, 'nocorr_cos': 0.35} 153s
+[ 3861.7s] V1_costvolume_input_MLP_readout 100 {'epe_median_px': 1.542, 'epe_mean_px': 1.927, 'success_le4px': 0.933, 'success_le8px': 0.998, 'rec_cos': 0.995, 'nocorr_cos': 0.35} 2400s
+[ 4006.8s] V2_ReLU3conv_RF7cells 100 {'epe_median_px': 16.545, 'epe_mean_px': 22.042, 'success_le4px': 0.047, 'success_le8px': 0.167, 'rec_cos': 0.621, 'nocorr_cos': 0.35} 145s
+[ 4200.7s] V3_ReLU3conv_dilated124_RF15cells 100 {'epe_median_px': 5.873, 'epe_mean_px': 6.64, 'success_le4px': 0.312, 'success_le8px': 0.7, 'rec_cos': 0.941, 'nocorr_cos': 0.35} 194s
+[ 4208.9s] ridge [(3, -0.0266, 0.0216), (5, -0.0566, 0.0516)]
+[ 4229.5s] xmodal same 1.0 {'cos': {'epe_median_px': 1.359, 'success_le4px': 1.0, 'success_le8px': 1.0}, 'abscos': {'epe_median_px': 1.359, 'success_le4px': 1.0, 'success_le8px': 1.0}, 'selfsim': {'epe_median_px': 1.219, 'success_le4px': 0.96, 'success_le8px': 1.0}}
+[ 4250.0s] xmodal neg 1.0 {'cos': {'epe_median_px': 89.877, 'success_le4px': 0.0, 'success_le8px': 0.0}, 'abscos': {'epe_median_px': 1.359, 'success_le4px': 1.0, 'success_le8px': 1.0}, 'selfsim': {'epe_median_px': 1.219, 'success_le4px': 0.96, 'success_le8px': 1.0}}
+[ 4270.6s] xmodal ortho 1.0 {'cos': {'epe_median_px': 84.097, 'success_le4px': 0.0, 'success_le8px': 0.0}, 'abscos': {'epe_median_px': 64.94, 'success_le4px': 0.025, 'success_le8px': 0.075}, 'selfsim': {'epe_median_px': 1.219, 'success_le4px': 0.96, 'success_le8px': 1.0}}
+[ 4291.1s] xmodal mlp 1.0 {'cos': {'epe_median_px': 80.817, 'success_le4px': 0.002, 'success_le8px': 0.006}, 'abscos': {'epe_median_px': 80.387, 'success_le4px': 0.002, 'success_le8px': 0.007}, 'selfsim': {'epe_median_px': 80.22, 'success_le4px': 0.066, 'success_le8px': 0.154}}
+[ 4311.7s] xmodal alpha 0.7 {'cos': {'epe_median_px': 1.614, 'success_le4px': 0.996, 'success_le8px': 1.0}, 'abscos': {'epe_median_px': 1.614, 'success_le4px': 0.996, 'success_le8px': 1.0}, 'selfsim': {'epe_median_px': 4.741, 'success_le4px': 0.332, 'success_le8px': 0.644}}
+[ 4332.2s] xmodal alpha 0.5 {'cos': {'epe_median_px': 2.06, 'success_le4px': 0.921, 'success_le8px': 1.0}, 'abscos': {'epe_median_px': 2.06, 'success_le4px': 0.921, 'success_le8px': 1.0}, 'selfsim': {'epe_median_px': 65.965, 'success_le4px': 0.052, 'success_le8px': 0.133}}
+[ 4352.8s] xmodal alpha 0.3 {'cos': {'epe_median_px': 3.282, 'success_le4px': 0.605, 'success_le8px': 0.961}, 'abscos': {'epe_median_px': 3.282, 'success_le4px': 0.605, 'success_le8px': 0.96}, 'selfsim': {'epe_median_px': 74.404, 'success_le4px': 0.006, 'success_le8px': 0.019}}
+[ 4373.3s] xmodal alpha 0.1 {'cos': {'epe_median_px': 20.279, 'success_le4px': 0.076, 'success_le8px': 0.224}, 'abscos': {'epe_median_px': 46.889, 'success_le4px': 0.062, 'success_le8px': 0.182}, 'selfsim': {'epe_median_px': 76.155, 'success_le4px': 0.002, 'success_le8px': 0.006}}
+[ 4373.3s] done

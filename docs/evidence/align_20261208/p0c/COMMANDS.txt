@@ -1,0 +1,19 @@
+P0-C commands (all computation on tx; Mac only wrote scripts / copied results). Read-only on runs/ops; scripts in /tmp/align_p0c/.
+
+0. Scripts (repo): research/align_study/p0c_stats.py, research/align_study/p0c_ema_weights.py ; copied with scp to tx:/tmp/align_p0c/
+
+1. H600 stats (r45 prodenv, numpy only; 422 s; stderr empty):
+   cd /tmp/align_p0c && nohup nice -n 10 ionice -c3 env OMP_NUM_THREADS=2 \
+     /home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/bin/python -B p0c_stats.py \
+     --root /home/luqie/projects/mmd --out /tmp/align_p0c/out/p0c_stats.json   (default seed 20261209, 2000 draws)
+   Inputs: rgb60 / rpsb60 export candidates (runs/ops/rpsb-train-20261208/post-{rgb,rpsb}/current/export/real), C0/B0..B5/X1 export/real + export/off, C3 Final100 endpoint.
+   Reproduction: score.json point values and the seed-20261207/600-draw bootstrap reproduce exactly (see p0c_stats.json: repro_*, reproduction_point_check).
+
+2. EMA arithmetic + weight/BN/Adam/loss diagnostics (fusion env, torch CPU, no forward pass; 16 s):
+   nice -n 10 ionice -c3 env OMP_NUM_THREADS=2 /home/luqie/miniconda3/envs/fusion/bin/python -B p0c_ema_weights.py \
+     --root /home/luqie/projects/mmd --out /tmp/align_p0c/out/p0c_ema_weights.json
+   Runs: 1st crashed (torch.quantile too large), 2nd gave NaN for decoder group (decoder.anchors contains inf), 3rd (final) skips non-finite tensors. Only the 3rd output is kept.
+
+3. Input hashes: tx_input_sha256.txt (sha256sum of the tx inputs); SHA256SUMS (outputs + scripts).
+
+Safety: before/after each run MemAvailable ~11.7-12.5 GB, memory PSI some avg10 <= 0.05; service mmd-rpsb-v2-mechanism-20261208 had already completed (status.json pipeline_complete, 17:53). No Test1000, no GPU, nothing under runs/ops modified.
