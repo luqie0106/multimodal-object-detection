@@ -1,0 +1,51 @@
+# R46 11GB 服务器准入报告
+
+2026-12-08，AutoDL RTX 2080 Ti（11,264 MiB，SM 7.5，驱动 535.98）。ECDet-X 已走通真实更新、完整一轮、最小恢复与 H600 导出评分。实际优化和评分使用固定的 Train1400/H600 RGB 图像与竞赛 12 类，初始化为随机权重。外部预训练只做了资产核验及 CPU 形状审计。
+
+## ECDet-X 环境和来源
+
+- 原 Python 3.10.8 安装的 Torch 退出码为 0，依赖安装退出码为 1。错误是 SciPy 1.16.0 要求 Python 3.11 起。保留原环境和安装日志，在独立前缀下创建 Python 3.11.18。新环境的 Torch 2.6.0+cu124、Torchvision 0.21.0+cu124、NumPy 2.0.1 和 SciPy 1.16.0 安装、pip check 与导入均退出 0。
+- 固定 EdgeCrafter 提交为 [d8752b75c9beaecfcdd0e5cd207bae3b6946ae23](https://github.com/Intellindust-AI-Lab/EdgeCrafter/commit/d8752b75c9beaecfcdd0e5cd207bae3b6946ae23)。服务器源码压缩包 SHA-256 为 f3547655a80f3e9ca73251ce729e5f227c92a7e405938ebbde1492a924ac10d3。源码包无 Git 元数据，安装、训练入口、配置、算子和位置编码文件以 CRLF 转 LF 后的 Git blob 与固定提交比对。
+- 官方 Objects365→COCO 资产在服务器的大小为 200,357,826 字节，SHA-256 为 be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c，与交接哈希一致。官方 COCO-only 备选已在本机获取，200,304,616 字节，实际 SHA-256 与 release 元数据 c87394be021b573fd8e25969b85a8670127120c9d0209ac7807fbadae1a5cec6 一致。[官方模型表](https://github.com/Intellindust-AI-Lab/EdgeCrafter/blob/d8752b75c9beaecfcdd0e5cd207bae3b6946ae23/README.md) · [COCO-only 发布](https://github.com/capsule2077/edgecrafter/releases/tag/edgecrafterv1)
+- EdgeCrafter 在固定版本的许可中将代码、配置和权重限于非商业用途，商业使用需单独许可。赛规整理要求使用官方数据，现有材料没有明确外部预训练豁免。Objects365→COCO 和 COCO-only 的比赛使用资格均待确认，COCO-only 仅移除了 Objects365 检测预训练阶段。[EdgeCrafter 许可](https://github.com/Intellindust-AI-Lab/EdgeCrafter/blob/d8752b75c9beaecfcdd0e5cd207bae3b6946ae23/LICENSE.md) · [竞赛约束](../../COMPETITION_REQUIREMENTS.md#4-竞赛约束)
+
+## 1024、类别和坐标
+
+- 训练和验证的 Resize 固定为 1024×1024。训练先按官方比例把 Mosaic 单片改为 512，保留操作顺序、Mosaic 的启用窗口与 ImageNet RGB 归一化参数。关闭 collate MixUp 以避免 batch 1 自混合。两种 batch 使用相同的 MixUp 设置、固定尺寸和数据路径。单轮探针将 stop_epoch 限定为 1，恢复的少量真实更新进入上游的弱增强阶段。
+- ECViT 的 patch stride 为 16，RoPE 使用当前特征高宽，1024 输入的 patch grid 为 64×64。真实训练捕获的三层特征为 128×128、64×64、32×32，HybridEncoder 动态位置编码为 1×1024×256。推理的 HybridEncoder 使用按固定 1024 尺寸构造的位置缓存。H600 推理验证 decoder anchors 为 1×21,504×4，valid mask 为 1×21,504×1。[ECViT 实现](https://github.com/Intellindust-AI-Lab/EdgeCrafter/blob/d8752b75c9beaecfcdd0e5cd207bae3b6946ae23/ecdetseg/engine/edgecrafter/ecvit.py) · [HybridEncoder 实现](https://github.com/Intellindust-AI-Lab/EdgeCrafter/blob/d8752b75c9beaecfcdd0e5cd207bae3b6946ae23/ecdetseg/engine/edgecrafter/hybrid_encoder.py)
+- 训练和导出统一为比赛类 ID 0–11，关闭 COCO 类别 remap。已核对 Train1400/H600 清单、COCO JSON、图像和标签，两个切分的图像条目零重叠。真实 1920×1080 H600 图像上，官方 postprocessor 的宽高顺序、类别选择和 cxcywh 回映均匹配独立计算，最大像素差为 0。
+- Objects365→COCO 权重的 775 个源张量通过 CPU 内存严格载入审计。允许迁移的类别张量共 11 个，涵盖 encoder score 的 weight/bias、4 个 decoder score 的 weight/bias、denoising embedding。迁移同名 person、boat、bicycle、car 四行，其余八行保持目标初始化，denoising padding 留在第 12 行。640 尺寸的 8,400 anchors 及 mask 由 1024 架构生成的 21,504 行替换。其余张量按原值继承，严格加载无缺失、额外或未解释的形状差异。审计没有保存迁移权重或使用竞赛图像。
+
+## RTX 2080 Ti 实测
+
+Torch wheel 包含 sm_75，九项 CUDA 算子在 FP16 autocast 中通过前后向。包括原生变形注意力、decoder MSDeformableAttention、grid_sample、SDPA 及 multihead attention。原生变形注意力在该 AMP 路径返回 FP32，单独的 FP16 grid_sample 返回 FP16。设备未报告原生 BF16。
+
+| 阶段 | 实际更新 / 批 | GradScaler 跳步 | 图/秒 | 峰值 allocated / reserved |
+| --- | ---: | ---: | ---: | ---: |
+| 1024 batch 1 短测 | 3 / 8 | 5 | 1.46 | 2.70 / 2.77 GiB |
+| 1024 batch 2 短测 | 4 / 8 | 4 | 2.30 | 4.46 / 4.68 GiB |
+| 1024 batch 2 完整一轮 | 695 / 700 | 5（0.71%） | 3.52 | 4.51 / 4.73 GiB |
+
+三阶段均验证了真实检测 loss、有限非零梯度、optimizer 参数变化和 EMA 更新。各次探针独立随机初始化，短测从 GradScaler 65,536 起步。完整一轮的跳步发生在从 0 开始计数的 step 0–3 和 144，最终 scale 为 2,048。完整一轮耗时 397.64 秒。FlatCosine 的前 2,000 个迭代用于 warmup，本轮末 backbone LR 为 3.05375625e-7，其余为 6.1075125e-5。该观测覆盖 warmup，余弦衰减阶段尚无本机实测。
+
+首次 checkpoint 恢复已精确载入状态，但唯一一次更新被 GradScaler 跳过，保留退出码 1 和失败回执。使用同一检查点重试，在有限的真实批内以一次成功更新收尾，退出 0。模型、EMA、optimizer、scaler 和 epoch 状态分别精确核对了 775、776、2,188、5 个状态项及 epoch 0。恢复峰值 reserved 为 4.89 GiB。
+
+固定一轮 EMA 在 H600 导出 600 图、180,000 个候选，耗时 37.68 秒，峰值 reserved 0.49 GiB。统一比赛评分器按每图最多 100 框计分，覆盖 4,028 个 GT，mAP50–95 为 0.00199%，AP50 为 0.01145%，AP75 为 0.00000%。随机初始化的一轮结果用于验收生命周期。该结果不进入 V35–V38/R45 强池排序。
+
+## 正式配置与资源预算
+
+首选内部候选为 RGB1024、batch 2、FP16 AMP、梯度累积 1，按实测采用常规反向传播。以 50 轮作为申请预算，完整一轮实测 6.63 分钟，线性外推为 5.52 GPU 小时。若每轮都导出同规模 H600，外推合计约 6.05 小时。申请保留 7 GPU 小时，覆盖写盘、I/O 波动及固定末轮评测。50 轮与 7 小时分别是拟定轮数和申请预算。
+
+50 轮方案的起始参数为 AdamW、backbone LR `2.5e-6`、其余 LR `5e-4`、weight decay `1.25e-4`，沿用准入配置的零衰减参数组、FP16 GradScaler、EMA、固定尺寸和关闭 MixUp。以 700 步/轮计算，warmup 为 2,000 步，`flat_epoch=24` 与 `mosaic_epoch=24`，`stop_epoch=48`，余弦衰减至基准 LR 的 0.5 倍，末两轮使用弱增强。该组合用于确定资源和验证边界，等初始化获准后以有界更新核对 LR 和数值。
+
+准入 YAML 固定为 1 轮。完整一轮验证使用有界更新入口和原生 solver 状态，最小恢复覆盖精确状态加载及随后的真实更新。后续使用固定末轮评测时，需要让训练入口在停增强边界继续当前状态并保留末轮 checkpoint。固定上游 `ECSolver.fit` 在该边界读取 H600 选出的 `best.pth`，且在弱增强阶段停止写 `last.pth`。[固定版本 solver](https://github.com/Intellindust-AI-Lab/EdgeCrafter/blob/d8752b75c9beaecfcdd0e5cd207bae3b6946ae23/ecdetseg/engine/solver/ec_solver.py)
+
+独立 ECDet-X Python 环境占用 6.1 GiB，含 EMA、optimizer 与 scaler 的单轮完整检查点为 799,504,146 字节。额外每保留一份同结构完整检查点，预算约 0.75 GiB。
+
+赛事方确认具体外部预训练版本、且模型许可覆盖用途后，按同一 1024 batch 2 参数验证该权重的严格迁移及短更新。仅允许官方训练数据时，可另行批准随机初始化的 RGB 内部实验。该准入只覆盖 RGB 候选，最终多模态方案应按赛事要求使用相应模态。正式长训待队长批准。[竞赛约束](../../COMPETITION_REQUIREMENTS.md#4-竞赛约束)
+
+## 回执
+
+AutoDL 主目录为 /root/autodl-tmp/r46/admission-install-20261208T045200Z-YDgtr2。阶段目录分别保留 stdout.log、stderr.log、exit_code.txt 和 JSON。原安装失败及其 10 份日志独立保存在本机。后续阶段日志、回执、配置和部署哈希已打包并复制验证，归档 ecdet-admission-evidence.tar.gz 的 SHA-256 为 1738a7ee404967b5087a28b1e026291cc525c9c7b77d1a9c37cdb4da38338d72。单轮检查点 SHA-256 为 07f610d5da3961152a4b8e3d411d86368c92b400dadd75892d7dfb4f8c9b0dd2，H600 候选 SHA-256 为 b0a66bde9fe711881380161a673086a0165c26b38cae16aeca247a07e23cb6d1。汇总回执随分支保留，原始归档、数据、运行产物和权重保存在 Git 之外。[实测回执](ECDET_RECEIPTS.json)
+
+准入脚本、ECDet-X 适配配置与上游许可随本分支提交。安装脚本用于全新 attempt 目录。部署时将准入配置放在 prep/configs/ecdet，同目录复制固定上游的 ecdet.yml，旁侧 dataset 目录复制 coco.yml。run_stage.sh 接收 attempt 根目录、全新的 stage ID、动作及该动作参数。已部署脚本和恢复重试版本的精确字节保存在归档中。[准入入口及许可](../../../tools/teammate/r46_admission)
