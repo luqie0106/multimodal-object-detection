@@ -2,6 +2,8 @@
 
 日期：2026-12-08。独立科研分支：`research/next-generation-multimodal-20261208`，基于 `fe5783f8467b5d9428b53febd1acaad62f9e1a27`。本文是文献、源码与工程设计研究；**没有执行训练、推理、评分、数值实验或 SSH 任务，没有访问 Test1000，没有修改生产代码**。本文所有新增实验均为 **NOT RUN**，GPU 时间、显存及效果均不得作为验收结果。截止日为 2026-12-27，线上 60.4% 只作为现状，不作为选择超参数的依据。
 
+正式归档：`main` 分支的 `docs/MMD_next_generation_multimodal_architecture_20261208.md`。独立科研提交为 `a09c892ed008c509825c3cde309847ca1ec51b90`；本次只同步报告，未合并科研分支。尚未归档至main的引用报告采用已推送的固定提交链接，避免依赖其他研究的未提交文件。
+
 证据标记：**[项目]** 已有报告/回执；**[源码]** 本次直接阅读的实现；**[论文]** 本次直接阅读的原文；**[推断]** 数学或工程推演；**[假设]** 尚需实验检验。本文所说 P0 是当前 EMA/BN 因果实验，P1 是当前 IR 语义探针，不重开原 P0-A/B/C CPU 诊断。
 
 ## 1. 架构决策
@@ -205,7 +207,7 @@ RGB与IR相关输入选同层DINOv3 tap，不能把256维STA混合特征与384�
 | 顶部LoRA/Adapter | 矩阵分别约0.018M/0.074M参数；Adam+FP32参数/梯度/EMA按约20字节/参数规划 | 省的是参数状态，不是激活；顶部三层仍需反向 |
 | 再复制一个完整IR ViT-S+ | 现有28.7M参数的FP32裸权重约110MiB | 若全训练再有梯度、Adam、EMA及12层反向；完整第二 detector 还要encoder/decoder，不建议 |
 
-**已有实测锚点**：[RPSB batch2准入](MMD_RPSB_batch2_admission.md) 的1024 BF16峰值 reserved 6054MiB、nvidia-smi 6218MiB，常规更新约0.52–0.54秒；[综合报告](MMD_cross_modal_alignment_synthesis_20261208.md) 引用 RGB-only约0.303秒/更新。它们不是新方案的实测速度，且不能用2张/步的速度直接保证1张/步梯度累积的时间。
+**已有实测锚点**：[RPSB batch2准入](https://github.com/luqie0106/multimodal-object-detection/blob/fe5783f8467b5d9428b53febd1acaad62f9e1a27/docs/MMD_RPSB_batch2_admission.md) 的1024 BF16峰值 reserved 6054MiB、nvidia-smi 6218MiB，常规更新约0.52–0.54秒；[综合报告](https://github.com/luqie0106/multimodal-object-detection/blob/fe5783f8467b5d9428b53febd1acaad62f9e1a27/docs/MMD_cross_modal_alignment_synthesis_20261208.md) 引用 RGB-only约0.303秒/更新。它们不是新方案的实测速度，且不能用2张/步的速度直接保证1张/步梯度累积的时间。
 
 | 方案 | 1024 batch1 整进程峰值规划区间 | 新增有界实验总 GPU 时间预留 | 工程量 |
 |---|---|---|---|
