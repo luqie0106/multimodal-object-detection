@@ -361,7 +361,7 @@ def run_export(a) -> dict:
     count = min(n, a.limit) if a.limit else n
     modes = ["real", "off", "zero_keepmask", "shuffle_keepmask"] if bridge is not None else ["real"]
     banks = {m: {} for m in modes}
-    dims, collected = {}, []
+    dims, stats_rows = {}, []
 
     def load(i):
         image, target = ds[i]
@@ -386,7 +386,7 @@ def run_export(a) -> dict:
                 raw = model(rgb, ir, None, ir_other=prev_ir) if mode == "shuffle_keepmask" else model(rgb, ir, None)
                 if want:
                     set_collect(bridge, False)
-                    collected.append(collected(bridge))
+                    stats_rows.append(collected(bridge))
                 if tuple(raw["pred_logits"].shape) != (1, 300, 12) or tuple(raw["pred_boxes"].shape) != (1, 300, 4):
                     raise RuntimeError("Detector output contract changed")
                 if not (torch.isfinite(raw["pred_logits"]).all() and torch.isfinite(raw["pred_boxes"]).all()):
@@ -411,8 +411,8 @@ def run_export(a) -> dict:
             candidate_sha256=base.sha256(path), final_ema_sha256=complete["final_ema_sha256"], ema_updates=int(st["ema"]["updates"]),
             candidate_contract=dict(precision="FP32", input_size=[1024, 1024], topk=300, nms=False, threshold=0.0),
             selection="fixed Final EMA, no H600 best selection", labels_read=False, seconds=time.time() - started), indent=1))
-    if collected:
-        (a.out / "export_mechanism_stats.json").write_text(json.dumps(dict(images=len(collected), mean=agg_stats(collected)), indent=1))
+    if stats_rows:
+        (a.out / "export_mechanism_stats.json").write_text(json.dumps(dict(images=len(stats_rows), mean=agg_stats(stats_rows)), indent=1))
     res = dict(variant=variant["id"], modes=modes, images=count, seconds=time.time() - started)
     print(json.dumps(res), flush=True)
     return res
