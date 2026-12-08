@@ -1,0 +1,652 @@
+{
+  "scope": "Existing H600 diagnostic receipts, no new scoring; AP in percent, differences in pp",
+  "status": {
+    "experiment": "mmd-rpsb-v2-mechanism-20261208",
+    "task_name": "mmd-rpsb-v2-mechanism-20261208",
+    "arm": "",
+    "stage": "complete",
+    "status": "completed",
+    "reason": "pipeline_complete",
+    "exit_code": 0,
+    "time": "2026-12-08T17:53:39+0800",
+    "unix": 1796723619.7150245,
+    "halted": null
+  },
+  "combination": {
+    "variant": "X-floor-softsign-softmax",
+    "single_results": {
+      "B1": {
+        "pass_": false,
+        "delta_vs_B0_pp": 0.05550462680651291
+      },
+      "B2": {
+        "pass_": false,
+        "delta_vs_B0_pp": 0.16199554769351643
+      },
+      "B3": {
+        "pass_": true,
+        "delta_vs_B0_pp": 0.17633657489298793
+      },
+      "B4": {
+        "pass_": true,
+        "delta_vs_B0_pp": 0.3436625943895377
+      },
+      "B5": {
+        "pass_": false,
+        "delta_vs_B0_pp": 0.14548665205087463
+      }
+    },
+    "components": [
+      "gate",
+      "offset"
+    ],
+    "gate_winner": "B3"
+  },
+  "arms": [
+    {
+      "arm": "C0",
+      "exit_code": 0,
+      "updates": 1000,
+      "variant": "C0",
+      "archived": true,
+      "nms70": {
+        "real": 54.90434471789371
+      },
+      "pairs": {
+        "C0_real-rgb60/nms70": {
+          "delta_pp": -1.06780161414477,
+          "ci95_pp": [
+            -1.844388918402082,
+            -0.5939084360934355
+          ]
+        },
+        "C0_real-rpsb60/nms70": {
+          "delta_pp": -1.0341268027006745,
+          "ci95_pp": [
+            -1.6908904138155576,
+            -0.2789538258064015
+          ]
+        },
+        "C0_real-c3_final100/nms70": {
+          "delta_pp": 0.7556220356732646,
+          "ci95_pp": [
+            -0.26857646279493136,
+            1.8438108316151072
+          ]
+        }
+      },
+      "hashes": {
+        "C0_real": "0d7af5627fc03e763ea07c57607db546661417d98a50324c1c8f650cf81f3911",
+        "rgb60": "91b971a813d6e51d71de7fbec238f1d19c681c846414b809b970ef697f6e8d06",
+        "rpsb60": "a274a7c44b6bbd2bdad75c69ec849f56b596bbaff4c0ca8992890321827faaa6",
+        "c3_final100": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc"
+      }
+    },
+    {
+      "arm": "B0",
+      "exit_code": 0,
+      "updates": 1000,
+      "variant": "B0",
+      "archived": true,
+      "nms70": {
+        "real": 54.845611302227596,
+        "off": 54.801122908305246,
+        "zero_keepmask": 54.88995305281872,
+        "shuffle_keepmask": 54.80597060593651
+      },
+      "pairs": {
+        "B0_real-rgb60/nms70": {
+          "delta_pp": -1.1265350298108823,
+          "ci95_pp": [
+            -2.041624779347509,
+            -0.5911969119271757
+          ]
+        },
+        "B0_real-rpsb60/nms70": {
+          "delta_pp": -1.0928602183667868,
+          "ci95_pp": [
+            -1.8717500303523995,
+            -0.2635699207107293
+          ]
+        },
+        "B0_real-C0/nms70": {
+          "delta_pp": -0.05873341566611234,
+          "ci95_pp": [
+            -0.3505268340247558,
+            0.13561786581818586
+          ]
+        },
+        "B0_real-c3_final100/nms70": {
+          "delta_pp": 0.6968886200071522,
+          "ci95_pp": [
+            -0.3099266830695929,
+            1.644770932554797
+          ]
+        },
+        "B0_real-B0_off/nms70": {
+          "delta_pp": 0.04448839392235948,
+          "ci95_pp": [
+            -0.1703159155878206,
+            0.20513802623867922
+          ]
+        },
+        "B0_real-B0_zero_keepmask/nms70": {
+          "delta_pp": -0.04434175059114809,
+          "ci95_pp": [
+            -0.3092897055359206,
+            0.1129645805357443
+          ]
+        },
+        "B0_real-B0_shuffle_keepmask/nms70": {
+          "delta_pp": 0.0396406962910989,
+          "ci95_pp": [
+            -0.07098696205728311,
+            0.1930565331192857
+          ]
+        }
+      },
+      "hashes": {
+        "B0_off": "1235f2b1061c8206c92862cd6961ab6f9b4a396f529fb21d97f94777ac67665e",
+        "B0_real": "a7c40a454ea4248c41682092d32eaa5a2803e83d60c5eb2d51dbb2868b931ee7",
+        "B0_shuffle_keepmask": "3a7c5f40c6c34f569ab38986369c8ac92df5d414c41daa0899c2a1a4be93991a",
+        "B0_zero_keepmask": "001a7441afd8945761b1acc8e4f45b49c282ee8558ecf894b51e41994f392e6b",
+        "rgb60": "91b971a813d6e51d71de7fbec238f1d19c681c846414b809b970ef697f6e8d06",
+        "rpsb60": "a274a7c44b6bbd2bdad75c69ec849f56b596bbaff4c0ca8992890321827faaa6",
+        "C0": "0d7af5627fc03e763ea07c57607db546661417d98a50324c1c8f650cf81f3911",
+        "c3_final100": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc"
+      }
+    },
+    {
+      "arm": "B1",
+      "exit_code": 0,
+      "updates": 1000,
+      "variant": "B1",
+      "archived": true,
+      "nms70": {
+        "real": 54.90111592903412,
+        "off": 55.06300663437522,
+        "zero_keepmask": 54.970675697750124,
+        "shuffle_keepmask": 54.90776519067951
+      },
+      "pairs": {
+        "B1_real-rgb60/nms70": {
+          "delta_pp": -1.0710304030043694,
+          "ci95_pp": [
+            -1.8821993402777852,
+            -0.5900953587790778
+          ]
+        },
+        "B1_real-rpsb60/nms70": {
+          "delta_pp": -1.037355591560274,
+          "ci95_pp": [
+            -1.718521121767455,
+            -0.25721379188058113
+          ]
+        },
+        "B1_real-C0/nms70": {
+          "delta_pp": -0.0032287888595994296,
+          "ci95_pp": [
+            -0.17658469272350624,
+            0.11062404574348424
+          ]
+        },
+        "B1_real-B0/nms70": {
+          "delta_pp": 0.05550462680651291,
+          "ci95_pp": [
+            -0.17887894709279428,
+            0.30460829609540574
+          ]
+        },
+        "B1_real-c3_final100/nms70": {
+          "delta_pp": 0.7523932468136652,
+          "ci95_pp": [
+            -0.3182424465709613,
+            1.821270288145681
+          ]
+        },
+        "B1_real-B1_off/nms70": {
+          "delta_pp": -0.16189070534111671,
+          "ci95_pp": [
+            -0.3947761378379508,
+            0.03388515115739565
+          ]
+        },
+        "B1_real-B1_zero_keepmask/nms70": {
+          "delta_pp": -0.06955976871603209,
+          "ci95_pp": [
+            -0.23875161732586497,
+            0.0270268138960375
+          ]
+        },
+        "B1_real-B1_shuffle_keepmask/nms70": {
+          "delta_pp": -0.006649261645397253,
+          "ci95_pp": [
+            -0.06783209218522435,
+            0.048085692885934915
+          ]
+        }
+      },
+      "hashes": {
+        "B1_off": "d145a445a29cba19319c4bafcc24a4e352aa289f3a84a4ce0f757ca3ec00cf61",
+        "B1_real": "f2b7a052a2d70512b1eb5b9f0892eaa09d8e8f3796c21c90ce58d39624db1fa3",
+        "B1_shuffle_keepmask": "5677b18f811d0bcb4bf096ded5beec16a11b11504d8e3e6038675a42f74bf61d",
+        "B1_zero_keepmask": "e5dbd79eba3862034f432d71347bd277801d9c81673291cf469fc65209a6b4fa",
+        "rgb60": "91b971a813d6e51d71de7fbec238f1d19c681c846414b809b970ef697f6e8d06",
+        "rpsb60": "a274a7c44b6bbd2bdad75c69ec849f56b596bbaff4c0ca8992890321827faaa6",
+        "C0": "0d7af5627fc03e763ea07c57607db546661417d98a50324c1c8f650cf81f3911",
+        "B0": "a7c40a454ea4248c41682092d32eaa5a2803e83d60c5eb2d51dbb2868b931ee7",
+        "c3_final100": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc"
+      }
+    },
+    {
+      "arm": "B2",
+      "exit_code": 0,
+      "updates": 1000,
+      "variant": "B2",
+      "archived": true,
+      "nms70": {
+        "real": 55.00760684992111,
+        "off": 54.94549585977965,
+        "zero_keepmask": 55.1609270921864,
+        "shuffle_keepmask": 54.91829805666417
+      },
+      "pairs": {
+        "B2_real-rgb60/nms70": {
+          "delta_pp": -0.9645394821173658,
+          "ci95_pp": [
+            -1.7844478366677845,
+            -0.43668847256434307
+          ]
+        },
+        "B2_real-rpsb60/nms70": {
+          "delta_pp": -0.9308646706732704,
+          "ci95_pp": [
+            -1.5509779335371503,
+            -0.28296594276233217
+          ]
+        },
+        "B2_real-C0/nms70": {
+          "delta_pp": 0.10326213202740409,
+          "ci95_pp": [
+            -0.18243731347775516,
+            0.3115972711034315
+          ]
+        },
+        "B2_real-B0/nms70": {
+          "delta_pp": 0.16199554769351643,
+          "ci95_pp": [
+            -0.1939591381554756,
+            0.5035472972007341
+          ]
+        },
+        "B2_real-c3_final100/nms70": {
+          "delta_pp": 0.8588841677006687,
+          "ci95_pp": [
+            -0.2741448398135274,
+            1.9195667010046342
+          ]
+        },
+        "B2_real-B2_off/nms70": {
+          "delta_pp": 0.06211099014146182,
+          "ci95_pp": [
+            -0.23894727129868426,
+            0.30978516090387315
+          ]
+        },
+        "B2_real-B2_zero_keepmask/nms70": {
+          "delta_pp": -0.15332024226527574,
+          "ci95_pp": [
+            -0.3859401585695865,
+            0.03792341684444282
+          ]
+        },
+        "B2_real-B2_shuffle_keepmask/nms70": {
+          "delta_pp": 0.08930879325694807,
+          "ci95_pp": [
+            -0.15291854750704909,
+            0.27347969772367053
+          ]
+        }
+      },
+      "hashes": {
+        "B2_off": "45d889b115a7bb174975cd8e9792a1ad193922f7a30b71e1387b0d6b3dca936f",
+        "B2_real": "07f2b653783e487fd41ae60caf217703bc8b048bdee7a3fc19637e18546143c0",
+        "B2_shuffle_keepmask": "c30a044df8663a3d4dda8cdb2c640122bc5cbd9ff15aaadb0a5ba01e228dffef",
+        "B2_zero_keepmask": "583b22d04d206915cda0da92ad7789577209bdb1b7164fad4ec4b095644290b7",
+        "rgb60": "91b971a813d6e51d71de7fbec238f1d19c681c846414b809b970ef697f6e8d06",
+        "rpsb60": "a274a7c44b6bbd2bdad75c69ec849f56b596bbaff4c0ca8992890321827faaa6",
+        "C0": "0d7af5627fc03e763ea07c57607db546661417d98a50324c1c8f650cf81f3911",
+        "B0": "a7c40a454ea4248c41682092d32eaa5a2803e83d60c5eb2d51dbb2868b931ee7",
+        "c3_final100": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc"
+      }
+    },
+    {
+      "arm": "B3",
+      "exit_code": 0,
+      "updates": 1000,
+      "variant": "B3",
+      "archived": true,
+      "nms70": {
+        "real": 55.02194787712059,
+        "off": 54.929800376672674,
+        "zero_keepmask": 54.996117708236255,
+        "shuffle_keepmask": 54.98433538709017
+      },
+      "pairs": {
+        "B3_real-rgb60/nms70": {
+          "delta_pp": -0.9501984549178943,
+          "ci95_pp": [
+            -1.7393707697770264,
+            -0.41017078274289515
+          ]
+        },
+        "B3_real-rpsb60/nms70": {
+          "delta_pp": -0.9165236434737989,
+          "ci95_pp": [
+            -1.589647410866694,
+            -0.1032660500099614
+          ]
+        },
+        "B3_real-C0/nms70": {
+          "delta_pp": 0.11760315922687559,
+          "ci95_pp": [
+            -0.08426749670040257,
+            0.35016329471980573
+          ]
+        },
+        "B3_real-B0/nms70": {
+          "delta_pp": 0.17633657489298793,
+          "ci95_pp": [
+            -0.06073643561074425,
+            0.465062847602182
+          ]
+        },
+        "B3_real-c3_final100/nms70": {
+          "delta_pp": 0.8732251949001402,
+          "ci95_pp": [
+            -0.18606644481775733,
+            1.9739213351452605
+          ]
+        },
+        "B3_real-B3_off/nms70": {
+          "delta_pp": 0.09214750044789222,
+          "ci95_pp": [
+            -0.10845015548338166,
+            0.2809660975393554
+          ]
+        },
+        "B3_real-B3_zero_keepmask/nms70": {
+          "delta_pp": 0.025830168884311,
+          "ci95_pp": [
+            -0.1347288095070326,
+            0.23004308532878265
+          ]
+        },
+        "B3_real-B3_shuffle_keepmask/nms70": {
+          "delta_pp": 0.037612490030414225,
+          "ci95_pp": [
+            -0.06880299331822826,
+            0.16914575139687205
+          ]
+        }
+      },
+      "hashes": {
+        "B3_off": "fcc50ed7f4ee7b033392b0f2bbe4eb63d6f0220474b5dbd80c25c658609b58b1",
+        "B3_real": "fe2c87ada86cdbd7b0ddc23e478d93863cd8fadcd16b9466c9a809a83871730c",
+        "B3_shuffle_keepmask": "e77551952cead067d2f761bb566a6ea93495eb5e79886c5e5cb4c1503151814f",
+        "B3_zero_keepmask": "86f1d9728d97fca561ca16632b422ed1f884fd6af37eed0ae3099e0a90dbc2b0",
+        "rgb60": "91b971a813d6e51d71de7fbec238f1d19c681c846414b809b970ef697f6e8d06",
+        "rpsb60": "a274a7c44b6bbd2bdad75c69ec849f56b596bbaff4c0ca8992890321827faaa6",
+        "C0": "0d7af5627fc03e763ea07c57607db546661417d98a50324c1c8f650cf81f3911",
+        "B0": "a7c40a454ea4248c41682092d32eaa5a2803e83d60c5eb2d51dbb2868b931ee7",
+        "c3_final100": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc"
+      }
+    },
+    {
+      "arm": "B4",
+      "exit_code": 0,
+      "updates": 1000,
+      "variant": "B4",
+      "archived": true,
+      "nms70": {
+        "real": 55.18927389661713,
+        "off": 55.22953727325817,
+        "zero_keepmask": 55.14766218231445,
+        "shuffle_keepmask": 55.15255212201986
+      },
+      "pairs": {
+        "B4_real-rgb60/nms70": {
+          "delta_pp": -0.7828724354213445,
+          "ci95_pp": [
+            -1.4878462137287876,
+            -0.33407918862208885
+          ]
+        },
+        "B4_real-rpsb60/nms70": {
+          "delta_pp": -0.7491976239772491,
+          "ci95_pp": [
+            -1.3329237476223155,
+            -0.06687312818512632
+          ]
+        },
+        "B4_real-C0/nms70": {
+          "delta_pp": 0.2849291787234254,
+          "ci95_pp": [
+            0.03744109110474736,
+            0.4930081729122926
+          ]
+        },
+        "B4_real-B0/nms70": {
+          "delta_pp": 0.3436625943895377,
+          "ci95_pp": [
+            0.024722031956753716,
+            0.6571081461714899
+          ]
+        },
+        "B4_real-c3_final100/nms70": {
+          "delta_pp": 1.04055121439669,
+          "ci95_pp": [
+            -0.0940165345285171,
+            2.175028958770789
+          ]
+        },
+        "B4_real-B4_off/nms70": {
+          "delta_pp": -0.04026337664103652,
+          "ci95_pp": [
+            -0.18053507476093328,
+            0.0846817451271858
+          ]
+        },
+        "B4_real-B4_zero_keepmask/nms70": {
+          "delta_pp": 0.04161171430266952,
+          "ci95_pp": [
+            -0.092812218329901,
+            0.20214934434233772
+          ]
+        },
+        "B4_real-B4_shuffle_keepmask/nms70": {
+          "delta_pp": 0.03672177459727033,
+          "ci95_pp": [
+            -0.05161649746085295,
+            0.15528212186614238
+          ]
+        }
+      },
+      "hashes": {
+        "B4_off": "02a9cd7d75a19a8a6d1f54158fae464489171bf7410414e61d460034313c8ceb",
+        "B4_real": "6512b4e35fa2836e000e9c6316120f8483ccb289b39321acca18b190321c20e5",
+        "B4_shuffle_keepmask": "e1cfa77371c96e0e657c7a3c56368140bcffb17d92d3ae50e458e5af6ec497d9",
+        "B4_zero_keepmask": "ffb376db67be812481575012a90d7cdf189ecc112eefda9b0e9015cf76264cf1",
+        "rgb60": "91b971a813d6e51d71de7fbec238f1d19c681c846414b809b970ef697f6e8d06",
+        "rpsb60": "a274a7c44b6bbd2bdad75c69ec849f56b596bbaff4c0ca8992890321827faaa6",
+        "C0": "0d7af5627fc03e763ea07c57607db546661417d98a50324c1c8f650cf81f3911",
+        "B0": "a7c40a454ea4248c41682092d32eaa5a2803e83d60c5eb2d51dbb2868b931ee7",
+        "c3_final100": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc"
+      }
+    },
+    {
+      "arm": "B5",
+      "exit_code": 0,
+      "updates": 1000,
+      "variant": "B5",
+      "archived": true,
+      "nms70": {
+        "real": 54.991097954278466,
+        "off": 54.90262192385682,
+        "zero_keepmask": 55.05097885107776,
+        "shuffle_keepmask": 54.96521099340802
+      },
+      "pairs": {
+        "B5_real-rgb60/nms70": {
+          "delta_pp": -0.9810483777600076,
+          "ci95_pp": [
+            -1.7269214835955262,
+            -0.4858464020820077
+          ]
+        },
+        "B5_real-rpsb60/nms70": {
+          "delta_pp": -0.9473735663159122,
+          "ci95_pp": [
+            -1.6020145167118947,
+            -0.1803219597878861
+          ]
+        },
+        "B5_real-C0/nms70": {
+          "delta_pp": 0.08675323638476229,
+          "ci95_pp": [
+            -0.10612138900285784,
+            0.26282614058812404
+          ]
+        },
+        "B5_real-B0/nms70": {
+          "delta_pp": 0.14548665205087463,
+          "ci95_pp": [
+            -0.05493836751840008,
+            0.4016480064697161
+          ]
+        },
+        "B5_real-c3_final100/nms70": {
+          "delta_pp": 0.8423752720580269,
+          "ci95_pp": [
+            -0.22762587609836987,
+            1.9002149008039582
+          ]
+        },
+        "B5_real-B5_off/nms70": {
+          "delta_pp": 0.08847603042164698,
+          "ci95_pp": [
+            -0.17154444685285736,
+            0.33714565242338296
+          ]
+        },
+        "B5_real-B5_zero_keepmask/nms70": {
+          "delta_pp": -0.05988089679929143,
+          "ci95_pp": [
+            -0.19806212389105599,
+            0.1433122868004515
+          ]
+        },
+        "B5_real-B5_shuffle_keepmask/nms70": {
+          "delta_pp": 0.025886960870458164,
+          "ci95_pp": [
+            -0.11022552434608368,
+            0.21039098404322856
+          ]
+        }
+      },
+      "hashes": {
+        "B5_off": "56b961a21b8783fc7fb5a2df6f45d01e6cea3989c96b6f6aa68adc94244ced31",
+        "B5_real": "d60e7e7f94703e603111d9d95350bcaab03eae27b372c76ef4d927cf0b1229fb",
+        "B5_shuffle_keepmask": "a10cd9b834d75c5814c583131c3ebba5cea5118cc71e7525bc8d6b7e813b2d23",
+        "B5_zero_keepmask": "e4fc02fcd5f314456d24c0d89c19f9877e10d68a5aebeb3524e78b3a2a881741",
+        "rgb60": "91b971a813d6e51d71de7fbec238f1d19c681c846414b809b970ef697f6e8d06",
+        "rpsb60": "a274a7c44b6bbd2bdad75c69ec849f56b596bbaff4c0ca8992890321827faaa6",
+        "C0": "0d7af5627fc03e763ea07c57607db546661417d98a50324c1c8f650cf81f3911",
+        "B0": "a7c40a454ea4248c41682092d32eaa5a2803e83d60c5eb2d51dbb2868b931ee7",
+        "c3_final100": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc"
+      }
+    },
+    {
+      "arm": "X1",
+      "exit_code": 0,
+      "updates": 1000,
+      "variant": "X-floor-softsign-softmax",
+      "archived": true,
+      "nms70": {
+        "real": 54.896626399538526,
+        "off": 54.99925768839879,
+        "zero_keepmask": 54.95460729501185,
+        "shuffle_keepmask": 54.93423233579515
+      },
+      "pairs": {
+        "X1_real-rgb60/nms70": {
+          "delta_pp": -1.0755199324999465,
+          "ci95_pp": [
+            -1.8223946224214507,
+            -0.5522555043991375
+          ]
+        },
+        "X1_real-rpsb60/nms70": {
+          "delta_pp": -1.041845121055851,
+          "ci95_pp": [
+            -1.6881052759248263,
+            -0.2789043129537062
+          ]
+        },
+        "X1_real-C0/nms70": {
+          "delta_pp": -0.007718318355176557,
+          "ci95_pp": [
+            -0.14901220358634643,
+            0.11565500739339224
+          ]
+        },
+        "X1_real-B0/nms70": {
+          "delta_pp": 0.051015097310935786,
+          "ci95_pp": [
+            -0.13753936557454105,
+            0.32107806260666255
+          ]
+        },
+        "X1_real-c3_final100/nms70": {
+          "delta_pp": 0.747903717318088,
+          "ci95_pp": [
+            -0.316763808599253,
+            1.8752744917297952
+          ]
+        },
+        "X1_real-X1_off/nms70": {
+          "delta_pp": -0.10263128886026651,
+          "ci95_pp": [
+            -0.2895576440104758,
+            0.04250958330282797
+          ]
+        },
+        "X1_real-X1_zero_keepmask/nms70": {
+          "delta_pp": -0.05798089547331964,
+          "ci95_pp": [
+            -0.1885213434946767,
+            0.06301165046366183
+          ]
+        },
+        "X1_real-X1_shuffle_keepmask/nms70": {
+          "delta_pp": -0.037605936256623895,
+          "ci95_pp": [
+            -0.16507936651718097,
+            0.1504060595032149
+          ]
+        }
+      },
+      "hashes": {
+        "X1_off": "d74a9ce7d0579f2fda4c3b273e955008973958d29ac5fed5beff239e690fd150",
+        "X1_real": "97cff1dd7e75db6df0301e9a3028bd71547c60fda00b7d932a94a7918f9d8516",
+        "X1_shuffle_keepmask": "69677ae7c9e4ef99ff41199f80dab70a376d2f8cc51eef6bdc5cb35de02fa74e",
+        "X1_zero_keepmask": "1c20697645c7733e17537f12a26ed803463f9e35e3be47c16c70b03d680e9931",
+        "rgb60": "91b971a813d6e51d71de7fbec238f1d19c681c846414b809b970ef697f6e8d06",
+        "rpsb60": "a274a7c44b6bbd2bdad75c69ec849f56b596bbaff4c0ca8992890321827faaa6",
+        "C0": "0d7af5627fc03e763ea07c57607db546661417d98a50324c1c8f650cf81f3911",
+        "B0": "a7c40a454ea4248c41682092d32eaa5a2803e83d60c5eb2d51dbb2868b931ee7",
+        "c3_final100": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc"
+      }
+    }
+  ]
+}

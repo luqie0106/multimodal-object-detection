@@ -1,0 +1,88 @@
+{
+  "status": "complete",
+  "exit_code": 0,
+  "variant": "B4",
+  "updates": 1000,
+  "ema_updates": 1000,
+  "final_ema_sha256": "0a42397018ae856adbdcc78cfd3c8109905672550c08ebcf410e6ef5016ec7db",
+  "first_batch_sha256": {
+    "0": "8dc1d88796a49fee3a666fa9e1587a4e82c02aaa5bc2a18ad739fb7689d12b71",
+    "1": "a6c995e02c95d13852ac77f95c7e9a56812b08bd83783025de3ecf8ad3858eca"
+  },
+  "fusion_param_relative_change": {
+    "bridge.fusion.0.rgb_red.weight": 0.08046524226665497,
+    "bridge.fusion.0.rgb_red.bias": 0.08478446304798126,
+    "bridge.fusion.0.offset.weight": 0.2380417138338089,
+    "bridge.fusion.0.offset.bias": 0.009155645966529846,
+    "bridge.fusion.0.weight.weight": 0.15324214100837708,
+    "bridge.fusion.0.weight.bias": 0.002898583421483636,
+    "bridge.fusion.0.gate.weight": 0.2001846730709076,
+    "bridge.fusion.0.gate.bias": 0.008342325687408447,
+    "bridge.fusion.0.proj.weight": 0.3096512258052826,
+    "bridge.fusion.0.proj.bias": 0.020249785855412483,
+    "bridge.fusion.1.rgb_red.weight": 0.11357058584690094,
+    "bridge.fusion.1.rgb_red.bias": 0.14275872707366943,
+    "bridge.fusion.1.offset.weight": 0.304862916469574,
+    "bridge.fusion.1.offset.bias": 0.012860334478318691,
+    "bridge.fusion.1.weight.weight": 0.20765875279903412,
+    "bridge.fusion.1.weight.bias": 0.004527455195784569,
+    "bridge.fusion.1.gate.weight": 0.22545625269412994,
+    "bridge.fusion.1.gate.bias": 0.009145557880401611,
+    "bridge.fusion.1.proj.weight": 0.4208073616027832,
+    "bridge.fusion.1.proj.bias": 0.027061721310019493,
+    "bridge.fusion.2.rgb_red.weight": 0.12972769141197205,
+    "bridge.fusion.2.rgb_red.bias": 0.3752916753292084,
+    "bridge.fusion.2.offset.weight": 0.38266173005104065,
+    "bridge.fusion.2.offset.bias": 0.025464355945587158,
+    "bridge.fusion.2.weight.weight": 0.28989294171333313,
+    "bridge.fusion.2.weight.bias": 0.008898438885807991,
+    "bridge.fusion.2.gate.weight": 0.23568132519721985,
+    "bridge.fusion.2.gate.bias": 0.014085829257965088,
+    "bridge.fusion.2.proj.weight": 0.3533840775489807,
+    "bridge.fusion.2.proj.bias": 0.029526961967349052
+  },
+  "seconds": 526.4512569904327,
+  "peak_rss_mib": 2908.453125,
+  "resume_note": "epoch-boundary restore only",
+  "identity": {
+    "schema": "mmd-rpsb-v2-short-v1",
+    "variant": {
+      "id": "B4",
+      "kind": "rpsb",
+      "gate": "sigmoid",
+      "offset": "softsign",
+      "sampling": "softmax",
+      "desc": "offset softsign, same +-80px limit and same initial sampling positions"
+    },
+    "total_updates": 1000,
+    "data_epochs": [
+      92,
+      93
+    ],
+    "warmup": 100,
+    "head_lr": 0.0001,
+    "mother_lr_scale": 0.1,
+    "seed": 20261208,
+    "batch": 2,
+    "precision": "bf16",
+    "mother_sha256": {
+      "rgb": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+      "rpsb": "9b33d6f1aee407a664c8968e5c04da6a8523bb67d66a095f1f0672af9e752098"
+    },
+    "target_lrs": [
+      5.000000000000001e-07,
+      5.000000000000001e-07,
+      2.5e-05,
+      2.5e-05,
+      5.000000000000001e-07,
+      5.000000000000001e-07,
+      0.0001
+    ],
+    "sources": {
+      "research/rpsb_v2/run.py": "87d0b59448d632fe3ec1b5dd5852204bea235bea81a92da093ffce14f6c00786",
+      "research/rpsb_v2/model.py": "315cb6f69bb9f9a65bf739f2874b13399dd3d24b03e3cfcfeb171fad6e6e6d01",
+      "research/rpsb_train.py": "c67744c683d8f0c44ee3e9476cc513bbd9e3cc3a4e5965d34f9869a1c6a3dd95",
+      "research/rpsb/model.py": "7fee979c6a125c6263b72683d3d210d13a23816c5db46ef38edf63d533310bb8"
+    }
+  }
+}
