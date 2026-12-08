@@ -1,0 +1,61 @@
+{
+  "tasks": [],
+  "utc": "2026-12-04T16:01:29.1379742Z",
+  "deployed_sources": [
+    {
+      "sha256": "76a5b56b3f14b2c2c2709538c8af639d2686f833164af43520f38edb20a2ab7a",
+      "name": "accept.py"
+    },
+    {
+      "sha256": "a23a60c3789b94b72db731d9c97f7d73269387f9c7df573a37cf8869d93a1e16",
+      "name": "evaluate.py"
+    },
+    {
+      "sha256": "6f0f046b5066c9edf844838edb8a1f4223b251049b2435ee58de1509d1cbe4fb",
+      "name": "launch.ps1"
+    },
+    {
+      "sha256": "ca490bbb6074a84a47a0866c2afb1beee4b60ed498008de7614e736c6f59b7e2",
+      "name": "protocol.json"
+    },
+    {
+      "sha256": "37e8bca8b3d0aa3f2a10cb221e9b15ba8146bec2cc60612a6510a9d13e672e19",
+      "name": "runtime.py"
+    },
+    {
+      "sha256": "ca10363d3c2d27e244cc6063211b92f288563d3706742a21cb1eee6f8274a0fd",
+      "name": "setup.ps1"
+    },
+    {
+      "sha256": "24f1a7f70c48c53df0394f61459d792700304917086bf8c21b727bb3305276ae",
+      "name": "state_audit.py"
+    },
+    {
+      "sha256": "e70e726c2b1e362737b5c4603f1a986162174aba1a7911277f6bfee7a0142466",
+      "name": "upstream_identity.json"
+    }
+  ],
+  "processes": [],
+  "exits": [
+    {
+      "code": "1",
+      "file": "admission.exit_code.txt"
+    },
+    {
+      "code": "1",
+      "file": "admit-export.exit_code.txt"
+    },
+    {
+      "code": "0",
+      "file": "admit-resume.exit_code.txt"
+    },
+    {
+      "code": "0",
+      "file": "admit-save.exit_code.txt"
+    },
+    {
+      "code": "0",
+      "file": "repair-export-20261204155321035.exit_code.txt"
+    }
+  ]
+}

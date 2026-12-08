@@ -4,6 +4,7 @@ from importlib.util import find_spec
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
 
 import train_bt
@@ -129,6 +130,88 @@ class StatsTests(unittest.TestCase):
 
 @unittest.skipUnless(HAS_TORCH, "torch, numpy and cv2 are not installed on this machine")
 class TorchTests(unittest.TestCase):
+    def test_full_checkpoint_can_resume_after_epoch_sixty_and_discards_uncommitted_row(self):
+        import torch
+        from ultralytics.utils.torch_utils import ModelEMA
+
+        with TemporaryDirectory() as tmp:
+            run = Path(tmp).resolve()
+            data = run / "data"
+            data.mkdir()
+            for name in ("data.yaml", "train.txt", "val.txt"):
+                (data / name).write_text(name + "\n")
+            initial = run / "initial.pt"
+            initial.write_bytes(b"initial")
+            args = SimpleNamespace(weights=initial, name="r1-full", epochs=150, modality="rgb", imgsz=1280,
+                                   batch=4, seed=0, dataset=run,
+                                   split_dir=Path(__file__).resolve().parents[1] / ".e02-split")
+            checkpoint_args = SimpleNamespace(
+                epochs=150, imgsz=1280, batch=4, seed=0, nbs=16, workers=2, close_mosaic=10,
+                amp=True, time=None, save=True, val=False, patience=0, fraction=1.0,
+                save_dir=str(run), data=str(data / "data.yaml"), **train_bt.FIXED_ADAMW,
+            )
+            model = torch.nn.Linear(1, 1)
+            optimizer = torch.optim.AdamW(model.parameters(), lr=0.000625)
+            model(torch.ones(1, 1)).sum().backward()
+            optimizer.step()
+            ema = ModelEMA(model, updates=999)
+            last = run / "weights/last.pt"
+            state = SimpleNamespace(epoch=60, best_fitness=0.0, ema=ema, optimizer=optimizer,
+                                    scaler=SimpleNamespace(state_dict=lambda: {"scale": 65536.0}), args=checkpoint_args,
+                                    metrics={}, fitness=None, read_results_csv=lambda: {}, wdir=last.parent, last=last)
+            path = run / "results.csv"
+            committed = "epoch,time,bt/optimizer_updates,bt/ema_updates\n" + "".join(f"{n},{n * 5},998,999\n" for n in range(1, 62))
+            path.write_text(committed + "62,310,1004,1005\n")
+            identity = train_bt.full_run_identity(run, args)
+            train_bt.save_resumable_checkpoint(state, {"bt_full": identity, "optimizer_updates": 998})
+
+            evidence = train_bt.inspect_full_checkpoint(run, args, repair_log=True)
+            self.assertEqual((evidence["completed_epochs"], evidence["planned_epochs"]), (61, 150))
+            self.assertEqual((evidence["optimizer_updates"], evidence["updates"]), (998, 999))
+            self.assertEqual(evidence["elapsed_seconds"], 305.0)
+            self.assertEqual(path.read_text(), committed)
+            (data / "train.txt").write_text("changed\n")
+            with self.assertRaisesRegex(ValueError, "data manifest"):
+                train_bt.inspect_full_checkpoint(run, args)
+
+    def test_resumable_checkpoint_keeps_fp32_optimizer_and_ema_precision(self):
+        import torch
+        from ultralytics.utils.torch_utils import ModelEMA
+
+        with TemporaryDirectory() as tmp:
+            run = Path(tmp).resolve()
+            model = torch.nn.Sequential(torch.nn.Linear(4, 4), torch.nn.BatchNorm1d(4))
+            optimizer = torch.optim.AdamW(model.parameters(), lr=0.000625)
+            for parameter in model.parameters():
+                parameter.grad = torch.full_like(parameter, 1e-4)  # 0.001 * g^2 = 1e-11 underflows in FP16
+            optimizer.step()
+            ema = ModelEMA(model, updates=999)
+            ema.ema[1].running_var.fill_(1e5)  # beyond the FP16 maximum of 65504
+            expected_moment = {k: v["exp_avg_sq"].clone() for k, v in optimizer.state_dict()["state"].items()}
+            self.assertTrue(all((v > 0).all() for v in expected_moment.values()))
+            last = run / "weights/last.pt"
+            state = SimpleNamespace(epoch=0, best_fitness=0.0, ema=ema, optimizer=optimizer,
+                                    scaler=SimpleNamespace(state_dict=lambda: {"scale": 65536.0}),
+                                    args=SimpleNamespace(), metrics={}, fitness=None, read_results_csv=lambda: {},
+                                    wdir=last.parent, last=last)
+            train_bt.save_resumable_checkpoint(state, {})
+
+            saved = torch.load(last, map_location="cpu", weights_only=False)
+            for index, moment in expected_moment.items():
+                restored = saved["optimizer"]["state"][index]
+                self.assertEqual(restored["exp_avg_sq"].dtype, torch.float32)
+                self.assertTrue(torch.equal(restored["exp_avg_sq"], moment))
+                self.assertGreater(float(restored["exp_avg_sq"].min()), 0.0)
+            ema_state = saved["ema"].state_dict()
+            self.assertEqual(ema_state["1.running_var"].dtype, torch.float32)
+            self.assertTrue(torch.isfinite(ema_state["1.running_var"]).all())
+            self.assertTrue(torch.all(ema_state["1.running_var"] == 1e5))
+
+            resumed = torch.optim.AdamW(model.parameters(), lr=0.000625)
+            resumed.load_state_dict(saved["optimizer"])
+            for index, moment in expected_moment.items():
+                self.assertTrue(torch.equal(resumed.state_dict()["state"][index]["exp_avg_sq"], moment))
+
     def features(self, model, x):
         for layer in model.model[:3]:  # stem and first blocks; deep random features barely depend on the input
             x = layer(x)

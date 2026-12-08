@@ -1,0 +1,10 @@
+{
+  "schema": "mmd-r15-queue-v1",
+  "delivery_windows_hours": [[10,12],[20,22],[24,36]],
+  "hard_deadline": null,
+  "tasks": [
+    {"id":"rf-large-1400","config":"mmd_r15_rf_large.json","runtime":"r15_rf.py","python":".r12-envs/rfdetr/Scripts/python.exe","slot":"rf","admission_job":"20261128-234914"},
+    {"id":"deimv2-large-1400","config":"mmd_r15_deimv2.json","runtime":"r15_deimv2.py","python":".r11-envs/deim/Scripts/python.exe","slot":"deim","admission_job":"20261129-000712"}
+  ],
+  "conditional": ["Every task requires matching completed CUDA admission at execution", "Full training object chosen after independent new-model scores; RF Medium Full not automatically queued"]
+}

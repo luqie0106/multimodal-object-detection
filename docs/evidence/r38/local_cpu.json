@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "exit_code": 0,
+  "utc": "2026-12-03T07:59:55.521928+00:00",
+  "seconds": 26.051088040927425,
+  "python": "/Users/hualaiwu/.conda/envs/py311/bin/python",
+  "runtime": {"python": "3.11.15", "torch": "2.13.0", "torchvision": "0.28.0", "platform": "macOS-15.8.3-arm64"},
+  "threads": 2,
+  "cuda_initialized": false,
+  "tests": 10,
+  "source_archive_sha256": "cb9ad7c72b25ab22388c30631ded5a2ffaf54e897bdd421777d3a482923e5a9e",
+  "scope": "synthetic RGB and tiny model; actual torch DataLoader and two spawn workers; unmodified native component bodies AST-isolated from missing unrelated dependencies",
+  "run_artifacts": "runs/ops/r38-c3/local-admission-final/{summary.json,stdout.log,stderr.log,exit_code.txt}",
+  "stdout_sha256": "4510bae795a385d75c3344bd2137192431531995e27de83777f088033e6e41c6",
+  "stderr_sha256": "a315a733bfa693ad6955b3bf5309c3869c4f5f16a058f7b431fcca24274195c5",
+  "checks": [
+    "100 natural epochs each 1400 unique source images, 1050 native and350 crops; 8750 samples per corner total",
+    "independent clipping oracle, subpixel rejection, empty windows and source target immutability",
+    "actual torch DataLoader plus original native collator at augmentation stage boundaries",
+    "native-slot collator pass-through equals direct native collator with identical RNG",
+    "production crop Compose empty normalization and coordinate roundtrip",
+    "two spawned workers propagate new epoch and crop slots",
+    "mixed-slot minibatches and stale worker epochs rejected",
+    "original native Compose policy at epochs3/4/49/50/91/92",
+    "tiny native-epoch uninterrupted vs saved/restored epoch3-to4 tensors and RNG bitwise equal; FP32 AdamW/EMA, CPU GradScaler, tracked scheduler; accumulation8+4 tail",
+    "fixed recipe and explicit dual authorization / serial export-score launcher contract"
+  ],
+  "limitations": [
+    "Mac runtime is not pinned Windows2.7.1/0.22.1",
+    "real Train1400 RGB/COCO absent locally; coordinated Windows bounded loader admission pending",
+    "no full-X inference/backward or CUDA memory/speed admission",
+    "no Windows task registration or GPU execution"
+  ],
+  "failures_retained_in_session": "Initial fixture errors: PIL Image module binding, incomplete native epoch namespace, duplicate loss logger key. Fixed only test fixture; final10 tests pass. No production algorithm changed to accommodate fixture."
+}

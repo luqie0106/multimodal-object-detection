@@ -1,0 +1,11 @@
+Read-only GPU concurrency guard probe
+
+Before the probe, Windows Task Scheduler reported
+MMD-R33-Best93-attempt-20261202T102144613Z-a363f687 as Running and the R34
+CPU readiness receipt existed. The command
+`pwsh -NoProfile -NonInteractive -File ./run_mmd_r34_windows.ps1 -Mode Start -GpuAuthorized`
+returned exit code 1 with the expected rejection:
+`Another MMD task is active; no R34 job queued`.
+
+No new R34 attempt directory was created. After the probe, the R33 task was
+still Running and MMD-R34-X-Train2000 was absent. No R34 GPU process started.

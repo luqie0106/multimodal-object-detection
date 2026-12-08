@@ -1,0 +1,26 @@
+{
+  "schema": "mmd-r43-c4-production-v1",
+  "state": "frozen-before-Test1000-inference",
+  "authorization": "User approved experimental C4 production and autonomous evidence-based alternatives; manual competition submission only",
+  "baseline": "V26",
+  "baseline_online_percent": 59.7,
+  "legacy_freeze_sha256": "f97c1937166a7f2deca61a4cc5fac49ca5140af184a48a7106c471c02d2ef5e7",
+  "checkpoint": {"path": "runs/incoming/r43-c4/train/epoch100.pth", "sha256": "ce9127da2f044c1d6c0602391f1267d1abe604c5b0be99f141c9cb838175d12c", "epoch": 100, "state_key": "ema.module", "ema_updates": 8786, "loaded_ema_sha256": "a9c0bdfaa3d76d4059d7c967170564d7d56239aa1ea55ea3a2e8be627a4964ea"},
+  "source_archive_sha256": "dd55f0a9f15cae0d72c0a65ac0a370ef652099b51fd52beba477c664c68223b5",
+  "test_identity_sha256": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931",
+  "native_contract": {"model": "DEIM-D-FINE-X", "backbone": "HGNetv2-B5", "weights": "Final100-EMA", "color": "RGB", "size": [1024,1024], "normalization": "unit-range", "resize": "torchvision functional resize PIL bilinear", "precision": "FP32", "batch": 1, "tf32": false, "topk": 300, "score_threshold": 0, "nms": false, "order": "native query-class topk", "coordinates": "clipped-original-normalized-cxcywh"},
+  "processing": "Complete ordered V20 base including full four-window W parent; recipe-specific additions/replacement. Class-NMS70 once except C4-NMS90 in V33. WBF75 avg/no-overflow, original R6/R7 witnesses, original full RealCredit head, cutoff/pre200/top100 and 8-decimal TXT unchanged.",
+  "versions": {
+    "V28": {"replace_x": false, "additions": {"C3":4,"Best":4,"C4":4}, "c4_nms":0.7, "streams":23, "total_weight":36.5, "basis":"Priority complete V26+C4. R43 historical V16 +.344377pp and CB-V16 +.231093pp; cross-class and strict geometry evidence. Full-overlap negative score is diagnostic, not veto."},
+    "V29": {"replace_x": true, "additions": {"C3":4,"Best":4}, "c4_nms":0.7, "streams":22, "total_weight":32.5, "basis":"Replace old XFinal weight4 in its original slot with C4 weight4. C3/old-X residuals .74-.83 are more correlated than C4/old-X .58-.68; C4 lower paired residuals. Retains online V26 C3/Best/Full while reallocating one redundant RGB trajectory budget to HGNetv2. Replacement gain not assumed."},
+    "V30": {"replace_x": false, "additions": {"Best":4,"C4":4}, "c4_nms":0.7, "streams":22, "total_weight":32.5, "basis":"Replace C3's added weight4 slot with C4, retaining original X and Best. Tests heterogeneity instead of the extra same-family scale-supervised trajectory; R42 observed weak relative C3-selection signal and limited unique retention. C3 online contribution may be lost; exploratory alternative, not an ablation claim."},
+    "V31": {"replace_x": false, "additions": {"C3":4,"Final":4,"C4":4}, "c4_nms":0.7, "streams":23, "total_weight":36.5, "basis":"V25+C4: both new RGB and RGBIR fixed-Final trajectories. Existing CF-V16 +.229718pp, final .90/.95 net +9/+9 and distinct Final-only opportunities support a different geometry profile from Best. No checkpoint chosen from new Test or leaderboard feedback."},
+    "V32": {"replace_x": false, "additions": {"Best":2,"Final":2,"C4":4}, "c4_nms":0.7, "streams":23, "total_weight":32.5, "basis":"V27+C4: retain both 1280 endpoints sharing one established weight4 budget, substitute heterogeneous C4 for extra C3. Prior BF historical +.227190pp and actual retained unique information from both checkpoints; not a mechanical C4 dose variation."},
+    "V33": {"replace_x": false, "additions": {"C3":4,"Best":4,"C4":4}, "c4_nms":0.9, "streams":23, "total_weight":36.5, "basis":"V28 with C4-only NMS90, keeping cross-class top300 native export untouched. R43 CB raw .90/.95 opportunities71/44 shrink to31/16 at NMS70. More strict-localization alternatives enter WBF75; retains near-identical duplicate suppression. WBF duplicate-source counting risk is explicit; fixed once, no threshold sweep."}
+  },
+  "recommended_order": ["V28","V29","V31","V30","V32","V33"],
+  "order_basis": "Direct evidence first, same-budget old-X replacement second, fixed-Final complementary trajectory third; C3 replacement and shared-checkpoint mixture next; NMS mechanism exploratory last. Not predicted leaderboard ranking.",
+  "new_native_exports": ["C4"],
+  "reuse": ["all V20 streams and 4000 W views","C3-Test1000","Best1280-Test1000","Final1280-Test1000","original full RealCredit head"],
+  "selection": "All six recipes fixed before C4 Test inference and new submission feedback. No Test labels, tuning, online reverse search, or automatic submission. H600 superiority not required. This set is mechanism-driven, not an imposed numerical cap."
+}

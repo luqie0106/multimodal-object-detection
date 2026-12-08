@@ -1,0 +1,40 @@
+{
+  "schema": "r31-research-candidate-v1",
+  "id": "R31-V12-Cross",
+  "base_research": "mmd_r20_v10.json",
+  "intended_production_base": "mmd_r29_v12.json",
+  "V12_verified": true,
+  "V10_map": 0.5880933618448044,
+  "sources": [
+    {
+      "source": "round6/route2-dfine-rgbir-s0-bestAP.json.gz",
+      "weight": 0.5,
+      "candidate_sha256": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9",
+      "checkpoint_sha256": "48e2484819d3a431c47a401d34705f3e6ead46979191cfeb13491aae44738b39"
+    },
+    {
+      "source": "round7/route2-deimv2l-rgbir-1024-final.json.gz",
+      "weight": 0.5,
+      "candidate_sha256": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d",
+      "checkpoint_sha256": "0bacecc1eac8cc2c72ac5b018192ba633d7e344b59dcbce8bb478a5725ff02a6"
+    }
+  ],
+  "nms_iou": 0.7,
+  "wbf_iou": 0.75,
+  "conf_type": "avg",
+  "allows_overflow": false,
+  "total_weight": 16.5,
+  "top": 100,
+  "confidence": 0.001,
+  "same_source_policy": "True IR only. Zero/prev diagnostic files excluded.",
+  "production_authorized": false,
+  "fallback": "V12 + R7 Final weight1, H600 58.8304251682%; low-cost exploratory alternative",
+  "stop": "V12 migration completed; stop new tuning. No formal submission package authorized.",
+  "V12_map": 0.5891537810994238,
+  "V12_delta_pp": 0.3646405893530713,
+  "V12_conditional_ci95_pp": [
+    -0.11165541002663036,
+    0.5905666209875191
+  ],
+  "base_recipe": "mmd_r29_v12.json"
+}

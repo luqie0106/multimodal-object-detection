@@ -1,0 +1,155 @@
+{
+  "identity": {
+    "protocol": "mmd-r33-best93-v1",
+    "run": "r33-best93",
+    "parent_identity": {
+      "protocol": "mmd-r28-deimv2-x-run-v1",
+      "run": "mmd-r28-x-1024-cpu3",
+      "recipe": {
+        "schema": "mmd-r28-deimv2-x-v1",
+        "id": "deimv2-x-1400",
+        "repository": "https://github.com/Intellindust-AI-Lab/DEIMv2",
+        "commit": "f005f50ce565e63f6c298feccb51901a98c3d035",
+        "source_root": "runs/ops/r15-research/deimv2/DEIMv2-f005f50ce565e63f6c298feccb51901a98c3d035",
+        "source_archive": "runs/ops/r15-research/deimv2/DEIMv2-f005f50ce565e63f6c298feccb51901a98c3d035.zip",
+        "source_archive_url": "https://codeload.github.com/Intellindust-AI-Lab/DEIMv2/zip/f005f50ce565e63f6c298feccb51901a98c3d035",
+        "source_archive_sha256": "cb9ad7c72b25ab22388c30631ded5a2ffaf54e897bdd421777d3a482923e5a9e",
+        "upstream_config": "configs/deimv2/deimv2_dinov3_x_coco.yml",
+        "initialization": {
+          "path": "weights/pretrained/deimv2/deimv2_dinov3_x_coco.safetensors",
+          "url": "https://huggingface.co/Intellindust/DEIMv2_DINOv3_X_COCO/resolve/b1d81486dce5686b2afcd38a231d086d142c996d/model.safetensors",
+          "revision": "b1d81486dce5686b2afcd38a231d086d142c996d",
+          "sha256": "c15e1860118e6841f8f803219507dbfb630c2aa0164ab723c339b94e554bae7f",
+          "bytes": 205313972
+        },
+        "data_root": "runs/data/mmd-r11-coco",
+        "training_images": 1400,
+        "validation_images": 600,
+        "epochs": 100,
+        "save_epochs": [
+          25,
+          50,
+          75,
+          100
+        ],
+        "selection": "final100 EMA primary; native H600-selected best EMA secondary",
+        "imgsz": 1024,
+        "batch_size": 2,
+        "accumulate": 8,
+        "workers": 2,
+        "seed": 0,
+        "amp": true,
+        "flat_epoch": 50,
+        "no_aug_epoch": 8,
+        "warmup_epochs": 3,
+        "matcher_change_epoch": 83,
+        "learning_rate_reference_batch": 32,
+        "ema_decay": 0.99995,
+        "ema_warmups": 2000,
+        "minimum_free_mib": 512,
+        "runtime": {
+          "torch": "2.7.1+cu128",
+          "torchvision": "0.22.1+cu128",
+          "transformers": "4.51.3"
+        },
+        "smoke_budget_seconds": 5400,
+        "formal_budget_seconds": 129600,
+        "notes": [
+          "Proposal before CUDA admission; GPU requires explicit user authorization",
+          "X uses DINOv3-S+ with SwiGLU and six decoder layers; all backbone parameters trainable",
+          "Official X58 retimed to100, matcher45/50*92 rounded83; global LR2.5e-4, DINO5e-6",
+          "Fixed1024 RGB, AMP, b2/a8 effective16; no automatic resolution or batch changes",
+          "No validation-driven rollback, no early stopping, no H600-driven hyperparameter revision",
+          "36h GPU workload budget uses epoch-boundary pause, resume requires remaining/new authorization"
+        ]
+      },
+      "recipe_sha256": "62e5895001626f01ed8453d6d8dd3962f444056635b76b853aaef106d3db015b",
+      "data_manifest_sha256": "3b397faaad481fa53d6c1b717c271f04c152ea044a0655c8d7d85d49af7913f6",
+      "source_sha256": {
+        "r28_deimv2.py": "0d5c32330746f26bed27fbc945cf5b41a798ccc63e66527ebab03095554090fc",
+        "r15_deimv2.py": "d595e3716ff69f5bc5c6751753874752ef4222a4ddebe01353080d259e3c2824",
+        "r11_deim.py": "72b8288223e34e3561cad7fb0ddcbed76872efdb0f5419469d441444a32bd83c",
+        "r11_deim_runtime.py": "5d9dcaa5f9e8d36fd166b774da08316caf907cbf71ce85dd35b4a0128bec0a9e",
+        "r12_deim_transforms.py": "c554d33d9c61839ce096794a6cf7feda71cc919676da5972f117a6d6f11a7fb9",
+        "r7_rtdetr.py": "853bfd8e7aec8416005822f8ac4869cd9879494b05912a6ab5605ecf32f9fb2e",
+        "r4b_collect_candidates.py": "ee934b728e996f95954413999ea80ed68c3163d432d5bff6b238221968d58a49",
+        "train_bt.py": "15f2b079c79a25bf1a9ac06b0b3d1fb07a99c2586ec9092780c6b01683dbdaf9",
+        "e05_competition_eval.py": "22e1ed8895aa9081875fd4385369caa3cf64fad89a6a3bbbd102f1f57ce728a2"
+      },
+      "r28_recovery_contract": {
+        "r28_recovery.py": "111ef8885a04391a12eb8ed636aae924826e3457c1235fbb693c7b18549914f0",
+        "r28_managed_worker.py": "74df75c1dbec2cabf16d78056eec62a3220540ae9fb50ef0f87603ad5cd104ab",
+        "r28_control.py": "1ac06e880f3519ac08a9676a6db111be370d6c0e3213560c0d1fc426c6659955",
+        "r28_stage.ps1": "e9af341fc1366ba2c8b997a8bac519bc9bd890d1be05d1df27bfa14830f4d0c6"
+      }
+    },
+    "parent_checkpoint_sha256": "6f0dbc7d2c6415f7354f20643ad46556a63af6161a812bf6f888667dccdd0555",
+    "recipe": {
+      "parent": "mmd-r28-x-1024-cpu3",
+      "parent_best_sha256": "6f0dbc7d2c6415f7354f20643ad46556a63af6161a812bf6f888667dccdd0555",
+      "parent_final_sha256": "592ccd9ca0c2e9bb4d7418f5854584cef18e0416050490514aad0b9271c136ff",
+      "parent_recipe_sha256": "62e5895001626f01ed8453d6d8dd3962f444056635b76b853aaef106d3db015b",
+      "train": "Train1400",
+      "endpoint_epoch": 100,
+      "aug_end_exclusive": 100,
+      "lr_final_fraction_of_parent_floor": 0.25,
+      "schedule": "cosine on the restored clock, from saved R28 floor to 1/4 of floor; preserve optimizer, EMA and matcher",
+      "augmentation": "restore R28 epoch-index 50..91 single-image transforms and CopyBlend 0.5; Mosaic/MixUp remain off",
+      "evaluation": "fixed endpoint EMA; replace only the last X4 slot in V16 using R31 scene fold heads on H600",
+      "competition_retention_pp": 0.1
+    },
+    "recipe_sha256": "b1711c9f750703b0aac9078b0180dc3f43dca40d1694a2940f5f9e1d18ce0e3d",
+    "trainer_sha256": "2d84c670af9402c648a8f562825688a3d5b0375cc45f5f58049d5b8b3a19bd77"
+  },
+  "epoch": 93,
+  "optimizer_steps": 8175.0,
+  "optimizer_groups_lr": [
+    2.5e-06,
+    2.5e-06,
+    0.000125,
+    0.000125
+  ],
+  "precision": {
+    "adam_fp32_moment_tensors": 1370,
+    "step_type_preserved": true,
+    "model_ema_fp32": true,
+    "scaler_rng_present": true
+  },
+  "ema_updates": 8184,
+  "scaler": {
+    "scale": 1024.0,
+    "growth_factor": 2.0,
+    "backoff_factor": 0.5,
+    "growth_interval": 2000,
+    "_growth_tracker": 856
+  },
+  "scheduler": {
+    "spec": {
+      "lr_gamma": 0.5,
+      "iter_per_epoch": 700,
+      "total_epochs": 100,
+      "warmup_iter": 2100,
+      "flat_epochs": 50,
+      "no_aug_epochs": 8
+    },
+    "base_lrs": [
+      5e-06,
+      5e-06,
+      0.00025,
+      0.00025
+    ],
+    "min_lrs": [
+      2.5e-06,
+      2.5e-06,
+      0.000125,
+      0.000125
+    ],
+    "last_iter": 65099
+  },
+  "restored_rng": [
+    "cuda",
+    "numpy",
+    "python",
+    "torch"
+  ]
+}

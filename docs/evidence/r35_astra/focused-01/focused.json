@@ -1,0 +1,1725 @@
+{
+  "thresholds": {
+    "0.5": {
+      "counts": {
+        "wrong_class_rows": 11470,
+        "wrong_behind_best_correct": 11355,
+        "one_to_one_TP": 3890,
+        "wrong_ahead_of_best_correct": 71,
+        "top20_wrong_ahead_of_best_correct": 37,
+        "top20_wrong_behind_best_correct": 1260,
+        "wrong_with_no_correct_final": 44,
+        "top20_wrong_with_no_correct_final": 18
+      },
+      "wrong_correct_score_ratio_quantiles": [
+        0.0012145934694402921,
+        0.0037169834491644375,
+        0.004520305362429429,
+        0.005980107748600159,
+        0.01157805012693078,
+        0.5414995244266463,
+        233.77293670939054
+      ],
+      "per_predicted_class": {
+        "person": {
+          "wrong_ahead_of_best_correct": 20,
+          "wrong_behind_best_correct": 1461
+        },
+        "boat": {
+          "wrong_behind_best_correct": 1033,
+          "wrong_ahead_of_best_correct": 2
+        },
+        "animal": {
+          "wrong_behind_best_correct": 912,
+          "wrong_ahead_of_best_correct": 4
+        },
+        "seat": {
+          "wrong_behind_best_correct": 959,
+          "wrong_ahead_of_best_correct": 6
+        },
+        "sign": {
+          "wrong_behind_best_correct": 995,
+          "wrong_ahead_of_best_correct": 4
+        },
+        "bicycle": {
+          "wrong_behind_best_correct": 980,
+          "wrong_ahead_of_best_correct": 10
+        },
+        "car": {
+          "wrong_behind_best_correct": 1207,
+          "wrong_ahead_of_best_correct": 7
+        },
+        "ball": {
+          "wrong_behind_best_correct": 818,
+          "wrong_ahead_of_best_correct": 1
+        },
+        "light": {
+          "wrong_behind_best_correct": 869,
+          "wrong_ahead_of_best_correct": 5
+        },
+        "garbage can": {
+          "wrong_behind_best_correct": 764,
+          "wrong_ahead_of_best_correct": 6
+        },
+        "uav": {
+          "wrong_behind_best_correct": 847,
+          "wrong_ahead_of_best_correct": 3
+        },
+        "tricycle": {
+          "wrong_behind_best_correct": 510,
+          "wrong_ahead_of_best_correct": 3
+        }
+      },
+      "no_correct_examples": [
+        {
+          "stem": "shuming_1152_00000389",
+          "rank": 45,
+          "pred": "person",
+          "gt": "animal",
+          "score": 0.0026261481140213007,
+          "iou": 0.6219733478833572
+        },
+        {
+          "stem": "003082",
+          "rank": 11,
+          "pred": "sign",
+          "gt": "garbage can",
+          "score": 0.014691362772313985,
+          "iou": 0.8676127859029423
+        },
+        {
+          "stem": "003082",
+          "rank": 19,
+          "pred": "light",
+          "gt": "garbage can",
+          "score": 0.007333075486163571,
+          "iou": 0.8600708854743263
+        },
+        {
+          "stem": "003082",
+          "rank": 60,
+          "pred": "sign",
+          "gt": "garbage can",
+          "score": 0.004183334603406066,
+          "iou": 0.6562642875155116
+        },
+        {
+          "stem": "003082",
+          "rank": 83,
+          "pred": "sign",
+          "gt": "garbage can",
+          "score": 0.003694588049412776,
+          "iou": 0.7435669679705924
+        },
+        {
+          "stem": "002972",
+          "rank": 15,
+          "pred": "person",
+          "gt": "bicycle",
+          "score": 0.43854838245530003,
+          "iou": 0.8261006074412526
+        },
+        {
+          "stem": "002972",
+          "rank": 36,
+          "pred": "person",
+          "gt": "bicycle",
+          "score": 0.14369629049980923,
+          "iou": 0.669757669653538
+        },
+        {
+          "stem": "00000118",
+          "rank": 47,
+          "pred": "ball",
+          "gt": "light",
+          "score": 0.003882642399752329,
+          "iou": 0.5055508541957667
+        },
+        {
+          "stem": "00000118",
+          "rank": 74,
+          "pred": "person",
+          "gt": "light",
+          "score": 0.0033496881690147084,
+          "iou": 0.5055975310435651
+        },
+        {
+          "stem": "00000118",
+          "rank": 98,
+          "pred": "animal",
+          "gt": "light",
+          "score": 0.00299768210628905,
+          "iou": 0.5056138956452945
+        },
+        {
+          "stem": "shuming_770_00000007",
+          "rank": 85,
+          "pred": "person",
+          "gt": "boat",
+          "score": 0.0062500668728974395,
+          "iou": 0.860560406234478
+        },
+        {
+          "stem": "000984",
+          "rank": 27,
+          "pred": "garbage can",
+          "gt": "sign",
+          "score": 0.027038441852202284,
+          "iou": 0.5632452132529677
+        },
+        {
+          "stem": "000004_019_00000321",
+          "rank": 17,
+          "pred": "animal",
+          "gt": "sign",
+          "score": 0.010061150295867672,
+          "iou": 0.967192388069526
+        },
+        {
+          "stem": "000019_038_00000205",
+          "rank": 83,
+          "pred": "sign",
+          "gt": "person",
+          "score": 0.004458535644941439,
+          "iou": 0.5048614792766477
+        },
+        {
+          "stem": "003227",
+          "rank": 50,
+          "pred": "animal",
+          "gt": "person",
+          "score": 0.003198600696391598,
+          "iou": 0.7822484303939242
+        },
+        {
+          "stem": "000014_047_00000139",
+          "rank": 88,
+          "pred": "boat",
+          "gt": "person",
+          "score": 0.004556927000690252,
+          "iou": 0.5297411010582519
+        },
+        {
+          "stem": "003430",
+          "rank": 18,
+          "pred": "light",
+          "gt": "car",
+          "score": 0.06573790573376959,
+          "iou": 0.8530851215190929
+        },
+        {
+          "stem": "003096",
+          "rank": 7,
+          "pred": "person",
+          "gt": "seat",
+          "score": 0.7173444734620971,
+          "iou": 0.9632595202959594
+        },
+        {
+          "stem": "003096",
+          "rank": 16,
+          "pred": "person",
+          "gt": "seat",
+          "score": 0.28060385180590086,
+          "iou": 0.582975466271882
+        },
+        {
+          "stem": "003257",
+          "rank": 4,
+          "pred": "person",
+          "gt": "seat",
+          "score": 0.4481820816237923,
+          "iou": 0.8003388355641741
+        }
+      ]
+    },
+    "0.75": {
+      "counts": {
+        "wrong_class_rows": 10043,
+        "wrong_behind_best_correct": 9888,
+        "TP_with_higher_same_object_loose_localization": 272,
+        "higher_loose_rows": 378,
+        "one_to_one_TP": 3107,
+        "wrong_with_no_correct_final": 116,
+        "top20_wrong_behind_best_correct": 1139,
+        "top20_wrong_with_no_correct_final": 21,
+        "wrong_ahead_of_best_correct": 39,
+        "top20_wrong_ahead_of_best_correct": 13
+      },
+      "wrong_correct_score_ratio_quantiles": [
+        0.0016549924835080048,
+        0.0036643621566748714,
+        0.004404622731350265,
+        0.005523364982704707,
+        0.009278242011525868,
+        0.21589874826012806,
+        233.77293670939054
+      ],
+      "per_predicted_class": {
+        "person": {
+          "wrong_behind_best_correct": 1165,
+          "wrong_ahead_of_best_correct": 8
+        },
+        "boat": {
+          "wrong_behind_best_correct": 939,
+          "wrong_ahead_of_best_correct": 2
+        },
+        "animal": {
+          "wrong_behind_best_correct": 779,
+          "wrong_ahead_of_best_correct": 1
+        },
+        "seat": {
+          "wrong_behind_best_correct": 826,
+          "wrong_ahead_of_best_correct": 5
+        },
+        "sign": {
+          "wrong_behind_best_correct": 833,
+          "wrong_ahead_of_best_correct": 4
+        },
+        "bicycle": {
+          "wrong_behind_best_correct": 874,
+          "wrong_ahead_of_best_correct": 3
+        },
+        "car": {
+          "wrong_behind_best_correct": 1057,
+          "wrong_ahead_of_best_correct": 3
+        },
+        "ball": {
+          "wrong_behind_best_correct": 749,
+          "wrong_ahead_of_best_correct": 1
+        },
+        "light": {
+          "wrong_behind_best_correct": 752,
+          "wrong_ahead_of_best_correct": 3
+        },
+        "garbage can": {
+          "wrong_behind_best_correct": 668,
+          "wrong_ahead_of_best_correct": 4
+        },
+        "uav": {
+          "wrong_behind_best_correct": 775,
+          "wrong_ahead_of_best_correct": 2
+        },
+        "tricycle": {
+          "wrong_behind_best_correct": 471,
+          "wrong_ahead_of_best_correct": 3
+        }
+      },
+      "no_correct_examples": [
+        {
+          "stem": "001924",
+          "rank": 82,
+          "pred": "person",
+          "gt": "light",
+          "score": 0.0032137814138920202,
+          "iou": 0.7659013062904423
+        },
+        {
+          "stem": "001924",
+          "rank": 99,
+          "pred": "ball",
+          "gt": "light",
+          "score": 0.003048642953526861,
+          "iou": 0.7647435052039225
+        },
+        {
+          "stem": "002156",
+          "rank": 90,
+          "pred": "person",
+          "gt": "animal",
+          "score": 0.0028440665048730645,
+          "iou": 0.7525561887908054
+        },
+        {
+          "stem": "001702",
+          "rank": 64,
+          "pred": "person",
+          "gt": "car",
+          "score": 0.003369429607275296,
+          "iou": 0.7662587052528154
+        },
+        {
+          "stem": "002500",
+          "rank": 5,
+          "pred": "person",
+          "gt": "light",
+          "score": 0.03611276769624872,
+          "iou": 0.7840379216852347
+        },
+        {
+          "stem": "002500",
+          "rank": 25,
+          "pred": "garbage can",
+          "gt": "light",
+          "score": 0.00770549275489163,
+          "iou": 0.754260601764893
+        },
+        {
+          "stem": "002500",
+          "rank": 73,
+          "pred": "animal",
+          "gt": "light",
+          "score": 0.003983708439462402,
+          "iou": 0.7560971531185651
+        },
+        {
+          "stem": "001629",
+          "rank": 29,
+          "pred": "person",
+          "gt": "animal",
+          "score": 0.003486812344477969,
+          "iou": 0.7603835924373533
+        },
+        {
+          "stem": "001629",
+          "rank": 30,
+          "pred": "sign",
+          "gt": "animal",
+          "score": 0.003437659879463931,
+          "iou": 0.751584052558321
+        },
+        {
+          "stem": "001629",
+          "rank": 43,
+          "pred": "light",
+          "gt": "animal",
+          "score": 0.0029141910374716096,
+          "iou": 0.7508562132212059
+        },
+        {
+          "stem": "001629",
+          "rank": 47,
+          "pred": "bicycle",
+          "gt": "animal",
+          "score": 0.0028436242535614257,
+          "iou": 0.7583385564496932
+        },
+        {
+          "stem": "001629",
+          "rank": 49,
+          "pred": "car",
+          "gt": "animal",
+          "score": 0.0028197758851426623,
+          "iou": 0.7536607102106477
+        },
+        {
+          "stem": "000779",
+          "rank": 98,
+          "pred": "person",
+          "gt": "animal",
+          "score": 0.003003412102432022,
+          "iou": 0.7559804220654834
+        },
+        {
+          "stem": "003082",
+          "rank": 11,
+          "pred": "sign",
+          "gt": "garbage can",
+          "score": 0.014691362772313985,
+          "iou": 0.8676127859029423
+        },
+        {
+          "stem": "003082",
+          "rank": 19,
+          "pred": "light",
+          "gt": "garbage can",
+          "score": 0.007333075486163571,
+          "iou": 0.8600708854743263
+        },
+        {
+          "stem": "shuming_0_00000001",
+          "rank": 70,
+          "pred": "sign",
+          "gt": "light",
+          "score": 0.0028419342660052703,
+          "iou": 0.8062794306349844
+        },
+        {
+          "stem": "shuming_0_00000001",
+          "rank": 81,
+          "pred": "boat",
+          "gt": "light",
+          "score": 0.00254800841612331,
+          "iou": 0.8039502143142307
+        },
+        {
+          "stem": "shuming_0_00000001",
+          "rank": 91,
+          "pred": "bicycle",
+          "gt": "light",
+          "score": 0.0024433491489035536,
+          "iou": 0.7732220659704696
+        },
+        {
+          "stem": "002972",
+          "rank": 15,
+          "pred": "person",
+          "gt": "bicycle",
+          "score": 0.43854838245530003,
+          "iou": 0.8261006074412526
+        },
+        {
+          "stem": "hehe_52_00000107",
+          "rank": 56,
+          "pred": "garbage can",
+          "gt": "animal",
+          "score": 0.0026506723599443584,
+          "iou": 0.7625557571397596
+        }
+      ]
+    },
+    "0.9": {
+      "counts": {
+        "wrong_class_rows": 5923,
+        "wrong_with_no_correct_final": 345,
+        "one_to_one_TP": 1226,
+        "wrong_behind_best_correct": 5556,
+        "TP_with_higher_same_object_loose_localization": 34,
+        "higher_loose_rows": 43,
+        "top20_wrong_behind_best_correct": 788,
+        "top20_wrong_with_no_correct_final": 44,
+        "wrong_ahead_of_best_correct": 22,
+        "top20_wrong_ahead_of_best_correct": 4
+      },
+      "wrong_correct_score_ratio_quantiles": [
+        0.0021692237796847196,
+        0.0036288158083243325,
+        0.004259788315113997,
+        0.005137308512003319,
+        0.0077954062532735995,
+        0.04974197535327433,
+        233.77293670939054
+      ],
+      "per_predicted_class": {
+        "person": {
+          "wrong_behind_best_correct": 494,
+          "wrong_ahead_of_best_correct": 5
+        },
+        "boat": {
+          "wrong_behind_best_correct": 550,
+          "wrong_ahead_of_best_correct": 2
+        },
+        "animal": {
+          "wrong_behind_best_correct": 412
+        },
+        "seat": {
+          "wrong_behind_best_correct": 455,
+          "wrong_ahead_of_best_correct": 1
+        },
+        "sign": {
+          "wrong_behind_best_correct": 462,
+          "wrong_ahead_of_best_correct": 1
+        },
+        "bicycle": {
+          "wrong_behind_best_correct": 503,
+          "wrong_ahead_of_best_correct": 3
+        },
+        "car": {
+          "wrong_behind_best_correct": 583,
+          "wrong_ahead_of_best_correct": 2
+        },
+        "ball": {
+          "wrong_behind_best_correct": 428,
+          "wrong_ahead_of_best_correct": 1
+        },
+        "light": {
+          "wrong_behind_best_correct": 459,
+          "wrong_ahead_of_best_correct": 1
+        },
+        "garbage can": {
+          "wrong_behind_best_correct": 430,
+          "wrong_ahead_of_best_correct": 2
+        },
+        "uav": {
+          "wrong_behind_best_correct": 475,
+          "wrong_ahead_of_best_correct": 2
+        },
+        "tricycle": {
+          "wrong_behind_best_correct": 305,
+          "wrong_ahead_of_best_correct": 2
+        }
+      },
+      "no_correct_examples": [
+        {
+          "stem": "002687",
+          "rank": 82,
+          "pred": "animal",
+          "gt": "person",
+          "score": 0.010077965596682122,
+          "iou": 0.9105194968256544
+        },
+        {
+          "stem": "001924",
+          "rank": 76,
+          "pred": "car",
+          "gt": "light",
+          "score": 0.0032925888026425283,
+          "iou": 0.9034291708040535
+        },
+        {
+          "stem": "001924",
+          "rank": 80,
+          "pred": "bicycle",
+          "gt": "light",
+          "score": 0.003247484705030593,
+          "iou": 0.9066592766334983
+        },
+        {
+          "stem": "001924",
+          "rank": 96,
+          "pred": "seat",
+          "gt": "light",
+          "score": 0.003073955805422873,
+          "iou": 0.9038505402840497
+        },
+        {
+          "stem": "001707",
+          "rank": 47,
+          "pred": "bicycle",
+          "gt": "light",
+          "score": 0.0035423398894514264,
+          "iou": 0.9214935789647172
+        },
+        {
+          "stem": "001707",
+          "rank": 74,
+          "pred": "person",
+          "gt": "car",
+          "score": 0.0032997230730777006,
+          "iou": 0.9306886576653038
+        },
+        {
+          "stem": "001707",
+          "rank": 76,
+          "pred": "seat",
+          "gt": "light",
+          "score": 0.0032950032990592053,
+          "iou": 0.9002199850839349
+        },
+        {
+          "stem": "001702",
+          "rank": 45,
+          "pred": "animal",
+          "gt": "car",
+          "score": 0.0036225584926196813,
+          "iou": 0.9018276021399776
+        },
+        {
+          "stem": "hehe_268_000002_058_00000051",
+          "rank": 41,
+          "pred": "bicycle",
+          "gt": "light",
+          "score": 0.0030746700861023534,
+          "iou": 0.9044549073580381
+        },
+        {
+          "stem": "hehe_268_000002_058_00000051",
+          "rank": 58,
+          "pred": "garbage can",
+          "gt": "light",
+          "score": 0.0027109635873950933,
+          "iou": 0.9077669276703104
+        },
+        {
+          "stem": "hehe_268_000002_058_00000051",
+          "rank": 69,
+          "pred": "uav",
+          "gt": "light",
+          "score": 0.0025538843906599503,
+          "iou": 0.9121786597565014
+        },
+        {
+          "stem": "001927",
+          "rank": 30,
+          "pred": "car",
+          "gt": "person",
+          "score": 0.006137408798592267,
+          "iou": 0.9197264008493155
+        },
+        {
+          "stem": "001927",
+          "rank": 49,
+          "pred": "light",
+          "gt": "person",
+          "score": 0.003885429955059012,
+          "iou": 0.9052924386101248
+        },
+        {
+          "stem": "001927",
+          "rank": 59,
+          "pred": "bicycle",
+          "gt": "person",
+          "score": 0.0035404838366018794,
+          "iou": 0.9088472484347258
+        },
+        {
+          "stem": "001927",
+          "rank": 60,
+          "pred": "seat",
+          "gt": "person",
+          "score": 0.0035391921689878003,
+          "iou": 0.9164672820341241
+        },
+        {
+          "stem": "001927",
+          "rank": 64,
+          "pred": "animal",
+          "gt": "person",
+          "score": 0.0033828055324170046,
+          "iou": 0.914409288568635
+        },
+        {
+          "stem": "001927",
+          "rank": 65,
+          "pred": "boat",
+          "gt": "person",
+          "score": 0.0033753008062296507,
+          "iou": 0.9165429829766913
+        },
+        {
+          "stem": "001927",
+          "rank": 77,
+          "pred": "car",
+          "gt": "light",
+          "score": 0.0031752957785045085,
+          "iou": 0.9210184288423164
+        },
+        {
+          "stem": "001927",
+          "rank": 81,
+          "pred": "person",
+          "gt": "light",
+          "score": 0.003150223375390829,
+          "iou": 0.9112364559758014
+        },
+        {
+          "stem": "001927",
+          "rank": 82,
+          "pred": "ball",
+          "gt": "light",
+          "score": 0.0031468059193401456,
+          "iou": 0.9164198289553958
+        }
+      ]
+    },
+    "0.95": {
+      "counts": {
+        "one_to_one_TP": 444,
+        "wrong_class_rows": 2825,
+        "wrong_behind_best_correct": 2488,
+        "wrong_with_no_correct_final": 333,
+        "TP_with_higher_same_object_loose_localization": 6,
+        "higher_loose_rows": 6,
+        "top20_wrong_behind_best_correct": 454,
+        "top20_wrong_with_no_correct_final": 35,
+        "wrong_ahead_of_best_correct": 4
+      },
+      "wrong_correct_score_ratio_quantiles": [
+        0.0021692237796847196,
+        0.003665050353579941,
+        0.0043316999421910436,
+        0.005248677711397272,
+        0.007789407434420066,
+        0.023649198329118083,
+        1.24723730508659
+      ],
+      "per_predicted_class": {
+        "person": {
+          "wrong_behind_best_correct": 203,
+          "wrong_ahead_of_best_correct": 1
+        },
+        "boat": {
+          "wrong_behind_best_correct": 247,
+          "wrong_ahead_of_best_correct": 1
+        },
+        "animal": {
+          "wrong_behind_best_correct": 180
+        },
+        "seat": {
+          "wrong_behind_best_correct": 180,
+          "wrong_ahead_of_best_correct": 1
+        },
+        "sign": {
+          "wrong_behind_best_correct": 215
+        },
+        "bicycle": {
+          "wrong_behind_best_correct": 225
+        },
+        "car": {
+          "wrong_behind_best_correct": 252,
+          "wrong_ahead_of_best_correct": 1
+        },
+        "ball": {
+          "wrong_behind_best_correct": 196
+        },
+        "light": {
+          "wrong_behind_best_correct": 210
+        },
+        "garbage can": {
+          "wrong_behind_best_correct": 202
+        },
+        "uav": {
+          "wrong_behind_best_correct": 216
+        },
+        "tricycle": {
+          "wrong_behind_best_correct": 162
+        }
+      },
+      "no_correct_examples": [
+        {
+          "stem": "003566",
+          "rank": 48,
+          "pred": "animal",
+          "gt": "person",
+          "score": 0.003743791402850879,
+          "iou": 0.9560610147776045
+        },
+        {
+          "stem": "001705",
+          "rank": 43,
+          "pred": "boat",
+          "gt": "person",
+          "score": 0.003594641741716583,
+          "iou": 0.9550952004938545
+        },
+        {
+          "stem": "001705",
+          "rank": 82,
+          "pred": "sign",
+          "gt": "person",
+          "score": 0.003093409077538065,
+          "iou": 0.9517573329043564
+        },
+        {
+          "stem": "003408",
+          "rank": 77,
+          "pred": "person",
+          "gt": "sign",
+          "score": 0.002547111867386796,
+          "iou": 0.9615787647239615
+        },
+        {
+          "stem": "003930",
+          "rank": 37,
+          "pred": "car",
+          "gt": "animal",
+          "score": 0.004003998201075746,
+          "iou": 0.9550739729802145
+        },
+        {
+          "stem": "003930",
+          "rank": 47,
+          "pred": "seat",
+          "gt": "animal",
+          "score": 0.003248830933929404,
+          "iou": 0.9503508672069891
+        },
+        {
+          "stem": "003930",
+          "rank": 50,
+          "pred": "garbage can",
+          "gt": "animal",
+          "score": 0.0031864028517433187,
+          "iou": 0.9582203687208829
+        },
+        {
+          "stem": "003930",
+          "rank": 51,
+          "pred": "light",
+          "gt": "animal",
+          "score": 0.0031262879508777023,
+          "iou": 0.9587531143122137
+        },
+        {
+          "stem": "003930",
+          "rank": 53,
+          "pred": "boat",
+          "gt": "animal",
+          "score": 0.0031149906845089385,
+          "iou": 0.953216275761424
+        },
+        {
+          "stem": "003930",
+          "rank": 57,
+          "pred": "sign",
+          "gt": "animal",
+          "score": 0.0030466454832793095,
+          "iou": 0.9603305771065139
+        },
+        {
+          "stem": "003930",
+          "rank": 59,
+          "pred": "ball",
+          "gt": "animal",
+          "score": 0.002977824476023918,
+          "iou": 0.957045008853482
+        },
+        {
+          "stem": "003930",
+          "rank": 61,
+          "pred": "uav",
+          "gt": "animal",
+          "score": 0.002943320151399896,
+          "iou": 0.9536882779283613
+        },
+        {
+          "stem": "003930",
+          "rank": 70,
+          "pred": "bicycle",
+          "gt": "animal",
+          "score": 0.002778484570676912,
+          "iou": 0.959187602001627
+        },
+        {
+          "stem": "001144",
+          "rank": 15,
+          "pred": "ball",
+          "gt": "light",
+          "score": 0.009586808091622526,
+          "iou": 0.9728949763295677
+        },
+        {
+          "stem": "001144",
+          "rank": 35,
+          "pred": "sign",
+          "gt": "light",
+          "score": 0.004642540190236745,
+          "iou": 0.954687594151859
+        },
+        {
+          "stem": "000014_026_00000127",
+          "rank": 41,
+          "pred": "sign",
+          "gt": "person",
+          "score": 0.00554792040380102,
+          "iou": 0.9550120054021114
+        },
+        {
+          "stem": "000014_026_00000127",
+          "rank": 48,
+          "pred": "animal",
+          "gt": "person",
+          "score": 0.00441193679700458,
+          "iou": 0.9734900573677459
+        },
+        {
+          "stem": "000014_026_00000127",
+          "rank": 89,
+          "pred": "bicycle",
+          "gt": "person",
+          "score": 0.0034956425168866543,
+          "iou": 0.9554422911857423
+        },
+        {
+          "stem": "000020_015_00000127",
+          "rank": 31,
+          "pred": "person",
+          "gt": "animal",
+          "score": 0.0037732916261851417,
+          "iou": 0.9707852345423138
+        },
+        {
+          "stem": "000020_015_00000127",
+          "rank": 44,
+          "pred": "sign",
+          "gt": "animal",
+          "score": 0.0031080361228316175,
+          "iou": 0.9766948286478396
+        }
+      ]
+    }
+  },
+  "modality_groups": {
+    "0.5": {
+      "RGBDT": {
+        "hits": 3780,
+        "unique_vs_other_groups": 1
+      },
+      "RGBIR": {
+        "hits": 3916,
+        "unique_vs_other_groups": 2
+      },
+      "RGB": {
+        "hits": 4005,
+        "unique_vs_other_groups": 50
+      }
+    },
+    "0.75": {
+      "RGBDT": {
+        "hits": 2946,
+        "unique_vs_other_groups": 19
+      },
+      "RGBIR": {
+        "hits": 3056,
+        "unique_vs_other_groups": 29
+      },
+      "RGB": {
+        "hits": 3669,
+        "unique_vs_other_groups": 370
+      }
+    },
+    "0.9": {
+      "RGBDT": {
+        "hits": 1146,
+        "unique_vs_other_groups": 53
+      },
+      "RGBIR": {
+        "hits": 1284,
+        "unique_vs_other_groups": 51
+      },
+      "RGB": {
+        "hits": 2010,
+        "unique_vs_other_groups": 560
+      }
+    },
+    "0.95": {
+      "RGBDT": {
+        "hits": 414,
+        "unique_vs_other_groups": 35
+      },
+      "RGBIR": {
+        "hits": 538,
+        "unique_vs_other_groups": 44
+      },
+      "RGB": {
+        "hits": 950,
+        "unique_vs_other_groups": 360
+      }
+    }
+  },
+  "classes": {
+    "animal": {
+      "gt": 833,
+      "input": [
+        831,
+        796,
+        444,
+        224
+      ],
+      "final": [
+        827,
+        679,
+        269,
+        101
+      ],
+      "AP": 0.6228459579109197,
+      "AP90": 0.231618010913688
+    },
+    "ball": {
+      "gt": 25,
+      "input": [
+        25,
+        21,
+        6,
+        2
+      ],
+      "final": [
+        24,
+        16,
+        3,
+        0
+      ],
+      "AP": 0.33648128168943287,
+      "AP90": 0.0876944837340877
+    },
+    "bicycle": {
+      "gt": 203,
+      "input": [
+        201,
+        181,
+        94,
+        39
+      ],
+      "final": [
+        192,
+        143,
+        46,
+        11
+      ],
+      "AP": 0.4899863915901038,
+      "AP90": 0.1183804602831356
+    },
+    "boat": {
+      "gt": 40,
+      "input": [
+        40,
+        40,
+        27,
+        15
+      ],
+      "final": [
+        39,
+        36,
+        20,
+        8
+      ],
+      "AP": 0.664692893835802,
+      "AP90": 0.3997620000095248
+    },
+    "car": {
+      "gt": 439,
+      "input": [
+        436,
+        405,
+        216,
+        83
+      ],
+      "final": [
+        427,
+        349,
+        110,
+        31
+      ],
+      "AP": 0.5791998355275352,
+      "AP90": 0.17035275894399882
+    },
+    "garbage can": {
+      "gt": 74,
+      "input": [
+        74,
+        70,
+        39,
+        24
+      ],
+      "final": [
+        72,
+        58,
+        28,
+        14
+      ],
+      "AP": 0.6324969843139732,
+      "AP90": 0.2998879785522139
+    },
+    "light": {
+      "gt": 412,
+      "input": [
+        412,
+        395,
+        263,
+        133
+      ],
+      "final": [
+        402,
+        351,
+        137,
+        45
+      ],
+      "AP": 0.5632708222765715,
+      "AP90": 0.19313865502605132
+    },
+    "person": {
+      "gt": 1542,
+      "input": [
+        1537,
+        1406,
+        752,
+        347
+      ],
+      "final": [
+        1494,
+        1133,
+        419,
+        150
+      ],
+      "AP": 0.569415098900744,
+      "AP90": 0.18735577858158997
+    },
+    "seat": {
+      "gt": 161,
+      "input": [
+        159,
+        156,
+        135,
+        100
+      ],
+      "final": [
+        155,
+        148,
+        114,
+        57
+      ],
+      "AP": 0.784426801118207,
+      "AP90": 0.6500301848025393
+    },
+    "sign": {
+      "gt": 218,
+      "input": [
+        213,
+        178,
+        112,
+        57
+      ],
+      "final": [
+        198,
+        147,
+        73,
+        23
+      ],
+      "AP": 0.4641043828454999,
+      "AP90": 0.1988191443724893
+    },
+    "tricycle": {
+      "gt": 10,
+      "input": [
+        10,
+        10,
+        8,
+        8
+      ],
+      "final": [
+        10,
+        9,
+        8,
+        3
+      ],
+      "AP": 0.8298744160130299,
+      "AP90": 0.7920792079207921
+    },
+    "uav": {
+      "gt": 71,
+      "input": [
+        70,
+        65,
+        24,
+        1
+      ],
+      "final": [
+        70,
+        58,
+        4,
+        2
+      ],
+      "AP": 0.5951025985022498,
+      "AP90": 0.025562556255625563
+    }
+  },
+  "common_miss50": [
+    {
+      "stem": "shuming_620_00000388",
+      "j": 3,
+      "class": "person",
+      "size": "medium<96^2",
+      "q": {
+        "input": 0.4950660125013892,
+        "eligible": 0.4950660125013892,
+        "full": 0.4975996814088153,
+        "valid": 0.4975996814088153,
+        "pre200": 0.4923688012248842,
+        "static100": 0.35018522330329244,
+        "final100": 0.35018522330329244
+      },
+      "wrong": {
+        "input": 0.4924654085174204,
+        "eligible": 0.4924654085174204,
+        "full": 0.4924654085174204,
+        "valid": 0.4924654085174204,
+        "pre200": 0.23156082811474296,
+        "static100": 0.23156082811474296,
+        "final100": 0.06967519556124682
+      }
+    },
+    {
+      "stem": "003425",
+      "j": 0,
+      "class": "bicycle",
+      "size": "small<32^2",
+      "q": {
+        "input": 0.4503831261749684,
+        "eligible": 0.4503831261749684,
+        "full": 0.4503831261749684,
+        "valid": 0.4503831261749684,
+        "pre200": 0.358366096001762,
+        "static100": 0.358366096001762,
+        "final100": 0.358366096001762
+      },
+      "wrong": {
+        "input": 0.45357527510261936,
+        "eligible": 0.45357527510261936,
+        "full": 0.45357527510261936,
+        "valid": 0.45357527510261936,
+        "pre200": 0.38762594072787643,
+        "static100": 0.3326518547431986,
+        "final100": 0.38762594072787643
+      }
+    },
+    {
+      "stem": "003425",
+      "j": 15,
+      "class": "sign",
+      "size": "small<32^2",
+      "q": {
+        "input": 0.41016448395795,
+        "eligible": 0.41016448395795,
+        "full": 0.41016448395795,
+        "valid": 0.41016448395795,
+        "pre200": 0.16477095796187333,
+        "static100": 0.16477095796187333,
+        "final100": 0.16477095796187333
+      },
+      "wrong": {
+        "input": 0.26309589632276426,
+        "eligible": 0.26309589632276426,
+        "full": 0.26309589632276426,
+        "valid": 0.26309589632276426,
+        "pre200": 0.1847071378590098,
+        "static100": 0.17008882344769372,
+        "final100": 0.08307571380864112
+      }
+    },
+    {
+      "stem": "001965",
+      "j": 9,
+      "class": "car",
+      "size": "small<32^2",
+      "q": {
+        "input": 0.37984048145404686,
+        "eligible": 0.37984048145404686,
+        "full": 0.37984048145404686,
+        "valid": 0.37984048145404686,
+        "pre200": 0.22215358700943727,
+        "static100": 0.22215358700943727,
+        "final100": 0.22215358700943727
+      },
+      "wrong": {
+        "input": 0.37984048145404686,
+        "eligible": 0.37984048145404686,
+        "full": 0.37984048145404686,
+        "valid": 0.37984048145404686,
+        "pre200": 0.2268070563027922,
+        "static100": 0.22428759280395227,
+        "final100": 0.22091238253197928
+      }
+    },
+    {
+      "stem": "001965",
+      "j": 10,
+      "class": "car",
+      "size": "medium<96^2",
+      "q": {
+        "input": 0.43362335677800085,
+        "eligible": 0.43362335677800085,
+        "full": 0.43362335677800085,
+        "valid": 0.43362335677800085,
+        "pre200": 0.3219566115145452,
+        "static100": 0.176683260508692,
+        "final100": 0.176683260508692
+      },
+      "wrong": {
+        "input": 0.43362335677800085,
+        "eligible": 0.43362335677800085,
+        "full": 0.43362335677800085,
+        "valid": 0.43362335677800085,
+        "pre200": 0.009533891393938057,
+        "static100": 0.006272820182334539,
+        "final100": 0.009533891393938057
+      }
+    },
+    {
+      "stem": "hehe_232_000002_043_00000181",
+      "j": 0,
+      "class": "person",
+      "size": "medium<96^2",
+      "q": {
+        "input": 0.38529228813762706,
+        "eligible": 0.38529228813762706,
+        "full": 0.3574712444366793,
+        "valid": 0.3285057446121131,
+        "pre200": 0.3285057446121131,
+        "static100": 0.3285057446121131,
+        "final100": 0.3285057446121131
+      },
+      "wrong": {
+        "input": 0.3303217694529793,
+        "eligible": 0.3303217694529793,
+        "full": 0.3303217694529793,
+        "valid": 0.3303217694529793,
+        "pre200": 0.24816691873258398,
+        "static100": 0.24056207876136323,
+        "final100": 0.24056207876136323
+      }
+    },
+    {
+      "stem": "003974",
+      "j": 41,
+      "class": "person",
+      "size": "small<32^2",
+      "q": {
+        "input": 0.47090875048275954,
+        "eligible": 0.47090875048275954,
+        "full": 0.47090875048275954,
+        "valid": 0.47090875048275954,
+        "pre200": 0.3656038456202061,
+        "static100": 0.1399812461928027,
+        "final100": 0.1399812461928027
+      },
+      "wrong": {
+        "input": 0.15216624786414543,
+        "eligible": 0.15216624786414543,
+        "full": 0.15216624786414543,
+        "valid": 0.15216624786414543,
+        "pre200": 0.0,
+        "static100": 0.0,
+        "final100": 0.0
+      }
+    },
+    {
+      "stem": "00000401",
+      "j": 1,
+      "class": "uav",
+      "size": "small<32^2",
+      "q": {
+        "input": 0.07828112055843052,
+        "eligible": 0.07828112055843052,
+        "full": 0.07828112055843052,
+        "valid": 0.04764252431213867,
+        "pre200": 0.040601087809441536,
+        "static100": 0.0,
+        "final100": 0.0
+      },
+      "wrong": {
+        "input": 0.07828112055843052,
+        "eligible": 0.07828112055843052,
+        "full": 0.07828112055843052,
+        "valid": 0.07828112055843052,
+        "pre200": 0.0,
+        "static100": 0.0,
+        "final100": 0.0
+      }
+    },
+    {
+      "stem": "000006_007_00000211",
+      "j": 1,
+      "class": "sign",
+      "size": "large",
+      "q": {
+        "input": 0.3909787486333623,
+        "eligible": 0.3909787486333623,
+        "full": 0.3909787486333623,
+        "valid": 0.1467996581406371,
+        "pre200": 0.0,
+        "static100": 0.0,
+        "final100": 0.0
+      },
+      "wrong": {
+        "input": 0.3909787486333623,
+        "eligible": 0.3909787486333623,
+        "full": 0.3909787486333623,
+        "valid": 0.08659436973326365,
+        "pre200": 0.006629873739929699,
+        "static100": 0.003394599645149469,
+        "final100": 0.0
+      }
+    },
+    {
+      "stem": "003430",
+      "j": 12,
+      "class": "car",
+      "size": "large",
+      "q": {
+        "input": 0.1358748607556517,
+        "eligible": 0.1358748607556517,
+        "full": 0.1358748607556517,
+        "valid": 0.11103148790415326,
+        "pre200": 0.028872647702665007,
+        "static100": 0.0,
+        "final100": 0.0
+      },
+      "wrong": {
+        "input": 0.8762126108080922,
+        "eligible": 0.8762126108080922,
+        "full": 0.8530851215190929,
+        "valid": 0.8530851215190929,
+        "pre200": 0.8530851215190929,
+        "static100": 0.8530851215190929,
+        "final100": 0.8530851215190929
+      }
+    },
+    {
+      "stem": "001114",
+      "j": 7,
+      "class": "sign",
+      "size": "medium<96^2",
+      "q": {
+        "input": 0.4663184469519999,
+        "eligible": 0.4663184469519999,
+        "full": 0.4663184469519999,
+        "valid": 0.44985521874111695,
+        "pre200": 0.4446238902443607,
+        "static100": 0.4446238902443607,
+        "final100": 0.4446238902443607
+      },
+      "wrong": {
+        "input": 0.4529079174328176,
+        "eligible": 0.4529079174328176,
+        "full": 0.4474831130660587,
+        "valid": 0.4474831130660587,
+        "pre200": 0.4474831130660587,
+        "static100": 0.4474831130660587,
+        "final100": 0.0
+      }
+    },
+    {
+      "stem": "001114",
+      "j": 10,
+      "class": "sign",
+      "size": "medium<96^2",
+      "q": {
+        "input": 0.4764381781869237,
+        "eligible": 0.4764381781869237,
+        "full": 0.4764381781869237,
+        "valid": 0.4764381781869237,
+        "pre200": 0.4764381781869237,
+        "static100": 0.0,
+        "final100": 0.0
+      },
+      "wrong": {
+        "input": 0.4790050600920088,
+        "eligible": 0.4790050600920088,
+        "full": 0.4775324381418883,
+        "valid": 0.4775324381418883,
+        "pre200": 0.4775324381418883,
+        "static100": 0.0,
+        "final100": 0.0
+      }
+    },
+    {
+      "stem": "003096",
+      "j": 1,
+      "class": "sign",
+      "size": "large",
+      "q": {
+        "input": 0.3112247791933336,
+        "eligible": 0.3112247791933336,
+        "full": 0.3112247791933336,
+        "valid": 0.09477419979642307,
+        "pre200": 0.0,
+        "static100": 0.0,
+        "final100": 0.0
+      },
+      "wrong": {
+        "input": 0.5639419747892773,
+        "eligible": 0.5639419747892773,
+        "full": 0.5639419747892773,
+        "valid": 0.5639419747892773,
+        "pre200": 0.09637414691206427,
+        "static100": 0.09637414691206427,
+        "final100": 0.09637414691206427
+      }
+    },
+    {
+      "stem": "hehe_114_000002_003_00000244",
+      "j": 6,
+      "class": "seat",
+      "size": "medium<96^2",
+      "q": {
+        "input": 0.4527174625612295,
+        "eligible": 0.4527174625612295,
+        "full": 0.43023881343692605,
+        "valid": 0.3421975740164543,
+        "pre200": 0.28602932247595747,
+        "static100": 0.22221131857545406,
+        "final100": 0.22221131857545406
+      },
+      "wrong": {
+        "input": 0.3395764154731393,
+        "eligible": 0.3395764154731393,
+        "full": 0.3395764154731393,
+        "valid": 0.33323430621327105,
+        "pre200": 0.008749774471211676,
+        "static100": 0.008626685368993975,
+        "final100": 0.008626685368993975
+      }
+    },
+    {
+      "stem": "000042",
+      "j": 32,
+      "class": "person",
+      "size": "small<32^2",
+      "q": {
+        "input": 0.43085856011944884,
+        "eligible": 0.43085856011944884,
+        "full": 0.3822527003853477,
+        "valid": 0.3708297060653478,
+        "pre200": 0.3708297060653478,
+        "static100": 0.0,
+        "final100": 0.0
+      },
+      "wrong": {
+        "input": 0.43059696880689535,
+        "eligible": 0.43059696880689535,
+        "full": 0.43059696880689535,
+        "valid": 0.39932666708759845,
+        "pre200": 0.36960977091423175,
+        "static100": 0.36960977091423175,
+        "final100": 0.36960977091423175
+      }
+    },
+    {
+      "stem": "shuming_989_00000171",
+      "j": 7,
+      "class": "animal",
+      "size": "large",
+      "q": {
+        "input": 0.4112284324739043,
+        "eligible": 0.4112284324739043,
+        "full": 0.4112284324739043,
+        "valid": 0.2927990817190649,
+        "pre200": 0.23048063182768386,
+        "static100": 0.23048063182768386,
+        "final100": 0.23048063182768386
+      },
+      "wrong": {
+        "input": 0.23015815527102002,
+        "eligible": 0.23015815527102002,
+        "full": 0.23015815527102002,
+        "valid": 0.23015815527102002,
+        "pre200": 0.0,
+        "static100": 0.0,
+        "final100": 0.0
+      }
+    },
+    {
+      "stem": "000037",
+      "j": 12,
+      "class": "person",
+      "size": "small<32^2",
+      "q": {
+        "input": 0.4812735347412615,
+        "eligible": 0.4812735347412615,
+        "full": 0.452516469085585,
+        "valid": 0.452516469085585,
+        "pre200": 0.4442052071048396,
+        "static100": 0.4442052071048396,
+        "final100": 0.4442052071048396
+      },
+      "wrong": {
+        "input": 0.4847395620652551,
+        "eligible": 0.4847395620652551,
+        "full": 0.4847395620652551,
+        "valid": 0.4847395620652551,
+        "pre200": 0.0,
+        "static100": 0.0,
+        "final100": 0.0
+      }
+    },
+    {
+      "stem": "002897",
+      "j": 11,
+      "class": "animal",
+      "size": "medium<96^2",
+      "q": {
+        "input": 0.37145765468968994,
+        "eligible": 0.37145765468968994,
+        "full": 0.37145765468968994,
+        "valid": 0.37145765468968994,
+        "pre200": 0.2533586215493187,
+        "static100": 0.0,
+        "final100": 0.0
+      },
+      "wrong": {
+        "input": 0.6520489645732995,
+        "eligible": 0.6520489645732995,
+        "full": 0.6520489645732995,
+        "valid": 0.6520489645732995,
+        "pre200": 0.323910732129234,
+        "static100": 0.323910732129234,
+        "final100": 0.323910732129234
+      }
+    },
+    {
+      "stem": "hehe_10_00000044",
+      "j": 2,
+      "class": "bicycle",
+      "size": "small<32^2",
+      "q": {
+        "input": 0.36636231603664576,
+        "eligible": 0.36636231603664576,
+        "full": 0.36636231603664576,
+        "valid": 0.36636231603664576,
+        "pre200": 0.22362485573931024,
+        "static100": 0.0,
+        "final100": 0.0
+      },
+      "wrong": {
+        "input": 0.4001360414852608,
+        "eligible": 0.4001360414852608,
+        "full": 0.38010625411375726,
+        "valid": 0.34733103439692353,
+        "pre200": 0.0016455114476161485,
+        "static100": 0.0016455114476161485,
+        "final100": 0.0016455114476161485
+      }
+    },
+    {
+      "stem": "hehe_115_000002_003_00000325",
+      "j": 6,
+      "class": "seat",
+      "size": "medium<96^2",
+      "q": {
+        "input": 0.39811532202251815,
+        "eligible": 0.39811532202251815,
+        "full": 0.39811532202251815,
+        "valid": 0.39811532202251815,
+        "pre200": 0.28564402229312885,
+        "static100": 0.28564402229312885,
+        "final100": 0.28564402229312885
+      },
+      "wrong": {
+        "input": 0.28864543841797846,
+        "eligible": 0.28864543841797846,
+        "full": 0.28853662085349585,
+        "valid": 0.28853662085349585,
+        "pre200": 0.287642032383472,
+        "static100": 0.008436977405143873,
+        "final100": 0.287642032383472
+      }
+    }
+  ],
+  "execution": {
+    "seconds": 2.672000000020489,
+    "priority": "Priority.BELOW_NORMAL_PRIORITY_CLASS",
+    "peak_working_set": 188047360,
+    "threads": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 2,
+        "prefix": "libopenblas",
+        "filepath": "C:\\Users\\96451\\.conda\\envs\\fusion\\Lib\\site-packages\\numpy.libs\\libopenblas64__v0.3.23-293-gc2f4bdbb-gcc_10_3_0-2bde3a66a51006b2b53eb373ff767a3f.dll",
+        "version": "0.3.23.dev",
+        "threading_layer": "pthreads",
+        "architecture": "Cooperlake"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 2,
+        "prefix": "vcomp",
+        "filepath": "C:\\Users\\96451\\.conda\\envs\\fusion\\Lib\\site-packages\\sklearn\\.libs\\vcomp140.dll",
+        "version": null
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 2,
+        "prefix": "libscipy_openblas",
+        "filepath": "C:\\Users\\96451\\.conda\\envs\\fusion\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-f07f5a5d207a3a47104dca54d6d0c86a.dll",
+        "version": "0.3.28",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      }
+    ],
+    "torch_imported": false,
+    "cuda_visible": "-1",
+    "source_sha256": "c36d0642b142b38b4b64def6fab4bc7885f02260a51afb58180056f26afe7ace",
+    "helper_sha256": "41d5e3c1d24c290f6471ac9ab64a026a498ed963219d72aa9620310862694225",
+    "verified_sha256": {
+      "runs\\research\\mmd-r32-astra\\study\\x-01\\evidence\\scores\\Refit-Final-transfer.json": "4ed419af469eb66bd0fc968a96cc9dbfc96b405f520eb47d24d0576e1c0163bf",
+      "runs\\research\\mmd-r32-astra\\study\\x-01\\predictions\\Refit-Final-transfer.json.gz": "626a1f60735ac06fb045ded2898c3bf348dba6ac767c823f2f86d98dedd3acdc",
+      "runs\\research\\mmd-r35-astra\\census-01\\evidence\\detections.json.gz": "bc8ce93c37e17f3f95b440e7f5ce0c09a96fa617b01f7a0cae5468c4e7f1e57d",
+      "runs\\research\\mmd-r35-astra\\census-01\\evidence\\objects.json.gz": "764924f4e80ed6c451f594a176c66b7852e8a40f642f9afbf5127f17e0d1271d",
+      "runs\\research\\mmd-r35-astra\\census-01\\evidence\\summary.json": "916287ec0da33faa2e7227d42769d8371a6662ad2e2f00792607684973efee64"
+    },
+    "exit_code": 0
+  }
+}

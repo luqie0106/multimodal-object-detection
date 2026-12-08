@@ -1,0 +1,20 @@
+{
+  "schema": "mmd-r32-cross-selection-v1",
+  "main_basis": "996bbc262b65fde12b7ceac81b57099a25f557f3",
+  "route2_evidence_commit": "52ce139d5852688437e17dd70fd576b82cb4567f",
+  "versions": {"V16":"cross-x-realcredit", "V17":"cross-realcredit"},
+  "fallback_if_learned_postprocessing_blocked": {"V18":"codex-cross"},
+  "historical_v12": {"recipe_sha256":"9bfd782311d55cc09eb8d50fb03932551439b742cc005682567198de281ef294", "streams":16, "windows":4000, "total_weight":15.5, "full_enhanced_member_before_top100":true},
+  "parent_order_after_v12": ["R6 Best 0.5", "R7 Final100 0.5", "XFinal 4 only for V16"],
+  "R6_checkpoint_sha256":"48e2484819d3a431c47a401d34705f3e6ead46979191cfeb13491aae44738b39",
+  "R7_checkpoint_sha256":"0bacecc1eac8cc2c72ac5b018192ba633d7e344b59dcbce8bb478a5725ff02a6",
+  "XFinal_Test1000_raw_sha256":"4d3cb4ff6660f218a73ea85d5460ad5f5e618bf447abe16aae44d7e7fcf0384b",
+  "new_parent_nms":0.70, "wbf": {"iou":0.75, "conf_type":"avg", "allows_overflow":false},
+  "RealCredit": {"head_sha256":"de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78", "base_columns":8, "witnesses":["R6-NMS70", "R7-NMS70"], "features":32, "pretop":200, "cutoff":"confidence > float32(.001)", "score":"sqrt(WBF confidence * clip(head utility,.001,1))", "cap":100},
+  "scores_source": {
+    "docs/evidence/r32_astra/study/x-01/evidence/scores/Refit-Final-transfer.json":"4ed419af469eb66bd0fc968a96cc9dbfc96b405f520eb47d24d0576e1c0163bf",
+    "docs/evidence/r31_astra/scores/RealCredit.json":"6ea88d54e2f9c8f9adcc884cda78defbd1eee6c5551eb5c42d1778fc13423f3d",
+    "docs/evidence/r31_astra/scores/Cross.json":"c8e612451e367c6734c99cbd89fdd699b07a335ed243376289a33f285fb24911"
+  },
+  "test_use":"frozen inference and legality checks only; manual submission"
+}

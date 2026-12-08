@@ -1,0 +1,11 @@
+{
+ "schema":"mmd-r44-decoupled-v1",
+ "reason":"Initial ExpandedQuality retains more .75/.90 geometry but loses AP50 and11/12 class AP; marginal-credit ExpandedContext and old-head TransferExpanded improve. Test whether absolute localization utility is useful only for coordinate selection while marginal credit retains semantic ranking.",
+ "inputs":"Saved architecture-01 pool and OOF predictions only; no refit, no recomputation of proposal features; original scene-fold separation retained.",
+ "methods":{"ContextGeometry":"ExpandedContext semantic anchors/scores; absolute ExpandedQuality OOF utility chooses geometry","TransferGeometry":"TransferExpanded semantic anchors/scores; same absolute utility chooses geometry"},
+ "association":"Each pool row assigned to at most one same-class semantic anchor by maximum IoU >=.75, stable anchor order breaks ties. Anchors come from saved deployed NMS90/top100 outputs. Anchor itself is explicitly eligible. Per anchor choose highest predicted absolute utility, stable original pool order ties. Scores/classes/number/order retained, no new score combination or threshold sweep.",
+ "threshold":0.75,
+ "evaluation":"Merged600 original AP, class/slice geometry and top20 errors vs original59.801057% baseline and own semantic anchor. GT read only for scoring after deployment outputs. No Test/Full/online-feedback use.",
+ "interpretation":"Original R44 semantic/geometry decoupling adaptation, not HERO, ALFA or DRAFE replication. Association is local greedy ownership, not global optimal or a guarantee against all duplicate geometry.",
+ "resources":{"host":"Windows tianxuan","cuda":false,"workers":2,"numeric_threads":1,"priority":"BelowNormal"}
+}

@@ -1,0 +1,1606 @@
+{
+  "recipe_sha256": "1ff2d17fe83375dda9537e5ab0ff04571c7606a276e2c9e978fb26aaf0c21838",
+  "sources": {
+    "research\\r44_production\\adapt.py": "c4901ab7ef79e64f33e1a3203fb76707ccc69b4d7ebd66ff11c57df72851e864",
+    "research\\r44_production\\common.py": "ff7ab501b68a14bc13bc63c82ed0e5bf102875bb503e1e1b0f03a9e9706f8504",
+    "research\\r44_production\\contracts.py": "ea24b207b69d3157bce5e98796f8739d8cc65e1c44c1d78cd9227f9973f5f41a",
+    "research\\r44_production\\fusion.py": "9f5d9b0ba0b1bdf2b6e4c9e129459058d404b34868b79b964ef1eafbbbfa887b",
+    "research\\r44_production\\launch.ps1": "a52e3b6c5a5780319db2bf3ca7b2897b9ef782ac4fcf6b0fd717c8bf2767c469",
+    "research\\r44_production\\package.py": "fab692654f77f3b3209359d3dbe6cb7f030643663629e8e2d6a055de7cf1a8b7",
+    "research\\r44_production\\prepare.py": "5896096733900f523c394fdb33ccc9aa29f429647202f75a1d119e7bcfa72f6b",
+    "research\\r44_production\\produce.py": "6b14bac6673876858bab8003528a3d8aeb3b8a0c2c634c7cb8259a38ae3d1ca1",
+    "research\\r44_production\\pull_delivery.py": "aca61106a61a3e217efbafe04d12d254a7edcd1c947b0b0c1c9248a5f112a1aa",
+    "research\\r44_production\\README.md": "6f45646bbc9ba02fad77669a33be33debcc52c9087fab929f265c74f46d9c639",
+    "research\\r44_production\\receipt.py": "6a85ea6ce00ffdfd2edd78eab72818899605f9e35aba9a9ac1230b73e2660c5f",
+    "research\\r44_production\\recipes.json": "1ff2d17fe83375dda9537e5ab0ff04571c7606a276e2c9e978fb26aaf0c21838",
+    "research/r44/run.py": "c65c9a19f516740de4d7c2856b13cb799dda8dc5555812060e34d2371ef44333",
+    "research/r44/protocol.json": "1f0bfb4c2749d5b2d742670d7e38c91e2db92cd0f5b2dcf6a2d109266be6126c",
+    "research/r44/expanded.py": "b9c4599e7a0001d3c59c2af25c5976b680d92a9bfd57a484a85bdeaf6ca0b9ec",
+    "research/round8/box_inputs.json": "0ce7c3fd04d16ac686eeedd80801d23fff355eaf0641d0f56a3dce7ec3c3f18c",
+    "r38_round8_compact.py": "ed63e435489792f96887ca9ef2a68d4236b11588ba82b38f1d0cdfcaa7ebc0f4",
+    "r38_r39_credit.py": "d0c24ff909899d9775ebeca9fbf9be78eccb8383faf24cdc6415b416f82fe249",
+    "postproc_eval.py": "cdb6f6eef11ee59e5a4c010347c018ad7e7bd2529c7c76c9a3803f559675d702",
+    "r9_cpu/d2_rt_duplicates_lib.py": "57a903a5451e3ab2c4992ed86dc4ed98b4dfe59ee84e1b32a9da1ac82528c394",
+    "r9_cpu/util.py": "5bfadeed3aa9f94b0005b3cc026cba26840b723330c09bcccc5c044e73a92208",
+    "r32_production.py": "84547be22435bba30e77f63ce42b0b8e0daf2b6983818ed5ec7673a0feb4d4cf",
+    "r29_astra_production.py": "4dcec6e778771dae2d5b2807ba28d853d72cfc711c44179892eebbd365e252f5",
+    "r32_cross_fusion.py": "3f4129cc802a69ef8006a175aeb62ccbcb5e685203e7f2069cbc069d41302ec3",
+    "make_results_zip.py": "ad183443de7a75b204bdd3ef8673a4678dc3342df3e929be9f22926d693986b2",
+    "e05_competition_eval.py": "22e1ed8895aa9081875fd4385369caa3cf64fad89a6a3bbbd102f1f57ce728a2"
+  },
+  "old_r43_seal": {
+    "recipe_sha256": "c489a936c470333d4fd2b7a116de5418808fbbe9a9aa564a1c48d01594192925",
+    "sources": {
+      "research\\r43_production\\common.py": "61afea6a6d57e465dc30d77679f4782672f8ea853edf80fb95315bb5deb4f461",
+      "research\\r43_production\\export.py": "07eae7f9cc6f1f671399b03d61873063f75c8ae5f5e922c5070bcf872a561e38",
+      "research\\r43_production\\fusion.py": "394d6f9dc0246387e8c10701dc9432d08cbafd4297eb0fa828e0283948e71b49",
+      "research\\r43_production\\launch.ps1": "042491f3ddf6c6bb637a27b2ea150184b939335eb190d8cc1a3dc9a2a55cbc81",
+      "research\\r43_production\\native_runtime.py": "007175240c0d2949bc8a9450002f6ced6f0a960212ead71a886bd04b06a746d7",
+      "research\\r43_production\\package.py": "83025fd26c98c4d0d5c8ef89a78157e4beffe836d030129340f1e070062a46f7",
+      "research\\r43_production\\prepare.py": "4935a44551c13e325e89e51f1cea7756784b397777c5b7b3fa6683023599a2b4",
+      "research\\r43_production\\produce.py": "4e9552c9b18de71e52da6563831432dc0bcdd66ada1290d5dbbc5f45a210f625",
+      "research\\r43_production\\receipt.py": "fff595b90cc9a9a57679a196e96d6df2604841b39566f441f3ba7a95329e921e",
+      "research\\r43_production\\recipes.json": "c489a936c470333d4fd2b7a116de5418808fbbe9a9aa564a1c48d01594192925",
+      "r38_round8_compact.py": "ed63e435489792f96887ca9ef2a68d4236b11588ba82b38f1d0cdfcaa7ebc0f4",
+      "r38_round8_production_contracts.py": "fa85eb08768dc9f1c1bb8461c7073d4f778c5b69dd75da03a12af23cb2d026f6",
+      "r38_r39_credit.py": "d0c24ff909899d9775ebeca9fbf9be78eccb8383faf24cdc6415b416f82fe249",
+      "postproc_eval.py": "cdb6f6eef11ee59e5a4c010347c018ad7e7bd2529c7c76c9a3803f559675d702",
+      "r9_cpu/d2_rt_duplicates_lib.py": "57a903a5451e3ab2c4992ed86dc4ed98b4dfe59ee84e1b32a9da1ac82528c394",
+      "r9_cpu/util.py": "5bfadeed3aa9f94b0005b3cc026cba26840b723330c09bcccc5c044e73a92208",
+      "r32_production.py": "84547be22435bba30e77f63ce42b0b8e0daf2b6983818ed5ec7673a0feb4d4cf",
+      "r29_astra_production.py": "4dcec6e778771dae2d5b2807ba28d853d72cfc711c44179892eebbd365e252f5",
+      "r12_deim_transforms.py": "c554d33d9c61839ce096794a6cf7feda71cc919676da5972f117a6d6f11a7fb9",
+      "r32_cross_fusion.py": "3f4129cc802a69ef8006a175aeb62ccbcb5e685203e7f2069cbc069d41302ec3",
+      "make_results_zip.py": "ad183443de7a75b204bdd3ef8673a4678dc3342df3e929be9f22926d693986b2",
+      "e05_competition_eval.py": "22e1ed8895aa9081875fd4385369caa3cf64fad89a6a3bbbd102f1f57ce728a2"
+    },
+    "parents": {
+      "C3": {
+        "path": "runs/ops/r38-round8-production/cache/C3-Test1000",
+        "checkpoint_sha256": "cb8e887c7579c86ac440701591efd98abe182de867f286fae692eb06d43841be",
+        "candidate_sha256": "91743cceb102d8a08b92952029db54284c382821d27d96aa255e8584cd5d3114",
+        "report_sha256": "b78043a9ae2fadff6e67f80429cfa582235bda2be8963055aa78661e738cc77c"
+      },
+      "Best": {
+        "path": "runs/ops/r38-round8-production/cache/Best1280-Test1000",
+        "checkpoint_sha256": "0f271d57ebcec623ee73eb173cfd2bece4e149db4068676477512fe12d58d5f7",
+        "candidate_sha256": "e55f73d8e88de56d17172691aae50fae9f354a49dc9d92fbc7f3ffc3074e5d6a",
+        "report_sha256": "45d49175576f3f81409106223b58dbee22f7275d1eb53c42df350598afb764ae"
+      },
+      "Final": {
+        "path": "runs/ops/r38-round8-production/cache/Final1280-Test1000",
+        "checkpoint_sha256": "e888d72ed1cb1cf7751d115a7648e0059b95c6fca63f933c7f52c10a8b0d45ed",
+        "candidate_sha256": "26056a9f5489156f4109072ebb34e0a96be21828fd4f89fdc527113996e286ff",
+        "report_sha256": "1a2cb23b9ee40896b7a02f213fe5c104a1dd259f8f950990d083fd7c70922322"
+      }
+    },
+    "config_sha256": "326e0cb7df6681793b999a47211ff915eb7a5a757f491bbc13a8f2e8040eb11d",
+    "source_archive_sha256": "dd55f0a9f15cae0d72c0a65ac0a370ef652099b51fd52beba477c664c68223b5",
+    "source_files": {
+      "LICENSE": "f25a3c7b894c50f203813bc72183a22124c89c27b15d420b92e4621ca4b0f9cf",
+      "configs/base/dataloader.yml": "e71f4b39251ea9feb60aa4eaf404de1b3ca8f57399af1bc7ca406a10e92647d3",
+      "configs/base/deim.yml": "3fad91c667abfedbb66fd71697d7658c3027dc5484ca063ec95a93907d22b690",
+      "configs/base/dfine_hgnetv2.yml": "8a5468d10da4ed0b2216b0de0f01d1700a61ed8fc2dabdf81629b4ccaf227a7c",
+      "configs/base/optimizer.yml": "176d885542d44aaa8b92a273c9574bca63ecd6b95a39ea9522b48535bf38b94b",
+      "configs/base/rt_deim.yml": "5bc88afada2dbd985c97c0e4f338cbbef9f22605bb289646bd72a4ff3f51655a",
+      "configs/base/rt_optimizer.yml": "9ca04c4078afccda200f06df38708c074ed70c52814995bbdda179bcbeec9b26",
+      "configs/base/rtdetrv2_r50vd.yml": "64fa4fac64c93aa910bea163702d119cb21cf28f1815953a6ed694cd1670c009",
+      "configs/dataset/coco_detection.yml": "d5641faa4ae3b214fda299648bf34969d03c9aeb0062cafebd666b019d489fda",
+      "configs/dataset/crowdhuman_detection.yml": "79cf8d43398939bfa468303c4942b7e628b58141454bc973227ef361babd67ea",
+      "configs/dataset/custom_detection.yml": "3e70e5f4d45a4c5df3bb18d48de602007a203dd237bb69293bdde9443c23d06f",
+      "configs/dataset/obj365_detection.yml": "b8fe119225695bdaff385fb8e0b327bc1db06b3d6d30f17176a2718c1e051fc5",
+      "configs/dataset/voc_detection.yml": "92eb4e855896329bd08d2ff329ed2ae3e05c8f8a543eec090fd12964427673a0",
+      "configs/deim_dfine/deim_hgnetv2_l_coco.yml": "b9be1442468732399f3945c1a3bff6a1a49b9793b04c42b0a6eb6c65590cc00f",
+      "configs/deim_dfine/deim_hgnetv2_m_coco.yml": "ebf8af86ff09c9e341d23159c5db83cf7cc78b51c49e8239158e57ffe1cb5091",
+      "configs/deim_dfine/deim_hgnetv2_n_coco.yml": "2bc40f2d3ff0e964bd5c0a52f787d6dacbbdfe656664def1aafbba85c4a46503",
+      "configs/deim_dfine/deim_hgnetv2_s_coco.yml": "111e2fc29832d1f51ae35730e74b372a4d18943bc4cf97829e7d3f54c58ddc11",
+      "configs/deim_dfine/deim_hgnetv2_x_coco.yml": "5d85fce4614c5bd699050faa4bbf385e57375dea70cb42321b95e14c8759866c",
+      "configs/deim_dfine/dfine_hgnetv2_l_coco.yml": "9b4147af1326a775f085205bc2f7c56e05a1eb349b8a87cbfd8b946053675dee",
+      "configs/deim_dfine/dfine_hgnetv2_m_coco.yml": "d226e2be4b7ea9d53d8a674e1f510ad293e4e0bdf3135318d38bb83f4acb3f95",
+      "configs/deim_dfine/dfine_hgnetv2_n_coco.yml": "0a785b0b42a555153a6211512f6b5b12db23311c9d9996daca6f0d0ebd7d5691",
+      "configs/deim_dfine/dfine_hgnetv2_s_coco.yml": "50c25bebb44539d755b6cf23771eebb54fe2495f14b2ec8550956cd1f179ac04",
+      "configs/deim_dfine/dfine_hgnetv2_x_coco.yml": "37a005920aea6b35ff696c036ad9cf0053788e6699e2fdcef6bb636e0f1e279e",
+      "configs/deim_dfine/object365/deim_hgnetv2_x_obj2coco_24e.yml": "7dea18db6ca0525ee0d4d0f450697c13cfc55f15694fa10666a7708126fc6643",
+      "configs/deim_dfine/object365/dfine_hgnetv2_x_obj2coco.yml": "60a1c00d69baeedd95e35c1fb5d2f9866655a858b542e200fcc66068f7640f6d",
+      "configs/deim_rtdetrv2/deim_r101vd_60e_coco.yml": "ee86df44601c2bd01eeeb6bdaf8cf711511639b7e2266ed5ad93e218ffb66f5c",
+      "configs/deim_rtdetrv2/deim_r18vd_120e_coco.yml": "341a697c854a57b1601c1003dc4f3887e48d78738a42ec3c5369684e08f620b6",
+      "configs/deim_rtdetrv2/deim_r34vd_120e_coco.yml": "1478700b9979083f41229d7bdefb68cb6528918ef25c426cc20c599b4a638f00",
+      "configs/deim_rtdetrv2/deim_r50vd_60e_coco.yml": "dbfe3f87f4eb0a53a10c7d980e726ad52fb51d5b946cb52ccf5168ffa8fb1866",
+      "configs/deim_rtdetrv2/deim_r50vd_m_60e_coco.yml": "c0010690a4169f38953cd87cc9c27a7b8042df43989ae5addce33ba83d6fd5a3",
+      "configs/deim_rtdetrv2/rtdetrv2_r101vd_6x_coco.yml": "2735e214c842926f475cdabebc6d9915616bccfe454ffa24d8f1b29d87c781b6",
+      "configs/deim_rtdetrv2/rtdetrv2_r18vd_120e_coco.yml": "a213cd305c82779edbc7b6231154f26b1e9e8c510b2bb359a9cbe58d3c96d82b",
+      "configs/deim_rtdetrv2/rtdetrv2_r34vd_120e_coco.yml": "bb6f069f15be5f32d165f2a23d57bc0bbbf68e19e7ccc5bf55608d76736637d6",
+      "configs/deim_rtdetrv2/rtdetrv2_r50vd_6x_coco.yml": "5353d0bcf7661148ac9c09de170f0cd626458a71ae3c7f4b08613a2245d93169",
+      "configs/deim_rtdetrv2/rtdetrv2_r50vd_m_7x_coco.yml": "22477422c12b2963f14127666e43ba77c3add8e3bfe23d7d895c85c1032cea48",
+      "configs/runtime.yml": "fce931f5c7c71323985b9606cb39a6387097643a3ae4f7cd8c2384c0a290bf11",
+      "engine/__init__.py": "d2d2000c38d68cb2591db5366be7643cd6004be6b31d03234bfb680f77559dd3",
+      "engine/backbone/__init__.py": "527bb4bfed0e9cf8509affb08740c2da9144d84aaa0888e5bb98b4a90a6ccfaa",
+      "engine/backbone/common.py": "3c99326a2b84e3f7b1a08a56651dbb97d012e63513df06d4e173758f82e35002",
+      "engine/backbone/csp_darknet.py": "15d680dbe082c76a867b4c6ead90d77a6e5a92a094b8630e7da3c9c99090b81b",
+      "engine/backbone/csp_resnet.py": "399b1e3a7c9afd9c00f914c938f51c08ee1dcf09a5cd5ab52b38e311e7dfda07",
+      "engine/backbone/hgnetv2.py": "e218c58afcfe84aa5e30e4de873d9a431fd99c50c604f67291ee8e69e9858968",
+      "engine/backbone/presnet.py": "54fb81ab7bece7a63c2a46677036f7b1a44645e328ff673b3221063b70d84445",
+      "engine/backbone/test_resnet.py": "f48a7fa9e7648495c838688eaba9656e555397b2897d776b34359b44cfd10481",
+      "engine/backbone/timm_model.py": "37eb4adcd2f7246222fb68c31de3a1e6b4938e3f8e243305b8aa7d43ae990958",
+      "engine/backbone/torchvision_model.py": "9dae18d6b8cf8f88457ca59ca29eedd93d0b8689c09f704593209f50f46434aa",
+      "engine/backbone/utils.py": "e2bcc909a479a7ce06f77a0093e656e2e3da531f745dc6791e8fc76037a69ad5",
+      "engine/core/__init__.py": "b20b7267f86929d2ba3f59e494e5a5fe56e24ca2a1967cdebeaab905f3cd2475",
+      "engine/core/_config.py": "c7658cdaca896f3952f70a9b64808349615f827341fc31a94587ed8894428802",
+      "engine/core/workspace.py": "5529cd6f79ee1db0f6623d10e4d74ad6281ffdbe646b3fef60ef045407a656b9",
+      "engine/core/yaml_config.py": "cf66f3d74f0291831c383f1bf495431d9487e1eab00ea8935bb2f2224cccd31d",
+      "engine/core/yaml_utils.py": "bbb88010c0e48beeea5be3a063d1ed3e058eee584f7a9923f077384f0e5dbcda",
+      "engine/data/__init__.py": "053256faf34bdcbb274bcc069e1c4b440947c77899c3757d0cf541cf6966a45c",
+      "engine/data/_misc.py": "85099a5b66d4496575d31a4e3a73dffea3ddfef34a60f43d3e4569b66809703a",
+      "engine/data/dataloader.py": "a31d61102bed2fca5d33dbbc56acf8f2eb940786e25a9a28efd02170dac0ceb7",
+      "engine/data/dataset/__init__.py": "7bf23c137b73d2ec35ff00a4f36f567c5759cc86f2889f6963b6c2a589b02943",
+      "engine/data/dataset/_dataset.py": "f37c4745f85fe6d2f12dd1759e742086c043b84c752d24b8be67ed4e489efd5a",
+      "engine/data/dataset/coco_dataset.py": "8ff24c73a6fdaa453520aa6cd50148b06c359898d52e49a1a2d2cc1327509e17",
+      "engine/data/dataset/coco_eval.py": "117b760f22984cfbb70ff166ce113add3f4d7c49462abefd591f85cedd8c1be8",
+      "engine/data/dataset/coco_utils.py": "a1d1d572fbe3fa3aa251faebf9e669acb5494c233b1ca4bf63b154f4e52e23c4",
+      "engine/data/dataset/voc_detection.py": "0d3dd4be481d5931c203eec95217cd5d79a477f53da228c5917ba7044e5ccf8e",
+      "engine/data/dataset/voc_eval.py": "71ce94eaa171228011f258384f67f5d69216579fbd60587e4c6cd191d2df3c1f",
+      "engine/data/transforms/__init__.py": "8b219dd43fc034e903cd5b3cce8f2585208467a4d063d3c54e7b42323fe7b330",
+      "engine/data/transforms/_transforms.py": "c58f6528f01e40b5827a6ed4df5a348c67ab0ef600cdbc4efa83a6d43fb207d2",
+      "engine/data/transforms/container.py": "7d62a14df51cd9de6dfec4482fe980d00a8e0bd7eeac20d3b830341a755a3ef4",
+      "engine/data/transforms/functional.py": "b68e508a54340342a5ffe7c12ffa4cb52bc5c0881a69d4111f44ef968518438b",
+      "engine/data/transforms/mosaic.py": "954e216ea7e8d7afd875831b55935b7c55825461a9df12a7e10c3b1a5957aa7d",
+      "engine/deim/__init__.py": "0cf478090246f88e50d90a9216735b38696ac458cb3ecb08a410ee5bc92e2872",
+      "engine/deim/box_ops.py": "ca374c756f45508f07fb8ba4850be327cefcd6eb199000dd9ccbd7d6545537ef",
+      "engine/deim/deim.py": "636131aef151096d2b7da041be9d27ed8086d96e31ba9604841ca1a04bd84647",
+      "engine/deim/deim_criterion.py": "380a7d86b71ba9a3cbbdb670b4c11a3f2bfd2e367ffe87db7ef8e9ba30806dd2",
+      "engine/deim/denoising.py": "e6b755cd1eee2f6016d38b873c3ddffa18bc8bceb6044f92927144ef8da2eeef",
+      "engine/deim/dfine_decoder.py": "fa21b40d769f1528c92abb207bf3cc2a4386e041a5d3bdceb99550ab9954d733",
+      "engine/deim/dfine_utils.py": "c546cd277eded116783a29a1a9abea6408a4a807e748bd2c1222b4bbfdb88510",
+      "engine/deim/hybrid_encoder.py": "e5041dc1833962506f83d4fdd36204284de8808f76b2a181a06d5db80315c19f",
+      "engine/deim/matcher.py": "745aca6e52510171b4c616e5ae7d23bef916b0af989da7594e7348ce0cd3cf5e",
+      "engine/deim/postprocessor.py": "f3ff32b17558178d59c1fe88377ec404b43bd24de06d5ce607159062f261e918",
+      "engine/deim/rtdetrv2_decoder.py": "32b3c0a30e85a0f425cfe5739120d00aa52c247c41d17ec1017f4d9304b49001",
+      "engine/deim/utils.py": "830dc50196fc92e5d3871b9bbb24834abe1928974c3e3d42aa4ffac38a0355b3",
+      "engine/misc/__init__.py": "1409a522e890456a3e9047d36d23ec05f5a96e9ce60bf2aba8d569e20a279ecd",
+      "engine/misc/box_ops.py": "507f491779819e8bbab76039d423a6f63f3498d3dde7ffcb0edaf798669fb3fa",
+      "engine/misc/dist_utils.py": "683f0f5898d1ecc6c54974a8082cea2a74c0f18b2ff2df96539bfc5814a49b48",
+      "engine/misc/lazy_loader.py": "6cd831c6aa1eb13866933a21d42fa0fac3d772319120786362877b523bdf7c7d",
+      "engine/misc/logger.py": "c9d66368341d0006a0147817cc850e22146c16a2fd375a7954ae9781a8ffd4f8",
+      "engine/misc/profiler_utils.py": "3e4c8355a7457f474f9f7e36af2c65ce9e878e7233d2becafe893fe29764ae7c",
+      "engine/misc/visualizer.py": "db3e1c6b23a3a7d8186c7786354b161859a4d00db60991a1e405f6eb484572d0",
+      "engine/optim/__init__.py": "873f91c02a22f14912420e03d53e90919cc8f9324f6d2166b6e919f80764ccef",
+      "engine/optim/amp.py": "6e11a55bca958224d062d6a11518aee62787b1018727d94a152428752c3e91cf",
+      "engine/optim/ema.py": "bdd8ab69529b086f4ff4f229328a79e2153cbf6bda1c09fd015d7cb447bf208a",
+      "engine/optim/lr_scheduler.py": "e02199d51be78a434771ff51ce4d22f11f7c83756d62f3104263568206a15374",
+      "engine/optim/optim.py": "4395e1fd941f13bec06b95732bb446df7d10256e74fd494a49511090bbc20cd0",
+      "engine/optim/warmup.py": "ff80c9b762be57af4abd0a6a843d5d50bbc4887db19d85cb74887615d7ea7432",
+      "engine/solver/__init__.py": "e232d6a1bf7fa38af95f8c938b3c80cc5068c93e98e8793b20e460008fe00f02",
+      "engine/solver/_solver.py": "38fb872d1309f56fd8918f8226ebf26e30a162f157ba97da3d7c195ce4847b15",
+      "engine/solver/clas_engine.py": "216be5a2d29d664265aea35c2c019742a29a6ff716f19fe14ec635c97c7d6396",
+      "engine/solver/clas_solver.py": "41a5d8107889f39a0af86668cac4fed7c6ebf31171df7ac5e340d447b19ba029",
+      "engine/solver/det_engine.py": "075ff7f5d07d3f159d590d249c612196ced95046779cc996c6aa4ee2050b9a8d",
+      "engine/solver/det_solver.py": "67444650d63be8afc3e8c3b23919ad69bbfb05bd7940fb9e7c45a92c7727192c"
+    },
+    "resolved_versions": {
+      "V28": [
+        {
+          "id": "a1024",
+          "checkpoint": "A",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "f3_b2long_1024",
+          "checkpoint": "B2LongFull",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "a1152",
+          "checkpoint": "A",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "b1152",
+          "checkpoint": "B",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "b1024_flip",
+          "checkpoint": "B",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "a1024_flip",
+          "checkpoint": "A",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "f3_r0_1024",
+          "checkpoint": "R0Full",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "r1full_1280",
+          "checkpoint": "R1Full",
+          "weight": 0.6363636363636364
+        },
+        {
+          "id": "r1full_1280_flip",
+          "checkpoint": "R1Full",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "r1full_1536",
+          "checkpoint": "R1Full",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "r1full_tiles_2x2",
+          "checkpoint": "R1Full",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "f3_b2long_1280",
+          "checkpoint": "B2LongFull",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "R",
+          "checkpoint": "R",
+          "weight": 2
+        },
+        {
+          "id": "D",
+          "checkpoint": "D",
+          "weight": 2
+        },
+        {
+          "id": "F",
+          "checkpoint": "F",
+          "weight": 4
+        },
+        {
+          "id": "W",
+          "checkpoint": "W",
+          "weight": 4
+        },
+        {
+          "id": "R6",
+          "checkpoint": "R6",
+          "weight": 0.5
+        },
+        {
+          "id": "R7",
+          "checkpoint": "R7",
+          "weight": 0.5
+        },
+        {
+          "id": "XFinal",
+          "checkpoint": "XFinal",
+          "weight": 4
+        },
+        {
+          "id": "R34",
+          "checkpoint": "R34",
+          "weight": 4
+        },
+        {
+          "id": "C3",
+          "checkpoint": "C3",
+          "weight": 4
+        },
+        {
+          "id": "Best",
+          "checkpoint": "Best",
+          "weight": 4
+        },
+        {
+          "id": "C4",
+          "checkpoint": "C4",
+          "weight": 4
+        }
+      ],
+      "V29": [
+        {
+          "id": "a1024",
+          "checkpoint": "A",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "f3_b2long_1024",
+          "checkpoint": "B2LongFull",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "a1152",
+          "checkpoint": "A",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "b1152",
+          "checkpoint": "B",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "b1024_flip",
+          "checkpoint": "B",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "a1024_flip",
+          "checkpoint": "A",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "f3_r0_1024",
+          "checkpoint": "R0Full",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "r1full_1280",
+          "checkpoint": "R1Full",
+          "weight": 0.6363636363636364
+        },
+        {
+          "id": "r1full_1280_flip",
+          "checkpoint": "R1Full",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "r1full_1536",
+          "checkpoint": "R1Full",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "r1full_tiles_2x2",
+          "checkpoint": "R1Full",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "f3_b2long_1280",
+          "checkpoint": "B2LongFull",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "R",
+          "checkpoint": "R",
+          "weight": 2
+        },
+        {
+          "id": "D",
+          "checkpoint": "D",
+          "weight": 2
+        },
+        {
+          "id": "F",
+          "checkpoint": "F",
+          "weight": 4
+        },
+        {
+          "id": "W",
+          "checkpoint": "W",
+          "weight": 4
+        },
+        {
+          "id": "R6",
+          "checkpoint": "R6",
+          "weight": 0.5
+        },
+        {
+          "id": "R7",
+          "checkpoint": "R7",
+          "weight": 0.5
+        },
+        {
+          "id": "C4",
+          "checkpoint": "C4",
+          "weight": 4
+        },
+        {
+          "id": "R34",
+          "checkpoint": "R34",
+          "weight": 4
+        },
+        {
+          "id": "C3",
+          "checkpoint": "C3",
+          "weight": 4
+        },
+        {
+          "id": "Best",
+          "checkpoint": "Best",
+          "weight": 4
+        }
+      ],
+      "V30": [
+        {
+          "id": "a1024",
+          "checkpoint": "A",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "f3_b2long_1024",
+          "checkpoint": "B2LongFull",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "a1152",
+          "checkpoint": "A",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "b1152",
+          "checkpoint": "B",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "b1024_flip",
+          "checkpoint": "B",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "a1024_flip",
+          "checkpoint": "A",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "f3_r0_1024",
+          "checkpoint": "R0Full",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "r1full_1280",
+          "checkpoint": "R1Full",
+          "weight": 0.6363636363636364
+        },
+        {
+          "id": "r1full_1280_flip",
+          "checkpoint": "R1Full",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "r1full_1536",
+          "checkpoint": "R1Full",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "r1full_tiles_2x2",
+          "checkpoint": "R1Full",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "f3_b2long_1280",
+          "checkpoint": "B2LongFull",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "R",
+          "checkpoint": "R",
+          "weight": 2
+        },
+        {
+          "id": "D",
+          "checkpoint": "D",
+          "weight": 2
+        },
+        {
+          "id": "F",
+          "checkpoint": "F",
+          "weight": 4
+        },
+        {
+          "id": "W",
+          "checkpoint": "W",
+          "weight": 4
+        },
+        {
+          "id": "R6",
+          "checkpoint": "R6",
+          "weight": 0.5
+        },
+        {
+          "id": "R7",
+          "checkpoint": "R7",
+          "weight": 0.5
+        },
+        {
+          "id": "XFinal",
+          "checkpoint": "XFinal",
+          "weight": 4
+        },
+        {
+          "id": "R34",
+          "checkpoint": "R34",
+          "weight": 4
+        },
+        {
+          "id": "Best",
+          "checkpoint": "Best",
+          "weight": 4
+        },
+        {
+          "id": "C4",
+          "checkpoint": "C4",
+          "weight": 4
+        }
+      ],
+      "V31": [
+        {
+          "id": "a1024",
+          "checkpoint": "A",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "f3_b2long_1024",
+          "checkpoint": "B2LongFull",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "a1152",
+          "checkpoint": "A",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "b1152",
+          "checkpoint": "B",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "b1024_flip",
+          "checkpoint": "B",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "a1024_flip",
+          "checkpoint": "A",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "f3_r0_1024",
+          "checkpoint": "R0Full",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "r1full_1280",
+          "checkpoint": "R1Full",
+          "weight": 0.6363636363636364
+        },
+        {
+          "id": "r1full_1280_flip",
+          "checkpoint": "R1Full",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "r1full_1536",
+          "checkpoint": "R1Full",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "r1full_tiles_2x2",
+          "checkpoint": "R1Full",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "f3_b2long_1280",
+          "checkpoint": "B2LongFull",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "R",
+          "checkpoint": "R",
+          "weight": 2
+        },
+        {
+          "id": "D",
+          "checkpoint": "D",
+          "weight": 2
+        },
+        {
+          "id": "F",
+          "checkpoint": "F",
+          "weight": 4
+        },
+        {
+          "id": "W",
+          "checkpoint": "W",
+          "weight": 4
+        },
+        {
+          "id": "R6",
+          "checkpoint": "R6",
+          "weight": 0.5
+        },
+        {
+          "id": "R7",
+          "checkpoint": "R7",
+          "weight": 0.5
+        },
+        {
+          "id": "XFinal",
+          "checkpoint": "XFinal",
+          "weight": 4
+        },
+        {
+          "id": "R34",
+          "checkpoint": "R34",
+          "weight": 4
+        },
+        {
+          "id": "C3",
+          "checkpoint": "C3",
+          "weight": 4
+        },
+        {
+          "id": "Final",
+          "checkpoint": "Final",
+          "weight": 4
+        },
+        {
+          "id": "C4",
+          "checkpoint": "C4",
+          "weight": 4
+        }
+      ],
+      "V32": [
+        {
+          "id": "a1024",
+          "checkpoint": "A",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "f3_b2long_1024",
+          "checkpoint": "B2LongFull",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "a1152",
+          "checkpoint": "A",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "b1152",
+          "checkpoint": "B",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "b1024_flip",
+          "checkpoint": "B",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "a1024_flip",
+          "checkpoint": "A",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "f3_r0_1024",
+          "checkpoint": "R0Full",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "r1full_1280",
+          "checkpoint": "R1Full",
+          "weight": 0.6363636363636364
+        },
+        {
+          "id": "r1full_1280_flip",
+          "checkpoint": "R1Full",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "r1full_1536",
+          "checkpoint": "R1Full",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "r1full_tiles_2x2",
+          "checkpoint": "R1Full",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "f3_b2long_1280",
+          "checkpoint": "B2LongFull",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "R",
+          "checkpoint": "R",
+          "weight": 2
+        },
+        {
+          "id": "D",
+          "checkpoint": "D",
+          "weight": 2
+        },
+        {
+          "id": "F",
+          "checkpoint": "F",
+          "weight": 4
+        },
+        {
+          "id": "W",
+          "checkpoint": "W",
+          "weight": 4
+        },
+        {
+          "id": "R6",
+          "checkpoint": "R6",
+          "weight": 0.5
+        },
+        {
+          "id": "R7",
+          "checkpoint": "R7",
+          "weight": 0.5
+        },
+        {
+          "id": "XFinal",
+          "checkpoint": "XFinal",
+          "weight": 4
+        },
+        {
+          "id": "R34",
+          "checkpoint": "R34",
+          "weight": 4
+        },
+        {
+          "id": "Best",
+          "checkpoint": "Best",
+          "weight": 2
+        },
+        {
+          "id": "Final",
+          "checkpoint": "Final",
+          "weight": 2
+        },
+        {
+          "id": "C4",
+          "checkpoint": "C4",
+          "weight": 4
+        }
+      ],
+      "V33": [
+        {
+          "id": "a1024",
+          "checkpoint": "A",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "f3_b2long_1024",
+          "checkpoint": "B2LongFull",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "a1152",
+          "checkpoint": "A",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "b1152",
+          "checkpoint": "B",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "b1024_flip",
+          "checkpoint": "B",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "a1024_flip",
+          "checkpoint": "A",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "f3_r0_1024",
+          "checkpoint": "R0Full",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "r1full_1280",
+          "checkpoint": "R1Full",
+          "weight": 0.6363636363636364
+        },
+        {
+          "id": "r1full_1280_flip",
+          "checkpoint": "R1Full",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "r1full_1536",
+          "checkpoint": "R1Full",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "r1full_tiles_2x2",
+          "checkpoint": "R1Full",
+          "weight": 0.1590909090909091
+        },
+        {
+          "id": "f3_b2long_1280",
+          "checkpoint": "B2LongFull",
+          "weight": 0.3181818181818182
+        },
+        {
+          "id": "R",
+          "checkpoint": "R",
+          "weight": 2
+        },
+        {
+          "id": "D",
+          "checkpoint": "D",
+          "weight": 2
+        },
+        {
+          "id": "F",
+          "checkpoint": "F",
+          "weight": 4
+        },
+        {
+          "id": "W",
+          "checkpoint": "W",
+          "weight": 4
+        },
+        {
+          "id": "R6",
+          "checkpoint": "R6",
+          "weight": 0.5
+        },
+        {
+          "id": "R7",
+          "checkpoint": "R7",
+          "weight": 0.5
+        },
+        {
+          "id": "XFinal",
+          "checkpoint": "XFinal",
+          "weight": 4
+        },
+        {
+          "id": "R34",
+          "checkpoint": "R34",
+          "weight": 4
+        },
+        {
+          "id": "C3",
+          "checkpoint": "C3",
+          "weight": 4
+        },
+        {
+          "id": "Best",
+          "checkpoint": "Best",
+          "weight": 4
+        },
+        {
+          "id": "C4",
+          "checkpoint": "C4",
+          "weight": 4
+        }
+      ]
+    },
+    "test_images_read": 0,
+    "model_forwards": 0,
+    "created_unix": 1796385764.0787497,
+    "exit_code": 0
+  },
+  "preserved": {
+    "runs\\ops\\r43-production\\delivery\\V28\\results.zip": "02d6e90ad1ae146aabe0cd20efc2cdb0934bf0bd9c653ace9228a246709885a1",
+    "runs\\ops\\r43-production\\delivery\\V28\\project_version.zip": "252c3a2810d326eff1c78cef755dbd7857989092f8b4b0a3db88427ba17d67f2",
+    "runs\\ops\\r43-production\\delivery\\V29\\results.zip": "7f4d60501487bb933d9da9dedf5831c2ca9ff3fd059191a54e9889a42727a01a",
+    "runs\\ops\\r43-production\\delivery\\V29\\project_version.zip": "f24d3cd1dedfe5d92458873d904a594b922049f72c66318da56b71790d11f500",
+    "runs\\ops\\r43-production\\delivery\\V30\\results.zip": "9738d3e3ac10b77ab08b87faa4db7edc00c94beb989a98e7c6a6a3452154af2c",
+    "runs\\ops\\r43-production\\delivery\\V30\\project_version.zip": "91f91fc41b951e418b1104126b66987fbb968f1548d9d106a4968bc647825f47",
+    "runs\\ops\\r43-production\\delivery\\V31\\results.zip": "1eb525ee747ef1d6f8643d33125f13edeea955091eadff4f2ac216fc5a372a0c",
+    "runs\\ops\\r43-production\\delivery\\V31\\project_version.zip": "38c249aa2ea94c4a9e7d03edecf192bd7d9b0818877044cfd3d26e914dfb63c8",
+    "runs\\ops\\r43-production\\delivery\\V32\\results.zip": "0ee524df32db8b2f14e86b8744da250b6d4509a631b285460a0768b6c52d9466",
+    "runs\\ops\\r43-production\\delivery\\V32\\project_version.zip": "4fbe6b5e20b094b4f06bfcbc58eeff529d779cf8545fa0705d21f0782c7d3a88",
+    "runs\\ops\\r43-production\\delivery\\V33\\results.zip": "9df62b0128419c0e66706df6be5b5211ca39302a014249bfc0191549ea695e29",
+    "runs\\ops\\r43-production\\delivery\\V33\\project_version.zip": "dc245b1cb928e8dead931bc3b1a00e9df49655c923e84fdfb13059dc752423bf"
+  },
+  "resolved_versions": {
+    "V34": [
+      {
+        "id": "a1024",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "f3_b2long_1024",
+        "checkpoint": "B2LongFull",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "a1152",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "b1152",
+        "checkpoint": "B",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "b1024_flip",
+        "checkpoint": "B",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "a1024_flip",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "f3_r0_1024",
+        "checkpoint": "R0Full",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "r1full_1280",
+        "checkpoint": "R1Full",
+        "weight": 0.6363636363636364
+      },
+      {
+        "id": "r1full_1280_flip",
+        "checkpoint": "R1Full",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "r1full_1536",
+        "checkpoint": "R1Full",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "r1full_tiles_2x2",
+        "checkpoint": "R1Full",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "f3_b2long_1280",
+        "checkpoint": "B2LongFull",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "R",
+        "checkpoint": "R",
+        "weight": 2
+      },
+      {
+        "id": "D",
+        "checkpoint": "D",
+        "weight": 2
+      },
+      {
+        "id": "F",
+        "checkpoint": "F",
+        "weight": 4
+      },
+      {
+        "id": "W",
+        "checkpoint": "W",
+        "weight": 4
+      },
+      {
+        "id": "R6",
+        "checkpoint": "R6",
+        "weight": 0.5
+      },
+      {
+        "id": "R7",
+        "checkpoint": "R7",
+        "weight": 0.5
+      },
+      {
+        "id": "XFinal",
+        "checkpoint": "XFinal",
+        "weight": 4
+      },
+      {
+        "id": "R34",
+        "checkpoint": "R34",
+        "weight": 4
+      },
+      {
+        "id": "Best",
+        "checkpoint": "Best",
+        "weight": 4
+      },
+      {
+        "id": "C4",
+        "checkpoint": "C4",
+        "weight": 4
+      }
+    ],
+    "V35": [
+      {
+        "id": "a1024",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "f3_b2long_1024",
+        "checkpoint": "B2LongFull",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "a1152",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "b1152",
+        "checkpoint": "B",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "b1024_flip",
+        "checkpoint": "B",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "a1024_flip",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "f3_r0_1024",
+        "checkpoint": "R0Full",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "r1full_1280",
+        "checkpoint": "R1Full",
+        "weight": 0.6363636363636364
+      },
+      {
+        "id": "r1full_1280_flip",
+        "checkpoint": "R1Full",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "r1full_1536",
+        "checkpoint": "R1Full",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "r1full_tiles_2x2",
+        "checkpoint": "R1Full",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "f3_b2long_1280",
+        "checkpoint": "B2LongFull",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "R",
+        "checkpoint": "R",
+        "weight": 2
+      },
+      {
+        "id": "D",
+        "checkpoint": "D",
+        "weight": 2
+      },
+      {
+        "id": "F",
+        "checkpoint": "F",
+        "weight": 4
+      },
+      {
+        "id": "W",
+        "checkpoint": "W",
+        "weight": 4
+      },
+      {
+        "id": "R6",
+        "checkpoint": "R6",
+        "weight": 0.5
+      },
+      {
+        "id": "R7",
+        "checkpoint": "R7",
+        "weight": 0.5
+      },
+      {
+        "id": "XFinal",
+        "checkpoint": "XFinal",
+        "weight": 4
+      },
+      {
+        "id": "R34",
+        "checkpoint": "R34",
+        "weight": 4
+      },
+      {
+        "id": "Best",
+        "checkpoint": "Best",
+        "weight": 4
+      },
+      {
+        "id": "C4",
+        "checkpoint": "C4",
+        "weight": 4
+      }
+    ],
+    "V36": [
+      {
+        "id": "a1024",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "f3_b2long_1024",
+        "checkpoint": "B2LongFull",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "a1152",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "b1152",
+        "checkpoint": "B",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "b1024_flip",
+        "checkpoint": "B",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "a1024_flip",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "f3_r0_1024",
+        "checkpoint": "R0Full",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "r1full_1280",
+        "checkpoint": "R1Full",
+        "weight": 0.6363636363636364
+      },
+      {
+        "id": "r1full_1280_flip",
+        "checkpoint": "R1Full",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "r1full_1536",
+        "checkpoint": "R1Full",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "r1full_tiles_2x2",
+        "checkpoint": "R1Full",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "f3_b2long_1280",
+        "checkpoint": "B2LongFull",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "R",
+        "checkpoint": "R",
+        "weight": 2
+      },
+      {
+        "id": "D",
+        "checkpoint": "D",
+        "weight": 2
+      },
+      {
+        "id": "F",
+        "checkpoint": "F",
+        "weight": 4
+      },
+      {
+        "id": "W",
+        "checkpoint": "W",
+        "weight": 4
+      },
+      {
+        "id": "R6",
+        "checkpoint": "R6",
+        "weight": 0.5
+      },
+      {
+        "id": "R7",
+        "checkpoint": "R7",
+        "weight": 0.5
+      },
+      {
+        "id": "XFinal",
+        "checkpoint": "XFinal",
+        "weight": 4
+      },
+      {
+        "id": "R34",
+        "checkpoint": "R34",
+        "weight": 4
+      },
+      {
+        "id": "Best",
+        "checkpoint": "Best",
+        "weight": 2
+      },
+      {
+        "id": "Final",
+        "checkpoint": "Final",
+        "weight": 2
+      },
+      {
+        "id": "C4",
+        "checkpoint": "C4",
+        "weight": 4
+      }
+    ],
+    "V37": [
+      {
+        "id": "a1024",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "f3_b2long_1024",
+        "checkpoint": "B2LongFull",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "a1152",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "b1152",
+        "checkpoint": "B",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "b1024_flip",
+        "checkpoint": "B",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "a1024_flip",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "f3_r0_1024",
+        "checkpoint": "R0Full",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "r1full_1280",
+        "checkpoint": "R1Full",
+        "weight": 0.6363636363636364
+      },
+      {
+        "id": "r1full_1280_flip",
+        "checkpoint": "R1Full",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "r1full_1536",
+        "checkpoint": "R1Full",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "r1full_tiles_2x2",
+        "checkpoint": "R1Full",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "f3_b2long_1280",
+        "checkpoint": "B2LongFull",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "R",
+        "checkpoint": "R",
+        "weight": 2
+      },
+      {
+        "id": "D",
+        "checkpoint": "D",
+        "weight": 2
+      },
+      {
+        "id": "F",
+        "checkpoint": "F",
+        "weight": 4
+      },
+      {
+        "id": "W",
+        "checkpoint": "W",
+        "weight": 4
+      },
+      {
+        "id": "R6",
+        "checkpoint": "R6",
+        "weight": 0.5
+      },
+      {
+        "id": "R7",
+        "checkpoint": "R7",
+        "weight": 0.5
+      },
+      {
+        "id": "XFinal",
+        "checkpoint": "XFinal",
+        "weight": 4
+      },
+      {
+        "id": "R34",
+        "checkpoint": "R34",
+        "weight": 4
+      },
+      {
+        "id": "Best",
+        "checkpoint": "Best",
+        "weight": 2
+      },
+      {
+        "id": "Final",
+        "checkpoint": "Final",
+        "weight": 2
+      },
+      {
+        "id": "C4",
+        "checkpoint": "C4",
+        "weight": 4
+      }
+    ],
+    "V38": [
+      {
+        "id": "a1024",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "f3_b2long_1024",
+        "checkpoint": "B2LongFull",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "a1152",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "b1152",
+        "checkpoint": "B",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "b1024_flip",
+        "checkpoint": "B",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "a1024_flip",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "f3_r0_1024",
+        "checkpoint": "R0Full",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "r1full_1280",
+        "checkpoint": "R1Full",
+        "weight": 0.6363636363636364
+      },
+      {
+        "id": "r1full_1280_flip",
+        "checkpoint": "R1Full",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "r1full_1536",
+        "checkpoint": "R1Full",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "r1full_tiles_2x2",
+        "checkpoint": "R1Full",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "f3_b2long_1280",
+        "checkpoint": "B2LongFull",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "R",
+        "checkpoint": "R",
+        "weight": 2
+      },
+      {
+        "id": "D",
+        "checkpoint": "D",
+        "weight": 2
+      },
+      {
+        "id": "F",
+        "checkpoint": "F",
+        "weight": 4
+      },
+      {
+        "id": "W",
+        "checkpoint": "W",
+        "weight": 4
+      },
+      {
+        "id": "R6",
+        "checkpoint": "R6",
+        "weight": 0.5
+      },
+      {
+        "id": "R7",
+        "checkpoint": "R7",
+        "weight": 0.5
+      },
+      {
+        "id": "XFinal",
+        "checkpoint": "XFinal",
+        "weight": 4
+      },
+      {
+        "id": "R34",
+        "checkpoint": "R34",
+        "weight": 4
+      },
+      {
+        "id": "C3",
+        "checkpoint": "C3",
+        "weight": 4
+      },
+      {
+        "id": "Best",
+        "checkpoint": "Best",
+        "weight": 4
+      },
+      {
+        "id": "C4",
+        "checkpoint": "C4",
+        "weight": 4
+      }
+    ],
+    "V39": [
+      {
+        "id": "a1024",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "f3_b2long_1024",
+        "checkpoint": "B2LongFull",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "a1152",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "b1152",
+        "checkpoint": "B",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "b1024_flip",
+        "checkpoint": "B",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "a1024_flip",
+        "checkpoint": "A",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "f3_r0_1024",
+        "checkpoint": "R0Full",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "r1full_1280",
+        "checkpoint": "R1Full",
+        "weight": 0.6363636363636364
+      },
+      {
+        "id": "r1full_1280_flip",
+        "checkpoint": "R1Full",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "r1full_1536",
+        "checkpoint": "R1Full",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "r1full_tiles_2x2",
+        "checkpoint": "R1Full",
+        "weight": 0.1590909090909091
+      },
+      {
+        "id": "f3_b2long_1280",
+        "checkpoint": "B2LongFull",
+        "weight": 0.3181818181818182
+      },
+      {
+        "id": "R",
+        "checkpoint": "R",
+        "weight": 2
+      },
+      {
+        "id": "D",
+        "checkpoint": "D",
+        "weight": 2
+      },
+      {
+        "id": "F",
+        "checkpoint": "F",
+        "weight": 4
+      },
+      {
+        "id": "W",
+        "checkpoint": "W",
+        "weight": 4
+      },
+      {
+        "id": "R6",
+        "checkpoint": "R6",
+        "weight": 0.5
+      },
+      {
+        "id": "R7",
+        "checkpoint": "R7",
+        "weight": 0.5
+      },
+      {
+        "id": "XFinal",
+        "checkpoint": "XFinal",
+        "weight": 4
+      },
+      {
+        "id": "R34",
+        "checkpoint": "R34",
+        "weight": 4
+      },
+      {
+        "id": "C3",
+        "checkpoint": "C3",
+        "weight": 4
+      },
+      {
+        "id": "Best",
+        "checkpoint": "Best",
+        "weight": 4
+      },
+      {
+        "id": "C4",
+        "checkpoint": "C4",
+        "weight": 4
+      }
+    ]
+  },
+  "research_receipt_sha256": "5eee1cc20711ef898f33967a38414f8dd018c6e1f74eb5075557a3791497f4f1",
+  "identity_sha256": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931",
+  "test_prediction_reads": 0,
+  "model_forwards": 0,
+  "created_unix": 1796390487.7340531,
+  "exit_code": 0,
+  "source_amendment": {
+    "path": "runs/ops/r44-production/source-amendment-01.json",
+    "sha256": "2c125d26087217f84a82e058ed7b59567b42a6593c66855f6971b9e4518cfb83"
+  },
+  "source_amendments": [
+    {
+      "path": "runs/ops/r44-production/source-amendment-01.json",
+      "sha256": "2c125d26087217f84a82e058ed7b59567b42a6593c66855f6971b9e4518cfb83"
+    },
+    {
+      "path": "runs/ops/r44-production/source-amendment-02.json",
+      "sha256": "b7d51711a737285f67e58700635a7c76657744769fffcac278fae4d3a3c16d3d"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "path": "runs\\research\\mmd-r31-astra\\input\\round7\\route2-deimv2l-rgbir-1024-final-zero.json.gz",
+  "sidecar_sha256": "6736fc1c676a01d18086cc095a31387c0d30264f19ffa1a224060fb451061d2c",
+  "status": "complete",
+  "run": "route2-deimv2l-rgbir-1024-final-zero",
+  "model": "DEIMv2-L RGB+IR (fuse)",
+  "checkpoint": "/root/autodl-tmp/deimv2_work/runs/deimv2l_rgbir_fuse_1024/epoch100.pth",
+  "checkpoint_sha256": "0bacecc1eac8cc2c72ac5b018192ba633d7e344b59dcbce8bb478a5725ff02a6",
+  "checkpoint_epoch": 99,
+  "ir_mode": "fuse",
+  "ir_override": "zero",
+  "imgsz": 1024,
+  "image_count": 600,
+  "image_list_sha256": "9355235334b4d26576fb35fa359e6d9db89136eebce4529e10d1a76cce4ed693",
+  "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+  "candidate_sha256": "07f8393f1825d17b4c1c0494e37143dd1221827290b73d2923e17d1693312187",
+  "candidates_total": 176514,
+  "inference_seconds": 75.43829120695591,
+  "num_top_queries": 300,
+  "train_holdout_disjoint": {
+    "train_images": 1400,
+    "holdout_images": 600,
+    "overlap": 0
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "python_processes": [],
+  "tasks": [
+    {
+      "last_run": "2026-12-03T19:41:02.0000000+08:00",
+      "state": "Ready",
+      "last_result": 0,
+      "name": "MMD-R34-Delivery-finish-01"
+    },
+    {
+      "last_run": "2026-12-03T19:32:57.0000000+08:00",
+      "state": "Ready",
+      "last_result": 0,
+      "name": "MMD-R34-Delivery-test-01"
+    }
+  ],
+  "r38_ops_directories": [],
+  "finish_exit": "0",
+  "r38_tasks": [],
+  "active_mmd_tasks": [],
+  "gpu_processes": [
+    "pid, process_name, used_gpu_memory [MiB]",
+    "16380, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\SearchHost.exe, [N/A]",
+    "16316, C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe, [N/A]",
+    "16400, C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\CEF\\NVIDIA Overlay.exe, [N/A]",
+    "3532, C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\CEF\\NVIDIA Overlay.exe, [N/A]",
+    "13680, C:\\Windows\\explorer.exe, [N/A]",
+    "18452, C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\TextInputHost.exe, [N/A]",
+    "14000, C:\\Windows\\System32\\Taskmgr.exe, [N/A]",
+    "11492, C:\\Program Files\\WindowsApps\\Microsoft.WindowsTerminal_1.25.3131.0_x64__8wekyb3d8bbwe\\WindowsTerminal.exe, [N/A]",
+    "22964, C:\\Windows\\System32\\ShellHost.exe, [N/A]",
+    "5604, C:\\Windows\\System32\\dwm.exe, [N/A]"
+  ],
+  "observed_utc": "2026-12-03T11:48:16.5952178Z",
+  "test_exit": "0",
+  "finish_stderr_tail": "\"Zero area box skipped: {}.\".format(box_part))\r\nC:\\Users\\96451\\.conda\\envs\\fusion\\lib\\site-packages\\ensemble_boxes\\ensemble_boxes_wbf.py:67: UserWarning: Zero area box skipped: [0.0005455492064356804, 1.0, 0.027801056392490864, 1.0].\r\n  warnings.warn(\"Zero area box skipped: {}.\".format(box_part))\r\nC:\\Users\\96451\\.conda\\envs\\fusion\\lib\\site-packages\\ensemble_boxes\\ensemble_boxes_wbf.py:67: UserWarning: Zero area box skipped: [0.6398003026843071, 0.0, 0.7062476947903633, 0.0].\r\n  warnings.warn(\"Zero area box skipped: {}.\".format(box_part))\r\nC:\\Users\\96451\\.conda\\envs\\fusion\\lib\\site-packages\\ensemble_boxes\\ensemble_boxes_wbf.py:67: UserWarning: Zero area box skipped: [0.0005455492064356804, 1.0, 0.027801056392490864, 1.0].\r\n  warnings.warn(\"Zero area box skipped: {}.\".format(box_part))\r\nC:\\Users\\96451\\.conda\\envs\\fusion\\lib\\site-packages\\ensemble_boxes\\ensemble_boxes_wbf.py:67: UserWarning: Zero area box skipped: [0.00016603060066699982, 0.0, 0.04762673191726208, 0.0].\r\n  warnings.warn(\"Zero area box skipped: {}.\".format(box_part))\r\nC:\\Users\\96451\\.conda\\envs\\fusion\\lib\\site-packages\\ensemble_boxes\\ensemble_boxes_wbf.py:67: UserWarning: Zero area box skipped: [0.00016603060066699982, 0.0, 0.04762673191726208, 0.0].\r\n  warnings.warn(\"Zero area box skipped: {}.\".format(box_part))\r\nC:\\Users\\96451\\.conda\\envs\\fusion\\lib\\site-packages\\ensemble_boxes\\ensemble_boxes_wbf.py:67: UserWarning: Zero area box skipped: [0.00016603060066699982, 0.0, 0.04762673191726208, 0.0].\r\n  warnings.warn(\"Zero area box skipped: {}.\".format(box_part))\r\nC:\\Users\\96451\\.conda\\envs\\fusion\\lib\\site-packages\\ensemble_boxes\\ensemble_boxes_wbf.py:67: UserWarning: Zero area box skipped: [0.00016603060066699982, 0.0, 0.04762673191726208, 0.0].\r\n  warnings.warn(\"Zero area box skipped: {}.\".format(box_part))\r\n",
+  "gpu": [
+    "name, memory.used [MiB], utilization.gpu [%]",
+    "NVIDIA GeForce RTX 5050 Laptop GPU, 390 MiB, 0 %"
+  ],
+  "finish_process": {
+    "Code": 0,
+    "CodeHex": "0x00000000",
+    "RootPid": 22072,
+    "StartedUtc": "2026-12-03T11:41:03.282231Z",
+    "EndedUtc": "2026-12-03T11:46:22.2560932Z",
+    "CleanupOk": true,
+    "ActiveProcessesAfterCleanup": 0,
+    "TotalProcessesInJob": 2,
+    "TimedOut": false,
+    "JobQueryError": null,
+    "StdoutPath": "runs/ops/r34-delivery/finish-01/stdout.log",
+    "StderrPath": "runs/ops/r34-delivery/finish-01/stderr.log"
+  },
+  "files": [
+    {
+      "sha256": "f677f09b1b4fc3bb4ec74681e497e589a3a2a367fd6d9333ddf62380044afbb8",
+      "bytes": 8915,
+      "path": "mmd_r34_production.json"
+    },
+    {
+      "sha256": "1da0aadb03a4767c5c6a1b4f2bd2131213998ee60df8b8718a4c283805ec16ec",
+      "bytes": 3553,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/complete.json"
+    },
+    {
+      "sha256": "c25b81449dd754dbac48be05810fd0fd765f0bb78186b1b265a242e75d7cf661",
+      "bytes": 589,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V19/final_validation.json"
+    },
+    {
+      "sha256": "a04552aba1371b0fb080da123d99ed8ea36b88b9c5dba226779e9027c50a66b0",
+      "bytes": 4551632,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V19/fused_predictions.json.gz"
+    },
+    {
+      "sha256": "e7853d8121b674498eb8dce3340d340e3139ea686f0992c9da1309f40f76a1b4",
+      "bytes": 6846548,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V19/project_version.zip"
+    },
+    {
+      "sha256": "4b38387c64033f5fae0aec0704d10f429f4094a053c6e1f0bd0c3250dd58d139",
+      "bytes": 2497969,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V19/results.zip"
+    },
+    {
+      "sha256": "58e91e587b736f14bbf6837d4578b84a6e533d97c4d11d2520c82c79fea7e0e8",
+      "bytes": 2792,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V19/submission_manifest.json"
+    },
+    {
+      "sha256": "9eabfb907b59f186cc9bfad34ded8c356ef95627f8e15bff4c8e16a7752b0013",
+      "bytes": 589,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V20/final_validation.json"
+    },
+    {
+      "sha256": "7d97d65b5bf38cf1ffe9680fd29ffd1b5b5fdaf9a42efd45b191ab8c92e7d90d",
+      "bytes": 4558785,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V20/fused_predictions.json.gz"
+    },
+    {
+      "sha256": "d20fe5f76d1b9e5fa55d808bf81383587f721e58e9fde5416c72e457f8d39e08",
+      "bytes": 6846525,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V20/project_version.zip"
+    },
+    {
+      "sha256": "2ae187a671253b628305712a3660e7fe80a8da985e0e3a75a9c3cdc8ada0d21f",
+      "bytes": 2497754,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V20/results.zip"
+    },
+    {
+      "sha256": "afe8c0f8ed83da0b250d37476be5134818e517eabdb5cd96c30b846247c5cd45",
+      "bytes": 2777,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V20/submission_manifest.json"
+    },
+    {
+      "sha256": "4e70289f30bd73d8ffd4a6cce44c854279def095329a200f9c77ebab30a63c91",
+      "bytes": 589,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V21/final_validation.json"
+    },
+    {
+      "sha256": "c7ac5339110cece51034b196f65f09cb1f074639d4e339250c73a29437575f07",
+      "bytes": 4560765,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V21/fused_predictions.json.gz"
+    },
+    {
+      "sha256": "d2b90336555a37c9d1279b5103ca6beada15b8d1d721856e282c78936dc7f9b2",
+      "bytes": 6846518,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V21/project_version.zip"
+    },
+    {
+      "sha256": "319de0e9f20d83da16274ae5164622dfb6812a3ed734e51d18dda9d58bbb92c6",
+      "bytes": 2501194,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V21/results.zip"
+    },
+    {
+      "sha256": "f24f9d224ac412000116fe161709de74b2ceb4ce804877e02d97be200336e8e3",
+      "bytes": 2754,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V21/submission_manifest.json"
+    },
+    {
+      "sha256": "a9b2cbc4c02260f73125fb74253d3c01e0e80f710ce2217384515fc2cd4be550",
+      "bytes": 589,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V22/final_validation.json"
+    },
+    {
+      "sha256": "46a2e56d53aad3e08d05517f9edf6566d0b426940f850caf80a1d5c765ba370f",
+      "bytes": 3350475,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V22/fused_predictions.json.gz"
+    },
+    {
+      "sha256": "21f0d61a075f14606976d9b9e4933bcb269621792305d3c7042ddba728735dd8",
+      "bytes": 6846474,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V22/project_version.zip"
+    },
+    {
+      "sha256": "4dc2530a296255d71013dd87c84a50b98a4156f38edcdf05fa81f6c453539845",
+      "bytes": 1899570,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V22/results.zip"
+    },
+    {
+      "sha256": "d6b697535d753250fb58ddc990dd49f85434c34c0ec6ee2b2cd391cbc7f592ef",
+      "bytes": 2171,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V22/submission_manifest.json"
+    },
+    {
+      "sha256": "1796426974fe2c467e5321bf447b83c1f5465b6cffd6d42c588150c35d1dd7b9",
+      "bytes": 589,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V23/final_validation.json"
+    },
+    {
+      "sha256": "881af4020ccb93d68d496ad85db191181267e15c19d24065420f9c5c8fcbc248",
+      "bytes": 3226879,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V23/fused_predictions.json.gz"
+    },
+    {
+      "sha256": "cc220533bfc4d29b496e9dc7857ce2b4be7cd3330dc7534545d5ecfc0c354ff6",
+      "bytes": 6846814,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V23/project_version.zip"
+    },
+    {
+      "sha256": "3a5bf989840d082f04e1cb8d82b536f9b57a88f67ced8a849fde8091afad7727",
+      "bytes": 1833939,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V23/results.zip"
+    },
+    {
+      "sha256": "7d9a831790ce15037466963796669a88df28d2bf356f8c85a028f6908d54173f",
+      "bytes": 3304,
+      "path": "runs/ops/r34-delivery/v19-v23/delivery/V23/submission_manifest.json"
+    },
+    {
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3,
+      "path": "runs/ops/r34-delivery/finish-01/exit_code.txt"
+    },
+    {
+      "sha256": "9d7b42ad555f1aaf081a6f8cb7255a95403fe547cef4d8932d730b8886500169",
+      "bytes": 426,
+      "path": "runs/ops/r34-delivery/finish-01/process.json"
+    },
+    {
+      "sha256": "d9a68e3ff22e6814ec0456c0efbe0f22f375c5e8b93f94605205cfc7103cd1ed",
+      "bytes": 615,
+      "path": "runs/ops/r34-delivery/finish-01/request.json"
+    },
+    {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "path": "runs/ops/r34-delivery/finish-01/run.started"
+    },
+    {
+      "sha256": "7b9ac86963627a89e3e201fc9b0146b4f815ae10123ed885fae50939d4992838",
+      "bytes": 3708740,
+      "path": "runs/ops/r34-delivery/finish-01/stderr.log"
+    },
+    {
+      "sha256": "4f2f0fd3aadaf36414d37a927bcbaf769ff07685cda593e4a503f2e95fb0c548",
+      "bytes": 54,
+      "path": "runs/ops/r34-delivery/finish-01/stdout.log"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "managed_dir": "runs/ops/r28-jobs/mmd-r28-x-1024-cpu3/managed",
+  "checkpoint_tags": ["Final", "Best"],
+  "missing_route2_fallback": "LocalCredit-Final only: V12+XFinal add4 pretop200. Keep original a1024 (first existing 1024-standard RGBDT WBF member, already YOLO NMS70, no additional NMS) and XFinal after NMS70 as the two ordered witnesses. Same 8+12+12 columns, targets, 5 folds, fixed HGB, transform and cap as R31, newly fit OOF on this distribution. Compare to both V12+X endpoints, V12, Cross, RealCredit. No LocalCredit-Best or weight/threshold sweep. Requested because production R6/R7 bytes unavailable, before any study X result.",
+  "novel_arm": "TriCredit-Final only. On the exact same Cross+Final-X proposals, NMS70 native R28 Final becomes a third exclusive witness AFTER R6 and R7: 8 context + 3*12 = 44 float32 features. Same folds, labels, target, regressor, score transform, cutoff/top100. One unique Final checkpoint as pre-specified primary endpoint; no search over checkpoints, weight or feature variants. Compare to same-distribution 32-feature refit. No TriCredit-Best.",
+  "decision": "Try the third witness only in this single predeclared contrast. Prefer 32-feature transferred/frozen head on a near tie (<0.1pp); prefer Final over H600-selected Best on a near tie. Refit all 600 labels only for a selected deployable arm; no AP evaluation of the deployment head."
+}

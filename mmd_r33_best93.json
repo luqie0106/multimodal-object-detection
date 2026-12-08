@@ -1,0 +1,14 @@
+{
+  "parent": "mmd-r28-x-1024-cpu3",
+  "parent_best_sha256": "6f0dbc7d2c6415f7354f20643ad46556a63af6161a812bf6f888667dccdd0555",
+  "parent_final_sha256": "592ccd9ca0c2e9bb4d7418f5854584cef18e0416050490514aad0b9271c136ff",
+  "parent_recipe_sha256": "62e5895001626f01ed8453d6d8dd3962f444056635b76b853aaef106d3db015b",
+  "train": "Train1400",
+  "endpoint_epoch": 100,
+  "aug_end_exclusive": 100,
+  "lr_final_fraction_of_parent_floor": 0.25,
+  "schedule": "cosine on the restored clock, from saved R28 floor to 1/4 of floor; preserve optimizer, EMA and matcher",
+  "augmentation": "restore R28 epoch-index 50..91 single-image transforms and CopyBlend 0.5; Mosaic/MixUp remain off",
+  "evaluation": "fixed endpoint EMA; replace only the last X4 slot in V16 using R31 scene fold heads on H600",
+  "competition_retention_pp": 0.10
+}

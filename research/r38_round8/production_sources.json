@@ -1,0 +1,68 @@
+{
+  "schema": "mmd-r38-round8-production-sources-v1",
+  "checkpoint_identity_scope": "Historical checkpoint identities are from frozen production manifests and native sidecars; existing Test candidates are byte-verified. C3 Final100 and full training checkpoint bytes independently rehashed in this task. Round8 checkpoints remain on teammate source host, not rehashed here.",
+  "baseline": {
+    "version": "V20", "online_percent": 59.6,
+    "recipe": {"path": "mmd_r34_production.json", "sha256": "f677f09b1b4fc3bb4ec74681e497e589a3a2a367fd6d9333ddf62380044afbb8"},
+    "assets": {"path": "mmd_r29_production_assets.json", "sha256": "b76825ae1f282ea675c5c4e5801b2c8bddb30aa319ec7f46b2fd4a982253b2d5"},
+    "results": {"path": "runs/ops/r34-delivery/v19-v23/delivery/V20/results.zip", "sha256": "2ae187a671253b628305712a3660e7fe80a8da985e0e3a75a9c3cdc8ada0d21f"},
+    "W_four_windows": {"job": "runs/val/mmd-r29-production/v12-v13-01", "index": "shared/index.json", "views": 4000, "mode": "A", "full_enhanced_parent_before_top100": true}
+  },
+  "checkpoints": {
+    "A": {"path": "runs/rgbdt/bt1-rgbdt-yolo11s-1024-b4-60ep/weights/best.pt", "sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf", "modality": "RGB-IR-Depth", "model": "YOLO11s Best"},
+    "B": {"path": "runs/rgbdt/bt1-rgb-yolo11s-1024-b4-60ep/weights/best.pt", "sha256": "537cb7cd3f2e786ef1eceaa06fe2a1076c13911f0f428c9db006a72f5e50369d", "modality": "RGB", "model": "YOLO11s Best"},
+    "B2LongFull": {"path": "runs/rgbdt/mmd-r8-e1-B2Long-full-20261126-180534-train/weights/last.pt", "sha256": "038c6d592f31920e301ffa460d34199ee35cd8fc9487e79f3a3419129bd7ac47", "modality": "RGB", "model": "YOLO11s Train2000 Final150"},
+    "R0Full": {"path": "runs/rgbdt/mmd-r8-e1-R0-full-20261126-180534-train/weights/last.pt", "sha256": "775015f38a0a03a37be7afc7c6922bf7c7cfd83fb15de4823dc1773c383b387b", "modality": "RGB", "model": "YOLO11s Train2000 Final150"},
+    "R1Full": {"path": "runs/rgbdt/mmd-r7-r1-full-20261125-223518-r1-train/weights/last.pt", "sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20", "modality": "RGB", "model": "YOLO11s Train2000 Final150"},
+    "R": {"sha256": "73dd9f4c594913e9aa32e34872f71ed212303b376c4ec31db014ae5d649045c1", "model": "RT-DETR Train2000", "modality": "RGB"},
+    "D": {"sha256": "7b4be3a3e29f2fef492c1d01bdfe7aaa11808d0d1c011180712f15905ca4874c", "model": "DEIM-L Final100 EMA", "run": "mmd-r12-deim-L-1024-b2-20261127-221714-train", "modality": "RGB"},
+    "F": {"sha256": "ba464af687a5f6738c31817462f98e9d407ac4db3390b416a22be0232d313896", "model": "RF-DETR Final last.ckpt", "modality": "RGB"},
+    "W": {"sha256": "9c07f225367b47120a10c93e588d62f496ebe439d42cd519a017e26293c71eb3", "model": "DEIMv2-L Best87 EMA, complete four-window A", "modality": "RGB"},
+    "R6": {"sha256": "48e2484819d3a431c47a401d34705f3e6ead46979191cfeb13491aae44738b39", "model": "D-FINE-L RGBIR Best", "modality": "RGB-IR"},
+    "R7": {"sha256": "0bacecc1eac8cc2c72ac5b018192ba633d7e344b59dcbce8bb478a5725ff02a6", "model": "DEIMv2-L RGBIR 1024 Final100 EMA", "modality": "RGB-IR"},
+    "XFinal": {"sha256": "592ccd9ca0c2e9bb4d7418f5854584cef18e0416050490514aad0b9271c136ff", "model": "R28 DEIMv2-X Train1400 Final100 EMA", "modality": "RGB"},
+    "R34": {"path": "runs/ops/r34-x-full/train/final100-ema.pth", "sha256": "a99c83920c6cf4722b99980f7050fa2f91438b7677e65ede770900d55bf8b57d", "model": "R34 DEIMv2-X Train2000 Final100 EMA", "modality": "RGB"},
+    "C3": {"path": "runs/ops/r38-c3/train/final100-ema.pth", "sha256": "cb8e887c7579c86ac440701591efd98abe182de867f286fae692eb06d43841be", "model": "R38 DEIMv2-X Train1400 Final100 EMA", "epoch": 100, "ema_updates": 8790, "modality": "RGB", "inference": "RGB straight-resize1024/ImageNet FP32 native query-class top300, threshold0, no NMS, original clipped normalized coordinates", "h600_candidate_sha256": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc"},
+    "Best": {"source_path": "/root/autodl-tmp/deimv2_work/runs/deimv2l_rgbir_fuse_1280/best.pth", "sha256": "0f271d57ebcec623ee73eb173cfd2bece4e149db4068676477512fe12d58d5f7", "model": "Round8 DEIMv2-L RGBIR 1280 Best79 EMA", "epoch": 79, "modality": "RGB-IR", "inference": "same-name RGB then three-channel IR, 6 channels; straight-resize1280; RGB ImageNet normalization in model; FP32 native query-class top300; ir_override=none; original admitted exporter threshold/clip semantics", "h600_candidate_sha256": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3"},
+    "Final": {"source_path": "/root/autodl-tmp/deimv2_work/runs/deimv2l_rgbir_fuse_1280/epoch100.pth", "sha256": "e888d72ed1cb1cf7751d115a7648e0059b95c6fca63f933c7f52c10a8b0d45ed", "model": "Round8 DEIMv2-L RGBIR 1280 Final100 EMA", "epoch": 100, "last_epoch_zero_based": 99, "ema_updates": 8800, "modality": "RGB-IR", "inference": "same-name RGB then three-channel IR, 6 channels; straight-resize1280; RGB ImageNet normalization in model; FP32 native query-class top300; ir_override=none; original admitted exporter threshold/clip semantics", "h600_candidate_sha256": "43bfcc617559bb3b35526e3a27f185192cc38503cede74d0c0e3af5b5fef8c98"}
+  },
+  "ordered_baseline": [
+    {"id": "a1024", "checkpoint": "A", "weight": 0.1590909090909091},
+    {"id": "f3_b2long_1024", "checkpoint": "B2LongFull", "weight": 0.3181818181818182},
+    {"id": "a1152", "checkpoint": "A", "weight": 0.1590909090909091},
+    {"id": "b1152", "checkpoint": "B", "weight": 0.3181818181818182},
+    {"id": "b1024_flip", "checkpoint": "B", "weight": 0.3181818181818182},
+    {"id": "a1024_flip", "checkpoint": "A", "weight": 0.1590909090909091},
+    {"id": "f3_r0_1024", "checkpoint": "R0Full", "weight": 0.3181818181818182},
+    {"id": "r1full_1280", "checkpoint": "R1Full", "weight": 0.6363636363636364},
+    {"id": "r1full_1280_flip", "checkpoint": "R1Full", "weight": 0.3181818181818182},
+    {"id": "r1full_1536", "checkpoint": "R1Full", "weight": 0.3181818181818182},
+    {"id": "r1full_tiles_2x2", "checkpoint": "R1Full", "weight": 0.1590909090909091},
+    {"id": "f3_b2long_1280", "checkpoint": "B2LongFull", "weight": 0.3181818181818182},
+    {"id": "R", "checkpoint": "R", "weight": 2},
+    {"id": "D", "checkpoint": "D", "weight": 2},
+    {"id": "F", "checkpoint": "F", "weight": 4},
+    {"id": "W", "checkpoint": "W", "weight": 4},
+    {"id": "R6", "checkpoint": "R6", "weight": 0.5},
+    {"id": "R7", "checkpoint": "R7", "weight": 0.5},
+    {"id": "XFinal", "checkpoint": "XFinal", "weight": 4},
+    {"id": "R34", "checkpoint": "R34", "weight": 4}
+  ],
+  "postprocessing": {
+    "base_builder": "r32_production.base(R29, r29_astra_production), then original R6/R7/XFinal/R34 NMS70 streams in order",
+    "new_parent_nms": 0.7, "wbf_iou": 0.75, "conf_type": "avg", "allows_overflow": false,
+    "witnesses": ["R6-NMS70", "R7-NMS70"], "features": 32,
+    "head": {"path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib", "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78"},
+    "pretop": 200, "score": "sqrt(WBF confidence * clip(head utility,.001,1))", "cutoff": "confidence > float32(.001)", "top": 100,
+    "production_function": "r38_round8_fusion.predict"
+  },
+  "test_readiness": {
+    "V20": "20 cached streams, head, original V20 archives and all 4000 W views byte-verified on Windows; reuse without GPU",
+    "C3": "Final100 local checkpoint verified; no admitted Test1000 candidate yet; requires one authorized native export",
+    "Best": "H600 cache admitted; source-host checkpoint identity recorded, no local checkpoint or admitted Test1000 candidate; source-host export/transfer required after authorization",
+    "Final": "H600 cache admitted; source-host checkpoint identity recorded, no local checkpoint or admitted Test1000 candidate; source-host export/transfer required after authorization",
+    "test_identity_sha256": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931",
+    "test_parameter_selection": false,
+    "test_execution_authorized": false
+  }
+}

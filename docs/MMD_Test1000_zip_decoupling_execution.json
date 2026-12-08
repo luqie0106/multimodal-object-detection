@@ -1,0 +1,145 @@
+{
+  "schema": "mmd-test1000-decoupling-execution-v1",
+  "date": "2026-11-29",
+  "status": "completed",
+  "changed_files": {
+    "r14_test_identity.py": "fe491ee47ab03863cf98a7d224dfa9077748569a3c82b3bef65c253c9af2bb56",
+    "r8_f3.py": "1b637e3ce7ce5dbb0910657ef9c4ba27a3c62691962881c5555018e0a3ed8067",
+    "r10_joint_submission.py": "a8160fb6f329f82987669b90a98d5171a10746cd53a9b4ba86811c010e9eceb6",
+    "r14_v09_submission.py": "724605e8d820b5b4969b540907de1fc8e7fbf09771642ca6bf936d9f656d05d7",
+    "run_mmd_r14_v09_windows.ps1": "788cb9b44431d2e8e4fdb54143d518be8c70586103c03a542367dc82bafa3052",
+    "tests/test_r14_test_identity.py": "fd0febec36bdd97f77f27b6ee9815e40fc0229abaaef4776e9ce6c53ce7cc0a4"
+  },
+  "identity": {
+    "windows_path": "C:\\Users\\96451\\projects\\mmd\\runs\\data\\mmd-test1000-identity\\identity.json",
+    "sha256": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931",
+    "payload_files_verified": 3000,
+    "mac_evidence_path": "/Users/hualaiwu/Documents/mmd/runs/ops/testzip-decouple-20261129/identity.json",
+    "source_archive_bytes": 5791146877,
+    "mac_archive_path": "/Users/hualaiwu/Downloads/Test1000.zip",
+    "mac_archive_sha256": "e66a0097b8c91b5f3a55a42410a360ec9e59e5133b2ac9d4eb19cfdddc8dff4a",
+    "windows_archive_sha256": "e66a0097b8c91b5f3a55a42410a360ec9e59e5133b2ac9d4eb19cfdddc8dff4a",
+    "mac_archive_preserved": true
+  },
+  "baseline": {
+    "passed": true,
+    "mode": "original-source original-ZIP verify + check_project",
+    "images": 1000,
+    "boxes": 100000,
+    "results_sha256": "55a25292cefba7c75081b86aa74fe88458b8ace335a4d8ad296c69c076fd6563",
+    "test_ids_sha256": "7ae2c6944a108b38af09ad860969ab5d2f3855eb5af8a21388c1dd38c029b3d3",
+    "project_sha256": "4cd37ac51a1c34590ccaf73221a7bfbcc170975a9dd79eff601a5a8a92bee1f0",
+    "manifest_sha256": "315dd48a48c450edc70fd06aa163f67ff08e4695998a8dd759790e7abcc4ae42",
+    "original_source_sha256": {
+      "r8_f3.py": "ba4efe4e86ecf8ed2dda71f1f553cbe51b52dad07fb594b41c379dfb5ffae37c",
+      "r10_joint_submission.py": "42dac67057e3adc2c7abcb386153974379aee27125e9d1323c3eb662271b193a",
+      "r14_v09_submission.py": "7c23ef5ceeb1a929da1ab86d94dda24269b6dfefc4d8a6fddb88ccad30068dac",
+      "run_mmd_r14_v09_windows.ps1": "b888ba194a5efc5fe7d0238b4d105d4e533699cff659340055f5b511dec99182"
+    },
+    "cuda_initialized": false,
+    "seconds": 80.82800000003772
+  },
+  "cpu_acceptance": {
+    "passed": true,
+    "seconds": 765.0,
+    "steps": {
+      "preflight_without_original_zip": true,
+      "historical_manifest_package_and_results_verified_without_zip": true,
+      "all_1000_prediction_txt_bytes_equal": true,
+      "independent_cpu_replay": true,
+      "project_and_final_without_original_zip": true,
+      "new_execution_protocol": "mmd-v09-sealed-test-identity-v1",
+      "new_code_identity_matches": true,
+      "new_dataset_identity_matches": true,
+      "submission_format_and_recipe_equal": true
+    },
+    "cuda_initialized": false,
+    "old_delivery_unchanged": {
+      "results.zip": "55a25292cefba7c75081b86aa74fe88458b8ace335a4d8ad296c69c076fd6563",
+      "project_version.zip": "4cd37ac51a1c34590ccaf73221a7bfbcc170975a9dd79eff601a5a8a92bee1f0",
+      "submission_manifest.json": "315dd48a48c450edc70fd06aa163f67ff08e4695998a8dd759790e7abcc4ae42",
+      "test_ids.json": "7ae2c6944a108b38af09ad860969ab5d2f3855eb5af8a21388c1dd38c029b3d3",
+      "independent_audit.json": "ed5f12ef0fe82b964965d0af0738cb9d33aea581a6ac5935e685be83d3697122"
+    },
+    "zip_restored_after_absence_test": true,
+    "new_result": "runs\\ops\\testzip-decouple-20261129\\production-check\\V09",
+    "new_results_sha256": "fe2349b6e9acaa1c41420c47d33a2707a99f7801b7c553112ae95d997c15b703",
+    "new_manifest_sha256": "d7d8163d0b9426035589a4216dfe05bac54d29341f4a12f651232ed5df8d0133",
+    "identity_sha256": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931"
+  },
+  "unit_checks": {
+    "passed": true,
+    "identity_tests": 7,
+    "powershell_syntax": "PowerShell syntax passed",
+    "exit_code": 0,
+    "existing_f3_tests_passed": 3,
+    "mac_identity_tests_passed": 7
+  },
+  "historical_recovery": {
+    "package_sha256": "4cd37ac51a1c34590ccaf73221a7bfbcc170975a9dd79eff601a5a8a92bee1f0",
+    "original_sources_equal_packaged": {
+      "r8_f3.py": {
+        "before_sha256": "ba4efe4e86ecf8ed2dda71f1f553cbe51b52dad07fb594b41c379dfb5ffae37c",
+        "packaged_sha256": "ba4efe4e86ecf8ed2dda71f1f553cbe51b52dad07fb594b41c379dfb5ffae37c"
+      },
+      "r10_joint_submission.py": {
+        "before_sha256": "42dac67057e3adc2c7abcb386153974379aee27125e9d1323c3eb662271b193a",
+        "packaged_sha256": "42dac67057e3adc2c7abcb386153974379aee27125e9d1323c3eb662271b193a"
+      },
+      "r14_v09_submission.py": {
+        "before_sha256": "7c23ef5ceeb1a929da1ab86d94dda24269b6dfefc4d8a6fddb88ccad30068dac",
+        "packaged_sha256": "7c23ef5ceeb1a929da1ab86d94dda24269b6dfefc4d8a6fddb88ccad30068dac"
+      },
+      "run_mmd_r14_v09_windows.ps1": {
+        "before_sha256": "b888ba194a5efc5fe7d0238b4d105d4e533699cff659340055f5b511dec99182",
+        "packaged_sha256": "b888ba194a5efc5fe7d0238b4d105d4e533699cff659340055f5b511dec99182"
+      }
+    },
+    "original_source_plus_zip_cpu_baseline_passed": true
+  },
+  "deletion": {
+    "status": "deleted",
+    "utc": "2026-11-29T14:25:14.677913+00:00",
+    "path": "C:\\Users\\96451\\projects\\mmd\\datasets\\Test1000.zip",
+    "allocated_bytes": 5791150080,
+    "free_before_bytes": 75794808832,
+    "free_after_bytes": 81585958912,
+    "actual_free_increase_bytes": 5791150080,
+    "r18_approval_unchanged": true,
+    "r15_launch_unchanged": true,
+    "r15_status": {
+      "detail": "",
+      "job_id": "20261129-003315",
+      "state": "running",
+      "logs": "runs/val/mmd-r15-jobs/job-20261129-003315",
+      "stage": "deimv2-large-1400-train",
+      "kind": "Queue",
+      "utc": "2026-11-29T01:41:12.9869766Z"
+    },
+    "r18_status": {
+      "state": "waiting",
+      "job": "r18-night-01",
+      "utc": "2026-11-29T14:23:02.5451909Z",
+      "detail": "A: wait",
+      "stage": "upstream"
+    },
+    "cpu_acceptance_passed": true,
+    "final_deployed_sha256": {
+      "r14_test_identity.py": "fe491ee47ab03863cf98a7d224dfa9077748569a3c82b3bef65c253c9af2bb56",
+      "r8_f3.py": "1b637e3ce7ce5dbb0910657ef9c4ba27a3c62691962881c5555018e0a3ed8067",
+      "r10_joint_submission.py": "a8160fb6f329f82987669b90a98d5171a10746cd53a9b4ba86811c010e9eceb6",
+      "r14_v09_submission.py": "724605e8d820b5b4969b540907de1fc8e7fbf09771642ca6bf936d9f656d05d7",
+      "run_mmd_r14_v09_windows.ps1": "788cb9b44431d2e8e4fdb54143d518be8c70586103c03a542367dc82bafa3052",
+      "tests/test_r14_test_identity.py": "fd0febec36bdd97f77f27b6ee9815e40fc0229abaaef4776e9ce6c53ce7cc0a4"
+    },
+    "active_bound_file_hashes_verified": 2000
+  },
+  "scope": {
+    "cuda_started": false,
+    "inference_or_training_repeated": false,
+    "old_delivery_modified": false,
+    "r15_r18_bound_files_changed": false,
+    "other_cleanup_candidates_actioned": false
+  },
+  "evidence_directory": "/Users/hualaiwu/Documents/mmd/runs/ops/testzip-decouple-20261129"
+}

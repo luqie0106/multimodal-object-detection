@@ -1,0 +1,50 @@
+{
+  "schema": "mmd-r47-frozen-intervention-v1",
+  "compute": "Tianxuan Linux CPU; CUDA_VISIBLE_DEVICES empty; no training, optimizer step, checkpoint mutation, Test1000 access, downloads, or installs",
+  "checkpoints": {
+    "Final100": "e888d72ed1cb1cf7751d115a7648e0059b95c6fca63f933c7f52c10a8b0d45ed",
+    "Best79": "0f271d57ebcec623ee73eb173cfd2bece4e149db4068676477512fe12d58d5f7"
+  },
+  "selection": {
+    "fixed8": "Round8 H600 manifest positions 0,75,150,225,300,375,450,525",
+    "h600": "all 600 rows from the pinned H600 manifest"
+  },
+  "modes": {
+    "actual": "native frozen forward; same CPU backend actual is the paired baseline",
+    "off8": "bypass stride-8 injection only",
+    "off16": "bypass stride-16 injection only",
+    "off32": "bypass stride-32 injection only",
+    "biasfix": "W*sum(w*v*f)+b*sum(w*v) at each scale; no checkpoint or fusion-recipe update"
+  },
+  "feature_cache": {
+    "optional": true,
+    "persisted_across_arms": true,
+    "identity": ["role", "checkpoint backbone SHA256", "RGB/IR SHA256", "transform SHA256", "source archive SHA256", "device", "PyTorch version", "numeric thread count", "dtype"],
+    "disk_guard": "requires 12% free-space margin over measured feature payload estimate",
+    "location": "runs/ops/r47 on system disk, never the R45 training volume"
+  },
+  "resource_policy": {
+    "cpu_threads": "R47_CPU_THREADS 1..4; numeric libraries set to the same count",
+    "start_affinity": [6, 7],
+    "expansion_affinity_requires_observation": [6, 7, 10, 11],
+    "nice": 19,
+    "ionice_class": 3,
+    "stop_available_memory_gib_below": 3,
+    "stop_own_rss_gib_above": 4,
+    "stop_r45_updates": 5,
+    "stop_r45_update_fraction_above_baseline": 0.25,
+    "fixed8_wall_minutes": 30,
+    "h600_per_stage_wall_minutes": {
+      "actual": 180,
+      "off8/off16/off32/biasfix": 120
+    }
+  },
+  "scoring": {
+    "pool": "fixed V30 without Full: 19 old streams + one Best-slot candidate at weight 4 + C4 at weight 4",
+    "wbf_iou": 0.75,
+    "source_nms_iou": 0.7,
+    "reuse": ["historical actual", "historical IR-zero", "historical previous-full-H600-IR"],
+    "metrics": ["native mAP50-95/AP50/AP75/AP90/AP95", "fixed-pool mAP50-95/AP50/AP75/AP90/AP95", "same-CPU actual paired delta", "unique high-IoU coverage and post-WBF retention at 0.90/0.95"],
+    "scope": "8-image outputs are admission diagnostics; only the fixed 600-image run supports full-H600 descriptions"
+  }
+}

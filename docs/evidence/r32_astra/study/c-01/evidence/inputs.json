@@ -1,0 +1,64 @@
+{
+  "verified": {
+    "R6": {
+      "path": "runs\\research\\mmd-r31-astra\\input\\round6\\route2-dfine-rgbir-s0-bestAP.json.gz",
+      "sidecar_sha256": "7dd3552a30a93c9fbc03085b58e72ff3692aa2e0c54c7e8f2056a66347725cee",
+      "status": "complete",
+      "run": "route2-dfine-rgbir-s0-bestAP",
+      "model": "D-FINE RGB+IR (DFINERGBIR, 6-channel)",
+      "checkpoint": "/root/autodl-tmp/dfine_work/run_rgbir_s0/out/best_stg2.pth",
+      "checkpoint_sha256": "48e2484819d3a431c47a401d34705f3e6ead46979191cfeb13491aae44738b39",
+      "config": "/root/autodl-tmp/dfine_work/D-FINE/configs/dfine/custom/dfine_l_rgbir_b8.yml",
+      "config_sha256": "b28f1a584ab40a45a5aeb3c3d455fa8004a51ce5ce02a88312aa6bd6f9f54fce",
+      "ir_override": "none",
+      "imgsz": 640,
+      "preprocess": "direct resize",
+      "image_count": 600,
+      "image_list_sha256": "9355235334b4d26576fb35fa359e6d9db89136eebce4529e10d1a76cce4ed693",
+      "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+      "candidate_sha256": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9",
+      "candidate_bytes": 5152480,
+      "candidates_total": 180000,
+      "candidates_mean_per_image": 300.0,
+      "candidates_max_per_image": 300,
+      "inference_seconds": 110.13696403801441,
+      "peak_reserved_bytes": 551550976,
+      "git_commit": "8c9e6a3eff27b5aaee81dd896490a4f80c3d40f6",
+      "num_top_queries": 300,
+      "train_holdout_disjoint": {
+        "train_images": 1400,
+        "holdout_images": 600,
+        "overlap": 0,
+        "source": "COCO JSON from the fixed .e02-split lists"
+      }
+    },
+    "R7": {
+      "path": "runs\\research\\mmd-r31-astra\\input\\round7\\route2-deimv2l-rgbir-1024-final.json.gz",
+      "sidecar_sha256": "253ad1332d134fd33a1e4af9d7f9ff8d09c53a870cc5a3d1d4996e780f707721",
+      "status": "complete",
+      "run": "route2-deimv2l-rgbir-1024-final",
+      "model": "DEIMv2-L RGB+IR (fuse)",
+      "checkpoint": "/root/autodl-tmp/deimv2_work/runs/deimv2l_rgbir_fuse_1024/epoch100.pth",
+      "checkpoint_sha256": "0bacecc1eac8cc2c72ac5b018192ba633d7e344b59dcbce8bb478a5725ff02a6",
+      "checkpoint_epoch": 99,
+      "ir_mode": "fuse",
+      "ir_override": "none",
+      "imgsz": 1024,
+      "image_count": 600,
+      "image_list_sha256": "9355235334b4d26576fb35fa359e6d9db89136eebce4529e10d1a76cce4ed693",
+      "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+      "candidate_sha256": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d",
+      "candidates_total": 176361,
+      "inference_seconds": 74.16028326004744,
+      "num_top_queries": 300,
+      "train_holdout_disjoint": {
+        "train_images": 1400,
+        "holdout_images": 600,
+        "overlap": 0
+      }
+    }
+  },
+  "v12_equals_saved_top100_all_600": true,
+  "enhanced_sha256": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798",
+  "v12_recipe": "9bfd782311d55cc09eb8d50fb03932551439b742cc005682567198de281ef294"
+}

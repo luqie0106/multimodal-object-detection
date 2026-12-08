@@ -1,0 +1,53 @@
+{
+  "schema": "mmd-r15-deimv2-v1",
+  "id": "deimv2-large-1400",
+  "repository": "https://github.com/Intellindust-AI-Lab/DEIMv2",
+  "commit": "f005f50ce565e63f6c298feccb51901a98c3d035",
+  "source_root": "runs/ops/r15-research/deimv2/DEIMv2-f005f50ce565e63f6c298feccb51901a98c3d035",
+  "source_archive": "runs/ops/r15-research/deimv2/DEIMv2-f005f50ce565e63f6c298feccb51901a98c3d035.zip",
+  "source_archive_url": "https://codeload.github.com/Intellindust-AI-Lab/DEIMv2/zip/f005f50ce565e63f6c298feccb51901a98c3d035",
+  "source_archive_sha256": "cb9ad7c72b25ab22388c30631ded5a2ffaf54e897bdd421777d3a482923e5a9e",
+  "upstream_config": "configs/deimv2/deimv2_dinov3_l_coco.yml",
+  "initialization": {
+    "path": "weights/pretrained/deimv2/deimv2_dinov3_l_coco.safetensors",
+    "url": "https://huggingface.co/Intellindust/DEIMv2_DINOv3_L_COCO/resolve/6ce90ce18c14271c8ce145c35626d9a6544f881b/model.safetensors",
+    "revision": "6ce90ce18c14271c8ce145c35626d9a6544f881b",
+    "sha256": "c0d0f45fa62b785126db5b40f5530866fecaab2d340cea812d2ba5f0f5646163",
+    "bytes": 130596044
+  },
+  "data_root": "runs/data/mmd-r11-coco",
+  "training_images": 1400,
+  "validation_images": 600,
+  "epochs": 100,
+  "save_epochs": [25, 50, 75, 100],
+  "selection": "final epoch100 EMA; separate best H600 native COCO AP EMA marked selection-biased",
+  "imgsz": 1024,
+  "batch_size": 2,
+  "accumulate": 8,
+  "workers": 2,
+  "seed": 0,
+  "amp": true,
+  "flat_epoch": 50,
+  "no_aug_epoch": 8,
+  "warmup_epochs": 3,
+  "matcher_change_epoch": 77,
+  "learning_rate_reference_batch": 32,
+  "ema_decay": 0.99995,
+  "ema_warmups": 2000,
+  "minimum_free_mib": 512,
+  "runtime": {
+    "torch": "2.7.1+cu128",
+    "torchvision": "0.22.1+cu128",
+    "transformers": "4.51.3"
+  },
+  "notes": [
+    "100 total full epochs per user revision; official Large is68 with8 tail epochs",
+    "Flat50, stop92, matcher77; Mosaic/MixUp[4,50), CopyBlend[4,92); fixed1024",
+    "Effective batch16: scale all LRs by16/32, global2.5e-4, DINOv3 groups6.25e-6",
+    "EMA batch scaling from official32: decay0.99995,warmups2000; update on accumulation boundaries",
+    "1400 images:88 optimizer boundaries/epoch including a final8-image group;8800 over100 epochs",
+    "Bounded memory fallback requires a separately frozen batch1/accumulate16 recipe; no automatic fallback",
+    "Full epoch1 save and epoch2 resume keep the100-epoch schedule; augmentation admission also needs epoch4 coverage",
+    "No healthy-run wall-time cutoff; no stock validation-driven rollback"
+  ]
+}

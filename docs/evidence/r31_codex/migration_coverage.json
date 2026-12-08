@@ -1,0 +1,439 @@
+{
+  "thresholds": [
+    0.5,
+    0.75,
+    0.9,
+    0.95
+  ],
+  "scope": "Nonexclusive per-GT same-class maximum IoU, not AP/one-to-one matches. V12 raw plus existing alternate RF Best; broader also includes archived R15/R22 sources. Original raw full W retained even where V12 NMS suppresses it, conservative novelty reference.",
+  "strong_raw_plus_local": [
+    4009,
+    3748,
+    2236,
+    1099
+  ],
+  "broader_raw_plus_local": [
+    4014,
+    3810,
+    2501,
+    1301
+  ],
+  "sources": {
+    "R6": {
+      "coverage": [
+        3766,
+        2741,
+        1090,
+        436
+      ],
+      "unique_vs_v12_plus_rfbest": [
+        1,
+        14,
+        22,
+        25
+      ],
+      "unique_vs_broader_plus_local": [
+        1,
+        7,
+        13,
+        15
+      ],
+      "per_class_unique_vs_broader": {
+        "person": [
+          0,
+          3,
+          6,
+          5
+        ],
+        "boat": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "animal": [
+          0,
+          0,
+          3,
+          5
+        ],
+        "seat": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "sign": [
+          1,
+          1,
+          1,
+          3
+        ],
+        "bicycle": [
+          0,
+          2,
+          1,
+          0
+        ],
+        "car": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "ball": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "light": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "garbage can": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "uav": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "tricycle": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "R7best": {
+      "coverage": [
+        3874,
+        2888,
+        1164,
+        445
+      ],
+      "unique_vs_v12_plus_rfbest": [
+        1,
+        8,
+        22,
+        19
+      ],
+      "unique_vs_broader_plus_local": [
+        0,
+        4,
+        10,
+        12
+      ],
+      "per_class_unique_vs_broader": {
+        "person": [
+          0,
+          1,
+          6,
+          2
+        ],
+        "boat": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "animal": [
+          0,
+          2,
+          0,
+          4
+        ],
+        "seat": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "sign": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "bicycle": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "car": [
+          0,
+          0,
+          2,
+          4
+        ],
+        "ball": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "light": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "garbage can": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "uav": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "tricycle": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "R7final": {
+      "coverage": [
+        3866,
+        2872,
+        1167,
+        458
+      ],
+      "unique_vs_v12_plus_rfbest": [
+        1,
+        8,
+        27,
+        20
+      ],
+      "unique_vs_broader_plus_local": [
+        0,
+        4,
+        13,
+        11
+      ],
+      "per_class_unique_vs_broader": {
+        "person": [
+          0,
+          0,
+          4,
+          2
+        ],
+        "boat": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "animal": [
+          0,
+          2,
+          1,
+          2
+        ],
+        "seat": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "sign": [
+          0,
+          2,
+          1,
+          1
+        ],
+        "bicycle": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "car": [
+          0,
+          0,
+          2,
+          1
+        ],
+        "ball": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "light": [
+          0,
+          0,
+          2,
+          4
+        ],
+        "garbage can": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "uav": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "tricycle": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "budgets": {
+    "V12": {
+      "bank": [
+        4005,
+        3400,
+        1233,
+        442
+      ],
+      "eligible": [
+        3996,
+        3291,
+        1228,
+        442
+      ],
+      "top100": [
+        3901,
+        3081,
+        1209,
+        438
+      ],
+      "cutoff_loss": [
+        9,
+        109,
+        5,
+        0
+      ],
+      "truncation_loss": [
+        95,
+        210,
+        19,
+        4
+      ]
+    },
+    "V12-Final": {
+      "bank": [
+        4007,
+        3414,
+        1243,
+        450
+      ],
+      "eligible": [
+        3998,
+        3304,
+        1238,
+        450
+      ],
+      "top100": [
+        3902,
+        3091,
+        1221,
+        446
+      ],
+      "cutoff_loss": [
+        9,
+        110,
+        5,
+        0
+      ],
+      "truncation_loss": [
+        96,
+        213,
+        17,
+        4
+      ]
+    },
+    "V12-Both": {
+      "bank": [
+        4007,
+        3415,
+        1242,
+        449
+      ],
+      "eligible": [
+        3998,
+        3299,
+        1236,
+        449
+      ],
+      "top100": [
+        3904,
+        3090,
+        1219,
+        445
+      ],
+      "cutoff_loss": [
+        9,
+        116,
+        6,
+        0
+      ],
+      "truncation_loss": [
+        94,
+        209,
+        17,
+        4
+      ]
+    },
+    "V12-Cross": {
+      "bank": [
+        4008,
+        3423,
+        1245,
+        450
+      ],
+      "eligible": [
+        3997,
+        3315,
+        1240,
+        450
+      ],
+      "top100": [
+        3905,
+        3093,
+        1223,
+        447
+      ],
+      "cutoff_loss": [
+        11,
+        108,
+        5,
+        0
+      ],
+      "truncation_loss": [
+        92,
+        222,
+        17,
+        3
+      ]
+    }
+  },
+  "seconds": 24.38805487495847,
+  "peak_rss_bytes": 3572219904,
+  "source_sha256": "7169e057db7766983048a85102688ede9586b59694fc302a818846af4fd07da2",
+  "exit_code": 0
+}

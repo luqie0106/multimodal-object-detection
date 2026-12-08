@@ -1,0 +1,23 @@
+{
+  "schema": "mmd-r29-experimental-production-v1",
+  "version": "V12",
+  "research_case": "Replace-A",
+  "local_mode": "A",
+  "base_recipe": "mmd_r20_v10.json",
+  "local_protocol": "r29_astra_protocol.json",
+  "local_protocol_sha256": "8af7bb2f37e625681ed01fc88ba375d30e5fc6f095b7fd1a49a4d60647ab0df7",
+  "assets": "mmd_r29_production_assets.json",
+  "parent_weight": 4,
+  "total_weight": 15.5,
+  "nms_iou": 0.7,
+  "wbf_iou": 0.75,
+  "conf_type": "avg",
+  "allows_overflow": false,
+  "top": 100,
+  "confidence": 0.001,
+  "enhanced_parent": "NMS.70(full raw + NMS.70(local accepted rows)); no parent top100 before WBF",
+  "h600_proxy_percent": 58.55073752058932,
+  "experimental_submission_authorized": true,
+  "scientific_admission_passed": false,
+  "manual_submission_only": true
+}

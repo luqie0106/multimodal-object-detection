@@ -1,0 +1,931 @@
+{
+  "R45J-P1": {
+    "status": "delivered",
+    "id": "R45J-P1",
+    "priority": "primary",
+    "base_version": "V36",
+    "arm": "dual22",
+    "recipe": {
+      "adds": [
+        [
+          "R45Final",
+          2.0
+        ],
+        [
+          "R45Best",
+          2.0
+        ]
+      ],
+      "wbf_iou": 0.75,
+      "tau": 0.001
+    },
+    "h600_mAP50_95": 0.603502442584406,
+    "results_sha256": "966716ace872e2366d9e0f6ad2b034e07c9a60e26c11cd4a135d3d3999cb3e7b",
+    "results_bytes": 2507126,
+    "prediction_sha256": "eaea98ddb759fdd1987a8e2fcf9623990b7cd948caf6b0871e02ea0e95842a31",
+    "head": {
+      "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+      "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+      "n_features": 32,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "recipes_sha256": "a8be8bf874ad8fa940d69baeac0a2fe57532eda20bf552ef300293e33b9e86ad",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 62.33892226219177,
+    "images": 1000,
+    "boxes": 99975,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "0a2b4112cdd71540bd46ed2b69c973cf0243ea7344356f8c38e0833a860be463"
+  },
+  "R45J-P4": {
+    "status": "delivered",
+    "id": "R45J-P4",
+    "priority": "exploratory-positive",
+    "base_version": "V36",
+    "arm": "R45Best4",
+    "recipe": {
+      "adds": [
+        [
+          "R45Best",
+          4.0
+        ]
+      ],
+      "tau": 0.001
+    },
+    "h600_mAP50_95": 0.6034659313024405,
+    "results_sha256": "1f4235dd7a37fcc3d1046ceb1f4261b3de1fa6ec47cafa41ec76af0b68734817",
+    "results_bytes": 2503066,
+    "prediction_sha256": "93a3223f8703dafdbb34e2a84493ca0411342f7db78b57dfc65f0d1d4d085ea8",
+    "head": {
+      "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+      "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+      "n_features": 32,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "recipes_sha256": "a8be8bf874ad8fa940d69baeac0a2fe57532eda20bf552ef300293e33b9e86ad",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 45.032702922821045,
+    "images": 1000,
+    "boxes": 100000,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "8378351e7d23a40b9d2b29325be8a140304ecea26ccfbc3be1ec37d93a7b3e82"
+  },
+  "R45J-P5": {
+    "status": "delivered",
+    "id": "R45J-P5",
+    "priority": "exploratory-positive",
+    "base_version": "V37",
+    "arm": "dual22",
+    "recipe": {
+      "adds": [
+        [
+          "R45Final",
+          2.0
+        ],
+        [
+          "R45Best",
+          2.0
+        ]
+      ],
+      "wbf_iou": 0.75,
+      "tau": 0.001
+    },
+    "h600_mAP50_95": 0.6026392661413705,
+    "results_sha256": "da534f81243cc6060ccdcbc27f913bca9bc47cdeb326e857e9363231339b212f",
+    "results_bytes": 2505815,
+    "prediction_sha256": "30a056df63eec72db30bc91940fb30192905cb01f01f4ff52e5e34716c7791ff",
+    "head": {
+      "path": "runs/ops/r44-production/adaptation/models/V32-full.joblib",
+      "sha256": "45506a0eb191523913a136a1611fc3e0e4b435bd21e4c52de9cb3b4b8f6f2f55",
+      "n_features": 35,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "recipes_sha256": "a8be8bf874ad8fa940d69baeac0a2fe57532eda20bf552ef300293e33b9e86ad",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 52.020665884017944,
+    "images": 1000,
+    "boxes": 99974,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "b605fbb49d7ff9d49bdf9fa43e7e0355d80c28fbe91c8aa80daf8326d39e7d49"
+  },
+  "R45J-P3": {
+    "status": "delivered",
+    "id": "R45J-P3",
+    "priority": "primary",
+    "base_version": "V36",
+    "arm": "R45Final4",
+    "recipe": {
+      "adds": [
+        [
+          "R45Final",
+          4.0
+        ]
+      ],
+      "tau": 0.001
+    },
+    "h600_mAP50_95": 0.6026039910046758,
+    "results_sha256": "9eb275b966373204ab71800531dbd552ab045ce16f6c66307ff89e25d3eb85b7",
+    "results_bytes": 2505477,
+    "prediction_sha256": "efbce93b537818276f67035a93f8fb74a4f4ef932d207c982c2d7967faa60ec3",
+    "head": {
+      "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+      "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+      "n_features": 32,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "recipes_sha256": "a8be8bf874ad8fa940d69baeac0a2fe57532eda20bf552ef300293e33b9e86ad",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 44.23320770263672,
+    "images": 1000,
+    "boxes": 99948,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "fc1e277788e6f3c116f79bf35db2bb5921eb7ad2c82a708be59c3a6c78779fd2"
+  },
+  "R45J-P2": {
+    "status": "delivered",
+    "id": "R45J-P2",
+    "priority": "primary",
+    "base_version": "V38",
+    "arm": "dual22",
+    "recipe": {
+      "adds": [
+        [
+          "R45Final",
+          2.0
+        ],
+        [
+          "R45Best",
+          2.0
+        ]
+      ],
+      "wbf_iou": 0.75,
+      "tau": 0.001
+    },
+    "h600_mAP50_95": 0.6023605860609048,
+    "results_sha256": "fb90ee57a40997f5298ec8ee511408831ce789cbe118dd5ea786f3af35a7d2e5",
+    "results_bytes": 2506013,
+    "prediction_sha256": "c40a2e699cea89e82890fe75499e8e2d82e592bfd77e2b839eddc1ad191bc1f5",
+    "head": {
+      "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+      "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+      "n_features": 32,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "recipes_sha256": "a8be8bf874ad8fa940d69baeac0a2fe57532eda20bf552ef300293e33b9e86ad",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 47.02754783630371,
+    "images": 1000,
+    "boxes": 99958,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "8bcfaecfe7f279570156b8256289300bd6d4476811256fb722df65dc1a6a9394"
+  },
+  "R45J-P7": {
+    "status": "delivered",
+    "id": "R45J-P7",
+    "priority": "exploratory-positive",
+    "base_version": "V37",
+    "arm": "R45Best4",
+    "recipe": {
+      "adds": [
+        [
+          "R45Best",
+          4.0
+        ]
+      ],
+      "tau": 0.001
+    },
+    "h600_mAP50_95": 0.6024644612903605,
+    "results_sha256": "d66b69861973d22672b8c1f251e86d412f188b16fbe12761d964fbefe07a31a7",
+    "results_bytes": 2499797,
+    "prediction_sha256": "e5ecc9934be729631eac31584564f0d9032848e59d6c724fd6c9f26febc00347",
+    "head": {
+      "path": "runs/ops/r44-production/adaptation/models/V32-full.joblib",
+      "sha256": "45506a0eb191523913a136a1611fc3e0e4b435bd21e4c52de9cb3b4b8f6f2f55",
+      "n_features": 35,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "recipes_sha256": "a8be8bf874ad8fa940d69baeac0a2fe57532eda20bf552ef300293e33b9e86ad",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 42.50913739204407,
+    "images": 1000,
+    "boxes": 100000,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "db5a787385fa03e46a710572844519001a23c48011abe1d99c1fad7bfd2ccc0d"
+  },
+  "R45J-P11": {
+    "status": "delivered",
+    "id": "R45J-P11",
+    "priority": "exploratory-positive",
+    "base_version": "V36",
+    "arm": "dual44",
+    "recipe": {
+      "adds": [
+        [
+          "R45Final",
+          4.0
+        ],
+        [
+          "R45Best",
+          4.0
+        ]
+      ],
+      "wbf_iou": 0.75,
+      "tau": 0.001
+    },
+    "h600_mAP50_95": 0.6019717377278458,
+    "results_sha256": "d3e8da70dd2fc1f35ad40f749552a91d417a3fbaff41ef1f64bfa8785467b704",
+    "results_bytes": 2505092,
+    "prediction_sha256": "2040d5e0c90a8ffc26f4be3ca919830fd420207b9c868ec3064183b9de3c18ad",
+    "head": {
+      "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+      "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+      "n_features": 32,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "recipes_sha256": "a8be8bf874ad8fa940d69baeac0a2fe57532eda20bf552ef300293e33b9e86ad",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 54.380419969558716,
+    "images": 1000,
+    "boxes": 99994,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "b463d9ba7ef00e2b0adbbfcbaad1855daa3aed0d2b226b3b5a4362c67bb6436a"
+  },
+  "R45J-P12": {
+    "status": "delivered",
+    "id": "R45J-P12",
+    "priority": "exploratory-positive",
+    "base_version": "V38",
+    "arm": "R45Final4",
+    "recipe": {
+      "adds": [
+        [
+          "R45Final",
+          4.0
+        ]
+      ],
+      "tau": 0.001
+    },
+    "h600_mAP50_95": 0.6019134184591732,
+    "results_sha256": "bd1566031d1ecc0977aea31a55aa7faf06ab855882dd402b52591a0a7632c8bd",
+    "results_bytes": 2505562,
+    "prediction_sha256": "6041e127938159a9b8db9ad131bdae817070b779afcc8ece2bc1bca25a53e3d3",
+    "head": {
+      "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+      "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+      "n_features": 32,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "recipes_sha256": "a8be8bf874ad8fa940d69baeac0a2fe57532eda20bf552ef300293e33b9e86ad",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 36.367876052856445,
+    "images": 1000,
+    "boxes": 99956,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "9b219618acb886958c0c11972e1d9211fba7a2a3140db80d6e766d1a1775e887"
+  },
+  "R45J-P13": {
+    "status": "delivered",
+    "id": "R45J-P13",
+    "priority": "exploratory-positive",
+    "base_version": "V38",
+    "arm": "dual44",
+    "recipe": {
+      "adds": [
+        [
+          "R45Final",
+          4.0
+        ],
+        [
+          "R45Best",
+          4.0
+        ]
+      ],
+      "wbf_iou": 0.75,
+      "tau": 0.001
+    },
+    "h600_mAP50_95": 0.6017575849926278,
+    "results_sha256": "3bfb8e476988e52642d8534baf8b0b480745dadf9fd411bdb9e68f1aaf20d5f0",
+    "results_bytes": 2505041,
+    "prediction_sha256": "90cf8bc032425761cf1341b91d0f9db33ecc4a5e883702d474775243ea0d584f",
+    "head": {
+      "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+      "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+      "n_features": 32,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "recipes_sha256": "a8be8bf874ad8fa940d69baeac0a2fe57532eda20bf552ef300293e33b9e86ad",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 47.558000802993774,
+    "images": 1000,
+    "boxes": 99984,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "f888df476e58d3d508ba75185c0de3feef36a50d8a0692c9f014e9041823d4cd"
+  },
+  "R45J-P16": {
+    "status": "delivered",
+    "id": "R45J-P16",
+    "priority": "exploratory-positive",
+    "base_version": "V37",
+    "arm": "R45Final4",
+    "recipe": {
+      "adds": [
+        [
+          "R45Final",
+          4.0
+        ]
+      ],
+      "tau": 0.001
+    },
+    "h600_mAP50_95": 0.6015716147040253,
+    "results_sha256": "ce652f4e9f5b74514a5203d3513a19e47fb1fdbd880e53de6622bc76cbda84dd",
+    "results_bytes": 2504597,
+    "prediction_sha256": "19e582efb0d360061a82b81d61aee970b20f8e31f4e6bd22d6104d9e49bb0f1f",
+    "head": {
+      "path": "runs/ops/r44-production/adaptation/models/V32-full.joblib",
+      "sha256": "45506a0eb191523913a136a1611fc3e0e4b435bd21e4c52de9cb3b4b8f6f2f55",
+      "n_features": 35,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "recipes_sha256": "a8be8bf874ad8fa940d69baeac0a2fe57532eda20bf552ef300293e33b9e86ad",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 37.582892417907715,
+    "images": 1000,
+    "boxes": 99949,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "738f9605ee0099f4c23e36a5c2776dee28b7d436b9ed3f771d7271874e31679e"
+  },
+  "R45J-P22": {
+    "status": "delivered",
+    "id": "R45J-P22",
+    "priority": "exploratory-positive",
+    "base_version": "V35",
+    "arm": "dual22",
+    "recipe": {
+      "adds": [
+        [
+          "R45Final",
+          2.0
+        ],
+        [
+          "R45Best",
+          2.0
+        ]
+      ],
+      "wbf_iou": 0.75,
+      "tau": 0.001
+    },
+    "h600_mAP50_95": 0.6014921728867656,
+    "results_sha256": "452a316e23d5a1bc548ea864ce0fd0664820ef16568de71ac42754d1bff2a163",
+    "results_bytes": 2505712,
+    "prediction_sha256": "60c34e98834d5367707fe76040d93265391044b3df403110b6b1b05f405387df",
+    "head": {
+      "path": "runs/ops/r44-production/adaptation/models/V30-full.joblib",
+      "sha256": "d7781dc605b36aef54997a76e30826ef929890c1312e471a0613287389395724",
+      "n_features": 35,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "recipes_sha256": "a8be8bf874ad8fa940d69baeac0a2fe57532eda20bf552ef300293e33b9e86ad",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 48.755247354507446,
+    "images": 1000,
+    "boxes": 99995,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "5f842a6f8e129cba3770118dd7107a4cc970838d996e9da9c962851106575488"
+  },
+  "R45J-P23": {
+    "status": "delivered",
+    "id": "R45J-P23",
+    "priority": "exploratory-positive",
+    "base_version": "V35",
+    "arm": "Tau005R45",
+    "recipe": {
+      "adds": [
+        [
+          "R45Final",
+          2.0
+        ],
+        [
+          "R45Best",
+          2.0
+        ]
+      ],
+      "tau": 0.05,
+      "compare_to": "selected R45 recipe at tau=.001"
+    },
+    "h600_mAP50_95": 0.6014298847586009,
+    "results_sha256": "d63d39a0a29c45e694ae06ef22584dc166fd566a26f1e6ae9654e6070bb20248",
+    "results_bytes": 2324769,
+    "prediction_sha256": "8576d923b579487053a6c65c571e6a4348fb9820804f83ebae144e3fa9425f90",
+    "head": {
+      "path": "runs/ops/r44-production/adaptation/models/V30-full.joblib",
+      "sha256": "d7781dc605b36aef54997a76e30826ef929890c1312e471a0613287389395724",
+      "n_features": 35,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "recipes_sha256": "a8be8bf874ad8fa940d69baeac0a2fe57532eda20bf552ef300293e33b9e86ad",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 17.186702251434326,
+    "images": 1000,
+    "boxes": 98392,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "3b830ad51cd22fba66e9bf5a91a9e23f35a21e7c29f3ce11aaca064f360b8a13"
+  },
+  "R45J-P24": {
+    "status": "delivered",
+    "id": "R45J-P24",
+    "priority": "exploratory-positive",
+    "base_version": "V38",
+    "arm": "R45Best4",
+    "recipe": {
+      "adds": [
+        [
+          "R45Best",
+          4.0
+        ]
+      ],
+      "tau": 0.001
+    },
+    "h600_mAP50_95": 0.601400037689496,
+    "results_sha256": "106353eb2f5c50d4431be5280e07426025e48764b58b253ef1c9c3d55c0fe8de",
+    "results_bytes": 2504536,
+    "prediction_sha256": "778613e299f719972a39b29e03ae0ff03cfe2fb5705a8c1b6187f8b8ebf50c56",
+    "head": {
+      "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+      "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+      "n_features": 32,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "recipes_sha256": "a8be8bf874ad8fa940d69baeac0a2fe57532eda20bf552ef300293e33b9e86ad",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 38.33599781990051,
+    "images": 1000,
+    "boxes": 99989,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "df683cb305d0ed8540ce6c2c8db65b9e021c32c34cb5666a483803185d33e815"
+  },
+  "R45J-P27": {
+    "status": "delivered",
+    "id": "R45J-P27",
+    "priority": "exploratory-positive",
+    "base_version": "V37",
+    "arm": "dual44",
+    "recipe": {
+      "adds": [
+        [
+          "R45Final",
+          4.0
+        ],
+        [
+          "R45Best",
+          4.0
+        ]
+      ],
+      "wbf_iou": 0.75,
+      "tau": 0.001
+    },
+    "h600_mAP50_95": 0.6009796755668102,
+    "results_sha256": "34d7fa9579ef685e13b70a57e066928c7a1bee029faf2daa5a9889433874f6ea",
+    "results_bytes": 2502113,
+    "prediction_sha256": "64dfe93775626350e1b1be4fadb6996ee171ddb3b84b2db5ca1d197752346a6d",
+    "head": {
+      "path": "runs/ops/r44-production/adaptation/models/V32-full.joblib",
+      "sha256": "45506a0eb191523913a136a1611fc3e0e4b435bd21e4c52de9cb3b4b8f6f2f55",
+      "n_features": 35,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "recipes_sha256": "a8be8bf874ad8fa940d69baeac0a2fe57532eda20bf552ef300293e33b9e86ad",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 50.25300407409668,
+    "images": 1000,
+    "boxes": 99994,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "13fda4bb4d513b433a909183f621f148cc30941f2dd164d20faa2d12b0187bab"
+  },
+  "R45J-P28": {
+    "status": "delivered",
+    "id": "R45J-P28",
+    "priority": "exploratory-positive",
+    "base_version": "V35",
+    "arm": "R45Best4",
+    "recipe": {
+      "adds": [
+        [
+          "R45Best",
+          4.0
+        ]
+      ],
+      "tau": 0.001
+    },
+    "h600_mAP50_95": 0.6008377268880548,
+    "results_sha256": "114cfae7ecdbe7d0f51f6a4f61990d6ba7a570f3ff88d10fa47eb7a4951bc843",
+    "results_bytes": 2501544,
+    "prediction_sha256": "d5660223d3cf29481ce2641efebcf4c0c8608648b78843eb4c06b350cc1b9193",
+    "head": {
+      "path": "runs/ops/r44-production/adaptation/models/V30-full.joblib",
+      "sha256": "d7781dc605b36aef54997a76e30826ef929890c1312e471a0613287389395724",
+      "n_features": 35,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "recipes_sha256": "a8be8bf874ad8fa940d69baeac0a2fe57532eda20bf552ef300293e33b9e86ad",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 37.434508085250854,
+    "images": 1000,
+    "boxes": 100000,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "e1012b34d22eef3309713ccf77fd9f2f894da3c1691bdccc1248b94cdebc339f"
+  },
+  "R45J-P29": {
+    "status": "delivered",
+    "id": "R45J-P29",
+    "priority": "exploratory-positive",
+    "base_version": "V35",
+    "arm": "dual44",
+    "recipe": {
+      "adds": [
+        [
+          "R45Final",
+          4.0
+        ],
+        [
+          "R45Best",
+          4.0
+        ]
+      ],
+      "wbf_iou": 0.75,
+      "tau": 0.001
+    },
+    "h600_mAP50_95": 0.600244359456407,
+    "results_sha256": "67f3ac2ffb5c9ce03f61fe742057f832234e2cceec25a3866273a3fa83a25d0a",
+    "results_bytes": 2502750,
+    "prediction_sha256": "bd69544977d155c010b8597278322e68c78308d3fddb629d827a740c1c0ffe4d",
+    "head": {
+      "path": "runs/ops/r44-production/adaptation/models/V30-full.joblib",
+      "sha256": "d7781dc605b36aef54997a76e30826ef929890c1312e471a0613287389395724",
+      "n_features": 35,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "recipes_sha256": "a8be8bf874ad8fa940d69baeac0a2fe57532eda20bf552ef300293e33b9e86ad",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 41.80072474479675,
+    "images": 1000,
+    "boxes": 100000,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "2e417281ab5640c0feac9b8a746df9f1e5d2c777189159ad740b1cb5d42999dd"
+  },
+  "R45J-P30": {
+    "status": "delivered",
+    "id": "R45J-P30",
+    "priority": "exploratory-positive",
+    "base_version": "V35",
+    "arm": "R45Final4",
+    "recipe": {
+      "adds": [
+        [
+          "R45Final",
+          4.0
+        ]
+      ],
+      "tau": 0.001
+    },
+    "h600_mAP50_95": 0.5997463780214741,
+    "results_sha256": "9cb05831be31e6c7782857844480c8ef18601e292da87faea64bb82385ca2fc0",
+    "results_bytes": 2505542,
+    "prediction_sha256": "299bff9a4b3c3492fb62ffea9b03b9675eaa445700d3237f658086a549e75b52",
+    "head": {
+      "path": "runs/ops/r44-production/adaptation/models/V30-full.joblib",
+      "sha256": "d7781dc605b36aef54997a76e30826ef929890c1312e471a0613287389395724",
+      "n_features": 35,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "recipes_sha256": "a8be8bf874ad8fa940d69baeac0a2fe57532eda20bf552ef300293e33b9e86ad",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 36.14918041229248,
+    "images": 1000,
+    "boxes": 99993,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "2ee07bd5ad129e8fbe036f89b1377592273b700c0f2880d94682d1d7a0b1df6c"
+  }
+}

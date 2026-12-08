@@ -1,0 +1,26 @@
+{
+  "schema": "mmd-r43-c4-independent-fixed-study-v1",
+  "scope_basis": "Current user request plus repository R38/R39 frozen evaluation contract and R42 final baseline. A separate earlier R43 task definition was not present in either workspace; no additional unobserved requirements are claimed.",
+  "candidate_sha256": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08",
+  "checkpoint_sha256": "ce9127da2f044c1d6c0602391f1267d1abe604c5b0be99f141c9cb838175d12c",
+  "unified_evaluation": "runs/research/mmd-r43/receive-score-01/evaluation",
+  "increment": {
+    "path": "runs/research/mmd-r38-round8/increment-01/evidence",
+    "report_sha256": "0cc6606b71dbf9b47a0cb8171eeb9b138568b31a0d31da8854ded77489a6765f"
+  },
+  "joint": {
+    "path": "runs/research/mmd-r38-round8/joint-01/evidence",
+    "report_sha256": "837b33caa6e92b5a15f42463932732730b95b6d9898b0964ea20343db60cd1b3"
+  },
+  "cases": {
+    "V16-C4": {"base": "V16", "full": false, "previous_additions": {}, "score_reuse": "add4"},
+    "CB-V16-C4": {"base": "CB-V16", "full": false, "previous_additions": {"C3": 4, "Best": 4}},
+    "V26-C4": {"base": "CB-V20", "full": true, "previous_additions": {"C3": 4, "Best": 4}}
+  },
+  "new_parent_weight": 4,
+  "frozen_processing": "Native C4 class-NMS .70 once, append after existing ordered sources at weight4, WBF .75 avg/no-overflow, unchanged R6/R7 witnesses and original scene-OOF 32-feature RealCredit heads, cutoff/pretop200/top100 unchanged.",
+  "diagnostics": ["C4-only localization increment and residual relations to X/Full/C3/Best/Final/R7 using sealed historical geometry", "raw and NMS novelty vs entire existing input pools", "actual WBF/pre200/static100/final100 retention of fixed novel GT sets", "gained/lost final GT coverage by original size, class, scene slice and original fold", "actual cluster C4 participation and geometry", "final top10/top20/top100 error taxonomy"],
+  "interpretation": "V16 and CB-V16 are historical Train1400 image-holdout proxies with repeated selection/shared-scene and Best checkpoint-selection limitations. V26 proxy contains Train2000 Full; its H600 score is training-overlap diagnostic, not generalization ranking. GT-wise best-box geometry is not one-to-one AP, and cluster retention is same-GT coverage rather than causal member identity survival.",
+  "resources": {"host": "Windows tianxuan", "workers": 4, "numeric_threads": 1, "priority": "BelowNormal", "cuda": false},
+  "stop": "One fixed add4 per context; reuse sealed baseline scores and existing V16-C4 score. No checkpoint selection, weight/threshold sweep, new heads, training, detector inference or Test1000 work. Production freeze requires a separately justified decision. V26 remains official baseline pending that decision."
+}

@@ -1,0 +1,50 @@
+{
+  "protocol": "mmd-r14-v09-frozen-v1",
+  "version": "mmd-r14-v09-f3y3p5-rt2-deim2-rffinal4",
+  "selected_candidate": "B",
+  "policy": {
+    "f3_scale": 0.3181818181818182,
+    "yolo_budget": 3.5,
+    "rt_weight": 2,
+    "deim_weight": 2,
+    "rf_weight": 4,
+    "rt_nms_iou": 0.7,
+    "deim_nms_iou": 0.7,
+    "rf_nms_iou": 0.7,
+    "wbf_iou": 0.75,
+    "total_weight": 11.5,
+    "conf_type": "avg",
+    "allows_overflow": false,
+    "top": 100,
+    "confidence": 0.001
+  },
+  "rf": {
+    "run": "mmd-r12-rf-M-1024-b2-a8-20261127-221714-train",
+    "checkpoint": "last.ckpt",
+    "checkpoint_sha256": "ba464af687a5f6738c31817462f98e9d407ac4db3390b416a22be0232d313896",
+    "completed_epochs": 100,
+    "state_source": "callbacks.average_model_state_dict.module.model",
+    "loaded_state_sha256": "c304d84af866f949c78089fbfb315b4f538b315b10db51c1c7d8df49b8850ab5",
+    "native_reference": "runs/val/mmd-r12-rf-native/job-20261128-210723/result/report.json",
+    "inference": {
+      "resolution_config": 1024,
+      "batch": 1,
+      "precision": "native autocast FP16",
+      "loader": "official RFDETRDataModule validation aspect-preserving PIL resize, normalization, padded NestedTensor and mask",
+      "head": "official query-class top300 postprocessor, original-image sizes",
+      "threshold": 0.0,
+      "raw_nms": false,
+      "reserved_class_filter": 12
+    }
+  },
+  "reuse_v08": {
+    "job_id": "20261128-202110",
+    "manifest_sha256": "d6470a8b004174f5d64d78520a952658b1fbd354c5af4a24562b77229b3b04db",
+    "results_sha256": "6d8c9fe6886287fe8224c17c770506ff2d89a7f80ed1398d780231ff0fcf08af",
+    "project_sha256": "5f503a3232d0a2b77eb21cbf6d42a8855dd2e8123db6249b3905c4ced72f627f",
+    "raw_members": "all twelve F3 views, RTfull1024, DEIM1400 Final100 Native; no repeat inference"
+  },
+  "selection_evidence": "runs/val/mmd-r14-cross-review/direct_pairs.json",
+  "h600_map": 0.5685991135610517,
+  "scope": "frozen before Test1000 prediction; no training, tuning, or automatic platform submission"
+}

@@ -26,6 +26,7 @@ from train_bt import (
     prepare_data,
     require_full_schedule,
     rebase,
+    save_resumable_checkpoint,
 )
 
 
@@ -520,42 +521,11 @@ def main():
 
         def save_model(self):
             """Atomically replace only R5-A last/best checkpoints and embed admission metadata."""
-            import io
-            import torch
-            from ultralytics.utils.torch_utils import convert_optimizer_state_dict_to_fp16, unwrap_model
-
-            payload = {
-                "epoch": self.epoch, "best_fitness": self.best_fitness, "model": None,
-                "ema": deepcopy(unwrap_model(self.ema.ema)).half(), "updates": self.ema.updates,
-                "optimizer": convert_optimizer_state_dict_to_fp16(deepcopy(self.optimizer.state_dict())),
-                "scaler": self.scaler.state_dict(), "train_args": vars(self.args),
-                "train_metrics": {**self.metrics, **{"fitness": self.fitness}},
-                "train_results": self.read_results_csv(),
-                "r5a_resume": {"experiment": args.experiment, "seed": experiment["seed"],
-                               "config_sha256": config_hash, "manifest_sha256": split_hash,
-                               "training": recipe, "configuration": experiment},
-            }
-            buffer = io.BytesIO()
-            torch.save(payload, buffer)
-            serialized = buffer.getvalue()
-            self.wdir.mkdir(parents=True, exist_ok=True)
-
-            def atomic_write(destination):
-                fd, temporary = tempfile.mkstemp(prefix=destination.name + ".", suffix=".tmp", dir=self.wdir)
-                try:
-                    with os.fdopen(fd, "wb") as output:
-                        output.write(serialized)
-                        output.flush()
-                        os.fsync(output.fileno())
-                    os.replace(temporary, destination)
-                finally:
-                    if os.path.exists(temporary):
-                        os.unlink(temporary)
-
-            # last first: if interrupted between replacements, last remains the newest valid resume state.
-            atomic_write(self.last)
-            if self.best_fitness == self.fitness:
-                atomic_write(self.best)
+            save_resumable_checkpoint(self, {"r5a_resume": {
+                "experiment": args.experiment, "seed": experiment["seed"],
+                "config_sha256": config_hash, "manifest_sha256": split_hash,
+                "training": recipe, "configuration": experiment,
+            }}, save_best=True)
 
         def final_eval(self):
             """Keep optimizer state in full checkpoints; mark completion only after final validation."""

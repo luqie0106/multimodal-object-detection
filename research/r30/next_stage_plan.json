@@ -1,0 +1,54 @@
+{
+  "id": "R30-decision-20261201",
+  "status": "R30 closed; wait for complete R28 results and captain route selection; no GPU or full-data training authorized by this file",
+  "authoritative_decision": {
+    "reference": "docs/MMD_R30_astra_research.md appendix A",
+    "policy": "competition-first; appendix supersedes the original mandatory P1-first ordering and timeline below",
+    "scientific_track": "retain original >=0.30pp and positive scene-CI lower bound with valid controls",
+    "competition_track": "reproducible bounded frozen candidate with reasonable positive evidence may be considered below scientific thresholds, including exploratory +0.10pp; captain decides; no promised gain",
+    "conditional_first_option": "one fixed10-epoch Train2000 continuation from a complete healthy parent checkpoint, only after R28 closes and route is approved",
+    "alternatives": ["one authorized-initialization Train2000 refit", "one Train1400 deployment-scale training run with historical non-causal references", "one of O365 CNN or RT-DETRv4 teacher-free migration", "optional original P1 paired scientific confirmation"],
+    "full_data_rule": "No H600 Best selection, early stopping, weight search or independent-generalization claim after H600 enters training; freeze recipe, final checkpoint rule and production integration before training",
+    "online_feedback": "no iterative parameter changes from leaderboard scores",
+    "execution": "none; wait for R28 final evidence"
+  },
+  "official_baseline": {"version": "V12", "percent": 57.7, "h600_percent": 58.550738, "source": "user reported"},
+  "historical_baseline": {"version": "V10", "percent": 57.5, "h600_percent": 58.4621190008},
+  "retained_optional_scientific_designs": [
+    {
+      "id": "P1-data-coverage",
+      "split": "runs/research/mmd-r30-astra/E05/split_proposal.json",
+      "split_sha256": "c94f27b9bd7194907505c709d3ce3dec10177867187b2efbab7c1661ce9efe7f",
+      "train_images": [1120, 1600],
+      "evaluation_images": 400,
+      "initialization": "same authorized original COCO full-detector initialization; no MMD checkpoint or teacher trained on evaluation scenes",
+      "detector_selection_rule": "Use X if completed R28 Final100 exceeds L Final100 by >=0.30pp and measured per-epoch cost <=1.5x L; otherwise L. This is a historical H600 model selection rule, not blind confirmation.",
+      "batch_effective": 16,
+      "optimizer_boundary_attempts": 8800,
+      "schedule": "canonical 100x88 boundaries; map original selected recipe to update fractions, same in both arms; full16 samples each boundary; report AMP-skipped optimizer steps separately",
+      "endpoint": "fixed final EMA, no E400 checkpoint selection",
+      "success": "delta mAP>=0.30pp and paired scene bootstrap95 lower>0; 10-class excluding ball/tricycle positive; >=6 positive classes; no single-scene dependence",
+      "stop": "negative point or CI upper<+0.10pp: no second data-volume run; inconclusive: at most one pre-budgeted paired seed, not guaranteed",
+      "full2000": "If promoted, fresh same COCO initialization; same8800 boundary budget, 70.4 dataset passes; no H600 best selection or validation-driven rollback. Report H600 only as training-set diagnostic. Natural100 epochs is a separately budgeted, different optimization policy."
+    },
+    {
+      "id": "P2-scale-supervision",
+      "hypothesis": "Deployment-matched crop supervision creates new usable high-IoU candidates beyond zero-shot R29 crops",
+      "initialization": "same authorized COCO detector, two fresh Train1400 runs",
+      "arms": "Same25% reserved sample slots with spatial strong augment disabled; control full image vs treatment one uniformly selected R29 .625 corner crop. Remaining75% identical original augmentation; retain/clamp all intersecting labels, min-size1. No dropped partial-label ignore shortcut.",
+      "endpoint": "100 epochs, fixed Final100; full-frame1024 primary inference; fixed R29 four-window inference secondary only, no window or association search",
+      "production_proxy": "fixed V12+new source weight4 primary, V10+same source4 historical secondary; no weight scan",
+      "success": "treatment-control>=0.30pp with scene CI lower>0; final V12 increment>=0.30pp with lower>0; new raw high-IoU evidence and no systematic AP50 damage",
+      "stop": "healthy completed pair fails main endpoints; do not increase crop probability, change window geometry or rescue via postprocessing"
+    },
+    {
+      "id": "P3-heterogeneous-CNN",
+      "preferred": "Already prepared DEIM-D-FINE-X Objects365->COCO; inherited R28 candidate, not an R30 architecture invention",
+      "alternative_not_automatic": "RT-DETRv4-L COCO pretrained student, teacher-free fine-tune first; official DINOv3-B distillation requires separate permission and single-GPU gradient-name repair",
+      "admission": "specific weights authorized; source/initialization/config shape audited;1024 b1 AMP physical smoke; no competition data downloads",
+      "budget": "Choose at most one CNN route, not both and not a new model grid",
+      "success": "fixed V12+CNN4>=0.30pp with scene CI lower>0 plus class/scene robustness; no expected mAP promised"
+    }
+  ],
+  "superseded_original_timeline": {"2026-12-02_to_06": "R28 sealed results and P1 pair", "2026-12-07_to_14": "one promoted P2 or P3 experiment, coordinated with teammate", "2026-12-15_to_20": "freeze model and full2000 policy, train selected model only", "2026-12-21_to_26": "recovery/export/frozen delivery buffer; no new research grid", "deadline": "2026-12-27"}
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "mmd-r46-decision-v1",
+  "training_started": false,
+  "cuda_forwards": 0,
+  "test_reads": 0,
+  "dependency_installs": 0,
+  "questions": {
+    "ir_used": "Yes: trained parameters, Adam states and nonzero injection; Best input dependence weak, Final stronger",
+    "clear_training_config_defect": "No confirmed optimizer omission, low-LR assignment or permanent dead start; projection bias escapes sampled validity masking",
+    "localization_or_semantics": "Not identifiable: high offset boundary occupancy and local scale sensitivity, no matched RGB training control; fusion also loses high-IoU proposals",
+    "same_architecture_retraining": "Not yet; first bounded frozen-weight GPU scale/bias intervention",
+    "rpsb": "Enough for bounded comparison planning, insufficient to choose as sole formal training direction"
+  },
+  "confirmed": ["side branch updated", "nonzero gated injection", "frequent near-bound offsets", "projection bias leaks through all-invalid sampling"],
+  "excluded_with_current_evidence": ["fusion entirely omitted from optimizer", "all side tensors remain zero", "all gates closed", "four sampling points permanently identical", "sampling almost always invalid"],
+  "unresolved": ["historical gradient/clip rates", "9-step Adam versus EMA clock difference", "historical random initialization displacement", "causal AP95 effect of bias or bounds", "pretrained IR semantic tower benefit"],
+  "future_gpu": {
+    "when": "R45 GPU free; no paid instance",
+    "admission": "Two checkpoints, same eight images, FP32 hook/unhook parity and timing",
+    "primary": "Final100 H600 off8/off16/off32 plus validity-aware bias-only intervention",
+    "best": "Eight-image bias sensitivity only; do not automatically expand",
+    "reuse": "Existing actual/zero/prev caches, with disclosed cross-backend numeric differences",
+    "wall_budget_minutes": [45, 60],
+    "timing_basis": "Historical H600 exports 150-153 sec per 600 images on older GPU, not measured RTX5050 performance",
+    "stop": "Resource-window cap or evidence adequate for next resource choice; no automatic retraining"
+  }
+}

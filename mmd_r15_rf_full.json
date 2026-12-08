@@ -1,0 +1,30 @@
+{
+  "schema": "mmd-r15-rf-v1",
+  "id": "rf-medium-full",
+  "status": "conditional_only_not_queued",
+  "model": "RFDETRMedium",
+  "training_images": 2000,
+  "resolution": 1024,
+  "batch_size": 2,
+  "grad_accum_steps": 8,
+  "gradient_checkpointing": true,
+  "epochs": 60,
+  "initialization": {
+    "path": "weights/pretrained/rfdetr/rf-detr-medium.pth",
+    "url": "https://repo.roboflow.com/rfdetr/medium_coco/checkpoint_best_regular.pth",
+    "md5": "7223f764a87b863f02eb8d52bf0ce2ee"
+  },
+  "train": {
+    "lr": 0.0001, "lr_encoder": 0.00015, "optimizer": "adamw",
+    "weight_decay": 0.0001, "lr_scheduler": "cosine",
+    "lr_scheduler_kwargs": {"min_factor": 0.1}, "warmup_epochs": 2,
+    "amp_dtype": "fp16", "use_ema": true, "multi_scale": false,
+    "expanded_scales": false, "num_workers": 2, "eval_batch_size": 1,
+    "checkpoint_interval": 20, "seed": 0, "run_test": false,
+    "early_stopping": false, "tensorboard": false, "wandb": false,
+    "progress_bar": "tqdm", "eval_max_dets": 100, "eval_interval": 10,
+    "dataset_file": "roboflow", "square_resize_div_64": false
+  },
+  "selection": "fixed final60 EMA production asset; H600 overlaps training and cannot select fusion weights or rank generalization",
+  "rationale": "Fresh official COCO initialization, all Train2000. Historical Medium train loss falls while H600 AP falls after epoch50; 60 full epochs (~7500 updates) is a bounded production experiment, not a claim that overfitting is proven."
+}

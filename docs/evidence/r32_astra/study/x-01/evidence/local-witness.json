@@ -1,0 +1,49 @@
+{
+  "h600_member": {
+    "id": "F1/a1024",
+    "candidate": {
+      "path": "runs/val/bt1ab-candidate-eval/candidates.json.gz",
+      "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+      "bytes": 12087800
+    },
+    "json_selector": "members.a1024.predictions",
+    "checkpoint": "runs/rgbdt/bt1-rgbdt-yolo11s-1024-b4-60ep/weights/best.pt",
+    "checkpoint_sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+    "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+    "training_images": 1400,
+    "h600_training_overlap": false,
+    "images": 600,
+    "rows": 48990,
+    "family": "a",
+    "f1_weight": 0.5,
+    "v08_proxy_weight": 0.3181818181818182,
+    "inference": {
+      "imgsz": 1024,
+      "horizontal_flip": false
+    },
+    "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+    "score": {
+      "mAP50-95": 0.4236552086471357,
+      "AP50": 0.680857209161354,
+      "AP75": 0.43609318844260786,
+      "AP90": 0.12018248885070594,
+      "AP95": 0.032824050725835045
+    },
+    "score_source": "R4-B scored/comparison.json or R3 comparison.json: single_a1024",
+    "value": "Frozen F1/V08-proxy raw member; same checkpoint multiview, not an independent model vote"
+  },
+  "production_member_spec": {
+    "id": "a1024",
+    "root": "old",
+    "weight": 0.5,
+    "sha256": "903bf83b0580196442e77f8ee74571fb5899285fbc18de00b322918bc6cf8c1f"
+  },
+  "production_manifest_sha256": "b76825ae1f282ea675c5c4e5801b2c8bddb30aa319ec7f46b2fd4a982253b2d5",
+  "additional_nms": false,
+  "production_v12_index": 0,
+  "modality": "frozen RGBDT YOLO11s (visible BGR, IR BGR, depth = 7 channels); standard 1024",
+  "witness_order": [
+    "a1024-as-is",
+    "XFinal-NMS70"
+  ]
+}

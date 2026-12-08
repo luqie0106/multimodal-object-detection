@@ -1,0 +1,18 @@
+Windows validation before CPU attempt attempt-20261202T110146422Z-199ed17b
+
+PowerShell parser: PASS
+- run_mmd_r34_windows.ps1
+- run_mmd_r34_stage_windows.ps1
+
+Windows DEIM Python validation: PASS
+- ast.parse: r34_x_full.py, r34_export.py, r34_evaluate.py
+- imports: r34_x_full, r34_export, r34_evaluate
+
+At this attempt, the six stage request hashes are preserved in request.json.
+The prepare subprocess exited 1 with CleanupOk=true and TimedOut=false;
+the original stdout.log and stderr.log are retained beside this note.
+The failure occurred during CPU lifecycle optimizer reconstruction before
+the evaluation-check stage. No ready.json or evaluation-ready.json was written.
+R33 was observed in Running state during a later read-only status query.
+
+No source files, model files, datasets, or weights are included here.

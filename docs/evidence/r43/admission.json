@@ -1,0 +1,546 @@
+{
+  "validation": {
+    "report_sha256": "6d0599f16ddc1a95f0f59c646e426eab3a6748c3345255e71c83b959d55077e5",
+    "checkpoint_hash_source": "native exporter receipt; checkpoint not required locally",
+    "candidate_hash_verified": true
+  },
+  "images": 600,
+  "rows": 179891,
+  "checkpoint_sha256": "ce9127da2f044c1d6c0602391f1267d1abe604c5b0be99f141c9cb838175d12c",
+  "candidate_sha256": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08",
+  "loaded_ema_sha256": "a9c0bdfaa3d76d4059d7c967170564d7d56239aa1ea55ea3a2e8be627a4964ea",
+  "epochs": 100,
+  "complete": {
+    "checkpoint": "/root/autodl-tmp/r39-runs/c4-rgb1024/last.pth",
+    "checkpoint_sha256": "ce9127da2f044c1d6c0602391f1267d1abe604c5b0be99f141c9cb838175d12c",
+    "checkpoint_epoch": 100,
+    "training_images": 1400,
+    "ema_updates": 8786,
+    "scheduler": {
+      "spec": {
+        "lr_gamma": 1,
+        "iter_per_epoch": 700,
+        "total_epochs": 100,
+        "warmup_iter": 2100,
+        "flat_epochs": 50,
+        "no_aug_epochs": 12
+      },
+      "base_lrs": [
+        1.25e-06,
+        0.000125,
+        0.000125
+      ],
+      "min_lrs": [
+        1.25e-06,
+        0.000125,
+        0.000125
+      ],
+      "last_iter": 69999
+    },
+    "optimizer_steps_max": 8786.0,
+    "telemetry": {
+      "elapsed_seconds": 33470.189197689295,
+      "epoch_seconds": 384.8929903358221,
+      "peak_allocated_mib": 6204.0625,
+      "peak_reserved_mib": 6774.0,
+      "device_total_mib": 11011.5,
+      "train": {
+        "lr": 1.2499999999999791e-06,
+        "loss": 26.137061647687638,
+        "loss_mal": 0.5154937744140625,
+        "loss_bbox": 0.0482846729470683,
+        "loss_giou": 0.2591338071892304,
+        "loss_fgl": 1.052964877826827,
+        "loss_mal_aux_0": 0.6504827008928571,
+        "loss_bbox_aux_0": 0.05688391343424363,
+        "loss_giou_aux_0": 0.28460397436682666,
+        "loss_fgl_aux_0": 1.1072166470970426,
+        "loss_ddf_aux_0": 0.08280637091557895,
+        "loss_mal_aux_1": 0.5947745186941964,
+        "loss_bbox_aux_1": 0.0504660840877997,
+        "loss_giou_aux_1": 0.26586372744824205,
+        "loss_fgl_aux_1": 1.0642144899708883,
+        "loss_ddf_aux_1": 0.019903855420249913,
+        "loss_mal_aux_2": 0.57386962890625,
+        "loss_bbox_aux_2": 0.04909891347267798,
+        "loss_giou_aux_2": 0.26175380401313303,
+        "loss_fgl_aux_2": 1.055893532208034,
+        "loss_ddf_aux_2": 0.00707074839023075,
+        "loss_mal_aux_3": 0.5415050397600446,
+        "loss_bbox_aux_3": 0.04839273887819477,
+        "loss_giou_aux_3": 0.2594298933765718,
+        "loss_fgl_aux_3": 1.0533017900160382,
+        "loss_ddf_aux_3": 0.0008658495802202586,
+        "loss_mal_aux_4": 0.5195537458147321,
+        "loss_bbox_aux_4": 0.048284941536507434,
+        "loss_giou_aux_4": 0.2591321784923119,
+        "loss_fgl_aux_4": 1.0529620943324907,
+        "loss_ddf_aux_4": 3.0414859097354403e-05,
+        "loss_mal_pre": 0.64883056640625,
+        "loss_bbox_pre": 0.057134392909439544,
+        "loss_giou_pre": 0.28496081230363673,
+        "loss_mal_enc_0": 0.816025390625,
+        "loss_bbox_enc_0": 0.07920735469620142,
+        "loss_giou_enc_0": 0.3501487392612866,
+        "loss_mal_dn_0": 0.5954973493303571,
+        "loss_bbox_dn_0": 0.07631633794999548,
+        "loss_giou_dn_0": 0.3128316583697285,
+        "loss_fgl_dn_0": 1.1925789861168181,
+        "loss_ddf_dn_0": 0.3687246314436197,
+        "loss_mal_dn_1": 0.45126220703125,
+        "loss_bbox_dn_1": 0.04788318440983338,
+        "loss_giou_dn_1": 0.22712284979011332,
+        "loss_fgl_dn_1": 1.0376358343873706,
+        "loss_ddf_dn_1": 0.06262544936899628,
+        "loss_mal_dn_2": 0.4264802769252232,
+        "loss_bbox_dn_2": 0.04346299479981618,
+        "loss_giou_dn_2": 0.21624627568359886,
+        "loss_fgl_dn_2": 1.0150402753693717,
+        "loss_ddf_dn_2": 0.013024817468498701,
+        "loss_mal_dn_3": 0.4159640066964286,
+        "loss_bbox_dn_3": 0.0422404802949833,
+        "loss_giou_dn_3": 0.21249415123835205,
+        "loss_fgl_dn_3": 1.0126435217261314,
+        "loss_ddf_dn_3": 0.0010859303009731645,
+        "loss_mal_dn_4": 0.4129201834542411,
+        "loss_bbox_dn_4": 0.041899495192670395,
+        "loss_giou_dn_4": 0.21186151668429376,
+        "loss_fgl_dn_4": 1.012560787498951,
+        "loss_ddf_dn_4": 2.6287349384911553e-05,
+        "loss_mal_dn_5": 0.4129874093191964,
+        "loss_bbox_dn_5": 0.04189862274431756,
+        "loss_giou_dn_5": 0.211861459897565,
+        "loss_fgl_dn_5": 1.012567003795079,
+        "loss_mal_dn_pre": 0.598349609375,
+        "loss_bbox_dn_pre": 0.0769289939265166,
+        "loss_giou_dn_pre": 0.31149326993950777
+      },
+      "native": {
+        "coco_eval_bbox": [
+          0.5316000390735516,
+          0.7799073154132137,
+          0.5623915500830574,
+          0.2942172425519636,
+          0.4054385406251379,
+          0.6729652178694924,
+          0.32313473560935635,
+          0.6179412747836442,
+          0.663556399230787,
+          0.4246842917101362,
+          0.5851249487021206,
+          0.798351144942531
+        ]
+      },
+      "optimizer_steps_max": 8786.0,
+      "optimizer_boundaries_total": 8800,
+      "amp_skipped_boundaries_total": 14.0,
+      "ema_updates": 8786,
+      "lr_clock": "consumed microbatches, applied before each microbatch",
+      "lrs": [
+        1.25e-06,
+        0.000125,
+        0.000125
+      ]
+    }
+  },
+  "server_exit_codes": {
+    "train-final.1": 0,
+    "inspect-final": 0,
+    "export-final": 0,
+    "native-final": 0,
+    "unified-final": 1
+  },
+  "checkpoint_local_required": false,
+  "exit_code": 0,
+  "checkpoint_audit": {
+    "checkpoint_sha256": "ce9127da2f044c1d6c0602391f1267d1abe604c5b0be99f141c9cb838175d12c",
+    "bytes": 1003827690,
+    "last_epoch": 99,
+    "completed_epochs": 100,
+    "ema_updates": 8786,
+    "optimizer_steps": 8786.0,
+    "ema_tensor_count": 1441,
+    "loaded_ema_sha256": "a9c0bdfaa3d76d4059d7c967170564d7d56239aa1ea55ea3a2e8be627a4964ea",
+    "identity_matches_export": true,
+    "state_key": "ema.module",
+    "fp32": true,
+    "cuda_initialized": false,
+    "native_nonfinite_buffers": {
+      "decoder.anchors": {
+        "positive_inf": 3040,
+        "contract": "invalid native anchors only, exactly complement of decoder.valid_mask"
+      }
+    },
+    "loading_contract": "strict model.load_state_dict(checkpoint[ema][module]); no model forward",
+    "scope": "CPU state/tensor/identity verification; original exporter strict-load fingerprint reproduced",
+    "exit_code": 0
+  },
+  "source_audit": {
+    "files": [
+      {
+        "name": "r39_c4.py",
+        "sha256": "281c6e49ae7f0af9a3d6f35254f1cd6c6cc96c06e5ed972c9a341b9a2001ab7f",
+        "bytes": 32288
+      },
+      {
+        "name": "r39_runtime.py",
+        "sha256": "6afbe76617e87039fc013fa95169b37f00be226e8f07a128f48dc5ef859339b7",
+        "bytes": 5795
+      },
+      {
+        "name": "r39_assets.py",
+        "sha256": "f1423e2d285e740d9f7ed8cdd2f61baac0bb64be008224fbabe05ed8937d6d46",
+        "bytes": 4408
+      },
+      {
+        "name": "r39_checks.py",
+        "sha256": "bec8ff5f0737f9e5aaba66bd64ed44fc6744094d87d6f4d74e23aacda1eec318",
+        "bytes": 13752
+      },
+      {
+        "name": "r11_deim.py",
+        "sha256": "72b8288223e34e3561cad7fb0ddcbed76872efdb0f5419469d441444a32bd83c",
+        "bytes": 23350
+      },
+      {
+        "name": "r11_deim_runtime.py",
+        "sha256": "5d9dcaa5f9e8d36fd166b774da08316caf907cbf71ce85dd35b4a0128bec0a9e",
+        "bytes": 5157
+      },
+      {
+        "name": "r12_deim_transforms.py",
+        "sha256": "c554d33d9c61839ce096794a6cf7feda71cc919676da5972f117a6d6f11a7fb9",
+        "bytes": 3004
+      },
+      {
+        "name": "r4b_collect_candidates.py",
+        "sha256": "ee934b728e996f95954413999ea80ed68c3163d432d5bff6b238221968d58a49",
+        "bytes": 25348
+      },
+      {
+        "name": "train_bt.py",
+        "sha256": "15f2b079c79a25bf1a9ac06b0b3d1fb07a99c2586ec9092780c6b01683dbdaf9",
+        "bytes": 28127
+      },
+      {
+        "name": "e05_competition_eval.py",
+        "sha256": "22e1ed8895aa9081875fd4385369caa3cf64fad89a6a3bbbd102f1f57ce728a2",
+        "bytes": 12963
+      },
+      {
+        "name": "upstream_dfine_decoder.py",
+        "sha256": "fa21b40d769f1528c92abb207bf3cc2a4386e041a5d3bdceb99550ab9954d733",
+        "bytes": 33931
+      }
+    ],
+    "train_unique": 1400,
+    "val_unique": 600,
+    "split_intersection": 0,
+    "split_scope": "Identity stem lists independently checked; source image bytes not re-read",
+    "epoch_rows": 100,
+    "final_ema": 8786,
+    "final_boundaries": 8800,
+    "amp_skips": 14,
+    "finite_all_training_metrics": true,
+    "native_anchor_mask_source_verified": true,
+    "source_archive_sha256": "dd55f0a9f15cae0d72c0a65ac0a370ef652099b51fd52beba477c664c68223b5",
+    "source_archive_scope": "Pinned identity only; source archive not transferred",
+    "exit_code": 0
+  },
+  "native_score": {
+    "checkpoint_sha256": "ce9127da2f044c1d6c0602391f1267d1abe604c5b0be99f141c9cb838175d12c",
+    "candidate_sha256": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08",
+    "images": 600,
+    "preview": false,
+    "checkpoint_epoch": 100,
+    "native": [
+      0.5316013459303355,
+      0.7799096524719782,
+      0.5623923569436864,
+      0.29421762155124465,
+      0.4054391085913499,
+      0.6729687261999895,
+      0.32313473560935635,
+      0.6179412747836442,
+      0.663556399230787,
+      0.4246842917101362,
+      0.5851249487021206,
+      0.798351144942531
+    ],
+    "converted": [
+      0.5317516362773697,
+      0.779962295900973,
+      0.5624309804799462,
+      0.2942175563950168,
+      0.4059445874987003,
+      0.67299188279119,
+      0.32327233303859193,
+      0.6181797863649484,
+      0.6637746842748744,
+      0.4246842917101362,
+      0.5857158861932457,
+      0.7983867574781435
+    ],
+    "conversion_ap_delta": 0.00015029034703417654,
+    "cuda_initialized": false
+  },
+  "transfer_inventory": {
+    "host": "root@region-41.seetacloud.com",
+    "route": "Windows -> AutoDL direct SSH/SFTP",
+    "created_unix": 1796384053.1717546,
+    "files": [
+      {
+        "remote": "/root/autodl-tmp/r39-exports/c4-final100-H600/candidates.json.gz",
+        "local": "endpoint/candidates.json.gz",
+        "bytes": 4762100,
+        "mtime_ns": 1796383072075195430,
+        "sha256": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-exports/c4-final100-H600/report.json",
+        "local": "endpoint/report.json",
+        "bytes": 396195,
+        "mtime_ns": 1796383072179195046,
+        "sha256": "6d0599f16ddc1a95f0f59c646e426eab3a6748c3345255e71c83b959d55077e5"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-exports/c4-final100-H600/index.json",
+        "local": "endpoint/index.json",
+        "bytes": 57578,
+        "mtime_ns": 1796382954303629824,
+        "sha256": "c3e637092cfe7f4549fb732e3ed90ac98c233ab6f5bea17bd3a5a4940cc9b86c"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-exports/c4-final100-H600/native-score.json",
+        "local": "endpoint/native-score.json",
+        "bytes": 939,
+        "mtime_ns": 1796383083999151449,
+        "sha256": "b2b26b88290b56d490b6c98251d396decdaf043c44324d52202c0ae9de3e010f"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-exports/c4-final100-H600/annotations.json",
+        "local": "endpoint/annotations.json",
+        "bytes": 1062196,
+        "mtime_ns": 1796383072147195165,
+        "sha256": "b6df7027013642fd68cd90b7e42e4cd21c9c58810636f6e9a942b5c009c34fbb"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-runs/c4-rgb1024/complete.json",
+        "local": "train/complete.json",
+        "bytes": 4551,
+        "mtime_ns": 1796382930651717063,
+        "sha256": "61cb8affd0c725f0c92709ea7ee0a9ff426eacfdc4dd7f1e89f22f35c4d4e447"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-runs/c4-rgb1024/effective_config.yml",
+        "local": "train/effective_config.yml",
+        "bytes": 6563,
+        "mtime_ns": 1796350109760167316,
+        "sha256": "326e0cb7df6681793b999a47211ff915eb7a5a757f491bbc13a8f2e8040eb11d"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-runs/c4-rgb1024/epochs.jsonl",
+        "local": "train/epochs.jsonl",
+        "bytes": 305508,
+        "mtime_ns": 1796382926775731360,
+        "sha256": "2f8235847c88b71f8cdb46d93842fb8c0b43f2731c3d3fec9a93a2efbb3347a4"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-runs/c4-rgb1024/provenance.json",
+        "local": "train/provenance.json",
+        "bytes": 254310,
+        "mtime_ns": 1796349153111777872,
+        "sha256": "8022f7f2e08b32dc1881a0af5d07071f9f9269235057070c3e4370f3051f4451"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-runs/c4-rgb1024/epoch_lifecycle_source.py",
+        "local": "train/epoch_lifecycle_source.py",
+        "bytes": 4477,
+        "mtime_ns": 1796350111760159939,
+        "sha256": "7563c97ec0b738a1c0d3f9f9bf6f88462cad5e5e3b9363a342f17850ec2cb1d9"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-runs/c4-rgb1024/epoch100.pth",
+        "local": "train/epoch100.pth",
+        "bytes": 1003827690,
+        "mtime_ns": 1796382922335747736,
+        "sha256": "ce9127da2f044c1d6c0602391f1267d1abe604c5b0be99f141c9cb838175d12c"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-ops/logs/train-final.1.stdout.log",
+        "local": "server-logs/train-final.1.stdout.log",
+        "bytes": 2356232,
+        "mtime_ns": 1796382926775731360,
+        "sha256": "e38b27ca3643b9ff8434543ef6299ce44d81e04370caeca5d1f5afeecf8fdf10"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-ops/logs/train-final.1.stderr.log",
+        "local": "server-logs/train-final.1.stderr.log",
+        "bytes": 226,
+        "mtime_ns": 1796350088200246839,
+        "sha256": "8080d9af1a60fac63f3a5ec4e5feb6f99e6e47fc19946ae44ea183dcebf26b6c"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-ops/logs/train-final.1.exit_code.txt",
+        "local": "server-logs/train-final.1.exit_code.txt",
+        "bytes": 2,
+        "mtime_ns": 1796382931775712917,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-ops/logs/inspect-final.stdout.log",
+        "local": "server-logs/inspect-final.stdout.log",
+        "bytes": 3807,
+        "mtime_ns": 1796382938419688411,
+        "sha256": "03cdfcc6902d241fd33a8717d12ee949cd2c2750321d0328306e605c664f57fe"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-ops/logs/inspect-final.stderr.log",
+        "local": "server-logs/inspect-final.stderr.log",
+        "bytes": 0,
+        "mtime_ns": 1796382931775712917,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-ops/logs/inspect-final.exit_code.txt",
+        "local": "server-logs/inspect-final.exit_code.txt",
+        "bytes": 2,
+        "mtime_ns": 1796382938887686685,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-ops/logs/export-final.stdout.log",
+        "local": "server-logs/export-final.stdout.log",
+        "bytes": 0,
+        "mtime_ns": 1796382938891686670,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-ops/logs/export-final.stderr.log",
+        "local": "server-logs/export-final.stderr.log",
+        "bytes": 226,
+        "mtime_ns": 1796382941491677080,
+        "sha256": "8080d9af1a60fac63f3a5ec4e5feb6f99e6e47fc19946ae44ea183dcebf26b6c"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-ops/logs/export-final.exit_code.txt",
+        "local": "server-logs/export-final.exit_code.txt",
+        "bytes": 2,
+        "mtime_ns": 1796383073091191682,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-ops/logs/native-final.stdout.log",
+        "local": "server-logs/native-final.stdout.log",
+        "bytes": 815,
+        "mtime_ns": 1796383083999151449,
+        "sha256": "6cb69004b9d31ac315b13493b3613e85dababcd1feea977aa341db6c78926342"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-ops/logs/native-final.stderr.log",
+        "local": "server-logs/native-final.stderr.log",
+        "bytes": 0,
+        "mtime_ns": 1796383073095191668,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-ops/logs/native-final.exit_code.txt",
+        "local": "server-logs/native-final.exit_code.txt",
+        "bytes": 2,
+        "mtime_ns": 1796383084855148292,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-ops/logs/unified-final.stdout.log",
+        "local": "server-logs/unified-final.stdout.log",
+        "bytes": 0,
+        "mtime_ns": 1796383084859148277,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-ops/logs/unified-final.stderr.log",
+        "local": "server-logs/unified-final.stderr.log",
+        "bytes": 303,
+        "mtime_ns": 1796383084927148026,
+        "sha256": "a9d59457e4f80095001b0400037b4bcb1397ccf4c60389ab605a92411ab37fc5"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-ops/logs/unified-final.exit_code.txt",
+        "local": "server-logs/unified-final.exit_code.txt",
+        "bytes": 2,
+        "mtime_ns": 1796383084939147982,
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-ops/chain.status.log",
+        "local": "server-ops/chain.status.log",
+        "bytes": 327,
+        "mtime_ns": 1796383084943147967,
+        "sha256": "a21fb9365ccc8e0e9a71efdf89558ab3b7f3c320a5217d844e6a26c2a55227c4"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-ops/final_exit_code.txt",
+        "local": "server-ops/final_exit_code.txt",
+        "bytes": 2,
+        "mtime_ns": 1796383084939147982,
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-ops/frozen_source.txt",
+        "local": "server-ops/frozen_source.txt",
+        "bytes": 134,
+        "mtime_ns": 1796349128231869640,
+        "sha256": "bbb923bbb4ce63c664159bcf30f300282c12e8f9863940a48f5e6276975881f1"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-ops/job.env",
+        "local": "server-ops/job.env",
+        "bytes": 559,
+        "mtime_ns": 1796349128231869640,
+        "sha256": "e4d25341019111f56cfe79aa55666ff75e9a567ca05853f27ab79298ea9a2c43"
+      },
+      {
+        "remote": "/root/autodl-tmp/r39-ops/chainB.sh",
+        "local": "server-ops/chainB.sh",
+        "bytes": 2030,
+        "mtime_ns": 1796349695741694401,
+        "sha256": "b88005f9f151db2558d8fa57651c884d08fe14e3922892033d6b25ac45c7e743"
+      },
+      {
+        "remote": "/root/autodl-tmp/mmd-r39-c4/r39_c4.py",
+        "local": "source/r39_c4.py",
+        "bytes": 32288,
+        "mtime_ns": 1796342457332474908,
+        "sha256": "281c6e49ae7f0af9a3d6f35254f1cd6c6cc96c06e5ed972c9a341b9a2001ab7f"
+      },
+      {
+        "remote": "/root/autodl-tmp/mmd-r39-c4/r39_runtime.py",
+        "local": "source/r39_runtime.py",
+        "bytes": 5795,
+        "mtime_ns": 1796342457332474908,
+        "sha256": "6afbe76617e87039fc013fa95169b37f00be226e8f07a128f48dc5ef859339b7"
+      },
+      {
+        "remote": "/root/autodl-tmp/mmd-r39-c4/r39_assets.py",
+        "local": "source/r39_assets.py",
+        "bytes": 4408,
+        "mtime_ns": 1796342457332474908,
+        "sha256": "f1423e2d285e740d9f7ed8cdd2f61baac0bb64be008224fbabe05ed8937d6d46"
+      },
+      {
+        "remote": "/root/autodl-tmp/mmd-r39-c4/mmd_r39_c4.json",
+        "local": "source/mmd_r39_c4.json",
+        "bytes": 1805,
+        "mtime_ns": 1796342457316474967,
+        "sha256": "9d97ebed94b863bc6d2c23443a6366f6e8453e36b0cc244a3401137f6509f796"
+      },
+      {
+        "remote": "/root/autodl-tmp/mmd-r39-c4/r11_deim_runtime.py",
+        "local": "source/r11_deim_runtime.py",
+        "bytes": 5157,
+        "mtime_ns": 1796342457316474967,
+        "sha256": "5d9dcaa5f9e8d36fd166b774da08316caf907cbf71ce85dd35b4a0128bec0a9e"
+      }
+    ]
+  }
+}

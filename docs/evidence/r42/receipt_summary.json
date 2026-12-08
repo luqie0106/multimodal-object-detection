@@ -1,0 +1,206 @@
+{
+  "resource": "Windows CPU; no workload stopped or modified; teammate R39 not contacted",
+  "attempts": [
+    {
+      "task_info": {
+        "LastTaskResult": 0,
+        "LastRunTime": "2026-12-04T16:05:59+08:00"
+      },
+      "task": {
+        "TaskName": "MMD-R42-audit-01",
+        "State": 3
+      },
+      "exit_code": 0,
+      "attempt": "audit-01",
+      "error_lines": [],
+      "files": [
+        {
+          "bytes": 523,
+          "sha256": "d9584d80555b3af8eb2783ce8f05f7ce08ce2c9d11a5edbcf7e770275d8f68a5",
+          "path": "runs\\research\\mmd-r42\\audit-01\\launch.json"
+        },
+        {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "runs\\research\\mmd-r42\\audit-01\\logs\\stdout.log"
+        },
+        {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "runs\\research\\mmd-r42\\audit-01\\logs\\stderr.log"
+        },
+        {
+          "bytes": 3,
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+          "path": "runs\\research\\mmd-r42\\audit-01\\logs\\exit_code.txt"
+        },
+        {
+          "bytes": 319527,
+          "sha256": "fefa64ea953d682ddea0d71f71acdf29b59dfa70f723d11961e6096b570992dd",
+          "path": "runs\\research\\mmd-r42\\audit-01\\evidence\\report.json"
+        }
+      ],
+      "warning_counts": {}
+    },
+    {
+      "task_info": {
+        "LastTaskResult": 0,
+        "LastRunTime": "2026-12-04T16:12:41+08:00"
+      },
+      "task": {
+        "TaskName": "MMD-R42-summary-01",
+        "State": 3
+      },
+      "exit_code": 0,
+      "attempt": "summary-01",
+      "error_lines": [],
+      "files": [
+        {
+          "bytes": 385,
+          "sha256": "77397cb648b9d6c398b36305b2b136e2315d8cf9e48da5a0ab18cb80ff4e0b65",
+          "path": "runs\\research\\mmd-r42\\summary-01\\launch.json"
+        },
+        {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "runs\\research\\mmd-r42\\summary-01\\logs\\stdout.log"
+        },
+        {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "runs\\research\\mmd-r42\\summary-01\\logs\\stderr.log"
+        },
+        {
+          "bytes": 3,
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+          "path": "runs\\research\\mmd-r42\\summary-01\\logs\\exit_code.txt"
+        },
+        {
+          "bytes": 283074,
+          "sha256": "c2bf28c866faa47b95dfd67888511c4a732cb05df495f48b045ce83ea067a075",
+          "path": "runs\\research\\mmd-r42\\summary-01\\evidence\\audit_summary.json"
+        },
+        {
+          "bytes": 14898,
+          "sha256": "c1412e01f74f58096b9566fff52997ec24c84601ffa0e5550e85bae057ad8ae9",
+          "path": "runs\\research\\mmd-r42\\summary-01\\evidence\\derived.json"
+        },
+        {
+          "bytes": 272,
+          "sha256": "3994e24b6ce98d35269b6b59e0e9c38751a0f9418bf4394fee200de518eadea1",
+          "path": "runs\\research\\mmd-r42\\summary-01\\evidence\\manifest.json"
+        }
+      ],
+      "warning_counts": {}
+    },
+    {
+      "task_info": {
+        "LastTaskResult": 0,
+        "LastRunTime": "2026-12-04T16:12:41+08:00"
+      },
+      "task": {
+        "TaskName": "MMD-R42-budget-01",
+        "State": 3
+      },
+      "exit_code": 0,
+      "attempt": "budget-01",
+      "error_lines": [],
+      "files": [
+        {
+          "bytes": 381,
+          "sha256": "860bbda33323be93374f79e4b0cfa4c4c18b85467a457c283ee24a3e555729e7",
+          "path": "runs\\research\\mmd-r42\\budget-01\\launch.json"
+        },
+        {
+          "bytes": 220236,
+          "sha256": "b4e3cc429cf52bb3b2a474cd578f119ec7fc22630e2b5fbef80a48d16930df21",
+          "path": "runs\\research\\mmd-r42\\budget-01\\logs\\stdout.log"
+        },
+        {
+          "bytes": 4529059,
+          "sha256": "ef97c717db14de395ac67d46455bf4935eaf5c6858d0ac82b9bdc56a2485b1df",
+          "path": "runs\\research\\mmd-r42\\budget-01\\logs\\stderr.log"
+        },
+        {
+          "bytes": 3,
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+          "path": "runs\\research\\mmd-r42\\budget-01\\logs\\exit_code.txt"
+        },
+        {
+          "bytes": 270643,
+          "sha256": "fffc49b4469f4c80b725e9c5bd064ce32fe1cf36d2611d9eabed6049215e0fbc",
+          "path": "runs\\research\\mmd-r42\\budget-01\\evidence\\report.json"
+        }
+      ],
+      "warning_counts": {
+        "UserWarning: Zero area box skipped": 18532
+      }
+    }
+  ],
+  "preserved": [
+    {
+      "scope": "bytes only; no Test prediction parsing or scoring",
+      "bytes": 2506347,
+      "sha256": "e00128f61723947800c9dd1de35ed682b7a637f6976410014a3552bba9f36adb",
+      "path": "runs/ops/r38-round8-production/delivery-final/V26/results.zip"
+    },
+    {
+      "scope": "bytes only; no Test prediction parsing or scoring",
+      "bytes": 7056,
+      "sha256": "f97c1937166a7f2deca61a4cc5fac49ca5140af184a48a7106c471c02d2ef5e7",
+      "path": "mmd_r38_round8_production.json"
+    },
+    {
+      "scope": "bytes only; no Test prediction parsing or scoring",
+      "bytes": 185825,
+      "sha256": "50473e8505b4e83729655856110a8b84f46ccfe826550863ad09fe25a2bda2f1",
+      "path": "runs/ops/r38-round8-production/delivery-final/V26/project_version.zip"
+    }
+  ],
+  "python": [],
+  "sources": [
+    {
+      "path": "C:\\Users\\96451\\projects\\mmd\\research\\r42\\audit.py",
+      "sha256": "ece814d7586946658a26e52dc1b36966e3c22cb78489e311b963e5bfb03805e8"
+    },
+    {
+      "path": "C:\\Users\\96451\\projects\\mmd\\research\\r42\\budget_protocol.json",
+      "sha256": "085baa5ea7a2ddb03870cf2c5f6ecb5fcaff6c335d1d9476622930028e987452"
+    },
+    {
+      "path": "C:\\Users\\96451\\projects\\mmd\\research\\r42\\budget.py",
+      "sha256": "0ee4899f3eebd6c89016b0e5016f083cd268f8d2c70726001a7ca7df4dca389c"
+    },
+    {
+      "path": "C:\\Users\\96451\\projects\\mmd\\research\\r42\\launch_fixed.ps1",
+      "sha256": "79672c9ef1b7bbfb3d9d7aeabf23399b95639d9f2a03e98bf34d51b2129707b6"
+    },
+    {
+      "path": "C:\\Users\\96451\\projects\\mmd\\research\\r42\\launch.ps1",
+      "sha256": "07ca93b3ea6e07679a5a4385e90a4cbe1fd5681930a9b0d262ebcccced3eb00a"
+    },
+    {
+      "path": "C:\\Users\\96451\\projects\\mmd\\research\\r42\\protocol.json",
+      "sha256": "2a793a2bbf0c7bb16887d10118d5dafbaad40e9aaf4ac5047034d4e190d3a1ee"
+    },
+    {
+      "path": "C:\\Users\\96451\\projects\\mmd\\research\\r42\\receipt.ps1",
+      "sha256": "064945f7876930723086a4a7bb1b12d81943b127e65f676e13661d3e13416f89"
+    },
+    {
+      "path": "C:\\Users\\96451\\projects\\mmd\\research\\r42\\summarize.py",
+      "sha256": "64c2d11d82f96b88bec0b997317ea640c984a0e37116108f0ec9a8a99e3bd484"
+    },
+    {
+      "path": "C:\\Users\\96451\\projects\\mmd\\research\\r42\\wait.ps1",
+      "sha256": "f36683645952404878eedc368aa6c07826f3ffee4557a55aba94dd2ba7a51ad8"
+    }
+  ],
+  "exit_code": 0,
+  "utc": "2026-12-04T08:20:03.7475251Z",
+  "complete_receipt": {
+    "path": "runs\\research\\mmd-r42\\receipt-01\\receipt.json",
+    "sha256": "202cb685cd07a4919eb4719639674ff89db55e5a2643c095be32500217fec7e8",
+    "bytes": 407561
+  }
+}

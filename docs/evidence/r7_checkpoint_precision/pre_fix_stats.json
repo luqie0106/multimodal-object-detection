@@ -1,0 +1,68 @@
+[
+ {
+  "path": "runs/rgbdt/mmd-r7-r1-full-20261125-190724-smoke/weights/last.pt",
+  "bytes": 57104675,
+  "epoch": 1,
+  "updates": 584,
+  "ema_dtype": "torch.float16",
+  "ema_nonfinite_tensors": {},
+  "ema_running_var_max": 9.84375,
+  "ema_running_var_argmax": "model.1.bn.running_var",
+  "optimizer_dtype": [
+   "torch.float16"
+  ],
+  "optimizer_params": 9432420,
+  "exp_avg_sq_zero_fraction": 0.00655939833043906,
+  "exp_avg_sq_zero_with_nonzero_exp_avg_fraction": 0.006490805116820497
+ },
+ {
+  "path": "runs/rgbdt/mmd-r7-rtdetr-20261125-205247-smoke/weights/last.pt",
+  "bytes": 198057194,
+  "epoch": 1,
+  "updates": 543,
+  "ema_dtype": "torch.float16",
+  "ema_nonfinite_tensors": {},
+  "ema_running_var_max": 2692.0,
+  "ema_running_var_argmax": "model.22.bn.running_var",
+  "optimizer_dtype": [
+   "torch.float16"
+  ],
+  "optimizer_params": 32830736,
+  "exp_avg_sq_zero_fraction": 0.44893209217118984,
+  "exp_avg_sq_zero_with_nonzero_exp_avg_fraction": 0.4150925522961167
+ },
+ {
+  "path": "runs/rgbdt/mmd-r7-rtdetr-20261125-210717-smoke/weights/last.pt",
+  "bytes": 198057066,
+  "epoch": 1,
+  "updates": 543,
+  "ema_dtype": "torch.float16",
+  "ema_nonfinite_tensors": {
+   "model.9.sc.bn.running_var": 1
+  },
+  "ema_running_var_max": 2938.0,
+  "ema_running_var_argmax": "model.22.bn.running_var",
+  "optimizer_dtype": [
+   "torch.float16"
+  ],
+  "optimizer_params": 32830736,
+  "exp_avg_sq_zero_fraction": 0.4467272070903314,
+  "exp_avg_sq_zero_with_nonzero_exp_avg_fraction": 0.4172527536391508
+ },
+ {
+  "path": "runs/rgbdt/mmd-r7-rtdetr-20261125-193658-smoke/weights/last.pt",
+  "bytes": 198056682,
+  "epoch": 1,
+  "updates": 692,
+  "ema_dtype": "torch.float16",
+  "ema_nonfinite_tensors": {},
+  "ema_running_var_max": 1494.0,
+  "ema_running_var_argmax": "model.22.bn.running_var",
+  "optimizer_dtype": [
+   "torch.float16"
+  ],
+  "optimizer_params": 32830736,
+  "exp_avg_sq_zero_fraction": 0.42616875844635344,
+  "exp_avg_sq_zero_with_nonzero_exp_avg_fraction": 0.40618263934137816
+ }
+]

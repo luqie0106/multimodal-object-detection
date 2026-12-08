@@ -1,0 +1,19 @@
+{
+  "schema": "r27-astra-v1",
+  "output": "runs/research/mmd-r27-astra",
+  "public": "runs/val/mmd-r26",
+  "seed": 27,
+  "threads": 2,
+  "workers": 0,
+  "folds": 5,
+  "bootstrap": 300,
+  "architecture_A": "Identity-relative risk-penalized discrete policy: one highest weighted-score member per Y/R/D/F/W family; predict gain minus 2*harm in mean ten-threshold IoU utility; identity utility=0; select only predicted positive net utility",
+  "architecture_B": "Fixed-top100 detector-set quality ranking: regress mean ten-threshold Identity greedy TP indicators; score=sqrt(original_score*predicted_TP_utility); original coordinates and pool",
+  "modes": ["G", "N", "S"],
+  "model": {"max_iter": 120, "max_leaf_nodes": 15, "learning_rate": 0.05, "min_samples_leaf": 80, "l2_regularization": 10.0, "early_stopping": false},
+  "native": "four-edge log relative std, entropy, concentration, max probability, skewness, kurtosis, signed mode-mean and median-mean; joint shape signature exchanged at unique image-query identity",
+  "shuffle": "within each outer train/test partition separately; same predicted query class and native-box size band, cross scene; nearest same-class cross-scene donor only when a strict bucket derangement is impossible; preserve all occurrences of a query",
+  "selection": "pre-frozen constants; no outer-fold model selection, no inner early stopping, no hyperparameter sweep",
+  "ablation": "B score-only monotonic calibration uses same regressor and only original score; A changes coordinates only; B changes scores only; no combined A+B",
+  "stop": "complete fixed matrix and paired evidence then close; no GPU; research OOF only"
+}

@@ -1,0 +1,153 @@
+{
+  "schema": "mmd-r9b-submission-v1",
+  "version": "mmd-r9b-f2-rt1400-nms070-default-v1",
+  "baseline": "F2-replace",
+  "f2_registration_sha256": "d378532b368700d96f3a7ec7e551ee1dbd1b211401cdd53042b8ce6abbd75bc0",
+  "members": [
+    {
+      "channel": "a1024",
+      "model": "a",
+      "imgsz": 1024,
+      "flip": false,
+      "grid": 0,
+      "wbf_weight": 0.5,
+      "source": "a",
+      "weight": 0.5
+    },
+    {
+      "channel": "b2long_1024",
+      "model": "b2long",
+      "imgsz": 1024,
+      "flip": false,
+      "grid": 0,
+      "wbf_weight": 1,
+      "source": "b2long",
+      "weight": 1
+    },
+    {
+      "channel": "a1152",
+      "model": "a",
+      "imgsz": 1152,
+      "flip": false,
+      "grid": 0,
+      "wbf_weight": 0.5,
+      "source": "a",
+      "weight": 0.5
+    },
+    {
+      "channel": "b1152",
+      "model": "b",
+      "imgsz": 1152,
+      "flip": false,
+      "grid": 0,
+      "wbf_weight": 1,
+      "source": "b",
+      "weight": 1
+    },
+    {
+      "channel": "b1024_flip",
+      "model": "b",
+      "imgsz": 1024,
+      "flip": true,
+      "grid": 0,
+      "wbf_weight": 1,
+      "source": "b",
+      "weight": 1
+    },
+    {
+      "channel": "a1024_flip",
+      "model": "a",
+      "imgsz": 1024,
+      "flip": true,
+      "grid": 0,
+      "wbf_weight": 0.5,
+      "source": "a",
+      "weight": 0.5
+    },
+    {
+      "channel": "r0_1024",
+      "model": "r0",
+      "imgsz": 1024,
+      "flip": false,
+      "grid": 0,
+      "wbf_weight": 1,
+      "source": "r0",
+      "weight": 1
+    },
+    {
+      "channel": "r1_1280",
+      "model": "r1",
+      "imgsz": 1280,
+      "flip": false,
+      "grid": 0,
+      "wbf_weight": 2,
+      "source": "r1_full",
+      "weight": 2,
+      "cache_id": "r1full_1280"
+    },
+    {
+      "channel": "r1_1280_flip",
+      "model": "r1",
+      "imgsz": 1280,
+      "flip": true,
+      "grid": 0,
+      "wbf_weight": 1,
+      "source": "r1_full",
+      "weight": 1,
+      "cache_id": "r1full_1280_flip"
+    },
+    {
+      "channel": "r1_1536",
+      "model": "r1",
+      "imgsz": 1536,
+      "flip": false,
+      "grid": 0,
+      "wbf_weight": 1,
+      "source": "r1_full",
+      "weight": 1,
+      "cache_id": "r1full_1536"
+    },
+    {
+      "channel": "r1_tiles_2x2",
+      "model": "r1",
+      "imgsz": 704,
+      "flip": false,
+      "grid": 2,
+      "wbf_weight": 0.5,
+      "source": "r1_full",
+      "weight": 0.5,
+      "cache_id": "r1full_tiles_2x2"
+    },
+    {
+      "channel": "b2long_1280",
+      "model": "b2long",
+      "imgsz": 1280,
+      "flip": false,
+      "grid": 0,
+      "wbf_weight": 1,
+      "source": "b2long",
+      "weight": 1
+    }
+  ],
+  "rt_checkpoint_sha256": "ecd11482b80825d7e14c2d2ea321190b61b8dc925961bbd657560bd48bbbe202",
+  "rt_nms_iou": 0.7,
+  "rt_pre_fusion_top_k": null,
+  "rt_weight": 1,
+  "calibration": null,
+  "wbf": {
+    "iou": 0.75,
+    "conf_type": "avg",
+    "allows_overflow": false,
+    "top": 100
+  },
+  "evaluation_scope": "F1+RT-1400 H600 exploratory; deployment changes four R1 views to submitted R1-full. No F2 H600 or Test1000 selection.",
+  "decision": "GO_PREPARATION_NOT_LAUNCH",
+  "selection_rule": "Frozen before any Test1000 collection; never tune from leaderboard responses.",
+  "role": "conservative_default",
+  "h600_evidence": {
+    "source": "runs/val/mmd-r9b/joint-v1/comparison.json",
+    "case": "flat-w1",
+    "point_map50_95": 0.5128557212994302,
+    "selection_bias": "Historical H600 reuse; enhanced weight selected after exploratory comparison. Not independent test confirmation."
+  }
+}

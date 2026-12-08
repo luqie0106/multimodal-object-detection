@@ -1,0 +1,23 @@
+{
+  "protocol": "mmd-r16-astra-architecture-v1",
+  "status": "pre-registered mechanism experiments; not a production recipe",
+  "data": "Train1400/H600 public raw caches; no Test1000",
+  "source_weights": "V09: twelve YOLO sum3.5, RT2, DEIM2, RF-M Final4",
+  "cases": {
+    "CL75": {"association": "complete", "threshold": 0.75, "pre_nms": true, "post_nms": 0.7},
+    "CL75_raw": {"association": "complete", "threshold": 0.75, "pre_nms": false, "post_nms": 0.7},
+    "CL50": {"association": "complete", "threshold": 0.5, "pre_nms": true, "post_nms": 0.7},
+    "CL75_no_post": {"association": "complete", "threshold": 0.75, "pre_nms": true, "post_nms": null},
+    "HUNG50": {"association": "hungarian", "threshold": 0.5, "pre_nms": true, "post_nms": 0.7},
+    "HUNG50_raw": {"association": "hungarian", "threshold": 0.5, "pre_nms": false, "post_nms": 0.7}
+  },
+  "geometry": "confidence times source weight xyxy mean; no GT input",
+  "score": "sum(weight*confidence)/sum(all source weights), one vote per source",
+  "hungarian_source_order": "descending frozen source weight; original source index breaks ties",
+  "hungarian_cost": "maximum sum of gated IoU to current object means; dummy unmatched cost zero",
+  "class_association": "same class; full class probability vectors unavailable",
+  "selection": "No threshold fitting. All cases reported; any positive result gets scene-paired analysis, not automatic deployment.",
+  "stop": "Stop these architectures if no credible overall mAP gain. No extra threshold/weight search.",
+  "bootstrap": {"repeats": 300, "seed": 20261124},
+  "resource": {"processes": 1, "numerical_threads": 1, "priority": "BelowNormal", "CUDA_VISIBLE_DEVICES": "-1"}
+}

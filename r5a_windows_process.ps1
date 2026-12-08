@@ -230,7 +230,8 @@ function Get-R5AResourceHealth {
     param([switch]$CudaProbe, [string]$PythonPath, [int]$ProbeTimeoutSeconds = 30,
           [pscustomobject]$Baseline, [double]$MaxGpuDeltaMiB = 1024,
           [string]$WorkingDirectory = (Get-Location).Path, [string]$LogDirectory,
-          [int]$GpuQueryTimeoutSeconds = 10)
+          [int]$GpuQueryTimeoutSeconds = 10,
+          [scriptblock]$CommitMemoryQuery)
     $result = [ordered]@{
         sampled_utc = [DateTime]::UtcNow.ToString('o')
         gpu_query_ok = $false
@@ -261,12 +262,42 @@ function Get-R5AResourceHealth {
             $result.gpu_error = 'nvidia-smi returned an unrecognized memory query.'
         }
     } catch { $result.gpu_error = $_.Exception.Message }
-    try {
-        $memory = Get-CimInstance -ClassName Win32_PerfFormattedData_PerfOS_Memory -OperationTimeoutSec 5 -ErrorAction Stop
-        $result.commit_used_mib = [Math]::Round($memory.CommittedBytes / 1MB, 1)
-        $result.commit_limit_mib = [Math]::Round($memory.CommitLimit / 1MB, 1)
-        if ($memory.CommitLimit -gt 0) { $result.commit_percent = [Math]::Round(100 * $memory.CommittedBytes / $memory.CommitLimit, 1) }
-    } catch { $result.commit_error = $_.Exception.Message }
+    $commitQuery = if ($CommitMemoryQuery) { $CommitMemoryQuery } else {
+        { Get-CimInstance -ClassName Win32_PerfFormattedData_PerfOS_Memory -OperationTimeoutSec 5 -ErrorAction Stop }
+    }
+    $attemptLimit = 3
+    for ($attempt = 1; $attempt -le $attemptLimit; $attempt++) {
+        try {
+            $memoryRows = @(& $commitQuery)
+            if ($memoryRows.Count -ne 1) { throw "Commit memory query returned $($memoryRows.Count) rows; exactly one is required." }
+            $memory = $memoryRows[0]
+            if ($null -eq $memory -or $null -eq $memory.CommittedBytes -or $null -eq $memory.CommitLimit) {
+                throw 'Commit memory query returned no committed-byte or commit-limit value.'
+            }
+            if ([double]$memory.CommittedBytes -lt 0 -or [double]$memory.CommitLimit -le 0) {
+                throw "Commit memory query returned invalid values: CommittedBytes=$($memory.CommittedBytes); CommitLimit=$($memory.CommitLimit)."
+            }
+            $result.commit_used_mib = [Math]::Round($memory.CommittedBytes / 1MB, 1)
+            $result.commit_limit_mib = [Math]::Round($memory.CommitLimit / 1MB, 1)
+            $result.commit_percent = [Math]::Round(100 * $memory.CommittedBytes / $memory.CommitLimit, 1)
+            $result.commit_query_attempts = $attempt
+            break
+        } catch {
+            $exception = $_.Exception
+            $detail = "attempt $attempt/${attemptLimit}: $($exception.GetType().FullName): $($exception.Message)"
+            $detail += "; error=$($_.FullyQualifiedErrorId)"
+            if ($null -ne $exception.HResult) { $detail += ('; hresult=0x{0:X8}' -f $exception.HResult) }
+            foreach ($statusName in @('StatusCode', 'NativeErrorCode', 'ErrorCode')) {
+                $statusProperty = $exception.PSObject.Properties[$statusName]
+                if ($statusProperty -and $null -ne $statusProperty.Value) { $detail += "; $statusName=$($statusProperty.Value)" }
+            }
+            if ($exception.InnerException) { $detail += "; inner=$($exception.InnerException.GetType().FullName): $($exception.InnerException.Message)" }
+            $result.commit_error = if ($result.commit_error) { "$($result.commit_error) | $detail" } else { $detail }
+            $result.commit_query_attempts = $attempt
+            Write-Warning "Commit memory CIM query failed: $detail"
+            if ($attempt -lt $attemptLimit) { Start-Sleep -Milliseconds 250 }
+        }
+    }
     $gpuNearIdle = !$Baseline -or ($result.gpu_used_mib -le $Baseline.gpu_used_mib + $MaxGpuDeltaMiB)
     $commitRecovered = $null -ne $result.commit_percent -and $result.commit_percent -lt 90 -and
         (!$Baseline -or $result.commit_percent -le $Baseline.commit_percent + 15)
@@ -301,7 +332,7 @@ function Get-R5AResourceHealth {
     $result.Ok = [bool]($result.gpu_query_ok -and $gpuNearIdle -and $commitRecovered -and
         (!$CudaProbe -or $result.cuda_probe_ok -eq $true))
     $result.Reason = if (!$result.gpu_query_ok) { 'GPU query failed' }
-        elseif ($null -eq $result.commit_percent) { 'Commit memory query failed' }
+        elseif ($null -eq $result.commit_percent) { if ($result.commit_error) { "Commit memory query failed: $($result.commit_error)" } else { 'Commit memory query failed without a provider error.' } }
         elseif ($result.commit_percent -ge 90) { 'Windows Commit usage is at or above 90%' }
         elseif ($Baseline -and $null -ne $Baseline.gpu_used_mib -and $null -ne $result.gpu_used_mib -and $result.gpu_used_mib -gt ($Baseline.gpu_used_mib + $MaxGpuDeltaMiB)) { 'GPU memory has not returned near the idle baseline' }
         elseif (!$commitRecovered) { 'Windows Commit has not returned near the starting baseline' }

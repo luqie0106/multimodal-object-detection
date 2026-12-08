@@ -1,0 +1,84 @@
+{
+  "schema": "mmd-box-analysis-input-v1",
+  "study": "runs/research/mmd-round8/fixed-03/evidence",
+  "parents": [
+    "Best",
+    "Final"
+  ],
+  "banks": [
+    {
+      "name": "Best",
+      "path": "cache\\route2-round8\\route2-deimv2l-rgbir-1280-best.json.gz",
+      "sha256": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3",
+      "h600_training_overlap": false,
+      "identity": "Round8/7 admitted sidecar; Train1400, historical checkpoint selection disclosed"
+    },
+    {
+      "name": "Best_zero",
+      "path": "cache\\route2-round8\\route2-deimv2l-rgbir-1280-best-zero.json.gz",
+      "sha256": "4df4bd32ee72d1ec61474629c610c11ec5f7ee9f5be17465c04a4089b4b6471f",
+      "h600_training_overlap": false,
+      "identity": "Round8/7 admitted sidecar; Train1400, historical checkpoint selection disclosed"
+    },
+    {
+      "name": "Best_prev",
+      "path": "cache\\route2-round8\\route2-deimv2l-rgbir-1280-best-prev.json.gz",
+      "sha256": "63b0e5916c6f4ff0d974b273354779a50108d802046cdb6bb3ba516366fccff0",
+      "h600_training_overlap": false,
+      "identity": "Round8/7 admitted sidecar; Train1400, historical checkpoint selection disclosed"
+    },
+    {
+      "name": "Final",
+      "path": "cache\\route2-round8\\route2-deimv2l-rgbir-1280-final.json.gz",
+      "sha256": "43bfcc617559bb3b35526e3a27f185192cc38503cede74d0c0e3af5b5fef8c98",
+      "h600_training_overlap": false,
+      "identity": "Round8/7 admitted sidecar; Train1400, historical checkpoint selection disclosed"
+    },
+    {
+      "name": "Final_zero",
+      "path": "cache\\route2-round8\\route2-deimv2l-rgbir-1280-final-zero.json.gz",
+      "sha256": "c4c8aa2df03e48153c66d580755d9c26e9afa98f67fc119a700a566169a26877",
+      "h600_training_overlap": false,
+      "identity": "Round8/7 admitted sidecar; Train1400, historical checkpoint selection disclosed"
+    },
+    {
+      "name": "Final_prev",
+      "path": "cache\\route2-round8\\route2-deimv2l-rgbir-1280-final-prev.json.gz",
+      "sha256": "744ed87e3ccff19bb8c9273e23161ce084eb8ff578e0992be302fffc31249082",
+      "h600_training_overlap": false,
+      "identity": "Round8/7 admitted sidecar; Train1400, historical checkpoint selection disclosed"
+    },
+    {
+      "name": "R7Best",
+      "path": "cache\\route2-round8\\route2-deimv2l-rgbir-1024-best.json.gz",
+      "sha256": "96e5010ab9cea3aa340ab0293813e7ae09fc36d08ae22b0c245ebf2499dd2891",
+      "h600_training_overlap": false,
+      "identity": "Round8/7 admitted sidecar; Train1400, historical checkpoint selection disclosed"
+    },
+    {
+      "name": "R7",
+      "path": "cache\\route2-round8\\route2-deimv2l-rgbir-1024-final.json.gz",
+      "sha256": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d",
+      "h600_training_overlap": false,
+      "identity": "Round8/7 admitted sidecar; Train1400, historical checkpoint selection disclosed"
+    },
+    {
+      "name": "X",
+      "path": "runs/ops/r28-jobs/mmd-r28-x-1024-cpu3/managed/final/candidates.json.gz",
+      "sha256": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3",
+      "h600_training_overlap": false
+    },
+    {
+      "name": "Full",
+      "path": "runs/ops/r34-x-full/endpoint/candidates.json.gz",
+      "sha256": "ab7bb58659b2bda9abd687ee0b318a08b8c17c3812db7bc8456aebbe5256037b",
+      "h600_training_overlap": true
+    }
+  ],
+  "result_names": {
+    "Best-V16-add4": "best-V16-add4",
+    "Best-V20-add4": "best-V20-add4",
+    "Final-V16-add4": "final-V16-add4",
+    "Final-V20-add4": "final-V20-add4"
+  }
+}

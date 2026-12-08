@@ -1,0 +1,24 @@
+{
+  "research_id": "R31-Codex",
+  "date": "2026-12-02",
+  "scope": "Mac CPU, H600; no Test1000 or detector inference",
+  "production": "V12; unavailable full H600 local-member bank, V10 exact fallback",
+  "fixed_methods": [
+    "normal multimodal WBF addition, best/final .5/.5, R6/final .5/.5",
+    "baseline-bank coordinate-preserving score support",
+    "counterfactual positive real-minus-zero support",
+    "coordinate-only nearest-bank control"
+  ],
+  "oof_library": [
+    "V10",
+    "Add-Best",
+    "Add-Final",
+    "Add-Both",
+    "Add-Cross",
+    "Anchor-R7final"
+  ],
+  "oof_protocol": "GroupKFold 5 by scene, per-class train AP argmax; merge full bank category rows and reapply common top100; no further search",
+  "statistics": "paired 364-scene bootstrap 300 seed20261124, conditional on fixed predictions; full H600 historical selection not corrected",
+  "stop": "finish finite fixed comparisons, one scene-OOF selector and coverage/stability. Retain reproducible +0.1pp candidates for captain; no hard .3pp gate, no extra sweeps",
+  "code_sha256": "86ea03c251dfc0249b9292335667194704259b95e61b2ca0aa5c06e0f4cb73d9"
+}

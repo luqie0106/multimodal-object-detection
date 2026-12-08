@@ -16,13 +16,14 @@ function Invoke-Scenario {
         [scriptblock] $Inspect = { param($id,$attempt) @{ Valid = $false; CompletedEpochs = 0; Path = ''; Reason = 'no checkpoint' } },
         [scriptblock] $ShouldStop = { $false },
         [scriptblock] $Clock = { 1000L },
-        [scriptblock] $Publish = { param($snapshot) }
+        [scriptblock] $Publish = { param($snapshot) },
+        [int] $ExpectedEpochs = 60
     )
     $estimates = @{}
     foreach ($id in $Ids) { $estimates[$id] = $Hours }
     Invoke-R5AQueue -Experiments $Ids -Estimates $estimates `
         -Run $Run -Health $Health -Inspect $Inspect `
-        -ShouldStop $ShouldStop -Clock $Clock -Publish $Publish
+        -ShouldStop $ShouldStop -Clock $Clock -Publish $Publish -ExpectedEpochs $ExpectedEpochs
 }
 
 # Classification depends on actual exit status and captured evidence. Unknown
@@ -82,6 +83,20 @@ $r = Invoke-Scenario -Run {
 Assert ($r.Code -eq 0 -and $r.Experiments.A1.State -eq 'SUCCESS') 'valid checkpoint recovery success'
 Assert ($script:calls.Count -eq 2 -and $script:calls[1][1] -eq 1 -and $script:calls[1][2] -eq 'last.pt') 'recovery uses checkpoint exactly once'
 Assert ($r.Experiments.A1.RecoveryCount -eq 1) 'recovery count should be one'
+
+# R7-style longer schedules keep the same recovery rule, with a parameterized
+# completion bound rather than the historical 60-epoch default.
+$r = Invoke-Scenario -ExpectedEpochs 150 -Run {
+    param($id,$attempt,$checkpoint) @{ Code=0; EvidenceText='training complete'; Complete=$false; CleanupOk=$true }
+}
+Assert ($r.Code -eq 1 -and $r.Experiments.A1.Attempts[0].Evidence -like '*150-epoch*') 'completion evidence uses configured schedule length'
+$r = Invoke-Scenario -ExpectedEpochs 150 -Run {
+    param($id,$attempt,$checkpoint)
+    if ($attempt -eq 0) { return @{ Code=76; EvidenceText='CUDA out of memory'; Complete=$false; CleanupOk=$true } }
+    if ($checkpoint -ne 'last.pt') { throw 'expected the saved checkpoint' }
+    @{ Code=0; EvidenceText='training complete'; Complete=$true; CleanupOk=$true }
+} -Inspect { param($id,$attempt) @{ Valid=$true; CompletedEpochs=61; Path='last.pt'; Reason='checkpoint valid' } }
+Assert ($r.Code -eq 0 -and $r.Experiments.A1.RecoveryCount -eq 1) '150-epoch schedule resumes a valid epoch 61 checkpoint'
 
 # Invalid checkpoint means fail-and-skip; no implicit fresh restart.
 $script:calls = [System.Collections.Generic.List[object]]::new()

@@ -1,0 +1,97 @@
+{
+  "utc": "2026-12-04T02:19:21.6266119Z",
+  "main_exit_code": "0",
+  "statistics_exit_code": "0",
+  "versions": {
+    "numpy": "1.26.4",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.6.0",
+    "ensemble-boxes": "1.0.11",
+    "psutil": "7.2.2",
+    "threadpoolctl": "3.6.0"
+  },
+  "sources": [
+    {
+      "path": "C:\\Users\\96451\\projects\\mmd\\research\\round8\\launch.ps1",
+      "sha256": "8ef3e5a186b127cd848198e9faf30a36415be6376b68f11290fb4719691bd71a",
+      "bytes": 2127
+    },
+    {
+      "path": "C:\\Users\\96451\\projects\\mmd\\research\\round8\\paired_stats.py",
+      "sha256": "9757307bdf549c315bed8e235ce40cf91e8f5f25b67a47b5c5d8ad64bbfb5a7b",
+      "bytes": 3539
+    },
+    {
+      "path": "C:\\Users\\96451\\projects\\mmd\\research\\round8\\protocol.json",
+      "sha256": "c95b44d74c38a026956eccd630a54c32f11b78927643fa8bdc5aa9df56225b27",
+      "bytes": 1256
+    },
+    {
+      "path": "C:\\Users\\96451\\projects\\mmd\\research\\round8\\receipt.ps1",
+      "sha256": "823fe862778d1b4be0e749755123c19e480f54b31c1771e2451e6269f4a2c29d",
+      "bytes": 1516
+    },
+    {
+      "path": "C:\\Users\\96451\\projects\\mmd\\research\\round8\\run.py",
+      "sha256": "7fed73983517cf20df85fb08d526bc3c67d46240eac15bedfbd9c88da5c4c576",
+      "bytes": 9865
+    },
+    {
+      "path": "C:\\Users\\96451\\projects\\mmd\\research\\round8\\statistics.ps1",
+      "sha256": "76ad8294582248f0ff0b453ad16410ad119d1fee04d3f79f42dd785794d6fa3f",
+      "bytes": 2148
+    }
+  ],
+  "python_processes": [
+    {
+      "ProcessId": 23196,
+      "ParentProcessId": 22432,
+      "CommandLine": "\"C:\\Users\\96451\\projects\\mmd\\.r11-envs\\deim\\Scripts\\python.exe\" \"-B\" \"-u\" \"-c\" \"import os, sys, time, json, base64, runpy\ngate, payload, workdir = sys.argv[1:4]\nwhile not (os.path.exists(gate) and open(gate, encoding=\\\"ascii\\\").read().strip() == \\\"run\\\"):\n    time.sleep(0.1)\nargs = json.loads(base64.b64decode(payload))\nos.chdir(workdir)\nsys.argv = args\nrunpy.run_path(args[0], run_name=\\\"__main__\\\")\" \"C:\\Users\\96451\\AppData\\Local\\Temp\\r5a-release-4b4dfe741b884aa1945ef196d52e26f5.gate\" \"WyJyMzhfdHJhaW4ucHkiLCJmaXQiLCItLWF0dGVtcHQiLCJhdHRlbXB0LTIwMjYxMjAzVDEzMDQwNDU1MlotMzMyYzE1ZDUiLCItLXJlc3VtZSJd\" \"C:\\Users\\96451\\projects\\mmd\""
+    },
+    {
+      "ProcessId": 21536,
+      "ParentProcessId": 23196,
+      "CommandLine": "\"C:\\Users\\96451\\.conda\\envs\\fusion\\python.exe\" \"-B\" \"-u\" \"-c\" \"import os, sys, time, json, base64, runpy\ngate, payload, workdir = sys.argv[1:4]\nwhile not (os.path.exists(gate) and open(gate, encoding=\\\"ascii\\\").read().strip() == \\\"run\\\"):\n    time.sleep(0.1)\nargs = json.loads(base64.b64decode(payload))\nos.chdir(workdir)\nsys.argv = args\nrunpy.run_path(args[0], run_name=\\\"__main__\\\")\" \"C:\\Users\\96451\\AppData\\Local\\Temp\\r5a-release-4b4dfe741b884aa1945ef196d52e26f5.gate\" \"WyJyMzhfdHJhaW4ucHkiLCJmaXQiLCItLWF0dGVtcHQiLCJhdHRlbXB0LTIwMjYxMjAzVDEzMDQwNDU1MlotMzMyYzE1ZDUiLCItLXJlc3VtZSJd\" \"C:\\Users\\96451\\projects\\mmd\""
+    },
+    {
+      "ProcessId": 35548,
+      "ParentProcessId": 21536,
+      "CommandLine": "\"C:\\Users\\96451\\projects\\mmd\\.r11-envs\\deim\\Scripts\\python.exe\" \"-B\" \"-c\" \"from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=21536, pipe_handle=3984)\" \"--multiprocessing-fork\""
+    },
+    {
+      "ProcessId": 24360,
+      "ParentProcessId": 21536,
+      "CommandLine": "\"C:\\Users\\96451\\projects\\mmd\\.r11-envs\\deim\\Scripts\\python.exe\" \"-B\" \"-c\" \"from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=21536, pipe_handle=3264)\" \"--multiprocessing-fork\""
+    }
+  ],
+  "scheduled_tasks": [
+    {
+      "TaskName": "MMD-Round8-fixed-01",
+      "State": 3
+    },
+    {
+      "TaskName": "MMD-Round8-fixed-02",
+      "State": 3
+    },
+    {
+      "TaskName": "MMD-Round8-fixed-03",
+      "State": 3
+    },
+    {
+      "TaskName": "MMD-Round8-Stats-paired-01",
+      "State": 3
+    }
+  ],
+  "reports": [
+    {
+      "path": "C:\\Users\\96451\\projects\\mmd\\runs\\research\\mmd-round8\\fixed-03\\evidence\\report.json",
+      "sha256": "897c62127043b4b593738e2423ef784b1af784fb204d1083687f761d3f95318f",
+      "bytes": 263007
+    },
+    {
+      "path": "C:\\Users\\96451\\projects\\mmd\\runs\\research\\mmd-round8-stats\\paired-01\\evidence\\report.json",
+      "sha256": "03d9fd09b1ca0be3018402b4d1952bdddf8d27271248a1aeea50b205dbfd6e16",
+      "bytes": 246356
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "mmd-spatial-rect-guard-smoke-v1",
+  "host": "luqie-TX-linux",
+  "date_utc": "2026-12-07",
+  "command_scope": "stdlib-only function smoke; no torch import, no model, no CUDA",
+  "functions_called": [
+    "active_r45_train",
+    "r45_update_rows",
+    "mem_available_kib",
+    "rss_kib"
+  ],
+  "result": "pass",
+  "active_r45_processes": 5,
+  "r45_last_step": 5802,
+  "r45_last8_update_seconds": [
+    30.078665086999536,
+    30.072327018991928,
+    30.07291331900342,
+    30.23526718400535,
+    30.13216206699144,
+    30.088107092000428,
+    30.096457081992412,
+    30.108769718994154
+  ],
+  "r45_median_last8_seconds": 30.09228208699642,
+  "mem_available_kib": 9104072,
+  "self_rss_kib": 19264,
+  "cuda_initialized": false
+}

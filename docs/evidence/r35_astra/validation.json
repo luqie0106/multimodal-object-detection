@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-03",
+  "checks_passed": [
+    "run.py bytes SHA256 equals successful Windows execution source_sha256",
+    "focused.py bytes SHA256 equals successful Windows focused execution source_sha256",
+    "summary.json bytes SHA256 equals Windows execution output_hashes",
+    "local transfer receipts match all included file lengths and SHA256",
+    "all four exclusive GT partitions sum to 4028",
+    "all four final detection error classifications sum to 60000",
+    "successful Windows record confirms 600 complete WBF row replays and 600 OOF row replays",
+    "48 per-class AP threshold identities checked on Windows to 1e-12",
+    "both stages numerical libraries at most two threads; torch_imported=false; CUDA_VISIBLE_DEVICES=-1",
+    "both original workload exit-code files equal zero",
+    "primary stderr contains only historical WBF zero-area warnings; focused stderr empty",
+    "Python syntax and report local links valid"
+  ],
+  "independent_windows_file_hash_readback": {
+    "execution.json": "03141e3818e4f431c280e7d5fc78c86bf15bb28f50851d8659dddd0552b425b6",
+    "stdout.log": "d7d10772d7ebdd0698b9e0510d6d026a2f87e089df2cfe44eacea3ed8948d2d2",
+    "stderr.log": "04f39742e2959c2c2f431b12d370e2a6f7cade07c8f968f0c3084a17f04b30c0",
+    "focused-01/focused.json": "8f6c578701d0b46d709d5bd5a856116977d4e333bc9ddeea034ad31df34d77d4"
+  },
+  "scientific_compute": "Windows only; Mac checks are source/artifact integrity and reading saved results",
+  "initial_main": "8901215",
+  "main_at_delivery_check": "e730a20",
+  "concurrent_changes": "Four other-agent R37 commits arrived on shared main during this study; commit metadata observed, R37 findings not read or used. No reset, stash, overwrite or force push.",
+  "scope": "This agent owns only research/r35_astra, docs/MMD_R35_astra_research.md and docs/evidence/r35_astra. No new GPU jobs or Test1000 access."
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "mmd-r44-calibrated-native-v1",
+  "goal": "Test train-fold quality calibration before cross-source competition, then isolate local coordinate voting and family capacity. Original adaptation using existing CPU caches, not a claimed full paper reproduction.",
+  "context": "Same CB-V16-C4 / V28-minus-Full H600 diagnostic context, all detector parents Train1400. Historical image holdout, repeatedly selected H600 and shared scene limits remain. Not fresh validation or a prediction of leaderboard gain.",
+  "assets": "Reuse frozen original22 streams from architecture-01, valid score>.001 detections; historical source NMS unchanged, C3/Best NMS70 and C4 NMS90 to retain R43 strict localization alternatives. No Test reads, detector forwards, downloads or training detector models.",
+  "pool": "All valid native rows above .001, normalized/clipped to image bounds; source order retained. No topk preselection or GT-based filtering. Duplicate source views remain available for ranking; family capacity is applied only in the family-voting variant.",
+  "calibration": "For every source independently, isotonic regression score -> continuous maximum same-class GT IoU, background0, unit sample weights, y_min0 y_max1 out_of_bounds clip. Each of original5 scene folds receives parameters fitted only on other4 folds. Includes all background proposals above frozen input cutoff. 22x5 calibration fits, no learned class recipes or threshold search.",
+  "soft_threshold": 0.65,
+  "min_score": 0.001,
+  "max_output": 100,
+  "vote_sigma": 0.04,
+  "methods": {
+    "RawSoft": "Original native scores, class-aware linear Soft-NMS, no coordinate change. Different architecture control, not original WBF baseline.",
+    "CalibratedSoft": "OOF quality-calibrated native scores, identical Soft-NMS, no coordinate change. No multiplication by historical WBF weights after calibration.",
+    "CalibratedVote": "Same selected boxes and decayed scores; coordinate vote from all same-class calibrated original proposals IoU>.01, weight score*exp(-(1-IoU)^2/.04). No second suppression, selected score retained.",
+    "CalibratedFamilyVote": "Same coordinate voting kernel but total contribution of each of original8 families capped at its maximum individual kernel-weighted quality; selected scores retained. Original R44 adaptation for correlated views, not statistically independent evidence."
+  },
+  "evaluation": "Merged600 OOF original strict101-point AP, per-class, ten IoUs, .75/.90/.95 geometry transitions, size/scene/fold slices, top20 errors. Reuse existing baseline metrics without rescoring. Save complete native proposal identity,110 calibration models, OOF values, final banks, timing/resources and hashes.",
+  "selection": "No threshold, kernel or calibrator capacity sweep. Compare ranking/calibration separately from coordinate voting. Negative result does not prove that quality calibration or all set optimization is impossible. A hybrid is warranted only by concrete complementary evidence from original or calibrated stages.",
+  "resources": {"host":"Windows tianxuan","cuda":false,"workers":4,"numeric_threads":1,"priority":"BelowNormal"},
+  "production_boundary": "Mac V28-V33 receipt required. No modification or automatic production/submit of those frozen versions. Test1000 and online feedback excluded."
+}

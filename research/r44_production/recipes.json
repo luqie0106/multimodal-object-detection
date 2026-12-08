@@ -1,0 +1,27 @@
+{
+ "schema":"mmd-r44-experimental-production-v1",
+ "state":"frozen-before-Test1000-fusion",
+ "authorization":"User explicitly approved both positive R44 mechanisms, transfers to V28/V30/V32, necessary fold-local adaptation and V34+ production. Manual submission only.",
+ "online_status_user_reported":{"V28":59.7,"V29":59.8,"V30":59.9,"V31":59.7,"V32":59.9,"V33":59.7},
+ "preserved_champions":["V30","V32"],
+ "contexts":{
+  "V28":{"replace_x":false,"additions":{"C3":4,"Best":4,"C4":4},"c4_nms":0.7,"streams":23,"total_weight":36.5,"proxy_total_weight":32.5,"best_weight":4},
+  "V30":{"replace_x":false,"additions":{"Best":4,"C4":4},"c4_nms":0.7,"streams":22,"total_weight":32.5,"proxy_total_weight":28.5,"best_weight":4},
+  "V32":{"replace_x":false,"additions":{"Best":2,"Final":2,"C4":4},"c4_nms":0.7,"streams":23,"total_weight":32.5,"proxy_total_weight":28.5,"best_weight":2}
+ },
+ "versions":{
+  "V34":{"base_version":"V30","method":"TransferExpanded","basis":"Current online champion: old-X+Best+C4 without extra C3. Expanded native alternatives using existing full32-dimensional RealCredit; broad10/12 class positive R44 mechanism."},
+  "V35":{"base_version":"V30","method":"ExpandedContext","basis":"Same current champion and candidate pool,35-dimensional context head adapted within scene folds to its no-C3 noFull proxy, then all600 deployment fit."},
+  "V36":{"base_version":"V32","method":"TransferExpanded","basis":"Other current champion: Best2+Final2+C4. Preserve Final in WBF and both endpoints source budgets; native Best alternative score uses its actual2 budget."},
+  "V37":{"base_version":"V32","method":"ExpandedContext","basis":"Composition-matched35-dimensional head for Best2/Final2/C4 proxy; Final is not relabeled as Best or an unseen candidate-kind."},
+  "V38":{"base_version":"V28","method":"TransferExpanded","basis":"Direct production counterpart of original R44 mechanism, preserving C3+Best+C4 and Full. Distinguishes transfer failure on new compositions from the original input context."},
+  "V39":{"base_version":"V28","method":"ExpandedContext","basis":"Direct original-context learned mechanism. Reuse original35-dimensional training population/targets/OOF evidence, fit all600 deployment head without repeating original folds."}
+ },
+ "recommended_order":["V34","V35","V36","V37","V38","V39"],
+ "selection":"Two mechanisms have separate positive evidence. V30 and V32 are distinct current champion compositions; V28 is the direct original-research transfer context. Six candidates are retained for these input-contract and mechanism reasons, not a parameter grid. No candidates selected or removed from new Test contents, adaptation scores or future leaderboard feedback.",
+ "pool_contract":{"fused":"Frozen actual production composition WBF75/avg/no-overflow, score>.float32(.001),valid,pre200","native":"C4 NMS90 and Best NMS70 valid rows above original cutoff, class+exact-coordinate dedup by highest initial score","native_confidence":"native_score * actual_source_weight / sum(all WBF source weights); C4 weight4, Best4 forV28/V30 andBest2 forV32","kind":"0 WBF,1 C4,2 Best; Final and C3 contribute to WBF only; never alias Final asBest","selection":"sqrt(initial_score*clip(utility,.001,1)), class-NMS90,Top100,8-decimal TXT"},
+ "heads":{"TransferExpanded":"Existing frozen full32-dimensional RealCredit, no new fit","ExpandedContext":"Old32 context+R6/R7 capacity-limited credit plus3 kind indicators, exact original column order/dtypes. HGB original fixed80 iterations15leaves minleaf100 L2=1 lr.08 seed44 no earlystop; each of3 contexts gets all600 fit. V28 reuses original training arrays, V30/V32 use5 scene folds for diagnostic adaptation."},
+ "training_boundary":"No Test or Full-parent candidates read by adaptation. H600 original600/4028 and scenes; V30/V32 proxies remove R34 Full weight4 and retain logical family/source mapping. Training proxy totals32.5/28.5/28.5, production totals36.5/32.5/32.5. Source-score formula is identical with each context's actual total; Full and historical production-parent changes remain a disclosed transfer shift, not hidden as OOF generalization. No H600-positive production gate.",
+ "reuse":"All Test native caches and4000 W views already signed; no detector inference, dataset download, installs or changes to frozen old recipes.",
+ "test_parameter_selection":false,"automatic_submission":false
+}

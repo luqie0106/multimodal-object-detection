@@ -1,0 +1,17 @@
+{
+  "schema": "r29b-astra-final-conditional-stage-v1",
+  "reason": "Fixed multi-crop expert harmed V10, though new raw local geometry exists. Test whether crop-specific support and boundary evidence predicts a relative improvement beyond action geometry/score. Final bounded stage; no hyperparameter search.",
+  "modes": ["Global", "Local", "Shuffle"],
+  "model": {"max_iter": 120, "max_leaf_nodes": 15, "learning_rate": 0.05, "min_samples_leaf": 80, "l2_regularization": 10.0, "early_stopping": false},
+  "eligibility": "fixed matched local option available; global score>=.03; anchor effective side<96, identical for fitting and application",
+  "target": "smooth ten-IoU utility(local)-utility(anchor), same anchor-bound GT; positive part minus 1.5 times negative part",
+  "action": "select fresh local coordinates only if predicted risk-adjusted utility>.01; otherwise identity. Preserve all global scores/classes/top100. No rescue composition.",
+  "global_features": "original anchor11 plus local candidate score, association IoU and4 relative edge displacements (17 total)",
+  "local_features": "Global plus cross-crop support, five-family IoU/score support, crop score/margin/geometry dispersion, option competition (18 added)",
+  "shuffle": "permute added18 features within each outer train/test partition separately, same category and effective scale band, cross scene cyclic shift; sparse fallback same-class cross-scene nearest size; if a partition class has only one scene, zero added18 features for that row and count null-control rows. Count all non-permutation fallbacks. Never swap targets or common geometry; repair frozen before any learned scoring result.",
+  "folds": 5,
+  "risk_harm": 1.5,
+  "minimum_gain": 0.01,
+  "seed": 29,
+  "stop": "Complete three OOF modes and final paired evaluation, no threshold/leaf/round/weight scans or further architectures. Positive result remains exploratory, not independent production confirmation."
+}

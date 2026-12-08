@@ -1,0 +1,57 @@
+{
+  "schema": "mmd-r11-rt-views-h600-v1",
+  "scope": "historical H600 validation from RT1400 1400/600 split; held out from RT1400 training; exploratory only",
+  "rt_checkpoint_sha256": "ecd11482b80825d7e14c2d2ea321190b61b8dc925961bbd657560bd48bbbe202",
+  "frozen_base": "r7_f1_h600",
+  "view_sizes": {
+    "original": 1024,
+    "flip": 1024,
+    "highres": 1280
+  },
+  "prediction": {
+    "conf": 0.001,
+    "max_det": 300,
+    "batch": 1,
+    "half": false,
+    "rect": false,
+    "scale_fill": true,
+    "precision": "fp32"
+  },
+  "flip_unwarp": "x1,x2 -> W-x2,W-x1",
+  "rt_nms_iou": 0.7,
+  "fixed_rt_weight": 4,
+  "wbf_iou": 0.75,
+  "conf_type": "avg",
+  "final_top": 100,
+  "cases": {
+    "frozen_f1_rt1024_w4": {
+      "original1024": 4
+    },
+    "rt1024_2_flip1024_2": {
+      "original1024": 2,
+      "flip1024": 2
+    },
+    "rt1024_2_highres1280_2": {
+      "original1024": 2,
+      "highres1280": 2
+    },
+    "rt1024_flip_highres_each4_3": {
+      "original1024": 1.3333333333333333,
+      "flip1024": 1.3333333333333333,
+      "highres1280": 1.3333333333333333
+    },
+    "frozen_f1_rtflip_only_w4": {
+      "flip1024": 4
+    },
+    "frozen_f1_rthighres_only_w4": {
+      "highres1280": 4
+    }
+  },
+  "original_candidate_cache_policy": "Reopen and verify R7 raw1024 sidecar and candidate/archive hashes; never regenerate, rename, or rewrite it.",
+  "selection_note": "H600 overlaps Train2000 and is exploratory; these diagnostics do not establish generalization.",
+  "baseline_parity": {
+    "case": "frozen_f1_rt1024_w4",
+    "expected_AP50-95": 0.5298393701059879,
+    "tolerance": 1e-07
+  }
+}

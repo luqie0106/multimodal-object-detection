@@ -1,0 +1,102 @@
+{
+  "recipe_sha256": "1ff2d17fe83375dda9537e5ab0ff04571c7606a276e2c9e978fb26aaf0c21838",
+  "heads": {
+    "V28": {
+      "context": "V28",
+      "method": "ExpandedContext",
+      "path": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r44-production\\adaptation\\models\\V28-full.joblib",
+      "sha256": "2c8b561483863948d3516f501c282b31c949dc6af7e5b79c91aa1d54351d0dde",
+      "bytes": 212160,
+      "n_features": 35,
+      "params": {
+        "max_iter": 80,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1,
+        "learning_rate": 0.08,
+        "early_stopping": false,
+        "random_state": 44
+      },
+      "train_rows": 401647,
+      "input_sha256": "082447feabebc76ac03d2ce2fb71839dc9c558dceba51616a664dabae5f839e1",
+      "training_overlap": "no Full parent; historical H600 selection remains",
+      "total_weight": 32.5,
+      "proxy_total_weight": 32.5,
+      "production_total_weight": 36.5,
+      "best_weight": 4.0
+    },
+    "V30": {
+      "context": "V30",
+      "method": "ExpandedContext",
+      "path": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r44-production\\adaptation\\models\\V30-full.joblib",
+      "sha256": "d7781dc605b36aef54997a76e30826ef929890c1312e471a0613287389395724",
+      "bytes": 212160,
+      "n_features": 35,
+      "params": {
+        "max_iter": 80,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1,
+        "learning_rate": 0.08,
+        "early_stopping": false,
+        "random_state": 44
+      },
+      "train_rows": 401536,
+      "input_sha256": "f3c9f2fb627d60b6f0f0931c38a5a4137347abc8a196b354411fa1c1d435989c",
+      "training_overlap": "no Full parent; historical H600 selection remains",
+      "total_weight": 28.5,
+      "proxy_total_weight": 28.5,
+      "production_total_weight": 32.5,
+      "best_weight": 4.0
+    },
+    "V32": {
+      "context": "V32",
+      "method": "ExpandedContext",
+      "path": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r44-production\\adaptation\\models\\V32-full.joblib",
+      "sha256": "45506a0eb191523913a136a1611fc3e0e4b435bd21e4c52de9cb3b4b8f6f2f55",
+      "bytes": 212144,
+      "n_features": 35,
+      "params": {
+        "max_iter": 80,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1,
+        "learning_rate": 0.08,
+        "early_stopping": false,
+        "random_state": 44
+      },
+      "train_rows": 402480,
+      "input_sha256": "c9d3716a0a84d73acf77a7f343746a5d1e279e2f74282af3ea705eaf8e4bd81e",
+      "training_overlap": "no Full parent; historical H600 selection remains",
+      "total_weight": 28.5,
+      "proxy_total_weight": 28.5,
+      "production_total_weight": 32.5,
+      "best_weight": 2.0
+    }
+  },
+  "old_head": {
+    "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+    "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78"
+  },
+  "native": {
+    "C3": {
+      "candidate_sha256": "91743cceb102d8a08b92952029db54284c382821d27d96aa255e8584cd5d3114",
+      "checkpoint_sha256": "cb8e887c7579c86ac440701591efd98abe182de867f286fae692eb06d43841be"
+    },
+    "Best": {
+      "candidate_sha256": "e55f73d8e88de56d17172691aae50fae9f354a49dc9d92fbc7f3ffc3074e5d6a",
+      "checkpoint_sha256": "0f271d57ebcec623ee73eb173cfd2bece4e149db4068676477512fe12d58d5f7"
+    },
+    "Final": {
+      "candidate_sha256": "26056a9f5489156f4109072ebb34e0a96be21828fd4f89fdc527113996e286ff",
+      "checkpoint_sha256": "e888d72ed1cb1cf7751d115a7648e0059b95c6fca63f933c7f52c10a8b0d45ed"
+    },
+    "C4": {
+      "candidate_sha256": "5af2ee058f2c00c03e5e7e2ac7dd90d7487bba8182972a6a733450f75f3e1dac",
+      "checkpoint_sha256": "ce9127da2f044c1d6c0602391f1267d1abe604c5b0be99f141c9cb838175d12c"
+    }
+  },
+  "adaptation_report_sha256": "18fbf9c47c894ae4ef7f7d6bb39db07880850089e4e677e4349ed36a1e48eb33",
+  "created_unix": 1796391026.9069285,
+  "model_forwards": 0
+}

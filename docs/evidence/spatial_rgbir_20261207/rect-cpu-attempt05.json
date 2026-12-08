@@ -1,0 +1,225 @@
+{
+  "schema": "mmd-spatial-rect-c4-cpu-admission-v1",
+  "experiment_id": "spatial-rect-c4-fixed16-cpu",
+  "status": "complete",
+  "started_unix": 1796619370.1948748,
+  "host": "luqie-TX-linux",
+  "git_commit": "2083d5b92b1c7edcd2a7e19880832fbc9caa95e1",
+  "device": "cpu",
+  "cuda_visible_devices": "",
+  "checkpoint": "/home/luqie/projects/mmd/runs/incoming/r43-c4/train/epoch100.pth",
+  "checkpoint_sha256": "ce9127da2f044c1d6c0602391f1267d1abe604c5b0be99f141c9cb838175d12c",
+  "config": "/home/luqie/projects/mmd/runs/incoming/r43-c4/train/effective_config.yml",
+  "config_sha256": "326e0cb7df6681793b999a47211ff915eb7a5a757f491bbc13a8f2e8040eb11d",
+  "source": "/home/luqie/projects/mmd/runs/ops/r43-production/source/DEIM",
+  "source_archive_sha256": "dd55f0a9f15cae0d72c0a65ac0a370ef652099b51fd52beba477c664c68223b5",
+  "frozen_square_cache": "/home/luqie/projects/mmd/runs/incoming/r43-c4/endpoint/candidates.json.gz",
+  "frozen_square_cache_sha256": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08",
+  "h600_manifest_sha256_expected": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+  "controls": {
+    "batch": 1,
+    "precision": "FP32",
+    "square_hw": [
+      1024,
+      1024
+    ],
+    "rectangle_hw": [
+      768,
+      1344
+    ],
+    "square_pixels": 1048576,
+    "rectangle_pixels": 1032192,
+    "pixel_delta_percent": -1.5625,
+    "resize": "torchvision.transforms.functional.resize defaults; same implementation as native_runtime.py; output [H,W]",
+    "prediction_rows": "native query-class top300; threshold=0; no NMS; original-coordinate postprocessing"
+  },
+  "limits": {
+    "cpu_affinity": [
+      6
+    ],
+    "nice": 19,
+    "numeric_threads": 1,
+    "max_rss_mib": 3072.0,
+    "max_wall_seconds": 1500,
+    "host_mem_available_min_mib": 3584.0,
+    "r45_update_baseline_seconds": 30.076217138506763,
+    "r45_update_stop_ratio": 1.05,
+    "r45_baseline_step": 5817
+  },
+  "passed": true,
+  "finished_unix": 1796619457.0171278,
+  "loaded_ema_sha256": "a9c0bdfaa3d76d4059d7c967170564d7d56239aa1ea55ea3a2e8be627a4964ea",
+  "checkpoint_last_epoch": 99,
+  "ema_updates": 8786,
+  "runtime_compatibility": {
+    "alias_installed": true,
+    "purpose": "existing pycocotools symbols for unused eager imports only",
+    "evaluator_instantiated": false,
+    "dependency_installs": 0
+  },
+  "optional_import_compatibility": {
+    "unused_profiler_stubbed": true,
+    "unused_voc_parser_stubbed": true,
+    "profiler_invoked": false,
+    "voc_parser_invoked": false,
+    "timm": "absent but imported only inside unused TimmModel.__init__; C4 config constructs HGNetv2-B5"
+  },
+  "image_count": 16,
+  "image_manifest_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+  "selected_names": [
+    "002687.png",
+    "hehe_180_000002_025_00000157.png",
+    "000013_046_00000001.png",
+    "001543.png",
+    "shuming_574_00000017.png",
+    "000013_034_00000001.png",
+    "001273.png",
+    "002762.png",
+    "000011_004_00000086.png",
+    "00000401.jpg",
+    "shuming_1115_00000363.png",
+    "shuming_1087_00000279.png",
+    "000020_014_00000001.png",
+    "shuming_1180_00000231.png",
+    "003836.png",
+    "shuming_12_00000224.png"
+  ],
+  "square": {
+    "count": 1,
+    "same_backend_source_vs_adapter_exact": true,
+    "native_seconds": 5.01405672999681,
+    "adapted_seconds": 5.041098995992797,
+    "frozen_cache_comparison": {
+      "actual_rows": 300,
+      "reference_rows": 300,
+      "same_length": true,
+      "same_rank_class_rows": 300,
+      "rank_class_agreement": 1.0,
+      "max_abs_delta_cxcywh_score": [
+        0.062419001261393325,
+        0.030028731734664305,
+        0.012632115681966094,
+        0.07546132405598954,
+        6.345845758914948e-05
+      ],
+      "mean_abs_delta_cxcywh_score": [
+        0.00041627882545193837,
+        0.0002007906407485797,
+        8.447785509957589e-05,
+        0.0005041776115511667,
+        2.674205849568049e-06
+      ],
+      "comparison_scope": "CPU FP32 output against the already-frozen GPU C4 H600 cache; cross-device numeric comparison only"
+    },
+    "adapter_comparison": {
+      "actual_rows": 300,
+      "reference_rows": 300,
+      "same_length": true,
+      "same_rank_class_rows": 300,
+      "rank_class_agreement": 1.0,
+      "max_abs_delta_cxcywh_score": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_abs_delta_cxcywh_score": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "comparison_scope": "CPU FP32 output against the already-frozen GPU C4 H600 cache; cross-device numeric comparison only"
+    }
+  },
+  "square_anchor_rebuild_diagnostic": {
+    "shape_matches": true,
+    "loaded_anchors_shape": [
+      1,
+      21504,
+      4
+    ],
+    "rebuilt_anchors_shape": [
+      1,
+      21504,
+      4
+    ],
+    "valid_mask_equal": true,
+    "valid_mask_changed_values": 0,
+    "finite_anchor_pairs": 82976,
+    "max_abs_finite_anchor_delta": 9.5367431640625e-06
+  },
+  "rectangle": {
+    "hw": [
+      768,
+      1344
+    ],
+    "feature_shapes_h_w": [
+      [
+        96,
+        168
+      ],
+      [
+        48,
+        84
+      ],
+      [
+        24,
+        42
+      ]
+    ],
+    "anchor_count": 21168,
+    "mean_seconds_per_image": 4.522896213439708,
+    "position_extension": {
+      "patch_scope": "in-memory only; C4 source files and checkpoint untouched",
+      "original_square_encoding_exact": true,
+      "rectangular_order": "feature H-major/W-minor row-major",
+      "square_axis_convention_preserved": true
+    },
+    "encoder_position_shapes": {
+      "2": [
+        1,
+        1008,
+        384
+      ]
+    },
+    "decoder_anchor_shape": [
+      1,
+      21168,
+      4
+    ],
+    "decoder_valid_mask_shape": [
+      1,
+      21168,
+      1
+    ]
+  },
+  "resources": {
+    "cpu_threads": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "nice": 19,
+    "peak_rss_mib": 1887.73828125,
+    "wall_seconds": 86.77975962799974,
+    "peak_cuda_allocated_bytes": 0,
+    "peak_cuda_reserved_bytes": 0
+  },
+  "artifacts": {
+    "square_source_predictions": "square_source.json.gz",
+    "adapted_square_predictions": "adapted_square.json.gz",
+    "square_predictions": "square.json.gz",
+    "rectangle_predictions": "rectangle.json.gz",
+    "rectangle_per_image_journal": "rectangle_rows.jsonl"
+  },
+  "limitations": [
+    "16 fixed H600 training-split images; no labels or AP scoring",
+    "CPU FP32 vs historical GPU cache is cross-device; row parity is diagnostic",
+    "Rectangular positional extension preserves the square source encoding exactly but changes its spatial ordering only for rectangles",
+    "No full H600, strong-pool fusion, training, or production replacement was performed"
+  ],
+  "process_seconds": 86.77975962799974,
+  "exit_code": 0
+}

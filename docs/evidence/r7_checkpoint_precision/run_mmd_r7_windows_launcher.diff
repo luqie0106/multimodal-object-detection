@@ -1,0 +1,16 @@
+# run_mmd_r7_windows.ps1 is untracked, so this diff was written by hand from the edit (Write-EnvironmentSnapshot only).
+# Cause: after the reboot PendingFileRenameOperations no longer exists; Get-ItemPropertyValue raised a terminating
+# error under $ErrorActionPreference='Stop' and failed Smoke job 20261125-214227 (exit 1) before any Python started.
+-    $pending = [ordered]@{
+-        component_servicing = Test-Path '...\Component Based Servicing\RebootPending'
+-        windows_update = Test-Path '...\WindowsUpdate\Auto Update\RebootRequired'
+-        pending_file_rename = [bool](Get-ItemPropertyValue -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager' `
+-            -Name PendingFileRenameOperations -ErrorAction SilentlyContinue)
+-    }
++    $renameValue = try { (Get-ItemProperty -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager' `
++        -Name PendingFileRenameOperations -ErrorAction Stop).PendingFileRenameOperations } catch { $null }
++    $pending = [ordered]@{
++        component_servicing = Test-Path '...\Component Based Servicing\RebootPending'
++        windows_update = Test-Path '...\WindowsUpdate\Auto Update\RebootRequired'
++        pending_file_rename = [bool]$renameValue
++    }

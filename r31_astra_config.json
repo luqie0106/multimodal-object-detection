@@ -1,0 +1,26 @@
+{
+  "id": "R31-Astra-SetCredit",
+  "base_commit": "58ebe9d6699a5d0382549518a8d20dff0e1444d0",
+  "team_source_commit": "52ce139d5852688437e17dd70fd576b82cb4567f",
+  "scope": "H600 only; single Windows CPU process, below normal, <=2 numerical threads, no DataLoader",
+  "v12_recipe": "mmd_r29_v12.json",
+  "v12_recipe_sha256": "9bfd782311d55cc09eb8d50fb03932551439b742cc005682567198de281ef294",
+  "enhanced": "runs/research/mmd-r29-astra/supplement/pretop/FullLocal-A.json.gz",
+  "enhanced_sha256": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798",
+  "references": {"V12": 0.5855073752058932, "Cross": 0.5891537810994238},
+  "sources": {
+    "R6": ["round6/route2-dfine-rgbir-s0-bestAP", "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9", "48e2484819d3a431c47a401d34705f3e6ead46979191cfeb13491aae44738b39"],
+    "R7": ["round7/route2-deimv2l-rgbir-1024-final", "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d", "0bacecc1eac8cc2c72ac5b018192ba633d7e344b59dcbce8bb478a5725ff02a6"],
+    "Z6": ["round6/route2-dfine-rgbir-s0-best-zero", "fe59a68c64d667f84ff3218c6292a94da9210ca78166e54583674c2cde3bd73e", "48e2484819d3a431c47a401d34705f3e6ead46979191cfeb13491aae44738b39"],
+    "Z7": ["round7/route2-deimv2l-rgbir-1024-final-zero", "07f8393f1825d17b4c1c0494e37143dd1221827290b73d2923e17d1693312187", "0bacecc1eac8cc2c72ac5b018192ba633d7e344b59dcbce8bb478a5725ff02a6"]
+  },
+  "pool": "valid Cross pretop after cutoff, first 200 (2x output cap); all comparisons identical proposals",
+  "witness_thresholds": [0.5, 0.75, 0.9, 0.95],
+  "arms": ["Context", "ZeroCredit", "FreeSupport", "RealCredit"],
+  "arms_definition": "Context: proposal and rival context only. ZeroCredit and RealCredit: capacity-limited witnesses with zeroed/normal IR. FreeSupport: same normal IR and head, but unrestricted reuse of each witness. All arms share true-IR Cross proposals; controls diagnostic only.",
+  "head": {"max_iter": 80, "max_leaf_nodes": 15, "min_samples_leaf": 100, "l2_regularization": 1, "learning_rate": 0.08, "early_stopping": false, "random_state": 31},
+  "target": "fraction of ten official thresholds where row supplies as-yet-unmatched same-class GT under initial Cross ranking (before cap); neither image id nor class id as predictor",
+  "output_score": "sqrt(Cross confidence * clip(predicted utility, 0.001, 1)); cutoff then top100",
+  "evaluation": "5 scene-disjoint GroupKFold folds, no model/epoch selection; paired scene bootstrap 300, seed 20261124 on fixed OOF predictions",
+  "stop": "One learned architecture, eligible production variant RealCredit only. Do not select ablations. No rescue sweep after observing scores. If competitive, record exact full-H600 deployment head separately from OOF evidence."
+}

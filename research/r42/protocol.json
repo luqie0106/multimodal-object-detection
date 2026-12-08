@@ -1,0 +1,26 @@
+{
+  "schema": "mmd-r42-c3-observable-information-v1",
+  "date": "2026-12-04",
+  "goal": "Identify observable conditions of relative C3 reliability before proposing any intervention. The user's amended goal supersedes the unexecuted global-weight matrix.",
+  "production_reference": {"version": "V26", "online_percent_user_reported": 59.7, "used_for_parameter_selection": false},
+  "joint": {"path": "runs/research/mmd-r38-round8/joint-01/evidence", "report_sha256": "837b33caa6e92b5a15f42463932732730b95b6d9898b0964ea20343db60cd1b3"},
+  "increment": {"path": "runs/research/mmd-r38-round8/increment-01/evidence", "report_sha256": "0cc6606b71dbf9b47a0cb8171eeb9b138568b31a0d31da8854ded77489a6765f"},
+  "cases": {"CB-V16": {"baseline": "V16", "interpretation": "historical image holdout, repeated selection/shared-scene bias"}, "CB-V20": {"baseline": "V20", "interpretation": "V26 H600 proxy; Full overlaps all evaluation images"}},
+  "fixed_observables": {
+    "confidence_edges": [0.001, 0.05, 0.3, 1.000001],
+    "predicted_area_edges_pixels": [0, 1024, 9216, 1e20],
+    "agreement_edges": [0, 0.5, 0.75, 0.9, 1.000001],
+    "witness_min_score": 0.05,
+    "witness_iou": 0.75,
+    "families": ["YOLO-all-views", "RT", "DEIM", "RF", "W-all-windows", "RGBIR-R6-R7-Best"],
+    "families_note": "Coarse groups avoid counting views/checkpoints as independent witnesses; groups are not statistically independent. Neither old X nor Full contributes to the cross-family signal.",
+    "relative_witness_margin": 0.05,
+    "coordinate_condition": "C3 confidence>=.3 AND >=2 cross-family witnesses at .75 AND mean cross-family IoU(C3)-mean cross-family IoU(current fused)>=.05",
+    "supplement_condition": "C3 confidence>=.3 AND >=2 cross-family witnesses at .75 AND no existing Best+baseline final same-class box at IoU>=.5",
+    "no_threshold_optimization": true
+  },
+  "scope": "One conditional audit of cached C3 NMS rows and saved actual CB-V16/CB-V20 clusters; reuse all prior raw GT arrays, predictions, stages and scores. No fresh fusion/AP/model fitting in the audit.",
+  "decision": "An actionable coordinate signal must have >=100 matched cluster rows, >=30 scenes, positive mean same-GT IoU and mean ten-threshold utility in >=4/5 original scene folds and in the novel scene slice, and more .90 gains than losses. These are pragmatic evidence sufficiency checks, not significance or production guarantees. Supplementation needs actual low-IoU new coverage with tolerable background/duplicates and scene spread. If no reliable signal, stop; do not optimize thresholds or run the global-weight matrix merely to recover AP. At most one mechanism-supported deployable intervention and its necessary isolation control may follow, with a separate pre-execution protocol.",
+  "historical_exclusions": ["unconditional strong-parent coordinate protection/anchor union (R40)", "GT-best member/oracle AP experiments (R23)", "generic learned member selection and reranking with old geometry/quality summaries (R24-R27)", "synthetic visual boundary regression and fixed distribution weighting (R24-R26)", "score calibration or threshold rescue after failed evaluation"],
+  "resources": {"host": "Windows tianxuan CPU", "process_workers": 4, "numeric_threads": 1, "priority": "BelowNormal", "detector_forward": 0, "test1000_reads": 0, "agents": 0}
+}

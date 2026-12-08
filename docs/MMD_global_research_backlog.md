@@ -1,6 +1,17 @@
 # MMD 全局研究台账
 
-最近全量核对为 **2026-11-24（JST）· R4-B 联合融合完成，F1 首次线上提交成功**。比赛截止为官方赛程所列 **2026-12-27 23:59**，已达 50%，后续研究目标 55% / 60% / 70%，可执行预算只按一张 RTX 5050 Laptop 8GB 规划。旧 600 张既用于选 checkpoint 又用于选配置，表内的本地结果和配对区间都保留这一选择限制。
+## R15执行增量 · 2026-11-29
+
+- 正式最佳V09 **56.6% / 13/111**，用户报告00:22提交；相对V08 +1.4 pp、首次 +6.5 pp。V09冻结成果保留。
+- **RUNNING**：Windows正式队列 **20261129-003315**，2026-11-29 00:33:29 +08:00进入RF Large100训练；00:34:49抽样GPU99%、3446MiB、60.25°C。接续DEIMv2 Large100，两项均Train1400/H600、1024、b2/a8/effective16。
+- **ADMITTED**：RF完整两轮恢复/原生候选/双评分通过，约324秒/轮、reserved2678MiB；DEIMv2完整两轮约604秒/轮（含H600验证），强增强探针reserved5048MiB、最小观测free1974MiB。
+- 每项完成后立即Final/Best完整候选、统一五指标/逐类、V09固定新增和槽位替换评价，独立交付后再启动下一项。25/50/75/100和Best保留；Best选轮偏差明示。
+- 10–12h、20–22h、24–36h累计成果窗口，无强制关停；预计两模型及评分28–37h，超过36h健康继续。RF Medium Full/旧DEIM Full/YOLO等不自动排入。
+- [方案与精确命令](MMD_R15_training_plan.md)、[准入原件](MMD_R15_admission.md)、[阶段台账](MMD_R15_experiment_ledger.md)。新100轮评分尚未产生，不把Smoke当架构成绩。
+
+**R15最新状态：正式最佳V09 56.6%，排名13/111；用户报告提交时间2026-11-29 00:22，相对V08 +1.4 pp、相对首次提交 +6.5 pp。近期58.2%、中期60%、后续65%、挑战70%；截止2026-12-27。** V09冻结成果及哈希保持。R15优先RF-DETR Large100与DEIMv2 Large100，Train1400/H600、优先1024、通过CUDA准入直接执行；RF Medium Full转条件性后续，先据新架构实测决定全量训练对象。10–12/20–22/24–36小时是成果窗口，无强制关停。公共历史资产见 [R14索引](MMD_R14_common_assets.md)，最新执行见 [当前状态](MMD_current_status.md)。以下旧段落及原件保留形成时点语义。
+
+最新增量更新为 **2026-11-27（JST）· R11**，正式最佳 **52.9%（版本05，F3+RT1400）**；版本03为52.3%，版本04 F3为51.6%。以下原始92项总表保留2026-11-24全量核对历史，新增轮次状态以文末增量为准，不将旧表计数视为实时汇总。比赛截止 **2026-12-27**，阶段目标55% / 60% / 65% / 70%，可执行预算只按一张RTX 5050 Laptop 8GB规划。70%为挑战目标，不是可达预测。旧600张反复用于选择，结果和配对区间均有此限制。
 
 ## 记账方式与证据索引
 
@@ -70,13 +81,13 @@
 | DET-01 · YOLO11s P2 高分辨率头 | `UNTESTED` · P1 | stride 4 补足 P3 层缺失的小框和正样本；开销未知 | 八路 .90 小框并集 43/459，最终 15/459；暂无 P2 正式运行 | P0 确认 pre-NMS 缺框后在 1024 只加 P2，沿用选定配方，首整轮检显存/正样本 | 2–4 h，需配对基线再加 1.2–1.6 h / 中·头与迁移 / 中高 | 小框 .75 覆盖 +≥5 pp、固定槽位 ≥+0.5；重复 FP 或超过预算则停 | R1/R2-C、R2B-C、R3、队友、R4-C → R4-B |
 | DET-02 · YOLO26s / 端到端原生头 | `CONDITIONAL` · P1 | 新分配和无 NMS 的候选可降低候选冲突；8GB 与解码协议待核 | 仓库有 YOLO26 配置，许可和 s 权重未确认；没有本地分数 | 权重授权后先验证类映射、端到端输出上限、8GB；用相同 GPU 小时替换单槽 | 初筛约 1–2 h，正式约 4–5 h / 中·适配输出 / 中 | 高 IoU 独有匹配及同槽 ≥+0.5；稳定性失败或覆盖/融合皆无收益则止 | E09、R3 A3、R4-L E4a → R4-B |
 | DET-03 · D-FINE-S | `CONDITIONAL` · P1 | 细化边界分布产生中大目标的高 IoU 独有命中；迁移效益未知 | 定位自蒸馏是外部机制，MMD 无运行 | 同官方 split 转 COCO，授权的初始化，两个整轮检查，固定槽位、推理尺寸、Top-100 和 GPU 小时 | 初筛 1–2 h，正式 6–12 h / 高·训练与缓存适配 / 中高 | 同槽 ≥+0.5，或单路接近基线且高 IoU 显著互补；超显存或回归独有命中没有改善即止 | R1-L、R2B-C、R3、R4-C → R4-B |
-| DET-04 · RT-DETR | `CONDITIONAL` · P2 | 端到端匹配改变共同漏检与重复 FP；相对 D-FINE 互补未知 | 配置与外部资料可读，MMD 无公平基线 | 仅在首个异构成员无法部署或有互补证据时，用现有仓库小型配置、固定预算短训 | 1–2 h 初筛；正式预算按整轮给定，暂参照 4–10 h / 中高·解码契约 / 中 | 至少与强 RGB 同等单路量级且有独有高 IoU；小框或整卡预算不能达标停 | R1-C/L、R3 A4、R4-L → R4-B |
+| DET-04 · RT-DETR | `CONDITIONAL` · P2 | 端到端匹配改变共同漏检与重复 FP；相对 D-FINE 互补未知 | 用户确认 RT-DETR-L 两阶段实机 Smoke 完成；工作区仅存两 epoch 的 args/CSV（522→692 updates），无 checkpoint、provenance、status 或比较报告；正式候选未评分 | Smoke 过后仍需确认候选导出与公平固定槽位比较，再决定是否正式训练/提交 | 1–2 h 初筛；正式预算按整轮给定，暂参照 4–10 h / 中高·解码契约 / 中 | 至少与强 RGB 同等单路量级且有独有高 IoU；小框或整卡预算不能达标停 | R1-C/L、R3 A4、R4-L → R4-B |
 | DET-05 · RF-DETR | `CONDITIONAL` · P2 | 预训练视觉骨干可能改善小数据域泛化；低输入长边可能伤小框 | RF100-VL 等外部结果，MMD 无实验，DINOv2 来源与许可待核 | 先验证规则、本地依赖与 8GB，再以一次有明确对照的训练比较新场景及小框 AP | 约 10–14 h，需短程实测 / 高·新环境、权重、适配 / 中高 | 同预算有明显独有覆盖或同槽 ≥+0.5；许可/显存/小框退化越界则止 | R4-L E4b → R4-B |
 | DET-06 · DEIM / DEIMv2 | `CONDITIONAL` · P2 | 改进匹配和蒸馏缓解共同错例；DINOv3 数据和模型量级是约束 | 只有外部 COCO 证据和历史提案 | 首个异构对照完成后再核权重许可和可启动型号，沿用 DET-03 COCO 映射及缓存接口 | 1–2 h 初筛，正式 6–12 h 暂估 / 高·环境、架构、权重 / 中高 | 独有 .90 命中、同预算 CPU 回放/集成通过；无授权或同机制无增益即止 | W0 研究 C8、R4-L 补充 → R4-B |
 | DET-07 · 1536 正式训练 | `CONDITIONAL` · P1 | 若固定权重 1536 仍改善，高分辨率训练能把像素收益转成更强候选；显存/提交内存未知 | R1 1280/150 实测 6.383 h、5184 MiB reserved；E08 另一配方有 OOM 和 1455 | INF-04 得分和效率过门槛后跑同日程 smoke 及 Windows commit 检查。匹配实际 batch 变化和 nbs | 1400 约 9–11 h，2000 约 13–15 h 暂估 / 中·资源与对照 / 中 | 单模 >R1 +0.5 且高 IoU 独有命中稳定；固定权重无益、OOM 或预算超限停 | R2-L X3、R3、R4-L E4c → R4-B |
 | DET-08 · 第二个 1280 种子 | `CONDITIONAL` · P1 | R1 收益可以复验，第二个 1280 成员比再加同质 1024 有价值 | 当前只有 R1 seed0；R1−R0 的场景区间宽，跨分辨率尚未拆因 | 先看 INF-01/02；高分辨率有信号则固定 R1 日程与实际 batch，只换 seed，比较同槽 | 约 6.4 h/1400 / 低·复用配方 / 中 | 复验方向一致、等槽有净增益；若不及 R0 或贡献高度重合，不加第三 seed | R4-L O2、R4-C → R4-B |
-| DET-09 · 已实验 YOLO11m 1024/60 | `NEGATIVE` · P3 | 同历史短配方扩容改善总体；此实现未通过 | 41.6674% vs YOLO11s 42.3925%，3.53 h；AP90 13.9008%，高于 s 12.1298% | 保存原权重/产物；有独有候选价值时只用缓存等槽评估 | 0 若缓存齐 / 低·既有 / 低 | 保留孤立的高 IoU 机制线索；重复相同训练没有决策价值 | R1、W0、R2B-C → R4-B |
-| DET-10 · 更大模型与长日程容量复查 | `PAUSED` · P3 | 可比日程下预训练 YOLO11m/l 或同类容量仍有收益；现有短训负结果无法归因容量 | DET-09 及 R0/R1 支持训练日程应控制；11l 未做 | 有欠拟合证据才对同初始优化/时间预算的 m 做整轮 smoke；11l 或 P6 后置 | m 60 轮实测 3.53 h，长训成本待测 / 中·资源和公平控制 / 低中 | 单模和固定槽位越过轻量对照，8GB 有余量；只有原生分涨则止 | E09、R1-C、R3 A2/A2b、队友 → R4-B |
+| DET-09 · 已实验 YOLO11m 1024/60 | `NEGATIVE` · P3 | 同历史短配方扩容改善总体；此实现未通过 | 原 Wave0 记录可复核：41.6674% vs YOLO11s 42.3925%，3.53 h；AP90 13.9008%，高于 s 12.1298%。用户确认停止继续做 YOLO11m 长训；无本地 R7 比较报告 | 保存原权重/产物；有独有候选价值时只用缓存等槽评估 | 0 若缓存齐 / 低·既有 / 低 | 保留孤立的高 IoU 机制线索；重复相同训练没有决策价值 | R1、W0、R2B-C → R4-B |
+| DET-10 · 更大模型与长日程容量复查 | `PAUSED` · P3 | 可比日程下预训练 YOLO11m/l 或同类容量仍有收益；现有短训负结果无法归因容量 | DET-09 及 R0/R1 支持训练日程应控制；用户确认停止 YOLO11m 长训；11l 未做 | 仅在出现欠拟合新证据后再评估长日程；11l 或 P6 后置 | m 60 轮实测 3.53 h；已无获准长训预算 / 中·资源和公平控制 / 低中 | 单模和固定槽位越过轻量对照、8GB 有余量且重新获准后再开；仅原生分涨则止 | E09、R1-C、R3 A2/A2b、队友 → R4-B |
 | DET-11 · 不同检测器家族的同槽候选互补 | `CONDITIONAL` · P1 | 异构误差相关性较低，能补同族共同漏检 | 八路最佳仅五套同族权重，固定六路 48.2051%；跨架构尚无原证 | 复用 DET-02～06 之一的候选，以同前向预算对比三路 RGB/六路/八路，固定三模态成员 | 0 额外训练；单路采集数分钟 / 低·缓存 / 高 | 固定槽位 ≥+0.5 且独有 .90/.95 匹配解释增益；纯计算堆叠或共同错例不改则停 | R1-C/L、R2B-C、R4-C/L → R4-B |
 | DET-12 · 轻量两阶段/anchor-free 异构检测 | `PAUSED` · P2 | Cascade R-CNN / 其他轻量两阶段回归可产生中大目标高 IoU 框；效益未证 | 外部论文，历史 ROI 负结果只涉及当前小回归器 | 若 DET-03 不合适且 LOC-06 有可学残差，优先一台轻量合法模型短训、同槽测试 | 初筛 1–2 h，正式 6–12 h 暂估 / 高·新训练链 / 中高 | 高 IoU 同槽通过且可在 8GB 运行；候选重叠或吞吐远低于基线即止 | R1-C P5、R2-C、R4-C → R4-B |
 | DET-13 · YOLO26-P2 | `CONDITIONAL` · P2 | 新检测器头与更密输入特征可能互补；两因素交互待测 | YAML 有配置，无本地成绩 | DET-01 与 DET-02 单项先通过，再只在 YOLO26s 上切换 P2 | 约 4–8 h 暂估 / 中高·迁移及显存 / 中 | 小框预 NMS .75 提升且无后融合掉分；没有可分离收益则止 | W0 C9、R3 A3 → R4-B |
@@ -270,3 +281,211 @@ R5-A 的 Train2000 划分已完成归档审计。Fit / Select / E 为 1485 / 215
 P2结构A1的E300相对A0为-2.4791 pp，小目标AP同降，继续长训优先级降低。RGB+IR A2为+3.6332 pp但场景区间跨零，保留为互补性候选。三模态A4未支持当前融合路线扩张。R6 P0/P3的3/5轮峰值只反映亲本已见Select，真实评分待补。
 
 INF-12同轨迹平均、MOD相关IR互补、质量排序专项更新为条件验证。R6主成员替换及A1/A2联合融合已实现，用户手动启动，尚无结果。P1/P2/P4维持证据触发。详细证据见 `MMD_R5A_complete_review_codex.md`、`MMD_R6_post_training_review_codex.md`、`MMD_R6_scoring_protocol.md`、`MMD_R7_independent_research_codex.md`。
+
+## 2026-11-25 R7 实施更新
+
+睡前阶段新增 `r7_rtdetr_perf.py` 与共享R5-A故障处理的短测队列。当前未取得新增GPU吞吐量或分辨率实测，按640/b2、条件640/b4、800/b2、960/b2、1024/b2筛选，保持16张有效batch。短测显式使用固定post-warmup累积和峰值LR，正式保留warmup3；两者语义差已记录。`r7_rtdetr_configured.py` 对最终配方单独作配置摘要、整轮训练/恢复、H600验证和导出验收。原640/b1验收继续有效，新配置等待实测后准入。120项本地unittest通过，包含短测真实入口采样控制模拟与JSON结果，5项新配置绑定/验证入口回归；真实CUDA结果待用户执行。11m固定替换最终无总体收益，维持停止长训决定。
+
+最新实机更新由用户确认。R1-full 两阶段 CUDA Smoke 与真实中断续训通过，Commit 及 Windows 进程适配器回归通过。用户确认停止 YOLO11m 长训；工作区没有本轮 R7 11m 比较报告。可复核的旧 Wave0 单模结果仍为 41.6674%，不是新固定槽位结果。11m 推理 600/600 完成、冻结 F1 12 路缓存验证成功，评分因 NumPy 整数序列化失败；已修复覆盖率计数类型并增加真实 CLI、WBF、评分与 JSON 原子写出测试，独立 CPU 恢复入口复用原任务 `20261125-191454`。用户确认 RT-DETR-L 两阶段真实 CUDA Smoke 完成，CSV 有 2 epochs、`rtdetr/updates` 为 522→692；该列记录 EMA updates，在此 FP32 路径中对应 optimizer updates，不是 batch 数。源码恢复入口包含 scheduler、EMA、LR 与 optimizer state 检查；但工作区无 RT job status、checkpoint、completion marker、provenance 或比较结果，恢复状态仅用户确认，更新增量不能独立重算。F2 两种方案已接通采集、H600 诊断、Test1000 打包及校验，合成 1,000 ID 与 WBF 集成测试通过。夜间登记的任务状态需以保存的 job marker 为准。
+
+- **DAT-09 · R1-full `PREPARED`**。原 R1 配方固定 150 轮全量复训，初始化摘要已核，新增 600 图覆盖 132 个原训练未见的代理场景组。末轮 `last.pt` 预登记，H600 只作健康诊断。Windows 队列使用一次有限恢复，16 小时只做估时。两阶段实机 CUDA Smoke 与中断续训由用户确认通过；当前目录没有对应正式长训结果。 [执行命令](MMD_R7_execution_plan.md)
+- **DET-09/11 `CONDITIONAL`**。已有 11m 权重及单模 Top-100 ZIP，Mac 尚未定位兼容的融合前缓存。用户确认停止 YOLO11m 长训；未测 R7 固定槽位增量，暂无异构候选通过准入。当前正式比较未产生本地证据。
+- **LOC-06/12 `PAUSED`**。R6 评分原件已回收。四个替换主通道的变体 AP90 均下降，P0-best 的 mAP 增量为 +0.047 pp。P3 混合 BCE 标签时继续用原始 TAL 分母，box/DFL 保持原值。 [评分原件](../runs/val/mmd-r6-score/job-20261125-124253/results/comparison.json)
+- **SUB-01 · F2 `PREPARED`**。F2-replace 固定替换四个 R1 通道，其余融合设置来自冻结 F1。F2-add 共用四份新成员缓存，正式 checkpoint 摘要及候选导出待训练完成。当前线上最佳仍为 F1 的 **50.1%**。 [F2 预登记](../r7_f2_v1.json)
+
+## 2026-11-25 夜间交接（Claude）：RT-DETR-L 配置筛选与队列冻结
+
+- **psutil：** 性能任务因 fusion 环境缺 psutil 以退出码 80 阻塞；用户安装 psutil 7.2.2 后重跑，未重建环境。
+- **性能短测（天选真实 CUDA，workers 2，有效 batch 16）：** FP32 640/b2 8.74、640/b4 10.43、800/b2 6.27、960/b2 5.05、1024/b2 4.65 img/s；AMP 640/b2 9.39、640/b4 12.35、960/b2 6.02、1024/b2 5.91 img/s。1024/b2 AMP 相对 FP32 吞吐 +27%，peak reserved 6372 → 3966 MiB。loader wait 约 0.0007 s，无数据加载瓶颈证据，未提升 workers。
+- **Commit：** 物理内存 15.29 GiB，分页文件由用户固定为 32768 MiB，Commit 上限 28965 → 48421 MiB；90% 健康阈值未改。
+- **1024/b2 AMP 完整 Smoke（真实 CUDA，退出码 0）：** 229.8 / 220.1 s 每轮，peak reserved 3968 / 4136 MiB，中断恢复、600 张 H600 验证、24 张导出通过。约 6.1 h / 100 轮（不含末轮验证与导出）。
+- **FP32 1024/b2 对照 Smoke 失败：** EMA `model.9.sc.bn.running_var` 一个通道在 FP16 保存中为 inf，checkpoint 检查（退出码 79）拒绝。不改共享保存函数，不放宽验收。
+- **待验证假设：** Ultralytics 的 FP16 保存使约 43–45% 的 Adam `exp_avg_sq` 变 0 而 `exp_avg` 非零，可能解释恢复后第 2 轮 loss 跳变；未被证明，只影响恢复路径。
+- **决策：** 夜间队列使用 `mmd_r7_rtdetr_b2_1024_amp.json`，回退 640/b1 FP32。详见 `docs/MMD_R7_execution_plan.md`。
+- **验证边界：** 性能数据与 Smoke 为真实 CUDA；本地 25 项 R7 测试为 Mac CPU 与模拟；AMP 长训收敛质量与比赛收益未验证。
+
+## 2026-11-25 夜间（Claude）：P0 checkpoint FP16 精度缺陷修复
+- **缺陷：** 共享保存函数把 EMA 与 AdamW 状态存成 FP16。RT-DETR 的 `exp_avg_sq` 约 45% 下溢成 0，FP32 对照出现 1 个 `inf` 的 `running_var`。只影响恢复路径。
+- **修复：** `train_bt.py` 保存时保持 FP32，不改 Ultralytics，不放宽验收。回归测试在旧代码失败、新代码通过。
+- **验证（真实 CUDA）：** R1-full 与 RT-DETR 1024/b2 AMP 两个 Smoke 均退出码 0。RT-DETR 第 2 轮 l1 6.60 → 0.19，两轮后 H600 mAP50–95 1.8e-5 → 0.248，零值占比 44.9% → 0.76%。因 EMA 与优化器同时改变且样本各 1，不将因果完全归于二阶矩。checkpoint 约翻倍，每轮耗时无可见变化。
+- **R1-full 外推 5.2 h**（此前估计 9–13 h）。夜间队列重新冻结，命令不变。
+- **附带：** 重启后 `PendingFileRenameOperations` 缺失使 R1 Smoke 启动失败，已修复。
+- **待办：** AMP 长训收敛与比赛收益未验证；正式运行中的恢复路径未被触发过。
+
+
+## 2026-11-26 R7 Night 故障恢复与第二次提交优先级更新
+
+- **R1-full：COMPLETED（训练证据）**。Night223518，Train2000/1280/b4/150ep，26475.9s，optimizer19091、EMA19104；CSV150轮完整且有限，两级exit0，末轮loss .77929/.42296/.91786。完成标记checkpoint SHA `74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20`。未拉权重，实际FP32检查由Windows CPU preflight完成；不重训。
+- **F2 H600：DIAGNOSTIC ONLY**。F1 49.844860%、replace69.144870%、add65.628203%；重建名单字节摘要吻合本次marker，H600∩Train2000=600/600。严禁将+19.300010/+15.783343pp记作泛化提升。没有RT-DETR成员。3472条零高度边界框警告，未修改冻结后处理。
+- **第二次Test1000：PREPARED / 待用户手动GPU运行**。选预登记F2-replace同视图同权替换四路R1，其余八路旧F1候选原样复用。独立启动器先验证旧缓存/已完成checkpoint，再采必要新视图、生成并校验ZIP/manifest/项目版本包。真实平台结果未获得，正式最佳仍50.1%。不依赖RT重新验收。
+- **RT-DETR：PATCHED / Windows验收PENDING / 当前PAUSED**。正式Night初次无checkpoint时if空数组输出为null，已修复构造；新增CompletedR1JobId跳过成功R1。CPU回归、CUDA Smoke、100ep正式续跑三个步骤拆开，等第二次平台成绩后再恢复；启动器hash改变，旧配置Smoke标记不匹配，未绕过。
+- 本次新增3项恢复/联合诊断/归档测试和原RT/config/recipe10项通过；Windows真实PowerShell回归尚未运行。不启动任何GPU任务，不额外全局研究。详细证据与命令见 [恢复报告](MMD_R7_night_failure_recovery_codex.md)。
+
+
+## 2026-11-26 Test1000第二次提交项目包恢复
+
+- Test Job `20261126-094847`：推理/WBF/verify已完成，结果1000图、53740框，每图≤100。独立官方图像ID、CRC/TXT、manifest与冻结配置校验通过。
+- 原project-version因同步清单漏`r4b_submission.py`导致TRAIN_FILES接口版本不一致而退出1。补齐依赖同步，代码包显式包含11个间接模块/requirements，并修正嵌套F1归档路径。
+- Mac仅CPU生成`F2-replace/project_version.zip`，297项，1959426bytes，SHA `352c0f15207ec68cb60b72a90e18fc9893af6ff5e7bdbee8d51c56b31866fd8f`。逐项SHA/CRC、干净解压5入口和实际重打包通过；新增/扩展恢复回归4项通过。
+- 原results/manifest/test_ids和Job状态/退出码/失败日志全部保持不变，恢复日志单独存放。项目包和结果材料现已齐备，**等待用户正式提交，不再运行GPU/WBF/训练**。正式最佳仍50.1%，新线上成绩未知。
+- F2监控移除历史R1 CSV，仅训练阶段显示训练CSV；PowerShell实机显示待验证。详细根因/材料/可选Windows仅CPU恢复见 [恢复报告](MMD_R7_F2_project_version_recovery_codex.md)。
+
+## 2026-11-26 R8 独立研究更新（Codex，待交叉审查）
+
+本节为新增建议，保留上文各历史状态与当时结论。用户确认版本02正式成绩 **0.508**；用户报告 RT-DETR 正式 Job `20261126-101940` 已进入训练，本机未实时验证。F2-replace 在 H600 的 69.144870% 是 R1-full 已训练600/600的内部诊断，不代表泛化收益。旧条目中“50.1%为当前最佳”“等待第二次提交”属于历史快照。
+
+| 来源与建议状态 | 方向和下一步 | 证据边界 |
+|---|---|---|
+| Codex R8 / 待交叉审查 / P0 | RT 单模与 F1 固定槽及一次低权新增互补评估；F2+RT 单列污染诊断 | `r7_rtdetr.py` 代码为1400/600，须核实正式作业 provenance；H600 经历史选模且可能跨场景近邻。 |
+| Codex R8 / 待交叉审查 / P0 | R5-A A0/A2 E300 按组、尺度、类和独有 GT 做 CPU 归因，阳性才考虑匹配再训练 | A2−A0 +3.6332 pp，区间跨零；E300 对旧 R1 含216训练图，不能拿含 R1 集成当盲评。 |
+| Codex R8 / 待交叉审查 / P0 条件 | RFS 固定总更新步数、采样曝光和组上限，复用 A0 对照需配置严格一致 | 存在原 RFS 脚本不等于实验已验证，先检查 loader 去重与场景分布。 |
+| Codex R8 / 待交叉审查 / P1 | D-FINE-S 作为 COCO-only 异构路线；RT结果不足时升优先级 | 8GB 显存、时间、导出及训练映射均待 smoke；不默认 Objects365 来源合规。 |
+| Codex R8 / 待交叉审查 / P1–P2 | 条件研究裁片训练、中期 RGB+IR、Depth 编码/配准、1536训练、质量头和折外蒸馏 | 先 CPU 确认尺度、模态或标签证据；不重复原版 P2、3×3、旧 ROI、R4-A 代理头和 R6 P3。 |
+
+以上仅为研究建议，不代表实验获批准或已验证。完整设计、准入/失败判据、条件化队列和证据路径见 [Codex R8 独立报告](MMD_R8_independent_research_codex.md)。
+
+## 2026-11-26 R8 Claude 独立研究新增条目（待交叉审查）
+
+来源 Agent：Claude。以下均为**待交叉审查**的候选，未获批准、未验证，不改变历史条目的原始结论。详见 [R8 Claude 报告](MMD_R8_independent_research_claude.md)，诊断存档 `runs/val/mmd-r8-claude-diagnostics/`。线上基准更新：F2-replace 线上 **50.8%**（H600 69.14% 为记忆化，不可作泛化证据）。
+
+| ID · 方向 | 状态 · 优先级 | 假设与证据 | 最小验证与判据 | GPU / 来源 |
+|---|---|---|---|---|
+| R8C-01 · 干净固定槽位判据与代理指标 | `PREPARED` · P0 | F2 联合诊断被 R1-full 污染；干净槽位仅为 F1 成员替换 [D]。单模型 12 类 mAP 种子差 sd 1.32 pp，代理指标 t 提高 2–3 倍 | 预注册：槽位 Δ≥+0.8 且 CI 下界>0，或补回池漏检≥25%(.5)/≥20%(.75) | 0 · R8 Claude · 待交叉审查 |
+| R8C-02 · R0-full + B2Long-full → F3 | `UNTESTED` · P0 | F2 线上 +0.7 pp 仅替换 41% 权重；其余 59% 为 1400 成员 [D/I] | 同配方 `--full`，固定 `last.pt`；线上低于 50.8 超 0.3 则回退 | 约 8.4 h · R8 Claude · 待交叉审查 |
+| R8C-03 · 异构成员全量重训（条件于 R8C-01） | `CONDITIONAL` · P0 | 同族漏检 phi 0.63–0.69，异构互补未知 [D/H] | RT-DETR 通过 R8C-01 后 2000 重训，约 8 h | 约 8 h · R8 Claude · 待交叉审查 |
+| R8C-04 · YOLO26s / RF-DETR(DINOv2) 异构探针 | `CONDITIONAL` · P1 | 瓶颈是新场景泛化（全漏率 14.2% vs 4.8%）[D]；强预训练表征为假设 [H/X] | 先授权权重/核许可，1400 干净评估 | 5–14 h · R8 Claude · 待交叉审查 |
+| R8C-05 · 小目标 2×2 原生裁片专家 | `UNTESTED` · P1 | 小目标全漏 21.2%，占全漏 27%；总分上限约 +0.3 [I] | 干净槽位小目标 .75 覆盖 +5 pp | 4–6 h · R8 Claude · 待交叉审查 |
+| R8C-06 · RFS 稀有类重采样（对 DAT-01 的新证据） | `NEGATIVE`（待审） | 12 类 AP 与训练实例数 ρ=−0.07，与中位框面积 ρ=0.73（n=12）[D] | 建议停止投入 | 0 · R8 Claude · 待交叉审查 |
+| R8C-07 · Depth 固定范围编码 / 配准修复（对 MOD-01/04 的新证据） | `NEGATIVE`（待审） | Depth 边界 lift 1.02–1.10；IR 1.19–1.36；A≈B 同配方对照 [D]；配准证据冲突 | 建议降级 | 0 · R8 Claude · 待交叉审查 |
+| R8C-08 · RGB 主干+IR 中期残差 | `CONDITIONAL` · P2 | 外部文献增益来自不同数据 [X]；本项目暖体类无热红外补回优势 [D] | R8C-01/04 后再议 | — · R8 Claude · 待交叉审查 |
+| R8C-09 · 可识别几何增益上限（对 LOC-07/08/R4-A 的新证据） | `NEGATIVE`（待审） | 均框 0.826 / medoid 0.823 / oracle 0.851，可识别仅 +0.01 IoU [D] | 建议不再投入框选择器 | 0 · R8 Claude · 待交叉审查 |
+
+## 2026-11-26 R8 最终交叉审查与首批实施冻结（Codex）
+
+本节覆盖前述“待交叉审查”的当前决策，保留其历史原文。线上最佳50.8%（用户确认），F1/F2-replace为12视图/总权重11，F2-add16视图。E1仅替换R0和B2Long三视图、配置权重3/11；权重线性缩放不是收益上限。F2/F3及所有含全量成员的H600成绩不能作独立泛化证据。
+
+| 方向 | 最终当前状态 | 证据/下一步 |
+|---|---|---|
+| R8C-01/E0 v2 | IMPLEMENTED / WAITING RT ARTIFACTS | `r8_e0.py`复用F1/比赛AP/WBF；替r0 w1、加w1、加w.5三个变体全部纳入；统一三成员池和池外A/B参照、两conf/Top100、一对一及几何补回分开、200次场景块配对、同类别新场景、AP50/75/90/逐类场景。H600历史选模偏差仍在 |
+| R8C-02/E1 | IMPLEMENTED / CUDA SMOKE REQUIRED | `r8_e1.py`、Windows启动器，R0-full seed0→B2Long-full seed1，Train2000/1024/b4/150ep原AdamW配方，末轮last；两组各自epoch1中断→epoch2恢复验收，FP32保存沿用共享修复，日志按候选/attempt隔离 |
+| SUB/F3 | IMPLEMENTED / E1 COMPLETION REQUIRED | `r8_f3.py`仅替r0_1024、b2long_1024、b2long_1280，其余F2不变；原R1四路独立缓存复用；GPU前预检、Test1000 ZIP/manifest/项目包，无自动提交 |
+| R8C-03/RT-full | CONDITIONAL，不立即排队 | 先E0互补和成本判断；未定不重训，当前RT失败不否决DETR家族 |
+| R8C-04/架构 | CONDITIONAL，YOLO26→D-FINE/DEIM→RF-DETR/DINOv2 | 低接入成本优先与机制差异兼顾；必须精确预训练链合规、8GB/导出/保存恢复smoke；不授权本轮下载或安装 |
+| V2-Loc | UNTESTED / P1 | 高IoU定位/质量对齐+样本分配协同，区别R6 P3/旧后验头；不把提高box权重当等价机制 |
+| V2-Gen | UNTESTED / P1 | 有界多尺度+场景泛化增强，控制最大显存/标签有效性/更新预算；与Loc分包，成熟后槽位评价 |
+| RGB+IR | CONDITIONAL CPU ATTRIBUTION | A2/E300 +3.6332pp且CI跨零，先相同GT、场景、尺寸、类的归因；RGBDT早融负例不否决纯IR |
+| R8C-06/RFS | INSUFFICIENT EVIDENCE / LOW PRIORITY | 12类相关性不是重采样干预，先有效曝光/场景集中；不沿用“已否决” |
+| R8C-07/Depth/配准 | INSUFFICIENT EVIDENCE / LOW PRIORITY | 边界lift不等于信息量；源格式/固定范围编码及配准需独立信息损失证据再占GPU |
+| 1536训练/蒸馏/新视觉质量头 | UNTESTED / P2 | 保留，不把推理尺度或旧后验回归负例外推到训练端家族 |
+
+统计修正：diag6/13的1.32pp是唯一固定seed模型对的场景bootstrap差值波动，不是训练种子方差；diag18新场景/已见、360p/其他用不同类集合和阈值不可直接比较，文件名360p只是代理。原诊断目录缺独立数值stdout，转录值不标本轮复测。
+
+冻结调度门槛对三个融合变体全部适用：强信号≥+.8pp且CI下界>0、9类宏/软召回及高IoU同向；继续≥+.5pp且辅助指标及同口径补回/新场景支持；其余未定；max三变体≤+.1pp且补回同族区间内仅停当前RT配方。区间不消除历史选择偏差，人工确认类/场景灾难后才作行动决策。E1/F3收益未知，不承诺正收益或60%。
+
+历史CSV粗规划E1约4.8+3.4=8.2h训练，Smoke/末评/推理/打包另计，无健康训练硬墙钟。所有新GPU由用户手动启动，原RT不干预。本轮准入GO WITH GATES，Windows及真实CUDA待验。完整审查与3–7天路线见 `MMD_R8_final_cross_review_codex.md`，精确同步/Smoke/正式启动/监控/拉回见 `MMD_R8_execution_plan.md`。
+
+## 2026-11-26 夜间约16小时窗口：YOLO26首轮提前准备
+
+按用户最新决定，架构创新首轮提前纳入今晚候选：R0-full150→B2Long-full150→F3 Test1000导出/融合/包→YOLO26s150→H600导出/统一评分。16小时为窗口估计，允许健康任务超时；不更改冻结E0/E1/F1/F2/F3，不干预当前RT，不自动提交。
+
+- YOLO26：`r8_yolo26.py` + 完整`mmd_r8_yolo26.json`，Train1400/H600，RGB1024/b4/AMP，显式受控AdamW微调；FP32 EMA/optimizer保存、渐进E2ELoss状态及LR/CSV恢复，末轮last，不按H600挑best。one2many dense导出显式end2end=False，NMS.70/conf.001/max1000。
+- 官方YOLO26s资产优先，记录实际URL/SHA及O365v1→COCO预训练链。用户最新允许按官方公开预训练方案记录，不再把COCO-only核查作为延长研究的理由；没有自行下载或安装。未有实机权重/Smoke证据时仍需门控。
+- `r8_yolo26_gate.py` + Smoke启动器验收epoch1中断→epoch2恢复、24图候选坐标映射与进度、核心代码/权重/配置身份；Night启用YOLO26前须匹配有效marker；原E1两组门槛原样保留。
+- `r8_yolo26_eval.py`复用E0比赛AP/WBF、三变体、逐类/场景、同口径互补、200场景配对bootstrap；H600历史复用仍属探索，F3训练内评分不作泛化证据。
+- `run_mmd_r8_night_windows.ps1`复用原E1/F3后台任务和共享R5-A进程/队列，不新建通用调度器。F3独立打包错误保留证据，资源健康及YOLO26预检通过后继续；GPU/共享环境/完整性异常不无条件放行。无YOLO26准入时可不带IncludeYOLO26独立运行E1/F3。
+- 提交次数不设为实验预算上限；所有线上提交保留人工决定、版本、配置、候选及退出码。后续结论仍依真实结果，不因首轮未达门槛否决架构家族。
+
+本轮状态PREPARED / CUDA GATED，Windows任务及真实显存/收敛/恢复/映射待验。历史规划E1约8.2h，YOLO26未测粗留4–7h、其他1–3h；必须以Smoke修正，无强制墙钟终止。完整命令与边界见执行计划第10节；原研究结论保持，剩余不确定性在本次Smoke和正式实验中证伪，不再延长研究。
+
+## 2026-11-26 R9-B：异构查询去重、联合融合与正式候选准备（Codex）
+
+正式最佳仍50.8%。本节增量覆盖旧“RT等待原件/直接融合未定”状态；不覆盖历史原始记录，不改R8 Night/E1/F3/YOLO26排程。两份R9研究同用H600，是分析交叉印证，不是独立测试数据。
+
+| 条目 | 新状态 | 实证、边界与下一步 |
+|---|---|---|
+| RT原始查询直接WBF | SPECIFIC_RECIPE_NEGATIVE | 原RT单模49.7738%，加F1为49.7488%；同簇多RT查询参与分数/几何是重要因素，不能精确归因全部损失 |
+| RT前置NMS .70/w1 | VALIDATED_EXPLORATORY / DEFAULT_GO_PREPARATION | F1/H600 51.285572%，+1.440712pp，原场景CI[+1.077686,+2.038178]；12类正。保持原始300→NMS不预截100→原WBF→最终100 |
+| RT前置NMS .70/w4 | HIGH_YIELD_CONDITIONAL / PRIMARY_FROZEN_CANDIDATE | 52.983937%，+3.139077pp，200场景CI[+2.091218,+4.059053]；对w1额外+1.698365pp、CI[+.940596,+2.238648]，12类及五折正、9类宏+1.821603pp；权重仍是历史H600事后探索，未向>4扩展 |
+| 亲本结构匹配 | CPU_COMPLETED / NO_EQUIVALENCE_CLAIM | RT先验比例1/6的平铺w2.2为52.088289%，平铺每亲本总1为52.038616%，原六亲本分层52.164964%；分数分母/几何/聚类路径不同，不宣称严格等价 |
+| F1先汇一路+去重RT | CONDITIONAL_RESERVE | 无学习二路WBF52.675961%，+2.831102pp，CI[+1.285710,+4.133646]；高IoU区间跨0、uav略负，未超过更简单w4，不增加第三个正式配置 |
+| 去重后固定OOF校准 | CURRENT_COMBINATION_NOT_PROMOTED | 晚期NMS校准51.995818%对控制51.229615%；二路WBF只校准最终分数、几何保持原分为52.484046%，低于匹配无校准52.675961%；固定5折/10箱/prior2，无目标折拟合，不继续改参数追分 |
+| R9-B正式准备 | IMPLEMENTED / WINDOWS_RUNTIME_PENDING | 冻结F2-replace+现有RT-1400，default w1/enhanced w4；独立r9b_submission.py、融合核心、计划任务启动器、两JSON；合成1000ID/cache/pack/verify/project测试通过。只完成准备，未启动真实Test1000或GPU/提交 |
+| RT-full约9h | CONDITIONAL_NEXT_LONG_WINDOW | RT互补证据已足够支持准备；不作为当前低成本RT1400候选前置。原R8队列和YOLO26完成/CPU证据后再安排，优先于额外同族seed；额外全量收益未知，不以榜单阈值选模型或权重 |
+
+迁移纠正：YOLO26当前是one-to-many dense输出+NMS.70；D-FINE等按实际候选协议判断，不推行所有NMS-free模型统一NMS.70。旧独有候选注入失败只停止该具体规则。F2/F3/full成员已训练H600，不在其上选配方。正式部署由F1研究亲本迁移到F2存在未验证风险，不能把+3.139077pp直接加到正式50.8%。
+
+详细原始结果、配对区间、默认/增强/储备/负例、推送/启动/监控/拉回命令见`MMD_R9B_joint_fusion_research.md`及`runs/val/mmd-r9b/`。本轮研究终止，不开展线上调参或更大权重/校准网格。
+
+## 2026-11-26 R9-C：RT权重边界6/8/11（Codex）
+
+仅新增三点，复用冻结F1十二路、RT-1400、NMS .70/不预截100、WBF .75/avg/overflow=false与最终100框；未改R9-B正式配置或F2部署亲本，未连接远端/启动GPU/使用Test1000。
+
+| RT权重 | H600 mAP50–95 | 对w4 Δpp | 当前状态 |
+|---|---:|---:|---|
+| 6 | 53.071118% | +.087181 | SATURATED_EXPLORATORY；AP75−.577162pp，9类宏仅+.020615pp，不晋级 |
+| 8 | 53.083498% | +.099561 | SATURATED_EXPLORATORY；AP75−.785013pp、9类宏−.031678pp，收益由稀类主导，不晋级 |
+| 11 | 52.856532% | −.127405 | CURRENT_RECIPE_NO_GO；AP75/90/95均低于w4，已测边界回落 |
+
+F1侧独有GT诊断（相对RT-NMS Top100、IoU .75）在融合后保留389→371→355→327（w4/6/8/11），显示更高RT权重伴随原有YOLO补位覆盖流失；不是原始候选池独有召回或严格因果分摊。五折/新旧场景/逐类/尺度详见`MMD_R9C_RT_weight_boundary.md`及`runs/val/mmd-r9c/`。
+
+新增三点均未达到执行前固定的Bootstrap资源筛选（相对w4≥+.20pp、AP90下降≤.5pp、9类宏不退化），未进行额外Bootstrap，不伪造区间或称其“统计不显著”。保留R9-B w1默认/w4增强；w6–8仅边界储备，停止于11，不追加更大权重或中间细搜。H600历史复用、事后选权及F1→F2迁移风险不变，任何晋级由用户另行决定。
+
+
+## 2026-11-27 R10：full迁移、YOLO26替换与独立架构
+
+正式记录由用户提供：01 F1 50.1%，02 F2-replace 50.8%，03 R9-B enhanced 52.3%，04 F3 51.6%。R9-B增强已真实提交，覆盖此前“只完成准备”状态；不将正式分数与探索性H600直接对齐。
+
+| ID / 方向 | 本轮状态与优先级 | 证据和下一决策 |
+|---|---|---|
+| R10-B-RTfull | IMPLEMENTED / CUDA_SMOKE_PENDING，P0 | Train2000 RGB RT-DETR-L1024/b2/AMP100ep；复用R7FP32保存/恢复；新任务门禁、共享互斥与日志；本地配方测试通过，Windows和CUDA未验收，未启动正式任务 |
+| R10-B-F3RT1400 | IMPLEMENTED / REAL_CACHE_PACKAGE_PENDING，P0 CPU | 原F3十二路缓存+RT1400原始缓存，NMS.70/w4/WBF.75/top100固定；纯CPU任务可并行；实际新提交包尚待Windows执行 |
+| R10-B-F3RTfull | IMPLEMENTED / WAIT_TRAINING，P0 | 可选训练后自动导出/固定融合/验包；H600完全重叠，不用其分数选择权重或checkpoint；不自动平台提交 |
+| R10-A-Y26 | COMPLETED_TRAINING / CPU_REPLAY，P0 CPU | 150ep/14615.7s；统一单模46.0635%；历史半权加入50.0733%对F1+0.2285pp，场景CI跨0。新比较含R0、B、B2Long及部分R1TTA整组替换、匹配删除、直接加入，固定总权重；不能预先判淘汰或全量晋级 |
+| R10-C-D1 | EXPERIMENT_SPEC / UNIMPLEMENTED，P1 | 一个DEIM-D-FINE-S官方COCO初始化，640/b1/AMP先2epoch含恢复，再固定40ep探索；新增高IoU信息优先于同族seed。显存/小时未知，先实测，不直接用T4推理速度估算训练 |
+| R10-C-DATA / M1 | CONDITIONAL，P1/P2 | 训练侧配准、有效共同像素、Depth位深/无效值/固定范围先验收；再RGB保持式单尺度IR/Depth残差门控，与相同RGB训练对照。早期拼接失败不否定多模态 |
+| R10-C-RF | CONDITIONAL_RESERVE，P2 | RF-DETR-small预训练范围和运行时先确认，原生尺度/b1/AMP恢复Smoke；避免与D1同时扩大框架面 |
+| R9-C后续 | STOP_CURRENT_GRID | w6/8仅微小边际，w11回落，保持正式w4；无新机制不再搜索权重 |
+| LOC缓存重排/旧ROI/参数汤 | STOP_CURRENT_IMPLEMENTATIONS | 历史失败仍有效；仅当训练时有新的质量监督/特征、或同分布高质提议时另开新ID，不通过改箱数继续追H600 |
+
+本轮主报告 `MMD_R10_independent_research.md`、操作文档 `MMD_R10_execution_plan.md`、架构研究 `MMD_R10_architecture_research.md`。历史报告抽取原件 `runs/val/mmd-r10-evidence-audit/attempt-3/audit.json`，退出0。YOLO26本轮回放以最终原始JSON为准，未通过冻结基线复现的尝试仅为失败记录。
+
+
+R10-A最终裁决：24项CPU评分精确复现冻结F1与enhanced；enhanced+26固定预算52.996616%，仅+0.012679pp且AP90-0.731820pp；四组替换均低于enhanced。保留当前正式体系，不新增26部署或Train2000重训。F1 R1翻转+1536两路由26权重2替换达50.240536%，+0.395676pp，200次/364场景CI[-0.281772,+0.738818]pp；对匹配删除+0.773193pp，CI[+0.303049,+1.278224]，仅作F1精简储备。YOLO26相对F1/RT各源top100命中集合并集有106个IoU.90独有GT，但不兑现为当前增强融合净收益。原件 `runs/val/r10-yolo26-cpu/replay.json`、`statistics.json`，均退出0；终止本轮扩搜，下一GPU仍为RTfull，其后单个DEIM-D-FINE-S Smoke。新架构/模态GPU未启动。
+
+## 2026-11-27 R10 Claude 独立研究增量（待交叉审查）
+
+正式最佳52.9%（F3+RT1400，版本05）。全程Mac CPU，8组新实验d1–d8，原始证据`docs/evidence/r10_claude/`（含SHA256SUMS），报告`docs/MMD_R10_independent_research_claude.md`。H600仅用1400训练成员，探索性；Bootstrap为364场景块/200次，不含训练种子方差。
+
+| ID · 方向 | 状态 · 优先级 | 假设与证据 | 最小验证与判据 | GPU / 来源 |
+|---|---|---|---|---|
+| R10C-01 · YOLO26全量/融合 | `NEGATIVE`（待审） | 单模46.06（YOLO11s 1024为43.84/44.03，RT 49.77）；与YOLO11漏检phi .65，与RT .55；叠F1+RT4 −0.07 [−0.57,+0.11]；替r0+b2long w2对“直接删”+0.22 [−0.07,+0.53] [D] | 不全量、不进Test1000；保留候选与last.pt作备件 | 0 · R10 Claude |
+| R10C-02 · RT-DETR-full | `CONDITIONAL` · P0（G0） | 线上F3→F3+RT +1.3，F2→R9-B +1.5；预期全量增量+0.3…+0.8 [I] | 线上≥+0.3；<+0.1则停同族全量 | ~9 h · 已通过CUDA Smoke |
+| R10C-03 · D-FINE 1400干净探针 | `UNTESTED` · P1（G1） | 分布式回归对准IoU≥.85的定位损失（占24.8pp的70%）[D]；机制收益为外部结论 [X]；RF100-VL上RT-DETR优于D-FINE（风险）[X] | 单模AP75/AP90≥RT；对F1+RT4配对增量≥+0.4且正向比例≥.9；先Smoke | ~6–8 h [H] |
+| R10C-04 · IR单模探针（MOD-13） | `UNTESTED` · P1（G2） | A族去除−0.22 [−0.79,+0.04]，同量RGB −0.38 [−0.95,−0.13]：无模态信号；IR单模从未训练 [D] | 补回池漏检≥同配方RGB-B，或融合增量≥+0.3；否则关闭检测器级多模态 | ~1.2–1.5 h |
+| R10C-05 · RT多视图导出 | `UNTESTED` · P1（G3） | YOLO视图无RT时贡献3.3pp，RT仅1视图 [D/H] | H600≥+0.3且正向比例≥.9 | 分钟级 |
+| R10C-06 · RF-DETR(DINOv2)新场景探针 | `CONDITIONAL` · P2（G4） | RT新场景40.04对YOLO 27–31 [D]；强预训练为假设 [H/X] | 新场景≥RT且phi<.5；G1后再排 | 8–12 h [H] |
+| R10C-07 · 跨家族一致性重打分 | `NEGATIVE` | 预注册单形式：52.98→52.79，−0.23 [−0.71,+0.21] [D] | 关闭 | 0 |
+| R10C-08 · YOLO视图扩展 | `NEGATIVE`（边际） | 12→7视图带RT仅−0.26，→4视图−0.73 [D] | 不再投同族视图/种子/TTA | 0 |
+| R10C-09 · 定位瓶颈量化 | `VALIDATED`（诊断） | F1+RT4损失47.0=AP50缺口22.2+定位24.8（70%在IoU≥.85）；框残差每缩10%约+2.2pp（GT引导，非可达上限）；成员间IoU .85–.87高于对GT .81–.83 [D] | 作为G1判据与规划汇率 | 0 |
+
+规划修正：H600融合增益线上兑现约45%（n=2，同一RT缓存/w4），此后按×0.4–0.5换算。YOLO26不是异构（one2many+NMS，CNN内换版本）。
+
+
+## 2026-11-27 R11：新架构与独立模态工程准入
+
+本节覆盖R10旧状态：正式最佳v05 F3+RT1400为52.9%；RTfull真实CUDA Smoke退出0（用户确认），当前正式任务保持不变。本轮未查询、启动或停止远端任务。两份R10报告已交叉阅读；不使用固定线上折算系数，不将共享定位偏差当成标注错误。
+
+| 实验 | 本轮状态 | 冻结协议及下一步 |
+|---|---|---|
+| R11-A DEIM-D-FINE | IMPLEMENTED / WINDOWS_CUDA_PENDING | 固定官方commit，独立环境；L/M优先，只有OOM/512MiB余量失败才向下准入；1024、有效batch2、AMP100ep；恢复和24图Smoke后唯一规模正式训练 |
+| R11-B RT views | IMPLEMENTED / EXPORT_PENDING | RT1400原1024复用，新增flip1024/high1280；六个固定对照，RT总权重4；不修改活跃RTfull方案 |
+| R11-C IR-only | IMPLEMENTED / CUDA_PENDING | 2000份源IR均8位RGB，字节复制；YOLO11s1400/H600、1024/b4/60ep、历史B配方；恢复Smoke后训练/统一评分 |
+| R11-D 数据 | CPU_COMPLETED / EXIT0 | 32组尺寸一致；Depth高字节量化损失成立，但收益因果未知；边缘配准探针不确定，不改输入或标签 |
+| R11-E RF-DETR | SPEC_ONLY / CONDITIONAL | Small/640/b1累积16、24ep规格；独立环境、停止回调和恢复hook未实现；不进自动队列 |
+| YOLO26-full / YOLO11无假设权重搜索 | PAUSED | 沿用R10充分负证据，不重复扩大搜索 |
+
+队列：等待R10正式Train退出0 → RT多视图 → DEIM有限恢复Smoke/100ep/双head候选评分 → IR恢复Smoke/60ep/评分。用户手动启动，健康训练无时限。评分先复现冻结基线；≥+.3pp且AP90退化<.5pp只进入定向统计资格，不自动部署；高IoU独有匹配可支持继续，即使单模低于RT。
+
+主报告 `docs/MMD_R11_research_and_implementation.md`；命令 `docs/MMD_R11_execution_plan.md`；推送清单 `r11_push.zsh`。本地验证 `runs/val/mmd-r11-local-validation/`；数据证据 `runs/val/mmd-r11-data/run_manifest.json`；远端证据待手动运行后生成于 `runs/val/mmd-r11-jobs/`。当前准备交付，不等待RTfull结束。
+
+R11 Windows Setup实机修复：Job20261127-130733在Run初始化向带ValidatePattern参数赋空值时失败，非下载/依赖问题；可选字段空契约修复，GPU依赖仍必填，初始化ErrorRecord/退出码落盘，新增真实子pwsh参数绑定/初始化回归。原失败Job不改写。Queue调整RT TTA→DEIM-D-FINE→IR-only；RTfull20261127-082551不受影响。Mac无pwsh，Windows回归待执行。

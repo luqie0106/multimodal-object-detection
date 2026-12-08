@@ -1,0 +1,305 @@
+{
+  "cases": {
+    "FamilyCap": {
+      "classes_positive": 6,
+      "classes_negative": 6,
+      "leave_one_named_rare_out_pp": {
+        "ball": -0.028468195900188675,
+        "light": 0.006906374713691851,
+        "garbage can": 0.0010958551070896292,
+        "uav": 0.011884202029909353,
+        "tricycle": 0.011290523799612939
+      },
+      "top20_error_delta": {
+        "0.5": {
+          "localization": -2,
+          "duplicate": -5,
+          "TP": 4,
+          "class_and_localization": 1,
+          "classification": 5,
+          "background": -3
+        },
+        "0.75": {
+          "localization": 6,
+          "duplicate": -9,
+          "TP": 0,
+          "class_and_localization": 6,
+          "classification": 0,
+          "background": -3
+        },
+        "0.9": {
+          "localization": -2,
+          "TP": 0,
+          "class_and_localization": 6,
+          "classification": -1,
+          "background": -3
+        },
+        "0.95": {
+          "localization": -5,
+          "TP": 3,
+          "class_and_localization": -8,
+          "classification": 13,
+          "background": -3
+        }
+      },
+      "coverage_counts": {
+        "0.5": 3913,
+        "0.75": 3141,
+        "0.9": 1248,
+        "0.95": 464
+      }
+    },
+    "FamilyMedoid": {
+      "classes_positive": 4,
+      "classes_negative": 8,
+      "leave_one_named_rare_out_pp": {
+        "ball": -0.20743956119643647,
+        "light": -0.2892468117518138,
+        "garbage can": -0.20916907940899046,
+        "uav": -0.2565265773146853,
+        "tricycle": -0.3206478873391024
+      },
+      "top20_error_delta": {
+        "0.5": {
+          "localization": 0,
+          "duplicate": -12,
+          "TP": 6,
+          "class_and_localization": 3,
+          "classification": 9,
+          "background": -6
+        },
+        "0.75": {
+          "localization": 28,
+          "duplicate": -18,
+          "TP": -14,
+          "class_and_localization": 14,
+          "classification": -4,
+          "background": -6
+        },
+        "0.9": {
+          "localization": -3,
+          "duplicate": 1,
+          "TP": -5,
+          "class_and_localization": 34,
+          "classification": -21,
+          "background": -6
+        },
+        "0.95": {
+          "localization": -39,
+          "TP": 36,
+          "class_and_localization": -23,
+          "classification": 32,
+          "background": -6
+        }
+      },
+      "coverage_counts": {
+        "0.5": 3915,
+        "0.75": 3127,
+        "0.9": 1245,
+        "0.95": 494
+      }
+    },
+    "TransferExpanded": {
+      "classes_positive": 10,
+      "classes_negative": 2,
+      "leave_one_named_rare_out_pp": {
+        "ball": 0.22962111840322616,
+        "light": 0.2113574880996959,
+        "garbage can": 0.20064573219488482,
+        "uav": 0.222694605618735,
+        "tricycle": 0.21873071201403593
+      },
+      "top20_error_delta": {
+        "0.5": {
+          "localization": -119,
+          "duplicate": 493,
+          "TP": -1,
+          "class_and_localization": -15,
+          "classification": -235,
+          "background": -123
+        },
+        "0.75": {
+          "localization": -36,
+          "duplicate": 382,
+          "TP": 26,
+          "class_and_localization": -40,
+          "classification": -209,
+          "background": -123
+        },
+        "0.9": {
+          "localization": 339,
+          "duplicate": 18,
+          "TP": 14,
+          "class_and_localization": -107,
+          "classification": -141,
+          "background": -123
+        },
+        "0.95": {
+          "localization": 368,
+          "TP": 2,
+          "class_and_localization": -194,
+          "classification": -53,
+          "background": -123
+        }
+      },
+      "coverage_counts": {
+        "0.5": 3912,
+        "0.75": 3222,
+        "0.9": 1325,
+        "0.95": 475
+      }
+    },
+    "ExpandedContext": {
+      "classes_positive": 9,
+      "classes_negative": 3,
+      "leave_one_named_rare_out_pp": {
+        "ball": 0.2052651261880796,
+        "light": 0.19452706734771266,
+        "garbage can": 0.1911282624071551,
+        "uav": 0.2686169927061747,
+        "tricycle": 0.23138191323966947
+      },
+      "top20_error_delta": {
+        "0.5": {
+          "localization": -90,
+          "duplicate": 216,
+          "TP": -8,
+          "class_and_localization": -12,
+          "classification": -108,
+          "background": 2
+        },
+        "0.75": {
+          "localization": -137,
+          "duplicate": 240,
+          "TP": 15,
+          "class_and_localization": -24,
+          "classification": -96,
+          "background": 2
+        },
+        "0.9": {
+          "localization": 92,
+          "duplicate": 13,
+          "TP": 11,
+          "class_and_localization": -41,
+          "classification": -77,
+          "background": 2
+        },
+        "0.95": {
+          "localization": 115,
+          "TP": 1,
+          "class_and_localization": -90,
+          "classification": -28,
+          "background": 2
+        }
+      },
+      "coverage_counts": {
+        "0.5": 3912,
+        "0.75": 3205,
+        "0.9": 1307,
+        "0.95": 470
+      }
+    },
+    "ExpandedFamilyCredit": {
+      "classes_positive": 7,
+      "classes_negative": 5,
+      "leave_one_named_rare_out_pp": {
+        "ball": -0.06816712211443553,
+        "light": 0.11903877430533207,
+        "garbage can": -0.10503949321941702,
+        "uav": -0.06229183151300156,
+        "tricycle": -0.11503988926470643
+      },
+      "top20_error_delta": {
+        "0.5": {
+          "localization": -110,
+          "duplicate": 285,
+          "TP": 2,
+          "class_and_localization": -11,
+          "classification": -103,
+          "background": -63
+        },
+        "0.75": {
+          "localization": -101,
+          "duplicate": 264,
+          "TP": 13,
+          "class_and_localization": -26,
+          "classification": -87,
+          "background": -63
+        },
+        "0.9": {
+          "localization": 148,
+          "duplicate": 13,
+          "TP": 14,
+          "class_and_localization": -43,
+          "classification": -69,
+          "background": -63
+        },
+        "0.95": {
+          "localization": 175,
+          "TP": 0,
+          "class_and_localization": -91,
+          "classification": -21,
+          "background": -63
+        }
+      },
+      "coverage_counts": {
+        "0.5": 3909,
+        "0.75": 3210,
+        "0.9": 1308,
+        "0.95": 470
+      }
+    },
+    "ExpandedQuality": {
+      "classes_positive": 1,
+      "classes_negative": 11,
+      "leave_one_named_rare_out_pp": {
+        "ball": -0.5604635936288515,
+        "light": -0.41421579005010273,
+        "garbage can": -0.5605165942549015,
+        "uav": -0.6083967636920096,
+        "tricycle": -0.5833701788837292
+      },
+      "top20_error_delta": {
+        "0.5": {
+          "localization": -105,
+          "duplicate": 2544,
+          "TP": -34,
+          "class_and_localization": -57,
+          "classification": -1123,
+          "background": -1225
+        },
+        "0.75": {
+          "localization": 1216,
+          "duplicate": 1159,
+          "TP": 30,
+          "class_and_localization": -135,
+          "classification": -1045,
+          "background": -1225
+        },
+        "0.9": {
+          "localization": 2324,
+          "duplicate": 35,
+          "TP": 43,
+          "class_and_localization": -458,
+          "classification": -719,
+          "background": -1225
+        },
+        "0.95": {
+          "localization": 2396,
+          "TP": 3,
+          "class_and_localization": -774,
+          "classification": -400,
+          "background": -1225
+        }
+      },
+      "coverage_counts": {
+        "0.5": 3888,
+        "0.75": 3266,
+        "0.9": 1341,
+        "0.95": 474
+      }
+    }
+  },
+  "method": "Saved metrics and coverage arrays only",
+  "exit_code": 0
+}

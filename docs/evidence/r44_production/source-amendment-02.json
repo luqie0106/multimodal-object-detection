@@ -1,0 +1,15 @@
+{
+  "recipe_sha256": "1ff2d17fe83375dda9537e5ab0ff04571c7606a276e2c9e978fb26aaf0c21838",
+  "prior_freeze_sha256": "cbb6a80064377ab82e5e907358249da69241a74824f25dc1b50431fb32ba4b46",
+  "changes": {
+    "research/r44_production/adapt.py": {
+      "before": "8c8e279f56ee3a09f2b3b33315267556403d81f54461fcef4c3cd21cfd138e9a",
+      "after": "c4901ab7ef79e64f33e1a3203fb76707ccc69b4d7ebd66ff11c57df72851e864"
+    },
+    "research/r44_production/receipt.py": {
+      "before": "387e76ab8812ce1b7373ad2d9bdd21479e2f98f11acb4a0f304c2d92fe5648f3",
+      "after": "6a85ea6ce00ffdfd2edd78eab72818899605f9e35aba9a9ac1230b73e2660c5f"
+    }
+  },
+  "reason": "Fix missing helper in resume validation and preserve both execution failures; numeric algorithms/parameters unchanged"
+}

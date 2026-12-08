@@ -1,0 +1,108 @@
+{
+  "identity": {
+    "protocol": "mmd-r34-x-full-v1",
+    "recipe": {
+      "schema": "mmd-r34-train2000-v1",
+      "id": "r34-x-full",
+      "repository": "https://github.com/Intellindust-AI-Lab/DEIMv2",
+      "commit": "f005f50ce565e63f6c298feccb51901a98c3d035",
+      "source_root": "runs/ops/r15-research/deimv2/DEIMv2-f005f50ce565e63f6c298feccb51901a98c3d035",
+      "source_archive": "runs/ops/r15-research/deimv2/DEIMv2-f005f50ce565e63f6c298feccb51901a98c3d035.zip",
+      "source_archive_url": "https://codeload.github.com/Intellindust-AI-Lab/DEIMv2/zip/f005f50ce565e63f6c298feccb51901a98c3d035",
+      "source_archive_sha256": "cb9ad7c72b25ab22388c30631ded5a2ffaf54e897bdd421777d3a482923e5a9e",
+      "upstream_config": "configs/deimv2/deimv2_dinov3_x_coco.yml",
+      "initialization": {
+        "path": "weights/pretrained/deimv2/deimv2_dinov3_x_coco.safetensors",
+        "url": "https://huggingface.co/Intellindust/DEIMv2_DINOv3_X_COCO/resolve/b1d81486dce5686b2afcd38a231d086d142c996d/model.safetensors",
+        "revision": "b1d81486dce5686b2afcd38a231d086d142c996d",
+        "sha256": "c15e1860118e6841f8f803219507dbfb630c2aa0164ab723c339b94e554bae7f",
+        "bytes": 205313972
+      },
+      "data_root": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r34-x-full\\data",
+      "training_images": 2000,
+      "validation_images": 0,
+      "epochs": 100,
+      "save_epochs": [],
+      "selection": "final100 EMA only",
+      "imgsz": 1024,
+      "batch_size": 2,
+      "accumulate": 8,
+      "workers": 2,
+      "seed": 0,
+      "amp": true,
+      "flat_epoch": 50,
+      "no_aug_epoch": 8,
+      "warmup_epochs": 3,
+      "matcher_change_epoch": 83,
+      "learning_rate_reference_batch": 32,
+      "ema_decay": 0.99995,
+      "ema_warmups": 2000,
+      "runtime": {
+        "torch": "2.7.1+cu128",
+        "torchvision": "0.22.1+cu128",
+        "transformers": "4.51.3"
+      },
+      "training_annotations": 14417,
+      "aug_end_exclusive": 99,
+      "updates_per_epoch": 125,
+      "wall_seconds": 180000,
+      "slot": {
+        "base": "V16/cross-x-realcredit",
+        "recipe_sha256": "8406bcf24903a06ab8557a1841667c06ab30592bbf03d37e767cd0532f836408",
+        "replace_only": "last XFinal proposal stream (19th)",
+        "weight": 4,
+        "input": "R34 final100 ema.module; FP32 RGB1024, native top300, class NMS .70 once",
+        "keep": "first 18 streams in order, WBF .75 avg, R6/R7 witnesses, original RealCredit head/cutoff/cap"
+      }
+    },
+    "data": {
+      "schema": "r34-train2000-v1",
+      "source_manifest_sha256": "3b397faaad481fa53d6c1b717c271f04c152ea044a0655c8d7d85d49af7913f6",
+      "source_annotation_sha256": {
+        "train.json": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+        "val.json": "0c57974a0a4e56f102a8da8deffcb10e99875bccddc73449291139133ade304d"
+      },
+      "ann_file": "C:\\Users\\96451\\projects\\mmd\\runs\\ops\\r34-x-full\\data\\train2000.json",
+      "annotation_sha256": "7f9e98340850ac4531e705b43e81534bb3640b3f1889d736d4d048feb08da89e",
+      "images": 2000,
+      "annotations": 14417,
+      "visible": "C:\\Users\\96451\\projects\\mmd\\datasets\\Train2000\\visible",
+      "remap": "train annotation ID unchanged; val annotation ID +10389"
+    },
+    "r28_effective_sha256": "da853b70c7d279c54cb8952d509d1e89c793429b1e2dbd4b35bd011de0a48abd",
+    "sources": {
+      "r28_deimv2.py": "0d5c32330746f26bed27fbc945cf5b41a798ccc63e66527ebab03095554090fc",
+      "r15_deimv2.py": "d595e3716ff69f5bc5c6751753874752ef4222a4ddebe01353080d259e3c2824",
+      "r11_deim.py": "72b8288223e34e3561cad7fb0ddcbed76872efdb0f5419469d441444a32bd83c",
+      "r11_deim_runtime.py": "5d9dcaa5f9e8d36fd166b774da08316caf907cbf71ce85dd35b4a0128bec0a9e",
+      "r12_deim_transforms.py": "c554d33d9c61839ce096794a6cf7feda71cc919676da5972f117a6d6f11a7fb9",
+      "r7_rtdetr.py": "853bfd8e7aec8416005822f8ac4869cd9879494b05912a6ab5605ecf32f9fb2e",
+      "r4b_collect_candidates.py": "ee934b728e996f95954413999ea80ed68c3163d432d5bff6b238221968d58a49",
+      "train_bt.py": "15f2b079c79a25bf1a9ac06b0b3d1fb07a99c2586ec9092780c6b01683dbdaf9",
+      "e05_competition_eval.py": "22e1ed8895aa9081875fd4385369caa3cf64fad89a6a3bbbd102f1f57ce728a2",
+      "r34_x_full.py": "144d900430a88e8ce3dc805d2be25fb0b506f39abd1e17c7f1fc4428e55156c1",
+      "r28_managed_worker.py": "74df75c1dbec2cabf16d78056eec62a3220540ae9fb50ef0f87603ad5cd104ab",
+      "r28_recovery.py": "111ef8885a04391a12eb8ed636aae924826e3457c1235fbb693c7b18549914f0",
+      "run_mmd_r34_windows.ps1": "21690de61177094ccb35d2a0cf5056303177fdc106d844f89f33ba3e430b9439",
+      "r34_export.py": "9f4105e0ff654084050adbed31e182d5a2fc75cde46c4f3bacc1c89673df98d6",
+      "r34_evaluate.py": "341b14d0d65c954bb9e9002b477f0800c4bb713a910bcf49e1e272ae12ed96ac",
+      "run_mmd_r34_stage_windows.ps1": "00aedd815c3b6d1fec16d8fdc781f0c4eff67a513739b8f4cde5251ef8caea44",
+      "r5a_windows_process.ps1": "8f5242fcf72c3453afeaa8d438814213d8db6f6069707b6e932621f5e318ff4a",
+      "r18_windows_gpu.ps1": "585368ace6f2244925362a0ae9c01fd517585e460c46074446c98ede817356b0"
+    }
+  },
+  "epochs": 100,
+  "boundaries": 12500,
+  "applied_optimizer_steps": 12489.0,
+  "full_state_sha256": "eb605362316844074b668d40dbb5288cb1256c934be82d064fd92e1434fe8ee2",
+  "selected": "final100-ema.pth",
+  "ema_sha256": "a99c83920c6cf4722b99980f7050fa2f91438b7677e65ede770900d55bf8b57d",
+  "slot": {
+    "base": "V16/cross-x-realcredit",
+    "recipe_sha256": "8406bcf24903a06ab8557a1841667c06ab30592bbf03d37e767cd0532f836408",
+    "replace_only": "last XFinal proposal stream (19th)",
+    "weight": 4,
+    "input": "R34 final100 ema.module; FP32 RGB1024, native top300, class NMS .70 once",
+    "keep": "first 18 streams in order, WBF .75 avg, R6/R7 witnesses, original RealCredit head/cutoff/cap"
+  }
+}
