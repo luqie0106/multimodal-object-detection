@@ -1,6 +1,6 @@
 # R46 11GB 服务器准入报告
 
-2026-12-08，AutoDL RTX 2080 Ti（11,264 MiB，SM 7.5，驱动 535.98）。ECDet-X 已走通真实更新、完整一轮、最小恢复与 H600 导出评分。实际优化和评分使用固定的 Train1400/H600 RGB 图像与竞赛 12 类，初始化为随机权重。外部预训练只做了资产核验及 CPU 形状审计。
+2026-12-09 更新。AutoDL RTX 2080 Ti（11,264 MiB，SM 7.5，驱动 535.98）已完成 ECDet-X 工程准入和随机初始化的 **50 轮 RGB1024 内部实验**。固定末轮 EMA 的 H600 mAP50–95 为 **24.91%**，训练和评分合计约 **4 小时 26 分钟**。优化和评估使用固定的 Train1400/H600 与竞赛 12 类。外部预训练只做了资产和结构核验。[正式结果与审核事项](#正式训练结果与审核事项)
 
 ## ECDet-X 环境和来源
 
@@ -26,7 +26,7 @@ Torch wheel 包含 sm_75，九项 CUDA 算子在 FP16 autocast 中通过前后�
 | 1024 batch 2 短测 | 4 / 8 | 4 | 2.30 | 4.46 / 4.68 GiB |
 | 1024 batch 2 完整一轮 | 695 / 700 | 5（0.71%） | 3.52 | 4.51 / 4.73 GiB |
 
-三阶段均验证了真实检测 loss、有限非零梯度、optimizer 参数变化和 EMA 更新。各次探针独立随机初始化，短测从 GradScaler 65,536 起步。完整一轮的跳步发生在从 0 开始计数的 step 0–3 和 144，最终 scale 为 2,048。完整一轮耗时 397.64 秒。FlatCosine 的前 2,000 个迭代用于 warmup，本轮末 backbone LR 为 3.05375625e-7，其余为 6.1075125e-5。该观测覆盖 warmup，余弦衰减阶段尚无本机实测。
+三阶段均验证了真实检测 loss、有限非零梯度、optimizer 参数变化和 EMA 更新。各次探针独立随机初始化，短测从 GradScaler 65,536 起步。完整一轮的跳步发生在从 0 开始计数的 step 0–3 和 144，最终 scale 为 2,048。完整一轮耗时 397.64 秒。FlatCosine 的前 2,000 个迭代用于 warmup，本轮末 backbone LR 为 3.05375625e-7，其余为 6.1075125e-5。以上准入观测覆盖 warmup。
 
 首次 checkpoint 恢复已精确载入状态，但唯一一次更新被 GradScaler 跳过，保留退出码 1 和失败回执。使用同一检查点重试，在有限的真实批内以一次成功更新收尾，退出 0。模型、EMA、optimizer、scaler 和 epoch 状态分别精确核对了 775、776、2,188、5 个状态项及 epoch 0。恢复峰值 reserved 为 4.89 GiB。
 
@@ -36,7 +36,7 @@ Torch wheel 包含 sm_75，九项 CUDA 算子在 FP16 autocast 中通过前后�
 
 首选内部候选为 RGB1024、batch 2、FP16 AMP、梯度累积 1，按实测采用常规反向传播。以 50 轮作为申请预算，完整一轮实测 6.63 分钟，线性外推为 5.52 GPU 小时。若每轮都导出同规模 H600，外推合计约 6.05 小时。申请保留 7 GPU 小时，覆盖写盘、I/O 波动及固定末轮评测。50 轮与 7 小时分别是拟定轮数和申请预算。
 
-50 轮方案的起始参数为 AdamW、backbone LR `2.5e-6`、其余 LR `5e-4`、weight decay `1.25e-4`，沿用准入配置的零衰减参数组、FP16 GradScaler、EMA、固定尺寸和关闭 MixUp。以 700 步/轮计算，warmup 为 2,000 步，`flat_epoch=24` 与 `mosaic_epoch=24`，`stop_epoch=48`，余弦衰减至基准 LR 的 0.5 倍，末两轮使用弱增强。该组合用于确定资源和验证边界，等初始化获准后以有界更新核对 LR 和数值。
+50 轮方案的起始参数为 AdamW、backbone LR `2.5e-6`、其余 LR `5e-4`、weight decay `1.25e-4`，沿用准入配置的零衰减参数组、FP16 GradScaler、EMA、固定尺寸和关闭 MixUp。以 700 步/轮计算，warmup 为 2,000 步，`flat_epoch=24` 与 `mosaic_epoch=24`，`stop_epoch=48`，余弦衰减至基准 LR 的 0.5 倍，末两轮使用弱增强。正式作业启动前按随机初始化完成了有界更新预检。
 
 准入 YAML 固定为 1 轮。完整一轮验证使用有界更新入口和原生 solver 状态，最小恢复覆盖精确状态加载及随后的真实更新。后续使用固定末轮评测时，需要让训练入口在停增强边界继续当前状态并保留末轮 checkpoint。固定上游 `ECSolver.fit` 在该边界读取 H600 选出的 `best.pth`，且在弱增强阶段停止写 `last.pth`。[固定版本 solver](https://github.com/Intellindust-AI-Lab/EdgeCrafter/blob/d8752b75c9beaecfcdd0e5cd207bae3b6946ae23/ecdetseg/engine/solver/ec_solver.py)
 
@@ -52,6 +52,22 @@ Torch wheel 包含 sm_75，九项 CUDA 算子在 FP16 autocast 中通过前后�
 
 预检目录为 `/root/autodl-tmp/r46/formal-preflight-Wl9bTagR`，退出码 0。warmup 与末轮弱增强各取 12 个真实批，分别完成 7 和 10 次 optimizer 更新，峰值预留显存 5,045,747,712 字节。预检重新载入带有模型、EMA、optimizer、GradScaler 和零基末轮号 49 的检查点。正式目录为 `/root/autodl-tmp/r46/formal-ecdet-x-rgb1024-s46-4Haq0JWO`，launcher PID 13782。目录保存部署哈希、有效配置哈希、`stdout.log`、`stderr.log`、`epochs.jsonl` 及完成后写入的 `exit_code.txt`。[正式配置](../../../tools/teammate/r46_admission/ecdet_x_1024_mmd_formal.yml) · [训练入口](../../../tools/teammate/r46_admission/train_ecdet_formal.py)
 
+## 正式训练结果与审核事项
+
+北京时间 12 月 9 日 01:55:44 写入 H600 评分回执，距启动约 4 小时 26 分 27 秒。完成 50 轮、35,000 批，实际 optimizer 更新 34,977 次，GradScaler 跳过 23 次（0.066%）。逐轮训练累计 15,823.75 秒，平均 5 分 16 秒/轮，峰值预留显存 4.79 GiB。正式作业、H600 导出及评分退出码均为 0。
+
+| 固定末轮 H600 | 第 50 轮 EMA |
+| --- | ---: |
+| mAP50–95 | **24.91%** |
+| AP50 | 41.01% |
+| AP75 | 25.61% |
+
+600 张图像共导出 180,000 个候选，评分覆盖 4,028 个 GT。导出耗时 38.80 秒，评分耗时 1.22 秒。评估固定使用第 50 轮 EMA，训练期间未根据 H600 选择检查点，也未使用 Test1000。该结果来自单种子、RGB 输入的内部实验。现有证据支持 11GB 工程可行性，强池互补性与融合增益待验证。
+
+- 正式检查点 `final.pth` 为 799,483,448 字节，SHA-256 为 `aa940b7eea3759679eb9814ad43a753f035bf346657c0b737ad27355d36db89f`。
+- H600 候选 SHA-256 为 `d4b74c2afba66e4756bdd9cb3fbe83a2db11bf22727fb5159dfccab59f102eca`。完成、导出和评分回执中的检查点哈希一致，导出与评分回执的候选哈希一致。数据、预测和权重留在服务器。提交审核时 AutoDL 重连失败，本节依据作业完成时读取的服务器回执，文件本体未在此次送审时重新哈希。
+- 请队长确认是否将 R46 保留为 11GB 可复现的 RGB 对照，以及是否批准基于缓存的固定 H600 强池配对增益验证。建议先用现有结果做对照，实际融合增益验证后再决定是否转入主线。外部权重的赛事资格仍待明确。
+
 ## Co-DETR 备选
 
 - 从官方 Drive 下载了 `co_deformable_detr_swin_base_3x_coco.pth`。本机校验为 507,000,751 字节，SHA-256 为 `56b80502c1b57cd8ffe272c66fb005158d4a25243102dd1a4396d98d5af7b2ba`，与社区镜像公开的哈希一致。官方表给出 Swin-B、36 轮、300 queries、COCO AP 57.5，配置使用 ImageNet-22K Swin-B 初始化。外部预训练的比赛使用资格待确认。[官方权重](https://drive.google.com/file/d/1uX-9_Eb38FBjyA5HCkEeBwm_TWRRMAFX/view) · [固定版本配置](https://github.com/Sense-X/Co-DETR/blob/26653521e47157fdd819e764b4bb949057ea9f3b/projects/configs/co_deformable_detr/co_deformable_detr_swin_base_3x_coco.py) · [社区哈希](https://huggingface.co/dronefreak/co-deformable-detr-swin-b-3x-coco)
@@ -65,4 +81,4 @@ AutoDL 主目录为 /root/autodl-tmp/r46/admission-install-20261208T045200Z-YDgt
 
 准入脚本、适配配置与上游许可随分支提交。ECDet-X 部署时将准入配置放在 prep/configs/ecdet，同目录复制固定上游的 ecdet.yml，旁侧 dataset 目录复制 coco.yml。run_stage.sh 接收 attempt 根目录、全新的 stage ID、动作及该动作参数。已部署脚本和恢复重试版本的精确字节保存在归档中。Co-DETR 探针与适配文件放在同一目录，run_codetr_sm75.sh 接收全新的阶段目录、Python 前缀、探针路径和安装退出码文件。[准入入口及许可](../../../tools/teammate/r46_admission)
 
-本机已验哈希的 Swin-B 与 ECDet-X COCO-only 权重通过 SSH 同步到独立的 `/root/autodl-tmp/r46/assets-verified-ZWhtyuRA`。该目录的后台复核以 `verify.exit` 记录最终退出码，`verify.stdout.log` 和 `verify.stderr.log` 保存校验明细，退出 0 标记两份服务器副本可用。
+本机已验哈希的 Swin-B 与 ECDet-X COCO-only 权重通过 SSH 同步到独立的 `/root/autodl-tmp/r46/assets-verified-ZWhtyuRA`。后台复核 `verify.exit` 经检查为 0，两份服务器副本已通过校验，明细保存在 `verify.stdout.log` 和 `verify.stderr.log`。
