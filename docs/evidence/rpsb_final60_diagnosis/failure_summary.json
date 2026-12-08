@@ -1,0 +1,26 @@
+{
+  "schema": "mmd-rpsb-final60-diagnosis-failures-v1",
+  "failed_attempts": [
+    {
+      "attempt": "01",
+      "phase": "static",
+      "exit_code": 1,
+      "cause": "NameError: local alias T was not passed to initial_final_parameter_report",
+      "stage_reached": "Final60 EMA loaded; failure occurred during report binding before output write",
+      "peak_rss_mib": 1048.3,
+      "remote": "/home/luqie/projects/mmd/runs/ops/rpsb-final60-diagnosis-20261208/",
+      "local_ignored_archive": "runs/ops/rpsb-final60-diagnosis-20261208/archive/failures/attempt-01-static.*"
+    },
+    {
+      "attempt": "02",
+      "phase": "static",
+      "exit_code": 1,
+      "cause": "NameError: local alias base was not passed to initial_final_parameter_report",
+      "stage_reached": "Final60 EMA loaded; failure occurred during mother patch-embed comparison before output write",
+      "peak_rss_mib": 1065.6,
+      "remote": "/home/luqie/projects/mmd/runs/ops/rpsb-final60-diagnosis-20261208/attempt-02/",
+      "local_ignored_archive": "runs/ops/rpsb-final60-diagnosis-20261208/archive/failures/attempt-02-static.*"
+    }
+  ],
+  "recovery": "Both were diagnostic-script scoping errors with no training, GPU, or data mutation. Attempts 03 and 04 completed static parameter/receipt collection; attempts 05-07 completed forward, gate intervention, and input-hash collection. Raw stderr, stdout, exit markers, and failure JSON remain on TX and in the ignored local archive."
+}

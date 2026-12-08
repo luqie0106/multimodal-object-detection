@@ -1,0 +1,67 @@
+{
+  "schema": "mmd-rpsb-r19-resize-boundary-v1",
+  "sample": "00000376.jpg",
+  "source_dimensions_pil_verified_on_tx": {
+    "visible_wh": [
+      640,
+      360
+    ],
+    "infrared_wh": [
+      640,
+      360
+    ],
+    "visible_bytes": 118874,
+    "infrared_bytes": 71754
+  },
+  "formal_candidate_export_dimensions": {
+    "rpsb": {
+      "path": "docs/evidence/rpsb_final60_archive/receipts/runs/ops/rpsb-train-20261208/post-rpsb/attempt-01/archive/export-real-report.json",
+      "sha256": "feed62afb5ac81e7fcdaa35f7254218251908ae32f4aa64f80e38a63cab2e972",
+      "image_size_wh": [
+        640,
+        360
+      ]
+    },
+    "rgb": {
+      "path": "docs/evidence/rpsb_final60_archive/receipts/runs/ops/rpsb-train-20261208/post-rgb/attempt-01/archive/export-real-report.json",
+      "sha256": "0e4a98c750f0f4639b1a4bfa1c2335399091c8ce71d56c19e89fc97aad4fc4b6",
+      "image_size_wh": [
+        640,
+        360
+      ]
+    }
+  },
+  "resize": {
+    "operation": "Resize to [1024,1024]",
+    "input_from_r19_report": "original image pixels",
+    "x_scale": 1.6,
+    "y_scale": 2.8444444444444446
+  },
+  "r19_observation": {
+    "rgb_gt_center_x": 481.0,
+    "rgb_gt_width_px": 36.0,
+    "ir_response_center_x_estimate_range": [
+      409.0,
+      410.0
+    ],
+    "ir_minus_rgb_dx_original_px_range": [
+      -72.0,
+      -71.0
+    ],
+    "reported_point_dx_original_px": -71.95
+  },
+  "sampler_coordinate_consequence": {
+    "sampling_offset_x_input_px_range": [
+      -115.2,
+      -113.6
+    ],
+    "reported_point_sampling_offset_x_input_px": -115.12,
+    "max_abs_offset_each_axis_input_px": 80.0,
+    "unreachable_shortfall_px_range": [
+      33.6,
+      35.2
+    ],
+    "resized_rgb_gt_width_input_px": 57.6
+  },
+  "scope": "One historical H600 visual correspondence estimate. The ROI/thermal centroid is approximate; this does not estimate Train1400 frequency or prove RPSB failure causality."
+}

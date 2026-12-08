@@ -1,0 +1,167 @@
+{
+  "boundary_and_mask_bias": {
+    "align_corners_top_left_endpoint": {
+      "expected": 1.0057970779778822,
+      "observed": 1.005797028541565
+    },
+    "fully_outside_nonzero_bias": {
+      "expected": 0.125,
+      "observed": 0.125
+    },
+    "half_valid_projection_bias": {
+      "expected": 0.23509963474723528,
+      "observed": 0.2350996732711792
+    },
+    "inside_invalid_nonzero_feature_and_bias": {
+      "expected": 0.125,
+      "observed": 0.125
+    },
+    "pass": true
+  },
+  "cpu_threads": 1,
+  "cuda_initialized": false,
+  "device": "cpu",
+  "elapsed_seconds": 0.02049937500851229,
+  "host": "luqie-TX-linux",
+  "interpretation": "Operator coordinate, padding and effective-mask bias semantics passed; no learned-offset or accuracy claim.",
+  "model_source_sha256": "7fee979c6a125c6263b72683d3d210d13a23816c5db46ef38edf63d533310bb8",
+  "operator": "EffectiveScaleFusion.forward from research/rpsb/model.py",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "schema": "mmd-rpsb-sampler-cpu-check-v1",
+  "script_sha256": "b6c68efc52efeb3d896ea3df6c56465bc87fc7782edd89a7a2c6fce564a0717a",
+  "single_impulse_cases": [
+    {
+      "expected_sigmoid_gate": 0.8807970779778823,
+      "input_px": 8,
+      "offset_feature_cells_xy": [
+        1,
+        0
+      ],
+      "pass": true,
+      "single_impulse_output": 0.8807970285415649,
+      "stride": 8
+    },
+    {
+      "expected_sigmoid_gate": 0.8807970779778823,
+      "input_px": 8,
+      "offset_feature_cells_xy": [
+        -1,
+        0
+      ],
+      "pass": true,
+      "single_impulse_output": 0.8807970285415649,
+      "stride": 8
+    },
+    {
+      "expected_sigmoid_gate": 0.8807970779778823,
+      "input_px": 8,
+      "offset_feature_cells_xy": [
+        0,
+        1
+      ],
+      "pass": true,
+      "single_impulse_output": 0.8807970285415649,
+      "stride": 8
+    },
+    {
+      "expected_sigmoid_gate": 0.8807970779778823,
+      "input_px": 8,
+      "offset_feature_cells_xy": [
+        0,
+        -1
+      ],
+      "pass": true,
+      "single_impulse_output": 0.8807970285415649,
+      "stride": 8
+    },
+    {
+      "expected_sigmoid_gate": 0.8807970779778823,
+      "input_px": 16,
+      "offset_feature_cells_xy": [
+        1,
+        0
+      ],
+      "pass": true,
+      "single_impulse_output": 0.8807970285415649,
+      "stride": 16
+    },
+    {
+      "expected_sigmoid_gate": 0.8807970779778823,
+      "input_px": 16,
+      "offset_feature_cells_xy": [
+        -1,
+        0
+      ],
+      "pass": true,
+      "single_impulse_output": 0.8807970285415649,
+      "stride": 16
+    },
+    {
+      "expected_sigmoid_gate": 0.8807970779778823,
+      "input_px": 16,
+      "offset_feature_cells_xy": [
+        0,
+        1
+      ],
+      "pass": true,
+      "single_impulse_output": 0.8807970285415649,
+      "stride": 16
+    },
+    {
+      "expected_sigmoid_gate": 0.8807970779778823,
+      "input_px": 16,
+      "offset_feature_cells_xy": [
+        0,
+        -1
+      ],
+      "pass": true,
+      "single_impulse_output": 0.8807970285415649,
+      "stride": 16
+    },
+    {
+      "expected_sigmoid_gate": 0.8807970779778823,
+      "input_px": 32,
+      "offset_feature_cells_xy": [
+        1,
+        0
+      ],
+      "pass": true,
+      "single_impulse_output": 0.8807970285415649,
+      "stride": 32
+    },
+    {
+      "expected_sigmoid_gate": 0.8807970779778823,
+      "input_px": 32,
+      "offset_feature_cells_xy": [
+        -1,
+        0
+      ],
+      "pass": true,
+      "single_impulse_output": 0.8807970285415649,
+      "stride": 32
+    },
+    {
+      "expected_sigmoid_gate": 0.8807970779778823,
+      "input_px": 32,
+      "offset_feature_cells_xy": [
+        0,
+        1
+      ],
+      "pass": true,
+      "single_impulse_output": 0.8807970285415649,
+      "stride": 32
+    },
+    {
+      "expected_sigmoid_gate": 0.8807970779778823,
+      "input_px": 32,
+      "offset_feature_cells_xy": [
+        0,
+        -1
+      ],
+      "pass": true,
+      "single_impulse_output": 0.8807970285415649,
+      "stride": 32
+    }
+  ],
+  "torch_version": "2.7.1+cu128"
+}

@@ -1,0 +1,237 @@
+{
+  "schema": "mmd-rpsb-final60-train-input-hashes-v1",
+  "dataset": "Train1400 only; deterministic Resize/RecomputeArea/ConvertPILImage/ConvertBoxes/StackIR path",
+  "tensor_contract": "raw RGB then IR, float32 contiguous, 6x1024x1024, before model normalization",
+  "selected_samples": [
+    {
+      "index": 0,
+      "image_id": 2,
+      "name": "00000008.jpg",
+      "valid_ratio": 0.8195616319444444,
+      "gt_count": 9,
+      "input_tensor_sha256": "de77adc03f59e6f6b2ba046ddb8dd936c4cf1ad95cbb04543fc4f57b0c003b41",
+      "orig_size": [
+        640,
+        360
+      ],
+      "gt_after_resize": 9
+    },
+    {
+      "index": 1216,
+      "image_id": 1715,
+      "name": "shuming_1256_00000326.png",
+      "valid_ratio": 0.9959399112654321,
+      "gt_count": 2,
+      "input_tensor_sha256": "cb71e01d139d97eda6b1b7dee2e9307aa9f1f278167ab22832daaf73378105a9",
+      "orig_size": [
+        1920,
+        1080
+      ],
+      "gt_after_resize": 2
+    }
+  ],
+  "probe_candidates": [
+    {
+      "index": 121,
+      "image_id": 177,
+      "name": "00000515.jpg",
+      "valid_ratio": 0.7422048611111111,
+      "gt_count": 2
+    },
+    {
+      "index": 60,
+      "image_id": 92,
+      "name": "00000364.jpg",
+      "valid_ratio": 0.7427690972222222,
+      "gt_count": 1
+    },
+    {
+      "index": 973,
+      "image_id": 1368,
+      "name": "003315.png",
+      "valid_ratio": 0.7721609760802469,
+      "gt_count": 15
+    },
+    {
+      "index": 0,
+      "image_id": 2,
+      "name": "00000008.jpg",
+      "valid_ratio": 0.8195616319444444,
+      "gt_count": 9
+    },
+    {
+      "index": 486,
+      "image_id": 686,
+      "name": "000261.png",
+      "valid_ratio": 0.8752637924382716,
+      "gt_count": 6
+    },
+    {
+      "index": 1034,
+      "image_id": 1461,
+      "name": "003709.png",
+      "valid_ratio": 0.8759702932098765,
+      "gt_count": 3
+    },
+    {
+      "index": 669,
+      "image_id": 936,
+      "name": "001346.png",
+      "valid_ratio": 0.8770370370370371,
+      "gt_count": 10
+    },
+    {
+      "index": 912,
+      "image_id": 1282,
+      "name": "002965.png",
+      "valid_ratio": 0.8792177854938271,
+      "gt_count": 13
+    },
+    {
+      "index": 851,
+      "image_id": 1192,
+      "name": "002457.png",
+      "valid_ratio": 0.8833179012345679,
+      "gt_count": 12
+    },
+    {
+      "index": 790,
+      "image_id": 1105,
+      "name": "002078.png",
+      "valid_ratio": 0.8846021412037037,
+      "gt_count": 11
+    },
+    {
+      "index": 729,
+      "image_id": 1025,
+      "name": "001715.png",
+      "valid_ratio": 0.8866034915123456,
+      "gt_count": 15
+    },
+    {
+      "index": 608,
+      "image_id": 853,
+      "name": "001015.png",
+      "valid_ratio": 0.9017110339506172,
+      "gt_count": 13
+    },
+    {
+      "index": 1094,
+      "image_id": 1544,
+      "name": "hehe_102_000001_049_00000043.png",
+      "valid_ratio": 0.9398461612654321,
+      "gt_count": 2
+    },
+    {
+      "index": 547,
+      "image_id": 772,
+      "name": "000610.png",
+      "valid_ratio": 0.9579875578703704,
+      "gt_count": 2
+    },
+    {
+      "index": 1399,
+      "image_id": 2000,
+      "name": "shuming_9_00000357.png",
+      "valid_ratio": 0.9717809606481481,
+      "gt_count": 7
+    },
+    {
+      "index": 304,
+      "image_id": 439,
+      "name": "000014_023_suppl_00000174.png",
+      "valid_ratio": 0.9760980902777778,
+      "gt_count": 2
+    },
+    {
+      "index": 425,
+      "image_id": 599,
+      "name": "000021_001_00000265.png",
+      "valid_ratio": 0.9793687307098765,
+      "gt_count": 8
+    },
+    {
+      "index": 182,
+      "image_id": 263,
+      "name": "000007_015_00000313.png",
+      "valid_ratio": 0.9888151041666666,
+      "gt_count": 4
+    },
+    {
+      "index": 1338,
+      "image_id": 1915,
+      "name": "shuming_67_00000001.png",
+      "valid_ratio": 0.9938498263888889,
+      "gt_count": 3
+    },
+    {
+      "index": 243,
+      "image_id": 351,
+      "name": "000012_015_00000253.png",
+      "valid_ratio": 0.9944974922839506,
+      "gt_count": 1
+    },
+    {
+      "index": 1216,
+      "image_id": 1715,
+      "name": "shuming_1256_00000326.png",
+      "valid_ratio": 0.9959399112654321,
+      "gt_count": 2
+    },
+    {
+      "index": 364,
+      "image_id": 517,
+      "name": "000016_039_00000190.png",
+      "valid_ratio": 0.9983005401234568,
+      "gt_count": 3
+    },
+    {
+      "index": 1277,
+      "image_id": 1813,
+      "name": "shuming_35_00000199.png",
+      "valid_ratio": 0.999931037808642,
+      "gt_count": 12
+    },
+    {
+      "index": 1155,
+      "image_id": 1624,
+      "name": "hehe_65_00000229.png",
+      "valid_ratio": 1.0,
+      "gt_count": 8
+    }
+  ],
+  "transform_source_sha256": {
+    "research/rpsb_train.py": "c67744c683d8f0c44ee3e9476cc513bbd9e3cc3a4e5965d34f9869a1c6a3dd95",
+    "research/rpsb/model.py": "7fee979c6a125c6263b72683d3d210d13a23816c5db46ef38edf63d533310bb8",
+    "research/rpsb_detect_admission.py": "90c12d549a4a5bb0f4a65f95fce3ab7a62c07b4b71bf07b35c26276f50c64ec4",
+    "research/r37_scale/crop.py": "0c0101e50feb551884039b767b4fa40c261218fdf10d7488224ef6de4810ec6d",
+    "r12_deim_transforms.py": "c554d33d9c61839ce096794a6cf7feda71cc919676da5972f117a6d6f11a7fb9"
+  },
+  "resources": {
+    "max_rss_kib": 804228,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "memory_kib": {
+      "MemFree": 561136,
+      "MemAvailable": 3863344,
+      "SwapFree": 10810120
+    }
+  },
+  "diagnostic_source_sha256": "2d6deab405e9d082cd3910f0caffa13ae3bcde402d4d8833c981cc69ded03f6e"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "mmd-rpsb-final60-diagnosis-evidence-v1",
+  "remote_root": "/home/luqie/projects/mmd/runs/ops/rpsb-final60-diagnosis-20261208/",
+  "local_ignored_archive": "runs/ops/rpsb-final60-diagnosis-20261208/archive/",
+  "training_run": "/home/luqie/projects/mmd/runs/ops/rpsb-train-20261208/rpsb-60/",
+  "final_ema_sha256": "9b33d6f1aee407a664c8968e5c04da6a8523bb67d66a095f1f0672af9e752098",
+  "complete_json_sha256": "cd7d32ea8fc9a9452b8f96501a1eec19f854a0163fcb6ac7cdcafb1df4192800",
+  "formal_updates": 42000,
+  "ema_updates": 42000,
+  "evidence_files": {
+    "static.json": "b0fe76a8db9593853c6e1156d776738a001db3e2ca0141b16c525826b20ac62d",
+    "forward.json": "01b29ef0cc0915d94440e06d4e8df9b68b9a3274e12245517e6c00d2df902076",
+    "gate-intervention.json": "df82a8f2ef10a777fb0e86920253aae0ef80b5759f885650b41b75132b44b6f5",
+    "input_hashes.json": "30bcd6efe2cb4fae9982896d2b58c94a99359c632e9d065fde0a8bf5bb2c8cb9",
+    "ema_receipt.json": "60d76cba77ba05aaf95748aae650c0db3c223cbc866d63e5c6c8718320aff41d"
+  },
+  "exit_codes": {
+    "static.exit_code.json": 0,
+    "forward.exit_code.json": 0,
+    "intervention.exit_code.json": 0,
+    "input_hash.exit_code.json": 0
+  },
+  "diagnostic_sources": {
+    "static": {"sha256": "a01242090d0984f1ad0acfb41d87d5dff6fb46aa1a28e7540b231c72996e0d9a", "path": "runs/ops/rpsb-final60-diagnosis-20261208/archive/source-snapshots/attempt-04-diagnose.py"},
+    "forward": {"sha256": "91a8b773ed2199393f667924dfa6528249cd19d6d31dfba13b7a559aec062776", "path": "runs/ops/rpsb-final60-diagnosis-20261208/archive/source-snapshots/attempt-05-diagnose.py"},
+    "gate_intervention": {"sha256": "8cf08db8778a3545a638f951175182f2a826211be1c1c1fef73704034eeaf2ba", "path": "runs/ops/rpsb-final60-diagnosis-20261208/archive/source-snapshots/attempt-06-diagnose.py"},
+    "input_hash": {"sha256": "2d6deab405e9d082cd3910f0caffa13ae3bcde402d4d8833c981cc69ded03f6e", "path": "runs/ops/rpsb-final60-diagnosis-20261208/archive/source-snapshots/attempt-07-diagnose.py"}
+  },
+  "primary_sha_files": ["static_source.sha256", "forward_source.sha256", "intervention_source.sha256", "input_hash_source.sha256"],
+  "training_source_hashes_verified_in_static.json": true,
+  "input_resize_contract": "deterministic Resize/RecomputeArea/ConvertPILImage/ConvertBoxes/StackIR; raw RGB then IR float32 6x1024x1024",
+  "input_hashes_match_sample_records": ["forward.json", "gate-intervention.json"],
+  "failure_summary": "failure_summary.json",
+  "raw_logs_and_sample_fragments": "retained on TX; local copies are under the ignored archive, not docs/evidence"
+}
