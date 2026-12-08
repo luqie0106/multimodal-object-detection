@@ -44,8 +44,17 @@ Torch wheel 包含 sm_75，九项 CUDA 算子在 FP16 autocast 中通过前后�
 
 赛事方确认具体外部预训练版本、且模型许可覆盖用途后，按同一 1024 batch 2 参数验证该权重的严格迁移及短更新。仅允许官方训练数据时，可另行批准随机初始化的 RGB 内部实验。该准入只覆盖 RGB 候选，最终多模态方案应按赛事要求使用相应模态。正式长训待队长批准。[竞赛约束](../../COMPETITION_REQUIREMENTS.md#4-竞赛约束)
 
+## Co-DETR 备选
+
+- 从官方 Drive 下载了 `co_deformable_detr_swin_base_3x_coco.pth`。本机校验为 507,000,751 字节，SHA-256 为 `56b80502c1b57cd8ffe272c66fb005158d4a25243102dd1a4396d98d5af7b2ba`，与社区镜像公开的哈希一致。官方表给出 Swin-B、36 轮、300 queries、COCO AP 57.5，配置使用 ImageNet-22K Swin-B 初始化。外部预训练的比赛使用资格待确认。[官方权重](https://drive.google.com/file/d/1uX-9_Eb38FBjyA5HCkEeBwm_TWRRMAFX/view) · [固定版本配置](https://github.com/Sense-X/Co-DETR/blob/26653521e47157fdd819e764b4bb949057ea9f3b/projects/configs/co_deformable_detr/co_deformable_detr_swin_base_3x_coco.py) · [社区哈希](https://huggingface.co/dronefreak/co-deformable-detr-swin-b-3x-coco)
+- 两次下载阶段分别遇到低速 PyPI 和低速 PyTorch CDN，两个 launcher 均保留退出码 143。复用第二次创建的独立 Python 3.7.11 前缀和 25,466,880 字节下载进度，镜像续传通过官方索引的 Torch 与 Torchvision SHA-256 核验。Torch 1.11.0+cu113、Torchvision 0.12.0+cu113、MMCV 1.5.0、MMDetection 2.25.3 的安装和 `pip check` 退出 0，环境占 4.1 GiB。[官方 PyTorch 索引](https://download.pytorch.org/whl/cu113/torch/) · [安装与算子回执](CODETR_RECEIPTS.json)
+- 首次 SM75 算子探针退出 1。原生变形注意力 FP32 前后向通过，Half 输入触发内核不支持错误，ROIAlign 探针使用关键字参数触发旧版 `apply` 签名错误。新目录重试退出 0，ROIAlign 改用位置参数。显式 Half 限制仍在回执中。真实 `MultiScaleDeformableAttention` 模块改为局部 FP32 后，外层 FP16 AMP 的输入和输出均为 FP16，采样偏移、注意力投影和外层投影均得到有限非零梯度，ROIAlign 前后向与 NMS 前向也通过。[FP32 注意力适配](../../../tools/teammate/r46_admission/codetr_fp32_attention.py)
+- Swin-B 36 轮保留为首选备选。下一道门槛为 1024、12 类、真实 batch 1 的整模型更新及显存计量。该配置可在 Torch AMP 下用 `FP32MultiScaleDeformableAttention` 替换 encoder 和 decoder 的 MMCV 变形注意力类型，保留 FP32 参数。当前回执覆盖独立环境和合成算子，整模型资源预算待实测。若 Swin-B 超出 11GB，再用同一门槛评估官方 Swin-T 36 轮。[官方模型表](https://github.com/Sense-X/Co-DETR/blob/26653521e47157fdd819e764b4bb949057ea9f3b/README.md#co-deformable-detr)
+
 ## 回执
 
 AutoDL 主目录为 /root/autodl-tmp/r46/admission-install-20261208T045200Z-YDgtr2。阶段目录分别保留 stdout.log、stderr.log、exit_code.txt 和 JSON。原安装失败及其 10 份日志独立保存在本机。后续阶段日志、回执、配置和部署哈希已打包并复制验证，归档 ecdet-admission-evidence.tar.gz 的 SHA-256 为 1738a7ee404967b5087a28b1e026291cc525c9c7b77d1a9c37cdb4da38338d72。单轮检查点 SHA-256 为 07f610d5da3961152a4b8e3d411d86368c92b400dadd75892d7dfb4f8c9b0dd2，H600 候选 SHA-256 为 b0a66bde9fe711881380161a673086a0165c26b38cae16aeca247a07e23cb6d1。汇总回执随分支保留，原始归档、数据、运行产物和权重保存在 Git 之外。[实测回执](ECDET_RECEIPTS.json)
 
-准入脚本、ECDet-X 适配配置与上游许可随本分支提交。安装脚本用于全新 attempt 目录。部署时将准入配置放在 prep/configs/ecdet，同目录复制固定上游的 ecdet.yml，旁侧 dataset 目录复制 coco.yml。run_stage.sh 接收 attempt 根目录、全新的 stage ID、动作及该动作参数。已部署脚本和恢复重试版本的精确字节保存在归档中。[准入入口及许可](../../../tools/teammate/r46_admission)
+准入脚本、适配配置与上游许可随分支提交。ECDet-X 部署时将准入配置放在 prep/configs/ecdet，同目录复制固定上游的 ecdet.yml，旁侧 dataset 目录复制 coco.yml。run_stage.sh 接收 attempt 根目录、全新的 stage ID、动作及该动作参数。已部署脚本和恢复重试版本的精确字节保存在归档中。Co-DETR 探针与适配文件放在同一目录，run_codetr_sm75.sh 接收全新的阶段目录、Python 前缀、探针路径和安装退出码文件。[准入入口及许可](../../../tools/teammate/r46_admission)
+
+本机已验哈希的 Swin-B 与 ECDet-X COCO-only 权重通过 SSH 同步到独立的 `/root/autodl-tmp/r46/assets-verified-ZWhtyuRA`。该目录的后台复核以 `verify.exit` 记录最终退出码，`verify.stdout.log` 和 `verify.stderr.log` 保存校验明细，退出 0 标记两份服务器副本可用。
