@@ -20,7 +20,7 @@ for phase in ['p0', 'p1', 'p2']:
         print(f'{phase.upper()}: not started / no receipt')
         continue
     fields = [f"{phase.upper()}: {doc.get('status', 'unknown')}", f"stage={doc.get('stage', '?')}"]
-    for key in ['exit_code', 'reason', 'gpu_seconds', 'gpu_seconds_used', 'optimizer_steps', 'total_steps']:
+    for key in ['exit_code', 'reason', 'gpu_wall_seconds', 'gpu_seconds', 'gpu_seconds_used', 'optimizer_steps', 'total_steps']:
         if doc.get(key) is not None:
             fields.append(f'{key}={doc[key]}')
     print(' '.join(fields))

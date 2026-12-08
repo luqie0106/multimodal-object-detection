@@ -34,7 +34,7 @@ A negative result only limits linearly readable incremental information in these
 
 ## P2: conditional and budgeted
 
-Execute only after both P0 and P1 screens pass and remaining measured budget admits the full arm. Fixed offset=0 and fixed small gain (0.1), zero-initialized residual projection and verified RGB-mother equivalence. Use the repaired RGB-only continuation as the equal-budget control. Compare real/off/zero/shuffled IR at fixed export and scoring settings. No additional gate/activation grid or formal long training.
+Execute only after both P0 and P1 screens pass and remaining measured budget admits the full arm. Real-versus-shuffle positivity alone is insufficient if shuffling merely damages RGB performance: inspect the real-versus-RGB and equal-capacity RGB contrasts before calling the effect incremental. If real fusion does not exceed RGB or the equal-capacity RGB control is clearly better, incremental IR information is not established for P2 admission. Fixed offset=0 and fixed small gain (0.1), zero-initialized residual projection and verified RGB-mother equivalence. Use the repaired RGB-only continuation as the equal-budget control. Compare real/off/zero/shuffled IR at fixed export and scoring settings. No additional gate/activation grid or formal long training.
 
 Corrected estimate: approximately 9 minutes training plus 15 minutes export, or 24 GPU minutes total, before CPU scoring. The total authorization is 4320 GPU seconds; count the full wall time of GPU-stage processes conservatively, including setup and exports, and record failures too. Reserve budget before launch, enforce stops, and report a skip if prerequisites or budget fail. Estimates do not constitute measured consumption.
 
