@@ -1,0 +1,31 @@
+{
+  "schema": "mmd-rpsb-v2-matrix-v1",
+  "frozen_at": "2026-12-08",
+  "experiment_id": "mmd-rpsb-v2-mechanism-20261208",
+  "mother": "RGB-only Final60 EMA (runs/ops/rpsb-train-20261208/rgb-60/final-ema.pth); IR patch/projection lineage from RPSB Final60 EMA",
+  "short_schedule": {"updates": 1000, "warmup_updates": 100, "mother_lr_scale": 0.1, "bridge_lr": 0.0001, "data_epochs": [92, 93], "batch": 2, "precision": "bf16"},
+  "constants": {"gate_fixed": 0.1, "gate_floor": 0.05, "sampling_temperature": 4.0, "max_shift_px": 80},
+  "budget": {"max_training_updates": 8020, "gpu_hours_cap": 6.5, "wall_hours_cap": 10, "note": "smoke 20 + 7 arms x 1000 + one optional combination arm x 1000"},
+  "pre_stages": ["smoke", "gate_cf", "mech"],
+  "arms": [
+    {"id": "C0", "kind": "rgb", "desc": "equal-budget RGB-only continuation control"},
+    {"id": "B0", "kind": "rpsb", "gate": "sigmoid", "offset": "tanh", "sampling": "softmax", "desc": "A0 original RPSB structure control"},
+    {"id": "B2", "kind": "rpsb", "gate": "none", "offset": "tanh", "sampling": "softmax", "desc": "A2 gate removed, residual injected directly"},
+    {"id": "B1", "kind": "rpsb", "gate": "fixed", "offset": "tanh", "sampling": "softmax", "desc": "A1 fixed non-zero gate 0.1"},
+    {"id": "B3", "kind": "rpsb", "gate": "floor", "offset": "tanh", "sampling": "softmax", "desc": "A3 sigmoid gate with floor 0.05"},
+    {"id": "B4", "kind": "rpsb", "gate": "sigmoid", "offset": "softsign", "sampling": "softmax", "desc": "offset softsign, same +-80px limit and same initial sampling positions"},
+    {"id": "B5", "kind": "rpsb", "gate": "sigmoid", "offset": "tanh", "sampling": "uniform", "desc": "fixed uniform 1/4 sampling weights"}
+  ],
+  "combination_rule": {
+    "single_passes_if": "H600 NMS0.7 mAP50-95 point deltas all > 0: (real - B0 real), (real - own zero_keepmask), (real - own shuffle_keepmask); no non-finite values",
+    "gate_winner": "passing arm among B1,B2,B3 with the largest delta vs B0",
+    "components": "gate_winner + B4 (if passing) + B5 (if passing)",
+    "run_if": "at least 2 components from different mechanisms; otherwise skipped and recorded",
+    "arm_id": "X1"
+  },
+  "failure_policy": {
+    "retryable": "killed by SIGTERM/SIGHUP (stop/reboot), OSError/EOF/BrokenPipe/ConnectionError, GPU-not-idle race; at most 2 retries per stage",
+    "substantive": "CUDA/CPU OOM, SIGKILL(137), non-finite loss/grad, equivalence violation, strict-load/identity/config errors, non-zero scoring: stage marked FAILED, kept, never counted complete; the arm's remaining stages are skipped; OOM/config/GPU classes stop the whole pipeline (exit 78)",
+    "resume": "training resumes from last.pt only at the 700-update epoch boundary; with no last.pt the partial run directory is quarantined and the arm retrains from scratch (no exact mid-epoch resume claimed)"
+  }
+}

@@ -57,6 +57,55 @@ def safe_label(value):
     return value if isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", value) else None
 
 
+def collect_pipeline(config, sample, runner):
+    """Generic serial-pipeline mode: a systemd unit plus the status.json its orchestrator rewrites every <=120 s."""
+    unit = config.get("unit", "")
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+\.service", unit):
+        raise ValueError("invalid unit")
+    scope = config.get("unit_scope", "user")
+    if scope not in ("system", "user"):
+        raise ValueError("invalid unit_scope")
+    command = ["systemctl"] + (["--user"] if scope == "user" else [])
+    try:
+        raw = runner(command + ["show", unit, "-p", "LoadState", "-p", "ActiveState", "-p", "ExecMainStatus"], text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        sample["reason"] = "unit_query_failed"
+        return sample
+    state = dict(line.split("=", 1) for line in raw.splitlines() if "=" in line)
+    if state.get("LoadState") != "loaded":
+        sample["reason"] = "unit_not_loaded"
+        return sample
+    path = Path(config["status_file"])
+    doc = read(path)
+    active = state.get("ActiveState") in ("active", "activating")
+    sample.update(task_name=safe_label(unit.removesuffix(".service")), experiment=safe_label(doc.get("experiment")),
+                  task_scope="explicit_systemd_unit", stage=safe_label(doc.get("stage")))
+    status = doc.get("status") if doc.get("status") in ("training", "inference", "evaluating", "running", "idle", "failed", "completed") else "unknown"
+    stamp = doc.get("unix") if isinstance(doc.get("unix"), (int, float)) else None
+    fresh = stamp is not None and time.time() - stamp <= 900
+    reason = re.sub(r"[^A-Za-z0-9_.-]", "_", str(doc.get("reason") or ""))[:120] or None
+    if active:
+        if not fresh:
+            status, reason = "unknown", "status_stale"
+    elif state.get("ActiveState") == "failed":
+        status, reason = "failed", reason or "systemd_failed"
+        sample["exit_code"] = int(state.get("ExecMainStatus", 1))
+    elif status not in ("completed", "failed"):
+        status, reason = "idle", "unit_inactive"
+    sample.update(status=status)
+    if reason:
+        sample["reason"] = reason
+    if isinstance(doc.get("exit_code"), int) and "exit_code" not in sample:
+        sample["exit_code"] = doc["exit_code"]
+    n, total = doc.get("optimizer_steps"), doc.get("total_steps")
+    if isinstance(n, int) and isinstance(total, int) and 0 < total and 0 <= n <= total:
+        sample.update(optimizer_steps=n, progress_percent=100 * n / total, progress_basis="optimizer_updates",
+                      progress_at=utc(stamp), progress_freshness="fresh" if fresh else "stale")
+        if isinstance(doc.get("loss"), (int, float)) and math.isfinite(doc["loss"]):
+            sample.update(loss=doc["loss"], loss_basis="last_update_of_current_stage")
+    return sample
+
+
 def collect(config, runner=subprocess.check_output):
     sample = {"status": "unknown", "sampled_at": utc(), "gpu_scope": "host_device_0",
               "gpu_task_attribution": "unknown"}
@@ -71,6 +120,8 @@ def collect(config, runner=subprocess.check_output):
                 sample[key] = None
     except (OSError, subprocess.SubprocessError):
         sample["reason"] = "gpu_query_failed"
+    if config.get("status_file"):
+        return collect_pipeline(config, sample, runner)
     if not config.get("run_dir"):
         sample["reason"] = "config_missing"
         return sample
