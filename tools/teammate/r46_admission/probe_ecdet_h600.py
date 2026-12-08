@@ -1,4 +1,4 @@
-"""Export and score the bounded ECDet-X admission checkpoint on fixed H600."""
+"""Export and score an ECDet-X EMA checkpoint on fixed H600."""
 
 import argparse
 import gzip
@@ -81,6 +81,19 @@ def export(args):
     sys.path.insert(0, str(args.source_root))
     from engine.core import YAMLConfig
 
+    # Admission and the frozen final checkpoint share this exporter. Validate
+    # the checkpoint epoch before constructing the model or starting inference.
+    checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=True)
+    checkpoint_epoch = checkpoint.get("last_epoch") if isinstance(checkpoint, dict) else None
+    if checkpoint_epoch != args.expected_last_epoch:
+        raise ValueError(
+            f"Checkpoint last_epoch mismatch: expected {args.expected_last_epoch}, got {checkpoint_epoch!r}"
+        )
+    if not isinstance(checkpoint.get("ema"), dict) or "module" not in checkpoint["ema"]:
+        raise ValueError("Checkpoint does not contain the expected EMA module state")
+    if args.expected_last_epoch and checkpoint.get("r46_run", {}).get("mode") != "formal":
+        raise ValueError("Fixed endpoint evaluation requires a formal checkpoint")
+
     frozen, by_id = fixed_holdout()
     config = YAMLConfig(str(args.config))
     settings = config.yaml_cfg
@@ -93,10 +106,8 @@ def export(args):
         raise ValueError("Effective evaluation config differs from fixed H600 admission config")
     if not settings["ViTAdapter"]["skip_load_backbone"] or settings["ViTAdapter"]["weights_path"] is not None:
         raise ValueError("Admission disables external backbone loading")
-    checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
     model = config.model
     model.load_state_dict(checkpoint["ema"]["module"], strict=True)
-    checkpoint_epoch = checkpoint["last_epoch"]
     del checkpoint
     device = torch.device("cuda:0")
     model = model.eval().to(device)
@@ -147,10 +158,18 @@ def export(args):
     temporary = output.with_suffix(".tmp")
     save_candidates(temporary, predictions)
     temporary.replace(output)
+    admission = args.expected_last_epoch == 0
+    checkpoint_role = "admission" if admission else "frozen_final"
     return {"status": "complete", "images": len(predictions), "candidates": sum(map(len, predictions.values())),
             "candidate_sha256": digest(output), "holdout_sha256": HOLDOUT_SHA256, "coco_sha256": digest(COCO),
             "config_sha256": digest(args.config), "checkpoint_sha256": digest(args.checkpoint),
-            "checkpoint_last_epoch": checkpoint_epoch, "checkpoint_selection": "one-epoch admission EMA",
+            "checkpoint_last_epoch": checkpoint_epoch, "expected_last_epoch": args.expected_last_epoch,
+            "checkpoint_role": checkpoint_role,
+            "checkpoint_selection": ("EMA from one-epoch random-init admission checkpoint" if admission
+                                     else f"EMA from frozen final checkpoint at last_epoch={checkpoint_epoch}"),
+            "training_scope": ("one-epoch random-init admission" if admission
+                               else "frozen final random-init training run"),
+            "evaluation_scope": "fixed H600 internal evaluation",
             "initialization": "random", "amp_dtype": "float16", "input_hw": [INPUT_SIZE, INPUT_SIZE],
             "query_count": 300, "anchors_shape": list(anchors.shape), "valid_mask_shape": list(valid_mask.shape),
             "projection_check": projection, "inference_seconds": seconds, "images_per_second": 600 / seconds,
@@ -176,10 +195,15 @@ def score(args):
     truth = {image.stem: read_labels(DATASET / "labels" / (image.stem + ".txt"))[0] for image in frozen}
     started = perf_counter()
     metrics = score_competition(truth, predictions)
+    role = exported.get("checkpoint_role", "admission")
     return {"status": "complete", "images": len(truth), "ground_truth": sum(map(len, truth.values())),
             "candidate_sha256": exported["candidate_sha256"], "holdout_sha256": HOLDOUT_SHA256,
             "checkpoint_sha256": exported["checkpoint_sha256"],
-            "scope": "H600 internal admission only, one epoch from random initialization",
+            "expected_last_epoch": exported.get("expected_last_epoch", exported["checkpoint_last_epoch"]),
+            "checkpoint_role": role,
+            "scope": ("H600 internal admission only; one-epoch random initialization"
+                      if role == "admission"
+                      else f"H600 internal frozen-final evaluation only; random-init run at last_epoch={exported['checkpoint_last_epoch']}"),
             "score_seconds": perf_counter() - started, "metrics": metrics}
 
 
@@ -190,6 +214,8 @@ def main():
     exporter.add_argument("--source-root", required=True, type=Path)
     exporter.add_argument("--config", required=True, type=Path)
     exporter.add_argument("--checkpoint", required=True, type=Path)
+    exporter.add_argument("--expected-last-epoch", type=int, default=0,
+                          help="Required checkpoint last_epoch (default: 0 for admission; use 49 for epoch-50 final)")
     scorer = modes.add_parser("score")
     scorer.add_argument("--export-dir", required=True, type=Path)
     for mode in (exporter, scorer):

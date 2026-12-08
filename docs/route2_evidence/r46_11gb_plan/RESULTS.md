@@ -42,7 +42,15 @@ Torch wheel 包含 sm_75，九项 CUDA 算子在 FP16 autocast 中通过前后�
 
 独立 ECDet-X Python 环境占用 6.1 GiB，含 EMA、optimizer 与 scaler 的单轮完整检查点为 799,504,146 字节。额外每保留一份同结构完整检查点，预算约 0.75 GiB。
 
-赛事方确认具体外部预训练版本、且模型许可覆盖用途后，按同一 1024 batch 2 参数验证该权重的严格迁移及短更新。仅允许官方训练数据时，可另行批准随机初始化的 RGB 内部实验。该准入只覆盖 RGB 候选，最终多模态方案应按赛事要求使用相应模态。正式长训待队长批准。[竞赛约束](../../COMPETITION_REQUIREMENTS.md#4-竞赛约束)
+赛事方确认具体外部预训练版本、且模型许可覆盖用途后，按同一 1024 batch 2 参数验证该权重的严格迁移及短更新。本次获准启动的是随机初始化的 RGB 内部实验。该准入只覆盖 RGB 候选，最终多模态方案应按赛事要求使用相应模态。[竞赛约束](../../COMPETITION_REQUIREMENTS.md#4-竞赛约束)
+
+## 正式长训启动
+
+2026-12-08 13:29:17 UTC 在 AutoDL 启动 ECDet-X RGB1024、batch 2、FP16、50 轮。种子 46，Train1400，随机初始化。启动回执确认首轮进入实际 optimizer 更新并已达到 100/700 步。按准入吞吐预算 5 小时 40 分钟至 6 小时，训练进程超时上限 7 小时。
+
+正式入口使用上游逐轮更新函数，在第 49 轮切换弱增强时沿用当前状态。每轮原子保存完整 `last.pth`，保留第 10、20、30、40 轮周期检查点。第 50 轮完成后的同一文件通过 `final.pth` 固定，随后自动导出并评分 H600。H600 只用于固定末轮的内部评估。
+
+预检目录为 `/root/autodl-tmp/r46/formal-preflight-Wl9bTagR`，退出码 0。warmup 与末轮弱增强各取 12 个真实批，分别完成 7 和 10 次 optimizer 更新，峰值预留显存 5,045,747,712 字节。预检重新载入带有模型、EMA、optimizer、GradScaler 和零基末轮号 49 的检查点。正式目录为 `/root/autodl-tmp/r46/formal-ecdet-x-rgb1024-s46-4Haq0JWO`，launcher PID 13782。目录保存部署哈希、有效配置哈希、`stdout.log`、`stderr.log`、`epochs.jsonl` 及完成后写入的 `exit_code.txt`。[正式配置](../../../tools/teammate/r46_admission/ecdet_x_1024_mmd_formal.yml) · [训练入口](../../../tools/teammate/r46_admission/train_ecdet_formal.py)
 
 ## Co-DETR 备选
 
