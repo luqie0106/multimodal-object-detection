@@ -1,0 +1,11 @@
+{
+  "schema": "mmd-rpsb-final60-complementarity-attempt-failure-v1",
+  "attempt": 1,
+  "exit_code": 1,
+  "runner_source_sha256": "eb5e67f1b1ca97bb6d2168e457c0a9d4cbce4b207de380ddca49bb612dbf9ea3",
+  "error_type": "AttributeError",
+  "error": "module research.r45.evaluate has no attribute metrics",
+  "stage": "after input-bank load; before report scoring",
+  "recovery": "Corrected the scorer call to r38_r39_evaluate.metrics and preserved this failed attempt.",
+  "remote_output": "/home/luqie/projects/mmd/runs/ops/rpsb-final60-complementarity-20261208/"
+}

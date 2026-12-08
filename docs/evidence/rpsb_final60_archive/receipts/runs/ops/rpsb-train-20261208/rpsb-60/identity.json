@@ -1,0 +1,26 @@
+{
+  "schema": "mmd-rpsb-formal-train-v1",
+  "arm": "rpsb",
+  "epochs": 60,
+  "offset": 40,
+  "iters_per_epoch": 700,
+  "seed": 20261208,
+  "accumulate": 1,
+  "batch": 2,
+  "precision": "bf16",
+  "smoke_images": 0,
+  "sources": {
+    "research/rpsb_train.py": "c67744c683d8f0c44ee3e9476cc513bbd9e3cc3a4e5965d34f9869a1c6a3dd95",
+    "research/rpsb/model.py": "7fee979c6a125c6263b72683d3d210d13a23816c5db46ef38edf63d533310bb8",
+    "research/rpsb_detect_admission.py": "90c12d549a4a5bb0f4a65f95fce3ab7a62c07b4b71bf07b35c26276f50c64ec4",
+    "research/rpsb_batch2_admission.py": "d423d24621c60763e281a9f5c880c7c6d4b0a56bef7e24bab4ba0dcf04c6eb59",
+    "r38_data.py": "079512deb5b9c56eda252d6164a6b9fddea119776c85af89c4d2c32236bd6ccd",
+    "research/r37_scale/crop.py": "0c0101e50feb551884039b767b4fa40c261218fdf10d7488224ef6de4810ec6d",
+    "r12_deim_transforms.py": "c554d33d9c61839ce096794a6cf7feda71cc919676da5972f117a6d6f11a7fb9"
+  },
+  "route2": {
+    "deimv2_rgbir_model.py": "f277f25fd7b62fc50e99a26cfc1f64acf24182e093ba858e5d43d2b14c7eadea",
+    "dfine_rgbir.py": "80b60490687b0d386c23c1f485aac0a5790f20aeb8a4a6c156c8dcb1d9cd5fa3"
+  },
+  "checkpoint_sha256": "cb8e887c7579c86ac440701591efd98abe182de867f286fae692eb06d43841be"
+}

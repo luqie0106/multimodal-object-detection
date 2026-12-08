@@ -1,0 +1,148 @@
+{
+  "arm": "rpsb",
+  "schedule": "last 60 epochs of the frozen C3 FlatCosine schedule (abs epoch 40..99); fresh quadratic warmup 2100 iterations",
+  "c3_flat_cosine": {
+    "total_epochs": 100,
+    "iters_per_epoch": 700,
+    "warmup_iter": 2100,
+    "flat_epochs": 50,
+    "no_aug_epochs": 8,
+    "lr_gamma": 0.5
+  },
+  "unused_config_entries": {
+    "lr_scheduler": {
+      "type": "MultiStepLR",
+      "milestones": [
+        500
+      ],
+      "gamma": 0.1
+    },
+    "lr_warmup_scheduler": {
+      "type": "LinearWarmup",
+      "warmup_duration": 500
+    }
+  },
+  "matcher_change_epoch_absolute": 83,
+  "matcher_change_run_epoch": 43,
+  "policy": {
+    "name": "stop_epoch",
+    "epoch": [
+      4,
+      50,
+      92
+    ],
+    "ops": [
+      "Mosaic",
+      "RandomPhotometricDistort",
+      "RandomZoomOut",
+      "RandomIoUCrop"
+    ]
+  },
+  "collate": {
+    "base_size": 1024,
+    "base_size_repeat": null,
+    "stop_epoch": 92,
+    "mixup_prob": 0.5,
+    "mixup_epochs": [
+      4,
+      50
+    ],
+    "copyblend_prob": 0.5,
+    "copyblend_epochs": [
+      4,
+      92
+    ],
+    "area_threshold": 100,
+    "num_objects": 3,
+    "with_expand": true,
+    "expand_ratios": [
+      0.1,
+      0.25
+    ],
+    "ema_restart_decay": 0.9999,
+    "data_vis": false,
+    "vis_save": "/home/luqie/projects/mmd/runs/ops/rpsb-train-20261208/rpsb-60/augmentation-vis"
+  },
+  "ops": [
+    "Mosaic",
+    "RandomPhotometricDistort",
+    "RandomZoomOut",
+    "RandomIoUCrop",
+    "SanitizeBoundingBoxes",
+    "RandomHorizontalFlip",
+    "Resize",
+    "SanitizeBoundingBoxes",
+    "RecomputeArea",
+    "ConvertPILImage",
+    "ConvertBoxes",
+    "StackIR"
+  ],
+  "ema": {
+    "type": "ModelEMA",
+    "decay": 0.99995,
+    "warmups": 2000,
+    "start": 0
+  },
+  "clip_max_norm": 0.1,
+  "optimizer_groups": [
+    {
+      "n": 0,
+      "lr": 5e-06,
+      "weight_decay": 0.000125
+    },
+    {
+      "n": 0,
+      "lr": 5e-06,
+      "weight_decay": 0.0
+    },
+    {
+      "n": 74362,
+      "lr": 0.00025,
+      "weight_decay": 0.0
+    },
+    {
+      "n": 22300160,
+      "lr": 0.00025,
+      "weight_decay": 0.000125
+    },
+    {
+      "n": 294912,
+      "lr": 5e-06,
+      "weight_decay": 0.000125
+    },
+    {
+      "n": 384,
+      "lr": 5e-06,
+      "weight_decay": 0.0
+    },
+    {
+      "n": 611943,
+      "lr": 0.00025,
+      "weight_decay": 0.000125
+    }
+  ],
+  "ir_patch_groups": [
+    {
+      "rule_index": 0,
+      "params": [
+        "proj.weight"
+      ],
+      "lr": 5e-06,
+      "weight_decay": 0.000125
+    },
+    {
+      "rule_index": 1,
+      "params": [
+        "proj.bias"
+      ],
+      "lr": 5e-06,
+      "weight_decay": 0.0
+    }
+  ],
+  "crop": "C3 SlotSampler: 350 corner crops (0.625) per epoch; RGB+IR same window; shared by both arms",
+  "area": "recomputed from final pixel boxes after Sanitize",
+  "best_reload": "none; no validation in the loop",
+  "updates_per_epoch": 700,
+  "accumulate": 1,
+  "c3_accumulate_for_reference": 8
+}
