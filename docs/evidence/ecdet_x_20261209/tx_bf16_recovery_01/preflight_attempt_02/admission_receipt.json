@@ -1,0 +1,32 @@
+{
+  "status": "failed",
+  "stage": "ecdet_x_bf16_saved_pair_recovery",
+  "host": "luqie-TX-linux",
+  "started_utc": "2026-12-09T13:22:07Z",
+  "errors": [
+    {
+      "type": "ValueError",
+      "message": "the pinned source receipt does not bind the BF16/Test1000 boundary",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/agent-scripts-02/replay_pair_admission.py\", line 145, in main\n    raise ValueError(\"the pinned source receipt does not bind the BF16/Test1000 boundary\")\nValueError: the pinned source receipt does not bind the BF16/Test1000 boundary\n"
+    }
+  ],
+  "test1000_read": false,
+  "amp_dtype": "bfloat16",
+  "scaler_policy": "explicitly disabled for BF16",
+  "fresh_training_replayed": false,
+  "resource_peak": {
+    "process_ru_maxrss_kib": 22820,
+    "process_ru_maxrss_bytes": 23367680,
+    "cgroup_relative_path": "user.slice/user-1000.slice/user@1000.service/app.slice/mmd-ecdet-gpu-bf16-recovery-02-20261209.service",
+    "cgroup_metrics_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-ecdet-gpu-bf16-recovery-02-20261209.service",
+    "cgroup_metrics_available": true,
+    "memory_current_bytes": 12083200,
+    "memory_peak_bytes": 14057472,
+    "memory_max_bytes": "max",
+    "swap_current_bytes": 0,
+    "swap_peak_bytes": 0,
+    "swap_max_bytes": "max"
+  },
+  "finished_utc": "2026-12-09T13:22:07Z",
+  "duration_seconds": 0.3896827697753906
+}

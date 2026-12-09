@@ -74,10 +74,14 @@ def summarized_update(row: dict[str, Any]) -> dict[str, Any]:
         "loss": row.get("loss"),
         "loss_ddf_dn_3": row.get("loss_components", {}).get("loss_ddf_dn_3"),
         "grad_finite": row.get("grad_finite"),
+        "grad_norm_l2": row.get("grad_norm_l2"),
         "optimizer_step_executed": row.get("optimizer_step_executed"),
         "effective_optimizer_update": row.get("effective_optimizer_update"),
         "ema_updated_for_optimizer_step": row.get("ema_updated_for_optimizer_step"),
+        "ema_updates": row.get("ema_updates"),
+        "ema_max_abs_delta": row.get("ema_max_abs_delta"),
         "parameter_max_abs_delta": row.get("parameter_max_abs_delta"),
+        "gradient_probe_parameter": row.get("gradient_probe_parameter"),
         "lr_applied_by_group": row.get("lr_applied_by_group"),
         "lr_after_scheduler_by_group": row.get("lr_after_scheduler_by_group"),
         "scaler": row.get("scaler"),
@@ -141,7 +145,9 @@ def main() -> int:
                            for row in prior_receipt.get("errors", []))):
             raise ValueError("the pinned BF16 source attempt is not the expected preserved failed replay receipt")
         if (prior_receipt.get("amp_dtype") != "bfloat16"
-                or prior_receipt.get("test1000_read") is not False):
+                or prior_receipt.get(
+                    "test1000_read", prior_receipt.get("data_contract", {}).get("test1000_read")
+                ) is not False):
             raise ValueError("the pinned source receipt does not bind the BF16/Test1000 boundary")
         prior_updates = prior_receipt.get("updates", [])
         effective_prior = [row for row in prior_updates if row.get("effective_optimizer_update")]
@@ -294,13 +300,13 @@ def main() -> int:
         lr_before_a = [float(group["lr"]) for group in solver_a.optimizer.param_groups]
         branch_a = update_once(solver_a, bundle_a["next_batch"], epoch=0, step=next_step)
         require_time_remaining(gpu_started, "branch_a replay update")
+        branch_a_summary = summarized_update(branch_a)
         state_a = selected_state(solver_a, torch)
         rng_a = capture_rng_state(torch)
         lr_after_a = [float(group["lr"]) for group in solver_a.optimizer.param_groups]
         solver_a.optimizer.zero_grad(set_to_none=True)
         del solver_a, cfg_a
         del bundle_a
-        del branch_a
         torch.cuda.synchronize()
         torch.cuda.empty_cache()
         gc.collect()
@@ -310,6 +316,7 @@ def main() -> int:
         lr_before_b = [float(group["lr"]) for group in solver_b.optimizer.param_groups]
         branch_b = update_once(solver_b, bundle_b["next_batch"], epoch=0, step=next_step)
         require_time_remaining(gpu_started, "branch_b replay update")
+        branch_b_summary = summarized_update(branch_b)
         state_b = selected_state(solver_b, torch)
         rng_b = capture_rng_state(torch)
         lr_after_b = [float(group["lr"]) for group in solver_b.optimizer.param_groups]
@@ -317,21 +324,21 @@ def main() -> int:
         component_diff = compare_components(state_a, state_b, torch)
         combined_diff = state_diff_report(state_a, state_b, torch)
         rng_diff = state_diff_report(rng_a, rng_b, torch)
-        loss_delta = abs(float(branch_a["loss"]) - float(branch_b["loss"]))
+        loss_delta = abs(float(branch_a_summary["loss"]) - float(branch_b_summary["loss"]))
         replay_pass = bool(
             combined_diff["max_abs_tensor_difference"] <= TOLERANCE
             and all(row["max_abs_tensor_difference"] <= TOLERANCE for row in component_diff.values())
             and rng_diff["exact"] and rng_diff["max_abs_tensor_difference"] == 0.0
             and math.isfinite(loss_delta) and loss_delta <= TOLERANCE
-            and branch_a["optimizer_step_executed"] and branch_b["optimizer_step_executed"]
-            and branch_a["effective_optimizer_update"] and branch_b["effective_optimizer_update"]
-            and branch_a["ema_updated_for_optimizer_step"] and branch_b["ema_updated_for_optimizer_step"]
-            and branch_a["grad_finite"] and branch_b["grad_finite"]
+            and branch_a_summary["optimizer_step_executed"] and branch_b_summary["optimizer_step_executed"]
+            and branch_a_summary["effective_optimizer_update"] and branch_b_summary["effective_optimizer_update"]
+            and branch_a_summary["ema_updated_for_optimizer_step"] and branch_b_summary["ema_updated_for_optimizer_step"]
+            and branch_a_summary["grad_finite"] and branch_b_summary["grad_finite"]
         )
         pair = {
             "pair_index": 0, "global_step": next_step,
-            "branch_a": summarized_update(branch_a),
-            "branch_b": summarized_update(branch_b),
+            "branch_a": branch_a_summary,
+            "branch_b": branch_b_summary,
             "learning_rates_before": {"branch_a": lr_before_a, "branch_b": lr_before_b},
             "learning_rates_after": {"branch_a": lr_after_a, "branch_b": lr_after_b},
             "probe_file_read_by_branch": {"branch_a": read_a, "branch_b": read_b},
@@ -356,7 +363,7 @@ def main() -> int:
             "rng_diff": rng_diff,
             "numerical_tolerance": TOLERANCE,
             "paired_replay_state_and_rng_within_tolerance": replay_pass,
-            "effective_optimizer_update_after_restore": bool(branch_b["effective_optimizer_update"]),
+            "effective_optimizer_update_after_restore": bool(branch_b_summary["effective_optimizer_update"]),
             "scaler_skip_path_observed_before_restore": False,
             "resume_source_receipt_status_preserved": prior_receipt["status"],
             "independent_probe_file_load_per_branch": True,
