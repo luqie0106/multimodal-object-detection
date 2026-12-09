@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-09T11:19:42Z",
+  "updated_utc": "2026-12-09T11:25:00Z",
   "expected_identity": {
     "filename": "ecdet_x_o3652coco.pth",
     "bytes": 200357826,
@@ -85,10 +85,20 @@
     "cpu_model_weight_load_started": false,
     "logs": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/tx-cpu-load-02/"
   },
-  "next_attempt": {
+  "cpu_stage_03": {
     "unit": "mmd-ecdet-cpu-load-03-20261209",
+    "exit_code": 1,
+    "logs": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/tx-cpu-load-03/",
+    "pretrained_strict_loader_and_ema_sync_completed_before_failure": true,
+    "failure_stage": "optimizer_group_audit",
+    "failure_reason": "audit compared integer id(param) keys to parameter-name strings when computing unassigned parameters; audit implementation bug, not evidence of a missing group",
+    "receipt_and_trace_copied_to": "docs/evidence/ecdet_x_20261209/tx_cpu_stage_03/",
+    "no_gpu_initialized": true
+  },
+  "next_attempt": {
+    "unit": "mmd-ecdet-cpu-load-04-20261209",
     "script": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/agent-scripts-02/tx_cpu_load_job.sh",
-    "run_directory": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/tx-cpu-load-02/",
-    "status": "script corrected and synced; launch pending"
+    "run_directory": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/tx-cpu-load-04/",
+    "status": "audit fix and job path update pending sync"
   }
 }

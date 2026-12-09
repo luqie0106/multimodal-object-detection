@@ -1,0 +1,125 @@
+{
+  "schema": "mmd-kd-recovery-decision-v1",
+  "observed_at_utc": "2026-12-09T11:56:24+00:00",
+  "state_restore_complete": true,
+  "recovery_state_admission_passed": true,
+  "forward_loss_replay_exact": true,
+  "backward_nonbitwise_observed": true,
+  "old_gate_status": {
+    "status": "partial_resume_mismatch",
+    "admission_passed": false,
+    "changed": false,
+    "reason": "native-admission-07 required model/EMA/optimizer bitwise equality after replay; its original receipt remains immutable and false."
+  },
+  "formal_training_authorized": false,
+  "diagnostic_scope": "Reused native-admission-07 KD step-1 checkpoint, same DEIMv2-X Final60 EMA, same LT/C4 Train1400 response caches, same two Train1400 RGB views and same logical step 2. No ordinary arm, teacher inference, zero-KD parity rerun, additional image, H600/Test supervision, export, scoring, or efficacy test.",
+  "step1_restore": {
+    "model": {
+      "exact": true,
+      "loaded_sha256": "0ae3b70946b1c0d000be21711dd0f690284dabffbab098db2fc810baebdca1d8",
+      "checkpoint_sha256": "0ae3b70946b1c0d000be21711dd0f690284dabffbab098db2fc810baebdca1d8"
+    },
+    "ema": {
+      "exact": true,
+      "loaded_sha256": "70e7aa67122f4a6c988f0666aee80d7738fb08f342940157e192c358f6550c52",
+      "checkpoint_sha256": "70e7aa67122f4a6c988f0666aee80d7738fb08f342940157e192c358f6550c52"
+    },
+    "optimizer": {
+      "exact": true,
+      "loaded_sha256": "5511e8b7d37f58b819302661a87eaa7d8f798999124362bef206b060cec31cc2",
+      "checkpoint_sha256": "5511e8b7d37f58b819302661a87eaa7d8f798999124362bef206b060cec31cc2"
+    },
+    "ema_updates_exact": true,
+    "rng_exact": true,
+    "rng_components_exact": {
+      "python": true,
+      "numpy": true,
+      "torch_cpu": true,
+      "torch_cuda": true
+    }
+  },
+  "replay_evidence": {
+    "identical_input_and_random_state": "True: model/EMA/AdamW state and Python, NumPy, Torch CPU, Torch CUDA RNG were byte-exact after restore for each replay.",
+    "forward_outputs": {
+      "tensor_count": 80,
+      "exact_bytes": true,
+      "elements": 1686529,
+      "max_abs": 0.0
+    },
+    "losses": "All loss components were byte-exact between replay 1 and replay 2 and replay 1 exactly matched native-admission-07 uninterrupted logical step 2.",
+    "first_divergence": "Post-clip gradients after backward; forward outputs and loss values remained exact.",
+    "gradients_after_clip": {
+      "tensor_count": 486,
+      "changed_tensor_count": 486,
+      "finite_elements_compared": 22374522,
+      "max_abs_finite": 1.9301078282296658e-05,
+      "rms_finite": 5.615821369816218e-08,
+      "relative_rms_finite": 0.002656379512316062
+    },
+    "model_after_update": {
+      "tensor_count": 989,
+      "changed_tensor_count": 458,
+      "finite_elements_compared": 51206644,
+      "nonfinite_element_count_a": 3040,
+      "nonfinite_element_count_b": 3040,
+      "nonfinite_category_mismatch_tensor_count": 0,
+      "max_abs_finite": 1.360476016998291e-05,
+      "rms_finite": 3.246794292077224e-08,
+      "relative_rms_finite": 1.767223261225464e-08
+    },
+    "ema_after_update": {
+      "tensor_count": 989,
+      "changed_tensor_count": 457,
+      "finite_elements_compared": 51206644,
+      "nonfinite_element_count_a": 3040,
+      "nonfinite_element_count_b": 3040,
+      "nonfinite_category_mismatch_tensor_count": 0,
+      "max_abs_finite": 1.3470649719238281e-05,
+      "rms_finite": 3.2151301602549475e-08,
+      "relative_rms_finite": 1.7499885257566822e-08
+    },
+    "optimizer_after_update": {
+      "tensor_count": 1458,
+      "changed_tensor_count": 972,
+      "finite_elements_compared": 44749530,
+      "max_abs_finite": 1.9301078282296658e-06,
+      "rms_finite": 3.970965549475291e-09,
+      "relative_rms_finite": 6.024793818693065e-07
+    },
+    "optimizer_step_count_equal": true,
+    "nonfinite_anchor_handling": "RMS denominators use only positions finite in both tensors. The same 3040 nonfinite immutable support values occurred in model and EMA states in both replays; no nonfinite category mismatch.",
+    "adamw_loaded_state_alias": "Each replay independently torch.load()ed the immutable step-1 file. Its in-memory AdamW state object changed during optimizer.step (CPU step tensor alias confirmed in a one-parameter TX CPU check); the on-disk checkpoint SHA stayed identical across each replay."
+  },
+  "interpretation": {
+    "established": "No missing model, EMA, optimizer, RNG, input, forward-output, or loss state was observed at the step-1 restore boundary. Exact replay divergence first appears in backward gradients; resulting parameter/EMA/optimizer deltas are numerically bounded by the finite-only metrics above.",
+    "not_established": "This two-image diagnostic does not identify one CUDA kernel as the unique source. Pinned DEIM code uses CUDA grid_sample in deformable-attention paths, but no single-op ablation was performed. It does not prove production resume equivalence or efficacy.",
+    "acceptance_boundary": "Checkpoint/model/EMA/optimizer/RNG restore and fixed-view forward/loss replay are required byte-exact. Backward/update continuation is non-bitwise on this CUDA path and must be evaluated using finite-only numerical deltas; this result does not retroactively change the original native-admission-07 bitwise gate."
+  },
+  "full_cache_and_trainer_boundary": {
+    "train1400_full_teacher_response_cache_coverage": "NOT ESTABLISHED. This run used only two-image LT/C4 Train1400 response caches; the bounded inventory found no complete Train1400 cache in the scoped search, while global absence is not proven.",
+    "formal_trainer_admission": "NOT PASSED. Two-image update/restore diagnostic only; no full cache, full data iterator, export, inference, scoring, archive handoff, or production resume acceptance.",
+    "formal_training_authorized": false
+  },
+  "actual_budget": {
+    "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU, 8 GiB class",
+    "native_admission_07_gpu_tracked_seconds": 4.989495410001837,
+    "native_admission_07_wall_seconds": 13.045213242003229,
+    "native_admission_07_peak_allocated_mib": 2939.0224609375,
+    "native_admission_07_peak_reserved_mib": 3248.0,
+    "resume_diagnostic_02_gpu_tracked_seconds": 3.1816675500012934,
+    "resume_diagnostic_02_wall_seconds": 19.76671926502604,
+    "resume_diagnostic_02_process_max_rss_kib": 5263372,
+    "resume_diagnostic_02_process_max_rss_gib": 5.019542694091797,
+    "shared_gpu_lock": "Released after diagnostic; nvidia-smi returned to 12 MiB used."
+  },
+  "evidence": {
+    "native_attempt07_receipt": "attempt-07-receipt.json",
+    "native_attempt07_provenance": "attempt-07-provenance.json",
+    "resume_diagnostic_receipt": "traces/diagnostic-02-raw/attempt-08-diagnostic-02/diagnostic_receipt.json",
+    "step1_restore_exact": "step1_restore_exact_from_diagnostic02.json",
+    "cpu_adamw_alias_check": "cpu_adamw_state_alias_check.json",
+    "attempt_ledger": "attempt_ledger.json",
+    "progress": "progress_latest.json",
+    "teacher_inventory": "../teacher_tx_inventory.json"
+  }
+}

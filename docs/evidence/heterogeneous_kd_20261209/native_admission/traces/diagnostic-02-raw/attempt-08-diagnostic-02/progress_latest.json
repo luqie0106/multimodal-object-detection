@@ -1,0 +1,39 @@
+{
+  "stage": "diagnostic_complete",
+  "status": "diagnostic_complete",
+  "admission_passed": false,
+  "gpu_tracked_seconds": 3.1816675500012934,
+  "total_wall_seconds": 19.76671926502604,
+  "restore_exact": {
+    "model": {
+      "exact": true,
+      "loaded_sha256": "0ae3b70946b1c0d000be21711dd0f690284dabffbab098db2fc810baebdca1d8",
+      "checkpoint_sha256": "0ae3b70946b1c0d000be21711dd0f690284dabffbab098db2fc810baebdca1d8"
+    },
+    "ema": {
+      "exact": true,
+      "loaded_sha256": "70e7aa67122f4a6c988f0666aee80d7738fb08f342940157e192c358f6550c52",
+      "checkpoint_sha256": "70e7aa67122f4a6c988f0666aee80d7738fb08f342940157e192c358f6550c52"
+    },
+    "optimizer": {
+      "exact": true,
+      "loaded_sha256": "5511e8b7d37f58b819302661a87eaa7d8f798999124362bef206b060cec31cc2",
+      "checkpoint_sha256": "5511e8b7d37f58b819302661a87eaa7d8f798999124362bef206b060cec31cc2"
+    },
+    "ema_updates_exact": true,
+    "rng_exact": true,
+    "rng_components_exact": {
+      "python": true,
+      "numpy": true,
+      "torch_cpu": true,
+      "torch_cuda": true
+    }
+  },
+  "replay1_vs_replay2_exact_bytes": {
+    "outputs": true,
+    "gradients": false,
+    "model": false,
+    "ema": false,
+    "optimizer": false
+  }
+}

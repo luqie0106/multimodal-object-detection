@@ -1,0 +1,13 @@
+{
+  "status": "failed",
+  "stage": "official_weight_cpu_load",
+  "host": "luqie-TX-linux",
+  "device": "cpu",
+  "errors": [
+    {
+      "type": "ValueError",
+      "message": "optimizer parameter assignment is not exact: foreign=0, unassigned=[131200961544416, 131200961544496, 131200961545296, 131200961545376, 131200961545776, 131200961546016, 131200961546096, 131200961546816, 131200961546896, 131200961547296, 131200961547856, 131200961547936, 131200961548016, 131200961548096, 131200961548176, 131200961548256, 131200961548336, 131200961548416, 131200961548656, 131200961549216], duplicated=[]",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/agent-scripts-02/load_pretrained_cpu.py\", line 65, in main\n    init = initialize_fresh_solver(cpu_solver, checkpoint)\n  File \"/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/agent-scripts-02/pretrained_init.py\", line 414, in initialize_fresh_solver\n    model_receipt[\"optimizer_group_audit\"] = audit_optimizer_groups(solver.model, solver.optimizer)\n  File \"/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/agent-scripts-02/pretrained_init.py\", line 308, in audit_optimizer_groups\n    raise ValueError(\nValueError: optimizer parameter assignment is not exact: foreign=0, unassigned=[131200961544416, 131200961544496, 131200961545296, 131200961545376, 131200961545776, 131200961546016, 131200961546096, 131200961546816, 131200961546896, 131200961547296, 131200961547856, 131200961547936, 131200961548016, 131200961548096, 131200961548176, 131200961548256, 131200961548336, 131200961548416, 131200961548656, 131200961549216], duplicated=[]\n"
+    }
+  ]
+}

@@ -8,7 +8,7 @@
 
 这不是可以立即长训的结论。TX 已有强池候选主要是 H600 评估资产；有界检索没有确认完整 Train1400 类别响应缓存，不能把“模型训练于1400图”当作“缓存预测了1400图”。目前先完成教师缓存准入，再决定是否值得占用今晚 GPU；只拿 WBF 硬框续训不能代替本方案。
 
-精确固定提案见 [protocol.json](https://github.com/luqie0106/multimodal-object-detection/blob/67e1c39/research/heterogeneous_kd/protocol.json)，真实教师资产状态见 [教师审计附录](MMD_teacher_asset_audit_20261209.md)。其中 `status` 明确为研究提案，不能作为自动启动长训的授权。
+精确固定提案见 [protocol.json](https://github.com/luqie0106/multimodal-object-detection/blob/51d885e/research/heterogeneous_kd/protocol.json)，真实教师资产状态见 [教师审计附录](MMD_teacher_asset_audit_20261209.md)。其中 `status` 明确为研究提案，不能作为自动启动长训的授权。
 
 ## 已消费的证据及停止边界
 
@@ -131,7 +131,7 @@ GT是精确坐标监督，教师框不会比GT更真；理论上它不会凭空�
 
 新增教师成本和共同输入视图的真实GPU smoke已完成：LT/C4分别保留完整原生300×12 logits/probabilities和框；两教师共享PIL bilinear1024 uint8 RGB的SHA经独立复核一致。学生loader逐字节对齐、真实native损失/参数梯度和恢复链路仍由有界准入验证，不能由教师smoke替代。[教师运行回执](evidence/heterogeneous_kd_20261209/teacher_train8_smoke_execution.json)、[共同视图复核](evidence/heterogeneous_kd_20261209/teacher_shared_view_train2_validation.json)。
 
-核心原型：[response.py](https://github.com/luqie0106/multimodal-object-detection/blob/67e1c39/research/heterogeneous_kd/response.py)，包含元数据拒绝、GT桥接、家族共识、类别条件KL、几何与质量下界、native criterion包装接口；[cpu_contract.py](https://github.com/luqie0106/multimodal-object-detection/blob/67e1c39/research/heterogeneous_kd/cpu_contract.py)验证合成合同。它不是完整训练器，也未宣称真实DEIM输出、训练增强、断点恢复和全链路评分已经准入。
+核心原型：[response.py](https://github.com/luqie0106/multimodal-object-detection/blob/51d885e/research/heterogeneous_kd/response.py)，包含元数据拒绝、GT桥接、家族共识、类别条件KL、几何与质量下界、native criterion包装接口；[cpu_contract.py](https://github.com/luqie0106/multimodal-object-detection/blob/51d885e/research/heterogeneous_kd/cpu_contract.py)验证合成合同。它不是完整训练器，也未宣称真实DEIM输出、训练增强、断点恢复和全链路评分已经准入。
 
 最终 `cpu-05` 在TX CPU通过，耗时1.49秒、peak RSS约517MiB，CUDA未初始化；systemd设MemoryMax1GiB/SwapMax0，结束时MemAvailable12663MiB、PSI avg10=0。回执中的两个源码SHA与本分支最终源码一致；包含质量下界、query去重要求、类别顺序/标注拒绝及stub原生接口零KD等价测试。早期fusion环境缺SciPy的失败完整保留，改用已有 `.r45-envs/ltdetr`，未安装依赖。[最终CPU回执](evidence/heterogeneous_kd_20261209/cpu_contract.json)、[阶段日志与资源记录](evidence/heterogeneous_kd_20261209/cpu05/)。合成接口测试不能替代真实native零KD等价、参数梯度和恢复准入。
 
@@ -147,7 +147,7 @@ GT是精确坐标监督，教师框不会比GT更真；理论上它不会凭空�
 
 缓存生成在用户本轮仅低成本GPU准入授权之外的部分，必须随正式方案一起报预算后决定；不自动生成所有教师全库。若缓存缺失且ECDet准入通过，今晚优先ECDet正式训练，响应KD暂不抢占其窗口。
 
-## 原生真实短段：更新与梯度已跑通，恢复尚未通过
+## 原生真实短段与恢复诊断：状态恢复已核实，原逐比特重放门仍未通过
 
 `native-admission-07` 的launcher和进程退出码均为0，但科研准入回执明确为 `partial_resume_mismatch` / `admission_passed=false`，不能把进程成功当作全链路通过。[实际回执](evidence/heterogeneous_kd_20261209/native_admission/attempt-07-receipt.json)、[来源](evidence/heterogeneous_kd_20261209/native_admission/attempt-07-provenance.json)、[阶段账本](evidence/heterogeneous_kd_20261209/native_admission/attempt_ledger.json)、[接管状态](evidence/heterogeneous_kd_20261209/native_admission/progress_latest.json)。
 
@@ -155,7 +155,11 @@ GT是精确坐标监督，教师框不会比GT更真；理论上它不会凭空�
 
 普通/KD峰值allocated约2939MiB，KD reserved3248MiB。脚本累计前向、损失、反传、更新及零KD检查计时4.9895秒，进程wall13.045秒；这不含早先失败attempt的CUDA context/加载开销，也不是完整数据吞吐基准。两臂第二步分别0.329/0.314秒，均复用相同两图且KD额外测量了梯度，不足以声称KD比普通训练更快。
 
-恢复后的model/EMA/optimizer摘要均未逐比特相等，EMA更新计数一致。当前只有摘要差异，尚不能区分状态漏恢复与CUDA非确定性，更不能无证据放宽阈值。接下来仅复用已保存step1 checkpoint与同batch做必要数值定位，不重做教师推理、普通臂或新增样本；该问题解决前不建议正式蒸馏。没有新AP或固定池增益结论。
+随后只用同一个step1 checkpoint、同一学生初始化、同两张Train1400视图与相同缓存监督做了两次恢复重放；没有重做普通臂、教师推理或零KD等价检查。模型、EMA、AdamW及Python/NumPy/Torch CPU/Torch CUDA RNG在每次step1恢复后逐字节完全一致。固定前向的80个输出tensor（1,686,529个元素）逐字节相等，所有loss分量也完全相等；重放loss还与attempt-07原连续step2回执完全一致。逐次从磁盘重新载入step1文件，磁盘SHA在更新前后不变；单参数CPU核查确认AdamW的CPU `step` tensor会与加载到内存的checkpoint对象别名，更新时只改变该内存副本，所以两个重放没有共用已变异的optimizer state。
+
+数值差异首次出现在反向传播之后：clip后梯度相对RMS为0.0026564、最大有限绝对差1.9301e-5。AdamW更新后模型参数最大有限绝对差1.3605e-5、RMS 3.2468e-8、相对RMS 1.7672e-8；EMA同量级，optimizer state相对RMS 6.0248e-7、最大差1.9301e-6，更新计数相同。RMS只统计两侧都有限的位置；model与EMA的3,040个非有限固定支持值在两次重放中类别一致、没有mask差异。该证据把边界定位到精确恢复后CUDA反向/更新的非逐比特数值差异，没有发现model/EMA/AdamW/RNG遗漏。源码确有CUDA `grid_sample`路径，但本轮没有单算子消融，不能把差异归因到某个特定kernel。
+
+因此，**attempt-07原始 `partial_resume_mismatch` / `admission_passed=false` 保持不变**；恢复状态与前向/loss复现已单独核实，不能据此声称逐比特续训、正式训练器准入或KD有效。全Train1400教师响应覆盖仍未建立：本次只复用LT/C4两图缓存；此前有界检索未发现完整Train1400缓存，但不据此声称全局不存在。导出、推理、评分、归档衔接未运行；正式训练仍需用户今晚决策。恢复诊断实际耗时3.1817 GPU秒、19.7667秒wall、进程峰值RSS 5,263,372 KiB（5.02 GiB）；共享GPU锁已释放。[恢复判断](evidence/heterogeneous_kd_20261209/native_admission/recovery_decision.md)、[机器可读准入边界](evidence/heterogeneous_kd_20261209/native_admission/recovery_decision.json)、[数值回执](evidence/heterogeneous_kd_20261209/native_admission/traces/diagnostic-02-raw/attempt-08-diagnostic-02/diagnostic_receipt.json)、[逐项step1恢复核对](evidence/heterogeneous_kd_20261209/native_admission/step1_restore_exact_from_diagnostic02.json)。没有新AP或固定池增益结论。
 
 ## 有限的一手研究对照
 

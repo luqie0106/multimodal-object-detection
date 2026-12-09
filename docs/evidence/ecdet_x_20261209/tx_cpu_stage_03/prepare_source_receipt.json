@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "stage": "prepare_isolated_edgecrafter_source",
+  "updated_utc": "2026-12-09T11:14:38Z",
+  "source_commit": "d8752b75c9beaecfcdd0e5cd207bae3b6946ae23",
+  "source_archive": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/EdgeCrafter-d8752b75.zip",
+  "source_archive_bytes": 1018958,
+  "source_archive_sha256": "a993e375964d476c61cddd81e5ac6cfe233b2b75b6b86a98d97ce4e50cc8606a",
+  "upstream_source_root": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/source/EdgeCrafter-d8752b75c9beaecfcdd0e5cd207bae3b6946ae23/ecdetseg",
+  "archive_extraction_identity": {
+    "exact_file_set": true,
+    "member_count": 75,
+    "all_member_bytes_match_archive": true
+  },
+  "upstream_criterion_sha256": "298cc31b119b7a60e063559c820bdad750b0148e22b9d5a64d82ae074025f235",
+  "patched_source_root": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/source-guarded-03/ecdetseg",
+  "patched_criterion_sha256": "bfddfb21ac0d9659b64762d107d488e66bef0d6538b5beb0ef64e5096678691f",
+  "patch_id": "ecdet-raw-loss-fail-closed-v1",
+  "exact_replacements": 1,
+  "change": "replace criterion loss nan_to_num with a pre-return finite check that raises",
+  "raw_loss_guard_cpu_validation": {
+    "finite_value_preserved": true,
+    "nonfinite_values_raise": {
+      "nan": "raised",
+      "posinf": "raised",
+      "neginf": "raised"
+    },
+    "torch_version": "2.7.1+cu128",
+    "device": "cpu"
+  },
+  "upstream_tree_modified": false
+}
