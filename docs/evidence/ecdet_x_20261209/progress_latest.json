@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-09T12:24:51Z",
+  "updated_utc": "2026-12-09T12:58:15Z",
   "stage": "ecdet_x_migration_and_admission",
   "status": "in_progress",
   "official_checkpoint": {
@@ -88,9 +88,9 @@
     "bounded_admission_entry": "research/ecdet_x/train_admission.py",
     "raw_loss_fail_closed_source_patch": "prepared_source_patch_cpu_validated_on_tx",
     "source_config_overlay_builder": "passed_on_tx",
-    "real_cpu_model_weight_load": "passed",
-    "gpu_train_restore_admission": "not_admitted: first real FP16 batch failed raw loss finite guard at loss_ddf_dn_3; awaiting criterion precision analysis",
-    "h600_subset_export_score_archive_handoff": "pending"
+    "real_cpu_model_weight_load": "passed; CPU04 receipt retained and reused",
+    "gpu_train_restore_admission": "not admitted: FP16 fails finite-gradient/raw-prediction path; BF16 has finite training and restore guards but paired replay state mismatch",
+    "h600_subset_export_score_archive_handoff": "not run because BF16 replay admission failed"
   },
   "training_policy": {
     "formal_candidate_epochs": 50,
@@ -98,8 +98,9 @@
     "formal_training_started": false,
     "admission_gpu_time_cap_seconds": 600,
     "test1000_read": false,
-    "admission_gpu_time_used_seconds": 7.737391233444214,
-    "admission_batch_attempts_used": 1
+    "admission_gpu_time_used_seconds": 29.88606071472168,
+    "admission_batch_attempts_used": 9,
+    "latest_admission_status": "not_admitted; stop after single BF16 bounded run, no export or further precision route"
   },
   "gpu_admission_attempts": [
     {
@@ -107,7 +108,7 @@
       "unit": "mmd-ecdet-gpu-fp16-01-20261209.service",
       "status": "failed_before_training",
       "exit_code": 1,
-      "reason": "idle guard rejected a 12% utilization sample despite 12 MiB used and no compute apps",
+      "reason": "idle guard rejected 12% utilization despite 12 MiB use and no compute apps",
       "gpu_seconds_charged": 1.3911755084991455,
       "batch_attempts_charged": 0,
       "receipt": "docs/evidence/ecdet_x_20261209/tx_gpu_fp16_01/admission_receipt.json"
@@ -117,17 +118,65 @@
       "unit": "mmd-ecdet-gpu-fp16-02-20261209.service",
       "status": "failed_raw_criterion_guard",
       "exit_code": 1,
-      "reason": "raw criterion loss loss_ddf_dn_3 was non-finite; raw predictions finite; backward and optimizer update not reached",
-      "elapsed_gpu_seconds": 7.737391233444214,
+      "reason": "raw loss loss_ddf_dn_3 non-finite before backward; predictions finite",
+      "gpu_seconds_charged": 6.346215724945068,
       "batch_attempts_charged": 1,
+      "receipt": "docs/evidence/ecdet_x_20261209/tx_gpu_fp16_02/admission_receipt.json"
+    },
+    {
+      "attempt_id": "gpu-admission-fp16-03",
+      "unit": "mmd-ecdet-gpu-fp16-03-20261209.service",
+      "status": "failed_gradient_overflow_then_raw_prediction_guard",
+      "exit_code": 1,
+      "reason": "FP32 criterion made all raw losses finite including loss_ddf_dn_3=0; two FP16 GradScaler steps skipped with nonfinite gradients; next forward outputs.pred_logits non-finite; no optimizer/EMA update",
+      "gpu_seconds_charged": 7.652650594711304,
+      "batch_attempts_charged": 3,
       "resource_peak": {
-        "process_ru_maxrss_bytes": 2388590592,
-        "cgroup_memory_peak_bytes": 2030837760,
-        "swap_peak_bytes": 0
+        "cgroup_memory_bytes": 2332344320,
+        "swap_bytes": 0
       },
-      "receipt": "docs/evidence/ecdet_x_20261209/tx_gpu_fp16_02/admission_receipt.json",
-      "ledger": "docs/evidence/ecdet_x_20261209/tx_gpu_fp16_02/gpu_budget_ledger.json",
-      "interpretation": "engineering admission failure; no model quality or convergence conclusion"
+      "receipt": "docs/evidence/ecdet_x_20261209/tx_gpu_fp16_03/admission_receipt.json"
+    },
+    {
+      "attempt_id": "gpu-admission-bf16-01",
+      "unit": "mmd-ecdet-gpu-bf16-01-20261209.service",
+      "status": "failed_resume_replay_state_mismatch",
+      "exit_code": 1,
+      "amp_dtype": "bfloat16",
+      "scaler_enabled": false,
+      "reason": "3 fresh batches had finite loss/gradient and BF16 model outputs; optimizer and EMA updated. Restore guards and RNG restore passed. Replay pair loss delta=0 and RNG exact, but combined model/EMA/optimizer/scaler state differed in 1244 of 3158 tensor leaves; max absolute delta was Inf; grad norms differed 7839.9673 vs 7815.2197.",
+      "lr_applied_group_a": [
+        2.5e-12,
+        2.5e-12,
+        5e-11,
+        5e-11,
+        5e-10,
+        5e-10
+      ],
+      "lr_applied_group_b": [
+        2.5e-12,
+        2.5e-12,
+        5e-11,
+        5e-11,
+        5e-10,
+        5e-10
+      ],
+      "gpu_seconds_charged": 14.496019124984741,
+      "batch_attempts_charged": 5,
+      "resource_peak": {
+        "cgroup_memory_bytes": 6699225088,
+        "process_rss_bytes": 6838878208,
+        "swap_bytes": 0
+      },
+      "receipt": "docs/evidence/ecdet_x_20261209/tx_gpu_bf16_01/admission_receipt.json"
     }
-  ]
+  ],
+  "source_patch_v2": {
+    "status": "passed",
+    "patch_id": "ecdet-fp32-criterion-and-raw-loss-fail-closed-v2",
+    "upstream_criterion_sha256": "298cc31b119b7a60e063559c820bdad750b0148e22b9d5a64d82ae074025f235",
+    "patched_criterion_sha256": "561e20b547f88937a875cd4553e517b20fbd558a826b7c0bf0edaa42af0d3e26",
+    "cpu_receipt": "docs/evidence/ecdet_x_20261209/tx_source_fp32_v2/prepare_source_receipt.json",
+    "cpu_numeric_proof": "torch 2.7.1+cu128 CPU: FP16 sum(2x300x4x33 ones)=Inf; Inf*0 nonfinite; FP32 sum=79200 and zero term finite; nested floating outputs promoted; int/bool identity preserved; autograd gradient finite zero"
+  }
 }

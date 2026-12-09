@@ -203,7 +203,7 @@ def acquire_gpu_lock() -> tuple[int, Path]:
     return fd, path
 
 
-def build_solver(source: Path, config: Path, output: Path, torch):
+def build_solver(source: Path, config: Path, output: Path, torch, amp_dtype):
     from engine.core import YAMLConfig
     from engine.solver import TASKS
 
@@ -220,8 +220,20 @@ def build_solver(source: Path, config: Path, output: Path, torch):
     solver.train()
     if solver.device.type != "cuda":
         raise RuntimeError(f"admission requires CUDA, got {solver.device}")
-    if solver.scaler is None or not solver.scaler.is_enabled() or solver.ema is None:
-        raise RuntimeError("expected enabled GradScaler and EMA")
+    if solver.ema is None:
+        raise RuntimeError("expected EMA")
+    if solver.scaler is None:
+        if amp_dtype == torch.float16:
+            raise RuntimeError("FP16 admission requires the configured enabled GradScaler")
+        solver.scaler = torch.amp.GradScaler("cuda", enabled=False)
+    if amp_dtype == torch.bfloat16:
+        if solver.scaler.is_enabled():
+            solver.scaler = torch.amp.GradScaler("cuda", enabled=False)
+        if solver.scaler.is_enabled():
+            raise RuntimeError("BF16 admission requires an explicitly disabled GradScaler")
+    elif not solver.scaler.is_enabled():
+        raise RuntimeError("FP16 admission requires the configured enabled GradScaler")
+    solver.amp_dtype = amp_dtype
     loader = solver.train_dataloader
     if len(loader.dataset) != 1400 or len(loader) != 700 or loader.batch_size != BATCH_SIZE:
         raise RuntimeError("effective loader must be Train1400, batch2, 700 steps")
@@ -401,8 +413,7 @@ def main() -> int:
             amp_dtype=args.amp_dtype,
         )
         seed_all(46, torch)
-        cfg1, solver1 = build_solver(source, config, output, torch)
-        solver1.amp_dtype = amp_dtype
+        cfg1, solver1 = build_solver(source, config, output, torch, amp_dtype)
         require_time_remaining(gpu_admission_started, "first solver construction")
         contract = data_contract(cfg1, source)
         init_receipt = initialize_fresh_solver(solver1, weights)
@@ -428,7 +439,7 @@ def main() -> int:
                       ema_policy="update only after a real optimizer.step; GradScaler-skipped steps do not update EMA",
                       criterion_policy="recursively promote floating detector outputs to FP32 at criterion entry, then fail closed on raw losses before sanitation",
                       criterion_context_policy=f"detector forward under {args.amp_dtype} autocast; ECCriterion recursively promotes floating outputs to FP32 before matching/loss computation, retaining autograd; raw model output dtypes are recorded",
-                      scaler_skip_policy="finite raw loss is required; enabled GradScaler overflow skips optimizer/EMA and must reduce the scaler before retry")
+                      scaler_skip_policy=("BF16 uses an explicitly disabled GradScaler; non-finite gradients fail before optimizer/EMA" if args.amp_dtype == "bfloat16" else "FP16 uses the configured GradScaler; skipped overflow steps do not update optimizer/EMA"))
         expected_lrs = [2.5e-6, 2.5e-6, 5e-5, 5e-5, 5e-4, 5e-4]
         if sorted(solver1.optimizer_base_lrs) != expected_lrs:
             raise RuntimeError(f"unexpected AdamW base learning rates: {solver1.optimizer_base_lrs}")
@@ -480,6 +491,8 @@ def main() -> int:
         admission_meta = {
             "official_weight_sha256": OFFICIAL_CHECKPOINT_SHA256,
             "source_commit": "d8752b75c9beaecfcdd0e5cd207bae3b6946ae23",
+            "amp_dtype": args.amp_dtype,
+            "scaler_policy": "disabled for BF16" if args.amp_dtype == "bfloat16" else "enabled FP16 GradScaler",
             "config_sha256": file_sha256(config),
             "train_annotation_sha256": contract["train"]["sha256"],
             "h600_annotation_sha256": contract["validation"]["sha256"],
@@ -505,8 +518,7 @@ def main() -> int:
         # RNG state, and replays the identical already-transformed real batch.
         bundle = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
         seed_all(46, torch)
-        cfg2, solver2 = build_solver(source, config, output, torch)
-        solver2.amp_dtype = amp_dtype
+        cfg2, solver2 = build_solver(source, config, output, torch, amp_dtype)
         require_time_remaining(gpu_admission_started, "restored solver construction")
         solver2.load_state_dict(bundle["solver_state"])
         geometry_handles.extend(install_geometry_hooks(solver2, geometry_record))

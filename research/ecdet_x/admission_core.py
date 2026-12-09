@@ -523,30 +523,56 @@ def make_checkpoint_safe_batch(batch, torch):
 
 
 def state_diff_report(expected, actual, torch) -> dict[str, Any]:
-    """Report exact and maximum absolute differences over nested solver state."""
+    """Compare finite state values; equal immutable +/-inf supports have zero error."""
     exact = compare_nested_state(expected, actual, torch)
     maximum = 0.0
     compared_tensors = 0
+    matched_nonfinite_values = 0
+    nonfinite_mismatch_tensors = 0
 
     def walk(left, right):
-        nonlocal maximum, compared_tensors
+        nonlocal maximum, compared_tensors, matched_nonfinite_values, nonfinite_mismatch_tensors
         if isinstance(left, dict) and isinstance(right, dict):
+            if set(left) != set(right):
+                maximum = float("inf")
             for key in set(left) & set(right):
                 walk(left[key], right[key])
         elif torch.is_tensor(left) and torch.is_tensor(right):
             compared_tensors += 1
-            if left.numel():
-                delta = (left.detach().float().cpu() - right.detach().float().cpu()).abs()
-                if not torch.isfinite(delta).all():
+            a, b = left.detach().cpu(), right.detach().cpu()
+            if a.shape != b.shape or a.dtype != b.dtype:
+                maximum = float("inf")
+                return
+            if not a.is_floating_point():
+                if not torch.equal(a, b):
                     maximum = float("inf")
-                else:
-                    maximum = max(maximum, float(delta.max().item()))
+                return
+            # NaNs are never an accepted model/optimizer state, including paired NaNs.
+            if torch.isnan(a).any() or torch.isnan(b).any():
+                maximum = float("inf")
+                nonfinite_mismatch_tensors += 1
+                return
+            if (not torch.equal(torch.isposinf(a), torch.isposinf(b))
+                    or not torch.equal(torch.isneginf(a), torch.isneginf(b))):
+                maximum = float("inf")
+                nonfinite_mismatch_tensors += 1
+                return
+            finite = torch.isfinite(a) & torch.isfinite(b)
+            matched_nonfinite_values += int((~finite).sum().item())
+            if finite.any():
+                delta = (a[finite].float() - b[finite].float()).abs()
+                maximum = max(maximum, float(delta.max().item()))
         elif isinstance(left, (list, tuple)) and isinstance(right, type(left)):
+            if len(left) != len(right):
+                maximum = float("inf")
             for a, b in zip(left, right):
                 walk(a, b)
+        elif type(left) is not type(right) or left != right:
+            maximum = float("inf")
 
     walk(expected, actual)
     return {**exact, "compared_tensor_leaves": compared_tensors,
-            "max_abs_tensor_difference": maximum}
-
-
+            "max_abs_tensor_difference": maximum,
+            "matched_nonfinite_support_values": matched_nonfinite_values,
+            "nonfinite_mismatch_tensor_leaves": nonfinite_mismatch_tensors,
+            "comparison_policy": "finite absolute differences; matching +/-inf support positions contribute zero; NaNs, shape/dtype/structure/counter differences reject"}

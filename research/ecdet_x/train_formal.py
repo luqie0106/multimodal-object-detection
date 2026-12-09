@@ -96,7 +96,7 @@ def require_identity_match(saved: dict[str, Any], expected: dict[str, Any]) -> N
         "source_commit", "source_archive_sha256", "official_checkpoint_sha256",
         "config_sha256", "train_annotation_sha256", "h600_annotation_sha256",
         "train_manifest_sha256", "h600_manifest_sha256", "raw_loss_guard_patch_id",
-        "raw_loss_guard_criterion_sha256",
+        "raw_loss_guard_criterion_sha256", "amp_dtype",
     )
     mismatches = {key: {"saved": saved.get(key), "expected": expected.get(key)}
                   for key in keys if saved.get(key) != expected.get(key)}
@@ -124,6 +124,7 @@ def main() -> int:
     parser.add_argument("--pretrained-checkpoint", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--resume", type=Path)
+    parser.add_argument("--amp-dtype", choices=("float16", "bfloat16"), default="float16")
     args = parser.parse_args()
 
     output = args.output_dir.resolve()
@@ -184,6 +185,10 @@ def main() -> int:
         memory_before = memory_snapshot()
         if not torch.cuda.is_available() or torch.cuda.get_device_capability(0) != (12, 0):
             raise RuntimeError("formal training requires the existing RTX 5050 SM120 environment")
+        if args.amp_dtype == "bfloat16" and not torch.cuda.is_bf16_supported():
+            raise RuntimeError("formal BF16 training requires CUDA BF16 support")
+        autocast_dtype = torch.float16 if args.amp_dtype == "float16" else torch.bfloat16
+        torch.set_autocast_dtype("cuda", autocast_dtype)
 
         cfg, solver = load_solver(source, config, output, resume)
         contract = data_contract(cfg, source)
@@ -199,6 +204,7 @@ def main() -> int:
             "h600_manifest_sha256": contract["h600_manifest_sha256"],
             "raw_loss_guard_patch_id": raw_loss_guard["patch_id"],
             "raw_loss_guard_criterion_sha256": raw_loss_guard["criterion_sha256"],
+            "amp_dtype": args.amp_dtype,
             "initialization": None,
             "resume_policy": "epoch-boundary only; fresh runs initialize the official body and 12-class heads",
         }
@@ -219,6 +225,8 @@ def main() -> int:
             require_identity_match(saved_state["ecdet_training"], identity)
             if saved_state["ecdet_training"].get("initialization") != identity.get("initialization"):
                 raise ValueError("resume checkpoint initialization receipt changed")
+            if args.amp_dtype == "bfloat16" and (solver.scaler is None or solver.scaler.is_enabled()):
+                solver.scaler = torch.amp.GradScaler("cuda", enabled=False)
             result = original_load_resume(str(path))
             restore_formal_rng(saved_state["ecdet_training_rng"], solver, torch)
             return result
@@ -236,6 +244,11 @@ def main() -> int:
         def setup_and_initialize():
             nonlocal ema_guard, ema_guard_counts
             original_train()
+            if args.amp_dtype == "bfloat16":
+                if solver.scaler is None or solver.scaler.is_enabled():
+                    solver.scaler = torch.amp.GradScaler("cuda", enabled=False)
+                if solver.scaler.is_enabled():
+                    raise RuntimeError("formal BF16 training requires an explicitly disabled GradScaler")
             if initialized["done"]:
                 return
             if resume is None:
@@ -263,12 +276,14 @@ def main() -> int:
             "official_checkpoint_sha256": OFFICIAL_CHECKPOINT_SHA256,
             "config": str(config), "config_sha256": identity["config_sha256"],
             "formal_epochs": FORMAL_EPOCHS,
+            "amp_dtype": args.amp_dtype,
+            "autocast_dtype": str(autocast_dtype),
             "data_contract": contract,
             "gpu_lock": str(lock_path), "gpu_before": gpu_before,
             "memory_before": memory_before,
             "optimizer_reinitialized": resume is None,
             "ema_policy": "initialized from loaded model; update only after a real optimizer.step",
-            "scaler_policy": "fresh GradScaler on new run; saved scaler on epoch-boundary resume",
+            "scaler_policy": ("disabled for BF16; state remains part of epoch-boundary checkpoint" if args.amp_dtype == "bfloat16" else "fresh GradScaler on new run; saved scaler on epoch-boundary resume"),
             "test1000_read": False,
         })
         if resume:
