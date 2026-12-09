@@ -111,7 +111,7 @@ GT是精确坐标监督，教师框不会比GT更真；理论上它不会凭空�
 
 ## 普通续训/蒸馏配对合同
 
-两臂同一母体EMA初始化模型；不把EMA权重与旧raw模型的AdamW moments混用。两臂统一fresh AdamW，trainable lr1e-5、norm/bias wd0、其余wd1.25e-4，warmup100更新；DINO trunk冻结，所有BN running stats锁定eval、affine仍与对照同样训练。batch2/accumulate1、BF16 forward/FP32 loss、梯度clip .1。matcher固定成熟阶段absolute epoch100，不能重置到早期匹配阶段。
+两臂同一母体EMA初始化模型；不把EMA权重与旧raw模型的AdamW moments混用。两臂统一fresh AdamW，trainable lr1e-5、norm/bias wd0、其余wd1.25e-4，warmup100更新；DINO trunk冻结，所有BN running stats锁定eval、affine仍与对照同样训练。batch2/accumulate1、BF16 forward/FP32 loss、梯度clip .1。matcher固定成熟阶段absolute epoch99（与本轮native准入实际调用一致），不能重置到早期匹配阶段。
 
 两臂EMA从已加载母体精确复制、updates=0、decay=.999/warmups200，只有成功optimizer更新才更新。首选固定final EMA，raw final另报但不在评分后择优；保存模型、EMA、优化器、计数、RNG、样本cursor、scheduler与缓存SHA。step0严格检查raw/EMA输出和BN buffer一致；恢复需核对下一更新、跳步和EMA计数。单靠`load_state_dict`成功不算恢复准入。
 

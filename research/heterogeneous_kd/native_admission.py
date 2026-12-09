@@ -430,7 +430,6 @@ def main():
         "student":"DEIMv2-X RGB-only Final60 EMA","student_sha256":FINAL60_SHA,"final60_sha256_verified":sha(FINAL60)==FINAL60_SHA,
         "teachers":{"LT":ltmeta,"C4":c4meta},"train_manifest_sha256":TRAIN_JSON_SHA,
         "images":names,"canonical_rgb_sha256":view_hash,"gt_counts":gt_counts,
-        "immutable_native_fdr_support_parameters":frozen_nontrunk,
         "preprocess":"PIL/torchvision bilinear square1024; each student loader RGB tensor byte-equal to cached common view",
         "supervision":"Train1400 only; H600 and Test1000 forbidden","candidate_rows":"two teacher native query arrays only",
         "precision":"BF16 forward, FP32 outputs/losses","physical_batch":2,"accumulation":1,
@@ -583,6 +582,7 @@ def main():
         "cuda_initialized":True,"no_test_reads":True,"no_h600_supervision":True,
         "checkpoint_saved":True,"resume_replay":"KD arm saved after logical step 1 and replayed the same logical step 2 after restoring model/EMA/AdamW/RNG",
         "resume_exact":resume_exact,"bn_buffers_unchanged":bn_ok,"frozen_trunk_unchanged":trunk_ok,
+        "immutable_native_fdr_support_parameters":frozen_nontrunk,
         "model_and_ema_updated":changed,"useful_kd_gradient_observed":useful_kd,
         "unique_shared_view_images":len(names),"actual_optimizer_steps_by_arm":{"ordinary":2,"kd_unique":2,"kd_duplicate_replay_for_restore_comparison":1},
         "export_inference_score_archive_handoff":"NOT RUN; no efficacy or full-chain claim"}

@@ -2,7 +2,7 @@
 # One bounded native DEIM + KD engineering admission on TX, under the shared GPU lease.
 set -Eeuo pipefail
 ROOT=/home/luqie/projects/mmd
-BASE="$ROOT/runs/ops/heterogeneous-kd-20261209/native-admission-06"
+BASE="$ROOT/runs/ops/heterogeneous-kd-20261209/native-admission-07"
 SCRIPT="$BASE/source/native_admission.py"
 RESPONSE="$BASE/source/response.py"
 LT_CACHE=${LT_SHARED_VIEW_CACHE:?set exact LT shared-view2 NPZ}
@@ -11,7 +11,7 @@ C4_CACHE=${C4_SHARED_VIEW_CACHE:?set exact C4 shared-view2 NPZ}
 C4_SHA=${C4_SHARED_VIEW_SHA:?set exact C4 shared-view2 SHA}
 CANONICAL_VIEW=${CANONICAL_RGB_UINT8_PATH:?set exact shared-view2 RGB array}
 CANONICAL_SHA=${CANONICAL_RGB_UINT8_SHA:?set exact shared-view2 RGB array SHA}
-RUN="$BASE/attempt-06"
+RUN="$BASE/attempt-07"
 LOCK="$ROOT/runs/ops/mmd-next-stage-20261209.gpu.lock"
 
 if [[ ! -d "$BASE/source" || -e "$RUN" ]]; then

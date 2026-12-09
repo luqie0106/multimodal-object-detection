@@ -40,7 +40,7 @@
     "clip_norm": 0.1,
     "warmup_updates": 100,
     "lr_after_warmup": "constant for pilot, formal schedule must be frozen before approval",
-    "matcher_absolute_epoch": 100,
+    "matcher_absolute_epoch": 99,
     "augmentation": "pilot uses deterministic square1024 identity view only; identical image order; no horizontal flip/mosaic/mixup/copyblend/crop/photo jitter, so cached responses match the actual image view",
     "pilot_epochs_proposed": 3,
     "formal_epochs_proposed": 20,
