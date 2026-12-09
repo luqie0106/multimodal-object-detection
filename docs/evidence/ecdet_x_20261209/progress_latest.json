@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-09T11:25:00Z",
+  "updated_utc": "2026-12-09T12:24:51Z",
   "stage": "ecdet_x_migration_and_admission",
   "status": "in_progress",
   "official_checkpoint": {
@@ -77,8 +77,9 @@
   },
   "cpu_stage_04": {
     "unit": "mmd-ecdet-cpu-load-04-20261209",
-    "status": "audit fixed locally; sync and launch pending",
-    "run_directory": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/tx-cpu-load-04/"
+    "status": "passed",
+    "receipt": "docs/evidence/ecdet_x_20261209/tx_cpu_stage_04/receipt.json",
+    "summary": "strict pretrained load and six-group optimizer audit passed; EMA matched initialization"
   },
   "implementation": {
     "config": "research/ecdet_x/ecdet_x_tx_1024_mmd.yml",
@@ -87,8 +88,8 @@
     "bounded_admission_entry": "research/ecdet_x/train_admission.py",
     "raw_loss_fail_closed_source_patch": "prepared_source_patch_cpu_validated_on_tx",
     "source_config_overlay_builder": "passed_on_tx",
-    "real_cpu_model_weight_load": "pending",
-    "gpu_train_restore_admission": "pending",
+    "real_cpu_model_weight_load": "passed",
+    "gpu_train_restore_admission": "not_admitted: first real FP16 batch failed raw loss finite guard at loss_ddf_dn_3; awaiting criterion precision analysis",
     "h600_subset_export_score_archive_handoff": "pending"
   },
   "training_policy": {
@@ -96,6 +97,37 @@
     "formal_candidate_status": "reference_only_not_admitted",
     "formal_training_started": false,
     "admission_gpu_time_cap_seconds": 600,
-    "test1000_read": false
-  }
+    "test1000_read": false,
+    "admission_gpu_time_used_seconds": 7.737391233444214,
+    "admission_batch_attempts_used": 1
+  },
+  "gpu_admission_attempts": [
+    {
+      "attempt_id": "gpu-admission-fp16-01",
+      "unit": "mmd-ecdet-gpu-fp16-01-20261209.service",
+      "status": "failed_before_training",
+      "exit_code": 1,
+      "reason": "idle guard rejected a 12% utilization sample despite 12 MiB used and no compute apps",
+      "gpu_seconds_charged": 1.3911755084991455,
+      "batch_attempts_charged": 0,
+      "receipt": "docs/evidence/ecdet_x_20261209/tx_gpu_fp16_01/admission_receipt.json"
+    },
+    {
+      "attempt_id": "gpu-admission-fp16-02",
+      "unit": "mmd-ecdet-gpu-fp16-02-20261209.service",
+      "status": "failed_raw_criterion_guard",
+      "exit_code": 1,
+      "reason": "raw criterion loss loss_ddf_dn_3 was non-finite; raw predictions finite; backward and optimizer update not reached",
+      "elapsed_gpu_seconds": 7.737391233444214,
+      "batch_attempts_charged": 1,
+      "resource_peak": {
+        "process_ru_maxrss_bytes": 2388590592,
+        "cgroup_memory_peak_bytes": 2030837760,
+        "swap_peak_bytes": 0
+      },
+      "receipt": "docs/evidence/ecdet_x_20261209/tx_gpu_fp16_02/admission_receipt.json",
+      "ledger": "docs/evidence/ecdet_x_20261209/tx_gpu_fp16_02/gpu_budget_ledger.json",
+      "interpretation": "engineering admission failure; no model quality or convergence conclusion"
+    }
+  ]
 }
