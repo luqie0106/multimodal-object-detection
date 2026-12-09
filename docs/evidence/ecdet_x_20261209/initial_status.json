@@ -1,0 +1,136 @@
+
+{
+  "schema_version": 1,
+  "status": "migration_in_progress_admission_pending",
+  "research_head": {
+    "origin_main": "9c3c1d06c3be3bbb4aa4711f2e958e929fdbb2f5",
+    "route2_teammate": "c52cf8d363d4c633c08af74a107ec5ed699af1fd",
+    "r46_admission": "62481357a6e738641a34318c07622c1d9ad47e57"
+  },
+  "tianxuan_snapshot": {
+    "hostname": "luqie-TX-linux",
+    "observed_utc": [
+      "2026-12-09T07:52:xxZ",
+      "2026-12-09T07:55:28Z",
+      "2026-12-09T08:09:08Z"
+    ],
+    "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "compute_capability": "12.0",
+    "driver": "620.73.04",
+    "gpu_memory_total_mib": 8151,
+    "gpu_memory_used_mib": 12,
+    "gpu_compute_processes": 0,
+    "mem_available_kib": 12674572,
+    "memory_psi_avg10": 0.0,
+    "swap_used_mib": 894,
+    "root_disk_free_gib": 204
+  },
+  "existing_environment": {
+    "selected_python": "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python",
+    "python": "3.10.20",
+    "torch": "2.7.1+cu128",
+    "cuda_build": "12.8",
+    "torch_arch_list_includes": ["sm_120", "compute_120"],
+    "pip_check": "passed_no_broken_requirements",
+    "present_packages": [
+      "torchvision", "numpy", "scipy", "opencv", "PyYAML",
+      "tensorboard", "transformers", "pycocotools", "Pillow",
+      "tqdm", "OmegaConf"
+    ],
+    "missing_packages_from_edgecrafter_requirements": ["calflops", "tabulate"],
+    "installation_performed": false,
+    "remaining": "source import paths must show whether missing packages are required by model/train/export entrypoints"
+  },
+  "official_source": {
+    "url": "https://github.com/Intellindust-AI-Lab/EdgeCrafter/archive/d8752b75c9beaecfcdd0e5cd207bae3b6946ae23.zip",
+    "commit": "d8752b75c9beaecfcdd0e5cd207bae3b6946ae23",
+    "path_on_tx": "runs/research/ecdet_x_migration_20261209/EdgeCrafter-d8752b75.zip",
+    "size_bytes": 1018958,
+    "sha256": "a993e375964d476c61cddd81e5ac6cfe233b2b75b6b86a98d97ce4e50cc8606a",
+    "archive_integrity": "unzip_test_passed",
+    "source_extract_exit_code": 0,
+    "source_extract_path": "runs/research/ecdet_x_migration_20261209/source/EdgeCrafter-d8752b75c9beaecfcdd0e5cd207bae3b6946ae23"
+  },
+  "official_checkpoint": {
+    "url": "https://github.com/capsule2077/edgecrafter/releases/download/edgecrafterv1_o365/ecdet_x_o3652coco.pth",
+    "model": "ECDet-X Objects365-pretrained then COCO-finetuned",
+    "expected_size_bytes": 200357826,
+    "previously_recorded_sha256": "be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c",
+    "official_sha_published": false,
+    "local_final_file_verified": false,
+    "last_remote_check_utc": "2026-12-09T08:09:08Z",
+    "part_file_size_bytes": 0,
+    "final_file_present": false,
+    "active_curl_observed": false,
+    "exit_code_persisted": false,
+    "transfer_history": {
+      "initial_ssh_launcher_utc": "2026-12-09T07:52:29Z",
+      "first_curl_request_received_bytes_before_240s_timeout": 94024997,
+      "curl_retries": 2,
+      "retry_resumed_partial": false,
+      "ssh_client_lost": true,
+      "workload_exit_code": null,
+      "interpretation": "transfer was interrupted; no verified checkpoint and no scientific conclusion"
+    }
+  },
+  "fixed_data_contract": {
+    "source_config": "runs/ops/r38-c3/train/effective_config.yml",
+    "config_sha256": "68892c5af15958de287252dfae6845eb48c1eb3f60e7e6d2e96edc3f92d1ed99",
+    "train_annotation": "runs/data/mmd-r11-coco/train.json",
+    "train_annotation_sha256": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+    "train_images": 1400,
+    "validation_annotation": "runs/data/mmd-r11-coco/val.json",
+    "validation_annotation_sha256": "0c57974a0a4e56f102a8da8deffcb10e99875bccddc73449291139133ade304d",
+    "validation_images": 600,
+    "h600_manifest": ".e02-split/multimodal_val_30.txt",
+    "h600_manifest_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+    "train_val_overlap": 0,
+    "train_h600_manifest_overlap": 0,
+    "validation_manifest_symmetric_difference": 0,
+    "categories": [
+      "person", "boat", "animal", "seat", "sign", "bicycle",
+      "car", "ball", "light", "garbage can", "uav", "tricycle"
+    ],
+    "image_directory_exists": true,
+    "contract_files_exist": true,
+    "test1000_read": false
+  },
+  "prior_r46": {
+    "formal_initialization": "random",
+    "external_pretraining_used_for_training": false,
+    "epochs": 50,
+    "h600_map50_95": 0.2491,
+    "h600_ap50": 0.4101,
+    "h600_ap75": 0.2561,
+    "meaning": "engineering baseline only; not a pretrained ECDet-X performance bound"
+  },
+  "new_implementation": {
+    "local_path": "research/ecdet_x/pretrained_init.py",
+    "behavior": [
+      "verifies exact checkpoint bytes and SHA256",
+      "expects 775 named tensors and exact source-target key equality",
+      "freshly initializes all 11 MMD classification/denoising head tensors",
+      "rebuilds 1024 decoder anchors and valid mask",
+      "strictly loads remaining 762 source tensors",
+      "checks 100 percent pretrained coverage for all non-head parameters",
+      "records non-head/total/head parameter counts and byte coverage",
+      "checks finite pretrained tensors and valid-anchor finiteness",
+      "synchronizes student and EMA with per-tensor equality and update count zero",
+      "rejects optimizer state carried from a prior run",
+      "uses scalar-safe tensor fingerprints"
+    ],
+    "compile_check": "passed",
+    "real_weight_cpu_load": "pending",
+    "gpu_training_admission": "pending"
+  },
+  "gpu_time_used_seconds": 0,
+  "pending": [
+    "resume weight transfer with systemd and curl continue-at after checking all processes and files",
+    "test actual EdgeCrafter train/eval imports using existing ltdetr environment without installing dependencies",
+    "run 5050 runtime CUDA matmul/backward smoke with separate logs and receipt",
+    "load verified checkpoint into actual 1024 model on CPU and record parameter bytes/finiteness",
+    "run <=24 Train1400 batches with at least two real optimizer updates, save/restore equivalence, H600 subset output/score/archive",
+    "report formal 20-30 epoch budget to user for tonight decision"
+  ]
+}
+

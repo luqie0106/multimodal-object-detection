@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-09",
+  "project_head": "9c3c1d0",
+  "official_repository": "https://github.com/Intellindust-AI-Lab/DEIMv2",
+  "official_commit": "f005f50ce565e63f6c298feccb51901a98c3d035",
+  "source_archive": {
+    "remote_path": "/home/luqie/projects/mmd/runs/ops/r15-research/deimv2/DEIMv2-f005f50ce565e63f6c298feccb51901a98c3d035.zip",
+    "sha256": "cb9ad7c72b25ab22388c30631ded5a2ffaf54e897bdd421777d3a482923e5a9e",
+    "matches_prior_r28_receipt": true
+  },
+  "files": {
+    "configs/deimv2/deimv2_dinov3_x_coco.yml": "182e65e1c7975cdb35ddbd720f686769d23c95d12dd881978c7df7fd9eecf5b3",
+    "configs/base/deimv2.yml": "718e07aea89d3f8dd6b741ed4ecf71f1f58012ef67975400fbee86bc944d3450",
+    "engine/deim/deim_decoder.py": "9cd76c73320d18fab50423fcf1bcf0f13ce7446fe5d01a096f806e74ca5cb66d",
+    "engine/deim/deim_criterion.py": "23f21500fba49b5bf26c7d165a109270d0832ce10a6eea4083f4174569730141",
+    "engine/deim/matcher.py": "1e53f31e94b5d66934cb3b41602e72ab8ca854038cad48eec8bcb02f05581084",
+    "engine/deim/dfine_decoder.py": "bbdc40fd9f6b9acdb0587dffd8a64c85356cad48622428acc13d38e34d59aba0",
+    "engine/deim/hybrid_encoder.py": "5b10541e32a265c88ec7c392c3ac7d61e306d6183333c9a7878d5177b52bad96",
+    "engine/deim/deim_utils.py": "e540c579863bba6db3e6d46a3e0f7cd66ba2112a32db2c75c241882bd9aae083",
+    "engine/deim/utils.py": "b13a104ed743fb3edcdb7f11c11504e8c223ad50e391c4edfdc14d63fa2f9757",
+    "engine/backbone/dinov3/layers/block.py": "d78d14eaeee1741986e1c5363b57fbdd9d385599ba34c9460c9657f1f1a8cc95",
+    "engine/backbone/dinov3/layers/ffn_layers.py": "398b40e2f64e8630c47a41e63193a85a540a5fa986e4bb02fa28254759413893",
+    "engine/backbone/dinov3/vision_transformer.py": "6b82b8519e2100c24f74ab8c6c8295c0772ac5ad39eb25f1aa8e17c463a1f3fc",
+    "engine/backbone/dinov3_adapter.py": "2e5ba50db28182dc261c92bce2d2e72933496672f8962c3e0fee67dd3fca7e06"
+  },
+  "inspection": {
+    "tx_mem_available_kb": 12682924,
+    "tx_memory_psi_avg10_some": 0.0,
+    "tx_memory_psi_avg10_full": 0.0,
+    "tx_swap_free_kb": 10829784,
+    "checkpoint_loaded": false,
+    "forward_or_training_run": false
+  }
+}
