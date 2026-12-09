@@ -9,6 +9,88 @@ ECDet-X 仍值得作为最后一个新架构亲本尝试，但现有 R46 的 50 
 
 本轮已在天选确认可运行 Blackwell 的既有 Python 环境，并从固定官方 pin 取回、解压 EdgeCrafter 源码。官方权重已由现有 WAP VPS 下载，WAP、Mac和TX canonical路径均核对为200,357,826 bytes、SHA256 `be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c`。同一条Mac→TX rsync（session 94111）已退出0，传输1个文件、200,357,826 bytes，并已以不覆盖方式建立canonical路径。CPU准入第1次因脚本传错source archive文件名退出1，未进入模型加载；正确文件为`EdgeCrafter-d8752b75.zip`。失败回执保留，第二次使用全新目录运行。
 
+## 最终准入结论（2026-12-09 夜，Claude 接管 Codex 后收口）
+
+**工程准入链路全部通过，没有放宽任何数值门槛；正式 50 epoch 长训未启动，等待独立审查和用户明确授权。** 本节与下文“GPU 准入合同”不一致处以本节为准：实际路线是 BF16 autocast + FP32 criterion，FP16 已证实不稳定并放弃。
+
+### 通过项
+
+| 准入项 | 结果 | 回执 |
+| --- | --- | --- |
+| 官方权重身份与严格加载 | 200,357,826 B，SHA256 `be9c77cd…314c`；775 状态项、762 个非头 tensor、49,818,446 非头参数 100% 载入；11 个新 12 类头共 18,748 参数；6 组 optimizer 参数各归属一次 | [cpu_load_summary.json](evidence/ecdet_x_20261209/cpu_load_summary.json) |
+| 1024 / batch2 / BF16 + FP32 criterion 真实训练 | 有效 optimizer/EMA 更新、raw loss 与梯度有限、无 GradScaler | [tx_bf16_final04](evidence/ecdet_x_20261209/tx_bf16_final04/admission_receipt.json) |
+| checkpoint 恢复 | 原 `1e-4` 门槛未放宽；model/EMA 最大差 2.33e-10，optimizer 最大差 5.91e-6；RNG 与计数一致；合法 `±Inf` anchor 屏蔽值位置逐一匹配并计零，NaN 仍拒绝 | 同上 |
+| H600 8 图子集导出（final06） | 退出码 0，300 query × 8 图 = 2400 行；image_id、文件名与子集标注一一对应，类别 ID 均在 0–11 | [tx_export_final06](evidence/ecdet_x_20261209/tx_export_final06/complete.json) |
+| 统一评分器 | `e05_competition_eval.score_competition` 已执行并落盘 | [subset_score.json](evidence/ecdet_x_20261209/tx_export_final06/subset_score.json) |
+| 归档 | tar 800,286,720 B，SHA256 `6ea988ed…9151`；各成员重读校验通过；checkpoint SHA `7ae0a32e…f8ca` | `bundle_manifest.json`、`large_artifact_sha256.txt` |
+
+**8 图评分不是模型指标。** 8 图、64 个 GT 框的 mAP 全为 0.0，最高置信度仅约 0.007–0.009。这符合刚迁移的随机 12 类分类头只经过约 4 次近零 LR 更新的状态，只能说明导出、坐标、评分、归档链路能跑通，不能解释为 H600 性能、模型质量或科研收益。因为 AP 恒为 0，评分链对“非零 AP”的方向敏感性没有被这次导出直接检验；坐标方向的证据来自下面的原生/独立后处理逐元素对照（最大差 0.0），而没有做“用 GT 当预测”的评分器自测。
+
+### 实际失败原因与修复（回执均保留，没有改写）
+
+| 尝试 | 失败原因 | 处理 |
+| --- | --- | --- |
+| CPU stage_02 | 有效配置与冻结 R46 全量微调配方不一致（ValueError） | 配置 overlay 重生成后 stage_03/04 通过 |
+| FP16 01 | 空闲 GPU 检查把 12 MiB / 12% 的待机读数判为非空闲 | 回执保留；fp16-02 已越过该检查 |
+| FP16 02 | FP16 DDF 的相等教师项在 sum 中溢出，`loss_ddf_dn_3` 非有限 | criterion 改 FP32，保留梯度（source-guarded-04） |
+| FP16 03 | 前向 `pred_logits` 非有限，FP16 仍不稳定 | 放弃 FP16，改 BF16，不再尝试其他精度 |
+| BF16 01 | 配对重放判定在 pair 0 发散 | 比较器此前未处理合法 `±Inf` anchor 屏蔽位，修正比较器，门槛不变；原 probe 只读保留 |
+| BF16 recovery 02/03 | source 回执未绑定 BF16/Test1000 边界；比较分支变量未初始化（UnboundLocalError）等脚本缺陷 | 修脚本后 `root-final04` 通过 |
+| 导出 final04 | `No module named engine`，在加载模型前失败 | 导入前把固定源码根加入 `sys.path` |
+| **导出 final05** | `native PostProcessor disagrees with independent top-300/size projection`，GPU 仅占用 3.88 s | **见下** |
+
+### final05 根因与修复
+
+独立参考实现把 `orig_size` 当成 `[h, w]`，缩放向量用了 `(h, w, h, w)`。固定上游 `coco_dataset.py:177` 写的是 `orig_size = [w, h]`，原生 `PostProcessor` 用 `orig_target_sizes.repeat(1, 2)`，得到 `(w, h, w, h)`，与 `cx,cy,w,h → x1,y1,x2,y2` 的 x/y 顺序一致，所以**原生后处理没有错，错在参考实现的宽高顺序**。该检查只对非方形图运行，此前 1024×1024 路径从未触发；H600 子集全是 640×360，第一次执行就暴露。
+
+排查中排除了 sigmoid/类别展开、Top-300 同分、query/类别索引映射和 cxcywh→xyxy：labels 逐元素相等，scores 在 `rtol 1e-5, atol 1e-6` 内一致，只有 box 不一致。
+
+- CPU 对照（[postprocessor_cpu_repro.py](evidence/ecdet_x_20261209/tx_export_final06/postprocessor_cpu_repro.py)，天选 CPU，随机张量，640×360）：旧参考最大 xyxy 差 239.59 px，修正后为 0.0。
+- 修改只有 `export_score_archive.py` 的参考缩放向量，一致性检查、门槛（`rtol 1e-5, atol 1e-4`）和原生后处理均保留。
+- final06 在真实 checkpoint 上通过，图像 1（640×360）的 `max_abs_xyxy_delta` 为 0.0。检查每次导出只对首个非方形图执行，所以只覆盖这一张。
+
+### 实测资源与长训预算
+
+实测来自 `root-final04` 恢复准入与 final06 导出；本节后面的外推带明确不确定度。
+
+| 项目 | 实测 |
+| --- | --- |
+| BF16 单步（batch2，1024） | 0.4217 / 0.420 s，约 4.75 img/s；只有两步，复用已缓存的同一 batch，**未含 dataloader 与 mosaic**，且处于 warmup 近零 LR |
+| 训练 CUDA 峰值 | allocated 4,763,178,496 B（4.44 GiB），reserved 5,293,211,648 B（4.93 GiB），8 GiB 卡留约 3 GiB 余量 |
+| 训练主机内存 | cgroup 峰值 5,354,565,632 B（4.99 GiB，上限 8 GiB），进程 RSS 峰值 5,163,433,984 B，swap 0 |
+| 导出（8 图，BF16） | CUDA allocated/reserved 457,856,512 / 564,133,888 B；cgroup 峰值 2,181,914,624 B；稳态约 0.065 s/图 |
+| GPU 准入账本 | 77.14 s / 600 s；13 / 24 次 batch 尝试，其中导出阶段 2.92 s |
+
+50 epoch 预算（这些是**外推，不是整轮实测**）：
+
+- 训练：1400 图 / batch2 = 700 步/epoch，50 epoch = 35,000 步 × 0.421 s ≈ **4.1 h**。该值缺 dataloader/mosaic、真实 LR 后的变速和 I/O，加 30–50% 余量为 **5.3–6.1 h**。
+- 逐轮 H600 验证：固定上游 `fit()` 每个 epoch 末都用 EMA 在 H600 600 图上评估一次。按导出路径 0.065 s/图只有约 39 s/epoch，再加 COCO 评估器与 FP32 criterion，假定 40–120 s/epoch，50 epoch 额外 **0.6–1.7 h**，**此成本未实测**。
+- 合计约 **6–8 h**，建议按 8 h 预留，并在开始后用前两个 epoch 的真实耗时重估。epoch 0 要先抽样核对 dataloader 吞吐。
+- 该预算不属于上述 600 s 准入账本，正式长训需要用户另行授权 GPU 预算。
+
+### 第 48 轮 Best 回载语义
+
+固定上游 `ec_solver.py` 在 `epoch == stop_epoch(48)` 时执行 `load_resume_state(best.pth)` 并把 `last_epoch` 置为 47，然后训练 epoch 48、49 两轮（无增强阶段）。含义：
+
+- 最终模型**不是**第 49 轮的纯连续续训，而是“H600 上 EMA 最优的那个 epoch 的完整状态 + 2 个无增强 epoch”。若最优不在第 47 轮，之后的若干 epoch 会被丢弃。
+- 选轮依据是同一份 H600：`best.pth` 由 H600 mAP 单调刷新。用它选 epoch 再用它报告，会有选择偏差，600 图样本小，偏差方向为乐观。任何后续收益声明都需要一份未参与选轮的数据。
+- 回载的是完整 solver 状态（model、EMA、optimizer、scheduler 等）。LR 调度是由恢复的状态还是由 epoch 计数决定，我没有逐项核对，也没有在真实运行中执行过。
+
+### 仍未通过或未验证
+
+- 正式长训入口 `train_formal.py` 只有静态审计（[formal_fit_static_audit.json](evidence/ecdet_x_20261209/formal_fit_static_audit.json)），**没有经过一次完整 epoch 的真实运行**：包括整轮 dataloader/mosaic 吞吐、epoch 末 H600 评估、epoch 边界 checkpoint 与恢复、第 48 轮回载。
+- 完整 H600 600 图导出与评分、AP75/90/95、尺寸定位分析、固定强池替换重放均未做；Test1000 全程未读取。
+- **官方预训练权重的赛规资格仍待确认**：EdgeCrafter 许可允许非商业研究，但赛规没有明确 O365→COCO 已发布权重是否可用。这一项须由用户/赛方确认，否则正式训练不应启动。
+- 学习率 2.5e-6 / 5e-5 / 5e-4 的分组是保守迁移假设，未经 O365→MMD 验证；batch2 远小于官方 batch32。
+
+### 三份研究报告路径
+
+- ECDet-X：`docs/MMD_ECDet_X_migration_admission_20261209.md`（本文）
+- 异构响应蒸馏（KD）：`docs/MMD_heterogeneous_response_distillation_20261209.md`
+- 激活函数表达：`docs/MMD_activation_expression_research_20261209.md`
+
+KD 与激活函数研究已收口，不在本轮接管范围；ECDet 机器回执在 `docs/evidence/ecdet_x_20261209/`，实现代码在研究分支 `research/heterogeneous-kd-20261209`。
+
 ## 权重谱系与使用边界
 
 | 项目 | 已核对信息 |

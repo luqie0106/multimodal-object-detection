@@ -1,0 +1,309 @@
+{
+  "status": "passed",
+  "errors": [],
+  "test1000_read": false,
+  "stage": "ecdet_x_export_score_archive_handoff",
+  "bindings": {
+    "training_receipt_status": "passed",
+    "cpu_load_receipt_status": "passed",
+    "official_checkpoint_sha256": "be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c",
+    "admission_checkpoint_sha256": "7ae0a32ec1ad42be9ca14bdfb70484cf3a9c9bd514fab8578b9af3ea2fd5f8ca",
+    "config_sha256": "463f51b9594cc0219f8716073aa8e43952607d4ef0b70699556942928fd779f0",
+    "train_annotation_sha256": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+    "h600_annotation_sha256": "0c57974a0a4e56f102a8da8deffcb10e99875bccddc73449291139133ade304d",
+    "h600_manifest_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+    "train_h600_overlap": 0,
+    "criterion_patch_id": "ecdet-fp32-criterion-and-raw-loss-fail-closed-v2",
+    "criterion_sha256": "561e20b547f88937a875cd4553e517b20fbd558a826b7c0bf0edaa42af0d3e26",
+    "test1000_read": false
+  },
+  "prediction_sha256": "592e4d6016b18e3a176f8e775b3dbf4e285fa6d95161afbefdabc3e2d4f82f29",
+  "subset_score": {
+    "status": "scored",
+    "scorer": "e05_competition_eval.score_competition",
+    "scope": "H600 subset only; engineering smoke, not model acceptance",
+    "is_full_h600_metric": false,
+    "images": 8,
+    "ground_truth_boxes": 64,
+    "prediction_rows": 2400,
+    "metrics": {
+      "mAP50": 0.0,
+      "mAP50-95": 0.0,
+      "AP75": 0.0,
+      "by_iou": {
+        "0.50": 0.0,
+        "0.55": 0.0,
+        "0.60": 0.0,
+        "0.65": 0.0,
+        "0.70": 0.0,
+        "0.75": 0.0,
+        "0.80": 0.0,
+        "0.85": 0.0,
+        "0.90": 0.0,
+        "0.95": 0.0
+      },
+      "per_class": {
+        "person": {
+          "AP50": 0.0,
+          "AP50-95": 0.0,
+          "AP75": 0.0,
+          "by_iou": {
+            "0.50": 0.0,
+            "0.55": 0.0,
+            "0.60": 0.0,
+            "0.65": 0.0,
+            "0.70": 0.0,
+            "0.75": 0.0,
+            "0.80": 0.0,
+            "0.85": 0.0,
+            "0.90": 0.0,
+            "0.95": 0.0
+          }
+        },
+        "boat": {
+          "AP50": 0.0,
+          "AP50-95": 0.0,
+          "AP75": 0.0,
+          "by_iou": {
+            "0.50": 0.0,
+            "0.55": 0.0,
+            "0.60": 0.0,
+            "0.65": 0.0,
+            "0.70": 0.0,
+            "0.75": 0.0,
+            "0.80": 0.0,
+            "0.85": 0.0,
+            "0.90": 0.0,
+            "0.95": 0.0
+          }
+        },
+        "animal": {
+          "AP50": 0.0,
+          "AP50-95": 0.0,
+          "AP75": 0.0,
+          "by_iou": {
+            "0.50": 0.0,
+            "0.55": 0.0,
+            "0.60": 0.0,
+            "0.65": 0.0,
+            "0.70": 0.0,
+            "0.75": 0.0,
+            "0.80": 0.0,
+            "0.85": 0.0,
+            "0.90": 0.0,
+            "0.95": 0.0
+          }
+        },
+        "seat": {
+          "AP50": 0.0,
+          "AP50-95": 0.0,
+          "AP75": 0.0,
+          "by_iou": {
+            "0.50": 0.0,
+            "0.55": 0.0,
+            "0.60": 0.0,
+            "0.65": 0.0,
+            "0.70": 0.0,
+            "0.75": 0.0,
+            "0.80": 0.0,
+            "0.85": 0.0,
+            "0.90": 0.0,
+            "0.95": 0.0
+          }
+        },
+        "sign": {
+          "AP50": 0.0,
+          "AP50-95": 0.0,
+          "AP75": 0.0,
+          "by_iou": {
+            "0.50": 0.0,
+            "0.55": 0.0,
+            "0.60": 0.0,
+            "0.65": 0.0,
+            "0.70": 0.0,
+            "0.75": 0.0,
+            "0.80": 0.0,
+            "0.85": 0.0,
+            "0.90": 0.0,
+            "0.95": 0.0
+          }
+        },
+        "bicycle": {
+          "AP50": 0.0,
+          "AP50-95": 0.0,
+          "AP75": 0.0,
+          "by_iou": {
+            "0.50": 0.0,
+            "0.55": 0.0,
+            "0.60": 0.0,
+            "0.65": 0.0,
+            "0.70": 0.0,
+            "0.75": 0.0,
+            "0.80": 0.0,
+            "0.85": 0.0,
+            "0.90": 0.0,
+            "0.95": 0.0
+          }
+        },
+        "car": {
+          "AP50": 0.0,
+          "AP50-95": 0.0,
+          "AP75": 0.0,
+          "by_iou": {
+            "0.50": 0.0,
+            "0.55": 0.0,
+            "0.60": 0.0,
+            "0.65": 0.0,
+            "0.70": 0.0,
+            "0.75": 0.0,
+            "0.80": 0.0,
+            "0.85": 0.0,
+            "0.90": 0.0,
+            "0.95": 0.0
+          }
+        },
+        "ball": {
+          "AP50": 0.0,
+          "AP50-95": 0.0,
+          "AP75": 0.0,
+          "by_iou": {
+            "0.50": 0.0,
+            "0.55": 0.0,
+            "0.60": 0.0,
+            "0.65": 0.0,
+            "0.70": 0.0,
+            "0.75": 0.0,
+            "0.80": 0.0,
+            "0.85": 0.0,
+            "0.90": 0.0,
+            "0.95": 0.0
+          }
+        },
+        "light": {
+          "AP50": 0.0,
+          "AP50-95": 0.0,
+          "AP75": 0.0,
+          "by_iou": {
+            "0.50": 0.0,
+            "0.55": 0.0,
+            "0.60": 0.0,
+            "0.65": 0.0,
+            "0.70": 0.0,
+            "0.75": 0.0,
+            "0.80": 0.0,
+            "0.85": 0.0,
+            "0.90": 0.0,
+            "0.95": 0.0
+          }
+        },
+        "garbage can": {
+          "AP50": 0.0,
+          "AP50-95": 0.0,
+          "AP75": 0.0,
+          "by_iou": {
+            "0.50": 0.0,
+            "0.55": 0.0,
+            "0.60": 0.0,
+            "0.65": 0.0,
+            "0.70": 0.0,
+            "0.75": 0.0,
+            "0.80": 0.0,
+            "0.85": 0.0,
+            "0.90": 0.0,
+            "0.95": 0.0
+          }
+        },
+        "uav": {
+          "AP50": 0.0,
+          "AP50-95": 0.0,
+          "AP75": 0.0,
+          "by_iou": {
+            "0.50": 0.0,
+            "0.55": 0.0,
+            "0.60": 0.0,
+            "0.65": 0.0,
+            "0.70": 0.0,
+            "0.75": 0.0,
+            "0.80": 0.0,
+            "0.85": 0.0,
+            "0.90": 0.0,
+            "0.95": 0.0
+          }
+        },
+        "tricycle": {
+          "AP50": 0.0,
+          "AP50-95": 0.0,
+          "AP75": 0.0,
+          "by_iou": {
+            "0.50": 0.0,
+            "0.55": 0.0,
+            "0.60": 0.0,
+            "0.65": 0.0,
+            "0.70": 0.0,
+            "0.75": 0.0,
+            "0.80": 0.0,
+            "0.85": 0.0,
+            "0.90": 0.0,
+            "0.95": 0.0
+          }
+        }
+      }
+    }
+  },
+  "archive": {
+    "status": "passed",
+    "path": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/export-root-final06/ecdet_x_admission_bundle.tar",
+    "bytes": 800286720,
+    "sha256": "6ea988ed54c5d819e313f9a9bc41412722c4f1348922ed9e84bc4373d49c9151",
+    "verified_members": [
+      {
+        "path": "admission_last.pth",
+        "bytes": 799570757,
+        "sha256": "7ae0a32ec1ad42be9ca14bdfb70484cf3a9c9bd514fab8578b9af3ea2fd5f8ca"
+      },
+      {
+        "path": "admission_receipt.json",
+        "bytes": 123382,
+        "sha256": "22d166766998a1560efef2051006aa1d1e5c91e8fbaad39d1f9eba8171112659"
+      },
+      {
+        "path": "cpu_load_receipt.json",
+        "bytes": 88801,
+        "sha256": "f17617353920f7896e51cb333da55087150418f719af84e0f7172b775f1e8dd7"
+      },
+      {
+        "path": "source_patch_receipt.json",
+        "bytes": 2153,
+        "sha256": "7502874fd49bea93b42f8009d149262ecb978bd2ff12f07a31c08279dcbab6fb"
+      },
+      {
+        "path": "h600_subset_predictions.json",
+        "bytes": 468667,
+        "sha256": "592e4d6016b18e3a176f8e775b3dbf4e285fa6d95161afbefdabc3e2d4f82f29"
+      },
+      {
+        "path": "subset_score.json",
+        "bytes": 4782,
+        "sha256": "e82cd24616095a4d811abf7632a0414340c39214caf2b22d09eb0aeb0c33dc3e"
+      },
+      {
+        "path": "export_receipt.json",
+        "bytes": 6929,
+        "sha256": "95d051889ef24b94456fdd467d9324b12e601f17a5e7d67546b89c5802561cc3"
+      },
+      {
+        "path": "next_stage_handoff.json",
+        "bytes": 331,
+        "sha256": "b9cc98c5ed9b85872fc318676354f3b5b4195c82c4f45123c1ae45e21366c6f5"
+      },
+      {
+        "path": "bundle_manifest.json",
+        "bytes": 1535,
+        "sha256": "89036ec6fb75fca8d93d2681d5c7cf114211639369f3f4e8f71ef775df8d0718"
+      }
+    ]
+  },
+  "gpu_export_seconds": 1.7994359279982746,
+  "total_gpu_seconds": 77.13851571083069,
+  "formal_training_started": false
+}

@@ -263,8 +263,9 @@ def export_predictions(args, output: Path, source: Path, config: Path,
                         cx, cy, bw, bh = selected_boxes.unbind(-1)
                         independent_xyxy = torch.stack((cx - bw / 2, cy - bh / 2,
                                                         cx + bw / 2, cy + bh / 2), dim=-1)
-                        size_hw = orig_sizes.float()[0]
-                        scale = torch.stack((size_hw[1], size_hw[0], size_hw[1], size_hw[0]))
+                        # Dataset convention (coco_dataset.py): orig_size == [w, h].
+                        size_wh = orig_sizes.float()[0]
+                        scale = torch.stack((size_wh[0], size_wh[1], size_wh[0], size_wh[1]))
                         independent_xyxy = independent_xyxy * scale
                         if (not torch.equal(result["labels"].detach().cpu(), top_labels[0].detach().cpu())
                                 or not torch.allclose(result["scores"].detach().float().cpu(),
