@@ -1,0 +1,59 @@
+{
+  "status": "fixed_proposal_pending_real_parameter_group_audit",
+  "source_commit": "d8752b75c9beaecfcdd0e5cd207bae3b6946ae23",
+  "sources": {
+    "official_x_config": "https://github.com/Intellindust-AI-Lab/EdgeCrafter/blob/d8752b75c9beaecfcdd0e5cd207bae3b6946ae23/ecdetseg/configs/ecdet/ecdet_x.yml",
+    "official_base_config": "https://github.com/Intellindust-AI-Lab/EdgeCrafter/blob/d8752b75c9beaecfcdd0e5cd207bae3b6946ae23/ecdetseg/configs/ecdet/ecdet.yml",
+    "fine_tuning_usage": "https://github.com/Intellindust-AI-Lab/EdgeCrafter/blob/d8752b75c9beaecfcdd0e5cd207bae3b6946ae23/ecdetseg/README.md#fine-tuning"
+  },
+  "official_x_effective": {
+    "backbone_lr": 2.5e-06,
+    "other_lr": 0.0005,
+    "weight_decay": 0.000125,
+    "total_batch_size": 32,
+    "epochs": 50,
+    "warmup_iter": 2000
+  },
+  "official_scope": "X config initializes a pretrained backbone; README fine-tuning reuses the same config with -t. O365 model-zoo row supplies no separate O365-to-COCO fine-tuning config/log. No official MMD recipe is asserted.",
+  "old_r46_mmd": {
+    "backbone_lr": 2.5e-06,
+    "other_lr": 0.0005,
+    "batch_size": 2,
+    "initialization": "random"
+  },
+  "fixed_transfer_proposal": {
+    "backbone_lr": 2.5e-06,
+    "pretrained_encoder_decoder_box_fdr_lr": 5e-05,
+    "fresh_classification_denoising_lr": 0.0005,
+    "fresh_classification_denoising_state_tensors": 11,
+    "weight_decay": 0.000125,
+    "norm_bn_bias_weight_decay": 0.0,
+    "optimizer": "AdamW",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "groups": 6,
+    "physical_batch_size": 2,
+    "warmup_iter": 2000,
+    "epochs": 50
+  },
+  "rationale": [
+    "Keep the official X backbone rate, rather than mistakenly comparing only its base include.",
+    "Reduce already-pretrained non-backbone updates by a single factor of ten, leaving the newly reset 12-class and 13-row denoising tensors at the original head rate.",
+    "Class-agnostic box regression and FDR are loaded pretrained and belong to the lower-rate body group.",
+    "No learning-rate grid search or extra admission samples. AdamW does not justify asserting exact linear batch scaling; the tenfold reduction is a conservative transfer hypothesis, not a validated optimum."
+  ],
+  "required_admission": [
+    "Actual named trainable parameters partition exactly once; no unassigned, duplicated, or foreign parameters.",
+    "Every newly initialized classification/denoising tensor has the head rate; pretrained body parameters never receive that rate.",
+    "Record tensor counts, numel, parameter-name digest, base rates and actual warmup rates.",
+    "Short low-warmup-rate numerical admission cannot establish base-rate stability, full-run convergence or mAP improvement."
+  ],
+  "implementation": [
+    "research/ecdet_x/ecdet_x_tx_1024_mmd.yml",
+    "research/ecdet_x/pretrained_init.py::audit_optimizer_groups",
+    "research/ecdet_x/train_admission.py::expected_lrs"
+  ],
+  "formal_training_started": false
+}

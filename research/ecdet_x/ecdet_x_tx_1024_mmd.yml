@@ -77,23 +77,27 @@ ECTransformer:
   eval_idx: -1
   dim_feedforward: 2048
 
+# Full-detector transfer: preserve pretrained box/FDR/encoder/decoder weights.
+# Only the 11 reset classification/denoising tensors receive the head LR.
 optimizer:
   type: AdamW
   params:
-    -
-      # except norm/bn/bias in backbone
-      params: '^(?=.*backbone)(?!.*(?:norm|bn|bias)).*$'
+    - params: '^(?=.*backbone)(?!.*(?:norm|bn|bias)).*$'
       lr: 0.0000025
-    -
-      # including all norm/bn/bias in backbone
-      params: '^(?=.*backbone)(?=.*(?:norm|bn|bias)).*$'
+    - params: '^(?=.*backbone)(?=.*(?:norm|bn|bias)).*$'
       lr: 0.0000025
       weight_decay: 0.
-    -
-      # including all norm/bn/bias except for the backbone
-      params: '^(?!.*backbone)(?=.*(?:norm|bn|bias)).*$'
+    - params: '^(?!.*backbone)(?!.*(?:enc_score_head|dec_score_head|denoising_class_embed))(?!.*(?:norm|bn|bias)).*$'
+      lr: 0.00005
+    - params: '^(?!.*backbone)(?!.*(?:enc_score_head|dec_score_head|denoising_class_embed))(?=.*(?:norm|bn|bias)).*$'
+      lr: 0.00005
       weight_decay: 0.
-  lr: 0.0005
+    - params: '^(?=.*(?:enc_score_head|dec_score_head|denoising_class_embed))(?!.*(?:norm|bn|bias)).*$'
+      lr: 0.0005
+    - params: '^(?=.*(?:enc_score_head|dec_score_head|denoising_class_embed))(?=.*(?:norm|bn|bias)).*$'
+      lr: 0.0005
+      weight_decay: 0.
+  lr: 0.00005
   betas: [0.9, 0.999]
   weight_decay: 0.000125
 

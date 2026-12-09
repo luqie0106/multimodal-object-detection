@@ -321,8 +321,8 @@ def audit_optimizer_groups(model, optimizer) -> dict[str, Any]:
         expected = []
         for name in names:
             backbone = "backbone" in name
-            no_decay = any(token in name.lower() for token in ("norm", "bn", "bias"))
-            expected_lr = 2.5e-6 if backbone else 5e-4
+            no_decay = any(token in name for token in ("norm", "bn", "bias"))
+            expected_lr = 5e-4 if _is_class_head(name) else (2.5e-6 if backbone else 5e-5)
             expected_wd = 0.0 if no_decay else 1.25e-4
             if not (math.isclose(group["lr"], expected_lr, rel_tol=0.0, abs_tol=1e-12)
                     and math.isclose(group["weight_decay"], expected_wd, rel_tol=0.0, abs_tol=1e-12)):
@@ -344,6 +344,8 @@ def audit_optimizer_groups(model, optimizer) -> dict[str, Any]:
         raise ValueError(f"optimizer LR/decay assignment mismatch: {bad_hyperparameters[:20]}")
     trainable_numel = sum(params[name].numel() for name in by_id)
     return {
+        "learning_rate_policy": {"backbone": 2.5e-6, "pretrained_encoder_decoder_and_box_fdr": 5e-5,
+                                 "fresh_classification_and_denoising_heads": 5e-4},
         "trainable_parameter_tensors": len(by_id),
         "assigned_parameter_tensors": sum(counts.values()),
         "assignment_exactly_once": True,

@@ -344,7 +344,7 @@ def main() -> int:
                       ema_policy="update only after a real optimizer.step; GradScaler-skipped steps do not update EMA",
                       criterion_policy="fail closed on raw criterion losses before any sanitation",
                       criterion_context_policy="mirrors pinned native autocast: detector forward under FP16 autocast, criterion with autocast disabled; output dtypes are recorded per update")
-        expected_lrs = [2.5e-6, 2.5e-6, 5e-4, 5e-4]
+        expected_lrs = [2.5e-6, 2.5e-6, 5e-5, 5e-5, 5e-4, 5e-4]
         if sorted(solver1.optimizer_base_lrs) != expected_lrs:
             raise RuntimeError(f"unexpected AdamW base learning rates: {solver1.optimizer_base_lrs}")
         sampler = getattr(solver1.train_dataloader, "sampler", None)
@@ -360,12 +360,24 @@ def main() -> int:
             require_time_remaining(gpu_admission_started, f"fresh batch {step} start")
             result = update_once(solver1, next(iterator), epoch=0, step=step)
             require_time_remaining(gpu_admission_started, f"fresh batch {step} completion")
-            if not math.isfinite(result["loss"]) or not result["grad_finite"]:
-                raise FloatingPointError("non-finite loss/gradient is an admission failure")
+            if not math.isfinite(result["loss"]):
+                raise FloatingPointError("non-finite raw loss is an admission failure")
+            if not result["grad_finite"] and not result["scaler_overflow_skipped"]:
+                raise FloatingPointError("non-finite gradient did not follow the enabled GradScaler skip path")
             if result["optimizer_step_executed"]:
-                if result["parameter_max_abs_delta"] <= 0 or not result["ema_updated_for_optimizer_step"]:
-                    raise RuntimeError("successful optimizer update did not change model and EMA state")
-                successes += 1
+                if not result["ema_updated_for_optimizer_step"]:
+                    raise RuntimeError("optimizer step did not update EMA")
+                if result["parameter_max_abs_delta"] > 0:
+                    result["effective_optimizer_update"] = True
+                    successes += 1
+                elif result["zero_lr_optimizer_step"]:
+                    result["effective_optimizer_update"] = False
+                else:
+                    raise RuntimeError("positive-LR optimizer step did not change the probe parameter")
+            else:
+                result["effective_optimizer_update"] = False
+                if not result["scaler_overflow_skipped"] or result["ema_updated_for_optimizer_step"]:
+                    raise RuntimeError("skipped AMP update was not cleanly gated from EMA")
             report["updates"].append(result)
             if successes >= 2:
                 break
@@ -400,19 +412,6 @@ def main() -> int:
         require_time_remaining(gpu_admission_started, "resume-probe checkpoint save")
         report["resume_probe_checkpoint"] = {"path": str(checkpoint_path), "sha256": probe_sha,
                                              "bytes": checkpoint_path.stat().st_size}
-        # Branch A is the uninterrupted next update.
-        branch_a = update_once(solver1, pre_replay_batch, epoch=0,
-                               step=admission_meta["next_global_step"])
-        require_time_remaining(gpu_admission_started, "uninterrupted replay branch")
-        if not branch_a["optimizer_step_executed"] or not branch_a["ema_updated_for_optimizer_step"]:
-            raise RuntimeError("uninterrupted replay branch skipped the optimizer/EMA update")
-        state_a = selected_state(solver1, torch)
-        rng_a = capture_rng_state(torch)
-        report["resume_branch_a"] = branch_a
-        del solver1, cfg1, iterator, pre_replay_batch
-        gc.collect()
-        torch.cuda.empty_cache()
-
         # Branch B reconstructs a fresh solver, loads the real snapshot, restores
         # RNG state, and replays the identical already-transformed real batch.
         bundle = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
@@ -432,41 +431,79 @@ def main() -> int:
             raise RuntimeError(f"Python/NumPy/Torch RNG restore was not exact: {rng_restore}")
         configure_formal_scheduler(solver2)
         require_time_remaining(gpu_admission_started, "solver and RNG restore")
-        branch_b = update_once(solver2, bundle["next_batch"], epoch=0,
-                               step=admission_meta["next_global_step"])
-        require_time_remaining(gpu_admission_started, "restored replay branch")
-        if not branch_b["optimizer_step_executed"] or not branch_b["ema_updated_for_optimizer_step"]:
-            raise RuntimeError("restored replay branch skipped optimizer/EMA update")
-        state_b = selected_state(solver2, torch)
-        replay_diff = state_diff_report(state_a, state_b, torch)
-        loss_delta = abs(branch_a["loss"] - branch_b["loss"])
         tolerance = 1e-4
+        replay_pairs = []
+        replay_budget = max(0, (MAX_TOTAL_BATCH_ATTEMPTS - len(report["updates"])) // 2)
+        replay_succeeded = False
+        for pair_index in range(replay_budget):
+            require_time_remaining(gpu_admission_started, f"replay pair {pair_index} start")
+            rng_before_pair = capture_rng_state(torch)
+            branch_a = update_once(solver1, pre_replay_batch, epoch=0,
+                                   step=admission_meta["next_global_step"] + pair_index)
+            state_a = selected_state(solver1, torch)
+            rng_a = capture_rng_state(torch)
+            restore_rng_state(rng_before_pair, torch)
+            branch_b = update_once(solver2, bundle["next_batch"], epoch=0,
+                                   step=admission_meta["next_global_step"] + pair_index)
+            state_b = selected_state(solver2, torch)
+            rng_b = capture_rng_state(torch)
+            require_time_remaining(gpu_admission_started, f"replay pair {pair_index} completion")
+            replay_diff = state_diff_report(state_a, state_b, torch)
+            rng_pair_diff = state_diff_report(rng_a, rng_b, torch)
+            loss_delta = abs(branch_a["loss"] - branch_b["loss"])
+            same = bool(
+                replay_diff["max_abs_tensor_difference"] <= tolerance
+                and rng_pair_diff["exact"] and loss_delta <= tolerance
+                and branch_a["optimizer_step_executed"] == branch_b["optimizer_step_executed"]
+                and branch_a["scaler_overflow_skipped"] == branch_b["scaler_overflow_skipped"]
+            )
+            pair = {
+                "pair_index": pair_index,
+                "branch_a": branch_a,
+                "branch_b": branch_b,
+                "model_ema_optimizer_scaler_diff": replay_diff,
+                "rng_diff": rng_pair_diff,
+                "loss_abs_difference": loss_delta,
+                "same_batch_and_rng_replay_within_tolerance": same,
+            }
+            replay_pairs.append(pair)
+            if not same:
+                raise RuntimeError(f"restored replay diverged at pair {pair_index}: {pair}")
+            if (branch_a.get("effective_optimizer_update")
+                    and branch_b.get("effective_optimizer_update")
+                    and branch_a["ema_updated_for_optimizer_step"]
+                    and branch_b["ema_updated_for_optimizer_step"]):
+                replay_succeeded = True
+                break
         report["resume_replay"] = {
             "state_restore": restore_state_report, "rng_restore": rng_restore,
-            "branch_a": branch_a, "branch_b": branch_b,
-            "model_ema_optimizer_scaler_replay": replay_diff,
-            "loss_abs_difference": loss_delta, "numerical_tolerance": tolerance,
-            "same_batch_and_rng_replay_within_tolerance": bool(
-                replay_diff["max_abs_tensor_difference"] <= tolerance and loss_delta <= tolerance),
+            "paired_attempts": replay_pairs,
+            "numerical_tolerance": tolerance,
+            "paired_replay_state_and_rng_within_tolerance": bool(replay_pairs) and all(
+                pair["same_batch_and_rng_replay_within_tolerance"] for pair in replay_pairs),
+            "effective_optimizer_update_after_restore": replay_succeeded,
+            "scaler_skip_path_observed_before_restore": any(
+                row["scaler_overflow_skipped"] for row in report["updates"]),
         }
-        if not report["resume_replay"]["same_batch_and_rng_replay_within_tolerance"]:
-            raise RuntimeError(f"resume replay differs beyond tolerance: {report['resume_replay']}")
+        if not replay_succeeded:
+            raise RuntimeError("restore replay budget ended before one effective optimizer update")
 
         # The restored branch is the replayed continuation used for the bounded
         # H600 subset exporter. It remains an admission checkpoint, not a parent.
         final_state = solver2.state_dict()
         final_state["ecdet_admission"] = {
             **admission_meta,
-            "batch_attempts_total_including_replay": len(report["updates"]) + 2,
+            "batch_attempts_total_including_replay": len(report["updates"]) + 2 * len(replay_pairs),
             "resume_replay": report["resume_replay"],
             "last_epoch": int(solver2.last_epoch),
-            "global_step_after_replay": admission_meta["next_global_step"] + 1,
+            "global_step_after_replay": admission_meta["next_global_step"] + len(replay_pairs),
         }
         final_sha = atomic_torch_save(final_state, final_path, torch)
         require_time_remaining(gpu_admission_started, "final admission checkpoint save")
         torch.cuda.synchronize(solver2.device)
         total_elapsed = time.perf_counter() - update_start
-        if len(report["updates"]) + 2 > MAX_TOTAL_BATCH_ATTEMPTS:
+        replay_batch_attempts = 2 * len(replay_pairs)
+        if len(report["updates"]) + replay_batch_attempts > MAX_TOTAL_BATCH_ATTEMPTS:
             raise RuntimeError("admission exceeded the 24-batch total contract")
         gpu_elapsed_total = require_time_remaining(gpu_admission_started, "training/restore completion")
         memory_after = memory_snapshot()
@@ -475,8 +512,8 @@ def main() -> int:
         report.update({
             "status": "passed", "final_checkpoint": {"path": str(final_path),
                 "bytes": final_path.stat().st_size, "sha256": final_sha},
-            "batch_attempts_total": len(report["updates"]) + 2,
-            "successful_optimizer_updates_total": successes + 2,
+            "batch_attempts_total": len(report["updates"]) + replay_batch_attempts,
+            "successful_optimizer_updates_total": successes + int(replay_succeeded),
             "elapsed_seconds_train_and_replay": total_elapsed,
             "elapsed_seconds_gpu_admission_total": gpu_elapsed_total,
             "cuda_peak_allocated_bytes": int(torch.cuda.max_memory_allocated(solver2.device)),
