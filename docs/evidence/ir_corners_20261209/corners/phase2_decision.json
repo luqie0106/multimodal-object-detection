@@ -1,0 +1,37 @@
+{
+  "status": "score_only_closed",
+  "extend_12000": false,
+  "reason": "User cancelled score-only extension; completed 3000 paired arms are reused",
+  "ir_real_minus_controls": {
+    "off": {
+      "delta_pp": 0.0034730246529224296,
+      "ci95_pp": [
+        -0.07127667292834439,
+        0.062049264444500596
+      ]
+    },
+    "zero_keepmask": {
+      "delta_pp": -0.012662870416368932,
+      "ci95_pp": [
+        -0.07678385024791276,
+        0.04432604775816857
+      ]
+    },
+    "shuffle_keepmask": {
+      "delta_pp": -0.005475427312506831,
+      "ci95_pp": [
+        -0.04271411959462021,
+        0.041648032474661936
+      ]
+    },
+    "rgb": {
+      "delta_pp": -0.00039440352872510687,
+      "ci95_pp": [
+        -0.06763391323092441,
+        0.04766159991820909
+      ]
+    }
+  },
+  "original_point_gate": false,
+  "scope": "Train1400 fold 0; RGB mother saw these labels; not independent generalization"
+}
