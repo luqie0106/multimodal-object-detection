@@ -4,7 +4,8 @@ set -Eeuo pipefail
 ROOT=/home/luqie/projects/mmd
 BASE="$ROOT/runs/ops/heterogeneous-kd-20261209/native-admission-08"
 SOURCE="$BASE/source"
-RUN="$BASE/attempt-08"
+RUN="$BASE/attempt-08-diagnostic-02"
+LAUNCHER="$BASE/launcher-02"
 LOCK="$ROOT/runs/ops/mmd-next-stage-20261209.gpu.lock"
 CHECKPOINT="$ROOT/runs/ops/heterogeneous-kd-20261209/native-admission-07/attempt-07/kd-resume-step1.pth"
 PRIOR_RECEIPT="$ROOT/runs/ops/heterogeneous-kd-20261209/native-admission-07/attempt-07/receipt.json"
@@ -19,13 +20,13 @@ if [[ ! -f "$SOURCE/resume_diagnostic.py" || -e "$RUN" ]]; then
   echo "Missing staged diagnostic or attempt-08 already exists." >&2
   exit 2
 fi
-mkdir -p "$BASE/launcher"
-exec >"$BASE/launcher/stdout.log" 2>"$BASE/launcher/stderr.log"
+mkdir -p "$LAUNCHER"
+exec >"$LAUNCHER/stdout.log" 2>"$LAUNCHER/stderr.log"
 finish() {
   rc=$?
   trap - EXIT
-  printf '%s\n' "$rc" >"$BASE/launcher/exit_code.tmp"
-  mv "$BASE/launcher/exit_code.tmp" "$BASE/launcher/exit_code.txt"
+  printf '%s\n' "$rc" >"$LAUNCHER/exit_code.tmp"
+  mv "$LAUNCHER/exit_code.tmp" "$LAUNCHER/exit_code.txt"
   exit "$rc"
 }
 trap finish EXIT
@@ -35,7 +36,8 @@ exec 9>"$LOCK"
 
 python3 - "$RUN" <<'PY'
 import json, pathlib, subprocess, sys
-out=pathlib.Path(sys.argv[1]); mem=pathlib.Path('/proc/meminfo').read_text().splitlines()
+out=pathlib.Path(sys.argv[1]).parent; out.mkdir(parents=True,exist_ok=True)
+mem=pathlib.Path('/proc/meminfo').read_text().splitlines()
 avail=int(next(x for x in mem if x.startswith('MemAvailable:')).split()[1])
 swap=int(next(x for x in mem if x.startswith('SwapFree:')).split()[1])
 psi=pathlib.Path('/proc/pressure/memory').read_text().splitlines()
@@ -45,7 +47,7 @@ gpu=subprocess.run(['nvidia-smi','--query-gpu=name,memory.used,memory.total,util
 apps=subprocess.run(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader'],text=True,capture_output=True,check=True).stdout.strip()
 record={'mem_available_kib':avail,'swap_free_kib':swap,'memory_psi':psi,'gpu':gpu,'compute_apps':apps}
 out.mkdir(parents=True,exist_ok=True)
-(out.parent/'resource_preflight.json').write_text(json.dumps(record,indent=2)+'\n')
+(out/'resource_preflight-diagnostic-02.json').write_text(json.dumps(record,indent=2)+'\n')
 if avail<6*1024*1024 or avg10>1.0 or apps:
     raise SystemExit('resource gate failed: '+json.dumps(record))
 PY

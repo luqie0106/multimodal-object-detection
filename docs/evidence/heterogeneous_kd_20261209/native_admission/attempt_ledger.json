@@ -1,6 +1,6 @@
 {
   "schema": "mmd-heterogeneous-kd-native-admission-ledger-v1",
-  "observed_at_utc": "2026-12-09T11:17:37+00:00",
+  "observed_at_utc": "2026-12-09T11:47:10+00:00",
   "host": "luqie-TX-linux",
   "attempts": [
     {
@@ -124,6 +124,23 @@
         }
       },
       "export_inference_score_archive_handoff": "NOT RUN; no efficacy or full-chain claim"
+    }
+  ],
+  "resume_diagnostic_attempts": [
+    {
+      "unit": "mmd-kd-resume-diagnostic-20261209-01.service",
+      "run_path": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-08/attempt-08",
+      "launcher_exit_code": 1,
+      "cuda_initialized": false,
+      "gpu_seconds": 0,
+      "phase": "Python entry guard before torch import/device setup",
+      "failure": "FileExistsError: /home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-08/attempt-08. The launcher preflight had created the RUN directory before the diagnostic required a fresh path.",
+      "source_sha256": {
+        "resume_diagnostic.py": "f50cf4d3750dee046db24df89cc411cacc8695f8be54586f86a8c72d986947b9",
+        "run_resume_diagnostic.sh": "b800eaa0bed2ff0f2c89892534647bcd8092cf078ee56bdfcdf9dda0fc3e14bb"
+      },
+      "raw_trace": "traces/attempt-08-diagnostic-01/launcher/stderr.log",
+      "recovery": "Preserved attempt-08 preflight output; changed preflight not to create the run directory and assigned a new run path attempt-08-diagnostic-02."
     }
   ]
 }
