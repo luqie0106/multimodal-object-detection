@@ -1,6 +1,6 @@
 # 异构教师缓存与 Final60 学生基线审计
 
-日期：2026-12-09。审计限于最新可见 `origin/main` 源码/回执和天选 Linux 上列明的少量资产目录。没有加载 checkpoint、运行模型、打开候选数组、读取图像/标签或调用 GPU。H600 只用于核对既有评价结果和候选身份；没有将 H600 或 Test1000 预测作为训练监督。
+日期：2026-12-09。元数据阶段只读最新可见 `origin/main` 源码/回执和天选 Linux 上列明的少量资产；没有加载 checkpoint、运行模型、打开候选数组、读取图像/标签或调用 GPU。随后按独立诊断合同读取了指定 H600 候选缓存和固定 H600 GT，做 GT 几何机会分析；未读取图像，不推理、不评分 AP、不训练。H600/Test1000 预测未被作为训练监督，Test1000 内容未读。
 
 ## 决策结论
 
@@ -59,8 +59,31 @@ Final60 的 GT-wise互补性摘要在 `docs/evidence/rpsb_final60_complementarit
 
 固定 RPSB single score 入口是 `research/rpsb_post_score.py`：只读取 H600 的冻结 manifest/GT，使用 `mmd_r38_r39_v16.json`、`research/r45/evaluate.py::validation_images/checked` 和 `research/r38_r39_evaluate.py::truth_inputs`，真值共 4028 个 GT、12 类。候选来源已固定在本报告表内；脚本不读 Test1000。若只做 teacher-v-student GT-wise 几何诊断，可从这些已有 H600 candidate banks 加该固定 H600 truth reader 计算，结果仍是留出诊断，不可回灌训练。
 
+## 有界 H600 teacher-student 几何诊断
+
+主控指定的 `research/heterogeneous_kd/diagnose_h600.py` 仅复用已存在的 RGB-only Final60、C4 Final100、LT Final72 三份 H600 候选、4028 个固定 H600 GT，以及已完成强池的 `V36/R45Best/stage_gt_quality.jsonl.gz`。检查时按 SHA 绑定三份候选和 stage 文件；没有运行融合/AP/推理。
+
+LT 报告虽然不含显式 query id，但这批 sidecar 显示每张图恰好3600行。固定 exporter 的循环次序为 query 外层、class 内层；脚本逐图验证每12行类别次序为0到11且框完全相等，再恢复 600×300=180,000 个“类别概率+共享框”组。缓存值是 sigmoid 概率，不是原始 logits，也没有 FDR 或独立 query-id 字段。该检查只读 H600 候选作评估，输出明确标为不可作训练监督。
+
+按每图最多300个 query-class 候选的相同预算，教师联合覆盖了学生未覆盖的 GT 数量如下。GT-best IoU 允许一个预测重复服务多个 GT，是乐观几何存在性，不是一对一 recall，更不是 AP 或蒸馏收益。
+
+| IoU 门槛 | 学生未覆盖 | C4/LT联合覆盖这些学生漏项 | 学生与教师都漏 | 原始强池无候选 | 教师联合超原始强池 | LT全3600行较Top300额外覆盖 | 全行额外超原始池 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| .50 | 145 | 86 | 59 | 13 | 0 | +5 | 0 |
+| .75 | 1,127 | 479 | 648 | 261 | 20 | +9 | +2 |
+| .90 | 2,796 | 545 | 2,251 | 1,771 | 71 | +5 | +5 |
+| .95 | 3,555 | 310 | 3,245 | 2,904 | 49 | +4 | +1 |
+
+这里的“原始强池无候选”是无条件统计 `max(old_input_union, r45_raw) < threshold`。旧 score-route triage 的 13/254/1749/2887 只数这部分中 `quality.top100_added < threshold` 的 GT。对相同的冻结 stage quality 流式核验后，raw-pool低于阈值但 `top100_added` 已达阈值的差集为 .50/.75/.90/.95 的 **0/7/22/17**。因此本表的1,771不是1,771个最终池漏检；“教师联合超原始强池”也只相对原始输入并集，可能包含已由后处理/WBF覆盖的 GT，不能当作可兑现的新候选数。核验回执见 [pool denominator audit](evidence/heterogeneous_kd_20261209/h600_opportunity/pool_denominator_audit.json) 和 [run receipt](evidence/heterogeneous_kd_20261209/h600_opportunity/pool_denominator_run_receipt.json)。
+
+严格定位新增机会主要在中/大目标：IoU .90 下教师联合覆盖了 medium 254、large 270 个学生漏项，超出原始强池分别40和26个；IoU .95 分别覆盖78和227个，超池22和26个。这只是可用几何，未证明类别概率排序、GT感知筛选后仍保留，或训练后能学到。
+
+在学生与教师均达到 IoU .50 的交集上，归一化四边残差呈现明显共同方向：LT同向率 88.27%（3,752 GT）、C4 89.42%（3,649 GT）；四边相关系数分别约 [0.571, 0.608, 0.573, 0.561] 和 [0.582, 0.642, 0.620, 0.585]。另按 GT-best 同类 IoU 比较，教师的最高IoU比学生高至少0.02的 GT 数量为 LT 1,323、C4 1,566；学生高至少0.02的分别为1,536和1,253。这两组统计是定位覆盖差，不是边坐标误差阈值。因此 teacher 框优于学生的选择性几何监督有一定机会，但共同残差仍强，不能直接复制教师误差。
+
+该小报告的机器回执为 [h600_opportunity/report.json](evidence/heterogeneous_kd_20261209/h600_opportunity/report.json)，SHA256 `71d235aaa97e91ca13d86cb8b67f83b34b9f9e1c9161f1e82400a121e026883c`。任务退出码0，14.134秒，systemd峰值约1.2GiB、Swap 0，使用 2GiB/60s 上限。完整4个本地回执文件已与TX逐一SHA相等；没有命中 resource limit，也没有复跑旧 attempt。
+
 ## 回执与复现范围
 
 小型原始 sidecar、单模型 score JSON、训练完成标记和R45/C4/RF端点报告逐项 SHA256 核验通过，归档清单见 [source receipts manifest](evidence/heterogeneous_kd_20261209/teacher_source_receipts_manifest.json)，文件副本见 [source receipts](evidence/heterogeneous_kd_20261209/source_receipts/)。原 tar 已移出工作树到 `/private/tmp/teacher_source_receipts_20261209.tar`，SHA256 `04866089a7d6e572919380fe522aafa1fd43c602543ae92e157b06d3c16a72b6`。未包含模型权重、预测数组或数据。
 
-静态来源回执由 [`audit_assets.py`](../research/heterogeneous_kd/audit_assets.py) 生成；它只读版本化收据，并在输出路径已存在时失败，避免覆盖。天选实地审计与原始 sidecar 机器回执在 [teacher_tx_inventory.json](evidence/heterogeneous_kd_20261209/teacher_tx_inventory.json)。所有 cached candidates 均未打开；响应字段缺失结论来自导出源码/sidecar schema，而不是逐图验过缓存行。
+静态来源回执由 [`audit_assets.py`](../research/heterogeneous_kd/audit_assets.py) 生成；它只读版本化收据，并在输出路径已存在时失败，避免覆盖。天选元数据审计、原始 endpoint/score receipts 与 CPU 几何诊断分开保存：机器清单在 [teacher_tx_inventory.json](evidence/heterogeneous_kd_20261209/teacher_tx_inventory.json)，原始 sidecar 副本及 SHA 在 [source receipts](evidence/heterogeneous_kd_20261209/source_receipts/)，几何结果在前述 `h600_opportunity/report.json`。元数据阶段没有逐图验缓存行；LT完整类概率分组则由后续诊断依据源循环合同和H600行数逐项检查。

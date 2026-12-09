@@ -1,6 +1,6 @@
 {
   "schema": "mmd-heterogeneous-teacher-tx-inventory-v1",
-  "scope": "Read-only metadata and score receipts. No checkpoint load, inference, GPU work, prediction-array reads, or Test1000 content reads.",
+  "metadata_audit_scope": "Read-only metadata and score receipts. No checkpoint load, inference, or GPU work. The separately reported CPU opportunity diagnostic below reads only the explicitly named H600 candidate arrays and fixed H600 GT for evaluation; it never feeds training.",
   "host": "luqie-TX-linux",
   "tx_checkout_observed": {
     "branch": "main",
@@ -199,7 +199,35 @@
     "name_search": "No teacher/train-pred/pred-train/train-cache directory names through runs depth 4.",
     "conclusion": "No complete Train1400 teacher response cache found in the scoped inventory; global absence is not proven.",
     "r24_cache": "Synthetic proposal geometry/visual feature assets; not detector class responses or native regression distributions.",
-    "supervision_exclusions": "H600 and Test1000 predictions are not eligible for training supervision; no such prediction arrays were opened here."
+    "supervision_exclusions": "H600 and Test1000 predictions are not eligible for training supervision. No Test1000 content was opened; the follow-on H600 candidate read is evaluation-only."
+  },
+  "h600_opportunity_diagnostic": {
+    "report_path": "docs/evidence/heterogeneous_kd_20261209/h600_opportunity/report.json",
+    "report_sha256": "71d235aaa97e91ca13d86cb8b67f83b34b9f9e1c9161f1e82400a121e026883c",
+    "input_sha256": "9ac4c870ce9db091ee8bc010e2e0aba28ee304ef882d42c492090c64e22d8dca",
+    "script_sha256": "9cfb2cf1cff92033863f3f26be060e9268207b857671af037428829ef29389ff",
+    "stage_quality_sha256": "0f4675e4d9d3b0df9b0bfda5492996458d098940e85859c9a306c05c3205dd22",
+    "exit_code": 0,
+    "images": 600,
+    "ground_truth_boxes": 4028,
+    "method": "GT-best same-class candidate IoU and normalized edge residuals, optimistic non-1:1 geometry; no AP, fusion, training, inference, or Test1000",
+    "systemd_limits": {"MemoryMax": "2G", "MemorySwapMax": "0", "RuntimeMaxSec": "60s", "CPUQuota": "100%"},
+    "elapsed_seconds": 14.134,
+    "systemd_peak_memory": "1.2G",
+    "systemd_swap": "0B",
+    "application_peak_rss_kib": 1304260
+  },
+  "pool_denominator_audit": {
+    "report_path": "docs/evidence/heterogeneous_kd_20261209/h600_opportunity/pool_denominator_audit.json",
+    "report_sha256": "36a2b6f21d100f40d2ad7e8b3e58dd8748592f211c9d2f5bfbb83082b6b37aae",
+    "stage_quality_sha256": "0f4675e4d9d3b0df9b0bfda5492996458d098940e85859c9a306c05c3205dd22",
+    "exit_code": 0,
+    "images": 600,
+    "ground_truth_boxes": 4028,
+    "unconditional_raw_pool_missing": {"0.5": 13, "0.75": 261, "0.9": 1771, "0.95": 2904},
+    "raw_missing_intersect_top100_added_miss": {"0.5": 13, "0.75": 254, "0.9": 1749, "0.95": 2887},
+    "raw_missing_but_top100_added_covers": {"0.5": 0, "0.75": 7, "0.9": 22, "0.95": 17},
+    "ap_recomputed": false
   },
   "storage_estimate_fp32_per_1400_images": {
     "300x12_class_logits_bytes": 20160000,
