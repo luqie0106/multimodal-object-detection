@@ -1,0 +1,11 @@
+{
+  "status": "failed",
+  "errors": [
+    {
+      "type": "ValueError",
+      "message": "native PostProcessor disagrees with independent top-300/size projection",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/root-final04-source/export_score_archive_importfixed.py\", line 469, in main\n    prediction_payload, gpu_elapsed, budget_after = export_predictions(\n  File \"/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/root-final04-source/export_score_archive_importfixed.py\", line 274, in export_predictions\n    raise ValueError(\"native PostProcessor disagrees with independent top-300/size projection\")\nValueError: native PostProcessor disagrees with independent top-300/size projection\n"
+    }
+  ],
+  "test1000_read": false
+}

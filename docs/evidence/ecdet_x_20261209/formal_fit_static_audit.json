@@ -1,0 +1,34 @@
+{
+  "evidence_kind": "static inspection of SHA-verified official archive; no fit or GPU runtime claim",
+  "archive_sha256": "a993e375964d476c61cddd81e5ac6cfe233b2b75b6b86a98d97ce4e50cc8606a",
+  "source_commit": "d8752b75c9beaecfcdd0e5cd207bae3b6946ae23",
+  "source_file_sha256": {
+    "engine/solver/ec_solver.py": "a0839e4178d2f8a8932e5a6fcd3c3e4d17397cc6a0083d84721f401e4d24cca1",
+    "engine/solver/ec_engine.py": "0ddbdd5032433e79867c3eddcc945177a56ad79f8d4b351bf3be21b9908b60c4",
+    "engine/misc/profiler_utils.py": "a9191ce031fd66fcaa15214edfbddb6e1d61051c75318ae0803582eb37377dea",
+    "engine/data/dataset/coco_eval.py": "43a0cb24094119b911fc10ca5794aabac38078d12c7c778735b2c65b06d7b525",
+    "configs/dataset/coco.yml": "24f2223471325157f4e8aa3e8b1d99a93b6cae214228725fa23a9aa6b7d9f542"
+  },
+  "calflops": {
+    "formal_fit_required": false,
+    "actual_use": "tools/benchmark/get_info.py only; native fit stats uses torch.utils.flop_counter.FlopCounterMode"
+  },
+  "tabulate": {
+    "conditional_use": "ec_engine.evaluate imports it only when CocoEvaluator.labels is not None",
+    "current_inherited_evaluator_verbose": false,
+    "current_labels": null,
+    "required_by_current_configuration": false
+  },
+  "native_fit_operations": [
+    "Runs stats(cfg) after constructing training state: deepcopy model, deploy/eval, random 1024 input, forces SDPA MATH, executes one no-grad profiling forward.",
+    "Evaluates full H600 after every training epoch; include 50 evaluations in budget for the unchanged 50-epoch native fit.",
+    "At stop_epoch=48, loads best.pth and sets last_epoch to47, then trains epochs48 and49. This is an H600-selected Best rollback, not 50 uninterrupted epochs to one fixed endpoint.",
+    "Saves last/checkpoint state before epoch evaluation and best.pth after evaluation."
+  ],
+  "resume_boundary": [
+    "The bounded same-batch state/RNG replay does not execute all native ECSolver.fit branches.",
+    "stats generates random input when fresh fit/resumed fit starts. Native resume may also run extra evaluation. Production epoch data/RNG continuity is not established by the manual short-loop receipt.",
+    "Do not claim complete production fit or full-epoch resume admission before those branches are actually exercised."
+  ],
+  "formal_training_started": false
+}
