@@ -1,0 +1,680 @@
+{
+  "cuda_initialized": false,
+  "data_annotation_sha256": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+  "data_manifest": {
+    "annotation_path": "/home/luqie/projects/mmd/runs/data/mmd-r11-coco/train.json",
+    "annotation_sha256": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+    "class_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "classes": 12,
+    "h600_manifest_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+    "h600_training_overlap": 0,
+    "training_images": 1400
+  },
+  "device": "cpu",
+  "effective_config_sha256": "68892c5af15958de287252dfae6845eb48c1eb3f60e7e6d2e96edc3f92d1ed99",
+  "elapsed_seconds": 16.12114511700929,
+  "gradient_or_feature_cache_saved": false,
+  "groups": {
+    "decoder_box_query_lqe_silu": {
+      "analytic_abs_derivative_fraction_below_0_01": 0.06137259677052498,
+      "analytic_abs_derivative_mean": 0.32775169610977173,
+      "analytic_abs_derivative_quantiles_q01_q05_q50_q95_q99": [
+        0.0007277173572219908,
+        0.006961173377931118,
+        0.3919171094894409,
+        0.7422367930412292,
+        1.045807957649231
+      ],
+      "claim_boundary": "descriptive sampled inputs and analytic derivative; not a measured gradient or proof of AP bottleneck",
+      "input_fraction_above_plus5": 0.00031978488550521433,
+      "input_fraction_below_minus3": 0.1560485064983368,
+      "input_fraction_below_minus5": 0.07791657000780106,
+      "input_quantiles_q01_q05_q25_q50_q75_q95_q99": [
+        -9.200352668762207,
+        -6.214635848999023,
+        -1.858520746231079,
+        -0.2178773134946823,
+        0.002081481972709298,
+        0.5051642060279846,
+        1.566439151763916
+      ],
+      "sample_count": 153228
+    },
+    "decoder_swiglu_gate_silu": {
+      "analytic_abs_derivative_fraction_below_0_01": 0.02315266989171505,
+      "analytic_abs_derivative_mean": 0.340332955121994,
+      "analytic_abs_derivative_quantiles_q01_q05_q50_q95_q99": [
+        0.004399551544338465,
+        0.02127751335501671,
+        0.2946118116378784,
+        0.8829349875450134,
+        1.0545176267623901
+      ],
+      "claim_boundary": "descriptive sampled inputs and analytic derivative; not a measured gradient or proof of AP bottleneck",
+      "input_fraction_above_plus5": 0.000244140625,
+      "input_fraction_below_minus3": 0.014546711929142475,
+      "input_fraction_below_minus5": 0.0005289713735692203,
+      "input_quantiles_q01_q05_q25_q50_q75_q95_q99": [
+        -3.221463918685913,
+        -2.2164485454559326,
+        -1.0921604633331299,
+        -0.4230659306049347,
+        0.037004631012678146,
+        0.8617276549339294,
+        1.6136589050292969
+      ],
+      "sample_count": 49152
+    },
+    "dino_adapter_spatial_prior_gelu": {
+      "analytic_abs_derivative_fraction_below_0_01": 0.0291748046875,
+      "analytic_abs_derivative_mean": 0.5740393996238708,
+      "analytic_abs_derivative_quantiles_q01_q05_q50_q95_q99": [
+        0.0007230757037177682,
+        0.0254383347928524,
+        0.5022189617156982,
+        1.1211826801300049,
+        1.1286667585372925
+      ],
+      "claim_boundary": "descriptive sampled inputs and analytic derivative; not a measured gradient or proof of AP bottleneck",
+      "input_fraction_above_plus5": 0.00537109375,
+      "input_fraction_below_minus3": 0.023193359375,
+      "input_fraction_below_minus5": 0.0015462239971384406,
+      "input_quantiles_q01_q05_q25_q50_q75_q95_q99": [
+        -3.7248222827911377,
+        -2.3304860591888428,
+        -0.3020806610584259,
+        0.002781035378575325,
+        0.9193332195281982,
+        3.011197090148926,
+        4.397007942199707
+      ],
+      "sample_count": 24576
+    },
+    "dino_backbone_swiglu_gate_silu": {
+      "analytic_abs_derivative_fraction_below_0_01": 0.02065022848546505,
+      "analytic_abs_derivative_mean": 0.43243804574012756,
+      "analytic_abs_derivative_quantiles_q01_q05_q50_q95_q99": [
+        0.0048033492639660835,
+        0.023812200874090195,
+        0.3669680953025818,
+        1.0575389862060547,
+        1.0975489616394043
+      ],
+      "claim_boundary": "descriptive sampled inputs and analytic derivative; not a measured gradient or proof of AP bottleneck",
+      "input_fraction_above_plus5": 0.0035502116661518812,
+      "input_fraction_below_minus3": 0.0598856620490551,
+      "input_fraction_below_minus5": 0.0101318359375,
+      "input_quantiles_q01_q05_q25_q50_q75_q95_q99": [
+        -5.015372276306152,
+        -3.2158195972442627,
+        -1.2172908782958984,
+        -0.2692831754684448,
+        0.47797080874443054,
+        1.719297170639038,
+        3.5024399757385254
+      ],
+      "sample_count": 98304
+    },
+    "hybrid_encoder_fpn_pan_silu": {
+      "analytic_abs_derivative_fraction_below_0_01": 0.02251180075109005,
+      "analytic_abs_derivative_mean": 0.4372360408306122,
+      "analytic_abs_derivative_quantiles_q01_q05_q50_q95_q99": [
+        0.0044069127179682255,
+        0.022369440644979477,
+        0.3501132130622864,
+        1.0797393321990967,
+        1.0990420579910278
+      ],
+      "claim_boundary": "descriptive sampled inputs and analytic derivative; not a measured gradient or proof of AP bottleneck",
+      "input_fraction_above_plus5": 0.0038935344200581312,
+      "input_fraction_below_minus3": 0.0556182861328125,
+      "input_fraction_below_minus5": 0.01020050048828125,
+      "input_quantiles_q01_q05_q25_q50_q75_q95_q99": [
+        -5.028172492980957,
+        -3.1206812858581543,
+        -1.2811696529388428,
+        -0.304410457611084,
+        0.5465714335441589,
+        2.0787320137023926,
+        3.7347307205200195
+      ],
+      "sample_count": 393216
+    },
+    "hybrid_encoder_transformer_gelu": {
+      "analytic_abs_derivative_fraction_below_0_01": 0.99365234375,
+      "analytic_abs_derivative_mean": 0.0004915266763418913,
+      "analytic_abs_derivative_quantiles_q01_q05_q50_q95_q99": [
+        1.0930128021733573e-43,
+        8.239076692921737e-38,
+        6.6419412403418684e-21,
+        2.360834514547605e-07,
+        0.002258486347272992
+      ],
+      "claim_boundary": "descriptive sampled inputs and analytic derivative; not a measured gradient or proof of AP bottleneck",
+      "input_fraction_above_plus5": 0.0,
+      "input_fraction_below_minus3": 0.9940185546875,
+      "input_fraction_below_minus5": 0.976806640625,
+      "input_quantiles_q01_q05_q25_q50_q75_q95_q99": [
+        -14.187479972839355,
+        -13.194718360900879,
+        -11.513699531555176,
+        -9.779802322387695,
+        -7.890270233154297,
+        -5.670161724090576,
+        -3.569399118423462
+      ],
+      "sample_count": 8192
+    }
+  },
+  "host_scope": "tx Linux CPU only",
+  "image_count": 2,
+  "image_size": [
+    1024,
+    1024
+  ],
+  "images": [
+    {
+      "file_name": "00000008.jpg",
+      "id": 2,
+      "sha256": "94a177857c89a6a21b1911f86afc18869ba91305a243b1e8434d1248f6bacfd3",
+      "tensor_sha256": "e7a5b1bdbb4961c551a384f72b721b3136d57850e775d38852dbe6afb6b270e0"
+    },
+    {
+      "file_name": "00000033.jpg",
+      "id": 6,
+      "sha256": "33e77efdea9fb9e5ed93eda9f501726d89f8f57a36075f84f82116e2e427ad15",
+      "tensor_sha256": "5211177595baf2052d51a58bb44a33c994b079c3bd26485bddfc638f90dc13cf"
+    }
+  ],
+  "input_note": "First two native Train1400 COCO records through the existing admitted RPSB Compose resize/convert/StackIR path; RGB plane only is sent to the RGB-only Final60 wrapper, which applies ImageNet normalization. Labels are not passed to the detector.",
+  "limitations": [
+    "Only two fixed whole-image RGB samples; no view across all Train1400 distribution.",
+    "Analytic pointwise derivatives are not backpropagated gradients.",
+    "FP32 CPU profile does not establish BF16 numerical behavior or RTX 5050 throughput.",
+    "This is a diagnostic only and cannot support activation or recipe selection on its own."
+  ],
+  "mem_after_forward": {
+    "VmHWM": "1232464 kB",
+    "VmRSS": "1090600 kB",
+    "memory.current": "802521088",
+    "memory.max": "4294967296",
+    "memory.peak": "948723712",
+    "memory.swap.current": "0",
+    "memory.swap.max": "0"
+  },
+  "mem_after_model_load": {
+    "VmHWM": "1075808 kB",
+    "VmRSS": "1075808 kB",
+    "memory.current": "797409280",
+    "memory.max": "4294967296",
+    "memory.peak": "797409280",
+    "memory.swap.current": "0",
+    "memory.swap.max": "0"
+  },
+  "mem_before_model": {
+    "VmHWM": "17372 kB",
+    "VmRSS": "17372 kB",
+    "memory.current": "8327168",
+    "memory.max": "4294967296",
+    "memory.peak": "8327168",
+    "memory.swap.current": "0",
+    "memory.swap.max": "0"
+  },
+  "model_checkpoint_path": "/home/luqie/projects/mmd/runs/ops/rpsb-train-20261208/rgb-60/final-ema.pth",
+  "model_checkpoint_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+  "model_name": "RPSB RGB-only Final60 EMA",
+  "module_counts": {
+    "decoder_box_query_lqe_silu": {
+      "module_count": 10,
+      "modules": {
+        "detector.decoder.dec_bbox_head.0.act.input": {
+          "calls": 4,
+          "numel_total": 307200,
+          "samples_total": 16172
+        },
+        "detector.decoder.dec_bbox_head.1.act.input": {
+          "calls": 4,
+          "numel_total": 307200,
+          "samples_total": 16172
+        },
+        "detector.decoder.dec_bbox_head.2.act.input": {
+          "calls": 4,
+          "numel_total": 307200,
+          "samples_total": 16172
+        },
+        "detector.decoder.dec_bbox_head.3.act.input": {
+          "calls": 4,
+          "numel_total": 307200,
+          "samples_total": 16172
+        },
+        "detector.decoder.dec_bbox_head.4.act.input": {
+          "calls": 4,
+          "numel_total": 307200,
+          "samples_total": 16172
+        },
+        "detector.decoder.dec_bbox_head.5.act.input": {
+          "calls": 4,
+          "numel_total": 307200,
+          "samples_total": 16172
+        },
+        "detector.decoder.decoder.lqe_layers.5.reg_conf.act.input": {
+          "calls": 2,
+          "numel_total": 38400,
+          "samples_total": 7680
+        },
+        "detector.decoder.enc_bbox_head.act.input": {
+          "calls": 4,
+          "numel_total": 307200,
+          "samples_total": 16172
+        },
+        "detector.decoder.pre_bbox_head.act.input": {
+          "calls": 4,
+          "numel_total": 307200,
+          "samples_total": 16172
+        },
+        "detector.decoder.query_pos_head.act.input": {
+          "calls": 4,
+          "numel_total": 307200,
+          "samples_total": 16172
+        }
+      }
+    },
+    "decoder_swiglu_gate_silu": {
+      "module_count": 6,
+      "modules": {
+        "detector.decoder.decoder.layers.0.swish_ffn.w12.gate_preactivation": {
+          "calls": 2,
+          "numel_total": 614400,
+          "samples_total": 8192
+        },
+        "detector.decoder.decoder.layers.1.swish_ffn.w12.gate_preactivation": {
+          "calls": 2,
+          "numel_total": 614400,
+          "samples_total": 8192
+        },
+        "detector.decoder.decoder.layers.2.swish_ffn.w12.gate_preactivation": {
+          "calls": 2,
+          "numel_total": 614400,
+          "samples_total": 8192
+        },
+        "detector.decoder.decoder.layers.3.swish_ffn.w12.gate_preactivation": {
+          "calls": 2,
+          "numel_total": 614400,
+          "samples_total": 8192
+        },
+        "detector.decoder.decoder.layers.4.swish_ffn.w12.gate_preactivation": {
+          "calls": 2,
+          "numel_total": 614400,
+          "samples_total": 8192
+        },
+        "detector.decoder.decoder.layers.5.swish_ffn.w12.gate_preactivation": {
+          "calls": 2,
+          "numel_total": 614400,
+          "samples_total": 8192
+        }
+      }
+    },
+    "dino_adapter_spatial_prior_gelu": {
+      "module_count": 3,
+      "modules": {
+        "detector.backbone.sta.conv3.0.input": {
+          "calls": 2,
+          "numel_total": 4194304,
+          "samples_total": 8192
+        },
+        "detector.backbone.sta.conv4.0.input": {
+          "calls": 2,
+          "numel_total": 2097152,
+          "samples_total": 8192
+        },
+        "detector.backbone.sta.stem.2.input": {
+          "calls": 2,
+          "numel_total": 33554432,
+          "samples_total": 8192
+        }
+      }
+    },
+    "dino_backbone_swiglu_gate_silu": {
+      "module_count": 12,
+      "modules": {
+        "detector.backbone.dinov3.blocks.0.mlp.w1.gate_preactivation": {
+          "calls": 2,
+          "numel_total": 12598272,
+          "samples_total": 8192
+        },
+        "detector.backbone.dinov3.blocks.1.mlp.w1.gate_preactivation": {
+          "calls": 2,
+          "numel_total": 12598272,
+          "samples_total": 8192
+        },
+        "detector.backbone.dinov3.blocks.10.mlp.w1.gate_preactivation": {
+          "calls": 2,
+          "numel_total": 12598272,
+          "samples_total": 8192
+        },
+        "detector.backbone.dinov3.blocks.11.mlp.w1.gate_preactivation": {
+          "calls": 2,
+          "numel_total": 12598272,
+          "samples_total": 8192
+        },
+        "detector.backbone.dinov3.blocks.2.mlp.w1.gate_preactivation": {
+          "calls": 2,
+          "numel_total": 12598272,
+          "samples_total": 8192
+        },
+        "detector.backbone.dinov3.blocks.3.mlp.w1.gate_preactivation": {
+          "calls": 2,
+          "numel_total": 12598272,
+          "samples_total": 8192
+        },
+        "detector.backbone.dinov3.blocks.4.mlp.w1.gate_preactivation": {
+          "calls": 2,
+          "numel_total": 12598272,
+          "samples_total": 8192
+        },
+        "detector.backbone.dinov3.blocks.5.mlp.w1.gate_preactivation": {
+          "calls": 2,
+          "numel_total": 12598272,
+          "samples_total": 8192
+        },
+        "detector.backbone.dinov3.blocks.6.mlp.w1.gate_preactivation": {
+          "calls": 2,
+          "numel_total": 12598272,
+          "samples_total": 8192
+        },
+        "detector.backbone.dinov3.blocks.7.mlp.w1.gate_preactivation": {
+          "calls": 2,
+          "numel_total": 12598272,
+          "samples_total": 8192
+        },
+        "detector.backbone.dinov3.blocks.8.mlp.w1.gate_preactivation": {
+          "calls": 2,
+          "numel_total": 12598272,
+          "samples_total": 8192
+        },
+        "detector.backbone.dinov3.blocks.9.mlp.w1.gate_preactivation": {
+          "calls": 2,
+          "numel_total": 12598272,
+          "samples_total": 8192
+        }
+      }
+    },
+    "hybrid_encoder_fpn_pan_silu": {
+      "module_count": 48,
+      "modules": {
+        "detector.encoder.fpn_blocks.0.cv1.act.input": {
+          "calls": 2,
+          "numel_total": 4194304,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.0.cv2.0.bottlenecks.0.act.input": {
+          "calls": 2,
+          "numel_total": 1310720,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.0.cv2.0.bottlenecks.1.act.input": {
+          "calls": 2,
+          "numel_total": 1310720,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.0.cv2.0.bottlenecks.2.act.input": {
+          "calls": 2,
+          "numel_total": 1310720,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.0.cv2.0.bottlenecks.3.act.input": {
+          "calls": 2,
+          "numel_total": 1310720,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.0.cv2.0.conv1.act.input": {
+          "calls": 2,
+          "numel_total": 2621440,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.0.cv3.0.bottlenecks.0.act.input": {
+          "calls": 2,
+          "numel_total": 1310720,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.0.cv3.0.bottlenecks.1.act.input": {
+          "calls": 2,
+          "numel_total": 1310720,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.0.cv3.0.bottlenecks.2.act.input": {
+          "calls": 2,
+          "numel_total": 1310720,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.0.cv3.0.bottlenecks.3.act.input": {
+          "calls": 2,
+          "numel_total": 1310720,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.0.cv3.0.conv1.act.input": {
+          "calls": 2,
+          "numel_total": 2621440,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.0.cv4.act.input": {
+          "calls": 2,
+          "numel_total": 2097152,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.1.cv1.act.input": {
+          "calls": 2,
+          "numel_total": 16777216,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.1.cv2.0.bottlenecks.0.act.input": {
+          "calls": 2,
+          "numel_total": 5242880,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.1.cv2.0.bottlenecks.1.act.input": {
+          "calls": 2,
+          "numel_total": 5242880,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.1.cv2.0.bottlenecks.2.act.input": {
+          "calls": 2,
+          "numel_total": 5242880,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.1.cv2.0.bottlenecks.3.act.input": {
+          "calls": 2,
+          "numel_total": 5242880,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.1.cv2.0.conv1.act.input": {
+          "calls": 2,
+          "numel_total": 10485760,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.1.cv3.0.bottlenecks.0.act.input": {
+          "calls": 2,
+          "numel_total": 5242880,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.1.cv3.0.bottlenecks.1.act.input": {
+          "calls": 2,
+          "numel_total": 5242880,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.1.cv3.0.bottlenecks.2.act.input": {
+          "calls": 2,
+          "numel_total": 5242880,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.1.cv3.0.bottlenecks.3.act.input": {
+          "calls": 2,
+          "numel_total": 5242880,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.1.cv3.0.conv1.act.input": {
+          "calls": 2,
+          "numel_total": 10485760,
+          "samples_total": 8192
+        },
+        "detector.encoder.fpn_blocks.1.cv4.act.input": {
+          "calls": 2,
+          "numel_total": 8388608,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.0.cv1.act.input": {
+          "calls": 2,
+          "numel_total": 4194304,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.0.cv2.0.bottlenecks.0.act.input": {
+          "calls": 2,
+          "numel_total": 1310720,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.0.cv2.0.bottlenecks.1.act.input": {
+          "calls": 2,
+          "numel_total": 1310720,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.0.cv2.0.bottlenecks.2.act.input": {
+          "calls": 2,
+          "numel_total": 1310720,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.0.cv2.0.bottlenecks.3.act.input": {
+          "calls": 2,
+          "numel_total": 1310720,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.0.cv2.0.conv1.act.input": {
+          "calls": 2,
+          "numel_total": 2621440,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.0.cv3.0.bottlenecks.0.act.input": {
+          "calls": 2,
+          "numel_total": 1310720,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.0.cv3.0.bottlenecks.1.act.input": {
+          "calls": 2,
+          "numel_total": 1310720,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.0.cv3.0.bottlenecks.2.act.input": {
+          "calls": 2,
+          "numel_total": 1310720,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.0.cv3.0.bottlenecks.3.act.input": {
+          "calls": 2,
+          "numel_total": 1310720,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.0.cv3.0.conv1.act.input": {
+          "calls": 2,
+          "numel_total": 2621440,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.0.cv4.act.input": {
+          "calls": 2,
+          "numel_total": 2097152,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.1.cv1.act.input": {
+          "calls": 2,
+          "numel_total": 1048576,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.1.cv2.0.bottlenecks.0.act.input": {
+          "calls": 2,
+          "numel_total": 327680,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.1.cv2.0.bottlenecks.1.act.input": {
+          "calls": 2,
+          "numel_total": 327680,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.1.cv2.0.bottlenecks.2.act.input": {
+          "calls": 2,
+          "numel_total": 327680,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.1.cv2.0.bottlenecks.3.act.input": {
+          "calls": 2,
+          "numel_total": 327680,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.1.cv2.0.conv1.act.input": {
+          "calls": 2,
+          "numel_total": 655360,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.1.cv3.0.bottlenecks.0.act.input": {
+          "calls": 2,
+          "numel_total": 327680,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.1.cv3.0.bottlenecks.1.act.input": {
+          "calls": 2,
+          "numel_total": 327680,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.1.cv3.0.bottlenecks.2.act.input": {
+          "calls": 2,
+          "numel_total": 327680,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.1.cv3.0.bottlenecks.3.act.input": {
+          "calls": 2,
+          "numel_total": 327680,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.1.cv3.0.conv1.act.input": {
+          "calls": 2,
+          "numel_total": 655360,
+          "samples_total": 8192
+        },
+        "detector.encoder.pan_blocks.1.cv4.act.input": {
+          "calls": 2,
+          "numel_total": 524288,
+          "samples_total": 8192
+        }
+      }
+    },
+    "hybrid_encoder_transformer_gelu": {
+      "module_count": 1,
+      "modules": {
+        "detector.encoder.encoder.0.layers.0.activation.input": {
+          "calls": 2,
+          "numel_total": 2097152,
+          "samples_total": 8192
+        }
+      }
+    }
+  },
+  "process_peak_rss_platform_units": 1232464,
+  "retained_activation_input_samples_per_module_per_image": 4096,
+  "schema": "mmd-deimv2-activation-profile-v1",
+  "source_commit": "f005f50ce565e63f6c298feccb51901a98c3d035",
+  "torch": "2.7.1+cu128",
+  "torch_threads": {
+    "interop": 1,
+    "intraop": 1
+  }
+}

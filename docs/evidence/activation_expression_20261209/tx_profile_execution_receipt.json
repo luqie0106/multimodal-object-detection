@@ -1,0 +1,147 @@
+{
+  "host": "luqie-TX-linux",
+  "micro_fixture": {
+    "checkpoint_loaded": false,
+    "cuda_initialized": false,
+    "device": "cpu",
+    "exit_code": 0,
+    "launcher_sha256": "11bf52635b17c1735244b4e4f6903d22678ea2a4519a5ccbc52dff4cf4343b76",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "process_max_rss_kib": 490924,
+    "results": {
+      "torch.bfloat16": {
+        "bounded_alpha_endpoints": {
+          "high": 0.05000000074505806,
+          "low": -0.05000000074505806
+        },
+        "bounded_beta_endpoints": {
+          "high": 1.2000000476837158,
+          "low": 0.800000011920929
+        },
+        "finite_on_input_range": [
+          -12.0,
+          12.0
+        ],
+        "input_gradient_finite": true,
+        "max_initial_output_abs_error_vs_torch_silu": 0.0,
+        "residual_gelu_init_abs_error_vs_torch_gelu": 0.0,
+        "residual_gelu_input_gradient_finite": true,
+        "residual_gelu_theta_gradient_finite_nonzero": true,
+        "theta_gradient_finite_nonzero": true
+      },
+      "torch.float32": {
+        "bounded_alpha_endpoints": {
+          "high": 0.05000000074505806,
+          "low": -0.05000000074505806
+        },
+        "bounded_beta_endpoints": {
+          "high": 1.2000000476837158,
+          "low": 0.800000011920929
+        },
+        "finite_on_input_range": [
+          -12.0,
+          12.0
+        ],
+        "input_gradient_finite": true,
+        "max_initial_output_abs_error_vs_torch_silu": 9.5367431640625e-07,
+        "residual_gelu_init_abs_error_vs_torch_gelu": 0.0,
+        "residual_gelu_input_gradient_finite": true,
+        "residual_gelu_theta_gradient_finite_nonzero": true,
+        "theta_gradient_finite_nonzero": true
+      }
+    },
+    "source_sha256": "3a791c507b1799a092f8d2c19ea5d8f29f303e2fa728b81a2865b5805d7f67b5",
+    "status": "complete_cpu_only",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "c11b2e00e1dc15f075be5ebe3f2b13f75b26dd24aa84731ae604f57346051ef5",
+    "torch": "2.7.1+cu128",
+    "training_model_run": false,
+    "unit": "mmd-activation-micro-final60-20261209.service"
+  },
+  "model_profile": {
+    "attempt01": {
+      "cause": "Import order loaded engine.core before T.build_data staged/registered official source; no checkpoint loaded or model forward.",
+      "exit_code": 1,
+      "memory_peak_bytes": 263970816,
+      "source_sha256": "efd9cee57c50979745a5cff03002cd0c66eae7fc07fc28c55ea8e97db5bce244",
+      "status": "failed_before_model_load",
+      "unit": "mmd-activation-profile-final60-20261209.service"
+    },
+    "attempt02": {
+      "cause": "Flat stride sampling aliases hidden channels for [tokens,channels] tensors; values retained for audit but excluded from scientific conclusion.",
+      "exit_code": 0,
+      "source_sha256": "e7f75972e6a1785583669bc885a11e8b690ecc70178a76feaa15e5c04e22e64c",
+      "status": "forward_completed_but_sampling_invalidated",
+      "unit": "mmd-activation-profile-final60-20261209-a02.service"
+    },
+    "attempt03": {
+      "cgroup_mem_after": {
+        "VmHWM": "1238700 kB",
+        "VmRSS": "1091584 kB",
+        "memory.current": "851124224",
+        "memory.max": "4294967296",
+        "memory.peak": "1003745280",
+        "memory.swap.current": "0",
+        "memory.swap.max": "0"
+      },
+      "checkpoint_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+      "container_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "container_stdout_sha256": "6b3b49ab976d22e99b2755f42e9ca1a33ee7fb7efc125117e00ac968ca6d993a",
+      "device": "cpu",
+      "elapsed_seconds": 16.274547345004976,
+      "exit_code": 0,
+      "images": [
+        {
+          "file_name": "00000008.jpg",
+          "id": 2,
+          "sha256": "94a177857c89a6a21b1911f86afc18869ba91305a243b1e8434d1248f6bacfd3",
+          "tensor_sha256": "e7a5b1bdbb4961c551a384f72b721b3136d57850e775d38852dbe6afb6b270e0"
+        },
+        {
+          "file_name": "00000033.jpg",
+          "id": 6,
+          "sha256": "33e77efdea9fb9e5ed93eda9f501726d89f8f57a36075f84f82116e2e427ad15",
+          "tensor_sha256": "5211177595baf2052d51a58bb44a33c994b079c3bd26485bddfc638f90dc13cf"
+        }
+      ],
+      "limitations": [
+        "Only two fixed whole-image RGB samples; no view across all Train1400 distribution.",
+        "Analytic pointwise derivatives are not backpropagated gradients.",
+        "FP32 CPU profile does not establish BF16 numerical behavior or RTX 5050 throughput.",
+        "This is a diagnostic only and cannot support activation or recipe selection on its own."
+      ],
+      "package_sha256": "8cc067efe5fbd781272420d954b1609abc7e12c7f7c23bd5eefbae49ef162af6",
+      "process_max_rss_kib": 1238700,
+      "profile_json_sha256": "6aa931c1e8c4ff37b8008969bfeb7277c2783ad75a9810867bbec9ac7fd95f8b",
+      "sampling": "stable SHA256 seeded random indices with replacement for module summaries; full exact 1,048,576 element and 1,024-channel streaming counts for HybridEncoder GELU, per image",
+      "source_commit": "f005f50ce565e63f6c298feccb51901a98c3d035",
+      "source_sha256": "078d28491ff2b0a82e47ae634f2db9f1d503c9e0308b2c26fa040c3f53403a72",
+      "status": "complete_cpu_diagnostic",
+      "torch": "2.7.1+cu128",
+      "torch_threads": {
+        "interop": 1,
+        "intraop": 1
+      },
+      "train_annotation_sha256": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+      "unit": "mmd-activation-profile-final60-20261209-a03.service"
+    }
+  },
+  "resource_guard": {
+    "micro_cpu_quota": "100%",
+    "micro_memory_max": "1G",
+    "micro_memory_swap_max": "0",
+    "micro_nice": 19,
+    "micro_runtime_max": "30s",
+    "pre_profile_mem_available_kb": 12673304,
+    "pre_profile_psi_full_avg10": 0.0,
+    "pre_profile_psi_some_avg10": 0.0,
+    "pre_profile_swap_free_kb": 10832728,
+    "profile_cpu_quota": "100%",
+    "profile_memory_max": "4G",
+    "profile_memory_swap_max": "0",
+    "profile_nice": 19,
+    "profile_runtime_max": "180s"
+  },
+  "schema": "mmd-activation-expression-tx-receipt-v1",
+  "worktree_main_sha": "9c3c1d0"
+}

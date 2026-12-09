@@ -1,5 +1,5 @@
 {
-  "status": "development-only; not formal TX evidence",
+  "status": "historical development-only check; superseded by formal TX micro fixture",
   "reason": "The user specified that Mac is for editing and control. This tiny activation-only CPU check was run there by mistake; it loaded no MMD model or checkpoint and initialized no GPU.",
   "platform": "macOS-15.8.3-arm64-arm-64bit",
   "python_environment": "/Users/hualaiwu/.conda/envs/fusion/bin/python",
@@ -23,6 +23,6 @@
   "limitations": [
     "This does not profile the mature Final60 model.",
     "This does not validate RTX 5050 BF16 autocast or throughput.",
-    "This must be rerun with the TX Python environment before it is accepted as project CPU validation."
+    "The accepted TX CPU-only GELU/SiLU fixture is recorded in tx_runs/tx-micro-01.stdout.log and tx_runs/profile-attempts-tx.json."
   ]
 }

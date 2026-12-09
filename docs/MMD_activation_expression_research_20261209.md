@@ -1,62 +1,72 @@
-# MMD 非线性表达研究：DEIMv2-X
+# MMD 非线性表达研究：DEIMv2-X Final60
 
-日期：2026-12-09。研究绑定 `origin/main` 的 `9c3c1d0` 与官方 DEIMv2 源码 pin `f005f50ce565e63f6c298feccb51901a98c3d035`。源码压缩包 SHA256 与 R28 收据一致；关键文件哈希见 [源码审计清单](evidence/activation_expression_20261209/source_audit.json)。本轮没有训练或使用 GPU。一个极小 PyTorch 函数检查曾误在 Mac 执行，未加载 MMD 模型/权重；依用户“Mac 仅编辑与控制”的边界，只作为开发记录保留，不计作正式 CPU 证据。原始数字见 [非正式诊断记录](evidence/activation_expression_20261209/mac_dev_diagnostic_not_formal.json)，须在 tx 重跑。
+日期：2026-12-09。源码审计绑定 `origin/main` `9c3c1d0` 与 DEIMv2 官方 pin `f005f50ce565e63f6c298feccb51901a98c3d035`。官方源码压缩包 SHA 与 R28 收据一致；逐文件 SHA 见[源码清单](evidence/activation_expression_20261209/source_audit.json)。两张图的完整 Final60 profile 见[TX profile JSON](evidence/activation_expression_20261209/final60_profile_tx.json)，单图 native-loss 梯度验证见[梯度结果](evidence/activation_expression_20261209/native-loss-gradient.json)和[TX 运行回执](evidence/activation_expression_20261209/native_loss_gradient_receipt_tx.json)。一项极小函数检查曾误在 Mac 执行；仅作为历史记录保留，正式 CPU fixture 已在 TX 重跑，见[fixture JSON](evidence/activation_expression_20261209/tx_micro_fixture_tx.json)。
 
 ## 结论
 
-DEIMv2-X 的非线性分布已经覆盖了主要计算路径：DINOv3-S+ 与 decoder 使用 SiLU 门控 SwiGLU；HybridEncoder 的空间融合块主要用 SiLU，内部一层 Transformer FFN 用 GELU；box/query-position MLP 与质量头用 SiLU。分类末层和四边分布末层保持线性输出，随后由损失、sigmoid 或分布积分解释。
+模型实际把 SiLU 门控 SwiGLU 用在 DINOv3-S+ 和 decoder，GELU 用在空间先验和 HybridEncoder 的单层 Transformer FFN；HybridEncoder FPN/PAN 和 box/query/LQE MLP 多用 SiLU。分类末层与四边分布末层保持线性输出。源码没有显示一个普遍的“激活名称选错”问题。
 
-当前没有可核验的预激活直方图、饱和比例、输入/参数梯度、BF16 对照或 RTX 5050 吞吐数据。因此，现有证据不支持直接替换激活或安排 GPU 激活长训。若 CPU 张量探针随后发现 HybridEncoder 的 SiLU 输入有明显负尾梯度压缩，再考虑一个函数守恒的 SiLU 斜率标量；若该条件不成立，本方向停止，不继续比较激活名称。
+一线程 CPU profile 在成熟 RGB-only Final60 EMA 上发现一处具体、可证伪的信号：HybridEncoder Transformer FFN 的 GELU 输入，在两张固定 Train1400 图上的每张 1,048,576 个元素中，约 95% 小于 −3，约 95% 的解析 `|GELU′|` 小于 0.01；全量逐通道统计也显示 1,024 个通道中有 855 和 877 个通道，在各自 90% 以上位置处于这一导数区间。随后在 ID 2 的真实 Train1400 标签上跑了原生 DEIM criterion（MAL、bbox、GIoU、FGL、DDF，并含 auxiliary 与 denoising 项，epoch=99）；`θ=0` 时原模型与候选全模型输出对 79 个张量、854,117 个元素逐值相等，`dLoss/dθ=−3.9666` 非零，GELU 预激活上的真实 `dLoss/dz` L2 范数 0.3015、RMS 2.94e−4，其中 94.57% 元素绝对值低于 1e−6。原生 GELU 和残差包装后的 `linear2` FFN contribution L2/RMS 均为 636.56/1.243，符合 α=0 的逐值恒等。这给出了单图真实 loss 梯度信号，但仍不说明 AP 受损或固定强池增益。
 
-## 源码事实
+因此，原先针对 HybridEncoder FPN/PAN 的 β-SiLU 候选不再推荐：经消除扁平步长采样的通道混杂后，该组 48 个模块随机采样中 `x < −5` 约 0.62%，`|SiLU′(x)| < 0.01` 约 2.04%，未见同等强度的饱和信号。唯一保留的候选是给那一个 GELU 加一个零初始化、幅度有界的线性残差泄漏。它目前只够支持后续低成本机制验证；本轮不申请 GPU 训练，也不将此结果解释成 AP 预计增益。
 
-实际训练候选是 DEIMv2-X / DINOv3-S+ ViT，官方配置为 `configs/deimv2/deimv2_dinov3_x_coco.yml` 继承 `configs/base/deimv2.yml`。其模块实际激活如下。
+## 模型源码定位
 
-| 区域 | 实现与位置 | 激活事实 |
-|---|---|---|
-| DINOv3-S+ ViT Backbone | `engine/backbone/dinov3/layers/block.py`、`ffn_layers.py` | FFN 为两支投影的 SwiGLU：`SiLU(w1(x)) * w2(x)` 后接输出投影。不是可由 YAML `activation` 替换的普通 GELU FFN。配置的 S+ 主干含 12 个 block、FFN ratio 6。 |
-| DINOv3 空间先验 / STA 输入支路 | `engine/backbone/dinov3_adapter.py` | `SpatialPriorModulev2` 的 stem、conv3、conv4 有 GELU；其余投影/归一化层无额外非线性。 |
-| HybridEncoder intra Transformer | `engine/deim/hybrid_encoder.py` 与 X/base 配置 | 配置 `enc_act=gelu`；一层 encoder FFN 顺序为 Linear→GELU→Linear，残差后 LayerNorm。 |
-| HybridEncoder FPN/PAN / ELAN 融合块 | 同上 | `act=silu` 传给卷积归一化层和 ELAN/CSP 融合块，覆盖多尺度横向与上下行融合路径。输入 projection 的 conv+BN 没有激活。 |
-| DEIM decoder token FFN | `engine/deim/deim_decoder.py`、`deim_utils.py` | 每层直接构造 `SwiGLUFFN`，内部是 `SiLU(w1(x))*w2(x)`。构造器中的 `activation` 参数没有将 token FFN 改成 GELU 的作用；其激活实现是固定的 SwiGLU/SiLU。 |
-| 分类头 | `engine/deim/deim_decoder.py` | `dec_score_head` 是 Linear 输出 logits；分类质量由训练目标和 matcher 使用，不在 logits 后再接激活。 |
-| Box、query-position 与四边分布头 | 同上 | `mlp_act=silu` 传入 `enc_bbox_head`、`query_pos_head`、`pre_bbox_head` 和各层 `dec_bbox_head`。四边分布的最后一层为线性 logits。 |
-| LQE 质量头 / FDR | `engine/deim/dfine_decoder.py`、`deim_criterion.py` | LQE 取四边 `reg_max+1` 概率的 top-k 及其均值，输入两层 MLP；配置 `activation=silu` 用于 LQE 隐藏层。FDR 的离散分布经 softmax 与非均匀 support 积分成坐标，不是对输出 logits 施加激活。 |
+实际文件均按官方固定 pin 检查，来源和 SHA 在[源码审计清单](evidence/activation_expression_20261209/source_audit.json)。
 
-激活工厂 `engine/deim/utils.py:get_activation` 当前明确支持 SiLU、GELU、ReLU 等标准模块。以上是代码路径事实；不代表任何激活已观测到饱和或造成定位误差。
+| 区域 | 源码事实 |
+|---|---|
+| DINOv3-S+ Backbone | [`block.py`](https://github.com/Intellindust-AI-Lab/DEIMv2/blob/f005f50ce565e63f6c298feccb51901a98c3d035/engine/backbone/dinov3/layers/block.py)、[`ffn_layers.py`](https://github.com/Intellindust-AI-Lab/DEIMv2/blob/f005f50ce565e63f6c298feccb51901a98c3d035/engine/backbone/dinov3/layers/ffn_layers.py) 的 FFN 为 `SiLU(w1(x)) * w2(x)` 后接输出投影；X 配置为 12 blocks、FFN ratio 6。 |
+| 空间先验 / STA | [`dinov3_adapter.py`](https://github.com/Intellindust-AI-Lab/DEIMv2/blob/f005f50ce565e63f6c298feccb51901a98c3d035/engine/backbone/dinov3_adapter.py) 的 stem、conv3、conv4 含 GELU。 |
+| HybridEncoder Transformer FFN | [`hybrid_encoder.py`](https://github.com/Intellindust-AI-Lab/DEIMv2/blob/f005f50ce565e63f6c298feccb51901a98c3d035/engine/deim/hybrid_encoder.py) 中 `activation=get_activation(enc_act)`；X 配置 `enc_act=gelu`，模型内只有一层 encoder Transformer FFN。profile 精确 hook 是 `detector.encoder.encoder.0.layers.0.activation`。 |
+| HybridEncoder FPN/PAN/ELAN | 同文件将 `act=silu` 传给卷积归一化与 ELAN/CSP 融合块；多尺度输入 projection 的 Conv+BN 无激活。 |
+| Decoder token FFN | [`deim_decoder.py`](https://github.com/Intellindust-AI-Lab/DEIMv2/blob/f005f50ce565e63f6c298feccb51901a98c3d035/engine/deim/deim_decoder.py) 固定构造 SwiGLUFFN，SiLU 在 [`deim_utils.py`](https://github.com/Intellindust-AI-Lab/DEIMv2/blob/f005f50ce565e63f6c298feccb51901a98c3d035/engine/deim/deim_utils.py) 内部通过 functional 实现；传入的 `activation` 不会替换这一 token FFN。 |
+| 分类、Box、LQE 与 FDR | 分类 score head 是线性 logits；`mlp_act=silu` 用于 bbox/query-position MLP 与四边分布隐藏层，LQE 将四边概率的 top-k 与均值送入 [`dfine_decoder.py`](https://github.com/Intellindust-AI-Lab/DEIMv2/blob/f005f50ce565e63f6c298feccb51901a98c3d035/engine/deim/dfine_decoder.py) 的 MLP。四边输出是线性 logits，随后 softmax 并按非均匀 support 积分；[`deim_criterion.py`](https://github.com/Intellindust-AI-Lab/DEIMv2/blob/f005f50ce565e63f6c298feccb51901a98c3d035/engine/deim/deim_criterion.py) 的 FGL/DDF 在分布或 logits 上施加损失。 |
 
-## 已有证据与边界
+这一区分很重要：`activation=silu` 不会替换 decoder 的 SwiGLU；classification 与四边分布也没有末层激活。
 
-- R23–R24 对冻结图像局部特征和小型视觉精修头的探索发现，未训练的特征表示难以从候选框裁剪中恢复高精度边界信息。R25 合成域的局部边界探针 R² 约为 0.03–0.07；H600 非线性残差头 OOF R² 为 −0.166，shuffle 为 −0.177，报告归因于小数据过拟合与表示能力不足。它们约束的是候选后处理头，不能据此推断 DEIMv2 内部 SiLU/GELU 的效果。
-- R26/R27 已结束逐边修正、几何选择、非线性排序等相邻研究；它们没有替换 Backbone、HybridEncoder 或 decoder 内的激活。因此，本报告不把历史后处理失败写成激活函数实验阴性，也不借用其点数支持改激活。
-- R28 记录 DEIMv2-X 官方结构、权重和训练身份。当前候选权重已成熟；应先测其实际响应和梯度，再讨论继续训练。仅凭 SiLU 导数在远负尾趋小，不能断言实际输入处于该尾部或这会损害 AP。
+## TX 真实 CPU 证据
 
-### 尚未测量
+profile 复用 `research/rpsb_train.py` 已有初始化链：核对官方源码包、走原有 `build_data` 注册/兼容流程，使用 resolved C3 配置构建 RGB-only 模型，严格加载 RGB Final60 EMA。模型 SHA 为 `20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1`；源 pin SHA 绑定 R28 记录。样本是 Train1400 COCO 顺序的前两张图（ID 2、6；`00000008.jpg`、`00000033.jpg`），经已准入 Resize/Convert/StackIR 变换取 RGB 通道，1024×1024，FP32 CPU 前向。标签未传入 detector；未读 H600/Test1000 图像、标签或预测，现有 loader 仅为既有训练集重叠审计读取 H600 文件名清单。
 
-尚未在成熟 X 权重上统计各区域预激活分布、实际局部导数、梯度范数、各 activation family 的更新占比，或用 BF16 与 FP32 对比输出/梯度误差。也没有在 RTX 5050 上测自定义激活的吞吐和峰值显存。无此数据时，GELU/SiLU 名称替换、Mish/PReLU/StarReLU/SwiGLU 排列比较都没有可证伪的当前机制依据。
+第三次运行消除了前一版的采样混杂：各普通模块用模块名与图像编号派生的 SHA256 seed 随机索引采样（有放回）；唯一 HybridEncoder GELU 张量则对每张图的全部 1,048,576 元素按 64 行分块，精确统计 1,024 个通道。两张图的完整 GELU 结果如下。
 
-## 唯一条件候选：HybridEncoder 的有界 SiLU 斜率
+| 图像 | 输入均值 | `x < −3` | `x < −5` | `|GELU′| < 0.01` | 通道中满足“至少90%位置 `|GELU′| < 0.01`”的数量 |
+|---|---:|---:|---:|---:|---:|
+| `00000008.jpg` | −7.911 | 95.05% | 83.31% | 94.84% | 855 / 1024 |
+| `00000033.jpg` | −7.973 | 95.38% | 84.22% | 95.21% | 877 / 1024 |
 
-仅当 CPU profile 发现 HybridEncoder FPN/PAN 预激活在负尾集中且该区域梯度贡献明显受压，才值得实现这一候选。对该融合组共享一个标量，定义
+HybridEncoder FPN/PAN 的 SiLU 组含 48 个模块；校正后的随机采样 `x < −5` 为 0.62%，`|SiLU′| < 0.01` 为 2.04%。DINO Backbone SiLU 门控组对应约 1.07% 与 2.06%，decoder SwiGLU 门控组约 0.07% 与 2.27%。这些比例是局部响应样本描述，不是模型参数梯度。profile 全量逐通道原件、输入哈希、模块计数和其它组分位数均保留在[profile JSON](evidence/activation_expression_20261209/final60_profile_tx.json)。
+
+前向 profile 由 TX systemd 管理：`MemoryMax=4G`、`MemorySwapMax=0`、`RuntimeMaxSec=180s`、`CPUQuota=100%`、Nice 19、Torch intra/inter-op 各 1 线程。attempt03 退出 0、墙钟 16.27s，进程峰值 RSS 1,238,700 KiB，cgroup `memory.peak=1,003,745,280` bytes，`memory.swap.current=0`。真实 loss 梯度 probe 同样为 4G、swap 0、180s、1 线程；它只让一个标量 `detector.encoder.encoder.0.layers.0.activation.raw_theta` 有梯度，DINO 与所有 BN 均处 eval，无 optimizer/EMA 更新或 checkpoint 写盘，退出 0、墙钟 19.87s，cgroup 峰值 2,170,945,536 bytes。micro fixture 使用 TX 既有 PyTorch 2.7.1+cu128 CPU 环境，FP32/BF16 下 `θ=0` 的残差 GELU 与标准 GELU 最大差为 0，`θ` 与输入梯度有限且 `θ` 梯度非零，范围约束有效；fixture 峰值 RSS 490,924 KiB。正式 JSON 回执已归档；TX 原始日志仍保留在远端 `runs/research/activation_expression_20261209/`，没有加入仓库证据文件。
+
+两图 profile 的证据边界是前向响应分布与 GELU 的解析局部导数；profile 本身没有执行反向传播，因此没有计算真实损失梯度或梯度贡献。上文的单图 native-loss probe 则在 ID 2 的真实 Train1400 标签上独立补测了任务损失梯度；该结果只覆盖一张图，不能说明整个 Train1400 上的平均梯度趋势。两项证据都没有验证 AP、定位或固定强池增益。因此不能把负尾或近零解析局部导数直接称为训练梯度消失或性能瓶颈。
+
+### 尝试与采样修正
+
+- Attempt01 在模型加载前因导入顺序错误退出 1：`T.build_data` 尚未注册/加入官方 `engine` 源码时先导入了 `engine.core`。峰值 263,970,816 bytes；没有 checkpoint load 或前向。这是工程失败，不是实验阴性。
+- Attempt02 前向退出 0，但其旧采样 `flat[::ceil(N/4096)]` 在 `[tokens, hidden]` 布局上会固定采到部分通道，特别可能漏掉其余 1,020 个 GELU hidden channels。该结果已保留但不用于任何结论。
+- 本报告有效 profile 的代码来源明确绑定 `research/activation_expression/profile_final60_attempt03.py`（SHA256 `078d28491ff2b0a82e47ae634f2db9f1d503c9e0308b2c26fa040c3f53403a72`）：普通模块对每图以模块名和图像编号派生 SHA256 seed，有放回均匀采样 4,096 个输入；HybridEncoder GELU 则对全张量按 64 行分块精确统计。当前 `profile_final60.py` 与该 attempt03 文件内容相同，但复现应以回执绑定的 attempt03 路径和哈希为准。attempt02 的旧实现输出已标为[invalid sampling](evidence/activation_expression_20261209/profile_attempt02_invalid_sampling.json)；attempt01/02 结果及固定路径的历史 launcher 不应复用。attempt03 launcher 也固定输出目录和日志名，只保留作历史入口，不要直接重跑；复现时须指定一个全新且尚不存在的 `MMD_ACTIVATION_OUTPUT_DIR`，脚本遇到已存在目录会拒绝覆盖。阶段出口与资源摘要见[TX profile 执行回执](evidence/activation_expression_20261209/tx_profile_execution_receipt.json)。Final60、原训练源码与 route2 文件哈希复核见[TX 源码身份回执](evidence/activation_expression_20261209/final60_source_identity_tx.json)。native-loss 梯度脚本和 unit 输出见[原生损失回执](evidence/activation_expression_20261209/native_loss_gradient_receipt_tx.json)。TX 原始日志保留在远端 `runs/research/activation_expression_20261209/` 与 `/private/tmp/mmd_activation_tx_raw_20261209/`，没有加入 Git 证据目录。
+
+## 唯一条件候选：HybridEncoder Transformer 的 GELU 残差泄漏
+
+仅保留这一项待验证机制：若后续独立 Train1400 样本仍复现负尾集中，真实 loss-gradient probe 也已显示在这张图上有非零标量学习信号；是否改善总体表示和检测质量仍待配对实验。定义
 
 \[
-\phi_\beta(x)=x\,\sigma(\beta x),\qquad
-\beta=1+0.2\tanh(\theta),\quad \theta_0=0.
+\psi_\alpha(x)=\operatorname{GELU}(x)+\alpha x,\qquad
+\alpha=0.05\tanh(\theta),\quad \theta_0=0.
 \]
 
-初始化时 `β=1`，所以函数与 SiLU 完全相同；斜率被限制在 `[0.8, 1.2]`，只增加一个可训练标量。\(\partial\phi/\partial\beta=x^2\sigma(\beta x)(1-\sigma(\beta x))\)，在中等幅度输入上不为零，因此可以从原模型函数不变的起点学习过渡带宽。候选只作用于 HybridEncoder 的 FPN/PAN/ELAN SiLU；Backbone、decoder SwiGLU、GELU encoder 与 box/LQE head 保持原函数。
+`θ=0` 时与原 GELU 完全相同；该 HybridEncoder FFN 只增加一个参数，`α` 范围限制在 `[-0.05,0.05]`。在初始化点，`∂ψ/∂x = GELU′(x)`、`∂ψ/∂θ = 0.05x`。TX 的单图原生损失实际测得 `dLoss/dθ=−3.9666`，而 baseline 与候选的全部输出逐值相同；说明该参数可以在原函数不变处接收任务损失信号。它仍不保证 AP 或定位精度提升。
 
-代码落点若满足前置证据：官方 pin 的 `engine/deim/hybrid_encoder.py` 中 `ConvNormLayer_fuse` / `CSPLayer2` 的 `get_activation(act)` 注入；训练入口须显式注册新增 scalar、校验预训练加载只缺这一项且按 0 初始化；导出和评分代码必须读取该 scalar。当前研究分支没有修改生产模型源码，也没有改动任何检查点。
+代码落点是固定源码 `engine/deim/hybrid_encoder.py` 的 `TransformerEncoderLayer`：替代当前 `self.activation` 调用点为带单一零初始化参数的包装模块；训练加载审计明确只允许这一新 key，验证初始输出逐值与原 GELU 相同。Backbone、FPN/PAN、decoder SwiGLU、分类头和四边分布头全部保持原函数。当前研究分支没有修改生产源码或任何模型权重。
 
-### 可证伪流程
+可证伪合同：当前单图真实 loss probe 已通过输出恒等与非零 `dLoss/dθ`。正式配对前仍需将相同 hook 与 native loss 用于更多固定 Train1400 图，检查负尾和真实梯度是否维持；若信号不复现或不同图梯度反向抵消，则停止，不进 GPU。若 CPU 扩展通过，再用同一 Final60 EMA、同一 Train1400 顺序和增广、1024、两臂 fresh optimizer state、有效 batch、seed、更新预算及相同 EMA 生命周期。控制臂也走该 wrapper 但固定 `α=0`，候选臂只解冻 `θ`，因此两臂初始函数和 elementwise 代码路径相同。首轮 20–30 epoch 仅作为待用户统一决策预算；先做 RTX 5050 上至多 200 optimizer updates 的 BF16、吞吐、显存、恢复准入。训练结果同时看单模 mAP50–95、AP75/90/95、中大目标定位以及固定强池配对边际收益。若主指标/强池不增或由其它指标退化抵消，则停止。它与 P0 蒸馏分开验证。
 
-1. **CPU 诊断先行。** 在 X Final60 权重和固定、仅 Train1400 的小样本上收集 HybridEncoder SiLU 输入分位数、负尾占比、导数均值/分位数及反向梯度。记录图像、权重 SHA、模型源 SHA、线程与 RSS。若分布没有明显负尾集中，或梯度并未被压缩，则停止，不运行激活训练。
-2. **微型模块准入。** 在 tx 的现有 CPU PyTorch 环境验证 `θ=0` 时 FP32/BF16 输出对 SiLU 的误差、`θ` 与输入梯度有限且非零、极端值无 NaN/Inf。GPU 阶段前必须确认 autocast 下的实际 dtype 与输出容差；FP32 上采样再 cast 的做法可能损失吞吐，不能假设免费。
-3. **配对训练合同。** 若前两步通过，使用同一 Final60 母体、同一 Train1400 图像/增广顺序、1024、优化器初始状态、有效 batch、随机种子、更新预算与 EMA 生命周期。对照臂为普通 RGB continuation；候选臂只加入上述单一斜率参数，不叠加蒸馏。首轮预算 20–30 epoch 作为待用户统一决策的上限，不是已经批准的训练量。先以 200 更新以内低成本 GPU 准入测 BF16 loss/grad、峰值显存、step time 和保存恢复；吞吐或稳定性不合格即停。
-4. **评价及证伪。** 训练完成立即按固定协议报告单模 mAP50–95、AP75/90/95、中大目标定位、原强池中替换/新增的配对边际收益、β轨迹与激活输入分布。候选若未改善主指标/高 IoU 或强池边际，或收益伴随其他指标明显退化，则结案；不得按 H600/Test 反馈调 β、轮数或激活位置。
+TX fixture 与单图 native-loss probe 证明初始化函数、CPU FP32/BF16 输出/梯度契约及一张图上的 criterion 梯度；没有测 RTX 5050 autocast、吞吐或长训资源。当前不提供正式显存/工时估计，也不推荐占用今晚 GPU 训练。
 
-该候选没有当前实测收益或 RTX 5050 工时估计。它的参数量可忽略，但融合算子会多出斜率运算，框架可能无法沿用原融合 SiLU kernel；有效 batch 下的显存/吞吐必须实测。故本轮不建议抢占今晚正式训练时间，也不将它和 P0 蒸馏合并做实验。
+## 历史研究边界
 
-## 停止结论
+R23–R27 的冻结图像精修、几何边界、后处理回归头和非线性排序研究没有替换检测网络中的激活。R25 非线性头在 H600 的 OOF R² 为 −0.166、shuffle 为 −0.177，是小型候选后处理头结果，不能当作 SiLU/GELU 阴性；也不能再用“加大 MLP”绕开历史低信息/过拟合证据。Round8 及后续高 IoU 误差只指出价值目标，不能证明这个 GELU 负尾导致定位差。
 
-当前最有依据的动作是保留 DEIMv2-X 原始非线性与权重，必要时先完成上面的无梯度/低成本 CPU 响应审计。源码证明模型已经使用不同激活，但没有证明其响应机制存在缺陷。若 CPU profile 不触发负尾梯度假设，本方向停止；如触发，再提交固定的单标量配对方案供今晚预算决策。未推荐第二个激活替代路线。
+当前保留一项需要更多独立 CPU 证据的机制假设，不推荐 SiLU/GELU 名称排列、Mish/PReLU/StarReLU 扫描或激活 GPU 长训；下一步应先用无训练的响应和真实梯度验证它是否值得两臂训练。
