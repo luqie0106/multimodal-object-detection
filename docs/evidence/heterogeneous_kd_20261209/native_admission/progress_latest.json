@@ -1,17 +1,17 @@
 {
   "schema": "mmd-heterogeneous-kd-native-admission-progress-v1",
-  "observed_at_utc": "2026-12-09T11:47:57+00:00",
+  "observed_at_utc": "2026-12-09T11:59:17+00:00",
   "host": "luqie-TX-linux",
-  "latest_attempt": "07",
-  "current_state": "finished_exit0_admission_failed_on_exact_resume_comparison",
+  "latest_attempt": "native-admission-07 plus resume-diagnostic-02",
+  "current_state": "step1_state_and_rng_restore_exact_forward_loss_exact_backward_nonbitwise_old_admission_gate_false",
   "active_process": false,
-  "gpu_idle_observation": "nvidia-smi showed 12 MiB used of 8151 MiB; no admission process present",
-  "latest_run_path": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-07/attempt-07",
-  "unit": "mmd-kd-native-admission-20261209-07.service",
+  "gpu_idle_observation": "After diagnostic02, systemd unit inactive/result success, shared flock free, nvidia-smi returned to 12 MiB of 8151 MiB used.",
+  "latest_run_path": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-08/attempt-08-diagnostic-02",
+  "unit": "mmd-kd-resume-diagnostic-20261209-02.service",
   "exit_code": 0,
   "admission_passed": false,
   "blocker": "After restoring step-1 model/EMA/AdamW/RNG and replaying logical step 2, model, EMA, and optimizer hashes did not exactly match uninterrupted logical step 2; EMA update counts matched.",
-  "handoff_command": "ssh tx 'cat /home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-07/attempt-07/receipt.json; cat /home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-07/attempt-07/exit_code.txt'",
+  "handoff_command": "ssh tx \"cat /home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-08/attempt-08-diagnostic-02/diagnostic_receipt.json; cat /home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-08/launcher-02/exit_code.txt\"",
   "do_not_rerun": "attempt-07 already exists and launcher refuses overwriting it. No export/inference/scoring/archive handoff ran. Any next action must first isolate the exact resume mismatch in the same fixed two-image protocol; do not claim KD efficacy or start formal training.",
   "artifact_paths": {
     "ledger": "attempt_ledger.json",
@@ -22,7 +22,7 @@
     "launcher_stderr": "attempt-07-launcher-stderr.log"
   },
   "resume_diagnostic": {
-    "stage": "diagnostic02_systemd_started",
+    "stage": "diagnostic02_complete_shared_gpu_lock_released",
     "scope": "only native-admission-07 saved KD step1 checkpoint, same two Train1400 views, same step2, two independent restore/replay passes; no ordinary arm, teacher inference, native parity rerun, extra image, or efficacy test",
     "GPU_cap_seconds": 20,
     "shared_gpu_lock_last_observed": "free; RTX 5050 12 MiB used; no compute process, before concurrent EC task acquisition",
@@ -57,7 +57,7 @@
       "CPU AdamW alias behavior was verified on TX: one fresh load plus one step mutates the loaded dict CPU step tensor from 1 to 2; diagnostic now torch.load()s immutable step-1 file separately before each replay and records before/after object and file hashes.",
       "Tensor numerical metrics exclude nonfinite values from RMS denominators, report nonfinite counts/category mismatches separately, and retain byte-exact flags for anchors."
     ],
-    "active_process": true,
+    "active_process": false,
     "remote_base": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-08",
     "launch_exit_code": 0,
     "launch_receipt": "Running as unit: mmd-kd-resume-diagnostic-20261209-01.service",
@@ -84,7 +84,7 @@
       "launcher_path": "launcher-02",
       "runner_sha256": "6337edb54ccd1dbb164eccdaad6b984be8c759d02787eff09e4a45cd77cc0e4e",
       "diagnostic_sha256": "f50cf4d3750dee046db24df89cc411cacc8695f8be54586f86a8c72d986947b9",
-      "status": "running",
+      "status": "diagnostic_complete",
       "gpu_cap_seconds": 20,
       "same_checkpoint_reloads_each_replay": true,
       "nonfinite_filtered_metrics": true,
@@ -94,7 +94,31 @@
         "stdout": "launcher-02/stdout.log",
         "stderr": "launcher-02/stderr.log",
         "exit_code": "launcher-02/exit_code.txt"
-      }
+      },
+      "exit_code": 0,
+      "launcher_exit_code": 0,
+      "state_restore_exact": true,
+      "rng_restore_exact": true,
+      "forward_outputs_exact_bytes": true,
+      "loss_components_exact_vs_each_other_and_attempt07": true,
+      "backward_gradient_relative_rms": 0.002656379512316062,
+      "backward_gradient_max_abs_finite": 1.9301078282296658e-05,
+      "model_post_update_relative_rms_finite": 1.767223261225464e-08,
+      "model_post_update_max_abs_finite": 1.360476016998291e-05,
+      "ema_post_update_relative_rms_finite": 1.7499885257566822e-08,
+      "optimizer_post_update_relative_rms_finite": 6.024793818693065e-07,
+      "process_max_rss_kib": 5263372,
+      "process_max_rss_gib": 5.019542694091797,
+      "gpu_tracked_seconds": 3.1816675500012934,
+      "wall_seconds": 19.76671926502604,
+      "lock_released": true,
+      "raw_receipt": "traces/diagnostic-02-raw/attempt-08-diagnostic-02/diagnostic_receipt.json"
     }
-  }
+  },
+  "state_restore_complete": true,
+  "forward_loss_replay_exact": true,
+  "backward_nonbitwise_observed": true,
+  "old_gate_status": "native-admission-07 remains partial_resume_mismatch/admission_passed=false; immutable original receipt unchanged.",
+  "formal_training_authorized": false,
+  "formal_trainer_boundary": "NOT ADMITTED: only fixed two-image checkpoint recovery diagnostic; no full Train1400 response caches established, no full-data training, export, inference, scoring or archive handoff."
 }

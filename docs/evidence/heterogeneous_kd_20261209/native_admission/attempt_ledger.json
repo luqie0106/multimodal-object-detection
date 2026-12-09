@@ -1,6 +1,6 @@
 {
   "schema": "mmd-heterogeneous-kd-native-admission-ledger-v1",
-  "observed_at_utc": "2026-12-09T11:47:10+00:00",
+  "observed_at_utc": "2026-12-09T11:59:17+00:00",
   "host": "luqie-TX-linux",
   "attempts": [
     {
@@ -141,6 +141,90 @@
       },
       "raw_trace": "traces/attempt-08-diagnostic-01/launcher/stderr.log",
       "recovery": "Preserved attempt-08 preflight output; changed preflight not to create the run directory and assigned a new run path attempt-08-diagnostic-02."
+    },
+    {
+      "unit": "mmd-kd-resume-diagnostic-20261209-02.service",
+      "run_path": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-08/attempt-08-diagnostic-02",
+      "launcher_path": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-08/launcher-02",
+      "exit_code": 0,
+      "launcher_exit_code": 0,
+      "status": "diagnostic_complete",
+      "admission_passed": false,
+      "phase": "two independent step-2 KD replays from fresh torch.load of the saved step-1 state; no ordinary arm, teacher inference, native parity rerun, or extra images",
+      "source_sha256": {
+        "native_admission.py": "313cd1844508a5bf780777647b286b4e910549ed23c49423031f225dbbefcce3",
+        "response.py": "bedc7669dfe69a06bff76f82a8683a5b0d52448b25e00b5b9a6f4b229f0d4621",
+        "resume_diagnostic.py": "f50cf4d3750dee046db24df89cc411cacc8695f8be54586f86a8c72d986947b9",
+        "run_resume_diagnostic.sh": "6337edb54ccd1dbb164eccdaad6b984be8c759d02787eff09e4a45cd77cc0e4e"
+      },
+      "checkpoint_sha256": "9ffffa4e1722ad78eff5e4af747fbf577b2e25476957f1f077df12e6d9e2ac9a",
+      "prior_receipt_sha256": "54a1a9264b3a2da197c6d7dd56c73f2af75ff436d31bf8a0edd87aa3963bbf0e",
+      "train_manifest_sha256": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+      "images": [
+        "shuming_1344_00000167.png",
+        "003299.png"
+      ],
+      "step1_state_restore_exact": {
+        "model": true,
+        "ema": true,
+        "optimizer": true
+      },
+      "rng_components_exact": {
+        "python": true,
+        "numpy": true,
+        "torch_cpu": true,
+        "torch_cuda": true
+      },
+      "replay1_vs_replay2": {
+        "outputs_exact_bytes": true,
+        "output_tensors": 80,
+        "output_elements": 1686529,
+        "all_losses_exact": true,
+        "loss_component_count": 70,
+        "all_loss_components_match_attempt07_step2": true,
+        "gradients_after_clip": {
+          "max_abs_finite": 1.9301078282296658e-05,
+          "rms_finite": 5.615821369816218e-08,
+          "relative_rms_finite": 0.002656379512316062
+        },
+        "model_after_update": {
+          "max_abs_finite": 1.360476016998291e-05,
+          "rms_finite": 3.246794292077224e-08,
+          "relative_rms_finite": 1.767223261225464e-08,
+          "nonfinite_element_count_a": 3040,
+          "nonfinite_element_count_b": 3040,
+          "nonfinite_category_mismatch_tensor_count": 0
+        },
+        "ema_after_update": {
+          "max_abs_finite": 1.3470649719238281e-05,
+          "rms_finite": 3.2151301602549475e-08,
+          "relative_rms_finite": 1.7499885257566822e-08,
+          "nonfinite_element_count_a": 3040,
+          "nonfinite_element_count_b": 3040,
+          "nonfinite_category_mismatch_tensor_count": 0
+        },
+        "optimizer_after_update": {
+          "max_abs_finite": 1.9301078282296658e-06,
+          "rms_finite": 3.970965549475291e-09,
+          "relative_rms_finite": 6.024793818693065e-07
+        },
+        "ema_updates_equal": true
+      },
+      "adamw_checkpoint_object_alias": {
+        "optimizer_state_object_mutated_in_memory": true,
+        "on_disk_checkpoint_sha_stable": true,
+        "fresh_torch_load_per_replay": true
+      },
+      "budget": {
+        "gpu_tracked_seconds": 3.1816675500012934,
+        "wall_seconds": 19.76671926502604,
+        "max_process_rss_kib": 5263372,
+        "max_process_rss_gib": 5.019542694091797,
+        "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU"
+      },
+      "raw_receipt": "traces/diagnostic-02-raw/attempt-08-diagnostic-02/diagnostic_receipt.json",
+      "interpretation": "Exact state/RNG restore and exact fixed-view forward/loss; non-bitwise gradients first diverge after backward. This does not identify a unique CUDA kernel and does not change native-admission-07 old gate.",
+      "formal_training_authorized": false
     }
   ]
 }

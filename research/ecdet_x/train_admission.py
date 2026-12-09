@@ -9,6 +9,7 @@ import hashlib
 import json
 import math
 import os
+import resource
 import random
 import socket
 import subprocess
@@ -33,12 +34,14 @@ from pretrained_init import (
     initialize_fresh_solver,
     tensor_fingerprint,
 )
+from gpu_budget import DEFAULT_LEDGER, begin_attempt, finish_attempt, record_batch_attempt
 
 
 BATCH_SIZE = 2
 MAX_FRESH_BATCHES = 12
 MAX_TOTAL_BATCH_ATTEMPTS = 24
 GPU_ADMISSION_CAP_SECONDS = 480
+ACTIVE_GPU_ADMISSION_CAP_SECONDS = GPU_ADMISSION_CAP_SECONDS
 STATE_KEYS = ("model", "ema", "optimizer", "scaler", "last_epoch")
 
 
@@ -110,12 +113,19 @@ def gpu_snapshot(*, require_idle: bool = True) -> dict[str, Any]:
          "--format=csv,noheader"],
         check=True, capture_output=True, text=True, timeout=10,
     ).stdout.strip()
+    if require_idle:
+        require_gpu_idle_snapshot(rows, apps)
+    elif len(rows) != 1 or rows[0]["name"] != "NVIDIA GeForce RTX 5050 Laptop GPU":
+        raise RuntimeError(f"unexpected GPU inventory: {rows}")
+    return {"gpus": rows, "compute_processes": apps}
+
+
+def require_gpu_idle_snapshot(rows: list[dict[str, Any]], apps: str) -> None:
+    """Treat a low-memory display utilization sample as idle; reject compute apps/high VRAM."""
     if len(rows) != 1 or rows[0]["name"] != "NVIDIA GeForce RTX 5050 Laptop GPU":
         raise RuntimeError(f"unexpected GPU inventory: {rows}")
-    if require_idle and (rows[0]["memory_used_mib"] > 512
-                         or rows[0]["utilization_percent"] > 5 or apps):
+    if rows[0]["memory_used_mib"] > 512 or apps:
         raise RuntimeError(f"GPU is not idle before ECDet admission: {rows}, apps={apps!r}")
-    return {"gpus": rows, "compute_processes": apps}
 
 
 def memory_snapshot() -> dict[str, Any]:
@@ -138,6 +148,47 @@ def memory_snapshot() -> dict[str, Any]:
     if values.get("SwapTotal", 0) - values.get("SwapFree", 0) > 2 * 1024 * 1024:
         raise RuntimeError(f"swap use exceeds admission guard: {values}")
     return {"meminfo_kib": values, "pressure": pressure}
+
+
+def resource_peak_snapshot() -> dict[str, Any]:
+    """Capture process RSS and cgroup memory/swap peaks when the kernel exposes them."""
+    rss_kib = int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+    cgroup_relative = None
+    try:
+        for line in Path("/proc/self/cgroup").read_text().splitlines():
+            if line.startswith("0::"):
+                cgroup_relative = line.split("::", 1)[1].strip().lstrip("/")
+                break
+    except OSError:
+        pass
+    roots = []
+    if cgroup_relative is not None:
+        roots.append(Path("/sys/fs/cgroup") / cgroup_relative)
+    roots.append(Path("/sys/fs/cgroup"))
+    cgroup_root = next((root for root in roots if (root / "memory.peak").is_file()), None)
+    values = {}
+    if cgroup_root is not None:
+        for key, filename in (
+                ("memory_current_bytes", "memory.current"),
+                ("memory_peak_bytes", "memory.peak"),
+                ("memory_max_bytes", "memory.max"),
+                ("swap_current_bytes", "memory.swap.current"),
+                ("swap_peak_bytes", "memory.swap.peak"),
+                ("swap_max_bytes", "memory.swap.max")):
+            path = cgroup_root / filename
+            try:
+                raw = path.read_text().strip()
+                values[key] = raw if raw == "max" else int(raw)
+            except OSError:
+                values[key] = None
+    return {
+        "process_ru_maxrss_kib": rss_kib,
+        "process_ru_maxrss_bytes": rss_kib * 1024,
+        "cgroup_relative_path": cgroup_relative,
+        "cgroup_metrics_path": str(cgroup_root) if cgroup_root else None,
+        "cgroup_metrics_available": cgroup_root is not None,
+        **values,
+    }
 
 
 def acquire_gpu_lock() -> tuple[int, Path]:
@@ -225,9 +276,9 @@ def install_geometry_hooks(solver, record: dict[str, Any]):
 
 def require_time_remaining(started_at: float, phase: str) -> float:
     elapsed = time.perf_counter() - started_at
-    if elapsed >= GPU_ADMISSION_CAP_SECONDS:
+    if elapsed >= ACTIVE_GPU_ADMISSION_CAP_SECONDS:
         raise TimeoutError(
-            f"GPU training/restore admission reached its {GPU_ADMISSION_CAP_SECONDS}s cap during {phase}"
+            f"GPU training/restore admission reached its {ACTIVE_GPU_ADMISSION_CAP_SECONDS}s cap during {phase}"
         )
     return elapsed
 
@@ -254,6 +305,7 @@ def verify_raw_loss_guard(source: Path, receipt_path: Path) -> dict[str, Any]:
 
 
 def main() -> int:
+    global ACTIVE_GPU_ADMISSION_CAP_SECONDS
     parser = argparse.ArgumentParser()
     parser.add_argument("--source-root", type=Path, required=True)
     parser.add_argument("--source-patch-receipt", type=Path, required=True)
@@ -261,6 +313,9 @@ def main() -> int:
     parser.add_argument("--pretrained-checkpoint", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--max-fresh-batches", type=int, default=MAX_FRESH_BATCHES)
+    parser.add_argument("--amp-dtype", choices=("float16", "bfloat16"), default="float16")
+    parser.add_argument("--budget-attempt-seconds", type=float, default=240.0)
+    parser.add_argument("--budget-attempt-batches", type=int, default=12)
     args = parser.parse_args()
     output = args.output_dir.resolve()
     receipt_path = output / "admission_receipt.json"
@@ -275,6 +330,11 @@ def main() -> int:
     started_at = time.time()
     gpu_admission_started = None
     gpu_lock_fd = None
+    gpu_budget_attempt = None
+    gpu_budget_before = None
+    gpu_budget_path = DEFAULT_LEDGER
+    gpu_budget_attempt_id = output.name
+    gpu_batch_attempt_limit = 0
     if output.exists() and any(path.exists() for path in (receipt_path, checkpoint_path, final_path)):
         raise FileExistsError("admission stage output already exists")
     output.mkdir(parents=True, exist_ok=True)
@@ -298,6 +358,12 @@ def main() -> int:
         if torch.cuda.is_initialized():
             raise RuntimeError("CUDA initialized before the shared admission lock and idle guard")
         gpu_lock_fd, gpu_lock_path = acquire_gpu_lock()
+        gpu_budget_before, gpu_budget_attempt = begin_attempt(
+            gpu_budget_path, kind="training_restore", attempt_id=gpu_budget_attempt_id,
+            preferred_seconds=args.budget_attempt_seconds,
+            preferred_batch_attempts=args.budget_attempt_batches)
+        ACTIVE_GPU_ADMISSION_CAP_SECONDS = float(gpu_budget_attempt["allocated_seconds"])
+        gpu_batch_attempt_limit = int(gpu_budget_attempt["max_batch_attempts"])
         gpu_admission_started = time.perf_counter()
         gpu_before = gpu_snapshot()
         memory_before = memory_snapshot()
@@ -305,6 +371,12 @@ def main() -> int:
             raise RuntimeError("CUDA unavailable in the existing admitted environment")
         if torch.cuda.get_device_capability(0) != (12, 0):
             raise RuntimeError(f"expected RTX 5050 SM120, got {torch.cuda.get_device_capability(0)}")
+        if args.amp_dtype == "bfloat16" and not torch.cuda.is_bf16_supported():
+            raise RuntimeError("requested BF16 fallback is not supported by the admitted CUDA device")
+        amp_dtype = torch.float16 if args.amp_dtype == "float16" else torch.bfloat16
+        fresh_batch_limit = min(args.max_fresh_batches, gpu_batch_attempt_limit - 2)
+        if fresh_batch_limit < 2:
+            raise RuntimeError(f"only {gpu_batch_attempt_limit} cumulative batch attempts remain")
         report.update(
             torch=torch.__version__, cuda_build=torch.version.cuda,
             device=torch.cuda.get_device_name(0),
@@ -315,11 +387,17 @@ def main() -> int:
             source_patch_receipt=str(source_patch_receipt), raw_loss_guard=raw_loss_guard,
             gpu_before=gpu_before, memory_before=memory_before,
             shared_gpu_lock=str(gpu_lock_path), shared_gpu_lock_held=True,
-            gpu_admission_cap_seconds=GPU_ADMISSION_CAP_SECONDS,
-            gpu_budget_policy="480s training/restore cap; reserve up to 120s for H600 subset export within 600s total",
+            gpu_admission_cap_seconds=ACTIVE_GPU_ADMISSION_CAP_SECONDS,
+            gpu_budget_policy="persistent 600s/24-batch ledger across attempts; current training attempt reserves up to 120s for export",
+            gpu_budget_ledger=str(gpu_budget_path),
+            gpu_budget_used_seconds_before=float(gpu_budget_before.get("gpu_seconds_used", 0.0)),
+            gpu_batch_attempts_used_before=int(gpu_budget_before.get("batch_attempts_used", 0)),
+            gpu_batch_attempt_limit_this_attempt=gpu_batch_attempt_limit,
+            amp_dtype=args.amp_dtype,
         )
         seed_all(46, torch)
         cfg1, solver1 = build_solver(source, config, output, torch)
+        solver1.amp_dtype = amp_dtype
         require_time_remaining(gpu_admission_started, "first solver construction")
         contract = data_contract(cfg1, source)
         init_receipt = initialize_fresh_solver(solver1, weights)
@@ -340,10 +418,12 @@ def main() -> int:
                       target_head_shapes=head_shapes,
                       formal_schedule=schedule_receipt,
                       total_batch_attempt_cap=MAX_TOTAL_BATCH_ATTEMPTS,
-                      fresh_batch_cap=args.max_fresh_batches,
+                      fresh_batch_cap=fresh_batch_limit,
+                      batch_attempt_limit_this_attempt=gpu_batch_attempt_limit,
                       ema_policy="update only after a real optimizer.step; GradScaler-skipped steps do not update EMA",
                       criterion_policy="fail closed on raw criterion losses before any sanitation",
-                      criterion_context_policy="mirrors pinned native autocast: detector forward under FP16 autocast, criterion with autocast disabled; output dtypes are recorded per update")
+                      criterion_context_policy=f"detector forward under {args.amp_dtype} autocast, criterion with autocast disabled; output dtypes are recorded per update",
+                      scaler_skip_policy="finite raw loss is required; enabled GradScaler overflow skips optimizer/EMA and must reduce the scaler before retry")
         expected_lrs = [2.5e-6, 2.5e-6, 5e-5, 5e-5, 5e-4, 5e-4]
         if sorted(solver1.optimizer_base_lrs) != expected_lrs:
             raise RuntimeError(f"unexpected AdamW base learning rates: {solver1.optimizer_base_lrs}")
@@ -356,8 +436,9 @@ def main() -> int:
         torch.cuda.reset_peak_memory_stats(solver1.device)
         update_start = time.perf_counter()
         successes = 0
-        for step in range(args.max_fresh_batches):
+        for step in range(fresh_batch_limit):
             require_time_remaining(gpu_admission_started, f"fresh batch {step} start")
+            record_batch_attempt(gpu_budget_path, gpu_budget_attempt_id)
             result = update_once(solver1, next(iterator), epoch=0, step=step)
             require_time_remaining(gpu_admission_started, f"fresh batch {step} completion")
             if not math.isfinite(result["loss"]):
@@ -382,7 +463,7 @@ def main() -> int:
             if successes >= 2:
                 break
         if successes < 2:
-            raise RuntimeError(f"only {successes} real optimizer updates in {args.max_fresh_batches} batches")
+            raise RuntimeError(f"only {successes} effective optimizer updates in {fresh_batch_limit} batches")
         pre_replay_batch = make_checkpoint_safe_batch(next(iterator), torch)
         rng_snapshot = capture_rng_state(torch)
         solver_snapshot = cpu_clone(solver1.state_dict(), torch)
@@ -417,6 +498,7 @@ def main() -> int:
         bundle = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
         seed_all(46, torch)
         cfg2, solver2 = build_solver(source, config, output, torch)
+        solver2.amp_dtype = amp_dtype
         require_time_remaining(gpu_admission_started, "restored solver construction")
         solver2.load_state_dict(bundle["solver_state"])
         geometry_handles.extend(install_geometry_hooks(solver2, geometry_record))
@@ -433,16 +515,18 @@ def main() -> int:
         require_time_remaining(gpu_admission_started, "solver and RNG restore")
         tolerance = 1e-4
         replay_pairs = []
-        replay_budget = max(0, (MAX_TOTAL_BATCH_ATTEMPTS - len(report["updates"])) // 2)
+        replay_budget = max(0, (gpu_batch_attempt_limit - len(report["updates"])) // 2)
         replay_succeeded = False
         for pair_index in range(replay_budget):
             require_time_remaining(gpu_admission_started, f"replay pair {pair_index} start")
             rng_before_pair = capture_rng_state(torch)
+            record_batch_attempt(gpu_budget_path, gpu_budget_attempt_id)
             branch_a = update_once(solver1, pre_replay_batch, epoch=0,
                                    step=admission_meta["next_global_step"] + pair_index)
             state_a = selected_state(solver1, torch)
             rng_a = capture_rng_state(torch)
             restore_rng_state(rng_before_pair, torch)
+            record_batch_attempt(gpu_budget_path, gpu_budget_attempt_id)
             branch_b = update_once(solver2, bundle["next_batch"], epoch=0,
                                    step=admission_meta["next_global_step"] + pair_index)
             state_b = selected_state(solver2, torch)
@@ -503,7 +587,9 @@ def main() -> int:
         torch.cuda.synchronize(solver2.device)
         total_elapsed = time.perf_counter() - update_start
         replay_batch_attempts = 2 * len(replay_pairs)
-        if len(report["updates"]) + replay_batch_attempts > MAX_TOTAL_BATCH_ATTEMPTS:
+        batch_attempts_cumulative = (int(gpu_budget_before.get("batch_attempts_used", 0))
+                                     + len(report["updates"]) + replay_batch_attempts)
+        if batch_attempts_cumulative > MAX_TOTAL_BATCH_ATTEMPTS:
             raise RuntimeError("admission exceeded the 24-batch total contract")
         gpu_elapsed_total = require_time_remaining(gpu_admission_started, "training/restore completion")
         memory_after = memory_snapshot()
@@ -513,6 +599,7 @@ def main() -> int:
             "status": "passed", "final_checkpoint": {"path": str(final_path),
                 "bytes": final_path.stat().st_size, "sha256": final_sha},
             "batch_attempts_total": len(report["updates"]) + replay_batch_attempts,
+            "batch_attempts_cumulative_total": batch_attempts_cumulative,
             "successful_optimizer_updates_total": successes + int(replay_succeeded),
             "elapsed_seconds_train_and_replay": total_elapsed,
             "elapsed_seconds_gpu_admission_total": gpu_elapsed_total,
@@ -532,8 +619,27 @@ def main() -> int:
     finally:
         if gpu_admission_started is not None:
             report["elapsed_seconds_gpu_admission_total"] = time.perf_counter() - gpu_admission_started
+        if gpu_budget_attempt is not None:
+            try:
+                budget_after = finish_attempt(
+                    gpu_budget_path, gpu_budget_attempt_id,
+                    status=report.get("status", "failed"),
+                    elapsed_seconds=time.time() - float(gpu_budget_attempt["started_epoch"]),
+                )
+                report["gpu_budget_after"] = {
+                    "gpu_seconds_used_total": budget_after["gpu_seconds_used"],
+                    "gpu_seconds_remaining": 600.0 - budget_after["gpu_seconds_used"],
+                    "batch_attempts_used_total": budget_after["batch_attempts_used"],
+                    "batch_attempts_remaining": MAX_TOTAL_BATCH_ATTEMPTS - budget_after["batch_attempts_used"],
+                    "ledger_path": str(gpu_budget_path),
+                }
+            except Exception as budget_error:
+                report["status"] = "failed"
+                report["errors"].append({"type": type(budget_error).__name__,
+                                         "message": f"GPU budget ledger update failed: {budget_error}"})
         if gpu_lock_fd is not None:
             os.close(gpu_lock_fd)
+        report["resource_peak"] = resource_peak_snapshot()
         report["finished_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         report["duration_seconds"] = time.time() - started_at
         receipt_path.parent.mkdir(parents=True, exist_ok=True)

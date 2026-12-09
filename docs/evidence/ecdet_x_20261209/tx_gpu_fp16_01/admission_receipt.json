@@ -1,0 +1,38 @@
+{
+  "status": "failed",
+  "stage": "ecdet_x_pretrained_admission",
+  "host": "luqie-TX-linux",
+  "source_commit": "d8752b75c9beaecfcdd0e5cd207bae3b6946ae23",
+  "started_utc": "2026-12-09T12:07:48Z",
+  "updates": [],
+  "errors": [
+    {
+      "type": "RuntimeError",
+      "message": "GPU is not idle before ECDet admission: [{'name': 'NVIDIA GeForce RTX 5050 Laptop GPU', 'utilization_percent': 12, 'memory_used_mib': 12, 'memory_total_mib': 8151}], apps=''",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/agent-scripts-02/train_admission.py\", line 361, in main\n    gpu_before = gpu_snapshot()\n  File \"/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/agent-scripts-02/train_admission.py\", line 120, in gpu_snapshot\n    raise RuntimeError(f\"GPU is not idle before ECDet admission: {rows}, apps={apps!r}\")\nRuntimeError: GPU is not idle before ECDet admission: [{'name': 'NVIDIA GeForce RTX 5050 Laptop GPU', 'utilization_percent': 12, 'memory_used_mib': 12, 'memory_total_mib': 8151}], apps=''\n"
+    }
+  ],
+  "elapsed_seconds_gpu_admission_total": 1.3887691679992713,
+  "gpu_budget_after": {
+    "gpu_seconds_used_total": 1.3911755084991455,
+    "gpu_seconds_remaining": 598.6088244915009,
+    "batch_attempts_used_total": 0,
+    "batch_attempts_remaining": 24,
+    "ledger_path": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/gpu_budget_ledger.json"
+  },
+  "resource_peak": {
+    "process_ru_maxrss_kib": 472196,
+    "process_ru_maxrss_bytes": 483528704,
+    "cgroup_relative_path": "user.slice/user-1000.slice/user@1000.service/app.slice/mmd-ecdet-gpu-fp16-01-20261209.service",
+    "cgroup_metrics_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-ecdet-gpu-fp16-01-20261209.service",
+    "cgroup_metrics_available": true,
+    "memory_current_bytes": 455507968,
+    "memory_peak_bytes": 478408704,
+    "memory_max_bytes": 8589934592,
+    "swap_current_bytes": 0,
+    "swap_peak_bytes": 0,
+    "swap_max_bytes": "max"
+  },
+  "finished_utc": "2026-12-09T12:07:51Z",
+  "duration_seconds": 2.4404258728027344
+}

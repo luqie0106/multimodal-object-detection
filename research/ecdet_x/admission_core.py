@@ -175,7 +175,9 @@ def update_once(solver, batch, epoch: int, step: int) -> dict[str, Any]:
 
     try:
         if scaler is not None:
-            with torch.autocast(device_type=device.type, cache_enabled=True):
+            with torch.autocast(device_type=device.type,
+                                dtype=getattr(solver, "amp_dtype", torch.float16),
+                                cache_enabled=True):
                 outputs = model(samples, targets=targets)
             prediction_finiteness = require_finite_predictions(outputs)
             with torch.autocast(device_type=device.type, enabled=False):

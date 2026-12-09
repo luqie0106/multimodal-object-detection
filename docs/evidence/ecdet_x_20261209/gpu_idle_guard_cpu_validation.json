@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "test": "CPU mock of GPU idle guard decision boundary",
+  "cases": [
+    {
+      "case": "low_vram_display_utilization_is_idle",
+      "expected": "pass",
+      "actual": "pass"
+    },
+    {
+      "case": "compute_process_rejected",
+      "expected": "reject",
+      "actual": "reject"
+    },
+    {
+      "case": "high_vram_rejected",
+      "expected": "reject",
+      "actual": "reject"
+    }
+  ],
+  "policy": "utilization is recorded but does not alone reject a low-VRAM/no-compute state; compute applications or >512MiB reject"
+}

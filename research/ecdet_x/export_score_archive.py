@@ -22,8 +22,9 @@ from admission_core import (
     VAL_ANN,
     VAL_MANIFEST_SHA256,
 )
-from train_admission import acquire_gpu_lock, gpu_snapshot, memory_snapshot
+from train_admission import acquire_gpu_lock, gpu_snapshot, memory_snapshot, resource_peak_snapshot
 from train_admission import file_sha256 as sha256
+from gpu_budget import DEFAULT_LEDGER, begin_attempt, finish_attempt
 
 
 SOURCE_COMMIT = "d8752b75c9beaecfcdd0e5cd207bae3b6946ae23"
@@ -153,16 +154,18 @@ def export_predictions(args, output: Path, source: Path, config: Path,
         raise RuntimeError("CUDA initialized before the shared subset export lock")
     lock_fd, lock_path = acquire_gpu_lock()
     gpu_started = time.perf_counter()
+    budget_attempt = None
+    budget_finished = False
+    budget_after = None
     try:
+        budget_before, budget_attempt = begin_attempt(
+            DEFAULT_LEDGER, kind="subset_export", attempt_id=output.name)
         gpu_before = gpu_snapshot()
         memory_before = memory_snapshot()
         if not torch.cuda.is_available() or torch.cuda.get_device_capability(0) != (12, 0):
             raise RuntimeError("H600 subset export requires the admitted RTX 5050 SM120")
-        training_gpu_seconds = float(train.get("elapsed_seconds_gpu_admission_total", math.inf))
-        remaining_total = TOTAL_GPU_BUDGET_SECONDS - training_gpu_seconds
-        export_cap = min(MAX_EXPORT_GPU_SECONDS, remaining_total - 10.0)
-        if export_cap <= 0:
-            raise TimeoutError(f"training admission used {training_gpu_seconds:.2f}s; no export budget remains")
+        training_gpu_seconds = float(budget_before.get("gpu_seconds_used", 0.0))
+        export_cap = float(budget_attempt["allocated_seconds"])
 
         subset_path = output / "h600_subset_annotations.json"
         selected, subset_ann, name_by_id, selection_policy = build_subset_annotation(
@@ -296,10 +299,17 @@ def export_predictions(args, output: Path, source: Path, config: Path,
         torch.cuda.synchronize()
         if elapsed > export_cap:
             raise TimeoutError(f"subset inference exceeded remaining GPU budget ({export_cap:.2f}s)")
+        budget_after = finish_attempt(
+            DEFAULT_LEDGER, output.name, status="passed",
+            elapsed_seconds=time.time() - float(budget_attempt["started_epoch"]))
+        budget_finished = True
+        if float(budget_after["gpu_seconds_used"]) > TOTAL_GPU_BUDGET_SECONDS:
+            raise TimeoutError("cumulative ECDet GPU time exceeded the 600s contract")
         prediction_payload = {
             "schema_version": 1,
             "checkpoint_sha256": sha256(checkpoint),
             "ema_used": True,
+            "amp_dtype": str(amp_dtype),
             "config_sha256": sha256(config),
             "h600_annotation_sha256": VAL_ANNOTATION_SHA256,
             "h600_manifest_sha256": VAL_MANIFEST_SHA256,
@@ -321,17 +331,28 @@ def export_predictions(args, output: Path, source: Path, config: Path,
             "prediction_path": str(prediction_path),
             "prediction_sha256": sha256(prediction_path),
             "inference_seconds": elapsed, "training_gpu_seconds": training_gpu_seconds,
-            "total_gpu_seconds": training_gpu_seconds + elapsed,
+            "export_gpu_stage_seconds": float(budget_after["gpu_seconds_used"] - training_gpu_seconds),
+            "total_gpu_seconds": float(budget_after["gpu_seconds_used"]),
             "gpu_budget_total_seconds": TOTAL_GPU_BUDGET_SECONDS,
             "gpu_budget_export_seconds": export_cap,
+            "gpu_budget_ledger_path": str(DEFAULT_LEDGER),
+            "gpu_budget_after": budget_after,
             "gpu_before": gpu_before, "gpu_peak_allocated_bytes": int(torch.cuda.max_memory_allocated()),
             "gpu_peak_reserved_bytes": int(torch.cuda.max_memory_reserved()),
             "memory_before": memory_before, "test1000_read": False,
+            "resource_peak": resource_peak_snapshot(),
             "full_h600_metric": False,
         }
         write_json(output / "export_receipt.json", receipt)
-        return prediction_payload, elapsed
+        return prediction_payload, elapsed, budget_after
     finally:
+        if budget_attempt is not None and not budget_finished:
+            try:
+                finish_attempt(
+                    DEFAULT_LEDGER, output.name, status="failed",
+                    elapsed_seconds=time.time() - float(budget_attempt["started_epoch"]))
+            except Exception:
+                pass
         os.close(lock_fd)
 
 
@@ -428,7 +449,7 @@ def main() -> int:
         train = verified_json(args.training_receipt)
         cpu = verified_json(args.cpu_load_receipt)
         bindings = check_admission_receipts(train, cpu, checkpoint, config)
-        prediction_payload, gpu_elapsed = export_predictions(
+        prediction_payload, gpu_elapsed, budget_after = export_predictions(
             args, output, source, config, checkpoint, train, bindings, args.subset_images)
         subset_ann = json.loads((output / "h600_subset_annotations.json").read_text(encoding="utf-8"))
         score = score_predictions(prediction_payload, subset_ann, PROJECT_ROOT)
@@ -456,7 +477,7 @@ def main() -> int:
                        "bindings": bindings, "prediction_sha256": sha256(prediction_path),
                        "subset_score": score, "archive": archive,
                        "gpu_export_seconds": gpu_elapsed,
-                       "total_gpu_seconds": train["elapsed_seconds_gpu_admission_total"] + gpu_elapsed,
+                       "total_gpu_seconds": float(budget_after["gpu_seconds_used"]),
                        "test1000_read": False, "formal_training_started": False})
     except Exception as exc:
         report["errors"].append({"type": type(exc).__name__, "message": str(exc),

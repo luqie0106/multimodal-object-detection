@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "test": "CPU-only persistent time/batch ledger equivalent",
+  "results": {
+    "interrupted_cumulative_ledger": {
+      "status": "passed",
+      "gpu_seconds_used": 570.0,
+      "gpu_seconds_remaining": 30.0,
+      "batch_attempts_used": 17,
+      "interrupted_attempt_charged_seconds": 50.0,
+      "interrupted_attempt_charged_batches": 4,
+      "bf16_allocation_after_interruption_seconds": 220.0
+    },
+    "24_batch_cap_across_attempts": {
+      "status": "passed",
+      "used_batch_attempts": 24,
+      "next_training_attempt_rejected": true
+    }
+  }
+}

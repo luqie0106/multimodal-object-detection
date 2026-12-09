@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "total_gpu_cap_seconds": 600.0,
+  "total_batch_attempt_cap": 24,
+  "gpu_seconds_used": 1.3911755084991455,
+  "batch_attempts_used": 0,
+  "attempts": [
+    {
+      "kind": "training_restore",
+      "attempt_id": "gpu-admission-fp16-01",
+      "started_epoch": 1796818069.7262495,
+      "started_utc": "2026-12-09T12:07:49Z",
+      "allocated_seconds": 240.0,
+      "max_batch_attempts": 12,
+      "batch_attempts_used": 0,
+      "status": "failed",
+      "gpu_seconds_charged": 1.3911755084991455,
+      "batch_attempts_charged": 0,
+      "finished_utc": "2026-12-09T12:07:51Z"
+    }
+  ],
+  "active_attempt": null
+}
