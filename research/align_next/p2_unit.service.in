@@ -1,0 +1,16 @@
+[Unit]
+Description=MMD conditional fixed-zero-offset fusion diagnostic
+After=default.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/luqie/projects/mmd
+ExecStart=/bin/bash /home/luqie/projects/mmd/research/align_next/p2_launch.sh @P0_DIR@ @P1_DIR@ @P0_GPU_SECONDS@ @P1_TOTAL_GPU_SECONDS@ @P2_GPU_BUDGET_SECONDS@
+TimeoutStartSec=infinity
+KillMode=control-group
+Restart=no
+StandardOutput=null
+StandardError=null
+
+[Install]
+WantedBy=default.target
