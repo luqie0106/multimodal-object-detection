@@ -61,7 +61,7 @@ def gpu_guard(root, release_file):
             raise RuntimeError("Release receipt must contain released=true and owner")
     p1 = p1_snapshot(root)
     complete = p1.get("complete.json", {})
-    if complete.get("stage") != "run" or complete.get("exit_code") != 0:
+    if release is None and (complete.get("stage") != "run" or complete.get("exit_code") != 0):
         raise RuntimeError("P1 GPU extraction/fit is not complete; do not take its GPU window")
     if release is None:
         # Normal path consumes persisted completion, not an extra user approval.

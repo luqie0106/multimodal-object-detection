@@ -44,7 +44,11 @@ def configure(a):
         config["split"] = a.split
     if a.wall_seconds:
         config["wall_seconds"] = a.wall_seconds
-    if config["updates"] < 1 or config["accumulate"] < 1:
+    if a.batch:
+        config["batch"] = a.batch
+    if a.accumulate:
+        config["accumulate"] = a.accumulate
+    if config["updates"] < 1 or config["accumulate"] < 1 or config.get("batch", 1) < 1:
         raise ValueError("Positive updates/accumulation required")
     random.seed(config["seed"])
     torch.manual_seed(config["seed"])
@@ -123,15 +127,22 @@ def train(a):
                 group["lr"] = lr
             metrics, last_detail = {}, None
             for _ in range(config["accumulate"]):
-                if not order:
-                    order = list(indices)
-                    random.Random(config["seed"]+epoch).shuffle(order)
-                flip = random.Random(config["seed"]+epoch*1000003+cursor).random() < .5
-                rgb, ir, target = R.tensor_item(ds, order[cursor], "cuda", flip=flip)
+                rgbs, irs, targets = [], [], []
+                for _item in range(config.get("batch", 1)):
+                    if not order:
+                        order = list(indices)
+                        random.Random(config["seed"]+epoch).shuffle(order)
+                    flip = random.Random(config["seed"]+epoch*1000003+cursor).random() < .5
+                    one_rgb, one_ir, one_target = R.tensor_item(ds, order[cursor], "cuda", flip=flip)
+                    rgbs.append(one_rgb); irs.append(one_ir); targets.append(one_target)
+                    cursor += 1
+                    if cursor == len(order):
+                        epoch, cursor, order = epoch+1, 0, []
+                rgb, ir, target = torch.cat(rgbs), torch.cat(irs), targets
                 with amp():
                     pred, detail, state = model(rgb, ir)
                 loss, parts = training_loss(criterion, as_fp32(pred), detail, as_fp32(state["mother"]),
-                                           [target], aux_weight=config["aux_weight"])
+                                           target, aux_weight=config["aux_weight"])
                 if not torch.isfinite(loss):
                     raise RuntimeError("Nonfinite loss")
                 (loss/config["accumulate"]).backward()
@@ -139,10 +150,7 @@ def train(a):
                     metrics[key] = metrics.get(key, 0.0)+float(value.detach())/config["accumulate"]
                 last_detail = {"null_mean": float(detail["null_probability"].detach().mean()),
                                "delta_rms": float(detail["delta_logits"].detach().float().square().mean().sqrt())}
-                cursor += 1
-                if cursor == len(order):
-                    epoch, cursor, order = epoch+1, 0, []
-                del loss, pred, detail, state, rgb, ir, target
+                del loss, pred, detail, state, rgb, ir, target, rgbs, irs, targets
             norm = torch.nn.utils.clip_grad_norm_(model.head.parameters(), config["clip_norm"], error_if_nonfinite=True)
             if any(p.grad is not None for p in model.mother.parameters()):
                 raise RuntimeError("Mother received gradients")
@@ -196,7 +204,17 @@ def admit(a):
     from engine.optim.ema import ModelEMA
     ds = R.dataset(a.root, ctx, "train")
     ids, plan, plan_hash = R.subset_indices(a.root, ds, config)
-    rgb, ir, target = R.tensor_item(ds, ids[0], a.device)
+    # The corners-specific GPU admission uses the actual batch2 contract, with
+    # the largest-GT fit image to exercise FGL/geometry target allocation.
+    admit_ids = [ids[0]]
+    if a.device == "cuda" and config["head"]["corners"]:
+        hardest = max(ids, key=lambda idx: len(ds.coco.getAnnIds(imgIds=[ds.ids[idx]])))
+        admit_ids = [ids[0], hardest]
+    items = [R.tensor_item(ds, idx, a.device) for idx in admit_ids]
+    rgb = torch.cat([item[0] for item in items])
+    ir = torch.cat([item[1] for item in items])
+    targets = [item[2] for item in items]
+    target = targets[0]
     before = base.tensor_digest(model.mother)
     model.train()
     assert not any(m.training for m in model.mother.modules())
@@ -210,14 +228,18 @@ def admit(a):
         native = model.mother(rgb, ir)
     assert all(torch.equal(native[k], state["mother"][k]) for k in native)
     with torch.no_grad():
-        a_post = cfg.postprocessor(out, target["orig_size"][None])[0]
-        b_post = cfg.postprocessor(native, target["orig_size"][None])[0]
-    assert all(torch.equal(a_post[k], b_post[k]) for k in ("labels", "boxes", "scores"))
+        sizes = torch.stack([t["orig_size"] for t in targets])
+        a_post = cfg.postprocessor(out, sizes)
+        b_post = cfg.postprocessor(native, sizes)
+    assert all(torch.equal(x[k], y[k]) for x,y in zip(a_post,b_post) for k in ("labels", "boxes", "scores"))
     # Exercise the exact AMP training path as well as the FP32 export path.
     amp = (lambda: torch.autocast("cuda", dtype=torch.bfloat16)) if a.device == "cuda" else nullcontext
     if a.device == "cuda":
         with amp():
             state = model.extract(rgb, ir)
+            amp_zero, _ = model.fuse(state)
+        assert torch.equal(amp_zero["pred_boxes"], state["mother"]["pred_boxes"]), "AMP zero-corner box parity"
+        assert torch.equal(amp_zero["pred_logits"], state["mother"]["pred_logits"]), "AMP zero-corner logit parity"
     optimizer = torch.optim.AdamW(model.head.parameters(), lr=1e-3)
     ema = ModelEMA(model.head, decay=.999, warmups=100)
     loss_values, gradients = [], []
@@ -225,12 +247,15 @@ def admit(a):
         optimizer.zero_grad(set_to_none=True)
         with amp():
             out, detail = model.fuse(state)
-        loss, pieces = training_loss(criterion, as_fp32(out), detail, as_fp32(state["mother"]), [target])
+        loss, pieces = training_loss(criterion, as_fp32(out), detail, as_fp32(state["mother"]), targets)
         assert torch.isfinite(loss)
         loss.backward()
         gradients.append({k: float(p.grad.norm()) for k, p in model.head.named_parameters() if p.grad is not None})
         assert model.head.aux_classifier.weight.grad.norm() > 0
         assert model.head.class_residual.weight.grad.norm() > 0
+        if config["head"]["corners"]:
+            assert model.head.corner_residual.weight.grad.norm() > 0
+            assert torch.isfinite(out["pred_boxes"]).all()
         torch.nn.utils.clip_grad_norm_(model.head.parameters(), 1.0, error_if_nonfinite=True)
         optimizer.step()
         ema.update(model.head)
@@ -249,27 +274,79 @@ def admit(a):
     restored.load_state_dict(saved["head"])
     restored_optimizer.load_state_dict(saved["optimizer"])
     restored_ema.load_state_dict(saved["ema"])
+    assert base.tensor_digest(model.head) == base.tensor_digest(restored)
+    assert base.tensor_digest(ema.module) == base.tensor_digest(restored_ema.module)
+    # CUDA grid_sample backward uses atomic accumulation; record both the exact
+    # restore and the measured next-update drift for the admitted batch size.
+    continuation_losses, continuation_grads = [], []
     for head, opt, moving in ((model.head, optimizer, ema), (restored, restored_optimizer, restored_ema)):
         opt.zero_grad(set_to_none=True)
         with amp():
             prediction, details = model.fuse(state, head=head)
-        continuation, _ = training_loss(criterion, as_fp32(prediction), details, as_fp32(state["mother"]), [target])
+        continuation, _ = training_loss(criterion, as_fp32(prediction), details, as_fp32(state["mother"]), targets)
         continuation.backward()
+        continuation_losses.append(float(continuation.detach()))
+        continuation_grads.append({k: p.grad.detach().clone() for k,p in head.named_parameters() if p.grad is not None})
         torch.nn.utils.clip_grad_norm_(head.parameters(), 1., error_if_nonfinite=True)
         opt.step()
         moving.update(head)
+    parameter_diffs = {k: float((v-restored.state_dict()[k]).abs().max()) for k,v in model.head.state_dict().items()}
+    ema_diffs = {k: float((v-restored_ema.module.state_dict()[k]).abs().max()) for k,v in ema.module.state_dict().items()}
+    grad_diffs = {k: float((v-continuation_grads[1][k]).abs().max()) for k,v in continuation_grads[0].items()}
+    resume_diagnostic = {"restored_head_ema_exact_before_update": True, "losses": continuation_losses,
+                         "parameter_max_abs": parameter_diffs, "ema_max_abs": ema_diffs,
+                         "gradient_max_abs": grad_diffs, "absolute_update_tolerance": 1e-7,
+                         "note": "CUDA grid_sample backward is not guaranteed bitwise deterministic"}
+    R.write(a.out / "resume_differences.json", resume_diagnostic)
+    resume_exact = max(parameter_diffs.values()) == 0 and max(ema_diffs.values()) == 0
+    assert continuation_losses[0] == continuation_losses[1]
+    # Isolate serialization/optimizer correctness from nondeterministic backward:
+    # restore again and replay the exact pre-clip gradient from the uninterrupted arm.
+    saved_replay = torch.load(path, map_location=a.device, weights_only=False)
+    restored.load_state_dict(saved_replay["head"])
+    restored_optimizer.load_state_dict(saved_replay["optimizer"])
+    restored_ema.load_state_dict(saved_replay["ema"])
+    restored_optimizer.zero_grad(set_to_none=True)
+    for key, parameter in restored.named_parameters():
+        parameter.grad = continuation_grads[0].get(key)
+        if parameter.grad is not None:
+            parameter.grad = parameter.grad.clone()
+    torch.nn.utils.clip_grad_norm_(restored.parameters(), 1., error_if_nonfinite=True)
+    restored_optimizer.step()
+    restored_ema.update(restored)
     assert base.tensor_digest(model.head) == base.tensor_digest(restored)
     assert base.tensor_digest(ema.module) == base.tensor_digest(restored_ema.module)
+    resume_diagnostic["same_gradient_optimizer_ema_replay_exact"] = True
+    resume_diagnostic.pop("absolute_update_tolerance", None)
+    R.write(a.out / "resume_differences.json", resume_diagnostic)
     assert ema.updates == restored_ema.updates == 3
     with torch.no_grad():
         off, detail_off, _ = model(rgb, ir, mode="off")
     assert detail_off is None
     assert all(torch.equal(off[k], native[k]) for k in native)
-    from research.query_ir.tests import run_tests
-    tests = run_tests()
-    report = dict(status="passed", exit_code=0, scope=f"{a.device} native 1024, one Train1400 image, two updates plus resumed third-step equivalence",
+    # Verify coordinates after a nonzero corner update against the postprocessor
+    # contract, using native query/class IDs rather than exported top300 row IDs.
+    with torch.no_grad():
+        trained, _, _ = model(rgb, ir)
+        converted = cfg.postprocessor(trained, sizes)
+        scores, selected = trained["pred_logits"].sigmoid().flatten(1).topk(300, dim=1)
+        for item, result in enumerate(converted):
+            boxes = trained["pred_boxes"][item][selected[item] // 12]
+            xyxy = torch.cat((boxes[:,:2]-boxes[:,2:]/2, boxes[:,:2]+boxes[:,2:]/2), -1)
+            scale = sizes[item].repeat(2)
+            assert torch.allclose(result["boxes"], xyxy * scale, atol=1e-4, rtol=1e-6)
+            assert torch.equal(result["labels"], selected[item] % 12)
+            assert torch.equal(result["scores"], scores[item])
+    if a.device == "cpu":
+        from research.query_ir.tests import run_tests
+        tests = run_tests()
+    else:
+        tests = {"cpu_unit_tests": "reused admission-03/cpu-final; not repeated", "amp_zero_residual_exact": True}
+    report = dict(status="passed", exit_code=0, scope=f"{a.device} native 1024, batch {len(targets)}, two updates plus resumed third-step equivalence",
+                  batch=len(targets), maximum_gt_in_admission=max(len(t["labels"]) for t in targets),
+                  final_box_coordinate_contract=True, corner_gradient_nonzero=bool(config["head"]["corners"]),
                   inference_parity_exact=True, mother_unchanged=True, head_ema_updates=ema.updates,
-                  resumed_next_update_exact=True,
+                  resumed_next_update_exact=resume_exact, same_gradient_resume_exact=True, resume_diagnostic=resume_diagnostic,
                   native_postprocessor_parity_exact=True, off_after_training_exact=True,
                   shape_logits=list(native["pred_logits"].shape), shape_boxes=list(native["pred_boxes"].shape),
                   losses=loss_values, gradients=gradients, unit_tests=tests, plan_sha256=plan_hash,
@@ -318,6 +395,9 @@ def export(a):
     selected = ids[:a.limit] if a.limit else ids
     modes = list(model.MODES)
     banks = {m: {} for m in modes}
+    if config["head"]["corners"]:
+        banks.update({f"{family}/{m}": {} for family in ("score_only", "box_only") for m in modes})
+    edge_rows = []
     post = cfg.postprocessor
     if post.num_classes != 12 or post.num_top_queries != 300 or post.deploy_mode or not post.use_focal_loss:
         raise RuntimeError("Postprocessor contract differs")
@@ -328,29 +408,51 @@ def export(a):
             donor = dir_ if config["source"] == "ir" else drgb
             w, h = [int(x) for x in target["orig_size"].tolist()]
             for mode in modes:
-                out, _, _ = model(rgb, ir, mode, donor=donor)
+                out, detail, state = model(rgb, ir, mode, donor=donor)
                 if not all(torch.isfinite(out[k]).all() for k in ("pred_logits", "pred_boxes")):
                     raise RuntimeError("Nonfinite candidate output")
-                pred = post(out, target["orig_size"][None])[0]
-                rows = []
-                for box, label, score in zip(pred["boxes"].tolist(), pred["labels"].tolist(), pred["scores"].tolist()):
-                    x1,y1,x2,y2 = box
-                    row = candidate_box(label, (x1/w,y1/h,x2/w,y2/h), score)
-                    if row is not None:
-                        rows.append([row.category,*row.xywh,row.confidence])
-                banks[mode][names[i]] = rows
+                variants = {mode: out}
+                if config["head"]["corners"]:
+                    variants.update({f"score_only/{mode}": {"pred_logits": out["pred_logits"], "pred_boxes": state["mother"]["pred_boxes"]},
+                                     f"box_only/{mode}": {"pred_logits": state["mother"]["pred_logits"], "pred_boxes": out["pred_boxes"]}})
+                    matching = criterion.matcher(as_fp32(state["mother"]), [target], epoch=criterion.matcher.matcher_change_epoch)
+                    if isinstance(matching, dict):
+                        matching = matching["indices"]
+                    qi, gi = matching[0]
+                    def edges(boxes):
+                        return torch.cat((boxes[...,:2]-boxes[...,2:]/2, boxes[...,:2]+boxes[...,2:]/2), -1)
+                    ref_edges = edges(state["mother"]["pred_boxes"][0][qi].float())
+                    final_edges = edges(out["pred_boxes"][0][qi].float())
+                    truth_edges = edges(target["boxes"][gi].float())
+                    edge_rows.append({"stem": names[i], "mode": mode, "scene": scenes[names[i]],
+                                      "query_ids": qi.tolist(), "gt_ids": gi.tolist(),
+                                      "mother_error_px1024": ((ref_edges-truth_edges)*1024).tolist(),
+                                      "final_error_px1024": ((final_edges-truth_edges)*1024).tolist(),
+                                      "delta_edges_px1024": ((final_edges-ref_edges)*1024).tolist()})
+                for bank_name, prediction in variants.items():
+                    pred = post(prediction, target["orig_size"][None])[0]
+                    rows = []
+                    for box, label, score in zip(pred["boxes"].tolist(), pred["labels"].tolist(), pred["scores"].tolist()):
+                        x1,y1,x2,y2 = box
+                        row = candidate_box(label, (x1/w,y1/h,x2/w,y2/h), score)
+                        if row is not None:
+                            rows.append([row.category,*row.xywh,row.confidence])
+                    banks[bank_name][names[i]] = rows
             R.status(a.out, "export", images_done=n+1, total_images=len(selected))
             if time.monotonic()-started > config["wall_seconds"]:
                 raise TimeoutError("Export exceeded stage budget; partial banks are not accepted")
     for mode, bank in banks.items():
         path = a.out / mode / "candidates.json.gz"
-        path.parent.mkdir()
+        path.parent.mkdir(parents=True, exist_ok=True)
         with gzip.open(path,"wt") as f:
             json.dump(bank,f,allow_nan=False)
-        R.write(path.parent / "report.json", dict(split=a.export_split, images=len(bank), mode=mode, weights=a.weights,
+        R.write(path.parent / "report.json", dict(split=a.export_split, images=len(bank), mode=mode.split("/")[-1], decomposition=mode.split("/")[0] if "/" in mode else "full", weights=a.weights,
                 checkpoint_sha256=R.sha(a.checkpoint), candidate_sha256=R.sha(path),
                 contract="FP32, square1024, original 300 queries x 12 classes, native top300, threshold0, no NMS",
                 donor_stems={names[i]: names[donors[i]] for i in selected}, mother_sha256=identity["mother_sha256"]))
+    if edge_rows:
+        with gzip.open(a.out / "matched_edges.json.gz", "wt") as stream:
+            json.dump({"contract": "Mother Hungarian matches fixed per image; l,t,r,b normalized errors times1024; GT in RGB coordinates", "rows": edge_rows}, stream)
     R.status(a.out, "complete", status="completed", exit_code=0, images=len(selected), seconds=time.monotonic()-started)
     model.close()
     return 0
@@ -367,6 +469,8 @@ def main():
     p.add_argument("--updates", type=int)
     p.add_argument("--split", choices=("fit", "valid", "all"))
     p.add_argument("--wall-seconds", type=int)
+    p.add_argument("--batch", type=int, help="images per forward; effective batch = batch x accumulate")
+    p.add_argument("--accumulate", type=int)
     p.add_argument("--threads", type=int, default=2)
     p.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     p.add_argument("--release", type=Path)
