@@ -1,0 +1,71 @@
+{
+  "alpha_gradient": -3.9666430950164795,
+  "alpha_gradient_finite_nonzero": true,
+  "constraints": {
+    "BN": "eval/no buffer updates",
+    "CPUQuota": "100%",
+    "DINO": "eval",
+    "MemoryMax": "4G",
+    "MemorySwapMax": "0",
+    "Nice": 19,
+    "RuntimeMaxSec": "180s",
+    "Torch_interop": 1,
+    "Torch_intraop": 1,
+    "trainable_parameters": [
+      "detector.encoder.encoder.0.layers.0.activation.raw_theta"
+    ]
+  },
+  "deployment_bundle_sha256": "f64a556a6d03bdf3bf08dc98f1a3ea32e88afd0b88b88b0e1d504f52fe66fb9e",
+  "device": "cpu",
+  "elapsed_seconds": 19.86760553397471,
+  "ema_updates": 0,
+  "exit_code": 0,
+  "final60_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+  "full_model_alpha0_output_parity": {
+    "element_count": 854117,
+    "exact": true,
+    "max_abs": 0.0,
+    "same_tensor_paths": true,
+    "tensor_count": 79
+  },
+  "image": {
+    "dataset_index": 0,
+    "file_name": "00000008.jpg",
+    "gt_count": 9,
+    "image_id": 2,
+    "input_tensor_sha256": "e7a5b1bdbb4961c551a384f72b721b3136d57850e775d38852dbe6afb6b270e0"
+  },
+  "interpretation_boundary": "one fixed Train1400 sample, native criterion; actual theta/input gradients only, no optimizer/EMA update and no AP conclusion",
+  "launcher_sha256": "bbbb8ad15fef40161f65982433f99826ba5758e751462d40b128146134b665df",
+  "memory": {
+    "VmHWM": "2383564 kB",
+    "VmRSS": "2126356 kB",
+    "max_rss_platform_units": 2383564,
+    "memory.current": "1906647040",
+    "memory.max": "4294967296",
+    "memory.peak": "2170945536",
+    "memory.swap.current": "0",
+    "memory.swap.max": "0"
+  },
+  "native_total_loss_sum": 29.321687698364258,
+  "optimizer_steps": 0,
+  "preflight": {
+    "MemAvailable_kb": 12664004,
+    "PSI_full_avg10": 0.0,
+    "PSI_some_avg10": 0.0,
+    "SwapFree_kb": 10832824
+  },
+  "result_path": "/home/luqie/projects/mmd/runs/research/activation_expression_20261209/native-loss-grad-attempt01/native-loss-gradient.json",
+  "result_sha256": "46d26943a71e7ac59e6b183ae9124c03873fa8de7702e90ca956739cbcd49dc8",
+  "schema": "mmd-activation-native-loss-gradient-receipt-v1",
+  "script_sha256": "8306caf3f7863d7c7e32473430c85c07b8d64d7c4be8a75ba40dd558e4feed0d",
+  "source_commit": "f005f50ce565e63f6c298feccb51901a98c3d035",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "9951a72b1b97e0045bfe55abc7b2e4f9633f431927dace3341c79cf961908c2e",
+  "systemd": {
+    "ExecMainStatus": "0",
+    "Result": "success"
+  },
+  "torch": "2.7.1+cu128",
+  "unit": "mmd-activation-native-loss-gradient-20261209.service"
+}

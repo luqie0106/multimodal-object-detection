@@ -1,0 +1,28 @@
+{
+  "status": "historical development-only check; superseded by formal TX micro fixture",
+  "reason": "The user specified that Mac is for editing and control. This tiny activation-only CPU check was run there by mistake; it loaded no MMD model or checkpoint and initialized no GPU.",
+  "platform": "macOS-15.8.3-arm64-arm-64bit",
+  "python_environment": "/Users/hualaiwu/.conda/envs/fusion/bin/python",
+  "torch_version": "2.1.2",
+  "process_max_rss_bytes": 203161600,
+  "inputs": "CPU tensors, evenly spaced over [-12, 12]",
+  "results": {
+    "float32": {
+      "max_initial_output_abs_error_vs_torch_silu": 9.5367431640625e-7,
+      "theta_gradient_finite_nonzero": true,
+      "input_gradient_finite": true,
+      "beta_range_observed": [0.800000011920929, 1.2000000476837158]
+    },
+    "bfloat16": {
+      "max_initial_output_abs_error_vs_torch_silu": 0.0,
+      "theta_gradient_finite_nonzero": true,
+      "input_gradient_finite": true,
+      "beta_range_observed": [0.800000011920929, 1.2000000476837158]
+    }
+  },
+  "limitations": [
+    "This does not profile the mature Final60 model.",
+    "This does not validate RTX 5050 BF16 autocast or throughput.",
+    "The accepted TX CPU-only GELU/SiLU fixture is recorded in tx_runs/tx-micro-01.stdout.log and tx_runs/profile-attempts-tx.json."
+  ]
+}
