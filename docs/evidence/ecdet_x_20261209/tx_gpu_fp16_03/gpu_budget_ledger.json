@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "total_gpu_cap_seconds": 600.0,
+  "total_batch_attempt_cap": 24,
+  "gpu_seconds_used": 15.390041828155518,
+  "batch_attempts_used": 4,
+  "attempts": [
+    {
+      "kind": "training_restore",
+      "attempt_id": "gpu-admission-fp16-01",
+      "started_epoch": 1796818069.7262495,
+      "started_utc": "2026-12-09T12:07:49Z",
+      "allocated_seconds": 240.0,
+      "max_batch_attempts": 12,
+      "batch_attempts_used": 0,
+      "status": "failed",
+      "gpu_seconds_charged": 1.3911755084991455,
+      "batch_attempts_charged": 0,
+      "finished_utc": "2026-12-09T12:07:51Z"
+    },
+    {
+      "kind": "training_restore",
+      "attempt_id": "gpu-admission-fp16-02",
+      "started_epoch": 1796818826.2956817,
+      "started_utc": "2026-12-09T12:20:26Z",
+      "allocated_seconds": 240.0,
+      "max_batch_attempts": 12,
+      "batch_attempts_used": 1,
+      "last_batch_started_epoch": 1796818830.5203335,
+      "status": "failed",
+      "gpu_seconds_charged": 6.346215724945068,
+      "batch_attempts_charged": 1,
+      "finished_utc": "2026-12-09T12:20:32Z"
+    },
+    {
+      "kind": "training_restore",
+      "attempt_id": "gpu-admission-fp16-03",
+      "started_epoch": 1796819894.9499805,
+      "started_utc": "2026-12-09T12:38:14Z",
+      "allocated_seconds": 240.0,
+      "max_batch_attempts": 12,
+      "batch_attempts_used": 3,
+      "last_batch_started_epoch": 1796819902.3476202,
+      "status": "failed",
+      "gpu_seconds_charged": 7.652650594711304,
+      "batch_attempts_charged": 3,
+      "finished_utc": "2026-12-09T12:38:22Z"
+    }
+  ],
+  "active_attempt": null
+}
