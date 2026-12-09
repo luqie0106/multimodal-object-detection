@@ -1,60 +1,24 @@
 {
-  "updated_utc": "2026-12-09T11:16:53.624848+00:00",
-  "status": "pending_remote_attempt07_receipt",
-  "evidence_scope": "Parent checkpoint from worker messages and local staged launcher; raw remote traces still to retrieve. This is not an admission success receipt.",
-  "formal_training_started": false,
-  "current_attempt": {
-    "base": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-07",
-    "run": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-07/attempt-07",
-    "launcher_stdout": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-07/launcher/stdout.log",
-    "launcher_stderr": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-07/launcher/stderr.log",
-    "launcher_exit": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-07/launcher/exit_code.txt",
-    "receipt": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-07/attempt-07/receipt.json",
-    "live_state": "must inspect existing unit and files; do not launch duplicate",
-    "unit_name": "pending worker confirmation"
-  },
-  "known_attempts_worker_reported": [
-    {
-      "attempt": "03",
-      "exit": 1,
-      "stage": "missing systemd environment; before CUDA"
-    },
-    {
-      "attempt": "04",
-      "exit": 1,
-      "stage": "engine import order; before CUDA"
-    },
-    {
-      "attempt": "05",
-      "exit": 1,
-      "stage": "strict GPU mother load succeeded; frozen FDR support parameter assertion failed before input forward/optimizer/EMA"
-    },
-    {
-      "attempt": "06",
-      "exit": 1,
-      "stage": "CUDA context+memory query; provenance variable order failure before model construction/forward/optimizer/EMA"
-    }
-  ],
-  "preserved_native_frozen_support_parameters": [
-    "detector.decoder.up",
-    "detector.decoder.reg_scale"
-  ],
-  "teacher_inputs": "fixed shared-view2 Train1400 slice; metadata in teacher_shared_view_train2_20261209.json",
-  "local_source_sha256": {
-    "research/heterogeneous_kd/native_admission.py": "313cd1844508a5bf780777647b286b4e910549ed23c49423031f225dbbefcce3",
-    "research/heterogeneous_kd/run_native_admission.sh": "47a1590aea093a5726902335558d91648b1522dba8b91ee2209ed0becb939c87",
-    "research/heterogeneous_kd/response.py": "bedc7669dfe69a06bff76f82a8683a5b0d52448b25e00b5b9a6f4b229f0d4621"
-  },
-  "remote_source_hash_verification": "pending receipt; local hashes do not establish actual remote execution",
-  "next_steps": [
-    "Inspect existing attempt07 launcher exit, stderr, receipt and unit status before any launch.",
-    "Retrieve curated raw stage receipts and replace worker-reported ledger with verified paths/source hashes.",
-    "Finish only original native zero-KD parity, two unique optimizer updates per arm, parameter gradients, EMA and same-next-batch recovery.",
-    "No full teacher-cache generation or formal training without user decision."
-  ],
-  "budget_policy": {
-    "no_hard_1142_cutoff": true,
-    "scope_unchanged": true,
-    "medium_long_training_authorized": false
+  "schema": "mmd-heterogeneous-kd-native-admission-progress-v1",
+  "observed_at_utc": "2026-12-09T11:17:37+00:00",
+  "host": "luqie-TX-linux",
+  "latest_attempt": "07",
+  "current_state": "finished_exit0_admission_failed_on_exact_resume_comparison",
+  "active_process": false,
+  "gpu_idle_observation": "nvidia-smi showed 12 MiB used of 8151 MiB; no admission process present",
+  "latest_run_path": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-07/attempt-07",
+  "unit": "mmd-kd-native-admission-20261209-07.service",
+  "exit_code": 0,
+  "admission_passed": false,
+  "blocker": "After restoring step-1 model/EMA/AdamW/RNG and replaying logical step 2, model, EMA, and optimizer hashes did not exactly match uninterrupted logical step 2; EMA update counts matched.",
+  "handoff_command": "ssh tx 'cat /home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-07/attempt-07/receipt.json; cat /home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-07/attempt-07/exit_code.txt'",
+  "do_not_rerun": "attempt-07 already exists and launcher refuses overwriting it. No export/inference/scoring/archive handoff ran. Any next action must first isolate the exact resume mismatch in the same fixed two-image protocol; do not claim KD efficacy or start formal training.",
+  "artifact_paths": {
+    "ledger": "attempt_ledger.json",
+    "progress": "progress_latest.json",
+    "receipt": "attempt-07-receipt.json",
+    "provenance": "attempt-07-provenance.json",
+    "launcher_stdout": "attempt-07-launcher-stdout.log",
+    "launcher_stderr": "attempt-07-launcher-stderr.log"
   }
 }

@@ -3,7 +3,7 @@ set -Eeuo pipefail
 
 ROOT=/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209
 SCRIPT_DIR="$ROOT/agent-scripts-02"
-JOB_DIR="$ROOT/tx-cpu-load-02"
+JOB_DIR="$ROOT/tx-cpu-load-03"
 SOURCE="$ROOT/source/EdgeCrafter-d8752b75c9beaecfcdd0e5cd207bae3b6946ae23/ecdetseg"
 SOURCE_ARCHIVE="$ROOT/EdgeCrafter-d8752b75.zip"
 STAGED_WEIGHT="$ROOT/ecdet_x_o3652coco.wap-relay.part"
@@ -71,15 +71,25 @@ export MKL_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 export PYTHONUNBUFFERED=1
 
-"$PYTHON" -B "$SCRIPT_DIR/prepare_patched_source.py" \
-  --source-root "$SOURCE" --source-archive "$SOURCE_ARCHIVE" \
-  --output-root "$PATCHED_ROOT"
-"$PYTHON" -B "$SCRIPT_DIR/prepare_config_overlay.py" \
-  --source-root "$SOURCE" --output-root "$CONFIG_ROOT"
+if [[ -f "$PATCHED_ROOT/prepare_source_receipt.json" ]]; then
+  "$PYTHON" -c 'import json,sys; assert json.load(open(sys.argv[1]))["status"] == "passed"' \
+    "$PATCHED_ROOT/prepare_source_receipt.json"
+else
+  "$PYTHON" -B "$SCRIPT_DIR/prepare_patched_source.py" \
+    --source-root "$SOURCE" --source-archive "$SOURCE_ARCHIVE" \
+    --output-root "$PATCHED_ROOT"
+fi
+if [[ -f "$CONFIG_ROOT/overlay_receipt.json" ]]; then
+  "$PYTHON" -c 'import json,sys; assert json.load(open(sys.argv[1]))["status"] == "passed"' \
+    "$CONFIG_ROOT/overlay_receipt.json"
+else
+  "$PYTHON" -B "$SCRIPT_DIR/prepare_config_overlay.py" \
+    --source-root "$SOURCE" --output-root "$CONFIG_ROOT"
+fi
 "$PYTHON" -B "$SCRIPT_DIR/load_pretrained_cpu.py" \
   --source-root "$PATCHED_ROOT/ecdetseg" \
   --source-patch-receipt "$PATCHED_ROOT/prepare_source_receipt.json" \
-  --config "$CONFIG_ROOT/ecdet/ecdet_x_tx_1024_mmd.yml" \
+  --config "$CONFIG_ROOT/ecdet/ecdet_x_tx_1024_mmd_formal.yml" \
   --checkpoint "$CANONICAL_WEIGHT" --output "$CPU_RECEIPT"
 
 printf 'source_sha=verified\nconfig_overlay=verified\ncpu_load_receipt=%s\n' "$CPU_RECEIPT"

@@ -147,6 +147,16 @@ GT是精确坐标监督，教师框不会比GT更真；理论上它不会凭空�
 
 缓存生成在用户本轮仅低成本GPU准入授权之外的部分，必须随正式方案一起报预算后决定；不自动生成所有教师全库。若缓存缺失且ECDet准入通过，今晚优先ECDet正式训练，响应KD暂不抢占其窗口。
 
+## 原生真实短段：更新与梯度已跑通，恢复尚未通过
+
+`native-admission-07` 的launcher和进程退出码均为0，但科研准入回执明确为 `partial_resume_mismatch` / `admission_passed=false`，不能把进程成功当作全链路通过。[实际回执](evidence/heterogeneous_kd_20261209/native_admission/attempt-07-receipt.json)、[来源](evidence/heterogeneous_kd_20261209/native_admission/attempt-07-provenance.json)、[阶段账本](evidence/heterogeneous_kd_20261209/native_admission/attempt_ledger.json)、[接管状态](evidence/heterogeneous_kd_20261209/native_admission/progress_latest.json)。
+
+固定共同视图两张Train图完成普通/KD各2次有效更新，另有KD第二步的恢复重放；未读取H600/Test监督，未做导出评分。零KD原生损失逐项相等，150次sanitizer检查未见非有限loss，DINO及BN buffers保持不变，模型与EMA均真实更新。KD两步总附加loss为0.005126/0.001491；有效几何/响应实例为2/1，不能外推全1400覆盖率。box-head原生/KD梯度cosine为0.4331/0.4291；class-head为−0.01969/0.001512，说明框空间门不保证所有参数梯度无冲突，不能据此宣称完整参数空间安全。
+
+普通/KD峰值allocated约2939MiB，KD reserved3248MiB。脚本累计前向、损失、反传、更新及零KD检查计时4.9895秒，进程wall13.045秒；这不含早先失败attempt的CUDA context/加载开销，也不是完整数据吞吐基准。两臂第二步分别0.329/0.314秒，均复用相同两图且KD额外测量了梯度，不足以声称KD比普通训练更快。
+
+恢复后的model/EMA/optimizer摘要均未逐比特相等，EMA更新计数一致。当前只有摘要差异，尚不能区分状态漏恢复与CUDA非确定性，更不能无证据放宽阈值。接下来仅复用已保存step1 checkpoint与同batch做必要数值定位，不重做教师推理、普通臂或新增样本；该问题解决前不建议正式蒸馏。没有新AP或固定池增益结论。
+
 ## 有限的一手研究对照
 
 [DETRDistill](https://openaccess.thecvf.com/content/ICCV2023/papers/Chang_DETRDistill_A_Universal_Knowledge_Distillation_Framework_for_DETR-families_ICCV_2023_paper.pdf)将匹配与DETR蒸馏联系起来；[UniKD](https://openaccess.thecvf.com/content/ICCV2023/papers/Lao_UniKD_Universal_Knowledge_Distillation_for_Mimicking_Homogeneous_or_Heterogeneous_Object_ICCV_2023_paper.pdf)研究异构检测器和离线知识。它们支持“实例/架构对齐是实际问题”，不证明本文GT桥接/门控会在MMD涨分，也不要求我们实现其完整特征适配器。[D-FINE](https://arxiv.org/abs/2410.13842)的FDR与自蒸馏是保留原生机制的理由，不是跨架构分布KL的许可。

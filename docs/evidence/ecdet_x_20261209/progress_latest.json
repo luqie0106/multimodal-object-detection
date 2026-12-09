@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-09T11:11:31Z",
+  "updated_utc": "2026-12-09T11:19:42Z",
   "stage": "ecdet_x_migration_and_admission",
   "status": "in_progress",
   "official_checkpoint": {
@@ -37,6 +37,19 @@
     "archive_sha256": "a993e375964d476c61cddd81e5ac6cfe233b2b75b6b86a98d97ce4e50cc8606a",
     "tx_archive_and_extraction_verified": true
   },
+  "source_stage": {
+    "status": "passed",
+    "archive_tree_members": 75,
+    "all_member_bytes_match_archive": true,
+    "raw_loss_guard_cpu_test": "finite unchanged; NaN and +/-inf raise",
+    "torch_version": "2.7.1+cu128",
+    "patched_criterion_sha256": "bfddfb21ac0d9659b64762d107d488e66bef0d6538b5beb0ef64e5096678691f"
+  },
+  "config_overlay_stage": {
+    "status": "passed",
+    "config_root": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/config-overlay-03",
+    "selected_cpu_config": "ecdet_x_tx_1024_mmd_formal.yml"
+  },
   "cpu_stage_01": {
     "unit": "mmd-ecdet-cpu-load-20261209",
     "exit_code": 1,
@@ -47,17 +60,25 @@
   },
   "cpu_stage_02": {
     "unit": "mmd-ecdet-cpu-load-02-20261209",
-    "status": "script corrected and synced; launch pending",
+    "exit_code": 1,
+    "failure": "data_contract rejected epochs=1 base config; frozen contract requires formal 50e overlay",
+    "source_and_config_receipts_passed": true,
+    "cpu_model_weight_load_started": false,
+    "logs": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/tx-cpu-load-02/"
+  },
+  "cpu_stage_03": {
+    "unit": "mmd-ecdet-cpu-load-03-20261209",
+    "status": "script corrected locally; sync and launch pending",
     "script": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/agent-scripts-02/tx_cpu_load_job.sh",
-    "run_directory": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/tx-cpu-load-02/"
+    "run_directory": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/tx-cpu-load-03/"
   },
   "implementation": {
     "config": "research/ecdet_x/ecdet_x_tx_1024_mmd.yml",
     "formal_config": "research/ecdet_x/ecdet_x_tx_1024_mmd_formal.yml",
     "strict_loader": "research/ecdet_x/pretrained_init.py",
     "bounded_admission_entry": "research/ecdet_x/train_admission.py",
-    "raw_loss_fail_closed_source_patch": "prepared_not_yet_applied_or_cpu_validated_on_tx",
-    "source_config_overlay_builder": "prepared_not_yet_run_on_tx",
+    "raw_loss_fail_closed_source_patch": "prepared_source_patch_cpu_validated_on_tx",
+    "source_config_overlay_builder": "passed_on_tx",
     "real_cpu_model_weight_load": "pending",
     "gpu_train_restore_admission": "pending",
     "h600_subset_export_score_archive_handoff": "pending"
