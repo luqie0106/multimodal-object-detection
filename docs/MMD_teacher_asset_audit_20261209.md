@@ -49,9 +49,34 @@ RGB-only 正式训练 60 epoch / 42,000 updates，完整 wall 13,525.56s；epoch
 | RF-DETR | 600图，其中 594 张新 CUDA 图、6 张复用六图审计；1024、native autocast FP16；完整 job elapsed 32,811.30s | 约 9.1h job wall，不是纯模型 forward timer | 不用于推算；报告未给 GPU SKU，也不能把整段 job wall 当吞吐 |
 | LT-DETR Final72 | 600图；1024 FP32；sidecar 未写 export elapsed | 未测 | 其 `evaluation-final/report.json` 的 421.18s 是 CPU 评价、gpu_forwards=0，不能冒充推理时间 |
 
-因此，在给定 GPU 总时预算前，应由当前天选 RTX 5050 对最多三家族做固定 8 图 smoke，并实测完整 decode→forward→export 的耗时、峰值显存、数值及 cache bytes；未通过 smoke 前不生成 1400 图全缓存。真实全缓存推理工作量按“每个入选教师 1,400 次图片前向”计算，训练串行执行。
+随后在天选 RTX 5050 上完成了 LT 和 C4 各 8 张固定 Train1400 首图的成本准入。二者 checkpoint、配置、导出代码及 manifest SHA 均与冻结回执匹配；两臂均 FP32、1024、batch 1。TX checkout 当时为 `main` HEAD `2083d5b92b1c7edcd2a7e19880832fbc9caa95e1`，`origin/main` 同值，早于本任务指定的最新 main；因此这里的推理结论只由逐文件 SHA 绑定，不证明 TX 上的其他训练源码是最新。前置 GPU 检查没有发现 compute PID，只有 GNOME Shell 图形进程；Torch 报告空闲显存 7,664MiB。MemAvailable 约 12.4GiB、SwapFree 约 10.3GiB、memory PSI avg10 为 0。轻量导入检查确认 `cv2 5.1.0` 与 LT loader 可用，Torch/CUDA 尚未初始化；没有安装依赖。
 
-FP32 原始张量的存储估算（不含图像、临时张量、索引/压缩）为：每图 `[300,12]` 类响应 14,400B、`[300,4]` 框 4,800B、`[300,4,33]` 边分布 158,400B。Train1400 上类响应+框约 25.63MiB/模型；支持四边分布的教师合计约 237.08MiB/模型。两家族各含分布约 474.16MiB；三家族约 711.24MiB。数值是形状算术估计，不是目标机实测占用。LT 现有 H600 缓存能恢复 full sigmoid probability 矩阵，但只覆盖600张 H600 图片；它不是可复用的 Train1400缓存。
+| 教师 | 8图 CUDA forward event | 每图事件时间 | load→export wall / Python 总 wall | 峰值 allocated / reserved | 8图压缩 cache | 退出码 |
+|---|---:|---|---:|---:|---:|---:|
+| LT-DETR ConvNeXt Large Final72 | 6.215s | 首图 1,389.6ms；后7图均值 689.3ms | 8.656s / 11.326s | 1,773 / 2,440MiB | 229,466B | 0 |
+| DEIM-D-FINE-X C4 Final100 EMA | 1.840s | 首图 965.5ms；后7图均值 125.0ms | 3.927s / 5.029s | 632 / 766MiB | 232,875B | 0 |
+
+累计 forward event 为 **8.055 GPU 秒**，两进程总 wall 为 16.355s；每个 smoke 的 60s 墙钟上限均未触发。stdout/stderr 分离到 TX `runs/ops/heterogeneous-kd-20261209/`，两次成功运行的 stderr 都为 0B。首个 LT launcher 因 stdout 重定向目录尚未创建而在 Python 启动前失败（launcher exit 1）；当时没有模型进程或 GPU 工作。修正为把日志放在输出目录旁边后，冻结的同一 smoke 成功退出 0。
+
+两份小 cache 都只包含 `[8,300,12]` 类 logits、sigmoid 概率、`[8,300,4]` 框、输出序号 0–299 和文件名；类别概率可从 logits 派生。LT 响应取 raw logits，C4 响应是配置模型的 `pred_logits`（含配置中的 LQE 输出路径）；两者都没有单独质量响应或 FDR 分布。这里的序号是原始输出顺序，不是可跨输入证明稳定的实例身份。模型没有接收标签，cache 也没有传入训练；COCO manifest 为取得图片列表而解析，annotation records 未索引、传给模型或用于构造输出。未读 H600/Test1000，也未生成完整 Train1400 cache。Cache 仍留在 TX 忽略的 `runs/` 下，本地只归档 report JSON；报告 SHA、cache SHA、路径与退出码见 [执行回执](evidence/heterogeneous_kd_20261209/teacher_train8_smoke_execution.json)、[LT回执](evidence/heterogeneous_kd_20261209/lt_train8_smoke_20261209.json) 和 [C4回执](evidence/heterogeneous_kd_20261209/c4_train8_smoke_20261209.json)。
+
+最初两个 8 图成本 smoke 按各自冻结导出管线处理输入：LT 用 PIL 解码后通过 OpenCV `INTER_LINEAR` 调整到 1024；C4 用 torchvision PIL bilinear resize。它们的 cache 不保证逐像素同视图，不能直接当作一组严格同步的异构 KD 响应。随后按主控选定的学生原生 PIL/torchvision bilinear 合同完成独立的 2 图 shared-view 重前向，见下节。该额外前向不修改原 8 图 cache，也没有生成全量 Train1400 cache。
+
+### 两教师 exact-view 小样本复核
+
+新脚本 [teacher_shared_view_smoke.py](../research/heterogeneous_kd/teacher_shared_view_smoke.py) 从 PIL 解码两张图片，只执行一次 torchvision bilinear 1024 resize，保存公共 `[2,1024,1024,3]` uint8 RGB 数组，然后将相同数组及其预归一化 float32 CHW 表示依次交给 LT 与 C4。LT 单独套用 `model.image_normalize`；C4 保持 unit-range。两次前向共 2.385s CUDA event、8.792s 总墙钟；退出码0、stderr 0B。LT / C4 的 event 分别为 2.084s / 0.300s，峰值 allocated/reserved 分别为 1,797/2,464MiB 和 646/774MiB；此结果用于同视图对齐，不用于替换原 8 图吞吐基线，因为 C4 已在同一进程内经过 LT 运行而预热。
+
+公共uint8数组只在 TX 的 `runs/ops/heterogeneous-kd-20261209/shared-view2/canonical_rgb_uint8.npy` 保存，形状 `[2,1024,1024,3]`、大小 6,291,584B、SHA256 `b07399b5de407ba7edec44ef31949e5151d6e785205ae0bda779bc5cbbc21f1c`。两张图的uint8 SHA分别为 `ad19f94e79597eb036771992dbae0c61ab3f3067c7a86642f0d6420c4a63913f`、`fe9c358b278d4e03e269164eb47c152ac179ce43640d9a0f73fa8ead5272241a`；预归一化 unit-float CHW SHA分别为 `a819daeda697a12b64224b9b46367848ff14b9b70c4b0be7f65358280fdce23c`、`50f6661e65691cf3d4af403b914e1f244dc7263777a7fed41a303fca720e75a4`。两份 NPZ 均带有相同的每图uint8 SHA；单独以 NumPy 重读共享数组和两个 NPZ 后，重算 SHA、文件大小、形状、类别响应有限值、文件名次序及 query ordinal 0–299 均一致。
+
+LT / C4 cache 路径为 `shared-view2/LT/lt_train2_responses.npz`（58,657B，SHA256 `6006c74753ae3b63c3d8b26910396366bb6e7c213ce78955d5f79c87e3ced68f`）及 `shared-view2/C4/c4_train2_responses.npz`（59,827B，SHA256 `391d9edfa201c21b4a70d0512b05066c2ae9553d2980167ddd2895bf9733d70c`）。执行报告 [teacher shared-view run](evidence/heterogeneous_kd_20261209/teacher_shared_view_train2_20261209.json)，launcher/source 绑定回执 [shared-view execution](evidence/heterogeneous_kd_20261209/teacher_shared_view_train2_execution.json)，独立的 CPU-only 数组复核回执 [shared-view validation](evidence/heterogeneous_kd_20261209/teacher_shared_view_train2_validation.json)。缓存仍只存于 TX；本地仅保存元数据。
+
+这证明两教师使用了相同的 resize 后 RGB 输入；不证明学生训练 loader 或随机增强与此输入完全一致。KD worker 仍需在 CPU 上逐字节核对学生的原生 PIL transform，并为训练增强定义可同步处理的教师/学生视图，再将这些 cache 用于任何蒸馏实验。此次 shared-view run 与两项 8 图 smoke 的合计 CUDA forward event 为 **10.440秒**，远低于原120秒低成本 GPU 窗口；没有启动训练或全量推理。
+
+按 8 图观测做敏感性估计：以首图后 warm forward 的时间外推，LT / C4 完整 1,400 图约 965.7s / 175.8s，即两家共约 **19.0分钟 CUDA forward event**；把 8 图均值直接线性外推则约 **23.5分钟**。这是 GPU forward 的计划估算，不是完整数据集跑测；图像读取、checkpoint load、序列化和 cache I/O 会增加端到端时间。对于 Train1400，单存 class logits（或 sigmoid）与框的 FP32 数值负载是 25.63MiB/教师；若像本次小 smoke 一样同时存 logits 与可派生概率，则为 44.86MiB/教师，另加 query 序号和文件名。缓存不含 FDR 时无需采用 237.08MiB/教师的“class response+box+四边分布”估算。实际 8 图压缩文件的线性放大只适合作粗略存储参考，不能替代完整 cache 实测。
+
+该成本门只覆盖两个教师各 8 次前向，没有授权或启动全量教师缓存生成、蒸馏训练或正式训练。
+
+FP32 原始张量的存储估算（不含图像、临时张量、索引/压缩）为：每图 `[300,12]` 类响应 14,400B、`[300,4]` 框 4,800B、`[300,4,33]` 边分布 158,400B。Train1400 上一个类别响应矩阵加框约 25.63MiB/模型；支持四边分布的教师合计约 237.08MiB/模型。两家族各含分布约 474.16MiB；三家族约 711.24MiB。数值是形状算术估计，不是目标机实测占用。LT 现有 H600 缓存能恢复 full sigmoid probability 矩阵，但只覆盖600张 H600 图片；它不是可复用的 Train1400缓存。
 
 ## 既有 GT 诊断和复用入口
 

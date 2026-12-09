@@ -83,13 +83,15 @@ TX只读已有H600候选和4028 GT，固定Final60学生、LT Final72与C4 Final
 
 这蒸馏的是实例内的相对类别响应，刻意不声称跨架构绝对置信度已经校准；它不是softmax logits KD，也不是完整分类/质量解耦。缺类别向量就令该项为零并显式记录 `responses=0`，不能用稀疏top-k score散射成伪完整向量。
 
+首轮分类与几何共用下述定位信任门，使该配对机制聚焦教师确有定位优势的实例；分类响应的实际覆盖率须另报。
+
 ### 高IoU几何与质量响应
 
 在相同增强坐标中，令共识框为 \(b_t\)，GT为 \(g\)，学生框为 \(b_s\)。仅当 \(IoU(b_t,g)>IoU(stopgrad(b_s),g)+.02\)，且GT几何与教师几何梯度在框空间点积非负时，增加 \(L_1(b_s,b_t)+1-GIoU(b_s,b_t)\)。教师目标全detach；分母为所有匹配GT数，不能因门控稀疏把少量目标的梯度放大。
 
 同时可增加质量下界损失 \([\max(0,stopgrad(IoU(b_t,g))-IoU(b_s,g))]^2\)。这是GT测得的教师定位质量向学生框的监督，不是恢复了教师质量logit，也不修改学生score/LQE头。它直接鼓励学生在GT下达到教师已有的定位质量，原GT回归仍允许超越教师。
 
-框空间梯度不冲突**不保证参数空间不冲突**，分类KL和不同实例也可能通过共享参数互相影响；真实GPU准入须测KD/native的参数梯度点积与norm，不能把小张量合同当作这一保证。teacher/GT差异和受共同定位残差影响的目标单独报告。
+框空间门使用相同 `L1+1−GIoU` 几何代理相对GT/教师的梯度；它不等于带原生权重的完整MAL/FGL/DDF梯度。代理框空间点积非负**不保证参数空间不冲突或真实GT损失逐步下降**，分类KL和不同实例也可能通过共享参数互相影响；真实GPU准入须测KD/native的参数梯度点积与norm，不能把小张量合同当作这一保证。teacher/GT差异和受共同定位残差影响的目标单独报告。
 
 GT是精确坐标监督，教师框不会比GT更真；理论上它不会凭空增加标签信息。其可能收益是优化路径、跨架构响应与误差结构正则化，而非复制教师后必然得到更高AP。共识也可能共同偏错，故GT损失不减权、不替换、不插入教师伪GT；对门控外实例维持普通训练。
 
@@ -127,6 +129,8 @@ GT是精确坐标监督，教师框不会比GT更真；理论上它不会凭空�
 
 ## 工程状态、预算与准入
 
+新增教师成本和共同输入视图的真实GPU smoke已完成：LT/C4分别保留完整原生300×12 logits/probabilities和框；两教师共享PIL bilinear1024 uint8 RGB的SHA经独立复核一致。学生loader逐字节对齐、真实native损失/参数梯度和恢复链路仍由有界准入验证，不能由教师smoke替代。[教师运行回执](evidence/heterogeneous_kd_20261209/teacher_train8_smoke_execution.json)、[共同视图复核](evidence/heterogeneous_kd_20261209/teacher_shared_view_train2_validation.json)。
+
 核心原型：[response.py](../research/heterogeneous_kd/response.py)，包含元数据拒绝、GT桥接、家族共识、类别条件KL、几何与质量下界、native criterion包装接口；[cpu_contract.py](../research/heterogeneous_kd/cpu_contract.py)验证合成合同。它不是完整训练器，也未宣称真实DEIM输出、训练增强、断点恢复和全链路评分已经准入。
 
 最终 `cpu-05` 在TX CPU通过，耗时1.49秒、peak RSS约517MiB，CUDA未初始化；systemd设MemoryMax1GiB/SwapMax0，结束时MemAvailable12663MiB、PSI avg10=0。回执中的两个源码SHA与本分支最终源码一致；包含质量下界、query去重要求、类别顺序/标注拒绝及stub原生接口零KD等价测试。早期fusion环境缺SciPy的失败完整保留，改用已有 `.r45-envs/ltdetr`，未安装依赖。[最终CPU回执](evidence/heterogeneous_kd_20261209/cpu_contract.json)、[阶段日志与资源记录](evidence/heterogeneous_kd_20261209/cpu05/)。合成接口测试不能替代真实native零KD等价、参数梯度和恢复准入。
@@ -137,8 +141,8 @@ GT是精确坐标监督，教师框不会比GT更真；理论上它不会凭空�
 | 学生20轮×2臂 | 原吞吐约2.5小时；考虑KD/native重新匹配、BN锁定及导出评分，预留3–4小时，需真实step测量再冻结 |
 | 学生30轮×2臂 | 原吞吐约3.75小时，预留4.5–6小时；不默认安排 |
 | 学生显存 | 原reserved3.23GiB，最终300×12响应及少量GT目标很小；工程准入上限6.5GiB，不能由原训练显存直接宣称新KD已通过 |
-| 三教师响应库 | 1400×300×(12+4)×4 bytes×3≈80.6MB（十进制），另加ID/metadata；预计<200MB。若YOLO保留约2万dense位置则单教师可达1.8GB，应先按GT相关/原生实例有界导出，不能先无界存dense全特征 |
-| 教师GPU | 需各教师真实Train1400吞吐和完整缓存覆盖后测算；不能用学生训练吞吐代替教师推理，也不能报0成本 |
+| 两教师响应库 | LT/C4各Train8实际NPZ合计462,341B；同时保留logits、probabilities和框时，1400×300×(12+12+4)×4×2≈94.1MB（十进制），压缩实测外推约81MB，含元数据预留150MB。共同视图Train2另存，未生成全量缓存；翻转第二视图约翻倍 |
+| 教师GPU | LT/C4原生视图各Train8 forward event为6.215/1.840秒；共同PIL视图Train2合计2.385秒。全Train1400单视图两教师外推19–23.5分钟GPU forward event，端到端预留30–45分钟，非全量实测；峰值reserved LT2440MiB/C4766MiB。完整覆盖率仍未测 |
 | CPU并行 | MemAvailable≥6GiB、PSI avg10≤1、单任务MemoryMax4GiB、线程1、SwapMax0/极小固定值；出现回收压力则停CPU研究，让GPU任务优先 |
 
 缓存生成在用户本轮仅低成本GPU准入授权之外的部分，必须随正式方案一起报预算后决定；不自动生成所有教师全库。若缓存缺失且ECDet准入通过，今晚优先ECDet正式训练，响应KD暂不抢占其窗口。

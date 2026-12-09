@@ -1,0 +1,80 @@
+{
+  "schema": "mmd-teacher-shared-view-execution-v1",
+  "status": "complete",
+  "runner": {
+    "path": "research/heterogeneous_kd/teacher_shared_view_smoke.py",
+    "sha256": "bcb57c15c4a9b7a03c4fb81c03552350c560cdc9759f9242c7fdadd65a19fe5f",
+    "remote_path": "/tmp/teacher_shared_view_smoke_20261209.py"
+  },
+  "target": {
+    "ssh_alias": "tx",
+    "root": "/home/luqie/projects/mmd",
+    "branch": "main",
+    "head": "2083d5b92b1c7edcd2a7e19880832fbc9caa95e1",
+    "origin_main": "2083d5b92b1c7edcd2a7e19880832fbc9caa95e1",
+    "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "environment": ".r45-envs/ltdetr"
+  },
+  "run": {
+    "remote_dir": "runs/ops/heterogeneous-kd-20261209/shared-view2",
+    "exit_code": 0,
+    "stderr_bytes": 0,
+    "stdout_path": "runs/ops/heterogeneous-kd-20261209/shared-view2.stdout.log",
+    "stderr_path": "runs/ops/heterogeneous-kd-20261209/shared-view2.stderr.log",
+    "stdout_status": "complete",
+    "wall_cap_seconds": 14.0,
+    "cuda_event_cap_seconds": 15.0,
+    "wall_elapsed_seconds": 8.792086896020919,
+    "cuda_forward_event_seconds": 2.3847943725585936,
+    "nvidia_smi_compute_processes_after": [],
+    "resource_after": {
+      "mem_available_kib": 13022824,
+      "swap_free_kib": 10833104,
+      "memory_psi_some_avg10": 0.0
+    }
+  },
+  "remote_report": {
+    "local_copy": "docs/evidence/heterogeneous_kd_20261209/teacher_shared_view_train2_20261209.json",
+    "sha256": "df7f3a7956a9ffb1295bc27e9109f61c2c964e16216354b848175887c5d553bc"
+  },
+  "input_contract": "PIL RGB decode -> torchvision functional bilinear square resize 1024 -> uint8 RGB, then shared unit-range float32 CHW; same materialized arrays reused by LT and C4 before teacher-specific normalization",
+  "canonical_rgb_file": {
+    "remote_path": "runs/ops/heterogeneous-kd-20261209/shared-view2/canonical_rgb_uint8.npy",
+    "shape": [2, 1024, 1024, 3],
+    "dtype": "uint8",
+    "bytes": 6291584,
+    "sha256": "b07399b5de407ba7edec44ef31949e5151d6e785205ae0bda779bc5cbbc21f1c"
+  },
+  "teacher_caches": [
+    {
+      "teacher": "LT",
+      "remote_path": "runs/ops/heterogeneous-kd-20261209/shared-view2/LT/lt_train2_responses.npz",
+      "bytes": 58657,
+      "sha256": "6006c74753ae3b63c3d8b26910396366bb6e7c213ce78955d5f79c87e3ced68f"
+    },
+    {
+      "teacher": "C4",
+      "remote_path": "runs/ops/heterogeneous-kd-20261209/shared-view2/C4/c4_train2_responses.npz",
+      "bytes": 59827,
+      "sha256": "391d9edfa201c21b4a70d0512b05066c2ae9553d2980167ddd2895bf9733d70c"
+    }
+  ],
+  "cpu_validation_receipt": {
+    "path": "docs/evidence/heterogeneous_kd_20261209/teacher_shared_view_train2_validation.json",
+    "status": "pass",
+    "method": "NumPy-only; no torch/CUDA import"
+  },
+  "cumulative_authorized_gpu_window": {
+    "cap_seconds": 120,
+    "prior_lt_c4_train8_cuda_forward_event_seconds": 8.054991012573242,
+    "shared_view2_cuda_forward_event_seconds": 2.3847943725585936,
+    "total_cuda_forward_event_seconds": 10.439785385131836,
+    "full_train1400_inference_started": false,
+    "training_started": false
+  },
+  "limits": [
+    "No labels, H600 or Test1000 were used.",
+    "Student native transform equality is not established by this teacher-only run; the KD worker must verify it on CPU.",
+    "The TX main checkout was behind the task's latest main; teacher assets were pinned by the exact file SHAs in the run report."
+  ]
+}

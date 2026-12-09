@@ -1,0 +1,155 @@
+{
+  "schema": "mmd-heterogeneous-train8-smoke-execution-v1",
+  "status": "complete",
+  "scope": "8-image Train1400 response-export cost probe only; no full cache, training, AP scoring, H600 or Test1000 reads",
+  "runner": {
+    "remote_path": "/tmp/teacher_smoke_20261209.py",
+    "local_source": "research/heterogeneous_kd/teacher_smoke.py",
+    "sha256": "4831b44062b4acc1d728b5743fb252001a51268e086eba39c2827a4b3043a420"
+  },
+  "target": {
+    "ssh_alias": "tx",
+    "project_root": "/home/luqie/projects/mmd",
+    "git": {
+      "branch": "main",
+      "head": "2083d5b92b1c7edcd2a7e19880832fbc9caa95e1",
+      "origin_main": "2083d5b92b1c7edcd2a7e19880832fbc9caa95e1",
+      "freshness_note": "TX main is behind the latest main named by the task. Smoke inference is bound to the exact checkpoint, runtime, config and manifest SHA256 values in the per-run reports; this receipt does not validate current native KD training code on TX."
+    },
+    "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "torch": "2.7.1+cu128",
+    "torchvision": "0.22.1+cu128",
+    "python": "3.10.20",
+    "lightly_train": "0.18.0",
+    "cpu_import_probe": {
+      "opencv": "5.1.0",
+      "lt_loader_imported": true,
+      "cuda_initialized_before_smoke": false
+    }
+  },
+  "input": {
+    "split": "Train1400",
+    "manifest_path": "/home/luqie/projects/mmd/runs/data/mmd-r11-coco/train.json",
+    "manifest_sha256": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+    "manifest_images": 1400,
+    "smoke_images": 8,
+    "order": "first eight images in the frozen manifest",
+    "image_names": [
+      "shuming_1344_00000167.png",
+      "003299.png",
+      "shuming_1116_00000046.png",
+      "001075.png",
+      "002996.png",
+      "000013_023_00000001.png",
+      "000013_040_suppl_00000333.png",
+      "000003_035_00000001.png"
+    ],
+    "labels_used": false,
+    "manifest_annotation_field": "The COCO JSON was parsed to select the image list; annotation records were not indexed, passed to a model, or used to form outputs.",
+    "test1000_or_h600_read": false
+  },
+  "preflight": {
+    "nvidia_smi_compute_processes": [],
+    "nvidia_smi_graphics_processes": [
+      {
+        "pid": 5122,
+        "name": "/usr/bin/gnome-shell",
+        "gpu_memory_mib": 1
+      }
+    ],
+    "torch_free_gpu_mib": 7664.125,
+    "torch_total_gpu_mib": 7767.8125,
+    "mem_available_kib_before_lt": 13047248,
+    "mem_available_kib_before_c4": 13048440,
+    "swap_free_kib_before_lt": 10833048,
+    "swap_free_kib_before_c4": 10833052,
+    "memory_psi_avg10_before_each_run": 0.0,
+    "runner_min_mem_available_kib": 6291456,
+    "runner_max_memory_psi_avg10": 1.0
+  },
+  "runs": [
+    {
+      "teacher": "LT-DETR ConvNeXt Large fixed Final72",
+      "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+      "export_source_sha256": "2b9dff0264ad87b6ddac2d6e5fb560d0105b34346481743ff9ee5c3cb5d371b8",
+      "local_report": "docs/evidence/heterogeneous_kd_20261209/lt_train8_smoke_20261209.json",
+      "local_report_sha256": "ba60eba126de5cedf2d8722d88433b12b624cf27bf12ae88dde6c10105265fe9",
+      "remote_run_dir": "runs/ops/heterogeneous-kd-20261209/lt-smoke-01",
+      "stdout": "runs/ops/heterogeneous-kd-20261209/lt-smoke-01.stdout.log",
+      "stderr": "runs/ops/heterogeneous-kd-20261209/lt-smoke-01.stderr.log",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "process_elapsed_seconds": 11.325695701991208,
+      "load_and_export_wall_seconds": 8.655648102983832,
+      "cuda_forward_event_seconds": 6.2147891845703125,
+      "peak_allocated_mib": 1773.203125,
+      "peak_reserved_mib": 2440.0,
+      "response_cache": {
+        "remote_path": "runs/ops/heterogeneous-kd-20261209/lt-smoke-01/lt_train8_responses.npz",
+        "bytes": 229466,
+        "sha256": "1d4b42e605e2f9323b85dcde484142da06898e27427da72b87d0389a46b65e69",
+        "copied_to_local_worktree": false
+      },
+      "output_contract": "raw model logits, sigmoid probabilities, normalized cxcywh boxes and query ordinals 0..299; no separate quality or FDR distribution"
+    },
+    {
+      "teacher": "DEIM-D-FINE-X HGNetv2-B5 Final100 EMA",
+      "checkpoint_sha256": "ce9127da2f044c1d6c0602391f1267d1abe604c5b0be99f141c9cb838175d12c",
+      "loaded_ema_sha256": "a9c0bdfaa3d76d4059d7c967170564d7d56239aa1ea55ea3a2e8be627a4964ea",
+      "export_source_sha256": "007175240c0d2949bc8a9450002f6ced6f0a960212ead71a886bd04b06a746d7",
+      "local_report": "docs/evidence/heterogeneous_kd_20261209/c4_train8_smoke_20261209.json",
+      "local_report_sha256": "c1117ce9f7b281438e1103ac428b08d8f37d30e95845b394f101016f552d9287",
+      "remote_run_dir": "runs/ops/heterogeneous-kd-20261209/c4-smoke-01",
+      "stdout": "runs/ops/heterogeneous-kd-20261209/c4-smoke-01.stdout.log",
+      "stderr": "runs/ops/heterogeneous-kd-20261209/c4-smoke-01.stderr.log",
+      "exit_code": 0,
+      "stderr_bytes": 0,
+      "process_elapsed_seconds": 5.029193223977927,
+      "load_and_export_wall_seconds": 3.9269872520235367,
+      "cuda_forward_event_seconds": 1.8402018280029298,
+      "peak_allocated_mib": 632.1591796875,
+      "peak_reserved_mib": 766.0,
+      "response_cache": {
+        "remote_path": "runs/ops/heterogeneous-kd-20261209/c4-smoke-01/c4_train8_responses.npz",
+        "bytes": 232875,
+        "sha256": "0999c2d7a8bc1148e3fc201cfd8fe033c1cd8b4929767c86970a4be9427ec064",
+        "copied_to_local_worktree": false
+      },
+      "output_contract": "configured pred_logits output including the configured LQE path, sigmoid probabilities, normalized cxcywh boxes and query ordinals 0..299; no separate quality or FDR distribution"
+    }
+  ],
+  "budget": {
+    "per_run_wall_cap_seconds": 60,
+    "two_run_combined_cap_seconds": 120,
+    "measured_cuda_forward_event_seconds_total": 8.054991012573242,
+    "measured_process_elapsed_seconds_total": 16.354888925969135,
+    "compressed_smoke_cache_bytes_total": 462341,
+    "full_train1400_cache_or_training_started": false
+  },
+  "launcher_incident": {
+    "attempt": "Initial LT launcher wrapper",
+    "exit_code": 1,
+    "status": "wrapper failed before Python started",
+    "cause": "stdout/stderr redirection targeted the output directory before it existed",
+    "gpu_or_model_work_started": false,
+    "resolution": "Moved stdout/stderr/exit-code files beside the output directory and reran the frozen LT smoke successfully."
+  },
+  "full_cache_cost_projection": {
+    "basis": "Measured CUDA-event times on the first eight Train1400 images; extrapolation only, not a full-run measurement.",
+    "warm_state_projection_seconds": {
+      "lt": 965.7,
+      "c4": 175.8,
+      "total": 1141.5
+    },
+    "eight_image_mean_scaled_to_1400_seconds": {
+      "lt": 1087.6,
+      "c4": 322.0,
+      "total": 1409.6
+    },
+    "notes": [
+      "Estimates cover CUDA forward events only; image decode, checkpoint load, serialization, and cache I/O add end-to-end wall time.",
+      "The pilot cache stores both logits and their derivable sigmoid probabilities. A full cache can omit one representation.",
+      "No full Train1400 teacher inference or cache generation was authorized in this GPU window."
+    ]
+  }
+}

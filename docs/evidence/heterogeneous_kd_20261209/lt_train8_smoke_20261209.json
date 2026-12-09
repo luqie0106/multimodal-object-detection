@@ -1,0 +1,166 @@
+{
+  "budget_max_seconds": 60.0,
+  "cache": {
+    "bytes": 229466,
+    "path": "runs/ops/heterogeneous-kd-20261209/lt-smoke-01/lt_train8_responses.npz",
+    "query_id_contract": "ordinal 0..299 from the raw model output order",
+    "sha256": "1d4b42e605e2f9323b85dcde484142da06898e27427da72b87d0389a46b65e69",
+    "tensor_shapes": {
+      "boxes": [
+        8,
+        300,
+        4
+      ],
+      "logits": [
+        8,
+        300,
+        12
+      ],
+      "probabilities": [
+        8,
+        300,
+        12
+      ]
+    }
+  },
+  "checkpoint": "/mnt/mmdtraining/r45-large-1616-01/formal/native/exported_models/exported_last.pt",
+  "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+  "classes": [
+    "person",
+    "boat",
+    "animal",
+    "seat",
+    "sign",
+    "bicycle",
+    "car",
+    "ball",
+    "light",
+    "garbage can",
+    "uav",
+    "tricycle"
+  ],
+  "cuda_forward_event_seconds": 6.2147891845703125,
+  "environment": {
+    "lightly_train": "0.18.0",
+    "python": "3.10.20",
+    "torch": "2.7.1+cu128",
+    "torchvision": "0.22.1+cu128"
+  },
+  "export_source": "research/r45/runtime.py::export raw.forward path",
+  "export_source_sha256": "2b9dff0264ad87b6ddac2d6e5fb560d0105b34346481743ff9ee5c3cb5d371b8",
+  "fdr_distribution_saved": false,
+  "global_elapsed_seconds_including_checkpoint_load": 11.325695701991208,
+  "gpu": {
+    "free_before_mib": 7664.125,
+    "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "total_mib": 7767.8125
+  },
+  "h600_or_test_reads": false,
+  "image_dimensions": [
+    [
+      1920,
+      1080
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "image_names": [
+    "shuming_1344_00000167.png",
+    "003299.png",
+    "shuming_1116_00000046.png",
+    "001075.png",
+    "002996.png",
+    "000013_023_00000001.png",
+    "000013_040_suppl_00000333.png",
+    "000003_035_00000001.png"
+  ],
+  "image_sha256": [
+    "773adb216da3a183809f7d086c29f5413a3cf7fd9dc23dbdb3c52cfc03236543",
+    "de88dfebd37c5f8657150569be8d31adc87296908522cab8fec908cf00473881",
+    "fa61edec2556a1733b33f407879eb77202c69d104dc568acae9f4ea3273febf5",
+    "8a7ef45a458621d95a54e6b5aa087b08b8cc532629d1d25e0f0ee367b4ac6892",
+    "3e9b852f94460cff44a42c3235b586cd9a55b661814292c5db759f0698568930",
+    "3f05fe41721c660077c18b8c0c7d013e81d6dfa6a549c8ec86f16da2c73a5294",
+    "8b5c4831726715f043ceb38c0228385476b0f79be7fef5ce18d281d099575aa6",
+    "1e383ff0c5122cfde1b521c8d7d11d52f4c23e0c8a4fe41606ed4842c11c7d6b"
+  ],
+  "images": 8,
+  "input_size": [
+    1024,
+    1024
+  ],
+  "labels_used": false,
+  "load_and_export_wall_seconds": 8.655648102983832,
+  "model": "LT-DETR ConvNeXt Large fixed Final72",
+  "peak_allocated_mib": 1773.203125,
+  "peak_reserved_mib": 2440.0,
+  "per_image_cuda_ms": [
+    1389.55908203125,
+    689.4259643554688,
+    689.4550170898438,
+    689.1146850585938,
+    689.4137573242188,
+    689.3046875,
+    689.1930541992188,
+    689.3229370117188
+  ],
+  "precision": "FP32",
+  "preprocess": "RGB, OpenCV INTER_LINEAR square 1024, model.image_normalize mean/std",
+  "resource_preflight": {
+    "mem_available_min_kib": 6291456,
+    "meminfo": {
+      "memavailable_kib": 13047248,
+      "swapfree_kib": 10833048
+    },
+    "memory_psi": [
+      "some avg10=0.00 avg60=0.00 avg300=0.00 total=68156451",
+      "full avg10=0.00 avg60=0.00 avg300=0.00 total=67776585"
+    ],
+    "psi_avg10_max": 1.0
+  },
+  "score_tensor": "raw.logits before sigmoid; probabilities are sigmoid(raw.logits)",
+  "separate_quality_head_saved": false,
+  "train_manifest": {
+    "images": 1400,
+    "path": "/home/luqie/projects/mmd/runs/data/mmd-r11-coco/train.json",
+    "selected_first8_manifest_order": [
+      "shuming_1344_00000167.png",
+      "003299.png",
+      "shuming_1116_00000046.png",
+      "001075.png",
+      "002996.png",
+      "000013_023_00000001.png",
+      "000013_040_suppl_00000333.png",
+      "000003_035_00000001.png"
+    ],
+    "sha256": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694"
+  },
+  "train_supervision_created": false,
+  "training_labels_used": false
+}
