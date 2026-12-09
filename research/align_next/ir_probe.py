@@ -1035,9 +1035,17 @@ def run_all(a) -> dict:
                           inputs_checked=index, inputs_total=len(plan["sources"]), plan_sha256=expected)
         if sha_file(Path(plan["root"]) / rel) != digest:
             raise RuntimeError(f"Input changed since CPU preparation: {rel}")
-    if a.command != "fit":
+    if (out / "feature_receipt.json").exists():
+        receipt = json.loads((out / "feature_receipt.json").read_text())
+        if receipt["plan_sha256"] != plan["plan_sha256"] or receipt["samples_sha256"] != sha_file(out / "samples.json"):
+            raise RuntimeError("Completed feature receipt identity mismatch")
+        FeatureStore(out)  # Hash and coverage verification; never reload the GPU.
+    elif a.command != "fit":
+        enforce_memory_guard(process_rss_mib(), memory_snapshot(), "before-gpu-extraction")
         update_status("running", "gpu_feature_extract", "frozen_dino_forward", plan_sha256=plan["plan_sha256"])
         feature_extract(a, plan)
+    else:
+        raise FileNotFoundError("CPU fitting requires completed feature extraction")
     if a.command == "extract":
         return json.loads((out / "feature_receipt.json").read_text())
     feature_receipt = json.loads((out / "feature_receipt.json").read_text(encoding="utf-8"))
