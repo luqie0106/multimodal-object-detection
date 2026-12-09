@@ -1,4 +1,4 @@
-# Query IR residual: prepared engineering stage
+# Query IR residual and Corners follow-up
 
 This directory adds a frozen-parent sidecar; it does not modify the admitted
 training/export modules, P0/P1/P2 files, production models, or their services.
@@ -30,7 +30,32 @@ EMA, RNG and consumed sample cursor; deterministic per-epoch order/flip and no
 prefetch make resume possible at successful update boundaries. Mother weights
 are a checked external dependency, not duplicated into every checkpoint.
 
-## Prepared commands (not GPU launch authorization)
+## 2026-12-09 continuation
+
+The paired score-only 3000-update experiment is complete and reused by SHA.
+`night.py` is now a receipt-only recovery entrypoint; it cannot restart that
+screen. `audit_existing.py` validates its Final checkpoints, candidates and score
+references. The 12000 score-only branch is disabled.
+
+`phase2.py` runs only the admitted Corners pair: IR then RGB, each 3000 updates,
+1024, batch2, accumulate1. Each train is followed immediately by export and
+three CPU score/archives (full, fixed mother boxes with new scores, fixed mother
+scores with new boxes). Native query/class identity is retained before top300.
+`continue_launch.sh` runs a single phase with separate stdout/stderr and exit file.
+No global deadline is imposed; each training/export retains its stage budget.
+
+`diagnose.py` reads the two historical score-only Finals on the fixed first eight
+validation images, with no optimization. `summarize.py` consumes the completed
+corner candidate scores and matched-edge records; it does not redo inference.
+
+The Corners batch2 GPU admission includes the maximum-GT fit image, zero output
+parity in FP32/BF16, corner gradients, frozen mother and native output coordinate
+checks. CUDA grid_sample backward is not bitwise deterministic. The receipt
+separates exact restored state and same-gradient optimizer/EMA replay from
+measured fresh-backward next-update differences; do not call the latter exact.
+CPU unit admission was already completed and is reused.
+
+## Original single-stage command reference
 
 `CODE` below is the isolated deployed copy, not the shared project source.
 
@@ -53,8 +78,8 @@ already authorized work. CPU admission does not require GPU release.
 
 Once the owner releases the GPU, first run `admit --device cuda` under the same
 single-stage wrapper, then `train --source ir` and the matched `--source rgb`.
-Supply `--corners` to admit/train the distribution extension. Screening config
-is 1000 updates, accumulation2, Train1400 fold0 held out, no H600 best selection.
+Supply `--corners` to admit/train the distribution extension. The fold is unseen only by the new head; the RGB mother saw its labels. Screening config
+is 3000 updates, batch2, accumulate1, Train1400 fold0 held out, no H600 best selection.
 `--split all --updates N --wall-seconds S` is available for a separately agreed
 adequate-training budget derived from P1 and measured throughput. It is not
 automatically scheduled. `--resume` restores a stopped run; config/source hashes
