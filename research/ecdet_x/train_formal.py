@@ -31,6 +31,8 @@ from pretrained_init import (
     ema_updates_only_after_optimizer_step,
     initialize_fresh_solver,
 )
+from export_final_h600 import run_export
+from formal_loop import FINAL_POLICY, TrainingGuard, formal_fit
 from train_admission import (
     acquire_gpu_lock,
     gpu_snapshot,
@@ -96,7 +98,7 @@ def require_identity_match(saved: dict[str, Any], expected: dict[str, Any]) -> N
         "source_commit", "source_archive_sha256", "official_checkpoint_sha256",
         "config_sha256", "train_annotation_sha256", "h600_annotation_sha256",
         "train_manifest_sha256", "h600_manifest_sha256", "raw_loss_guard_patch_id",
-        "raw_loss_guard_criterion_sha256", "amp_dtype",
+        "raw_loss_guard_criterion_sha256", "amp_dtype", "training_loop_policy",
     )
     mismatches = {key: {"saved": saved.get(key), "expected": expected.get(key)}
                   for key in keys if saved.get(key) != expected.get(key)}
@@ -124,7 +126,13 @@ def main() -> int:
     parser.add_argument("--pretrained-checkpoint", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--resume", type=Path)
-    parser.add_argument("--amp-dtype", choices=("float16", "bfloat16"), default="float16")
+    parser.add_argument("--repo-root", type=Path, default=Path("/home/luqie/projects/mmd"),
+                        help="directory holding the unified scorer e05_competition_eval.py")
+    parser.add_argument("--admission-stop-after-batches", type=int, default=None,
+                        help="bounded GPU admission through this same entrypoint: stop after N completed "
+                             "batches, save admission_last.pth, skip H600 eval/last.pth/final.pth")
+    parser.add_argument("--amp-dtype", choices=("bfloat16",), default="bfloat16",
+                        help="locked: only the admitted BF16 + FP32-criterion route exists")
     args = parser.parse_args()
 
     output = args.output_dir.resolve()
@@ -187,7 +195,9 @@ def main() -> int:
             raise RuntimeError("formal training requires the existing RTX 5050 SM120 environment")
         if args.amp_dtype == "bfloat16" and not torch.cuda.is_bf16_supported():
             raise RuntimeError("formal BF16 training requires CUDA BF16 support")
-        autocast_dtype = torch.float16 if args.amp_dtype == "float16" else torch.bfloat16
+        if args.amp_dtype != "bfloat16":
+            raise RuntimeError("formal recipe is locked to BF16; no FP16 fallback")
+        autocast_dtype = torch.bfloat16
         torch.set_autocast_dtype("cuda", autocast_dtype)
 
         cfg, solver = load_solver(source, config, output, resume)
@@ -205,6 +215,7 @@ def main() -> int:
             "raw_loss_guard_patch_id": raw_loss_guard["patch_id"],
             "raw_loss_guard_criterion_sha256": raw_loss_guard["criterion_sha256"],
             "amp_dtype": args.amp_dtype,
+            "training_loop_policy": FINAL_POLICY,
             "initialization": None,
             "resume_policy": "epoch-boundary only; fresh runs initialize the official body and 12-class heads",
         }
@@ -225,7 +236,7 @@ def main() -> int:
             require_identity_match(saved_state["ecdet_training"], identity)
             if saved_state["ecdet_training"].get("initialization") != identity.get("initialization"):
                 raise ValueError("resume checkpoint initialization receipt changed")
-            if args.amp_dtype == "bfloat16" and (solver.scaler is None or solver.scaler.is_enabled()):
+            if solver.scaler is None or solver.scaler.is_enabled():
                 solver.scaler = torch.amp.GradScaler("cuda", enabled=False)
             result = original_load_resume(str(path))
             restore_formal_rng(saved_state["ecdet_training_rng"], solver, torch)
@@ -244,11 +255,10 @@ def main() -> int:
         def setup_and_initialize():
             nonlocal ema_guard, ema_guard_counts
             original_train()
-            if args.amp_dtype == "bfloat16":
-                if solver.scaler is None or solver.scaler.is_enabled():
-                    solver.scaler = torch.amp.GradScaler("cuda", enabled=False)
-                if solver.scaler.is_enabled():
-                    raise RuntimeError("formal BF16 training requires an explicitly disabled GradScaler")
+            if solver.scaler is None or solver.scaler.is_enabled():
+                solver.scaler = torch.amp.GradScaler("cuda", enabled=False)
+            if solver.scaler.is_enabled():
+                raise RuntimeError("formal BF16 training requires an explicitly disabled GradScaler")
             if initialized["done"]:
                 return
             if resume is None:
@@ -283,7 +293,9 @@ def main() -> int:
             "memory_before": memory_before,
             "optimizer_reinitialized": resume is None,
             "ema_policy": "initialized from loaded model; update only after a real optimizer.step",
-            "scaler_policy": ("disabled for BF16; state remains part of epoch-boundary checkpoint" if args.amp_dtype == "bfloat16" else "fresh GradScaler on new run; saved scaler on epoch-boundary resume"),
+            "scaler_policy": "disabled GradScaler (BF16); native loop autocasts with torch.set_autocast_dtype(cuda, bfloat16); criterion runs in FP32",
+            "training_loop_policy": FINAL_POLICY,
+            "recipe_note": "MMD fixed Final-EMA recipe: continuous 50 epochs, no best.pth reload at epoch 48; not a reproduction of the official EdgeCrafter schedule",
             "test1000_read": False,
         })
         if resume:
@@ -300,9 +312,39 @@ def main() -> int:
                                   "attempts": attempts})
         attempt_recorded = True
         seed_all(46, torch)
-        solver.fit()
+        def make_guard():
+            guard = TrainingGuard(
+                torch, solver.model, solver.criterion, solver.optimizer,
+                max_norm=float(cfg.yaml_cfg.get("clip_max_norm", 0.0) or 0.0),
+                expect_pred_dtype=torch.bfloat16, expect_loss_dtype=torch.float32).install()
+            guard.ema_counts = ema_guard_counts
+            guards.append(guard)
+            return guard
+
+        guards: list[Any] = []
+        loop_summary = formal_fit(solver, torch=torch, output=output, guard_factory=make_guard,
+                                  identity=identity, log=lambda m: print(m, flush=True),
+                                  stop_after_batches=args.admission_stop_after_batches)
+        for guard in guards:
+            guard.remove()
+        attempt["loop_summary"] = loop_summary
         if not initialized["done"]:
-            raise RuntimeError("solver.fit returned without constructing its trainer state")
+            raise RuntimeError("formal loop returned without constructing its trainer state")
+        if args.admission_stop_after_batches:
+            post = solver.postprocessor.to("cuda") if hasattr(solver.postprocessor, "to") else solver.postprocessor
+            attempt["admission_export_8_images"] = run_export(
+                solver.ema.module, post, solver.val_dataloader,
+                Path(contract["validation"]["path"]), output / "admission_export", torch=torch,
+                repo_root=args.repo_root.resolve(strict=True), max_images=8, label="admission_ema_8img")
+            attempt.update({
+                "status": "passed", "stage": "ecdet_x_formal_entry_bounded_admission",
+                "admission_checkpoint": str(output / "admission_last.pth"),
+                "admission_checkpoint_sha256": sha256(output / "admission_last.pth"),
+                "ema_step_guard": dict(ema_guard_counts or {}), "identity": identity,
+                "gpu_after": gpu_snapshot(require_idle=False), "memory_after": memory_snapshot(),
+                "formal_training_started": False,
+            })
+            raise StopIteration  # leave through the shared receipt/finally path below
         final_path = output / "final.pth"
         if final_path.exists():
             raise FileExistsError(f"refusing to replace formal final checkpoint: {final_path}")
@@ -324,6 +366,14 @@ def main() -> int:
         })
         if (ema_guard_counts or {}).get("ema_updates") != (ema_guard_counts or {}).get("optimizer_steps"):
             raise RuntimeError(f"EMA update count differs from successful optimizer steps: {ema_guard_counts}")
+        # Final EMA (no H600 selection): export + unified scoring in the same locked process.
+        post = solver.postprocessor.to("cuda") if hasattr(solver.postprocessor, "to") else solver.postprocessor
+        attempt["final_export"] = run_export(
+            solver.ema.module, post, solver.val_dataloader,
+            Path(contract["validation"]["path"]), output / "final_export", torch=torch,
+            repo_root=args.repo_root.resolve(strict=True))
+    except StopIteration:
+        pass  # bounded admission finished normally
     except Exception as exc:
         attempt["status"] = "failed"
         attempt["errors"].append({"type": type(exc).__name__, "message": str(exc),

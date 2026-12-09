@@ -1,0 +1,264 @@
+{
+  "status": "passed",
+  "gpu_used": false,
+  "test1000_read": false,
+  "tests": {
+    "guard_bad_gradient_and_loss": {
+      "status": "passed",
+      "detail": {
+        "healthy": {
+          "error": null,
+          "params_changed": true,
+          "ema_updates": 3,
+          "scheduler_steps": 3,
+          "lr_unchanged": true,
+          "optimizer_state_entries": 2,
+          "counts": {
+            "batch_attempts": 3,
+            "optimizer_calls": 3,
+            "zero_lr_optimizer_calls": 0,
+            "nonzero_lr_optimizer_calls": 3,
+            "full_gradient_audits": 3
+          },
+          "first_records": [
+            {
+              "optimizer_call": 0,
+              "lr_by_group": [
+                0.01
+              ],
+              "zero_lr": false,
+              "post_clip_grad_norm": 0.09999992698431015
+            },
+            {
+              "optimizer_call": 1,
+              "lr_by_group": [
+                0.01
+              ],
+              "zero_lr": false,
+              "post_clip_grad_norm": 0.09999991208314896
+            },
+            {
+              "optimizer_call": 2,
+              "lr_by_group": [
+                0.01
+              ],
+              "zero_lr": false,
+              "post_clip_grad_norm": 0.09999997168779373
+            }
+          ]
+        },
+        "nan_gradient": {
+          "error": "FloatingPointError: non-finite gradient detected before optimizer update",
+          "params_changed": false,
+          "ema_updates": 0,
+          "scheduler_steps": 0,
+          "lr_unchanged": true,
+          "optimizer_state_entries": 0,
+          "counts": {
+            "batch_attempts": 1,
+            "optimizer_calls": 0,
+            "zero_lr_optimizer_calls": 0,
+            "nonzero_lr_optimizer_calls": 0,
+            "full_gradient_audits": 1
+          },
+          "first_records": []
+        },
+        "nan_loss": {
+          "error": "FloatingPointError: non-finite total loss before backward: nan",
+          "params_changed": false,
+          "ema_updates": 0,
+          "scheduler_steps": 0,
+          "lr_unchanged": true,
+          "optimizer_state_entries": 0,
+          "counts": {
+            "batch_attempts": 1,
+            "optimizer_calls": 0,
+            "zero_lr_optimizer_calls": 0,
+            "nonzero_lr_optimizer_calls": 0,
+            "full_gradient_audits": 0
+          },
+          "first_records": []
+        }
+      }
+    },
+    "prediction_and_dtype_guards": {
+      "status": "passed",
+      "detail": {
+        "wrong_autocast": "autocast not effective: pred_logits dtype torch.float16, expected torch.bfloat16",
+        "inf_prediction": "non-finite raw detector prediction: outputs.pred_logits",
+        "inf_anchor_buffer_not_flagged": true
+      }
+    },
+    "epoch_45_to_49_final_semantics_real_chain": {
+      "status": "passed",
+      "detail": {
+        "epochs_run": [
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "strong_aug_flag": [
+          true,
+          true,
+          true,
+          false,
+          false
+        ],
+        "no_rollback_at_48": true,
+        "best_was_epoch_45_and_not_reloaded": true,
+        "last_pth_each_epoch": true,
+        "resume_from_epoch48_equals_uninterrupted": {
+          "model": true,
+          "ema": true,
+          "ema_updates": true,
+          "adamw_moments": true,
+          "shuffled_batch_order_via_restored_rng": true
+        },
+        "real_components": [
+          "ec_engine.train_one_epoch",
+          "ModelEMA",
+          "FlatCosineLRScheduler",
+          "BaseSolver.state_dict/load_state_dict",
+          "train_formal.capture/restore_formal_rng",
+          "torch DataLoader(shuffle)",
+          "TrainingGuard hooks",
+          "formal_fit"
+        ],
+        "injected": [
+          "evaluate (returns scripted H600 AP; native evaluate is unchanged upstream code)"
+        ]
+      }
+    },
+    "bounded_admission_stop_real_chain": {
+      "status": "passed",
+      "detail": {
+        "stopped_after_batches": 5,
+        "ema_updates": 5,
+        "first_three_optimizer_calls": [
+          {
+            "optimizer_call": 0,
+            "lr_by_group": [
+              0.02,
+              0.01
+            ],
+            "zero_lr": false,
+            "post_clip_grad_norm": 0.09999998658895493
+          },
+          {
+            "optimizer_call": 1,
+            "lr_by_group": [
+              0.0,
+              0.0
+            ],
+            "zero_lr": true,
+            "post_clip_grad_norm": 0.09999994933605194
+          },
+          {
+            "optimizer_call": 2,
+            "lr_by_group": [
+              5e-09,
+              2.5e-09
+            ],
+            "zero_lr": false,
+            "post_clip_grad_norm": 0.09999994933605194
+          }
+        ],
+        "no_eval_no_last": true
+      }
+    },
+    "loader_budget_700_assertion": {
+      "status": "passed",
+      "detail": {
+        "rejects_non_700_step_or_non_1400_loader": true
+      }
+    },
+    "scheduler_first_steps": {
+      "status": "passed",
+      "detail": {
+        "lr_applied_by_optimizer_call": [
+          [
+            2.5e-06,
+            2.5e-06,
+            5e-05,
+            5e-05,
+            0.0005,
+            0.0005
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            6.250000000000001e-13,
+            6.250000000000001e-13,
+            1.25e-11,
+            1.25e-11,
+            1.25e-10,
+            1.25e-10
+          ],
+          [
+            2.5000000000000003e-12,
+            2.5000000000000003e-12,
+            5e-11,
+            5e-11,
+            5e-10,
+            5e-10
+          ]
+        ],
+        "warmup_iter_effective": 2000,
+        "note": "call0 uses constructor base LR (scheduler runs after the step); call1 is zero-LR; zero-LR calls among first 4: 1",
+        "planned_batches_total": 35000,
+        "not_claimed": "35000 batches are not 35000 non-zero-LR parameter updates"
+      }
+    },
+    "coordinate_end_to_end": {
+      "status": "passed",
+      "detail": {
+        "present_classes": [
+          "person",
+          "sign",
+          "car",
+          "uav"
+        ],
+        "correct_order": {
+          "per_present_class_AP50-95": [
+            0.9900990099009901,
+            0.9900990099009901,
+            0.9900990099009901,
+            0.9900990099009901
+          ],
+          "mAP50-95_over_12_classes": 0.33003300330033003,
+          "max_attainable_over_12_classes": 0.3333333333333333
+        },
+        "swapped_hw_negative_control": {
+          "per_present_class_AP50-95": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mAP50-95_over_12_classes": 0.0
+        },
+        "images": [
+          {
+            "name": "wide.jpg",
+            "w": 640,
+            "h": 360
+          },
+          {
+            "name": "tall.jpg",
+            "w": 360,
+            "h": 640
+          }
+        ],
+        "independent_of_postprocessor_consistency_check": true
+      }
+    }
+  }
+}
