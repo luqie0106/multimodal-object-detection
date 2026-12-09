@@ -1,0 +1,11 @@
+{
+  "status": "failed",
+  "errors": [
+    {
+      "type": "ModuleNotFoundError",
+      "message": "No module named 'engine'",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/root-final04-source/export_score_archive.py\", line 468, in main\n    prediction_payload, gpu_elapsed, budget_after = export_predictions(\n  File \"/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/root-final04-source/export_score_archive.py\", line 164, in export_predictions\n    from engine.core import YAMLConfig\nModuleNotFoundError: No module named 'engine'\n"
+    }
+  ],
+  "test1000_read": false
+}

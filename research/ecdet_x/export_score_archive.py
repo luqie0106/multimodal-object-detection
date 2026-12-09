@@ -161,6 +161,7 @@ def export_predictions(args, output: Path, source: Path, config: Path,
                        checkpoint: Path, train: dict[str, Any],
                        contract: dict[str, Any], subset_count: int) -> tuple[dict[str, Any], float]:
     import torch
+    sys.path.insert(0, str(source))
     from engine.core import YAMLConfig
 
     if torch.cuda.is_initialized():
