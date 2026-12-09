@@ -1,0 +1,112 @@
+{
+  "schema": "mmd-align-ir-probe-features-v1",
+  "plan_sha256": "1feee049f22fc6f0c5f8af1e39216ac0a6ea8afd56827951044eb9759cc983c4",
+  "script_sha256": "44a943bd6e5ac977b52a1b82f1534f77c2624582572d3b40a6a071c0ff046019",
+  "model": {
+    "weights_path": "weights/pretrained/deimv2/deimv2_dinov3_x_coco.safetensors",
+    "weights_sha256": "c15e1860118e6841f8f803219507dbfb630c2aa0164ab723c339b94e554bae7f",
+    "weights_source_url": "https://huggingface.co/Intellindust/DEIMv2_DINOv3_X_COCO/resolve/b1d81486dce5686b2afcd38a231d086d142c996d/model.safetensors",
+    "weights_revision": "b1d81486dce5686b2afcd38a231d086d142c996d",
+    "recipe_sha256": "62e5895001626f01ed8453d6d8dd3962f444056635b76b853aaef106d3db015b",
+    "trunk_name": "dinov3_vits16plus",
+    "dino_tap_indices": [
+      5,
+      8,
+      11
+    ],
+    "patch_size": 16,
+    "requires_grad_all_false": true,
+    "initialized_from_external_COCO_checkpoint_without_MMD_or_RPSB_state": true
+  },
+  "extractor": "pure frozen DINOv3 trunk and three intermediate taps only; excludes MMD-trained STA/FPN/convs/norms",
+  "input_size": 1024,
+  "roi_expansions": [
+    1.0,
+    1.25,
+    1.5
+  ],
+  "conditions": [
+    "rgb",
+    "ir",
+    "rgb_real",
+    "rgb_shuffle",
+    "rgb_zero",
+    "rgb_capacity_control"
+  ],
+  "sample_rows": 18030,
+  "objects": 10389,
+  "backgrounds": 7641,
+  "stats": {
+    "gpu_seconds_cap": 661,
+    "gpu_started_unix": 1796788112.290713,
+    "gpu_before": {
+      "gpus": [
+        {
+          "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+          "utilization_percent": 0,
+          "memory_used_mib": 15,
+          "memory_total_mib": 8151,
+          "power_w": 8.45
+        }
+      ],
+      "compute_apps": []
+    },
+    "torch_cuda_peak_allocated_mib": 431,
+    "torch_cuda_peak_reserved_mib": 604,
+    "images_done": 1400,
+    "total_images": 1400,
+    "elapsed_seconds": 377.5600554943085,
+    "gpu": {
+      "gpus": [
+        {
+          "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+          "utilization_percent": 3,
+          "memory_used_mib": 744,
+          "memory_total_mib": 8151,
+          "power_w": 40.99
+        }
+      ],
+      "compute_apps": [
+        "170906, /home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python, 724"
+      ]
+    },
+    "memory": {
+      "MemAvailable": 11702,
+      "SwapTotal": 11469,
+      "SwapFree": 10572,
+      "memory_psi": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 67974369.0
+      }
+    },
+    "rss_mib": 1322,
+    "reused_images": 0,
+    "pilot_images": 8,
+    "estimated_total_gpu_seconds": 497.6381175518036,
+    "image_forward_count": 4201,
+    "peak_rss_kib": 1712832,
+    "gpu_after_release": {
+      "gpus": [
+        {
+          "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+          "utilization_percent": 0,
+          "memory_used_mib": 160,
+          "memory_total_mib": 8151,
+          "power_w": 35.06
+        }
+      ],
+      "compute_apps": [
+        "170906, /home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python, 140"
+      ]
+    },
+    "gpu_seconds": 377.76419377326965,
+    "gpu_elapsed_wall_seconds": 377.76419377326965,
+    "precision": "BF16 autocast on frozen float32 DINOv3; ROI pooled vectors stored as float32",
+    "setup_seconds_including_weight_load_and_zero_control": 2.6896004676818848
+  },
+  "feature_manifest_sha256": "b8a9654e19a2ad99671b6c86e688f98414b6dbf60b682bc60ad0d129b807163f",
+  "reused_images": 0,
+  "samples_sha256": "a8cd176305cdcc0843320e2104cfe7e2852d2e9ca0a09d868b190bef34bea69c"
+}

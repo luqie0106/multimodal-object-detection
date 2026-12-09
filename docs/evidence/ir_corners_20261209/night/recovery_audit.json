@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "files": {
+    "runs/research/query_ir_20261208/night-01/ir/export/real/candidates.json.gz": "8a4a534bf27473c876e1672e2511ec1d0a014cc5207607b8f9617471d784b0e1",
+    "runs/research/query_ir_20261208/night-01/ir/export/off/candidates.json.gz": "aa313c7d266daed3e6a7aea4b88582f8f7fd366a8c5f117818d8e0aa076dc3a2",
+    "runs/research/query_ir_20261208/night-01/ir/export/zero_keepmask/candidates.json.gz": "c1001e9870adb98c5e28a42a97ed7c6ea52f97924aa2e80ed01641af06c86546",
+    "runs/research/query_ir_20261208/night-01/ir/export/shuffle_keepmask/candidates.json.gz": "f7cde61fb094d15eabeda6519cc4a4dfb59738a4e6e52ac88fbde05ec6dccd01",
+    "runs/research/query_ir_20261208/night-01/ir/train/complete.json": "59cb82a510ad548434cc6e8370ee9522cac0e4b728952983dc9ff7a6f8c08886",
+    "runs/research/query_ir_20261208/night-01/ir/train/final.pt": "bc6e8e4e2c9bec05b3d442d2e3213c19cb2951486bedfc5a10bcbf9d1c1c85d3",
+    "runs/research/query_ir_20261208/night-01/ir/score/query-ir-screen.json": "e892ce2455ad432953378114bea90ff9e9454043c8424bb307bcec548ab92aeb",
+    "runs/research/query_ir_20261208/night-01/rgb/export/real/candidates.json.gz": "9cf2f525307d985a9db6061f351ce49c853554834cadb398acfa46fbba357972",
+    "runs/research/query_ir_20261208/night-01/rgb/export/off/candidates.json.gz": "eb419a4b4c773d8d7071958a9a58a84a772a75f0cc4afcaa2f328b03184049bc",
+    "runs/research/query_ir_20261208/night-01/rgb/export/zero_keepmask/candidates.json.gz": "cad826da1ab846ce862edc5b4dfa8ec817e0a8c6549e5918cc0a27b7b56cba6b",
+    "runs/research/query_ir_20261208/night-01/rgb/export/shuffle_keepmask/candidates.json.gz": "bf97fab284ed7812cd2c6587d6be306dfcd0725f6e85c3838c28fbb7f01a696f",
+    "runs/research/query_ir_20261208/night-01/rgb/train/complete.json": "fe75f7f008d6ad901a3cb08493b2660d5265f41e65476ac3a1c9bcf08d6a40ec",
+    "runs/research/query_ir_20261208/night-01/rgb/train/final.pt": "4cf8b6e11bb5b22ee6ff9964dfaf1d7c7e46d933f9f0d9851abb565d07c7f247",
+    "runs/research/query_ir_20261208/night-01/rgb/score/query-rgb-capacity.json": "a6f94cb7ab9e45b7629ca30b93c66068bc365109f9f9abca4dfedd73385cb9fc"
+  },
+  "decision": {
+    "status": "score_only_closed",
+    "extend_12000": false,
+    "reason": "User cancelled score-only extension; completed 3000 paired arms are reused",
+    "ir_real_minus_controls": {
+      "off": {
+        "delta_pp": 0.0034730246529224296,
+        "ci95_pp": [
+          -0.07127667292834439,
+          0.062049264444500596
+        ]
+      },
+      "zero_keepmask": {
+        "delta_pp": -0.012662870416368932,
+        "ci95_pp": [
+          -0.07678385024791276,
+          0.04432604775816857
+        ]
+      },
+      "shuffle_keepmask": {
+        "delta_pp": -0.005475427312506831,
+        "ci95_pp": [
+          -0.04271411959462021,
+          0.041648032474661936
+        ]
+      },
+      "rgb": {
+        "delta_pp": -0.00039440352872510687,
+        "ci95_pp": [
+          -0.06763391323092441,
+          0.04766159991820909
+        ]
+      }
+    },
+    "original_point_gate": false,
+    "scope": "Train1400 fold 0; RGB mother saw these labels; not independent generalization"
+  },
+  "retrained": false,
+  "reexported": false,
+  "rescored": false
+}

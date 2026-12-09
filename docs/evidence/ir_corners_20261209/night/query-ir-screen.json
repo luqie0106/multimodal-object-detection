@@ -1,0 +1,198 @@
+{
+  "schema": "mmd-query-ir-train1400-scene-score-v1",
+  "arm": "query-ir-screen",
+  "smoke": false,
+  "scope": "Train1400 fold 0 validation only; labels sourced from the frozen Train1400 plan; no image/H600/Test1000 data",
+  "fold": 0,
+  "images": 280,
+  "validation_scenes": 108,
+  "truth_boxes": 2344,
+  "plan_sha256": "1feee049f22fc6f0c5f8af1e39216ac0a6ea8afd56827951044eb9759cc983c4",
+  "bootstrap": {
+    "unit": "reviewed scene",
+    "scenes": 108,
+    "draws": 600,
+    "seed": 20261207
+  },
+  "candidate_sha256": {
+    "query-ir-screen_real": "8a4a534bf27473c876e1672e2511ec1d0a014cc5207607b8f9617471d784b0e1",
+    "query-ir-screen_off": "aa313c7d266daed3e6a7aea4b88582f8f7fd366a8c5f117818d8e0aa076dc3a2",
+    "query-ir-screen_zero_keepmask": "c1001e9870adb98c5e28a42a97ed7c6ea52f97924aa2e80ed01641af06c86546",
+    "query-ir-screen_shuffle_keepmask": "f7cde61fb094d15eabeda6519cc4a4dfb59738a4e6e52ac88fbde05ec6dccd01"
+  },
+  "export_receipts": {
+    "query-ir-screen_real": {
+      "report_sha256": "1ae5675835ad43d7cc6e00b156d2117ec4ea906094a71b71e5a7ac44094ba28a",
+      "checkpoint_sha256": "bc6e8e4e2c9bec05b3d442d2e3213c19cb2951486bedfc5a10bcbf9d1c1c85d3",
+      "mother_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+      "images": 280,
+      "mode": "real"
+    },
+    "query-ir-screen_off": {
+      "report_sha256": "3c431db96b126e3155f24e9f0ebf10fbafba7b3922a479175e42c953bd51af63",
+      "checkpoint_sha256": "bc6e8e4e2c9bec05b3d442d2e3213c19cb2951486bedfc5a10bcbf9d1c1c85d3",
+      "mother_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+      "images": 280,
+      "mode": "off"
+    },
+    "query-ir-screen_zero_keepmask": {
+      "report_sha256": "08d123bfc5d2aa1bd150414ca017a5a0f570a9746f5e7b45bbdc54c42381b44e",
+      "checkpoint_sha256": "bc6e8e4e2c9bec05b3d442d2e3213c19cb2951486bedfc5a10bcbf9d1c1c85d3",
+      "mother_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+      "images": 280,
+      "mode": "zero_keepmask"
+    },
+    "query-ir-screen_shuffle_keepmask": {
+      "report_sha256": "10beb79060e4ef48a9411f884943b7941845b670bb760cdb8fc802b0c518046c",
+      "checkpoint_sha256": "bc6e8e4e2c9bec05b3d442d2e3213c19cb2951486bedfc5a10bcbf9d1c1c85d3",
+      "mother_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+      "images": 280,
+      "mode": "shuffle_keepmask"
+    }
+  },
+  "metrics": {
+    "query-ir-screen_real/nms70": {
+      "mAP50-95": 0.8442207833449988,
+      "AP50": 0.9760236917432051,
+      "AP75": 0.9210443869995025,
+      "AP90": 0.6464816386694076,
+      "AP95": 0.3647425376613878
+    },
+    "query-ir-screen_off/nms70": {
+      "mAP50-95": 0.8441860530984696,
+      "AP50": 0.9763304088926477,
+      "AP75": 0.9209942087260874,
+      "AP90": 0.6460887350298351,
+      "AP95": 0.36550447253723406
+    },
+    "query-ir-screen_zero_keepmask/nms70": {
+      "mAP50-95": 0.8443474120491625,
+      "AP50": 0.9764106834036642,
+      "AP75": 0.9210595478782011,
+      "AP90": 0.6459416096325915,
+      "AP95": 0.3653178997650004
+    },
+    "query-ir-screen_shuffle_keepmask/nms70": {
+      "mAP50-95": 0.8442755376181239,
+      "AP50": 0.9763709256871419,
+      "AP75": 0.9210169349209109,
+      "AP90": 0.6461321107378517,
+      "AP95": 0.3647537807432773
+    }
+  },
+  "pairs": {
+    "query-ir-screen_real-query-ir-screen_off/nms70": {
+      "mAP50-95": {
+        "delta_pp": 0.0034730246529224296,
+        "ci95_pp": [
+          -0.07127667292834439,
+          0.062049264444500596
+        ]
+      },
+      "AP50": {
+        "delta_pp": -0.03067171494425258,
+        "ci95_pp": [
+          -0.10461333975129467,
+          0.06727489718579169
+        ]
+      },
+      "AP75": {
+        "delta_pp": 0.00501782734151357,
+        "ci95_pp": [
+          -0.04101683498335479,
+          0.054606472662167234
+        ]
+      },
+      "AP90": {
+        "delta_pp": 0.039290363957245056,
+        "ci95_pp": [
+          -0.037300369808119516,
+          0.1830529168989303
+        ]
+      },
+      "AP95": {
+        "delta_pp": -0.07619348758462485,
+        "ci95_pp": [
+          -0.6798017021304454,
+          0.12035509415147824
+        ]
+      }
+    },
+    "query-ir-screen_real-query-ir-screen_zero_keepmask/nms70": {
+      "mAP50-95": {
+        "delta_pp": -0.012662870416368932,
+        "ci95_pp": [
+          -0.07678385024791276,
+          0.04432604775816857
+        ]
+      },
+      "AP50": {
+        "delta_pp": -0.03869916604590795,
+        "ci95_pp": [
+          -0.10593189124946917,
+          0.03926559082191222
+        ]
+      },
+      "AP75": {
+        "delta_pp": -0.001516087869857241,
+        "ci95_pp": [
+          -0.04282957133665055,
+          0.038158091635131196
+        ]
+      },
+      "AP90": {
+        "delta_pp": 0.054002903681604764,
+        "ci95_pp": [
+          -0.032773261636794004,
+          0.2060487041782799
+        ]
+      },
+      "AP95": {
+        "delta_pp": -0.057536210361258666,
+        "ci95_pp": [
+          -0.6262999382916932,
+          0.162637734682187
+        ]
+      }
+    },
+    "query-ir-screen_real-query-ir-screen_shuffle_keepmask/nms70": {
+      "mAP50-95": {
+        "delta_pp": -0.005475427312506831,
+        "ci95_pp": [
+          -0.04271411959462021,
+          0.041648032474661936
+        ]
+      },
+      "AP50": {
+        "delta_pp": -0.03472339439367644,
+        "ci95_pp": [
+          -0.11049239069510414,
+          0.03913059282918851
+        ]
+      },
+      "AP75": {
+        "delta_pp": 0.002745207859167209,
+        "ci95_pp": [
+          -0.03934486383868674,
+          0.030911943113432757
+        ]
+      },
+      "AP90": {
+        "delta_pp": 0.03495279315558486,
+        "ci95_pp": [
+          -0.03434833633244927,
+          0.17464748290885984
+        ]
+      },
+      "AP95": {
+        "delta_pp": -0.0011243081889489304,
+        "ci95_pp": [
+          -0.1517560934596035,
+          0.13710406394695498
+        ]
+      }
+    }
+  },
+  "seconds": 9.048237612005323,
+  "smoke_warning": null
+}

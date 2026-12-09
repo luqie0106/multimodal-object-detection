@@ -1,0 +1,70 @@
+{
+  "scope": "CPU analytic coordinate ramp only; no images, feature extraction, fitting or GPU",
+  "patch_size": 16,
+  "feature_centers": "(index+0.5)*16",
+  "boxes": [
+    [
+      7.0,
+      7.0,
+      9.0,
+      9.0
+    ],
+    [
+      255.0,
+      255.0,
+      257.0,
+      257.0
+    ],
+    [
+      511.0,
+      511.0,
+      513.0,
+      513.0
+    ]
+  ],
+  "expected_roi_mean_input_xy": [
+    [
+      8.0,
+      8.0
+    ],
+    [
+      256.0,
+      256.0
+    ],
+    [
+      512.0,
+      512.0
+    ]
+  ],
+  "actual_roi_mean_input_xy": [
+    [
+      16.0,
+      16.0
+    ],
+    [
+      264.0,
+      264.0
+    ],
+    [
+      520.0,
+      520.0
+    ]
+  ],
+  "effective_interior_sampling_shift_xy": [
+    [
+      8.0,
+      8.0
+    ],
+    [
+      8.0,
+      8.0
+    ],
+    [
+      8.0,
+      8.0
+    ]
+  ],
+  "numerical_protocol_changed": false,
+  "cuda_initialized": false,
+  "conclusion": "Original ROI sampler is shifted approximately +8 input pixels in x and y under the native patch-center convention; retained P1 results use this original sampler."
+}
