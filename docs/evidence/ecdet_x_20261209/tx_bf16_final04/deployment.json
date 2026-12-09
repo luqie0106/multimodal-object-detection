@@ -1,0 +1,23 @@
+{
+  "stage": "final_checkpoint_only_recovery_launch",
+  "unit": "mmd-ecdet-root-final04-20261209.service",
+  "launch_exit_code": 0,
+  "launch_stdout": "",
+  "launch_stderr": "Running as unit: mmd-ecdet-root-final04-20261209.service\n",
+  "source_commit": "8b2f6e8",
+  "source_sha256": {
+    "replay_pair_admission.py": "a15b6dc8311c73a1c29bfb2fecbc9e2bded04f52498513b4691aa3dd36409a1e",
+    "train_admission.py": "a0fc8c9ec2d92d26012c33eab9cbea631df1113c679eda7033bfeddc03005bd0",
+    "admission_core.py": "fbf2b8b35f0aa7f88fd21733318bc725f76cb6e9727509984235a8a441c09e7d",
+    "pretrained_init.py": "76a5ed5c1052f70a7872c742cd9908f7d56db9509deab17218001cf542fc7d0d",
+    "gpu_budget.py": "414d774f90d42587e89eb008e977b64968a4376b4e3a56363f3e132ffaf9d969",
+    "tx_replay_pair_admission_job.sh": "ac690d8a51f581d52c9d9284815a37b8f45dcf7e08b953a55751698e57a02131"
+  },
+  "source_path": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/root-final04-source",
+  "job_path": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/gpu-replay-root-final04",
+  "output_path": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/gpu-admission-root-final04",
+  "fresh_training_repeated": false,
+  "formal_training_started": false,
+  "prior_gpu_seconds": 49.059650182724,
+  "prior_batch_attempts": 11
+}

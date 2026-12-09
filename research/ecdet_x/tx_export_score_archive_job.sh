@@ -24,7 +24,8 @@ TRAIN_DIR="$ROOT/gpu-admission-$TRAIN_RUN_ID"
 TRAIN_RECEIPT="$TRAIN_DIR/admission_receipt.json"
 CHECKPOINT="$TRAIN_DIR/admission_last.pth"
 OUT="$ROOT/export-$RUN_ID"
-if [[ -e "$OUT" ]]; then
+JOB_DIR="$ROOT/export-job-$RUN_ID"
+if [[ -e "$OUT" || -e "$JOB_DIR" ]]; then
   printf 'Refusing to overwrite export attempt: %s\n' "$OUT" >&2
   exit 2
 fi
@@ -34,13 +35,14 @@ if [[ ! -f "$TRAIN_RECEIPT" || ! -f "$CHECKPOINT" || ! -f "$CPU_RECEIPT" \
   exit 3
 fi
 
-mkdir -m 700 "$OUT"
-exec >"$OUT/stdout.log" 2>"$OUT/stderr.log"
+mkdir -m 700 "$JOB_DIR"
+exec >"$JOB_DIR/stdout.log" 2>"$JOB_DIR/stderr.log"
 finish() {
   code=$?
   trap - EXIT
-  printf '%s\n' "$code" >"$OUT/exit_code.tmp"
-  mv "$OUT/exit_code.tmp" "$OUT/exit_code.txt"
+  printf '%s\n' "$code" >"$JOB_DIR/exit_code.tmp"
+  mv "$JOB_DIR/exit_code.tmp" "$JOB_DIR/exit_code.txt"
+  if [[ -d "$OUT" ]]; then cp "$JOB_DIR/exit_code.txt" "$OUT/exit_code.txt"; fi
   exit "$code"
 }
 trap finish EXIT

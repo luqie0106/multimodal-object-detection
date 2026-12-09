@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-09T12:58:15Z",
+  "updated_utc": "2026-12-09T13:37:25.845684+00:00",
   "stage": "ecdet_x_migration_and_admission",
-  "status": "in_progress",
+  "status": "training_restore_passed_export_pending",
   "official_checkpoint": {
     "filename": "ecdet_x_o3652coco.pth",
     "source_url": "https://github.com/capsule2077/edgecrafter/releases/download/edgecrafterv1_o365/ecdet_x_o3652coco.pth",
@@ -89,8 +89,8 @@
     "raw_loss_fail_closed_source_patch": "prepared_source_patch_cpu_validated_on_tx",
     "source_config_overlay_builder": "passed_on_tx",
     "real_cpu_model_weight_load": "passed; CPU04 receipt retained and reused",
-    "gpu_train_restore_admission": "not admitted: FP16 fails finite-gradient/raw-prediction path; BF16 has finite training and restore guards but paired replay state mismatch",
-    "h600_subset_export_score_archive_handoff": "not run because BF16 replay admission failed"
+    "gpu_train_restore_admission": "passed_root_final04",
+    "h600_subset_export_score_archive_handoff": "pending"
   },
   "training_policy": {
     "formal_candidate_epochs": 50,
@@ -178,5 +178,23 @@
     "patched_criterion_sha256": "561e20b547f88937a875cd4553e517b20fbd558a826b7c0bf0edaa42af0d3e26",
     "cpu_receipt": "docs/evidence/ecdet_x_20261209/tx_source_fp32_v2/prepare_source_receipt.json",
     "cpu_numeric_proof": "torch 2.7.1+cu128 CPU: FP16 sum(2x300x4x33 ones)=Inf; Inf*0 nonfinite; FP32 sum=79200 and zero term finite; nested floating outputs promoted; int/bool identity preserved; autograd gradient finite zero"
+  },
+  "gpu_final_recovery": {
+    "status": "passed",
+    "receipt": "tx_bf16_final04/admission_receipt.json",
+    "unit": "mmd-ecdet-root-final04-20261209.service",
+    "original_failures_preserved": true,
+    "fresh_training_repeated": false,
+    "dtype": "bfloat16 forward; FP32 criterion; GradScaler disabled",
+    "checkpoint": {
+      "path": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/gpu-admission-root-final04/admission_last.pth",
+      "bytes": 799570757,
+      "sha256": "7ae0a32ec1ad42be9ca14bdfb70484cf3a9c9bd514fab8578b9af3ea2fd5f8ca"
+    },
+    "gpu_peak_allocated_bytes": 4763178496,
+    "gpu_peak_reserved_bytes": 5293211648,
+    "gpu_budget_seconds_used": 70.34515309333801,
+    "batch_attempts_used": 13,
+    "next_stage": "existing export/score/archive on fixed H600 subset; formal training not authorized"
   }
 }
