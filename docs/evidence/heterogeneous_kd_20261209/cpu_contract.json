@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "scope": "synthetic CPU tensor contracts, not native detector/GPU/efficacy admission",
+  "host": "luqie-TX-linux",
+  "torch": "2.7.1+cu128",
+  "cuda_initialized": false,
+  "seconds": 1.4896593739977106,
+  "peak_rss_kib": 529388,
+  "contracts": [
+    "GT instance bridge/query permutation",
+    "teacher detach",
+    "finite useful gradients",
+    "teacher-better gating",
+    "box-space gradient agreement",
+    "GT target not replaced",
+    "flip consistency",
+    "disagreement rejection",
+    "one family one vote",
+    "native query dedup required",
+    "missing full responses is geometry only",
+    "H600/Test/self/family/incomplete rejection",
+    "stub native-loss passthrough/zero-KD equality/nonmutating integration seam"
+  ],
+  "selected": {
+    "eligible": 2,
+    "geometry": 1,
+    "responses": 1
+  },
+  "losses": {
+    "kd_geometry": 0.15807947516441345,
+    "kd_class_conditional": 0.9131892323493958,
+    "kd_quality_floor": 0.026071054860949516
+  },
+  "sha256": {
+    "cpu_contract.py": "0a90b9780523804f6f486748b145016dc00997190b8b3d33f52292de97a77767",
+    "response.py": "bedc7669dfe69a06bff76f82a8683a5b0d52448b25e00b5b9a6f4b229f0d4621"
+  }
+}

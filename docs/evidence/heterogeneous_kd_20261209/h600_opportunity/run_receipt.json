@@ -1,0 +1,57 @@
+{
+  "schema": "mmd-heterogeneous-kd-h600-opportunity-run-v1",
+  "tx_host": "luqie-TX-linux",
+  "unit": "mmd-heterogeneous-kd-h600-20261209-attempt01.service",
+  "invocation_id": "1cdf147336e448dbacad27b32afbbfe8",
+  "exit_code": 0,
+  "systemd": {
+    "result": "success",
+    "runtime_seconds": 14.134,
+    "cpu_seconds": 14.076,
+    "memory_max": "2G",
+    "memory_peak": "1.2G",
+    "swap_max": "0",
+    "swap_peak": "0B",
+    "runtime_max": "60s",
+    "cpu_quota": "100%"
+  },
+  "resources_before": {
+    "mem_available_kib": 12677428,
+    "memory_psi": "some avg10=0.00 avg60=0.00 avg300=0.00; full avg10=0.00 avg60=0.00 avg300=0.00"
+  },
+  "application": {
+    "python": "3.10.20",
+    "numpy": "1.26.4",
+    "score_modules_imported": true,
+    "cuda_visible_devices": "",
+    "cuda_initialized": false,
+    "seconds": 13.771939939004369,
+    "peak_rss_kib": 1304260,
+    "images": 600,
+    "ground_truth_boxes": 4028,
+    "inference": false,
+    "training": false,
+    "ap_recomputation": false,
+    "test1000_reads": false
+  },
+  "inputs": {
+    "config_path": "docs/evidence/heterogeneous_kd_20261209/h600_opportunity/inputs.json",
+    "config_sha256": "9ac4c870ce9db091ee8bc010e2e0aba28ee304ef882d42c492090c64e22d8dca",
+    "script_sha256": "9cfb2cf1cff92033863f3f26be060e9268207b857671af037428829ef29389ff",
+    "lt_response_group_verification": "180000 sequential query groups passed; 12 classes in order and all boxes identical per group"
+  },
+  "stage_quality": {
+    "path": "runs/ops/r45-strong-pool-20261207/attempt-01/results/V36/R45Best/stage_gt_quality.jsonl.gz",
+    "sha256": "0f4675e4d9d3b0df9b0bfda5492996458d098940e85859c9a306c05c3205dd22"
+  },
+  "output": {
+    "remote_path": "runs/research/heterogeneous-kd-20261209/attempt-01/report.json",
+    "sha256": "71d235aaa97e91ca13d86cb8b67f83b34b9f9e1c9161f1e82400a121e026883c",
+    "source_transfer_and_output_sha_verified": true
+  },
+  "logs": {
+    "stdout_sha256": "f971b3fa0ca0bce04e30aed94d212490ea3f8c192078aeb2c83f96f4dac0dfd6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exit_code_file_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}

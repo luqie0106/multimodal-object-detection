@@ -1,0 +1,253 @@
+{
+  "scope": "H600 historical selected/shared-scene diagnostic; GT-best same-class native candidates, optimistic non-1:1, not AP, not Train1400 admission or training targets",
+  "input_sha256": "9ac4c870ce9db091ee8bc010e2e0aba28ee304ef882d42c492090c64e22d8dca",
+  "sources": {
+    "student": {
+      "path": "runs/ops/rpsb-train-20261208/post-rgb/current/export/real/candidates.json.gz",
+      "sha256": "91b971a813d6e51d71de7fbec238f1d19c681c846414b809b970ef697f6e8d06",
+      "model": "DEIMv2-X RGB-only Final60",
+      "split": "H600",
+      "actual_sha256": "91b971a813d6e51d71de7fbec238f1d19c681c846414b809b970ef697f6e8d06"
+    },
+    "LT_Final72": {
+      "path": "/mnt/mmdtraining/r45-large-1616-01/endpoint-final/candidates.json.gz",
+      "sha256": "c97cd7e69eadae23276f79ab63069b0791ab165762d7bc0f74fdeef814cbe4dc",
+      "model": "LT-DETR ConvNeXt Large fixed Final72",
+      "split": "H600",
+      "rows_per_image": 3600,
+      "response_representation": "12 sigmoid probabilities per native query, stored query-major/class-major with repeated shared box; no logits or FDR",
+      "actual_sha256": "c97cd7e69eadae23276f79ab63069b0791ab165762d7bc0f74fdeef814cbe4dc"
+    },
+    "C4_Final100": {
+      "path": "runs/incoming/r43-c4/endpoint/candidates.json.gz",
+      "sha256": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08",
+      "model": "DEIM-D-FINE-X HGNetv2-B5 fixed Final100 EMA",
+      "split": "H600",
+      "actual_sha256": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08"
+    }
+  },
+  "stage_quality_sha256": "0f4675e4d9d3b0df9b0bfda5492996458d098940e85859c9a306c05c3205dd22",
+  "script_sha256": "9cfb2cf1cff92033863f3f26be060e9268207b857671af037428829ef29389ff",
+  "thresholds": {
+    "0.5": {
+      "all": {
+        "gt": 4028,
+        "student_missing": 145,
+        "teacher_union_covers_student_missing": 86,
+        "both_missing": 59,
+        "original_pool_missing": 13,
+        "teacher_union_outside_original_pool": 0,
+        "expanded_teacher_union_covers_student_missing": 91,
+        "expanded_teacher_union_outside_original_pool": 0
+      },
+      "small": {
+        "gt": 459,
+        "student_missing": 45,
+        "teacher_union_covers_student_missing": 22,
+        "both_missing": 23,
+        "original_pool_missing": 5,
+        "teacher_union_outside_original_pool": 0,
+        "expanded_teacher_union_covers_student_missing": 22,
+        "expanded_teacher_union_outside_original_pool": 0
+      },
+      "medium": {
+        "gt": 1850,
+        "student_missing": 76,
+        "teacher_union_covers_student_missing": 50,
+        "both_missing": 26,
+        "original_pool_missing": 7,
+        "teacher_union_outside_original_pool": 0,
+        "expanded_teacher_union_covers_student_missing": 54,
+        "expanded_teacher_union_outside_original_pool": 0
+      },
+      "large": {
+        "gt": 1719,
+        "student_missing": 24,
+        "teacher_union_covers_student_missing": 14,
+        "both_missing": 10,
+        "original_pool_missing": 1,
+        "teacher_union_outside_original_pool": 0,
+        "expanded_teacher_union_covers_student_missing": 15,
+        "expanded_teacher_union_outside_original_pool": 0
+      }
+    },
+    "0.75": {
+      "all": {
+        "gt": 4028,
+        "student_missing": 1127,
+        "teacher_union_covers_student_missing": 479,
+        "both_missing": 648,
+        "original_pool_missing": 261,
+        "teacher_union_outside_original_pool": 20,
+        "expanded_teacher_union_covers_student_missing": 488,
+        "expanded_teacher_union_outside_original_pool": 22
+      },
+      "small": {
+        "gt": 459,
+        "student_missing": 263,
+        "teacher_union_covers_student_missing": 68,
+        "both_missing": 195,
+        "original_pool_missing": 94,
+        "teacher_union_outside_original_pool": 3,
+        "expanded_teacher_union_covers_student_missing": 68,
+        "expanded_teacher_union_outside_original_pool": 3
+      },
+      "medium": {
+        "gt": 1850,
+        "student_missing": 658,
+        "teacher_union_covers_student_missing": 297,
+        "both_missing": 361,
+        "original_pool_missing": 140,
+        "teacher_union_outside_original_pool": 17,
+        "expanded_teacher_union_covers_student_missing": 302,
+        "expanded_teacher_union_outside_original_pool": 19
+      },
+      "large": {
+        "gt": 1719,
+        "student_missing": 206,
+        "teacher_union_covers_student_missing": 114,
+        "both_missing": 92,
+        "original_pool_missing": 27,
+        "teacher_union_outside_original_pool": 0,
+        "expanded_teacher_union_covers_student_missing": 118,
+        "expanded_teacher_union_outside_original_pool": 0
+      }
+    },
+    "0.9": {
+      "all": {
+        "gt": 4028,
+        "student_missing": 2796,
+        "teacher_union_covers_student_missing": 545,
+        "both_missing": 2251,
+        "original_pool_missing": 1771,
+        "teacher_union_outside_original_pool": 71,
+        "expanded_teacher_union_covers_student_missing": 550,
+        "expanded_teacher_union_outside_original_pool": 76
+      },
+      "small": {
+        "gt": 459,
+        "student_missing": 436,
+        "teacher_union_covers_student_missing": 21,
+        "both_missing": 415,
+        "original_pool_missing": 357,
+        "teacher_union_outside_original_pool": 5,
+        "expanded_teacher_union_covers_student_missing": 21,
+        "expanded_teacher_union_outside_original_pool": 5
+      },
+      "medium": {
+        "gt": 1850,
+        "student_missing": 1541,
+        "teacher_union_covers_student_missing": 254,
+        "both_missing": 1287,
+        "original_pool_missing": 1011,
+        "teacher_union_outside_original_pool": 40,
+        "expanded_teacher_union_covers_student_missing": 258,
+        "expanded_teacher_union_outside_original_pool": 45
+      },
+      "large": {
+        "gt": 1719,
+        "student_missing": 819,
+        "teacher_union_covers_student_missing": 270,
+        "both_missing": 549,
+        "original_pool_missing": 403,
+        "teacher_union_outside_original_pool": 26,
+        "expanded_teacher_union_covers_student_missing": 271,
+        "expanded_teacher_union_outside_original_pool": 26
+      }
+    },
+    "0.95": {
+      "all": {
+        "gt": 4028,
+        "student_missing": 3555,
+        "teacher_union_covers_student_missing": 310,
+        "both_missing": 3245,
+        "original_pool_missing": 2904,
+        "teacher_union_outside_original_pool": 49,
+        "expanded_teacher_union_covers_student_missing": 314,
+        "expanded_teacher_union_outside_original_pool": 50
+      },
+      "small": {
+        "gt": 459,
+        "student_missing": 457,
+        "teacher_union_covers_student_missing": 5,
+        "both_missing": 452,
+        "original_pool_missing": 441,
+        "teacher_union_outside_original_pool": 1,
+        "expanded_teacher_union_covers_student_missing": 5,
+        "expanded_teacher_union_outside_original_pool": 1
+      },
+      "medium": {
+        "gt": 1850,
+        "student_missing": 1792,
+        "teacher_union_covers_student_missing": 78,
+        "both_missing": 1714,
+        "original_pool_missing": 1581,
+        "teacher_union_outside_original_pool": 22,
+        "expanded_teacher_union_covers_student_missing": 80,
+        "expanded_teacher_union_outside_original_pool": 23
+      },
+      "large": {
+        "gt": 1719,
+        "student_missing": 1306,
+        "teacher_union_covers_student_missing": 227,
+        "both_missing": 1079,
+        "original_pool_missing": 882,
+        "teacher_union_outside_original_pool": 26,
+        "expanded_teacher_union_covers_student_missing": 229,
+        "expanded_teacher_union_outside_original_pool": 26
+      }
+    }
+  },
+  "teacher_student": {
+    "LT_Final72": {
+      "matched_gt": 3752,
+      "better_by_0_02": 1323,
+      "worse_by_0_02": 1536,
+      "same_error_direction_fraction": 0.8827292110874201,
+      "normalized_edge_residual_pearson": [
+        0.5707816212570408,
+        0.6082930805796904,
+        0.5729220826768967,
+        0.5608560654675072
+      ]
+    },
+    "C4_Final100": {
+      "matched_gt": 3649,
+      "better_by_0_02": 1566,
+      "worse_by_0_02": 1253,
+      "same_error_direction_fraction": 0.8942175938613318,
+      "normalized_edge_residual_pearson": [
+        0.5819040915699323,
+        0.6419765488667203,
+        0.6204946386768986,
+        0.585183593581551
+      ]
+    }
+  },
+  "images": 600,
+  "gt": 4028,
+  "native_query_class_budget": 300,
+  "expanded_rows_reported_separately": true,
+  "full_response_audit": {
+    "LT_Final72": {
+      "images": 600,
+      "verified_instances": 180000,
+      "representation": "all 12 sigmoid probabilities and a shared clipped box per sequential native query group",
+      "source_contract_required": true,
+      "explicit_query_id_field": false,
+      "original_logits_retained": false,
+      "regression_distribution_retained": false,
+      "training_eligible": false,
+      "reason": "H600 evaluation predictions are forbidden as training supervision"
+    }
+  },
+  "dependency_sources": {
+    "r15_score.py": "c150e6c4d1379583a24d1d31ef35de4029605fa7b60b32c053742d1f332dfc8f",
+    "r38_r39_evaluate.py": "61e0d885e80a6ce34c42b11be99423a449147b0a2c64ecc4449d32614eaf3f40"
+  },
+  "no_inference": true,
+  "no_training": true,
+  "no_AP_recomputation": true,
+  "seconds": 13.771939939004369,
+  "peak_rss_kib": 1304260
+}

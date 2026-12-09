@@ -1,0 +1,64 @@
+{
+  "schema": "mmd-r45-strong-pool-v1",
+  "versions": [
+    "V35",
+    "V36",
+    "V37",
+    "V38"
+  ],
+  "weight": 4.0,
+  "r45_nms": 0.7,
+  "wbf_iou": 0.75,
+  "contexts": {
+    "V35": [
+      "V30",
+      "ExpandedContext"
+    ],
+    "V36": [
+      "V32",
+      "TransferExpanded"
+    ],
+    "V37": [
+      "V32",
+      "ExpandedContext"
+    ],
+    "V38": [
+      "V28",
+      "TransferExpanded"
+    ]
+  },
+  "candidate_root": "/mnt/mmdtraining/r45-large-1616-01",
+  "recipe_sha256": "1ff2d17fe83375dda9537e5ab0ff04571c7606a276e2c9e978fb26aaf0c21838",
+  "freeze_sha256": "ce14d2307eb324b3c9bc911074bed165aa8c151cb59a01e2113b30b564882ffa",
+  "adaptation_sha256": "18fbf9c47c894ae4ef7f7d6bb39db07880850089e4e677e4349ed36a1e48eb33",
+  "code_sha256": {
+    "research/r45/evaluate.py": "5e631eb31f220014725400035a452cd6446662bdab1d7bbca04d7ba7047ef69e",
+    "research/r44_production/fusion.py": "9f5d9b0ba0b1bdf2b6e4c9e129459058d404b34868b79b964ef1eafbbbfa887b",
+    "research/r44_production/adapt.py": "c4901ab7ef79e64f33e1a3203fb76707ccc69b4d7ebd66ff11c57df72851e864",
+    "r38_r39_evaluate.py": "61e0d885e80a6ce34c42b11be99423a449147b0a2c64ecc4449d32614eaf3f40",
+    "r38_r39_credit.py": "d0c24ff909899d9775ebeca9fbf9be78eccb8383faf24cdc6415b416f82fe249",
+    "postproc_eval.py": "cdb6f6eef11ee59e5a4c010347c018ad7e7bd2529c7c76c9a3803f559675d702",
+    "r15_score.py": "c150e6c4d1379583a24d1d31ef35de4029605fa7b60b32c053742d1f332dfc8f",
+    "e05_competition_eval.py": "22e1ed8895aa9081875fd4385369caa3cf64fad89a6a3bbbd102f1f57ce728a2",
+    "r9_cpu/d2_rt_duplicates_lib.py": "57a903a5451e3ab2c4992ed86dc4ed98b4dfe59ee84e1b32a9da1ac82528c394",
+    "runner": "e09d1bc5d529bb2d0fe2169c580056b132f3921c84d6f3d3cef8535a8c3e82ac"
+  },
+  "runtime": {
+    "python": "3.10.20",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "numpy": "2.2.6",
+    "scikit_learn": "1.7.2",
+    "joblib": "1.5.2",
+    "cuda_visible_devices": "-1",
+    "numeric_threads": 1,
+    "cpu_affinity": [
+      2
+    ],
+    "started_unix": 1796637510.0871365,
+    "root": "/home/luqie/projects/mmd",
+    "endpoint_root": "/mnt/mmdtraining/r45-large-1616-01"
+  },
+  "test_reads": 0,
+  "gpu_forwards": 0,
+  "training": false
+}
