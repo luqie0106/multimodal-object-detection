@@ -10,7 +10,7 @@ import torch
 import torch.nn.functional as F
 
 
-def check_manifest(manifest, allowed_stems, student_sha, excluded_families):
+def check_manifest(manifest, allowed_stems, student_sha, excluded_families, expected_class_order, annotation_sha):
     """Call before reading shards. Metadata is necessary, not proof of provenance."""
     required = {"split", "stems", "checkpoint_sha256", "family", "coordinate_contract",
                 "annotation_sha256", "class_order", "fields", "preprocessing"}
@@ -26,6 +26,8 @@ def check_manifest(manifest, allowed_stems, student_sha, excluded_families):
         raise ValueError("Convert and verify coordinates before KD")
     if len(manifest["class_order"]) != 12 or len(set(manifest["class_order"])) != 12:
         raise ValueError("Explicit twelve-class order required")
+    if manifest["class_order"] != expected_class_order or manifest["annotation_sha256"] != annotation_sha:
+        raise ValueError("Class order or annotation identity differs")
     if not {"boxes", "labels", "scores"} <= set(manifest["fields"]):
         raise ValueError("Native detection fields missing")
 
@@ -75,7 +77,8 @@ def build_targets(gt_boxes, gt_labels, teachers, *, min_iou=.5, consensus_iou=.7
         boxes, labels, scores = t["boxes"].detach().float(), t["labels"], t["scores"]
         validate_boxes(boxes)
         ids = t.get("instance_ids")
-        if ids is None or len(ids) != len(boxes) or len(set(ids)) != len(ids):
+        if (not isinstance(ids, (list, tuple)) or any(not isinstance(x, (int, str)) for x in ids)
+                or len(ids) != len(boxes) or len(set(ids)) != len(ids)):
             raise ValueError("Unique native instance IDs required before GT matching")
         if labels.shape != scores.shape or len(labels) != len(boxes):
             raise ValueError("Teacher row mismatch")
@@ -119,7 +122,7 @@ def build_targets(gt_boxes, gt_labels, teachers, *, min_iou=.5, consensus_iou=.7
     return result
 
 
-def kd_loss(student_xyxy, student_logits, gt_boxes, indices, teacher_targets, *, margin=.02):
+def kd_loss(student_xyxy, student_logits, gt_boxes, indices, teacher_targets, *, margin=.02, normalizer=None):
     """Additional FINAL-query loss, preserving the entire native criterion.
 
     `indices` is native (student_query, GT_id), never teacher query index equality.
@@ -144,7 +147,7 @@ def kd_loss(student_xyxy, student_logits, gt_boxes, indices, teacher_targets, *,
         better = pair_iou(t, gt).diag() > pair_iou(s.detach(), gt).diag() + margin
         safe = better & ((gg*tg).sum(-1) >= 0)
     # Denominator is matched GT count: low coverage must not inflate gradient.
-    denom = max(len(indices[0]), 1)
+    denom = max(len(indices[0]) if normalizer is None else normalizer, 1)
     loc = (teacher_losses * safe).sum()/denom
     # Teacher's measured GT IoU is a quality floor, NOT a recovered quality logit.
     # Gradient goes through student IoU to its box, not through teacher or GT.
@@ -154,6 +157,7 @@ def kd_loss(student_xyxy, student_logits, gt_boxes, indices, teacher_targets, *,
     for j, (query, _, target) in enumerate(selected):
         if safe[j] and target["class_conditional"] is not None:
             p = target["class_conditional"].detach().to(student_logits).float().clamp_min(1e-8)
+            p = p/p.sum()
             # Conditional normalized sigmoid response, NOT categorical softmax logits.
             log_s = F.logsigmoid(student_logits[query].float())
             log_s = log_s-torch.logsumexp(log_s, -1)
@@ -197,12 +201,13 @@ class NativeCriterionWithKD(torch.nn.Module):
         matching = self.native.matcher({k:outputs[k].detach() for k in ("pred_boxes", "pred_logits")},
                                        targets, epoch=epoch)["indices"]
         summed = {}
+        normalizer = sum(len(index[0]) for index in matching)
         for i, (target, teachers, index) in enumerate(zip(targets, teacher_targets, matching)):
             extra, detail = kd_loss(cxcywh_to_xyxy(outputs["pred_boxes"][i]), outputs["pred_logits"][i],
-                                    cxcywh_to_xyxy(target["boxes"]), index, teachers)
+                                    cxcywh_to_xyxy(target["boxes"]), index, teachers, normalizer=normalizer)
             self.last_detail.append(detail)
             for key, value in extra.items():
-                summed[key] = summed.get(key, 0)+value/len(targets)
+                summed[key] = summed.get(key, 0)+value
         weights = dict(kd_geometry=self.geometry_weight, kd_class_conditional=self.response_weight,
                        kd_quality_floor=self.quality_weight)
         losses.update({key:value*weights[key] for key,value in summed.items()})

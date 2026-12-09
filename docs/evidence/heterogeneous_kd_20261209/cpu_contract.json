@@ -4,8 +4,8 @@
   "host": "luqie-TX-linux",
   "torch": "2.7.1+cu128",
   "cuda_initialized": false,
-  "seconds": 1.509439963992918,
-  "peak_rss_kib": 528520,
+  "seconds": 1.4896593739977106,
+  "peak_rss_kib": 529388,
   "contracts": [
     "GT instance bridge/query permutation",
     "teacher detach",
@@ -16,8 +16,10 @@
     "flip consistency",
     "disagreement rejection",
     "one family one vote",
+    "native query dedup required",
     "missing full responses is geometry only",
-    "H600/Test/self/family/incomplete rejection"
+    "H600/Test/self/family/incomplete rejection",
+    "stub native-loss passthrough/zero-KD equality/nonmutating integration seam"
   ],
   "selected": {
     "eligible": 2,
@@ -26,10 +28,11 @@
   },
   "losses": {
     "kd_geometry": 0.15807947516441345,
-    "kd_class_conditional": 0.9131893515586853
+    "kd_class_conditional": 0.9131892323493958,
+    "kd_quality_floor": 0.026071054860949516
   },
   "sha256": {
-    "cpu_contract.py": "00d9b086b9ff63082063e6e1cb26070ec8d61df5b3c9602bb40b49af386adb7f",
-    "response.py": "0bb7c13dce53a8a238b03cf2f01091472c4eedb511e55616c187ef246db7dffe"
+    "cpu_contract.py": "0a90b9780523804f6f486748b145016dc00997190b8b3d33f52292de97a77767",
+    "response.py": "bedc7669dfe69a06bff76f82a8683a5b0d52448b25e00b5b9a6f4b229f0d4621"
   }
 }

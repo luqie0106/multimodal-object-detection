@@ -89,16 +89,17 @@ def main():
     manifest = dict(split="Train1400", stems=stems, checkpoint_sha256="a"*64, family="RF",
                     coordinate_contract="original_image_normalized_xyxy", annotation_sha256="b"*64,
                     class_order=list(range(12)), fields=["boxes", "labels", "scores"], preprocessing="RGB1024")
-    check_manifest(manifest, stems, "c"*64, {"DEIMv2"})
+    check_manifest(manifest, stems, "c"*64, {"DEIMv2"}, list(range(12)), "b"*64)
     failures = 0
     for contaminated in (dict(manifest, split="H600"), dict(manifest, split="Test1000"),
                          dict(manifest, checkpoint_sha256="c"*64), dict(manifest, family="DEIMv2"),
-                         dict(manifest, stems=stems[:-1])):
+                         dict(manifest, stems=stems[:-1]), dict(manifest, class_order=list(reversed(range(12)))),
+                         dict(manifest, annotation_sha256="d"*64)):
         try:
-            check_manifest(contaminated, stems, "c"*64, {"DEIMv2"})
+            check_manifest(contaminated, stems, "c"*64, {"DEIMv2"}, list(range(12)), "b"*64)
         except ValueError:
             failures += 1
-    assert failures == 5
+    assert failures == 7
     class NativeStub(torch.nn.Module):
         def matcher(self, out, targets, epoch):
             return {"indices": [indices]}

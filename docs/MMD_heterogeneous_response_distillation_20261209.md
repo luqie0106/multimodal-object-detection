@@ -24,7 +24,7 @@ IR 融合、P2、顶部 LoRA、Score-only、Corners、RPSB 和相同 YOLO26s 训
 
 | 候选 | 已有优势 | 主要代价或证据缺口 | 选择 |
 |---|---|---|---|
-| DEIMv2-X RGB-only Final60 | 成熟RGB端点；FDR/原生GT损失可完整保留；现有TX训练、导出与恢复链；DINO trunk已冻结，显存余量较大 | 与C3/RPSB/DEIM教师高度相关；新KD不能仅加强重复投票；需核查其单模与固定强池边际 | 首选，母体身份已现场核验 |
+| DEIMv2-X RGB-only Final60 | H600原生NMS70 mAP55.97215/AP90 26.87378/AP95 10.61045；FDR/原生GT损失可完整保留；现有TX训练、导出与恢复链；DINO trunk已冻结，显存余量较大 | 与C3/RPSB/DEIM教师高度相关；新KD不能仅加强重复投票；强池中后续增量较小 | 首选，母体及既有评分身份已现场核验 |
 | LT-DETR R45 | 固定强池新增更明确，适合作异构教师 | 新学生训练成本高；原始训练约30s/update（历史硬件/批量条件），不能拿来等同Final60每步成本；分类/定位接口不同 | 本轮先作为教师，学生候补 |
 | C4 DEIM-D-FINE-X | H600原生Top100 mAP52.9237/AP90 24.7636/AP95 9.2848；HGNet与DINO具有一定互补；FDR兼容思路成熟 | 与DEIM族共享定位机制及共同误差；现有正式权重和恢复链在不同环境，迁移成本额外 | 优先教师，暂不同时开发第二学生 |
 | RF-DETR | DINO系但检测训练机制、query与框参数化不同，能提供分类响应互补候选 | 不能将其框分布直接映射为DEIM bins；必须核查完整权重/推理环境与缓存 | 优先教师，学生成本尚未建立同口径比较 |
@@ -106,7 +106,7 @@ GT是精确坐标监督，教师框不会比GT更真；理论上它不会凭空�
 
 核心原型：[response.py](../research/heterogeneous_kd/response.py)，包含元数据拒绝、GT桥接、家族共识、类别条件KL、几何与质量下界、native criterion包装接口；[cpu_contract.py](../research/heterogeneous_kd/cpu_contract.py)验证合成合同。它不是完整训练器，也未宣称真实DEIM输出、训练增强、断点恢复和全链路评分已经准入。
 
-已在TX CPU验证数值/身份拒绝等合同，CUDA未初始化；早期fusion环境缺SciPy的失败完整保留，改用已有 `.r45-envs/ltdetr` 后通过，未安装依赖。[CPU回执](evidence/heterogeneous_kd_20261209/cpu_contract.json)。最新源码及最终回执的SHA必须一致后才签收；合成接口测试不能替代真实native零KD等价、参数梯度和恢复准入。
+最终 `cpu-05` 在TX CPU通过，耗时1.49秒、peak RSS约517MiB，CUDA未初始化；systemd设MemoryMax1GiB/SwapMax0，结束时MemAvailable12663MiB、PSI avg10=0。回执中的两个源码SHA与本分支最终源码一致；包含质量下界、query去重要求、类别顺序/标注拒绝及stub原生接口零KD等价测试。早期fusion环境缺SciPy的失败完整保留，改用已有 `.r45-envs/ltdetr`，未安装依赖。[最终CPU回执](evidence/heterogeneous_kd_20261209/cpu_contract.json)、[阶段日志与资源记录](evidence/heterogeneous_kd_20261209/cpu05/)。合成接口测试不能替代真实native零KD等价、参数梯度和恢复准入。
 
 | 预算项 | 当前证据与估算 |
 |---|---|
