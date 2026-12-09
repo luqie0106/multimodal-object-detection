@@ -1,0 +1,15 @@
+{
+  "schema": "mmd-kd-adamw-state-alias-check-v1",
+  "host": "luqie-TX-linux",
+  "torch": "2.7.1+cu128",
+  "device": "CPU only",
+  "procedure": "one scalar parameter: save optimizer.state_dict after first AdamW step, load into a fresh CPU AdamW optimizer, execute one more step, compare loaded step object identity and saved step value",
+  "result": {
+    "step_tensor_alias": true,
+    "saved_step_before": 1.0,
+    "saved_step_after": 2.0,
+    "saved_optimizer_object_mutated": true
+  },
+  "implication": "A reloaded optimizer can mutate the in-memory checkpoint dictionary via its CPU step tensor. The diagnostic therefore performs a fresh torch.load from the immutable on-disk step-1 checkpoint before each replay and hashes the loaded optimizer state before/after each replay.",
+  "scope": "no dataset/image/model/GPU access; no experiment hyperparameter change"
+}

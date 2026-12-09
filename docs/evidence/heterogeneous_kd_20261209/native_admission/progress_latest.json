@@ -1,6 +1,6 @@
 {
   "schema": "mmd-heterogeneous-kd-native-admission-progress-v1",
-  "observed_at_utc": "2026-12-09T11:17:37+00:00",
+  "observed_at_utc": "2026-12-09T11:37:21+00:00",
   "host": "luqie-TX-linux",
   "latest_attempt": "07",
   "current_state": "finished_exit0_admission_failed_on_exact_resume_comparison",
@@ -20,5 +20,37 @@
     "provenance": "attempt-07-provenance.json",
     "launcher_stdout": "attempt-07-launcher-stdout.log",
     "launcher_stderr": "attempt-07-launcher-stderr.log"
+  },
+  "resume_diagnostic": {
+    "stage": "source_ready_local_before_TX_stage",
+    "scope": "only native-admission-07 saved KD step1 checkpoint, same two Train1400 views, same step2, two independent restore/replay passes; no ordinary arm, teacher inference, native parity rerun, extra image, or efficacy test",
+    "GPU_cap_seconds": 20,
+    "shared_gpu_lock_last_observed": "free; RTX 5050 12 MiB used; no compute process, before concurrent EC task acquisition",
+    "step1_checkpoint": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-07/attempt-07/kd-resume-step1.pth",
+    "unit": "mmd-kd-resume-diagnostic-20261209-01.service",
+    "script_sha256": {
+      "resume_diagnostic.py": "7f13de4a1afeb43f1e89f7cbda644c114da94bda8cf238db89e6dde3a05a45cc",
+      "run_resume_diagnostic.sh": "b800eaa0bed2ff0f2c89892534647bcd8092cf078ee56bdfcdf9dda0fc3e14bb",
+      "native_admission.py": "313cd1844508a5bf780777647b286b4e910549ed23c49423031f225dbbefcce3",
+      "response.py": "bedc7669dfe69a06bff76f82a8683a5b0d52448b25e00b5b9a6f4b229f0d4621"
+    },
+    "checkpoints": {
+      "step1_load_tests": [
+        "model state exact",
+        "EMA state exact and update count exact",
+        "AdamW state exact",
+        "Python/NumPy/Torch CPU/Torch CUDA RNG exact"
+      ],
+      "same_state_replays": [
+        "model output tensor absolute/RMS/relative error",
+        "loss components",
+        "post-clip gradients",
+        "model/EMA/AdamW post-step state absolute/RMS/relative error",
+        "loaded checkpoint optimizer object before/after alias mutation",
+        "disk checkpoint SHA before/after"
+      ]
+    },
+    "cpu_alias_check": "cpu_adamw_state_alias_check.json",
+    "handoff_command": "ssh tx \"cat /home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-08/attempt-08/diagnostic_receipt.json; cat /home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-08/exit_code.txt\""
   }
 }
