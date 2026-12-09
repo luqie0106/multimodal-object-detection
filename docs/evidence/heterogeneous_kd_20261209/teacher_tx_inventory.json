@@ -217,6 +217,18 @@
     "systemd_swap": "0B",
     "application_peak_rss_kib": 1304260
   },
+  "pool_denominator_audit": {
+    "report_path": "docs/evidence/heterogeneous_kd_20261209/h600_opportunity/pool_denominator_audit.json",
+    "report_sha256": "36a2b6f21d100f40d2ad7e8b3e58dd8748592f211c9d2f5bfbb83082b6b37aae",
+    "stage_quality_sha256": "0f4675e4d9d3b0df9b0bfda5492996458d098940e85859c9a306c05c3205dd22",
+    "exit_code": 0,
+    "images": 600,
+    "ground_truth_boxes": 4028,
+    "unconditional_raw_pool_missing": {"0.5": 13, "0.75": 261, "0.9": 1771, "0.95": 2904},
+    "raw_missing_intersect_top100_added_miss": {"0.5": 13, "0.75": 254, "0.9": 1749, "0.95": 2887},
+    "raw_missing_but_top100_added_covers": {"0.5": 0, "0.75": 7, "0.9": 22, "0.95": 17},
+    "ap_recomputed": false
+  },
   "storage_estimate_fp32_per_1400_images": {
     "300x12_class_logits_bytes": 20160000,
     "300x4_boxes_bytes": 6720000,

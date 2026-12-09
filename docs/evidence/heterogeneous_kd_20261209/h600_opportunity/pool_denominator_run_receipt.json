@@ -1,0 +1,31 @@
+{
+  "schema": "mmd-r45-pool-missing-denominator-run-v1",
+  "host": "luqie-TX-linux",
+  "unit": "mmd-heterogeneous-kd-pool-denominator-20261209.service",
+  "invocation_id": "5a514013618844229a808b2245ea8a37",
+  "exit_code": 0,
+  "systemd": {
+    "runtime_seconds": 0.05,
+    "cpu_seconds": 0.039,
+    "MemoryMax": "1G",
+    "MemoryPeak": "7.4M",
+    "MemorySwapMax": "0",
+    "SwapPeak": "0B",
+    "RuntimeMaxSec": "30s",
+    "CPUQuota": "100%"
+  },
+  "script": {
+    "path": "research/heterogeneous_kd/audit_pool_denominators.py",
+    "sha256": "4598ca172fc4907b68ca7f04f9e8d200c7ec02d307bc7d01ed6e18145ae5ef8f"
+  },
+  "output": {
+    "path": "docs/evidence/heterogeneous_kd_20261209/h600_opportunity/pool_denominator_audit.json",
+    "sha256": "36a2b6f21d100f40d2ad7e8b3e58dd8748592f211c9d2f5bfbb83082b6b37aae"
+  },
+  "source": {
+    "path": "runs/ops/r45-strong-pool-20261207/attempt-01/results/V36/R45Best/stage_gt_quality.jsonl.gz",
+    "sha256": "0f4675e4d9d3b0df9b0bfda5492996458d098940e85859c9a306c05c3205dd22",
+    "scope": "existing H600 stage-quality metadata only; no candidate array, annotation, AP, inference, training or Test1000 reads"
+  },
+  "interpretation": "Raw-pool missing is unconditional. Historical triage counts its intersection with top100_added misses; the difference is raw-IoU-low GTs whose added Top100 output already reaches the threshold."
+}

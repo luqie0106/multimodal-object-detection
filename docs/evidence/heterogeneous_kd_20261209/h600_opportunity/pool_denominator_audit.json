@@ -1,0 +1,42 @@
+{
+  "counts": {
+    "0.5": {
+      "raw_missing_and_top100_added_miss": 13,
+      "raw_missing_but_top100_added_covers": 0,
+      "raw_pool_missing": 13
+    },
+    "0.75": {
+      "raw_missing_and_top100_added_miss": 254,
+      "raw_missing_but_top100_added_covers": 7,
+      "raw_pool_missing": 261
+    },
+    "0.9": {
+      "raw_missing_and_top100_added_miss": 1749,
+      "raw_missing_but_top100_added_covers": 22,
+      "raw_pool_missing": 1771
+    },
+    "0.95": {
+      "raw_missing_and_top100_added_miss": 2887,
+      "raw_missing_but_top100_added_covers": 17,
+      "raw_pool_missing": 2904
+    }
+  },
+  "final_stage_definition": "quality.top100_added, GT-wise same-class IoU after the saved added-pool top100 stage",
+  "formula": {
+    "historic_final_miss_intersection": "raw_pool < threshold AND top100_added < threshold",
+    "raw_missing_but_final_covered": "raw_pool < threshold AND top100_added >= threshold",
+    "unconditional_raw_missing": "raw_pool < threshold"
+  },
+  "gt": 4028,
+  "historic_triage_counts_match": true,
+  "images": 600,
+  "raw_pool_definition": "max(old_input_union, r45_raw), GT-wise same-class IoU",
+  "schema": "mmd-r45-pool-missing-denominator-audit-v1",
+  "scope": "Existing H600 stage-quality metadata only; no predictions, GT annotation, AP, inference, training, or Test1000 reads.",
+  "seconds": 0.012444182997569442,
+  "source": {
+    "bytes": 227125,
+    "path": "/home/luqie/projects/mmd/runs/ops/r45-strong-pool-20261207/attempt-01/results/V36/R45Best/stage_gt_quality.jsonl.gz",
+    "sha256": "0f4675e4d9d3b0df9b0bfda5492996458d098940e85859c9a306c05c3205dd22"
+  }
+}

@@ -8,7 +8,7 @@
 
 这不是可以立即长训的结论。TX 已有强池候选主要是 H600 评估资产；有界检索没有确认完整 Train1400 类别响应缓存，不能把“模型训练于1400图”当作“缓存预测了1400图”。目前先完成教师缓存准入，再决定是否值得占用今晚 GPU；只拿 WBF 硬框续训不能代替本方案。
 
-精确固定提案见 [protocol.json](https://github.com/luqie0106/multimodal-object-detection/blob/69f0635/research/heterogeneous_kd/protocol.json)，真实教师资产状态见 [教师审计附录](MMD_teacher_asset_audit_20261209.md)。其中 `status` 明确为研究提案，不能作为自动启动长训的授权。
+精确固定提案见 [protocol.json](https://github.com/luqie0106/multimodal-object-detection/blob/5301130/research/heterogeneous_kd/protocol.json)，真实教师资产状态见 [教师审计附录](MMD_teacher_asset_audit_20261209.md)。其中 `status` 明确为研究提案，不能作为自动启动长训的授权。
 
 ## 已消费的证据及停止边界
 
@@ -101,7 +101,9 @@ GT是精确坐标监督，教师框不会比GT更真；理论上它不会凭空�
 
 ### 增强合同
 
-第一轮两臂统一square1024与同一随机水平翻转；GT和教师框共同使用同一变换。关闭Mosaic、mixup、copyblend、随机裁片和photometric jitter；离线原图响应对这些图像混合不是严格等变，不能只变框后称响应完全同步。原生模型对照使用同样简化增强，故只回答该续训分布下KD的因果差异，不与原60轮配方直接宣称同预算提升。
+第一轮两臂统一确定性square1024原图视图，关闭水平翻转、Mosaic、mixup、copyblend、随机裁片和photometric jitter，让缓存响应与学生实际输入视图一致。即使类别标签在翻转下不变，检测器类别概率也未必严格翻转不变，不能只变框后声称响应完全同步。原生模型对照使用同样简化增强，故只回答该续训分布下KD的因果差异，不与原60轮配方直接宣称同预算提升。
+
+水平翻转坐标往返合同已在CPU通过；若正式方案需要翻转，应先对原图/翻转两视图分别离线导出真实教师响应，按view ID缓存并共同变换GT和框，推理及存储预算相应乘2，再冻结两臂同一视图序列。不能默认沿用原图类别向量作为精确的翻转响应。正式配置须在批准前确定视图数量，不在配对训练中途更改。
 
 若后续需要裁片，必须保留源图/实例身份、遮挡及裁剪后的可见率，重新定义何时仍信任原图教师响应；不在首轮顺手加入。
 
@@ -125,7 +127,7 @@ GT是精确坐标监督，教师框不会比GT更真；理论上它不会凭空�
 
 ## 工程状态、预算与准入
 
-核心原型：[response.py](https://github.com/luqie0106/multimodal-object-detection/blob/69f0635/research/heterogeneous_kd/response.py)，包含元数据拒绝、GT桥接、家族共识、类别条件KL、几何与质量下界、native criterion包装接口；[cpu_contract.py](https://github.com/luqie0106/multimodal-object-detection/blob/69f0635/research/heterogeneous_kd/cpu_contract.py)验证合成合同。它不是完整训练器，也未宣称真实DEIM输出、训练增强、断点恢复和全链路评分已经准入。
+核心原型：[response.py](https://github.com/luqie0106/multimodal-object-detection/blob/5301130/research/heterogeneous_kd/response.py)，包含元数据拒绝、GT桥接、家族共识、类别条件KL、几何与质量下界、native criterion包装接口；[cpu_contract.py](https://github.com/luqie0106/multimodal-object-detection/blob/5301130/research/heterogeneous_kd/cpu_contract.py)验证合成合同。它不是完整训练器，也未宣称真实DEIM输出、训练增强、断点恢复和全链路评分已经准入。
 
 最终 `cpu-05` 在TX CPU通过，耗时1.49秒、peak RSS约517MiB，CUDA未初始化；systemd设MemoryMax1GiB/SwapMax0，结束时MemAvailable12663MiB、PSI avg10=0。回执中的两个源码SHA与本分支最终源码一致；包含质量下界、query去重要求、类别顺序/标注拒绝及stub原生接口零KD等价测试。早期fusion环境缺SciPy的失败完整保留，改用已有 `.r45-envs/ltdetr`，未安装依赖。[最终CPU回执](evidence/heterogeneous_kd_20261209/cpu_contract.json)、[阶段日志与资源记录](evidence/heterogeneous_kd_20261209/cpu05/)。合成接口测试不能替代真实native零KD等价、参数梯度和恢复准入。
 
