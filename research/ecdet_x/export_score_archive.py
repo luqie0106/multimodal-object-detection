@@ -53,7 +53,8 @@ def verified_json(path: Path, expected_sha256: str | None = None) -> dict[str, A
 
 
 def check_admission_receipts(train: dict[str, Any], cpu: dict[str, Any],
-                             checkpoint: Path, config: Path) -> dict[str, Any]:
+                             checkpoint: Path, config: Path, source: Path,
+                             source_patch: dict[str, Any]) -> dict[str, Any]:
     if train.get("status") != "passed" or cpu.get("status") != "passed":
         raise ValueError("training admission and CPU strict-load receipts must both pass")
     if train.get("weight_sha256") != EXPECTED_WEIGHT_SHA256:
@@ -79,6 +80,16 @@ def check_admission_receipts(train: dict[str, Any], cpu: dict[str, Any],
         raise ValueError("CPU load receipt does not prove a real strict pretrained load")
     if not checkpoint.is_file() or sha256(checkpoint) != train.get("final_checkpoint", {}).get("sha256"):
         raise ValueError("admission checkpoint SHA differs from the training receipt")
+    training_patch = train.get("raw_loss_guard", {})
+    criterion_path = source / "engine/edgecrafter/criterion.py"
+    if (source_patch.get("status") != "passed"
+            or source_patch.get("patch_id") != "ecdet-fp32-criterion-and-raw-loss-fail-closed-v2"
+            or Path(source_patch.get("patched_source_root", "")).resolve() != source.resolve()
+            or not criterion_path.is_file()
+            or sha256(criterion_path) != source_patch.get("patched_criterion_sha256")
+            or training_patch.get("patch_id") != source_patch.get("patch_id")
+            or training_patch.get("criterion_sha256") != source_patch.get("patched_criterion_sha256")):
+        raise ValueError("training/export source patch binding does not match the FP32 criterion source")
     contract = train.get("data_contract", {})
     if (contract.get("validation", {}).get("sha256") != VAL_ANNOTATION_SHA256
             or contract.get("h600_manifest_sha256") != VAL_MANIFEST_SHA256
@@ -94,6 +105,8 @@ def check_admission_receipts(train: dict[str, Any], cpu: dict[str, Any],
         "h600_annotation_sha256": VAL_ANNOTATION_SHA256,
         "h600_manifest_sha256": VAL_MANIFEST_SHA256,
         "train_h600_overlap": 0,
+        "criterion_patch_id": source_patch["patch_id"],
+        "criterion_sha256": source_patch["patched_criterion_sha256"],
         "test1000_read": False,
     }
 
@@ -424,6 +437,7 @@ def create_archive(output: Path, checkpoint: Path, include: list[Path]) -> dict[
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source-root", type=Path, required=True)
+    parser.add_argument("--source-patch-receipt", type=Path, required=True)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--training-receipt", type=Path, required=True)
@@ -448,7 +462,9 @@ def main() -> int:
             raise FileNotFoundError(f"invalid pinned source root: {source}")
         train = verified_json(args.training_receipt)
         cpu = verified_json(args.cpu_load_receipt)
-        bindings = check_admission_receipts(train, cpu, checkpoint, config)
+        source_patch = verified_json(args.source_patch_receipt)
+        bindings = check_admission_receipts(train, cpu, checkpoint, config,
+                                            source, source_patch)
         prediction_payload, gpu_elapsed, budget_after = export_predictions(
             args, output, source, config, checkpoint, train, bindings, args.subset_images)
         subset_ann = json.loads((output / "h600_subset_annotations.json").read_text(encoding="utf-8"))
@@ -456,8 +472,10 @@ def main() -> int:
         write_json(output / "subset_score.json", score)
         training_copy = output / "admission_receipt.json"
         cpu_copy = output / "cpu_load_receipt.json"
+        source_patch_copy = output / "source_patch_receipt.json"
         training_copy.write_bytes(args.training_receipt.read_bytes())
         cpu_copy.write_bytes(args.cpu_load_receipt.read_bytes())
+        source_patch_copy.write_bytes(args.source_patch_receipt.read_bytes())
         prediction_path = output / "h600_subset_predictions.json"
         export_receipt_path = output / "export_receipt.json"
         handoff = {
@@ -470,7 +488,8 @@ def main() -> int:
         }
         write_json(output / "next_stage_handoff.json", handoff)
         archive = create_archive(output, checkpoint, [
-            checkpoint, training_copy, cpu_copy, prediction_path, output / "subset_score.json",
+            checkpoint, training_copy, cpu_copy, source_patch_copy, prediction_path,
+            output / "subset_score.json",
             export_receipt_path, output / "next_stage_handoff.json",
         ])
         report.update({"status": "passed", "stage": "ecdet_x_export_score_archive_handoff",
