@@ -8,7 +8,10 @@ every compatible non-head tensor. It does not write or convert a checkpoint.
 from __future__ import annotations
 
 import hashlib
+import math
+from contextlib import contextmanager
 from collections.abc import Mapping
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -120,6 +123,8 @@ def load_pretrained_backbone_and_detector(model, checkpoint_path: Path) -> dict[
                 f"unexpected class-head shapes for {name}: "
                 f"source={source_shape}, target={target_shape}"
             )
+        if target[name].is_floating_point() and not torch.isfinite(target[name]).all():
+            raise ValueError(f"fresh MMD class tensor is non-finite: {name}")
 
     for name, expected_shape in EXPECTED_1024_BUFFERS.items():
         if name not in source or name not in target:
@@ -134,12 +139,19 @@ def load_pretrained_backbone_and_detector(model, checkpoint_path: Path) -> dict[
     valid_mask = target["decoder.valid_mask"].detach().to(dtype=torch.bool).squeeze(-1)
     if tuple(valid_mask.shape) != tuple(anchor.shape[:2]):
         raise ValueError("decoder valid mask does not align with target anchors")
+    decoder = getattr(model, "decoder", None)
+    if decoder is None or not hasattr(decoder, "_generate_anchors"):
+        raise ValueError("decoder has no architecture-native anchor generation method")
+    generated_anchors, generated_mask = decoder._generate_anchors()
+    if (not torch.equal(anchor.cpu(), generated_anchors.detach().cpu())
+            or not torch.equal(target["decoder.valid_mask"].detach().cpu(), generated_mask.detach().cpu())):
+        raise ValueError("1024 decoder buffers differ from architecture-generated values")
     valid_anchor_values = anchor[valid_mask]
     masked_anchor_values = anchor[~valid_mask]
     if valid_anchor_values.numel() == 0 or not torch.isfinite(valid_anchor_values).all():
         raise ValueError("valid 1024 decoder anchors must all be finite")
-    if masked_anchor_values.numel() and torch.isnan(masked_anchor_values).any():
-        raise ValueError("masked 1024 anchors may contain infinity but not NaN")
+    if masked_anchor_values.numel() and not torch.isposinf(masked_anchor_values).all():
+        raise ValueError("official masked 1024 anchors must be positive infinity")
 
     skip_names = set(class_names) | SIZE_BOUND_BUFFER_NAMES
     merged = {name: value.detach().clone() for name, value in initial_target.items()}
@@ -169,6 +181,8 @@ def load_pretrained_backbone_and_detector(model, checkpoint_path: Path) -> dict[
     nonhead_parameter_names = parameter_names - class_parameter_names
     if not class_parameter_names or not nonhead_parameter_names:
         raise ValueError("model parameter partition into fresh heads and pretrained body is empty")
+    if class_parameter_names != set(class_names):
+        raise ValueError("all 11 class-head tensors must be trainable model parameters")
     if not nonhead_parameter_names <= set(loaded_names):
         missing_parameters = sorted(nonhead_parameter_names - set(loaded_names))
         raise ValueError(f"non-head model parameters were not sourced: {missing_parameters[:20]}")
@@ -214,13 +228,23 @@ def load_pretrained_backbone_and_detector(model, checkpoint_path: Path) -> dict[
             "pretrained_nonhead_parameter_tensors": len(nonhead_parameter_names),
             "pretrained_nonhead_parameter_numel": pretrained_numel,
             "pretrained_nonhead_parameter_bytes": pretrained_bytes,
-            "pretrained_nonhead_parameter_coverage": pretrained_numel / target_numel,
+            "compatible_nonhead_parameter_coverage": 1.0,
+            "pretrained_nonhead_fraction_of_total_parameters": pretrained_numel / target_numel,
             "fresh_class_head_parameter_tensors": len(class_parameter_names),
             "fresh_class_head_parameter_numel": fresh_head_numel,
             "fresh_class_head_parameter_bytes": fresh_head_bytes,
+            "fresh_class_head_fraction_of_total_parameters": fresh_head_numel / target_numel,
             "resolution_buffer_entries_rebuilt": len(SIZE_BOUND_BUFFER_NAMES),
         },
+        "target_anchor_validation": {
+            "valid_points": int(valid_mask.sum().item()),
+            "masked_points": int((~valid_mask).sum().item()),
+            "valid_coordinates_finite": True,
+            "masked_coordinates_positive_infinity": True,
+            "matches_architecture_generator": True,
+        },
         "fresh_class_head_tensors": class_names,
+        "fresh_class_head_shapes": {name: list(target[name].shape) for name in class_names},
         "fresh_resolution_buffers": {
             name: {"source_shape": list(source[name].shape),
                   "target_shape": list(target[name].shape)}
@@ -260,6 +284,122 @@ def require_fresh_optimizer(optimizer) -> None:
         raise RuntimeError("pretrained fine-tuning requires a fresh optimizer state")
 
 
+def audit_optimizer_groups(model, optimizer) -> dict[str, Any]:
+    """Prove every trainable parameter belongs to one intended AdamW group."""
+    import torch
+
+    by_id = {id(param): name for name, param in model.named_parameters() if param.requires_grad}
+    counts: Counter[str] = Counter()
+    grouped: dict[int, list[str]] = defaultdict(list)
+    foreign: list[int] = []
+    group_for_name: dict[str, int] = {}
+    for group_index, group in enumerate(optimizer.param_groups):
+        for param in group["params"]:
+            name = by_id.get(id(param))
+            if name is None:
+                foreign.append(id(param))
+                continue
+            counts[name] += 1
+            grouped[group_index].append(name)
+            group_for_name[name] = group_index
+    unassigned = sorted(set(by_id) - set(counts))
+    duplicated = sorted(name for name, count in counts.items() if count != 1)
+    if foreign or unassigned or duplicated:
+        raise ValueError(
+            "optimizer parameter assignment is not exact: "
+            f"foreign={len(foreign)}, unassigned={unassigned[:20]}, duplicated={duplicated[:20]}"
+        )
+
+    groups = []
+    bad_hyperparameters = []
+    params = dict(model.named_parameters())
+    for group_index, group in enumerate(optimizer.param_groups):
+        names = sorted(grouped[group_index])
+        numel = sum(params[name].numel() for name in names)
+        byte_count = sum(params[name].numel() * params[name].element_size() for name in names)
+        digest = hashlib.sha256("\n".join(names).encode("utf-8")).hexdigest()
+        expected = []
+        for name in names:
+            backbone = "backbone" in name
+            no_decay = any(token in name.lower() for token in ("norm", "bn", "bias"))
+            expected_lr = 2.5e-6 if backbone else 5e-4
+            expected_wd = 0.0 if no_decay else 1.25e-4
+            if not (math.isclose(group["lr"], expected_lr, rel_tol=0.0, abs_tol=1e-12)
+                    and math.isclose(group["weight_decay"], expected_wd, rel_tol=0.0, abs_tol=1e-12)):
+                expected.append({"name": name, "expected_lr": expected_lr,
+                                 "expected_weight_decay": expected_wd})
+        if expected:
+            bad_hyperparameters.extend(expected)
+        groups.append({
+            "group_index": group_index,
+            "lr": float(group["lr"]),
+            "weight_decay": float(group["weight_decay"]),
+            "parameter_tensors": len(names),
+            "parameter_numel": numel,
+            "parameter_bytes": byte_count,
+            "parameter_names_sha256": digest,
+            "parameter_names": names,
+        })
+    if bad_hyperparameters:
+        raise ValueError(f"optimizer LR/decay assignment mismatch: {bad_hyperparameters[:20]}")
+    trainable_numel = sum(params[name].numel() for name in by_id)
+    return {
+        "trainable_parameter_tensors": len(by_id),
+        "assigned_parameter_tensors": sum(counts.values()),
+        "assignment_exactly_once": True,
+        "unassigned_parameter_tensors": 0,
+        "duplicated_parameter_tensors": 0,
+        "foreign_parameter_tensors": 0,
+        "trainable_parameter_numel": trainable_numel,
+        "groups": groups,
+    }
+
+
+@contextmanager
+def ema_updates_only_after_optimizer_step(ema, optimizer):
+    """Guard the pinned ECSolver loop's EMA call when GradScaler skips a step.
+
+    EdgeCrafter calls ema.update(model) after scaler.step() without checking
+    whether GradScaler actually invoked optimizer.step(). This temporary
+    instance-level wrapper preserves the upstream loop and gates only that EMA
+    call on the optimizer's public post-step hook.
+    """
+    if ema is None or not callable(getattr(ema, "update", None)):
+        raise TypeError("expected an EMA object with update(model)")
+    if not hasattr(optimizer, "register_step_post_hook"):
+        raise RuntimeError("optimizer lacks post-step hooks required to gate EMA updates")
+
+    calls = {"optimizer_steps": 0, "ema_updates": 0, "ema_calls_without_step": 0}
+    original_update = ema.update
+    had_instance_override = "update" in getattr(ema, "__dict__", {})
+    old_instance_override = ema.__dict__.get("update") if had_instance_override else None
+    last_ema_step = 0
+
+    def count_optimizer_step(_optimizer, _args, _kwargs):
+        calls["optimizer_steps"] += 1
+
+    def gated_update(model):
+        nonlocal last_ema_step
+        if calls["optimizer_steps"] <= last_ema_step:
+            calls["ema_calls_without_step"] += 1
+            return None
+        result = original_update(model)
+        last_ema_step = calls["optimizer_steps"]
+        calls["ema_updates"] += 1
+        return result
+
+    hook = optimizer.register_step_post_hook(count_optimizer_step)
+    ema.update = gated_update
+    try:
+        yield calls
+    finally:
+        hook.remove()
+        if had_instance_override:
+            ema.update = old_instance_override
+        else:
+            delattr(ema, "update")
+
+
 def initialize_fresh_solver(solver, checkpoint_path: Path) -> dict[str, Any]:
     """Initialize a newly constructed EdgeCrafter solver before training.
 
@@ -269,6 +409,7 @@ def initialize_fresh_solver(solver, checkpoint_path: Path) -> dict[str, Any]:
     model_receipt = load_pretrained_backbone_and_detector(solver.model, checkpoint_path)
     ema_fingerprint = synchronize_fresh_ema(solver.model, solver.ema)
     require_fresh_optimizer(solver.optimizer)
+    model_receipt["optimizer_group_audit"] = audit_optimizer_groups(solver.model, solver.optimizer)
     model_receipt["ema_initial_state_sha256"] = ema_fingerprint
     model_receipt["ema_initial_updates"] = int(solver.ema.updates)
     model_receipt["optimizer_state_entries_at_start"] = len(solver.optimizer.state)

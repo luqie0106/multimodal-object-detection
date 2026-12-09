@@ -7,7 +7,7 @@
 
 ECDet-X 仍值得作为最后一个新架构亲本尝试，但现有 R46 的 50 轮结果不是预训练 ECDet-X 的能力上限：那次训练从随机初始化开始，H600 mAP50–95 为 24.91%。R46 对官方权重只做过 CPU 结构审计，没有把它加载进正式训练器。
 
-本轮已在天选确认出可运行 Blackwell 的既有 Python 环境并从固定官方 pin 取回源码压缩包。官方预训练权重在天选本机未找到；有限下载期间 SSH 断开，最后一次检查只看到 0 字节 `.part`、没有完整权重或退出码。因此此报告不把迁移和 GPU 准入记作通过。下一步先核对下载进程、stderr、partial 文件及哈希，再只在当前目标资产不存在且进程退出后续传。GPU 训练与推理检查尚未启动。
+本轮已在天选确认可运行 Blackwell 的既有 Python 环境，并从固定官方 pin 取回、解压 EdgeCrafter 源码。官方权重已由现有 WAP VPS 下载，WAP 与 Mac 副本均核对为 200,357,826 bytes、SHA256 `be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c`。同一条 Mac→TX rsync 仍在传输：最近只读快照见 TX 隐藏 partial 129,499,136 bytes、远端 rsync 服务端仍运行，未见完成码；不启动第二份传输。直到 TX 最终文件字节数和 SHA 核验通过，不能把权重转运记作完成。真实模型 CPU strict-load 与 GPU 准入尚未启动。
 
 ## 权重谱系与使用边界
 
@@ -71,10 +71,12 @@ ECDet-X 仍值得作为最后一个新架构亲本尝试，但现有 R46 的 50 
 - [x] TX 实时硬件/内存/显存/磁盘只读快照，确认现有 `ltdetr` Python/Torch 栈含 sm_120，`pip check` 通过。
 - [x] 按官方固定 commit 直取 1,018,958-byte EdgeCrafter source archive，并记录文件 SHA。
 - [x] 复用 R38/RPSB 固定配置定位并核验 Train1400/H600 JSON、manifest 哈希与互斥。
-- [ ] TX 200,357,826-byte official ECDet-X O365→COCO 权重下载、SHA 和 `weights_only=True` 检查。断线时观察到的 `.part` 为0 bytes，completion/exit 回执未取得。
+- [x] 官方权重由 WAP 下载；WAP 与 Mac 完整副本字节数和 SHA256 匹配冻结身份。
+- [ ] 当前 rsync-02（session 94111）转运至 TX。最近远端隐藏 partial 129,499,136 bytes，rsync 服务端进程仍运行，completion/exit 回执尚未产生。
+- [ ] TX 最终权重字节数/SHA、`weights_only=True` 检查。
 - [ ] 用真实模型/权重运行新的 12 类全新 head strict CPU load、EMA 同步及指纹。
 - [ ] 5050 实际 CUDA kernel、FP16 训练、保存/恢复、H600子集 export/score/archive/handoff 总用时准入。
 - [ ] 准入后提交 20–30 epoch 方案及 5050 实测预算供今晚决策；本轮没有启动正式长训。
 
-目前任何尚未通过项都是迁移/准入未完成，不构成 ECDet-X 的科研阴性结论。
+截至 2026-12-09 10:08 UTC 的进度回执见 [progress_latest.json](evidence/ecdet_x_20261209/progress_latest.json)。尚未通过项仍属于迁移/准入未完成，不构成 ECDet-X 的科研阴性结论。
 

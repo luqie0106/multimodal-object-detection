@@ -1,0 +1,435 @@
+#!/usr/bin/env python3
+"""Bounded ECDet-X pretrained initialization, update, and resume admission.
+
+The model, criterion, optimizer, EMA, scheduler and checkpoint machinery are
+constructed by EdgeCrafter's YAMLConfig/ECSolver.  The short loop below mirrors
+the pinned ec_engine.train_one_epoch update ordering so it can emit per-update
+evidence instead of only epoch averages.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import os
+import random
+import sys
+import time
+import traceback
+import json as json_module
+from pathlib import Path
+from typing import Any
+
+
+UPSTREAM_COMMIT = "d8752b75c9beaecfcdd0e5cd207bae3b6946ae23"
+PROJECT_ROOT = Path("/home/luqie/projects/mmd")
+TRAIN_IMAGES = PROJECT_ROOT / "datasets/Train2000/visible"
+TRAIN_ANN = PROJECT_ROOT / "runs/data/mmd-r11-coco/train.json"
+VAL_ANN = PROJECT_ROOT / "runs/data/mmd-r11-coco/val.json"
+TRAIN_MANIFEST = PROJECT_ROOT / ".e02-split/multimodal_train_70.txt"
+VAL_MANIFEST = PROJECT_ROOT / ".e02-split/multimodal_val_30.txt"
+TRAIN_MANIFEST_SHA256 = "096e357be43225c1edbc58f7c416571bcbf6f1308baa623392261af446b602e9"
+VAL_MANIFEST_SHA256 = "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa"
+TRAIN_ANNOTATION_SHA256 = "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694"
+VAL_ANNOTATION_SHA256 = "0c57974a0a4e56f102a8da8deffcb10e99875bccddc73449291139133ade304d"
+OFFICIAL_WEIGHT_SHA256 = "be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c"
+MMD_CLASSES = ("person", "boat", "animal", "seat", "sign", "bicycle", "car",
+               "ball", "light", "garbage can", "uav", "tricycle")
+FORMAL_EPOCHS = 50
+FORMAL_BATCH = 2
+FORMAL_UPDATES_PER_EPOCH = 700
+FORMAL_FLAT_EPOCH = 24
+FORMAL_STOP_AUG_EPOCH = 48
+N_CLASSES = 12
+INPUT_HW = (1024, 1024)
+
+
+def json_value(value: Any) -> Any:
+    if hasattr(value, "detach"):
+        value = value.detach().float().cpu()
+        return json_value(float(value.item())) if value.numel() == 1 else json_value(value.tolist())
+    if isinstance(value, dict):
+        return {str(k): json_value(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [json_value(v) for v in value]
+    if isinstance(value, Path):
+        return str(value)
+    if isinstance(value, (str, int, float, bool)) or value is None:
+        if isinstance(value, float) and not math.isfinite(value):
+            return None
+        return value
+    return str(value)
+
+
+def model_state(model):
+    # ECSolver is single-GPU, but use upstream's de_parallel for parity.
+    from engine.misc import dist_utils
+    return dist_utils.de_parallel(model).state_dict()
+
+
+def gradient_evidence(model):
+    import torch
+    grad_sq = 0.0
+    finite = True
+    nonzero_tensors = 0
+    candidates = []
+    for name, param in model.named_parameters():
+        grad = param.grad
+        if grad is None:
+            continue
+        g = grad.detach().float()
+        this_finite = bool(torch.isfinite(g).all().item())
+        finite = finite and this_finite
+        if this_finite:
+            grad_sq += float(g.square().sum().item())
+            if bool(torch.count_nonzero(g).item()):
+                nonzero_tensors += 1
+                priority = 0 if any(token in name for token in
+                                    ("decoder.dec_score_head", "decoder.enc_score_head")) else 1
+                candidates.append((priority, name, param))
+    grad_norm = math.sqrt(grad_sq) if finite else float("nan")
+    candidates.sort(key=lambda item: item[0])
+    return grad_norm, finite, nonzero_tensors, candidates
+
+
+def compare_nested_state(expected, actual, torch):
+    """Count recursively equal tensor/scalar leaves in restored state."""
+    counts = {"equal": 0, "different": 0}
+    def walk(left, right):
+        if isinstance(left, dict) and isinstance(right, dict):
+            if set(left) != set(right):
+                counts["different"] += len(set(left) ^ set(right))
+            for key in set(left) & set(right):
+                walk(left[key], right[key])
+        elif torch.is_tensor(left) and torch.is_tensor(right):
+            same = left.shape == right.shape and torch.equal(left.detach().cpu(), right.detach().cpu())
+            counts["equal" if same else "different"] += 1
+        elif isinstance(left, (list, tuple)) and isinstance(right, type(left)) and len(left) == len(right):
+            for a, b in zip(left, right):
+                walk(a, b)
+        else:
+            counts["equal" if left == right else "different"] += 1
+    walk(expected, actual)
+    return {**counts, "exact": counts["different"] == 0}
+
+
+def update_once(solver, batch, epoch: int, step: int) -> dict[str, Any]:
+    import torch
+
+    model, criterion = solver.model, solver.criterion
+    model.train()
+    criterion.train()
+    optimizer, scaler = solver.optimizer, solver.scaler
+    ema = solver.ema
+    device = solver.device
+    samples, targets = batch
+    expected_shape = (solver.cfg.train_batch_size, 3, *INPUT_HW)
+    if tuple(samples.shape) != expected_shape:
+        raise ValueError(f"expected actual RGB1024 input {expected_shape}, got {tuple(samples.shape)}")
+    samples = samples.to(device)
+    targets = [{k: v.to(device) for k, v in t.items()} for t in targets]
+    batch_label_values = []
+    for target in targets:
+        labels = target.get("labels")
+        if labels is None or (labels.numel() and ((labels < 0).any() or (labels >= 12).any())):
+            raise ValueError("observed targets violate contiguous MMD class IDs 0..11")
+        if labels.numel():
+            batch_label_values.extend(int(value) for value in labels.detach().cpu().tolist())
+    metas = dict(epoch=epoch, step=step, global_step=epoch * len(solver.train_dataloader) + step,
+                 epoch_step=len(solver.train_dataloader))
+    step_calls = {"count": 0}
+    def post_step(_optimizer, _args, _kwargs):
+        step_calls["count"] += 1
+    step_hook = optimizer.register_step_post_hook(post_step)
+    ema_before = None
+    if ema is not None:
+        ema_params = dict(ema.module.named_parameters())
+    optimizer.zero_grad(set_to_none=True)
+
+    try:
+        if scaler is not None:
+            with torch.autocast(device_type=device.type, cache_enabled=True):
+                outputs = model(samples, targets=targets)
+            with torch.autocast(device_type=device.type, enabled=False):
+                loss_dict = criterion(outputs, targets, **metas)
+            loss = sum(loss_dict.values())
+            if not torch.isfinite(loss):
+                raise FloatingPointError(f"non-finite loss: {loss.item()}")
+            scale_before = float(scaler.get_scale())
+            loss.backward() if not scaler.is_enabled() else scaler.scale(loss).backward()
+            # Measure true gradients, regardless of whether the scaler later skips.
+            scaler.unscale_(optimizer)
+            grad_norm, grad_finite, grad_nonzero_tensors, grad_candidates = gradient_evidence(model)
+            if not grad_finite:
+                raise FloatingPointError("non-finite gradient detected before optimizer update")
+            if not all(math.isfinite(float(value.detach().float().item()))
+                       for value in loss_dict.values()):
+                raise FloatingPointError("non-finite component loss detected")
+            selected = grad_candidates[0] if grad_candidates else None
+            before = selected[2].detach().float().clone() if selected else None
+            selected_name = selected[1] if selected else None
+            if ema is not None and selected_name in ema_params:
+                ema_before = ema_params[selected_name].detach().float().clone()
+            max_norm = float(getattr(solver.cfg, "clip_max_norm", 0.0) or 0.0)
+            if max_norm > 0:
+                clipped = torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm)
+                grad_norm = float(clipped.item())
+            # GradScaler skips optimizer.step for non-finite gradients.
+            scaler.step(optimizer)
+            scaler.update()
+            scale_after = float(scaler.get_scale())
+            optimizer_stepped = step_calls["count"] > 0
+        else:
+            outputs = model(samples, targets=targets)
+            loss_dict = criterion(outputs, targets, **metas)
+            loss = sum(loss_dict.values())
+            if not torch.isfinite(loss):
+                raise FloatingPointError(f"non-finite loss: {loss.item()}")
+            loss.backward()
+            grad_norm, grad_finite, grad_nonzero_tensors, grad_candidates = gradient_evidence(model)
+            if not grad_finite:
+                raise FloatingPointError("non-finite gradient detected before optimizer update")
+            if not all(math.isfinite(float(value.detach().float().item()))
+                       for value in loss_dict.values()):
+                raise FloatingPointError("non-finite component loss detected")
+            selected = grad_candidates[0] if grad_candidates else None
+            before = selected[2].detach().float().clone() if selected else None
+            selected_name = selected[1] if selected else None
+            if ema is not None and selected_name in ema_params:
+                ema_before = ema_params[selected_name].detach().float().clone()
+            max_norm = float(getattr(solver.cfg, "clip_max_norm", 0.0) or 0.0)
+            if max_norm > 0:
+                grad_norm = float(torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm).item())
+            optimizer.step()
+            scale_before = scale_after = None
+            optimizer_stepped = step_calls["count"] > 0
+    finally:
+        step_hook.remove()
+
+    optimizer.zero_grad(set_to_none=True)
+    if ema is not None and optimizer_stepped:
+        ema.update(model)
+    # Match ECSolver/ec_engine: per-iteration scheduler step follows EMA.
+    if getattr(solver, "self_lr_scheduler", False):
+        solver.optimizer = solver.lr_scheduler.step(metas["global_step"], solver.optimizer)
+    elif solver.lr_warmup_scheduler is not None:
+        solver.lr_warmup_scheduler.step()
+
+    after = dict(model.named_parameters()).get(selected_name) if selected_name else None
+    after = after.detach().float() if after is not None else None
+    ema_after = ema_params.get(selected_name) if ema is not None and selected_name else None
+    ema_after = ema_after.detach().float() if ema_after is not None else None
+    param_delta = float((after - before).abs().max().item()) if before is not None and after is not None else 0.0
+    ema_delta = float((ema_after - ema_before).abs().max().item()) if ema_before is not None else None
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
+    return {
+        "epoch": epoch, "step": step, "loss": float(loss.detach().float().item()),
+        "loss_components": {k: float(v.detach().float().item()) for k, v in loss_dict.items()},
+        "grad_norm_l2": grad_norm, "grad_finite": grad_finite,
+        "grad_nonzero_tensor_count": grad_nonzero_tensors, "gradient_probe_parameter": selected_name,
+        "optimizer_step_executed": optimizer_stepped,
+        "ema_updated_for_optimizer_step": bool(ema is not None and optimizer_stepped),
+        "parameter_max_abs_delta": param_delta, "ema_updates": int(ema.updates) if ema is not None else None,
+        "ema_max_abs_delta": ema_delta, "scaler": ({"scale_before": scale_before,
+            "scale_after": scale_after, "enabled": bool(scaler.is_enabled())} if scaler is not None else None),
+        "model_output_dtypes": {key: str(value.dtype) for key, value in outputs.items()
+                                if torch.is_tensor(value)},
+        "criterion_loss_dtypes": {key: str(value.dtype) for key, value in loss_dict.items()},
+        "lr_by_group": [float(g["lr"]) for g in solver.optimizer.param_groups],
+        "samples": int(samples.shape[0]), "input_shape": list(samples.shape),
+        "target_label_min": min(batch_label_values) if batch_label_values else None,
+        "target_label_max": max(batch_label_values) if batch_label_values else None,
+        "target_label_count": len(batch_label_values),
+    }
+
+
+def data_contract(cfg, source_root: Path) -> dict[str, Any]:
+    """Bind training to the previously frozen R38 Train1400/H600 contract."""
+    raw = cfg.yaml_cfg
+    adapter = raw.get("ViTAdapter", {})
+    train_dl = raw["train_dataloader"]
+    train_ds = train_dl["dataset"]
+    val_dl = raw["val_dataloader"]
+    val_ds = val_dl["dataset"]
+    expected = {
+        "train_img_folder": TRAIN_IMAGES,
+        "train_ann_file": TRAIN_ANN,
+        "val_img_folder": TRAIN_IMAGES,
+        "val_ann_file": VAL_ANN,
+    }
+    actual = {
+        "train_img_folder": Path(train_ds["img_folder"]),
+        "train_ann_file": Path(train_ds["ann_file"]),
+        "val_img_folder": Path(val_ds["img_folder"]),
+        "val_ann_file": Path(val_ds["ann_file"]),
+    }
+    for key, expected_path in expected.items():
+        if actual[key].resolve() != expected_path.resolve():
+            raise ValueError(f"{key} must be {expected_path}; got {actual[key]}")
+    if not all(path.is_dir() if key.endswith("img_folder") else path.is_file()
+               for key, path in actual.items()):
+        raise FileNotFoundError(f"fixed MMD data paths are incomplete: {actual}")
+    if raw.get("num_classes") != N_CLASSES or raw.get("remap_mscoco_category") is not False:
+        raise ValueError("effective config must use 12 classes and remap_mscoco_category=False")
+    if (raw.get("eval_spatial_size") != list(INPUT_HW) or raw.get("epochs") != FORMAL_EPOCHS
+            or raw.get("warmup_iter") != 2000 or raw.get("flat_epoch") != FORMAL_FLAT_EPOCH
+            or raw.get("lr_gamma") != 0.5 or raw.get("lrsheduler") != "flatcosine"
+            or not raw.get("use_amp") or not raw.get("use_ema")
+            or train_dl.get("total_batch_size") != FORMAL_BATCH
+            or train_dl.get("collate_fn", {}).get("mixup_prob") != 0
+            or train_ds.get("transforms", {}).get("mosaic_epoch") != FORMAL_FLAT_EPOCH
+            or train_ds.get("transforms", {}).get("stop_epoch") != FORMAL_STOP_AUG_EPOCH):
+        raise ValueError("effective config differs from the frozen R46 full-finetune recipe")
+    if adapter.get("skip_load_backbone") is not True or adapter.get("weights_path") is not None:
+        raise ValueError("disable internal backbone URL loading; full checkpoint is loaded explicitly")
+
+    def annotation_contract(path: Path, expected_images: int, expected_sha: str):
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest != expected_sha:
+            raise ValueError(f"fixed annotation SHA256 changed for {path}: {digest}")
+        payload = json_module.loads(path.read_text(encoding="utf-8"))
+        categories = sorted(payload.get("categories", []), key=lambda row: row["id"])
+        category_ids = [int(row["id"]) for row in categories]
+        category_names = [str(row["name"]) for row in categories]
+        if category_ids != list(range(N_CLASSES)) or tuple(category_names) != MMD_CLASSES:
+            raise ValueError(f"{path}: category IDs/names differ from the fixed MMD order")
+        images = payload.get("images", [])
+        if len(images) != expected_images:
+            raise ValueError(f"{path}: expected {expected_images} images, got {len(images)}")
+        names = [str(row["file_name"]) for row in images]
+        if len(set(names)) != expected_images:
+            raise ValueError(f"{path}: duplicate image file names")
+        for name in names:
+            candidate = (TRAIN_IMAGES / name).resolve()
+            if TRAIN_IMAGES.resolve() not in candidate.parents or not candidate.is_file():
+                raise FileNotFoundError(f"annotation image escapes/is missing from RGB source: {name}")
+        label_ids = [int(row["category_id"]) for row in payload.get("annotations", [])]
+        if not label_ids or min(label_ids) < 0 or max(label_ids) >= N_CLASSES:
+            raise ValueError(f"{path}: target category_id range is invalid")
+        return {"path": str(path), "sha256": digest, "images": len(images),
+                "categories": categories, "image_names": set(names),
+                "target_label_id_min": min(label_ids), "target_label_id_max": max(label_ids),
+                "target_label_count": len(label_ids)}
+
+    train = annotation_contract(TRAIN_ANN, 1400, TRAIN_ANNOTATION_SHA256)
+    val = annotation_contract(VAL_ANN, 600, VAL_ANNOTATION_SHA256)
+    manifests = {}
+    for name, path, expected_hash in (
+            ("train", TRAIN_MANIFEST, TRAIN_MANIFEST_SHA256),
+            ("val", VAL_MANIFEST, VAL_MANIFEST_SHA256)):
+        raw_manifest = path.read_bytes()
+        digest = hashlib.sha256(raw_manifest).hexdigest()
+        if digest != expected_hash:
+            raise ValueError(f"fixed {name} manifest SHA256 changed: {digest}")
+        entries = [Path(line.strip().replace("\\", "/")).name
+                   for line in raw_manifest.decode("utf-8-sig").splitlines() if line.strip()]
+        if len(entries) != len(set(entries)):
+            raise ValueError(f"fixed {name} manifest has duplicate files")
+        manifests[name] = {"names": set(entries), "sha256": digest}
+    if train["image_names"] != manifests["train"]["names"]:
+        raise ValueError("Train1400 annotation differs from frozen training manifest")
+    if val["image_names"] != manifests["val"]["names"]:
+        raise ValueError("H600 annotation differs from frozen validation manifest")
+    overlap = train["image_names"] & val["image_names"]
+    if overlap:
+        raise ValueError(f"Train1400 and H600 overlap by {len(overlap)} images")
+    return {
+        "train": {key: value for key, value in train.items() if key != "image_names"},
+        "validation": {key: value for key, value in val.items() if key != "image_names"},
+        "train_manifest_sha256": manifests["train"]["sha256"],
+        "h600_manifest_sha256": manifests["val"]["sha256"],
+        "train_h600_overlap": 0, "num_classes": N_CLASSES,
+        "class_names": list(MMD_CLASSES), "remap_mscoco_category": False,
+        "skip_load_backbone": True, "weights_path": None,
+        "official_initialization_sha256": OFFICIAL_WEIGHT_SHA256,
+        "source_root": str(source_root), "test1000_read": False,
+    }
+
+
+def capture_rng_state(torch) -> dict[str, Any]:
+    """Capture Python/NumPy/Torch RNG state using weights_only-safe values."""
+    import numpy as np
+
+    np_state = np.random.get_state()
+    return {
+        "python": random.getstate(),
+        "numpy": {
+            "bit_generator": str(np_state[0]),
+            "keys": torch.from_numpy(np_state[1].copy()),
+            "position": int(np_state[2]),
+            "has_gauss": int(np_state[3]),
+            "cached_gaussian": float(np_state[4]),
+        },
+        "torch_cpu": torch.get_rng_state().clone(),
+        "torch_cuda": [state.clone() for state in torch.cuda.get_rng_state_all()]
+        if torch.cuda.is_available() else [],
+    }
+
+
+def restore_rng_state(state: dict[str, Any], torch) -> None:
+    import numpy as np
+
+    random.setstate(state["python"])
+    np_state = state["numpy"]
+    np.random.set_state((
+        np_state["bit_generator"],
+        np_state["keys"].detach().cpu().numpy().astype(np.uint32, copy=True),
+        int(np_state["position"]), int(np_state["has_gauss"]),
+        float(np_state["cached_gaussian"]),
+    ))
+    torch.set_rng_state(state["torch_cpu"].detach().cpu())
+    if state["torch_cuda"]:
+        if not torch.cuda.is_available() or len(state["torch_cuda"]) != torch.cuda.device_count():
+            raise RuntimeError("saved CUDA RNG state does not match the current CUDA device set")
+        torch.cuda.set_rng_state_all([value.detach().cpu() for value in state["torch_cuda"]])
+
+
+def make_checkpoint_safe_batch(batch, torch):
+    """Convert a real transformed batch to base CPU tensors and safe scalars."""
+    def convert(value):
+        if torch.is_tensor(value):
+            plain = value.as_subclass(torch.Tensor) if type(value) is not torch.Tensor else value
+            return plain.detach().to(device="cpu").clone()
+        if isinstance(value, dict):
+            return {str(key): convert(child) for key, child in value.items()}
+        if isinstance(value, tuple):
+            return tuple(convert(child) for child in value)
+        if isinstance(value, list):
+            return [convert(child) for child in value]
+        if isinstance(value, (str, int, float, bool)) or value is None:
+            return value
+        raise TypeError(f"unsafe transformed target value: {type(value).__name__}")
+
+    return convert(batch)
+
+
+def state_diff_report(expected, actual, torch) -> dict[str, Any]:
+    """Report exact and maximum absolute differences over nested solver state."""
+    exact = compare_nested_state(expected, actual, torch)
+    maximum = 0.0
+    compared_tensors = 0
+
+    def walk(left, right):
+        nonlocal maximum, compared_tensors
+        if isinstance(left, dict) and isinstance(right, dict):
+            for key in set(left) & set(right):
+                walk(left[key], right[key])
+        elif torch.is_tensor(left) and torch.is_tensor(right):
+            compared_tensors += 1
+            if left.numel():
+                delta = (left.detach().float().cpu() - right.detach().float().cpu()).abs()
+                if not torch.isfinite(delta).all():
+                    maximum = float("inf")
+                else:
+                    maximum = max(maximum, float(delta.max().item()))
+        elif isinstance(left, (list, tuple)) and isinstance(right, type(left)):
+            for a, b in zip(left, right):
+                walk(a, b)
+
+    walk(expected, actual)
+    return {**exact, "compared_tensor_leaves": compared_tensors,
+            "max_abs_tensor_difference": maximum}
+
+
