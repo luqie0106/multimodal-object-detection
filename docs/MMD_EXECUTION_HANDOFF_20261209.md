@@ -61,3 +61,7 @@ cat /Users/hualaiwu/Documents/mmd/runs/research/mmd-autonomous-closeout-20261209
 ## 14:03 JST 新增授权后的修正任务
 
 用户在原三小时窗口内授权排除 P1 坐标和收敛混杂。旧任务已全部完成并推送 main `b80b63d`，新的修正合同见 [MMD_P1_confound_correction_20261209.md](MMD_P1_confound_correction_20261209.md)。独立 systemd unit 为 `mmd-query-ir-p1-corrected-20261209`，产物为 `runs/research/align_next_p1_corrected_20261209/`；只修 patch 中心、使用收敛的相同正则/OvR 目标，不调整数据、donor 或评价。尚未授权通过证据门启动 LoRA，需看实际修正结果。校园网不稳定时只重试读取，不能把 SSH 失败当任务失败。查询使用 BatchMode、ConnectTimeout=10、ServerAliveInterval=5、ServerAliveCountMax=2；不要重开已经存在的 unit 或阶段。
+
+
+修正探针已完整结束，exit=0。修正版本仍未通过原条件增量门。结合完整 Corners 无收益，本次不自动启动 IR 顶部适配；若拟合全收敛，结论仅约束该冻结表示与线性读出。
+详细数据见 `MMD_P1_confound_correction_20261209.md`。修正代码及结果目录不可覆盖。
