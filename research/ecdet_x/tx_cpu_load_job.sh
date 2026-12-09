@@ -3,13 +3,13 @@ set -Eeuo pipefail
 
 ROOT=/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209
 SCRIPT_DIR="$ROOT/agent-scripts-02"
-JOB_DIR="$ROOT/tx-cpu-load-01"
+JOB_DIR="$ROOT/tx-cpu-load-02"
 SOURCE="$ROOT/source/EdgeCrafter-d8752b75c9beaecfcdd0e5cd207bae3b6946ae23/ecdetseg"
-SOURCE_ARCHIVE="$ROOT/EdgeCrafter-d8752b75c9beaecfcdd0e5cd207bae3b6946ae23.zip"
+SOURCE_ARCHIVE="$ROOT/EdgeCrafter-d8752b75.zip"
 STAGED_WEIGHT="$ROOT/ecdet_x_o3652coco.wap-relay.part"
 CANONICAL_WEIGHT="$ROOT/ecdet_x_o3652coco.pth"
-PATCHED_ROOT="$ROOT/source-guarded-02"
-CONFIG_ROOT="$ROOT/config-overlay-02"
+PATCHED_ROOT="$ROOT/source-guarded-03"
+CONFIG_ROOT="$ROOT/config-overlay-03"
 CPU_RECEIPT="$JOB_DIR/cpu-load/receipt.json"
 EXPECTED_BYTES=200357826
 EXPECTED_SHA256=be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c

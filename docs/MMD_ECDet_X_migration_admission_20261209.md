@@ -7,7 +7,7 @@
 
 ECDet-X 仍值得作为最后一个新架构亲本尝试，但现有 R46 的 50 轮结果不是预训练 ECDet-X 的能力上限：那次训练从随机初始化开始，H600 mAP50–95 为 24.91%。R46 对官方权重只做过 CPU 结构审计，没有把它加载进正式训练器。
 
-本轮已在天选确认可运行 Blackwell 的既有 Python 环境，并从固定官方 pin 取回、解压 EdgeCrafter 源码。官方权重已由现有 WAP VPS 下载，WAP 与 Mac 副本均核对为 200,357,826 bytes、SHA256 `be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c`。同一条 Mac→TX rsync（session 94111）已退出0，传输回执为1个文件、200,357,826 bytes；TX 暂存路径为 `ecdet_x_o3652coco.wap-relay.part`。远端 SHA 尚未复核，不能将其提升为官方权重或启动 CPU strict-load。真实模型 CPU strict-load 与 GPU 准入尚未启动。
+本轮已在天选确认可运行 Blackwell 的既有 Python 环境，并从固定官方 pin 取回、解压 EdgeCrafter 源码。官方权重已由现有 WAP VPS 下载，WAP、Mac和TX canonical路径均核对为200,357,826 bytes、SHA256 `be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c`。同一条Mac→TX rsync（session 94111）已退出0，传输1个文件、200,357,826 bytes，并已以不覆盖方式建立canonical路径。CPU准入第1次因脚本传错source archive文件名退出1，未进入模型加载；正确文件为`EdgeCrafter-d8752b75.zip`。失败回执保留，第二次使用全新目录运行。
 
 ## 权重谱系与使用边界
 
@@ -75,11 +75,11 @@ ECDet-X 仍值得作为最后一个新架构亲本尝试，但现有 R46 的 50 
 - [x] 复用 R38/RPSB 固定配置定位并核验 Train1400/H600 JSON、manifest 哈希与互斥。
 - [x] 官方权重由 WAP 下载；WAP 与 Mac 完整副本字节数和 SHA256 匹配冻结身份。
 - [x] rsync-02（session 94111）已退出0，1文件、200,357,826 bytes传至TX暂存路径。
-- [ ] TX暂存权重的最终stat/SHA及canonical路径提升；远端SHA读取暂时未回执。
-- [ ] TX 最终权重字节数/SHA、`weights_only=True` 检查。
+- [x] TX canonical权重字节数/SHA与WAP、Mac一致；已不覆盖地提升路径。
+- [ ] 官方权重在TX的`weights_only=True`读及真实12类CPU strict-load/6组参数审计。
 - [ ] 用真实模型/权重运行新的 12 类全新 head strict CPU load、EMA 同步及指纹。
 - [ ] 5050 实际 CUDA kernel、FP16 训练、保存/恢复、H600子集 export/score/archive/handoff 总用时准入。
 - [ ] 配置LR组复审及不超过600秒的CUDA训练/恢复/小子集导出评分归档准入；未启动正式50e长训。
 
-截至2026-12-09 10:52 UTC的进度回执见[progress_latest.json](evidence/ecdet_x_20261209/progress_latest.json)。尚未通过项属于迁移/准入未完成，不构成ECDet-X科研阴性结论。
+截至2026-12-09 11:11 UTC的进度回执见[progress_latest.json](evidence/ecdet_x_20261209/progress_latest.json)和[checkpoint_identity.json](evidence/ecdet_x_20261209/checkpoint_identity.json)。CPU第1次失败是工程路径错误，不是权重或模型阴性。尚未通过项属于迁移/准入未完成，不构成ECDet-X科研阴性结论。
 
