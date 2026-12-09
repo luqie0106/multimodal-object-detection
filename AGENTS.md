@@ -1,22 +1,72 @@
-# Project guidance
+# MMD 项目科研与工程规范
 
-- Keep competition data, checkpoints, run outputs, caches, credentials, and local environments out of Git; extend `.gitignore` when a new local artifact type appears.
-- Preserve the official baseline history and keep `upstream` pointed at `Hongyao-Chen/MMD_baseline`; make project changes on the personal `origin` branch.
-- Read the relevant data, model, and training code before changing multimodal behavior. Keep RGB, infrared, and depth channel order consistent across dataset loading, model configuration, training, and inference.
-- Keep changes focused on the requested task. Do not download datasets, train models, or install dependencies unless the user asks.
-- Delegate small, clearly bounded tasks to luna workers when useful, with explicit ownership of the files or responsibility.
+本文件适用于本仓库的研究、代码修改、训练、恢复、推理、评分和交付。新 Agent 开始任务时从本文件和 [MMD 项目记忆](docs/MMD_PROJECT_MEMORY.md) 恢复上下文。项目记忆记录长期教训和证据入口，动态实验状态保存在相应交接文档、台账和机器回执中。
 
-## Windows jobs launched over SSH
+## 1. 项目上下文与边界
 
-- Apply these rules to training, inference, and scoring jobs, whether run directly over SSH or launched as scheduled or detached tasks that must continue after SSH disconnects.
-- Redirect the workload's stdout and stderr directly to separate log files. Keep Ultralytics progress bars in the logs and do not render or stream them in the interactive SSH terminal.
-- Limit SSH launcher output to launch status, log paths, and the final workload exit code. For a detached job, return the launch status and log paths immediately and persist the final workload exit code for retrieval after the job exits.
-- Preserve all training, inference, and scoring parameters when implementing launch, logging, or scheduling changes.
+- 开始新任务前，核对个人远端 `origin/main` 的最新相关科研报告、实验台账、工作分支及历史失败记录。若当前无法核实最新证据，记录核查范围及缺口，暂停依赖这些证据的决策。
+- 先确认已验证事实、研究假设、工程准入和正式训练授权。旧配置必须重新核对当前数据、代码、软硬件和研究目标。不得因换会话而重做已完成的研究或无依据重试失败实验。
+- 优先用仓库证据解决不确定性。全局 Codex 记忆只作背景参考，限于与 MMD 相关的事实及明确适用的跨项目偏好。不得引入 Imprint 等无关项目规则。记忆与当前项目指令或已核实的仓库状态冲突时，以后两者为准。
+- 修改多模态行为前阅读相关数据、模型和训练源码。核对 RGB、红外、深度在加载、模型配置、训练和推理中的通道顺序。
+- 保持修改聚焦。下载竞赛数据、安装依赖或启动模型训练须由用户请求或明确授权，并受授权范围约束。适合分工的有界小任务可交给 Luna 子 Agent，事先明确负责的文件或事项。
 
-## Memory scope and project isolation
+## 2. 预训练权重与初始化
 
-- Treat global Codex memories as contextual references, not project instructions.
-- Use only memories relevant to the current MMD repository and explicitly applicable cross-project user preferences.
-- Ignore project-specific requirements from unrelated repositories, including Imprint.
-- Do not apply unrelated project memories to MMD implementation, validation, or delivery.
-- When memories conflict with current project instructions or verified repository state, prioritize the current project instructions and actual repository state.
+- 新增检测模型原则上使用合规的官方预训练权重。核实来源、版本、竞赛规则和许可、SHA256、训练入口实际解析的加载路径及参数覆盖率。适配后记录实际加载参数和覆盖率、缺失键、额外键、重建缓冲区及其依据。
+- 分开记录下载及完整性校验、权重结构或 CPU 载入审计、目标设备训练入口实际载入。启动有界真实 GPU 更新前，从实际训练进程验证载入回执。载入或身份核对失败时立即停止。严禁静默回退到随机初始化。
+- 类别变更时，根据映射和结构证据处理分类头及相关去噪模块，记录所有重新初始化项及理由。预训练权重加载完成后，从实际载入的模型初始化 EMA，并核对初值。
+- 随机初始化必须有明确的研究目的和用户对该初始化方式的明确授权。配置、启动回执及报告都应标明实际初始化方式。
+
+## 3. 混合精度与数值稳定性
+
+- 对官方源码和本地改动统一审计 FP16/BF16、autocast、FP32 损失计算、GradScaler、梯度裁剪、optimizer 的实际执行顺序和语义。数值敏感的归约、概率及损失计算按需在 FP32 中执行。
+- 在 `nan_to_num` 等清理前检查原始逐项 Loss 及总 Loss，检查梯度及参与更新的参数是否有限。保留异常日志和可复验的 batch 标识。禁止靠删除损失项、降低权重或静默替换非有限值来掩盖工程错误。定位根因后用同一 batch 复验。
+- GradScaler 跳过 optimizer 更新时，EMA 和有效更新计数不得推进。明确 scheduler 按 batch、有效更新或 epoch 何时推进，并验证跳步和恢复行为。报告实际更新与跳步次数。
+- FP16 持续不稳定时可以提出 BF16 方案。采用前在目标设备重新验证硬件、算子和训练契约。
+
+## 4. 正式训练的阻断门槛
+
+新架构、新训练器或实质性训练改动，都必须用目标设备、真实训练数据和拟用训练入口做最小充分准入。为拟执行的代码、配置、权重和设备逐项给出通过、失败或未验证状态及可复核证据。
+
+1. **数据**：确认数据身份、固定划分、类别映射、几何增强及坐标。
+2. **初始化**：确认真实训练入口已载入核对过的预训练权重。研究设计明确使用随机初始化且获授权时，核验该初始化及回执。除此之外，缺少真实加载证据即阻断。
+3. **参数组**：核对所有应训练参数在 optimizer 所属组中恰好出现一次，冻结范围和分组配置符合方案。
+4. **真实 GPU 更新**：验证真实 batch 前向、反向和 optimizer 成功提交，检查预期参数发生有效更新。
+5. **数值**：验证清理前的原始逐项及总 Loss、梯度与更新参数，核查实际精度、裁剪和跳步行为。
+6. **EMA**：核验初始模型来源、有效步更新及跳步时的状态。
+7. **保存与恢复**：完成检查点写入、独立恢复及真实后续更新验证，按第 5 节处理恢复差异。
+8. **资源**：记录峰值显存、内存、实际吞吐及耗时，核对目标设备和批准预算。
+9. **交付链**：跑通推理、导出、评分、记录和归档，并检查产物及其身份。
+
+CPU smoke、合成测试、单次 GPU 前向和退出码 0 只提供各自的局部证据。**任一适用项失败、未验证或缺少回执，阻断正式长训。** 自己的工程准入须接受独立代码审查，重点核查阻断项及高风险问题。准入通过后仍须取得针对具体方案与预算的明确长训授权。训练入口、初始化、精度、设备或关键配置有实质变化时，复验受影响的准入项。工程准入与科研有效性分别判断。
+
+## 5. 检查点与断点恢复
+
+- 检查适用的模型、EMA、optimizer、scheduler、GradScaler、RNG、数据游标及更新计数。用独立载入的同一冻结 checkpoint 进行配对恢复。诊断不得修改原 checkpoint 或共享可变状态。
+- 状态遗漏或恢复错误必须修复。对已定位到 GPU 非确定性算术的差异，量化绝对误差、相对误差及实际训练或评分影响。不无限追求逐 bit 重放。若原验收门槛未通过，保留原结论，并单独记录新证据和后续决定。
+
+## 6. 科研与评价
+
+- 严守固定 Train1400/H600 划分及统一评价协议。严禁反复利用 Test1000 或线上榜单调参。未经授权不得修改类别映射、置信度阈值、NMS、TopK 或评分实现。
+- 以最新强池和已冻结生产配方为决策基线。对照明确训练预算、初始化、增强、学习率和 EMA 的差异。使用 H600 选择 Best 轮次时披露选择偏差。
+- GT-wise 覆盖率、Oracle 上限和候选框数量只能用于对应诊断，不得直接换算成实际 AP 收益。工程失败不构成科研阴性证据，短段训练通过只支持已测试的工程环节。记录负结果和适用条件。
+
+## 7. 执行、资源与 Windows SSH 作业
+
+- 优先最小充分实验。GPU 训练前明确预计耗时、显存、停止条件与失败回退方案。未经授权不得增加 GPU 预算、实验组或启动长训练。
+- 长任务支持断线继续，启动前核对是否已有同一作业。夜间串行任务每项训练结束后立即推理、评分、记录并归档，再进入下一项。
+- 记录实验 ID、代码提交、配置哈希、权重哈希、退出码及评分和回执路径。保留失败回执，修复后用独立实验 ID 重新验证。优先在当前环境和负责 Agent 内诊断，必要时再找队友协助。
+- Windows 上经 SSH 启动的训练、推理和评分，包括前台、计划任务及分离任务，须将 stdout 与 stderr 直接重定向到两个日志文件。Ultralytics 进度条保留在日志里，不得在交互式 SSH 终端渲染或流式转发。
+- SSH 启动器只输出启动状态、日志路径和最终退出码。分离任务立即返回启动状态和日志路径，并在结束后持久化实际退出码供查询。仅调整启动、日志或调度时，保留原训练、推理和评分参数。
+
+## 8. 代码与 Git
+
+- 最小修改，校验关键边界，发现错误即停止并暴露异常，修复根因。禁止静默吞异常、伪造成功回执或自动回退至错误配置。不为缺乏现实证据的假设无限加抽象或防御代码。
+- 保留官方基线历史，`upstream` 指向 `Hongyao-Chen/MMD_baseline`，项目修改在个人远端 `origin` 的分支上完成。禁止擅自强推、破坏性 reset、删除队友文件或覆盖历史实验。
+- 竞赛数据、权重、检查点、运行产物、缓存、密钥、本地环境和无关上游源码副本不得入 Git。新增本地产物类型时补充 `.gitignore`。
+- 阶段性研究结论及时归档，正式科研报告及时同步 `main`。
+
+## 9. 独立审查与交付
+
+- 独立代码审查优先处理 P0 阻断和 P1 高风险问题，围绕训练契约、证据和用户任务，避免无关的风格扩张。
+- 报告分别列出已实现、已测试、已通过、未验证和待授权事项。给出可复核的路径、行号、机器回执及具体数值。证据满足本次任务即可交付，避免继续消耗 Token 或 GPU 追求形式上的完美。
