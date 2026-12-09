@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import tarfile
 import time
 
 REMOTE='/home/luqie/projects/mmd/runs/research/query_ir_20261208/corners-20261209'
@@ -28,11 +29,25 @@ def write(name,obj):
 def publish():
     download=STATE/'download';download.mkdir(exist_ok=True)
     opts=['-o','BatchMode=yes','-o','ConnectTimeout=15','-o','ServerAliveInterval=5','-o','ServerAliveCountMax=2']
-    run(['ssh',*opts,'tx',f'test -f {REMOTE}/delivery/complete.json'],timeout=30)
-    run(['scp',*opts,'-q',f'tx:{REMOTE}/delivery/complete.json',str(download/'complete.json')])
+    archive=download/'delivery.tar.gz'
+    # One compressed stream minimizes round trips on an unstable campus link.
+    # Never replace a usable local package with a failed partial transfer.
+    temp=archive.with_suffix('.part')
+    with temp.open('wb') as stream:
+        cmd=['ssh',*opts,'tx',f'test -f {REMOTE}/delivery/complete.json && tar -czf - -C {REMOTE}/delivery docs complete.json']
+        transfer=subprocess.run(cmd,stdout=stream,stderr=subprocess.PIPE,timeout=180)
+    if transfer.returncode:
+        raise RuntimeError('SSH package transfer failed: '+transfer.stderr.decode(errors='replace')[-1000:])
+    temp.replace(archive)
+    with tarfile.open(archive,'r:gz') as bundle:
+        for member in bundle.getmembers():
+            relative=Path(member.name)
+            assert not relative.is_absolute() and '..' not in relative.parts
+            assert member.isdir() or member.isfile(), member.name
+            assert member.name=='complete.json' or any(member.name==p or member.name.startswith(p+'/') or p.startswith(member.name.rstrip('/')+'/') for p in ALLOWED)
+        bundle.extractall(download,filter='data')
     receipt=json.loads((download/'complete.json').read_text())
     assert receipt['status']=='completed' and receipt['exit_code']==0
-    run(['scp',*opts,'-q','-r',f'tx:{REMOTE}/delivery/docs',str(download)],timeout=180)
     for name,digest in receipt['files'].items():
         path=download/name
         assert path.is_relative_to(download) and name.startswith('docs/'), name
