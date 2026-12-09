@@ -56,3 +56,8 @@ cat /Users/hualaiwu/Documents/mmd/runs/research/mmd-autonomous-closeout-20261209
 - P1 累计 GPU 计费 617 秒，原预算 900 秒；不擅自遗忘旧 OOM 的 239 秒。
 - Corners 参数固定为 1024、batch2、accumulate1、两臂各 3000 更新；原生 query 上的分解区分分数与框。RGB 母体见过 Train1400 标签，fold 0 的 84% 左右成绩不是完整模型独立泛化成绩。
 - 当前线上 60.4% 未改变。没有新增 Test1000 导出、线上提交或自动生产替换。
+
+
+## 14:03 JST 新增授权后的修正任务
+
+用户在原三小时窗口内授权排除 P1 坐标和收敛混杂。旧任务已全部完成并推送 main `b80b63d`，新的修正合同见 [MMD_P1_confound_correction_20261209.md](MMD_P1_confound_correction_20261209.md)。独立 systemd unit 为 `mmd-query-ir-p1-corrected-20261209`，产物为 `runs/research/align_next_p1_corrected_20261209/`；只修 patch 中心、使用收敛的相同正则/OvR 目标，不调整数据、donor 或评价。尚未授权通过证据门启动 LoRA，需看实际修正结果。校园网不稳定时只重试读取，不能把 SSH 失败当任务失败。查询使用 BatchMode、ConnectTimeout=10、ServerAliveInterval=5、ServerAliveCountMax=2；不要重开已经存在的 unit 或阶段。
