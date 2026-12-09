@@ -1,0 +1,176 @@
+{
+  "budget_max_seconds": 60.0,
+  "cache": {
+    "bytes": 232875,
+    "path": "runs/ops/heterogeneous-kd-20261209/c4-smoke-01/c4_train8_responses.npz",
+    "query_id_contract": "ordinal 0..299 from the raw model output order",
+    "sha256": "0999c2d7a8bc1148e3fc201cfd8fe033c1cd8b4929767c86970a4be9427ec064",
+    "tensor_shapes": {
+      "boxes": [
+        8,
+        300,
+        4
+      ],
+      "logits": [
+        8,
+        300,
+        12
+      ],
+      "probabilities": [
+        8,
+        300,
+        12
+      ]
+    }
+  },
+  "checkpoint": "/home/luqie/projects/mmd/runs/incoming/r43-c4/train/epoch100.pth",
+  "checkpoint_sha256": "ce9127da2f044c1d6c0602391f1267d1abe604c5b0be99f141c9cb838175d12c",
+  "classes": [
+    "person",
+    "boat",
+    "animal",
+    "seat",
+    "sign",
+    "bicycle",
+    "car",
+    "ball",
+    "light",
+    "garbage can",
+    "uav",
+    "tricycle"
+  ],
+  "compatibility_shims": {
+    "reason": "C4 source eagerly imports unused evaluator/profiler modules; aliases are fail-loud if called",
+    "shim_calls": {
+      "calflops": 0,
+      "faster_coco_eval": 0
+    }
+  },
+  "config_sha256": "326e0cb7df6681793b999a47211ff915eb7a5a757f491bbc13a8f2e8040eb11d",
+  "cuda_forward_event_seconds": 1.8402018280029298,
+  "environment": {
+    "lightly_train": "0.18.0",
+    "python": "3.10.20",
+    "torch": "2.7.1+cu128",
+    "torchvision": "0.22.1+cu128"
+  },
+  "export_source": "research/r43_production/native_runtime.py::load_model with original RGB1024 preprocessing",
+  "export_source_sha256": "007175240c0d2949bc8a9450002f6ced6f0a960212ead71a886bd04b06a746d7",
+  "fdr_distribution_saved": false,
+  "global_elapsed_seconds_including_checkpoint_load": 5.029193223977927,
+  "gpu": {
+    "free_before_mib": 7664.125,
+    "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "total_mib": 7767.8125
+  },
+  "h600_or_test_reads": false,
+  "image_dimensions": [
+    [
+      1920,
+      1080
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "image_names": [
+    "shuming_1344_00000167.png",
+    "003299.png",
+    "shuming_1116_00000046.png",
+    "001075.png",
+    "002996.png",
+    "000013_023_00000001.png",
+    "000013_040_suppl_00000333.png",
+    "000003_035_00000001.png"
+  ],
+  "image_sha256": [
+    "773adb216da3a183809f7d086c29f5413a3cf7fd9dc23dbdb3c52cfc03236543",
+    "de88dfebd37c5f8657150569be8d31adc87296908522cab8fec908cf00473881",
+    "fa61edec2556a1733b33f407879eb77202c69d104dc568acae9f4ea3273febf5",
+    "8a7ef45a458621d95a54e6b5aa087b08b8cc532629d1d25e0f0ee367b4ac6892",
+    "3e9b852f94460cff44a42c3235b586cd9a55b661814292c5db759f0698568930",
+    "3f05fe41721c660077c18b8c0c7d013e81d6dfa6a549c8ec86f16da2c73a5294",
+    "8b5c4831726715f043ceb38c0228385476b0f79be7fef5ce18d281d099575aa6",
+    "1e383ff0c5122cfde1b521c8d7d11d52f4c23e0c8a4fe41606ed4842c11c7d6b"
+  ],
+  "images": 8,
+  "input_size": [
+    1024,
+    1024
+  ],
+  "labels_used": false,
+  "load_and_export_wall_seconds": 3.9269872520235367,
+  "loaded_ema_sha256": "a9c0bdfaa3d76d4059d7c967170564d7d56239aa1ea55ea3a2e8be627a4964ea",
+  "model": "DEIM-D-FINE-X HGNetv2-B5 Final100 EMA",
+  "peak_allocated_mib": 632.1591796875,
+  "peak_reserved_mib": 766.0,
+  "per_image_cuda_ms": [
+    965.5335083007812,
+    125.34710693359375,
+    125.31305694580078,
+    125.38652801513672,
+    125.22732543945312,
+    124.44863891601562,
+    124.4283218383789,
+    124.51734161376953
+  ],
+  "precision": "FP32",
+  "preprocess": "RGB[0,1]; torchvision PIL bilinear square1024; no normalize",
+  "resource_preflight": {
+    "mem_available_min_kib": 6291456,
+    "meminfo": {
+      "memavailable_kib": 13048440,
+      "swapfree_kib": 10833052
+    },
+    "memory_psi": [
+      "some avg10=0.00 avg60=0.00 avg300=0.00 total=68156451",
+      "full avg10=0.00 avg60=0.00 avg300=0.00 total=67776585"
+    ],
+    "psi_avg10_max": 1.0
+  },
+  "score_tensor": "configured model pred_logits (final model output includes configured LQE path); probabilities are sigmoid(pred_logits)",
+  "separate_quality_head_saved": false,
+  "source_archive_sha256": "dd55f0a9f15cae0d72c0a65ac0a370ef652099b51fd52beba477c664c68223b5",
+  "train_manifest": {
+    "images": 1400,
+    "path": "/home/luqie/projects/mmd/runs/data/mmd-r11-coco/train.json",
+    "selected_first8_manifest_order": [
+      "shuming_1344_00000167.png",
+      "003299.png",
+      "shuming_1116_00000046.png",
+      "001075.png",
+      "002996.png",
+      "000013_023_00000001.png",
+      "000013_040_suppl_00000333.png",
+      "000003_035_00000001.png"
+    ],
+    "sha256": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694"
+  },
+  "train_supervision_created": false,
+  "training_labels_used": false
+}

@@ -1,0 +1,205 @@
+{
+  "budget": {
+    "cuda_event_cap_seconds": 15.0,
+    "cuda_forward_event_seconds_total": 2.3847943725585936,
+    "wall_cap_seconds": 14.0,
+    "wall_elapsed_seconds": 8.792086896020919
+  },
+  "canonical_views": {
+    "dtype": "uint8",
+    "path": "runs/ops/heterogeneous-kd-20261209/shared-view2/canonical_rgb_uint8.npy",
+    "sha256": "b07399b5de407ba7edec44ef31949e5151d6e785205ae0bda779bc5cbbc21f1c",
+    "shape": [
+      2,
+      1024,
+      1024,
+      3
+    ],
+    "views": [
+      {
+        "canonical_rgb_uint8_sha256": "ad19f94e79597eb036771992dbae0c61ab3f3067c7a86642f0d6420c4a63913f",
+        "image_name": "shuming_1344_00000167.png",
+        "original_dimensions": [
+          1920,
+          1080
+        ],
+        "original_image_sha256": "773adb216da3a183809f7d086c29f5413a3cf7fd9dc23dbdb3c52cfc03236543",
+        "unit_rgb_chw_f32_sha256": "a819daeda697a12b64224b9b46367848ff14b9b70c4b0be7f65358280fdce23c"
+      },
+      {
+        "canonical_rgb_uint8_sha256": "fe9c358b278d4e03e269164eb47c152ac179ce43640d9a0f73fa8ead5272241a",
+        "image_name": "003299.png",
+        "original_dimensions": [
+          1920,
+          1080
+        ],
+        "original_image_sha256": "de88dfebd37c5f8657150569be8d31adc87296908522cab8fec908cf00473881",
+        "unit_rgb_chw_f32_sha256": "50f6661e65691cf3d4af403b914e1f244dc7263777a7fed41a303fca720e75a4"
+      }
+    ]
+  },
+  "environment": {
+    "lightly_train": "0.18.0",
+    "python": "3.10.20",
+    "torch": "2.7.1+cu128",
+    "torchvision": "0.22.1+cu128"
+  },
+  "gpu": {
+    "free_before_mib": 7664.125,
+    "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "total_mib": 7767.8125
+  },
+  "h600_or_test_reads": false,
+  "images": 2,
+  "input_contract": "PIL RGB decode -> torchvision functional bilinear square resize 1024 -> uint8 RGB; same materialized arrays and unit-float tensor reused by both models",
+  "labels_used": false,
+  "manifest": {
+    "images": 1400,
+    "path": "/home/luqie/projects/mmd/runs/data/mmd-r11-coco/train.json",
+    "selected_manifest_order": [
+      "shuming_1344_00000167.png",
+      "003299.png"
+    ],
+    "sha256": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694"
+  },
+  "resource_preflight": {
+    "mem_available_min_kib": 6291456,
+    "meminfo": {
+      "memavailable_kib": 12617512,
+      "swapfree_kib": 10833132
+    },
+    "memory_psi": [
+      "some avg10=0.00 avg60=0.00 avg300=0.00 total=68156451",
+      "full avg10=0.00 avg60=0.00 avg300=0.00 total=67776585"
+    ],
+    "psi_avg10_max": 1.0
+  },
+  "schema": "mmd-teacher-shared-view-train2-v1",
+  "status": "complete",
+  "student_native_parity": "Student loader parity is not tested here; compare canonical uint8/unit tensor hashes with its CPU transform before using these caches for KD.",
+  "teachers": [
+    {
+      "cache": {
+        "bytes": 58657,
+        "class_order": [
+          "person",
+          "boat",
+          "animal",
+          "seat",
+          "sign",
+          "bicycle",
+          "car",
+          "ball",
+          "light",
+          "garbage can",
+          "uav",
+          "tricycle"
+        ],
+        "path": "runs/ops/heterogeneous-kd-20261209/shared-view2/LT/lt_train2_responses.npz",
+        "query_id_contract": "ordinal 0..299 in raw model output order",
+        "sha256": "6006c74753ae3b63c3d8b26910396366bb6e7c213ce78955d5f79c87e3ced68f",
+        "tensor_shapes": {
+          "boxes_cxcywh": [
+            2,
+            300,
+            4
+          ],
+          "class_logits": [
+            2,
+            300,
+            12
+          ],
+          "class_probabilities": [
+            2,
+            300,
+            12
+          ],
+          "query_id": [
+            2,
+            300
+          ]
+        }
+      },
+      "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+      "cuda_forward_event_seconds": 2.084496643066406,
+      "input_normalization": "model.image_normalize mean/std",
+      "load_and_export_wall_seconds": 4.26560944999801,
+      "peak_allocated_mib": 1797.203125,
+      "peak_reserved_mib": 2464.0,
+      "per_image_cuda_ms": [
+        1394.9615478515625,
+        689.5350952148438
+      ],
+      "precision": "FP32",
+      "response_contract": "raw.logits before sigmoid plus sigmoid probabilities and raw cxcywh boxes",
+      "runtime_sha256": "2b9dff0264ad87b6ddac2d6e5fb560d0105b34346481743ff9ee5c3cb5d371b8",
+      "separate_quality_or_fdr_saved": false,
+      "teacher": "LT-DETR ConvNeXt Large fixed Final72"
+    },
+    {
+      "cache": {
+        "bytes": 59827,
+        "class_order": [
+          "person",
+          "boat",
+          "animal",
+          "seat",
+          "sign",
+          "bicycle",
+          "car",
+          "ball",
+          "light",
+          "garbage can",
+          "uav",
+          "tricycle"
+        ],
+        "path": "runs/ops/heterogeneous-kd-20261209/shared-view2/C4/c4_train2_responses.npz",
+        "query_id_contract": "ordinal 0..299 in raw model output order",
+        "sha256": "391d9edfa201c21b4a70d0512b05066c2ae9553d2980167ddd2895bf9733d70c",
+        "tensor_shapes": {
+          "boxes_cxcywh": [
+            2,
+            300,
+            4
+          ],
+          "class_logits": [
+            2,
+            300,
+            12
+          ],
+          "class_probabilities": [
+            2,
+            300,
+            12
+          ],
+          "query_id": [
+            2,
+            300
+          ]
+        }
+      },
+      "checkpoint_sha256": "ce9127da2f044c1d6c0602391f1267d1abe604c5b0be99f141c9cb838175d12c",
+      "config_sha256": "326e0cb7df6681793b999a47211ff915eb7a5a757f491bbc13a8f2e8040eb11d",
+      "cuda_forward_event_seconds": 0.3002977294921875,
+      "input_normalization": "unit-range RGB; no channel normalization",
+      "load_and_export_wall_seconds": 1.974857606983278,
+      "loaded_ema_sha256": "a9c0bdfaa3d76d4059d7c967170564d7d56239aa1ea55ea3a2e8be627a4964ea",
+      "peak_allocated_mib": 645.8310546875,
+      "peak_reserved_mib": 774.0,
+      "per_image_cuda_ms": [
+        175.8889617919922,
+        124.40876770019531
+      ],
+      "precision": "FP32",
+      "response_contract": "configured pred_logits output including its LQE path, sigmoid probabilities and raw cxcywh boxes",
+      "runtime_sha256": "007175240c0d2949bc8a9450002f6ced6f0a960212ead71a886bd04b06a746d7",
+      "separate_quality_or_fdr_saved": false,
+      "source_archive_sha256": "dd55f0a9f15cae0d72c0a65ac0a370ef652099b51fd52beba477c664c68223b5",
+      "teacher": "DEIM-D-FINE-X HGNetv2-B5 Final100 EMA",
+      "unused_compatibility_shim_calls": {
+        "calflops": 0,
+        "faster_coco_eval": 0
+      }
+    }
+  ]
+}

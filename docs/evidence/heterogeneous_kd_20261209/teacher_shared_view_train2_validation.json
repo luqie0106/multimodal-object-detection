@@ -1,0 +1,65 @@
+{
+  "status": "pass",
+  "validation": "NumPy-only; no torch or CUDA import",
+  "target_root": "/home/luqie/projects/mmd",
+  "remote_run_dir": "runs/ops/heterogeneous-kd-20261209/shared-view2",
+  "canonical_view_file": {
+    "path": "runs/ops/heterogeneous-kd-20261209/shared-view2/canonical_rgb_uint8.npy",
+    "shape": [2, 1024, 1024, 3],
+    "dtype": "uint8",
+    "bytes": 6291584,
+    "sha256": "b07399b5de407ba7edec44ef31949e5151d6e785205ae0bda779bc5cbbc21f1c"
+  },
+  "images": [
+    {
+      "file_name": "shuming_1344_00000167.png",
+      "canonical_rgb_uint8_sha256": "ad19f94e79597eb036771992dbae0c61ab3f3067c7a86642f0d6420c4a63913f",
+      "unit_rgb_chw_f32_sha256": "a819daeda697a12b64224b9b46367848ff14b9b70c4b0be7f65358280fdce23c"
+    },
+    {
+      "file_name": "003299.png",
+      "canonical_rgb_uint8_sha256": "fe9c358b278d4e03e269164eb47c152ac179ce43640d9a0f73fa8ead5272241a",
+      "unit_rgb_chw_f32_sha256": "50f6661e65691cf3d4af403b914e1f244dc7263777a7fed41a303fca720e75a4"
+    }
+  ],
+  "teacher_caches": [
+    {
+      "teacher": "LT",
+      "path": "runs/ops/heterogeneous-kd-20261209/shared-view2/LT/lt_train2_responses.npz",
+      "bytes": 58657,
+      "sha256": "6006c74753ae3b63c3d8b26910396366bb6e7c213ce78955d5f79c87e3ced68f",
+      "keys_shapes": {
+        "class_logits": [2, 300, 12],
+        "class_probabilities": [2, 300, 12],
+        "boxes_cxcywh": [2, 300, 4],
+        "query_id": [2, 300],
+        "image_names": [2],
+        "canonical_rgb_sha256": [2]
+      },
+      "shared_input_sha_match": true
+    },
+    {
+      "teacher": "C4",
+      "path": "runs/ops/heterogeneous-kd-20261209/shared-view2/C4/c4_train2_responses.npz",
+      "bytes": 59827,
+      "sha256": "391d9edfa201c21b4a70d0512b05066c2ae9553d2980167ddd2895bf9733d70c",
+      "keys_shapes": {
+        "class_logits": [2, 300, 12],
+        "class_probabilities": [2, 300, 12],
+        "boxes_cxcywh": [2, 300, 4],
+        "query_id": [2, 300],
+        "image_names": [2],
+        "canonical_rgb_sha256": [2]
+      },
+      "shared_input_sha_match": true
+    }
+  ],
+  "checks": {
+    "canonical_rgb_sha256_recomputed_from_shared_npy": true,
+    "unit_rgb_chw_f32_sha256_recomputed_from_shared_npy": true,
+    "manifest_order_and_image_names_match": true,
+    "query_ordinals_match_0_through_299": true,
+    "outputs_finite": true,
+    "cache_bytes_and_sha_match_model_receipt": true
+  }
+}
