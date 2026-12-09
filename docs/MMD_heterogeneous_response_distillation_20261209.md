@@ -8,7 +8,7 @@
 
 这不是可以立即长训的结论。TX 已有强池候选主要是 H600 评估资产；有界检索没有确认完整 Train1400 类别响应缓存，不能把“模型训练于1400图”当作“缓存预测了1400图”。目前先完成教师缓存准入，再决定是否值得占用今晚 GPU；只拿 WBF 硬框续训不能代替本方案。
 
-精确固定提案见 [protocol.json](https://github.com/luqie0106/multimodal-object-detection/blob/e91da85/research/heterogeneous_kd/protocol.json)，真实教师资产状态见 [教师审计附录](MMD_teacher_asset_audit_20261209.md)。其中 `status` 明确为研究提案，不能作为自动启动长训的授权。
+精确固定提案见 [protocol.json](https://github.com/luqie0106/multimodal-object-detection/blob/1ad667d/research/heterogeneous_kd/protocol.json)，真实教师资产状态见 [教师审计附录](MMD_teacher_asset_audit_20261209.md)。其中 `status` 明确为研究提案，不能作为自动启动长训的授权。
 
 ## 已消费的证据及停止边界
 
@@ -111,7 +111,7 @@ GT是精确坐标监督，教师框不会比GT更真；理论上它不会凭空�
 
 ## 普通续训/蒸馏配对合同
 
-两臂同一母体EMA初始化模型；不把EMA权重与旧raw模型的AdamW moments混用。两臂统一fresh AdamW，trainable lr1e-5、norm/bias wd0、其余wd1.25e-4，warmup100更新；DINO trunk冻结，所有BN running stats锁定eval、affine仍与对照同样训练。batch2/accumulate1、BF16 forward/FP32 loss、梯度clip .1。matcher固定成熟阶段absolute epoch100，不能重置到早期匹配阶段。
+两臂同一母体EMA初始化模型；不把EMA权重与旧raw模型的AdamW moments混用。两臂统一fresh AdamW，trainable lr1e-5、norm/bias wd0、其余wd1.25e-4，warmup100更新；DINO trunk冻结，所有BN running stats锁定eval、affine仍与对照同样训练。batch2/accumulate1、BF16 forward/FP32 loss、梯度clip .1。matcher固定成熟阶段absolute epoch99（与本轮native准入实际调用一致），不能重置到早期匹配阶段。
 
 两臂EMA从已加载母体精确复制、updates=0、decay=.999/warmups200，只有成功optimizer更新才更新。首选固定final EMA，raw final另报但不在评分后择优；保存模型、EMA、优化器、计数、RNG、样本cursor、scheduler与缓存SHA。step0严格检查raw/EMA输出和BN buffer一致；恢复需核对下一更新、跳步和EMA计数。单靠`load_state_dict`成功不算恢复准入。
 
@@ -131,7 +131,7 @@ GT是精确坐标监督，教师框不会比GT更真；理论上它不会凭空�
 
 新增教师成本和共同输入视图的真实GPU smoke已完成：LT/C4分别保留完整原生300×12 logits/probabilities和框；两教师共享PIL bilinear1024 uint8 RGB的SHA经独立复核一致。学生loader逐字节对齐、真实native损失/参数梯度和恢复链路仍由有界准入验证，不能由教师smoke替代。[教师运行回执](evidence/heterogeneous_kd_20261209/teacher_train8_smoke_execution.json)、[共同视图复核](evidence/heterogeneous_kd_20261209/teacher_shared_view_train2_validation.json)。
 
-核心原型：[response.py](https://github.com/luqie0106/multimodal-object-detection/blob/e91da85/research/heterogeneous_kd/response.py)，包含元数据拒绝、GT桥接、家族共识、类别条件KL、几何与质量下界、native criterion包装接口；[cpu_contract.py](https://github.com/luqie0106/multimodal-object-detection/blob/e91da85/research/heterogeneous_kd/cpu_contract.py)验证合成合同。它不是完整训练器，也未宣称真实DEIM输出、训练增强、断点恢复和全链路评分已经准入。
+核心原型：[response.py](https://github.com/luqie0106/multimodal-object-detection/blob/1ad667d/research/heterogeneous_kd/response.py)，包含元数据拒绝、GT桥接、家族共识、类别条件KL、几何与质量下界、native criterion包装接口；[cpu_contract.py](https://github.com/luqie0106/multimodal-object-detection/blob/1ad667d/research/heterogeneous_kd/cpu_contract.py)验证合成合同。它不是完整训练器，也未宣称真实DEIM输出、训练增强、断点恢复和全链路评分已经准入。
 
 最终 `cpu-05` 在TX CPU通过，耗时1.49秒、peak RSS约517MiB，CUDA未初始化；systemd设MemoryMax1GiB/SwapMax0，结束时MemAvailable12663MiB、PSI avg10=0。回执中的两个源码SHA与本分支最终源码一致；包含质量下界、query去重要求、类别顺序/标注拒绝及stub原生接口零KD等价测试。早期fusion环境缺SciPy的失败完整保留，改用已有 `.r45-envs/ltdetr`，未安装依赖。[最终CPU回执](evidence/heterogeneous_kd_20261209/cpu_contract.json)、[阶段日志与资源记录](evidence/heterogeneous_kd_20261209/cpu05/)。合成接口测试不能替代真实native零KD等价、参数梯度和恢复准入。
 
