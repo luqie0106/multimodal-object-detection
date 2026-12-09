@@ -1,0 +1,152 @@
+{
+  "status": "failed",
+  "gpu_used": false,
+  "test1000_read": false,
+  "tests": {
+    "guard_bad_gradient_and_loss": {
+      "status": "passed",
+      "detail": {
+        "healthy": {
+          "error": null,
+          "params_changed": true,
+          "ema_updates": 3,
+          "scheduler_steps": 3,
+          "lr_unchanged": true,
+          "optimizer_state_entries": 2,
+          "counts": {
+            "batch_attempts": 3,
+            "optimizer_calls": 3,
+            "zero_lr_optimizer_calls": 0,
+            "nonzero_lr_optimizer_calls": 3,
+            "full_gradient_audits": 3
+          },
+          "first_records": [
+            {
+              "optimizer_call": 0,
+              "lr_by_group": [
+                0.01
+              ],
+              "zero_lr": false,
+              "post_clip_grad_norm": 0.09999992698431015
+            },
+            {
+              "optimizer_call": 1,
+              "lr_by_group": [
+                0.01
+              ],
+              "zero_lr": false,
+              "post_clip_grad_norm": 0.09999991208314896
+            },
+            {
+              "optimizer_call": 2,
+              "lr_by_group": [
+                0.01
+              ],
+              "zero_lr": false,
+              "post_clip_grad_norm": 0.09999997168779373
+            }
+          ]
+        },
+        "nan_gradient": {
+          "error": "FloatingPointError: non-finite gradient detected before optimizer update",
+          "params_changed": false,
+          "ema_updates": 0,
+          "scheduler_steps": 0,
+          "lr_unchanged": true,
+          "optimizer_state_entries": 0,
+          "counts": {
+            "batch_attempts": 1,
+            "optimizer_calls": 0,
+            "zero_lr_optimizer_calls": 0,
+            "nonzero_lr_optimizer_calls": 0,
+            "full_gradient_audits": 1
+          },
+          "first_records": []
+        },
+        "nan_loss": {
+          "error": "FloatingPointError: non-finite total loss before backward: nan",
+          "params_changed": false,
+          "ema_updates": 0,
+          "scheduler_steps": 0,
+          "lr_unchanged": true,
+          "optimizer_state_entries": 0,
+          "counts": {
+            "batch_attempts": 1,
+            "optimizer_calls": 0,
+            "zero_lr_optimizer_calls": 0,
+            "nonzero_lr_optimizer_calls": 0,
+            "full_gradient_audits": 0
+          },
+          "first_records": []
+        }
+      }
+    },
+    "prediction_and_dtype_guards": {
+      "status": "passed",
+      "detail": {
+        "wrong_autocast": "autocast not effective: pred_logits dtype torch.float16, expected torch.bfloat16",
+        "inf_prediction": "non-finite raw detector prediction: outputs.pred_logits",
+        "inf_anchor_buffer_not_flagged": true
+      }
+    },
+    "epoch_45_to_49_final_semantics_real_chain": {
+      "status": "failed",
+      "error": "AssertionError: ",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/formal-scripts-07/test_formal_cpu.py\", line 390, in main\n    results[name] = {\"status\": \"passed\", \"detail\": fn()}\n  File \"/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/formal-scripts-07/test_formal_cpu.py\", line 383, in <lambda>\n    \"epoch_45_to_49_final_semantics_real_chain\": lambda: test_epoch_boundary(torch, args.source_root),\n  File \"/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/formal-scripts-07/test_formal_cpu.py\", line 264, in test_epoch_boundary\n    assert T.load(out1 / \"best.pth\", weights_only=False)[\"last_epoch\"] == 45\nAssertionError\n"
+    },
+    "loader_budget_700_assertion": {
+      "status": "passed",
+      "detail": {
+        "rejects_non_700_step_or_non_1400_loader": true
+      }
+    },
+    "scheduler_first_steps": {
+      "status": "passed",
+      "detail": {
+        "lr_applied_by_optimizer_call": [
+          [
+            2.5e-06,
+            2.5e-06,
+            5e-05,
+            5e-05,
+            0.0005,
+            0.0005
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            6.250000000000001e-13,
+            6.250000000000001e-13,
+            1.25e-11,
+            1.25e-11,
+            1.25e-10,
+            1.25e-10
+          ],
+          [
+            2.5000000000000003e-12,
+            2.5000000000000003e-12,
+            5e-11,
+            5e-11,
+            5e-10,
+            5e-10
+          ]
+        ],
+        "warmup_iter_effective": 2000,
+        "note": "call0 uses constructor base LR (scheduler runs after the step); call1 is zero-LR; zero-LR calls among first 4: 1",
+        "planned_batches_total": 35000,
+        "not_claimed": "35000 batches are not 35000 non-zero-LR parameter updates"
+      }
+    },
+    "coordinate_end_to_end": {
+      "status": "failed",
+      "error": "AssertionError: 0.33003300330033003",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/formal-scripts-07/test_formal_cpu.py\", line 390, in main\n    results[name] = {\"status\": \"passed\", \"detail\": fn()}\n  File \"/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/formal-scripts-07/test_formal_cpu.py\", line 386, in <lambda>\n    \"coordinate_end_to_end\": lambda: test_coordinates(torch, args.source_root, args.repo_root),\n  File \"/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/formal-scripts-07/test_formal_cpu.py\", line 363, in test_coordinates\n    assert good[\"mAP50-95\"] > 0.99 and good[\"mAP50\"] > 0.99, good[\"mAP50-95\"]\nAssertionError: 0.33003300330033003\n"
+    }
+  }
+}
