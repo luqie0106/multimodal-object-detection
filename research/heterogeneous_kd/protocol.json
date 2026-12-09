@@ -2,6 +2,11 @@
   "schema": "mmd-heterogeneous-kd-proposal-v1",
   "status": "research_proposal_not_formal_training_authorization",
   "data": {"train": "Train1400", "evaluation": "frozen H600 diagnostic only", "forbidden_supervision": ["H600", "Test1000"], "classes": 12},
+  "fixed_pool_evaluation": {
+    "primary": "V36 + R45Best4 + RGB2 mother control; KD replaces only RGB2",
+    "secondary": "V38 + R45Final2+Best2 + RGB2 mother control; KD replaces only RGB2",
+    "heads_and_all_other_parent_budgets": "frozen, no refitting or weight search"
+  },
   "student": {
     "model": "DEIMv2-X RGB-only Final60",
     "checkpoint": "runs/ops/rpsb-train-20261208/rgb-60/final-ema.pth",

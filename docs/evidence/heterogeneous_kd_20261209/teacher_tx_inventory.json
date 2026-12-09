@@ -1,0 +1,213 @@
+{
+  "schema": "mmd-heterogeneous-teacher-tx-inventory-v1",
+  "scope": "Read-only metadata and score receipts. No checkpoint load, inference, GPU work, prediction-array reads, or Test1000 content reads.",
+  "host": "luqie-TX-linux",
+  "tx_checkout_observed": {
+    "branch": "main",
+    "head": "2083d5b",
+    "mem_available_kib": 13043404,
+    "memory_psi": "some avg10=0.00 avg60=0.00 avg300=0.00; full avg10=0.00 avg60=0.00 avg300=0.00"
+  },
+  "c3_deimv2_x": {
+    "checkpoint": {
+      "path": "runs/ops/r38-c3/train/final100-ema.pth",
+      "sha256": "cb8e887c7579c86ac440701591efd98abe182de867f286fae692eb06d43841be",
+      "training": "Train1400, Final100 EMA, 8790 updates"
+    },
+    "candidate_report_path": "runs/ops/r38-c3/endpoint/report.json",
+    "candidate_report": {
+      "split": "H600",
+      "images": 600,
+      "training_images": 1400,
+      "candidate_sha256": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc",
+      "contract": "RGB 1024 FP32; native query-class top300; no NMS; threshold 0; clipped original-normalized cxcywh"
+    },
+    "h600_nms70_single_percent": {
+      "mAP50-95": 54.14872,
+      "AP50": 80.37256,
+      "AP75": 55.77181,
+      "AP90": 26.14554,
+      "AP95": 8.13817
+    },
+    "response_limitation": "Saved candidate rows carry class, confidence, and box geometry; the checked candidate contract does not retain the full [300,12] logits, explicit query IDs, or four-edge FDR distributions."
+  },
+  "rpsb_final60_single_model": {
+    "rgb_only": {
+      "candidate_path": "runs/ops/rpsb-train-20261208/post-rgb/current/export/real/candidates.json.gz",
+      "candidate_sha256": "91b971a813d6e51d71de7fbec238f1d19c681c846414b809b970ef697f6e8d06",
+      "checkpoint_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+      "score_path": "runs/ops/rpsb-train-20261208/post-rgb/attempt-01/score/score.json",
+      "scope": "H600 single model; CPU; no Test1000",
+      "nms70_percent": {
+        "mAP50-95": 55.97215,
+        "AP50": 82.09461,
+        "AP75": 58.58513,
+        "AP90": 26.87378,
+        "AP95": 10.61045
+      },
+      "row_format": ["class", "cx", "cy", "w", "h", "confidence"],
+      "candidate_contract": "RGB 1024 FP32; top300; no NMS; threshold 0; clipped original-normalized cxcywh"
+    },
+    "rpsb": {
+      "candidate_path": "runs/ops/rpsb-train-20261208/post-rpsb/current/export/real/candidates.json.gz",
+      "candidate_sha256": "a274a7c44b6bbd2bdad75c69ec849f56b596bbaff4c0ca8992890321827faaa6",
+      "checkpoint_sha256": "9b33d6f1aee407a664c8968e5c04da6a8523bb67d66a095f1f0672af9e752098",
+      "score_path": "runs/ops/rpsb-train-20261208/post-rpsb/attempt-01/score/score.json",
+      "scope": "H600 single model; CPU; no Test1000",
+      "nms70_percent": {
+        "mAP50-95": 55.93847,
+        "AP50": 81.84046,
+        "AP75": 58.41937,
+        "AP90": 27.12284,
+        "AP95": 11.29747
+      },
+      "row_format": ["class", "cx", "cy", "w", "h", "confidence"],
+      "candidate_contract": "RGB+IR 1024 FP32; top300; no NMS; threshold 0; clipped original-normalized cxcywh"
+    },
+    "training": {
+      "arm": "RGB-only",
+      "epochs": 60,
+      "updates": 42000,
+      "batch": 2,
+      "accumulate": 1,
+      "precision": "BF16",
+      "wall_seconds": 13525.5649,
+      "peak_rss_mib": 2652.69,
+      "ema_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+      "latest_epoch_seconds": 217.17,
+      "mean_optimizer_update_seconds": 0.2986,
+      "peak_allocated_mib": 2976.77,
+      "peak_reserved_mib": 3304
+    },
+    "comparison": {
+      "rpsb_minus_rgb_mAP_pp": -0.03368,
+      "rpsb_minus_rgb_AP90_pp": 0.24907,
+      "rpsb_minus_rgb_AP95_pp": 0.68702,
+      "reported_scene_bootstrap_95ci_mAP_pp": [-0.833, 0.447],
+      "interpretation": "descriptive H600 comparison; interval crosses zero; not evidence of IR-content gain or a production replacement"
+    },
+    "response_limitation": "The exported cache retains top300 class/score/box rows only. It does not retain complete logits, explicit query IDs, or FDR distributions."
+  },
+  "r45_ltdetr": {
+    "strongpool_scope": "H600; no fusion or AP recomputation; existing stage GT qualities reused",
+    "fixed_final72": {
+      "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+      "candidate_sha256": "c97cd7e69eadae23276f79ab63069b0791ab165762d7bc0f74fdeef814cbe4dc",
+      "report_sha256": "dd88f90ceb59731824b5850c034bb3e61a28755f8048163aa8d27920fdeed804",
+      "selection": "fixed-final72",
+      "step": 6300
+    },
+    "h600_selected_best": {
+      "checkpoint_sha256": "dcb79fd7630c4f52d3581281e8c7688bcf678a46e591c6e8836ff6281880355",
+      "candidate_sha256": "47fb54e05e2ac2791a36b35351096a55f996482a4f40180a369b44e5ead78c25",
+      "report_sha256": "5c0a8b25d80120856fa94fe1284eb311c60155ff0fae3e22af933878a3f9e45c",
+      "selection": "h600-selected-best",
+      "step": 5244
+    },
+    "response_limitation": "The sidecar reports exactly 3600 rows for every H600 image (300 queries x 12 classes). Pinned exporter loops query-major then class-major and stores sigmoid(raw.logits), so a strict 12-class-per-query grouping can reconstruct [300,12] probabilities and 300 boxes. Explicit query IDs, pre-sigmoid logits, and FDR distributions are absent. These caches are H600 only, not Train1400 supervision."
+  },
+  "prior_export_cost_receipts": {
+    "c4": {
+      "candidate_path": "runs/incoming/r43-c4/endpoint/candidates.json.gz",
+      "report_path": "runs/incoming/r43-c4/endpoint/report.json",
+      "report_sha256": "6d0599f16ddc1a95f0f59c646e426eab3a6748c3345255e71c83b959d55077e5",
+      "split": "H600",
+      "images": 600,
+      "training_images": 1400,
+      "elapsed_seconds": 117.86183978617191,
+      "resolution": [1024, 1024],
+      "precision": "FP32",
+      "runtime": "Python 3.10.8; torch 2.1.2+cu121; torchvision 0.16.2+cu121; CUDA build 12.1; device cuda:0",
+      "gpu_sku": "not recorded in the endpoint sidecar",
+      "export_wall_images_per_second": 5.09,
+      "existing_nms70_top100_single_percent": {
+        "mAP50-95": 52.92028,
+        "AP90": 24.60788,
+        "AP95": 9.20159
+      },
+      "cost_interpretation": "Historical endpoint wall on an unidentified CUDA device; not an RTX 5050 measurement and not isolated kernel throughput."
+    },
+    "rf_detr": {
+      "native_candidate_path": "runs/val/mmd-r12-rf-native/job-20261128-210723/result/candidates.json.gz",
+      "native_report_path": "runs/val/mmd-r12-rf-native/job-20261128-210723/result/report.json",
+      "native_report_sha256": "b7678d2e28ef47ff5424a505c5d624e6fb0480acd46a3d90dd0c2759fa042a56",
+      "split": "H600",
+      "images": 600,
+      "new_cuda_images": 594,
+      "reused_six_image_audit": ["00000004", "00000022", "00000025", "00000031", "00000034", "00000056"],
+      "resolution": 1024,
+      "precision": "native autocast FP16",
+      "elapsed_seconds": 32811.29980569999,
+      "gpu_sku": "not recorded in the report",
+      "cost_interpretation": "This is complete job wall for a six-image reuse plus 594 new CUDA images, not a pure forward timer. Do not use as a direct RTX 5050 runtime estimate.",
+      "older_predict_report": {
+        "path": "runs/val/mmd-r12-jobs/job-20261128-201216/rf-candidates/report.json",
+        "sha256": "1df401442c8bd5a18fe41e07078d012e7f0b498b9253b271206a40684ba1077d",
+        "images": 600,
+        "precision": "FP32",
+        "elapsed_seconds": "not recorded"
+      },
+      "existing_score_note": "A prior H600 competition score exists, but its predict/raw postprocessing contract is not the Final60 NMS70 single-model contract; not used as a direct paired comparison."
+    },
+    "lt_detr": {
+      "final_candidate_path": "/mnt/mmdtraining/r45-large-1616-01/endpoint-final/candidates.json.gz",
+      "final_report_path": "/mnt/mmdtraining/r45-large-1616-01/endpoint-final/report.json",
+      "final_report_sha256": "dd88f90ceb59731824b5850c034bb3e61a28755f8048163aa8d27920fdeed804",
+      "split": "H600",
+      "images": 600,
+      "training_images": 1400,
+      "resolution": [1024, 1024],
+      "precision": "FP32",
+      "query_class_contract": "300 queries x 12 classes, no NMS, threshold 0; full raw candidate bank",
+      "inference_elapsed_seconds": "not recorded in endpoint sidecar",
+      "cpu_evaluation_seconds": 421.1760910109879,
+      "cpu_evaluation_gpu_forwards": 0,
+    "single_model_score_percent": {
+        "mAP50-95": 52.80630,
+        "AP90": 23.23257,
+        "AP95": 7.81712
+      },
+      "score_contract": "global confidence top300 derived from all 3600 query/class rows, official score cutoff and max100, no NMS; differs from Final60 NMS70",
+      "cost_interpretation": "CPU evaluation seconds are not inference throughput. Fixed Final72 is a usable candidate identity; Best is H600-selected and excluded."
+    }
+  },
+  "gtwise_diagnostic_assets": {
+    "fixed_rpsb_single_score_entry": "research/rpsb_post_score.py on branch origin/research/rpsb-final60-joint-20261208; CPU, reads fixed H600 manifest/GT, no Test1000",
+    "gt_reader": "mmd_r38_r39_v16.json -> research/r45/evaluate.py checked manifest and validation_images -> research/r38_r39_evaluate.py truth_inputs; 4028 H600 GT, 12 classes",
+    "existing_rpsb_complementarity_report": "docs/evidence/rpsb_final60_complementarity/report.json on origin/research/rpsb-final60-joint-20261208; aggregate GT-wise counts/quantiles only, not a persisted per-GT IoU vector",
+    "vector_function": "research/rpsb_final60_complementarity.py::best_per_gt",
+    "reusable_h600_candidate_banks": {
+      "C3": {"path": "runs/ops/r38-c3/endpoint/candidates.json.gz", "sha256": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc"},
+      "RGB_Final60": {"path": "runs/ops/rpsb-train-20261208/post-rgb/current/export/real/candidates.json.gz", "sha256": "91b971a813d6e51d71de7fbec238f1d19c681c846414b809b970ef697f6e8d06"},
+      "RPSB_Final60": {"path": "runs/ops/rpsb-train-20261208/post-rpsb/current/export/real/candidates.json.gz", "sha256": "a274a7c44b6bbd2bdad75c69ec849f56b596bbaff4c0ca8992890321827faaa6"},
+      "C4": {"path": "runs/incoming/r43-c4/endpoint/candidates.json.gz", "sha256": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08"},
+      "LT_Final72": {"path": "/mnt/mmdtraining/r45-large-1616-01/endpoint-final/candidates.json.gz", "sha256": "c97cd7e69eadae23276f79ab63069b0791ab165762d7bc0f74fdeef814cbe4dc"},
+      "RF_native": {"path": "runs/val/mmd-r12-rf-native/job-20261128-210723/result/candidates.json.gz", "sha256": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895"}
+    },
+    "existing_pool_stage_quality": "runs/ops/r45-strong-pool-20261207/attempt-01/results/V36/R45Final/stage_gt_quality.jsonl.gz and R45Best/stage_gt_quality.jsonl.gz; precomputed stage quality exists, but it is not a persisted matched teacher-student residual vector."
+  },
+  "scoped_search": {
+    "searched_roots": [
+      "runs/ops/r38-c3",
+      "runs/ops/r38-round8-production/cache",
+      "runs/ops/r45-strong-pool-20261207",
+      "runs/ops/r45-joint-production-20261207",
+      "runs/ops/r43-production/cache",
+      "runs/val/mmd-r26",
+      "runs/cache/mmd-r24-v1"
+    ],
+    "name_search": "No teacher/train-pred/pred-train/train-cache directory names through runs depth 4.",
+    "conclusion": "No complete Train1400 teacher response cache found in the scoped inventory; global absence is not proven.",
+    "r24_cache": "Synthetic proposal geometry/visual feature assets; not detector class responses or native regression distributions.",
+    "supervision_exclusions": "H600 and Test1000 predictions are not eligible for training supervision; no such prediction arrays were opened here."
+  },
+  "storage_estimate_fp32_per_1400_images": {
+    "300x12_class_logits_bytes": 20160000,
+    "300x4_boxes_bytes": 6720000,
+    "300x4x33_edge_distribution_bytes": 221760000,
+    "total_with_edge_distribution_mib": 237.08,
+    "total_logits_and_boxes_mib": 25.63,
+    "scope": "tensor payload only; excludes index, compression, temporary buffers, and images; arithmetic estimate, not measured on disk"
+  },
+  "gpu_cost": "Unmeasured. Full cache generation requires one 1400-image inference pass per selected teacher; measure a fixed low-cost 4-20 image smoke per family on RTX 5050 before assigning hours. No inference was run in this audit."
+}

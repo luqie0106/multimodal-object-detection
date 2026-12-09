@@ -1,0 +1,24 @@
+{
+  "student": {
+    "path": "runs/ops/rpsb-train-20261208/post-rgb/current/export/real/candidates.json.gz",
+    "sha256": "91b971a813d6e51d71de7fbec238f1d19c681c846414b809b970ef697f6e8d06",
+    "model": "DEIMv2-X RGB-only Final60",
+    "split": "H600"
+  },
+  "teachers": {
+    "LT_Final72": {
+      "path": "/mnt/mmdtraining/r45-large-1616-01/endpoint-final/candidates.json.gz",
+      "sha256": "c97cd7e69eadae23276f79ab63069b0791ab165762d7bc0f74fdeef814cbe4dc",
+      "model": "LT-DETR ConvNeXt Large fixed Final72",
+      "split": "H600",
+      "rows_per_image": 3600,
+      "response_representation": "12 sigmoid probabilities per native query, stored query-major/class-major with repeated shared box; no logits or FDR"
+    },
+    "C4_Final100": {
+      "path": "runs/incoming/r43-c4/endpoint/candidates.json.gz",
+      "sha256": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08",
+      "model": "DEIM-D-FINE-X HGNetv2-B5 fixed Final100 EMA",
+      "split": "H600"
+    }
+  }
+}

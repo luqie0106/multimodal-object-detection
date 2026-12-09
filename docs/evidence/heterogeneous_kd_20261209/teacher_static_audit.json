@@ -1,0 +1,201 @@
+{
+  "guardrails": {
+    "gpu_used": false,
+    "h600_supervision": "forbidden",
+    "prediction_arrays_opened": false,
+    "test1000_supervision": "forbidden"
+  },
+  "known_parent_identities": [
+    {
+      "alias": "A",
+      "checkpoint_identity_only": true,
+      "modality": "RGB-IR-Depth",
+      "model": "YOLO11s Best",
+      "path": "runs/rgbdt/bt1-rgbdt-yolo11s-1024-b4-60ep/weights/best.pt",
+      "run": null,
+      "sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf"
+    },
+    {
+      "alias": "B",
+      "checkpoint_identity_only": true,
+      "modality": "RGB",
+      "model": "YOLO11s Best",
+      "path": "runs/rgbdt/bt1-rgb-yolo11s-1024-b4-60ep/weights/best.pt",
+      "run": null,
+      "sha256": "537cb7cd3f2e786ef1eceaa06fe2a1076c13911f0f428c9db006a72f5e50369d"
+    },
+    {
+      "alias": "B2LongFull",
+      "checkpoint_identity_only": true,
+      "modality": "RGB",
+      "model": "YOLO11s Train2000 Final150",
+      "path": "runs/rgbdt/mmd-r8-e1-B2Long-full-20261126-180534-train/weights/last.pt",
+      "run": null,
+      "sha256": "038c6d592f31920e301ffa460d34199ee35cd8fc9487e79f3a3419129bd7ac47"
+    },
+    {
+      "alias": "R0Full",
+      "checkpoint_identity_only": true,
+      "modality": "RGB",
+      "model": "YOLO11s Train2000 Final150",
+      "path": "runs/rgbdt/mmd-r8-e1-R0-full-20261126-180534-train/weights/last.pt",
+      "run": null,
+      "sha256": "775015f38a0a03a37be7afc7c6922bf7c7cfd83fb15de4823dc1773c383b387b"
+    },
+    {
+      "alias": "R1Full",
+      "checkpoint_identity_only": true,
+      "modality": "RGB",
+      "model": "YOLO11s Train2000 Final150",
+      "path": "runs/rgbdt/mmd-r7-r1-full-20261125-223518-r1-train/weights/last.pt",
+      "run": null,
+      "sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20"
+    },
+    {
+      "alias": "R",
+      "checkpoint_identity_only": true,
+      "modality": "RGB",
+      "model": "RT-DETR Train2000",
+      "path": null,
+      "run": null,
+      "sha256": "73dd9f4c594913e9aa32e34872f71ed212303b376c4ec31db014ae5d649045c1"
+    },
+    {
+      "alias": "D",
+      "checkpoint_identity_only": true,
+      "modality": "RGB",
+      "model": "DEIM-L Final100 EMA",
+      "path": null,
+      "run": "mmd-r12-deim-L-1024-b2-20261127-221714-train",
+      "sha256": "7b4be3a3e29f2fef492c1d01bdfe7aaa11808d0d1c011180712f15905ca4874c"
+    },
+    {
+      "alias": "F",
+      "checkpoint_identity_only": true,
+      "modality": "RGB",
+      "model": "RF-DETR Final last.ckpt",
+      "path": null,
+      "run": null,
+      "sha256": "ba464af687a5f6738c31817462f98e9d407ac4db3390b416a22be0232d313896"
+    },
+    {
+      "alias": "W",
+      "checkpoint_identity_only": true,
+      "modality": "RGB",
+      "model": "DEIMv2-L Best87 EMA, complete four-window A",
+      "path": null,
+      "run": null,
+      "sha256": "9c07f225367b47120a10c93e588d62f496ebe439d42cd519a017e26293c71eb3"
+    },
+    {
+      "alias": "R6",
+      "checkpoint_identity_only": true,
+      "modality": "RGB-IR",
+      "model": "D-FINE-L RGBIR Best",
+      "path": null,
+      "run": null,
+      "sha256": "48e2484819d3a431c47a401d34705f3e6ead46979191cfeb13491aae44738b39"
+    },
+    {
+      "alias": "R7",
+      "checkpoint_identity_only": true,
+      "modality": "RGB-IR",
+      "model": "DEIMv2-L RGBIR 1024 Final100 EMA",
+      "path": null,
+      "run": null,
+      "sha256": "0bacecc1eac8cc2c72ac5b018192ba633d7e344b59dcbce8bb478a5725ff02a6"
+    },
+    {
+      "alias": "XFinal",
+      "checkpoint_identity_only": true,
+      "modality": "RGB",
+      "model": "R28 DEIMv2-X Train1400 Final100 EMA",
+      "path": null,
+      "run": null,
+      "sha256": "592ccd9ca0c2e9bb4d7418f5854584cef18e0416050490514aad0b9271c136ff"
+    },
+    {
+      "alias": "R34",
+      "checkpoint_identity_only": true,
+      "modality": "RGB",
+      "model": "R34 DEIMv2-X Train2000 Final100 EMA",
+      "path": "runs/ops/r34-x-full/train/final100-ema.pth",
+      "run": null,
+      "sha256": "a99c83920c6cf4722b99980f7050fa2f91438b7677e65ede770900d55bf8b57d"
+    },
+    {
+      "alias": "C3",
+      "checkpoint_identity_only": true,
+      "modality": "RGB",
+      "model": "R38 DEIMv2-X Train1400 Final100 EMA",
+      "path": "runs/ops/r38-c3/train/final100-ema.pth",
+      "run": null,
+      "sha256": "cb8e887c7579c86ac440701591efd98abe182de867f286fae692eb06d43841be"
+    },
+    {
+      "alias": "Best",
+      "checkpoint_identity_only": true,
+      "modality": "RGB-IR",
+      "model": "Round8 DEIMv2-L RGBIR 1280 Best79 EMA",
+      "path": null,
+      "run": null,
+      "sha256": "0f271d57ebcec623ee73eb173cfd2bece4e149db4068676477512fe12d58d5f7"
+    },
+    {
+      "alias": "Final",
+      "checkpoint_identity_only": true,
+      "modality": "RGB-IR",
+      "model": "Round8 DEIMv2-L RGBIR 1280 Final100 EMA",
+      "path": null,
+      "run": null,
+      "sha256": "e888d72ed1cb1cf7751d115a7648e0059b95c6fca63f933c7f52c10a8b0d45ed"
+    }
+  ],
+  "known_r38_candidate": {
+    "architecture": "DEIMv2-DINOv3-X",
+    "candidate_family": "deim",
+    "candidate_sha256": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc",
+    "checkpoint_sha256": "cb8e887c7579c86ac440701591efd98abe182de867f286fae692eb06d43841be",
+    "contract": {
+      "color": "RGB",
+      "coordinates": "clipped-original-normalized-cxcywh",
+      "input_size": [
+        1024,
+        1024
+      ],
+      "model": "R38-DEIMv2-X",
+      "nms": false,
+      "normalization": "ImageNet",
+      "precision": "FP32",
+      "topk": 300,
+      "version": "mmd-native-rgb1024-v1",
+      "weights": "Final100-EMA"
+    },
+    "images": 600,
+    "reason": "The checked-in candidate receipt identifies the split as H600, not Train1400.",
+    "source_receipt_sha256": "61e0d885e80a6ce34c42b11be99423a449147b0a2c64ecc4449d32614eaf3f40",
+    "split": "H600",
+    "supervision_eligible": false,
+    "training_images": 1400
+  },
+  "live_train1400_cache_audit": {
+    "expected_fields": [
+      "model/checkpoint/config identity and SHA256",
+      "exact split and image manifest identity",
+      "per-image prediction completeness and cache index SHA256",
+      "class-response representation and shape",
+      "query IDs and native box representation, if retained",
+      "native regression distributions, if retained",
+      "coordinate and score contract",
+      "training overlap and whether outputs are in-sample"
+    ],
+    "reason": "This receipt covers checked-in metadata only. Live cache inventory is stored separately in teacher_tx_inventory.json.",
+    "status": "static_only"
+  },
+  "schema": "mmd-heterogeneous-teacher-static-audit-v1",
+  "scope": "checked-in receipts only; no prediction values, checkpoints, or image data read",
+  "source_files": {
+    "docs/evidence/r38_round8/r38_evaluation.json": "c50491dea16ba9f314e79004f4b253fbbe4060360923e2369839da644fd30e86",
+    "research/r38_round8/production_sources.json": "d3c2f98d012ee4beb3ba2c31e499563121b90d6eaa68d78009023f29ca344e38"
+  }
+}

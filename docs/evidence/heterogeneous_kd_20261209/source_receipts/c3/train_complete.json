@@ -1,0 +1,140 @@
+{
+  "identity": {
+    "protocol": "mmd-r38-c3-v1",
+    "training_images": 1400,
+    "checkpoint_epoch": 100,
+    "recipe": {
+      "schema": "mmd-r28-deimv2-x-v1",
+      "id": "deimv2-x-1400",
+      "repository": "https://github.com/Intellindust-AI-Lab/DEIMv2",
+      "commit": "f005f50ce565e63f6c298feccb51901a98c3d035",
+      "source_root": "runs/ops/r15-research/deimv2/DEIMv2-f005f50ce565e63f6c298feccb51901a98c3d035",
+      "source_archive": "runs/ops/r15-research/deimv2/DEIMv2-f005f50ce565e63f6c298feccb51901a98c3d035.zip",
+      "source_archive_url": "https://codeload.github.com/Intellindust-AI-Lab/DEIMv2/zip/f005f50ce565e63f6c298feccb51901a98c3d035",
+      "source_archive_sha256": "cb9ad7c72b25ab22388c30631ded5a2ffaf54e897bdd421777d3a482923e5a9e",
+      "upstream_config": "configs/deimv2/deimv2_dinov3_x_coco.yml",
+      "initialization": {
+        "path": "weights/pretrained/deimv2/deimv2_dinov3_x_coco.safetensors",
+        "url": "https://huggingface.co/Intellindust/DEIMv2_DINOv3_X_COCO/resolve/b1d81486dce5686b2afcd38a231d086d142c996d/model.safetensors",
+        "revision": "b1d81486dce5686b2afcd38a231d086d142c996d",
+        "sha256": "c15e1860118e6841f8f803219507dbfb630c2aa0164ab723c339b94e554bae7f",
+        "bytes": 205313972
+      },
+      "data_root": "runs/data/mmd-r11-coco",
+      "training_images": 1400,
+      "validation_images": 600,
+      "epochs": 100,
+      "save_epochs": [
+        25,
+        50,
+        75,
+        100
+      ],
+      "selection": "final100 EMA primary; native H600-selected best EMA secondary",
+      "imgsz": 1024,
+      "batch_size": 2,
+      "accumulate": 8,
+      "workers": 2,
+      "seed": 0,
+      "amp": true,
+      "flat_epoch": 50,
+      "no_aug_epoch": 8,
+      "warmup_epochs": 3,
+      "matcher_change_epoch": 83,
+      "learning_rate_reference_batch": 32,
+      "ema_decay": 0.99995,
+      "ema_warmups": 2000,
+      "minimum_free_mib": 512,
+      "runtime": {
+        "torch": "2.7.1+cu128",
+        "torchvision": "0.22.1+cu128",
+        "transformers": "4.51.3"
+      },
+      "smoke_budget_seconds": 5400,
+      "formal_budget_seconds": 129600,
+      "notes": [
+        "Proposal before CUDA admission; GPU requires explicit user authorization",
+        "X uses DINOv3-S+ with SwiGLU and six decoder layers; all backbone parameters trainable",
+        "Official X58 retimed to100, matcher45/50*92 rounded83; global LR2.5e-4, DINO5e-6",
+        "Fixed1024 RGB, AMP, b2/a8 effective16; no automatic resolution or batch changes",
+        "No validation-driven rollback, no early stopping, no H600-driven hyperparameter revision",
+        "36h GPU workload budget uses epoch-boundary pause, resume requires remaining/new authorization"
+      ]
+    },
+    "c3": {
+      "schema": "mmd-r38-c3-v1",
+      "parent_recipe": "mmd_r28_deimv2_x.json",
+      "parent_recipe_sha256": "62e5895001626f01ed8453d6d8dd3962f444056635b76b853aaef106d3db015b",
+      "selection": "fixed Final100 EMA",
+      "crop_fraction": 0.25,
+      "crop_scale": 0.625,
+      "crop_min_side_pixels": 1,
+      "slot_policy": "every fourth b2 minibatch; phase rotates by epoch; shuffled images once per epoch",
+      "corner_policy": "balanced four-corner cycle, offset by epoch; no GT-dependent choice",
+      "crop_transforms": [
+        "Resize",
+        "ConvertPILImage",
+        "Normalize",
+        "ConvertBoxes"
+      ],
+      "slot": {
+        "baseline": "V16",
+        "mode": "add",
+        "weight": 4,
+        "readout": "full-image RGB1024"
+      },
+      "training_images": 1400,
+      "checkpoint_epoch": 100,
+      "batch_size": 2,
+      "accumulate": 8,
+      "wall_seconds": 180000,
+      "smoke_epochs": [
+        4,
+        50,
+        92
+      ],
+      "smoke_batches_per_phase": 64
+    },
+    "recipe_sha256": "81bdb734e27b0d1fc7f06f5845496be9d439abb1c3959dbc298299355abac520",
+    "data_manifest_sha256": "3b397faaad481fa53d6c1b717c271f04c152ea044a0655c8d7d85d49af7913f6",
+    "annotation_sha256": {
+      "train.json": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+      "val.json": "0c57974a0a4e56f102a8da8deffcb10e99875bccddc73449291139133ade304d"
+    },
+    "sources": {
+      "r28_deimv2.py": "0d5c32330746f26bed27fbc945cf5b41a798ccc63e66527ebab03095554090fc",
+      "r15_deimv2.py": "d595e3716ff69f5bc5c6751753874752ef4222a4ddebe01353080d259e3c2824",
+      "r11_deim.py": "72b8288223e34e3561cad7fb0ddcbed76872efdb0f5419469d441444a32bd83c",
+      "r11_deim_runtime.py": "5d9dcaa5f9e8d36fd166b774da08316caf907cbf71ce85dd35b4a0128bec0a9e",
+      "r12_deim_transforms.py": "c554d33d9c61839ce096794a6cf7feda71cc919676da5972f117a6d6f11a7fb9",
+      "r7_rtdetr.py": "853bfd8e7aec8416005822f8ac4869cd9879494b05912a6ab5605ecf32f9fb2e",
+      "r4b_collect_candidates.py": "ee934b728e996f95954413999ea80ed68c3163d432d5bff6b238221968d58a49",
+      "train_bt.py": "15f2b079c79a25bf1a9ac06b0b3d1fb07a99c2586ec9092780c6b01683dbdaf9",
+      "e05_competition_eval.py": "22e1ed8895aa9081875fd4385369caa3cf64fad89a6a3bbbd102f1f57ce728a2",
+      "r28_managed_worker.py": "74df75c1dbec2cabf16d78056eec62a3220540ae9fb50ef0f87603ad5cd104ab",
+      "r28_recovery.py": "111ef8885a04391a12eb8ed636aae924826e3457c1235fbb693c7b18549914f0",
+      "research/r37_scale/crop.py": "0c0101e50feb551884039b767b4fa40c261218fdf10d7488224ef6de4810ec6d",
+      "r38_data.py": "079512deb5b9c56eda252d6164a6b9fddea119776c85af89c4d2c32236bd6ccd",
+      "r38_train.py": "52826dba0e8c8bd0acabe7036992e665f27cbe4759e20fd749cc14622d6c1273",
+      "r38_export.py": "f35fd4b7d9c0cf00964b41e48a4ce5ce1a3acdb820c08e60338f2a991f33fa0b",
+      "r38_cpu.py": "3ade11143de6abfdb52306e73fe1d15b58b3ea4c2a67d41f25d1579d333208b9",
+      "r38_runtime.py": "2e04215da4aea62dcfaa8db04a04ba4ed1183def222168a022780a47ce47b9cf",
+      "r38_gpu_admission.py": "511876354c25fad7e34a8381afb0ecd4f58cef6e0309956ce806181ce6f4ba05",
+      "run_mmd_r38_windows.ps1": "291058591073df8c40da6a2f14ca6e941124a325b91ac1395f25763b04c9fc88",
+      "r5a_windows_process.ps1": "8f5242fcf72c3453afeaa8d438814213d8db6f6069707b6e932621f5e318ff4a",
+      "r18_windows_gpu.ps1": "585368ace6f2244925362a0ae9c01fd517585e460c46074446c98ede817356b0"
+    }
+  },
+  "epochs": 100,
+  "boundaries": 8800,
+  "applied_optimizer_steps": 8790.0,
+  "full_state_sha256": "66fc5e4fdf3596cf62f9c1a52a9d55f4144a0f45437342f8856995ef7486fb27",
+  "selected": "final100-ema.pth",
+  "ema_sha256": "cb8e887c7579c86ac440701591efd98abe182de867f286fae692eb06d43841be",
+  "counters": {
+    "boundary_attempts": 8800,
+    "optimizer_updates": 8790,
+    "amp_skips": 10,
+    "ema_updates": 8790
+  }
+}
