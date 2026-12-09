@@ -302,7 +302,7 @@ def audit_optimizer_groups(model, optimizer) -> dict[str, Any]:
             counts[name] += 1
             grouped[group_index].append(name)
             group_for_name[name] = group_index
-    unassigned = sorted(set(by_id) - set(counts))
+    unassigned = sorted(set(by_id.values()) - set(counts))
     duplicated = sorted(name for name, count in counts.items() if count != 1)
     if foreign or unassigned or duplicated:
         raise ValueError(
@@ -342,7 +342,7 @@ def audit_optimizer_groups(model, optimizer) -> dict[str, Any]:
         })
     if bad_hyperparameters:
         raise ValueError(f"optimizer LR/decay assignment mismatch: {bad_hyperparameters[:20]}")
-    trainable_numel = sum(params[name].numel() for name in by_id)
+    trainable_numel = sum(params[name].numel() for name in by_id.values())
     return {
         "learning_rate_policy": {"backbone": 2.5e-6, "pretrained_encoder_decoder_and_box_fdr": 5e-5,
                                  "fresh_classification_and_denoising_heads": 5e-4},
