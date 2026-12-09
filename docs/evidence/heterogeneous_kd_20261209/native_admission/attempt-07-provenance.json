@@ -1,0 +1,71 @@
+{
+  "run": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-07/attempt-07",
+  "root_checkout_observed": {
+    "head": "2083d5b92b1c7edcd2a7e19880832fbc9caa95e1"
+  },
+  "deimv2_source_archive_sha256": "cb9ad7c72b25ab22388c30631ded5a2ffaf54e897bdd421777d3a482923e5a9e",
+  "student": "DEIMv2-X RGB-only Final60 EMA",
+  "student_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+  "final60_sha256_verified": true,
+  "teachers": {
+    "LT": {
+      "path": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/shared-view2/LT/lt_train2_responses.npz",
+      "sha256": "6006c74753ae3b63c3d8b26910396366bb6e7c213ce78955d5f79c87e3ced68f",
+      "bytes": 58657,
+      "query_contract": "native ordinal 0..299",
+      "response": "raw class logits + sigmoid probabilities",
+      "box_contract": "native cxcywh normalized on exact saved canonical RGB view"
+    },
+    "C4": {
+      "path": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/shared-view2/C4/c4_train2_responses.npz",
+      "sha256": "391d9edfa201c21b4a70d0512b05066c2ae9553d2980167ddd2895bf9733d70c",
+      "bytes": 59827,
+      "query_contract": "native ordinal 0..299",
+      "response": "raw class logits + sigmoid probabilities",
+      "box_contract": "native cxcywh normalized on exact saved canonical RGB view"
+    }
+  },
+  "train_manifest_sha256": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+  "images": [
+    "shuming_1344_00000167.png",
+    "003299.png"
+  ],
+  "canonical_rgb_sha256": [
+    "ad19f94e79597eb036771992dbae0c61ab3f3067c7a86642f0d6420c4a63913f",
+    "fe9c358b278d4e03e269164eb47c152ac179ce43640d9a0f73fa8ead5272241a"
+  ],
+  "gt_counts": [
+    1,
+    8
+  ],
+  "preprocess": "PIL/torchvision bilinear square1024; each student loader RGB tensor byte-equal to cached common view",
+  "supervision": "Train1400 only; H600 and Test1000 forbidden",
+  "candidate_rows": "two teacher native query arrays only",
+  "precision": "BF16 forward, FP32 outputs/losses",
+  "physical_batch": 2,
+  "accumulation": 1,
+  "optim": {
+    "type": "AdamW fresh per arm",
+    "lr": 1e-05,
+    "weight_decay": 0.000125,
+    "norm_bias_decay": 0,
+    "clip_norm": 0.1
+  },
+  "ema": {
+    "initialized_from_mother": true,
+    "updates_at_start": 0,
+    "decay": 0.999,
+    "warmups": 200,
+    "successful_steps_only": true
+  },
+  "criterion_epoch": 99,
+  "kd_weights": {
+    "geometry": 0.25,
+    "class_conditional": 0.1,
+    "quality_floor": 0.1
+  },
+  "codes": {
+    "response_sha256": "bedc7669dfe69a06bff76f82a8683a5b0d52448b25e00b5b9a6f4b229f0d4621",
+    "script_sha256": "313cd1844508a5bf780777647b286b4e910549ed23c49423031f225dbbefcce3"
+  }
+}

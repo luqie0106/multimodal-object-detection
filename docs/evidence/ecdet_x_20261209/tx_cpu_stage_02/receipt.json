@@ -1,0 +1,13 @@
+{
+  "status": "failed",
+  "stage": "official_weight_cpu_load",
+  "host": "luqie-TX-linux",
+  "device": "cpu",
+  "errors": [
+    {
+      "type": "ValueError",
+      "message": "effective config differs from the frozen R46 full-finetune recipe",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/agent-scripts-02/load_pretrained_cpu.py\", line 56, in main\n    contract = data_contract(cfg, source)\n  File \"/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/agent-scripts-02/admission_core.py\", line 330, in data_contract\n    raise ValueError(\"effective config differs from the frozen R46 full-finetune recipe\")\nValueError: effective config differs from the frozen R46 full-finetune recipe\n"
+    }
+  ]
+}

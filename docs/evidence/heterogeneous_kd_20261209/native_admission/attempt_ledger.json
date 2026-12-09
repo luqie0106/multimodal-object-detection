@@ -1,0 +1,129 @@
+{
+  "schema": "mmd-heterogeneous-kd-native-admission-ledger-v1",
+  "observed_at_utc": "2026-12-09T11:17:37+00:00",
+  "host": "luqie-TX-linux",
+  "attempts": [
+    {
+      "attempt": "03",
+      "unit": "mmd-kd-native-admission-20261209-03.service",
+      "run_path": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-03",
+      "exit_code": 1,
+      "phase": "launcher environment substitution before training",
+      "failure": "LT_SHARED_VIEW_CACHE was unset; shell strict mode exited at run_native_admission.sh line 8. Journal records status=1/FAILURE; no attempt directory or launcher exit receipt was created.",
+      "source_sha256": {
+        "native_admission.py": "6247646e73d3c9000e3f14211ba9944a1a167c2d7baf5241141f139247128859",
+        "response.py": "bedc7669dfe69a06bff76f82a8683a5b0d52448b25e00b5b9a6f4b229f0d4621",
+        "run_native_admission.sh": "fd4b085e2610c660483cb237658216a3a12c853f82e5ea3aa990f49fba220f9e"
+      }
+    },
+    {
+      "attempt": "04",
+      "unit": "mmd-kd-native-admission-20261209-04.service",
+      "run_path": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-04",
+      "exit_code": 1,
+      "phase": "CPU data/config setup before CUDA updates",
+      "failure": "ModuleNotFoundError: No module named engine while importing YAMLConfig; launcher exit_code.txt=1.",
+      "source_sha256": {
+        "native_admission.py": "6247646e73d3c9000e3f14211ba9944a1a167c2d7baf5241141f139247128859",
+        "response.py": "bedc7669dfe69a06bff76f82a8683a5b0d52448b25e00b5b9a6f4b229f0d4621",
+        "run_native_admission.sh": "bd727378871c14eba3df001882909c1b6e817fdc8d2fba46ad0dc4199eb32a30"
+      }
+    },
+    {
+      "attempt": "05",
+      "unit": "mmd-kd-native-admission-20261209-05.service",
+      "run_path": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-05/attempt-05",
+      "exit_code": 1,
+      "phase": "model loaded; trainability validation before optimizer update",
+      "failure": "Unexpected frozen non-trunk parameters: detector.decoder.up and detector.decoder.reg_scale. These are immutable native FDR support parameters; code filter was corrected in a later source revision. launcher exit_code.txt=1.",
+      "source_sha256": {
+        "native_admission.py": "a08f4c51c85e7af160dd4fed92bd82af2a386efe8f8f821ffbca86cee99d4c13",
+        "response.py": "bedc7669dfe69a06bff76f82a8683a5b0d52448b25e00b5b9a6f4b229f0d4621",
+        "run_native_admission.sh": "7a4fb303e494acad5a509fbcf776339db82f1d933264f4330c11efc757c1c6ee"
+      }
+    },
+    {
+      "attempt": "06",
+      "unit": "mmd-kd-native-admission-20261209-06.service",
+      "run_path": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-06/attempt-06",
+      "exit_code": 1,
+      "phase": "CUDA model setup/provenance construction before gradient updates",
+      "failure": "UnboundLocalError: frozen_nontrunk referenced before assignment while constructing provenance; launcher exit_code.txt=1. No training updates.",
+      "source_sha256": {
+        "native_admission.py": "2b9e9464d2874195e119f65b9da07e194178b0b441a49dc499d78c67b9b17dc4",
+        "response.py": "bedc7669dfe69a06bff76f82a8683a5b0d52448b25e00b5b9a6f4b229f0d4621",
+        "run_native_admission.sh": "7b4e0e825ca51feb8bcb1e03c1b2d5962737e4e8a09d4b7cea48b22564c80d32"
+      }
+    },
+    {
+      "attempt": "07",
+      "unit": "mmd-kd-native-admission-20261209-07.service",
+      "run_path": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261209/native-admission-07/attempt-07",
+      "exit_code": 0,
+      "launcher_exit_code": 0,
+      "phase": "two-arm native KD update, gradient probe, and save/restore replay completed",
+      "status": "partial_resume_mismatch",
+      "admission_passed": false,
+      "source_sha256": {
+        "native_admission.py": "313cd1844508a5bf780777647b286b4e910549ed23c49423031f225dbbefcce3",
+        "response.py": "bedc7669dfe69a06bff76f82a8683a5b0d52448b25e00b5b9a6f4b229f0d4621",
+        "run_native_admission.sh": "47a1590aea093a5726902335558d91648b1522dba8b91ee2209ed0becb939c87"
+      },
+      "receipt": "attempt-07-receipt.json",
+      "provenance": "attempt-07-provenance.json",
+      "gpu_seconds": 4.989495410001837,
+      "wall_seconds": 13.045213242003229,
+      "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "peak_allocated_mib": 2939.0224609375,
+      "peak_reserved_mib": 3248.0,
+      "student": "DEIMv2-X RGB-only Final60 EMA; strict SHA-verified load",
+      "train_images": [
+        "shuming_1344_00000167.png",
+        "003299.png"
+      ],
+      "updates": {
+        "ordinary": 2,
+        "kd_unique": 2,
+        "kd_replay_for_comparison": 1,
+        "ema_updates_each": 2
+      },
+      "zero_kd_native_loss_parity": true,
+      "sanitizer_guard_calls_finite": 150,
+      "bn_buffers_unchanged": true,
+      "frozen_trunk_unchanged": true,
+      "model_and_ema_updated": true,
+      "kd_gradient_observed": true,
+      "kd_losses": [
+        0.0051256343722343445,
+        0.0014913443010300398
+      ],
+      "score_gradient_dot_cosine": [
+        [
+          -0.00020346705935025966,
+          -0.019687594466795653
+        ],
+        [
+          1.1756914773286553e-05,
+          0.0015121577847786987
+        ]
+      ],
+      "resume_comparison": {
+        "model_exact": false,
+        "ema_exact": false,
+        "optimizer_exact": false,
+        "ema_updates_equal": true,
+        "uninterrupted_sha256": {
+          "model": "6e75801d9300283869aef76615f35209d13ff8c4d302873db02c2778d508aec2",
+          "ema": "149f6caea46eb4e705092c3dc55839403f12ca97db267779feaf7d08df1a4693",
+          "optimizer": "a5aaa54f54b5701e9267cd28dc54fcc9cf40169176b18db5af224b69c367ecf1"
+        },
+        "resumed_sha256": {
+          "model": "8f87db83401b2f30c0546189c27d8b968b5cbe2ad5236b36d8b2b63c92e905f7",
+          "ema": "ab93b12a6c98776973b8ef1f3a52589cd82b21c53cfdf95bd287ee0575ec1412",
+          "optimizer": "7cadf8d9ae94bccdca460749525b18ac6a0e86b45cd79f7512c49ed503218c29"
+        }
+      },
+      "export_inference_score_archive_handoff": "NOT RUN; no efficacy or full-chain claim"
+    }
+  ]
+}

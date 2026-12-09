@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-09T11:11:31Z",
+  "updated_utc": "2026-12-09T11:19:42Z",
   "expected_identity": {
     "filename": "ecdet_x_o3652coco.pth",
     "bytes": 200357826,
@@ -37,7 +37,32 @@
     "archive_path": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/EdgeCrafter-d8752b75.zip",
     "archive_bytes": 1018958,
     "archive_sha256": "a993e375964d476c61cddd81e5ac6cfe233b2b75b6b86a98d97ce4e50cc8606a",
-    "extracted_tree_member_verification": "pending_cpu_stage"
+    "extracted_tree_member_verification": {
+      "status": "passed",
+      "exact_file_set": true,
+      "member_count": 75,
+      "all_member_bytes_match_archive": true
+    },
+    "upstream_criterion_sha256": "298cc31b119b7a60e063559c820bdad750b0148e22b9d5a64d82ae074025f235",
+    "patched_criterion_sha256": "bfddfb21ac0d9659b64762d107d488e66bef0d6538b5beb0ef64e5096678691f",
+    "raw_loss_guard_cpu_validation": {
+      "torch_version": "2.7.1+cu128",
+      "device": "cpu",
+      "finite_value_preserved": true,
+      "nan_raises": true,
+      "positive_infinity_raises": true,
+      "negative_infinity_raises": true
+    }
+  },
+  "config_overlay": {
+    "status": "passed",
+    "path": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/config-overlay-03",
+    "files_sha256": {
+      "dataset/coco.yml": "24f2223471325157f4e8aa3e8b1d99a93b6cae214228725fa23a9aa6b7d9f542",
+      "ecdet/ecdet.yml": "cade384d0222c52fb7efdd66122c471edbca3f36e8845292fd9098bb0dc2e038",
+      "ecdet/ecdet_x_tx_1024_mmd.yml": "6fd6834a9d330a7d378bd016388061b51782cffa6430842edd18ec30adba77e0",
+      "ecdet/ecdet_x_tx_1024_mmd_formal.yml": "463f51b9594cc0219f8716073aa8e43952607d4ef0b70699556942928fd779f0"
+    }
   },
   "cpu_stage_01": {
     "unit": "mmd-ecdet-cpu-load-20261209",
@@ -50,8 +75,18 @@
     "config_overlay_completed": false,
     "cpu_model_load_started": false
   },
-  "next_attempt": {
+  "cpu_stage_02": {
     "unit": "mmd-ecdet-cpu-load-02-20261209",
+    "exit_code": 1,
+    "failure": "wrongly used epochs=1 base overlay; data_contract requires frozen 50e full-finetune overlay",
+    "weight_sha_check_passed": true,
+    "source_archive_verification_passed": true,
+    "config_overlay_build_passed": true,
+    "cpu_model_weight_load_started": false,
+    "logs": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/tx-cpu-load-02/"
+  },
+  "next_attempt": {
+    "unit": "mmd-ecdet-cpu-load-03-20261209",
     "script": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/agent-scripts-02/tx_cpu_load_job.sh",
     "run_directory": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/tx-cpu-load-02/",
     "status": "script corrected and synced; launch pending"
