@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-09T10:52:50Z",
+  "updated_utc": "2026-12-09T11:11:31Z",
   "stage": "ecdet_x_migration_and_admission",
   "status": "in_progress",
   "official_checkpoint": {
@@ -20,13 +20,14 @@
       "git_ignored": true
     },
     "tx_copy": {
-      "status": "transferred_sha_pending",
+      "status": "canonical_sha_verified",
       "transfer_session_id": 94111,
       "completion_exit_code": 0,
       "transferred_bytes": 200357826,
       "transferred_path": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/ecdet_x_o3652coco.wap-relay.part",
-      "canonical_checkpoint_path_sha256_pending": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/ecdet_x_o3652coco.pth",
-      "sha256_verified": null
+      "canonical_path": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/ecdet_x_o3652coco.pth",
+      "canonical_bytes_verified": 200357826,
+      "sha256_verified": "be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c"
     }
   },
   "source": {
@@ -36,14 +37,28 @@
     "archive_sha256": "a993e375964d476c61cddd81e5ac6cfe233b2b75b6b86a98d97ce4e50cc8606a",
     "tx_archive_and_extraction_verified": true
   },
+  "cpu_stage_01": {
+    "unit": "mmd-ecdet-cpu-load-20261209",
+    "exit_code": 1,
+    "failure": "wrong archive path passed to prepare_patched_source; actual archive is EdgeCrafter-d8752b75.zip",
+    "weight_size_sha_check_passed": true,
+    "strict_cpu_load_started": false,
+    "logs": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/tx-cpu-load-01/"
+  },
+  "cpu_stage_02": {
+    "unit": "mmd-ecdet-cpu-load-02-20261209",
+    "status": "script corrected and synced; launch pending",
+    "script": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/agent-scripts-02/tx_cpu_load_job.sh",
+    "run_directory": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/tx-cpu-load-02/"
+  },
   "implementation": {
     "config": "research/ecdet_x/ecdet_x_tx_1024_mmd.yml",
     "formal_config": "research/ecdet_x/ecdet_x_tx_1024_mmd_formal.yml",
     "strict_loader": "research/ecdet_x/pretrained_init.py",
     "bounded_admission_entry": "research/ecdet_x/train_admission.py",
-    "raw_loss_fail_closed_source_patch": "prepared_not_yet_applied_or_cpu-validated_on_tx",
+    "raw_loss_fail_closed_source_patch": "prepared_not_yet_applied_or_cpu_validated_on_tx",
     "source_config_overlay_builder": "prepared_not_yet_run_on_tx",
-    "real_cpu_model_weight_load": "pending_remote_sha_and_config_review",
+    "real_cpu_model_weight_load": "pending",
     "gpu_train_restore_admission": "pending",
     "h600_subset_export_score_archive_handoff": "pending"
   },

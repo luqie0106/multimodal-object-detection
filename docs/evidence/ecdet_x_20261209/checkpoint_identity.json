@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "updated_utc": "2026-12-09T11:11:31Z",
+  "expected_identity": {
+    "filename": "ecdet_x_o3652coco.pth",
+    "bytes": 200357826,
+    "sha256": "be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c",
+    "official_url": "https://github.com/capsule2077/edgecrafter/releases/download/edgecrafterv1_o365/ecdet_x_o3652coco.pth"
+  },
+  "wap_source": {
+    "download_exit_code": 0,
+    "bytes": 200357826,
+    "sha256": "be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c"
+  },
+  "mac_copy": {
+    "path": "wap-transfer/ecdet_x_o3652coco.pth",
+    "bytes": 200357826,
+    "sha256": "be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c",
+    "git_ignored": true
+  },
+  "tx_transfer": {
+    "session_id": 94111,
+    "exit_code": 0,
+    "files_transferred": 1,
+    "reported_bytes": 200357826,
+    "staged_path": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/ecdet_x_o3652coco.wap-relay.part"
+  },
+  "tx_canonical": {
+    "path": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/ecdet_x_o3652coco.pth",
+    "bytes": 200357826,
+    "sha256": "be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c",
+    "hash_verified_before_utc": "2026-12-09T11:11:31Z",
+    "identity_match": true
+  },
+  "source_identity": {
+    "commit": "d8752b75c9beaecfcdd0e5cd207bae3b6946ae23",
+    "archive_path": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/EdgeCrafter-d8752b75.zip",
+    "archive_bytes": 1018958,
+    "archive_sha256": "a993e375964d476c61cddd81e5ac6cfe233b2b75b6b86a98d97ce4e50cc8606a",
+    "extracted_tree_member_verification": "pending_cpu_stage"
+  },
+  "cpu_stage_01": {
+    "unit": "mmd-ecdet-cpu-load-20261209",
+    "exit_code": 1,
+    "logs": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/tx-cpu-load-01/",
+    "failure_stage": "prepare_patched_source input path resolution",
+    "error": "FileNotFoundError: /home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/EdgeCrafter-d8752b75c9beaecfcdd0e5cd207bae3b6946ae23.zip; actual verified archive path is EdgeCrafter-d8752b75.zip",
+    "checkpoint_sha_check_passed_before_failure": true,
+    "prepare_patched_source_completed": false,
+    "config_overlay_completed": false,
+    "cpu_model_load_started": false
+  },
+  "next_attempt": {
+    "unit": "mmd-ecdet-cpu-load-02-20261209",
+    "script": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/agent-scripts-02/tx_cpu_load_job.sh",
+    "run_directory": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/tx-cpu-load-02/",
+    "status": "script corrected and synced; launch pending"
+  }
+}
