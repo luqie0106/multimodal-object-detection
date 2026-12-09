@@ -93,6 +93,30 @@ def gradient_evidence(model):
     return grad_norm, finite, nonzero_tensors, candidates
 
 
+def require_finite_predictions(outputs, prefix="outputs"):
+    """Reject NaN/inf detector predictions before matcher/loss sanitizers run."""
+    import torch
+
+    checked = []
+    def visit(value, path):
+        if isinstance(value, dict):
+            for key, child in value.items():
+                child_path = f"{path}.{key}"
+                if torch.is_tensor(child) and key.startswith("pred_") and child.is_floating_point():
+                    if not torch.isfinite(child).all():
+                        raise FloatingPointError(f"non-finite raw detector prediction: {child_path}")
+                    checked.append({"path": child_path, "dtype": str(child.dtype),
+                                    "shape": list(child.shape)})
+                else:
+                    visit(child, child_path)
+        elif isinstance(value, (list, tuple)):
+            for index, child in enumerate(value):
+                visit(child, f"{path}[{index}]")
+
+    visit(outputs, prefix)
+    return checked
+
+
 def compare_nested_state(expected, actual, torch):
     """Count recursively equal tensor/scalar leaves in restored state."""
     counts = {"equal": 0, "different": 0}
@@ -117,6 +141,7 @@ def compare_nested_state(expected, actual, torch):
 def update_once(solver, batch, epoch: int, step: int) -> dict[str, Any]:
     import torch
 
+    update_started = time.perf_counter()
     model, criterion = solver.model, solver.criterion
     model.train()
     criterion.train()
@@ -145,12 +170,14 @@ def update_once(solver, batch, epoch: int, step: int) -> dict[str, Any]:
     ema_before = None
     if ema is not None:
         ema_params = dict(ema.module.named_parameters())
+    applied_lrs = [float(g["lr"]) for g in optimizer.param_groups]
     optimizer.zero_grad(set_to_none=True)
 
     try:
         if scaler is not None:
             with torch.autocast(device_type=device.type, cache_enabled=True):
                 outputs = model(samples, targets=targets)
+            prediction_finiteness = require_finite_predictions(outputs)
             with torch.autocast(device_type=device.type, enabled=False):
                 loss_dict = criterion(outputs, targets, **metas)
             loss = sum(loss_dict.values())
@@ -161,18 +188,18 @@ def update_once(solver, batch, epoch: int, step: int) -> dict[str, Any]:
             # Measure true gradients, regardless of whether the scaler later skips.
             scaler.unscale_(optimizer)
             grad_norm, grad_finite, grad_nonzero_tensors, grad_candidates = gradient_evidence(model)
-            if not grad_finite:
-                raise FloatingPointError("non-finite gradient detected before optimizer update")
             if not all(math.isfinite(float(value.detach().float().item()))
                        for value in loss_dict.values()):
-                raise FloatingPointError("non-finite component loss detected")
+                raise FloatingPointError("non-finite component loss detected before scaler step")
+            if not grad_finite and not scaler.is_enabled():
+                raise FloatingPointError("non-finite gradient detected before optimizer update")
             selected = grad_candidates[0] if grad_candidates else None
             before = selected[2].detach().float().clone() if selected else None
             selected_name = selected[1] if selected else None
             if ema is not None and selected_name in ema_params:
                 ema_before = ema_params[selected_name].detach().float().clone()
             max_norm = float(getattr(solver.cfg, "clip_max_norm", 0.0) or 0.0)
-            if max_norm > 0:
+            if max_norm > 0 and grad_finite:
                 clipped = torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm)
                 grad_norm = float(clipped.item())
             # GradScaler skips optimizer.step for non-finite gradients.
@@ -180,8 +207,12 @@ def update_once(solver, batch, epoch: int, step: int) -> dict[str, Any]:
             scaler.update()
             scale_after = float(scaler.get_scale())
             optimizer_stepped = step_calls["count"] > 0
+            scaler_overflow_skipped = bool(scaler.is_enabled() and not optimizer_stepped)
+            if scaler_overflow_skipped and scale_after >= scale_before:
+                raise RuntimeError("GradScaler skipped optimizer.step without reducing its scale")
         else:
             outputs = model(samples, targets=targets)
+            prediction_finiteness = require_finite_predictions(outputs)
             loss_dict = criterion(outputs, targets, **metas)
             loss = sum(loss_dict.values())
             if not torch.isfinite(loss):
@@ -200,10 +231,14 @@ def update_once(solver, batch, epoch: int, step: int) -> dict[str, Any]:
                 ema_before = ema_params[selected_name].detach().float().clone()
             max_norm = float(getattr(solver.cfg, "clip_max_norm", 0.0) or 0.0)
             if max_norm > 0:
+                applied_lrs = [float(g["lr"]) for g in optimizer.param_groups]
                 grad_norm = float(torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm).item())
+            else:
+                applied_lrs = [float(g["lr"]) for g in optimizer.param_groups]
             optimizer.step()
             scale_before = scale_after = None
             optimizer_stepped = step_calls["count"] > 0
+            scaler_overflow_skipped = False
     finally:
         step_hook.remove()
 
@@ -221,23 +256,34 @@ def update_once(solver, batch, epoch: int, step: int) -> dict[str, Any]:
     ema_after = ema_params.get(selected_name) if ema is not None and selected_name else None
     ema_after = ema_after.detach().float() if ema_after is not None else None
     param_delta = float((after - before).abs().max().item()) if before is not None and after is not None else 0.0
+    if optimizer_stepped and after is not None and not torch.isfinite(after).all():
+        raise FloatingPointError(f"optimizer update produced non-finite probe parameter: {selected_name}")
     ema_delta = float((ema_after - ema_before).abs().max().item()) if ema_before is not None else None
     if device.type == "cuda":
         torch.cuda.synchronize(device)
+    elapsed = time.perf_counter() - update_started
     return {
         "epoch": epoch, "step": step, "loss": float(loss.detach().float().item()),
         "loss_components": {k: float(v.detach().float().item()) for k, v in loss_dict.items()},
         "grad_norm_l2": grad_norm, "grad_finite": grad_finite,
         "grad_nonzero_tensor_count": grad_nonzero_tensors, "gradient_probe_parameter": selected_name,
         "optimizer_step_executed": optimizer_stepped,
+        "effective_optimizer_update": bool(optimizer_stepped and param_delta > 0),
+        "scaler_overflow_skipped": scaler_overflow_skipped,
+        "gradient_skip_reason": ("nonfinite_gradient" if scaler_overflow_skipped and not grad_finite
+                                 else "grad_scaler_skip" if scaler_overflow_skipped else None),
         "ema_updated_for_optimizer_step": bool(ema is not None and optimizer_stepped),
         "parameter_max_abs_delta": param_delta, "ema_updates": int(ema.updates) if ema is not None else None,
         "ema_max_abs_delta": ema_delta, "scaler": ({"scale_before": scale_before,
             "scale_after": scale_after, "enabled": bool(scaler.is_enabled())} if scaler is not None else None),
+        "lr_applied_by_group": applied_lrs,
+        "zero_lr_optimizer_step": bool(optimizer_stepped and all(lr == 0.0 for lr in applied_lrs)),
         "model_output_dtypes": {key: str(value.dtype) for key, value in outputs.items()
                                 if torch.is_tensor(value)},
+        "raw_prediction_finiteness_checks": prediction_finiteness,
         "criterion_loss_dtypes": {key: str(value.dtype) for key, value in loss_dict.items()},
-        "lr_by_group": [float(g["lr"]) for g in solver.optimizer.param_groups],
+        "elapsed_seconds": elapsed,
+        "lr_after_scheduler_by_group": [float(g["lr"]) for g in solver.optimizer.param_groups],
         "samples": int(samples.shape[0]), "input_shape": list(samples.shape),
         "target_label_min": min(batch_label_values) if batch_label_values else None,
         "target_label_max": max(batch_label_values) if batch_label_values else None,

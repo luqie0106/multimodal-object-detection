@@ -9,6 +9,7 @@ import socket
 import sys
 import traceback
 from pathlib import Path
+from types import SimpleNamespace
 
 
 def sha256(path: Path) -> str:
@@ -41,7 +42,7 @@ def main() -> int:
         import torch
         from engine.core import YAMLConfig
         from admission_core import data_contract
-        from pretrained_init import load_pretrained_backbone_and_detector
+        from pretrained_init import initialize_fresh_solver
         from train_admission import verify_raw_loss_guard
 
         if torch.cuda.is_initialized():
@@ -56,9 +57,12 @@ def main() -> int:
         if cfg.yaml_cfg.get("num_classes") != 12 or cfg.yaml_cfg.get("remap_mscoco_category") is not False:
             raise ValueError("effective model config must keep 12 MMD classes and disable COCO remapping")
         model = cfg.model.cpu()
+        ema = cfg.ema
+        optimizer = cfg.optimizer
         if torch.cuda.is_initialized():
             raise RuntimeError("model construction initialized CUDA")
-        init = load_pretrained_backbone_and_detector(model, checkpoint)
+        cpu_solver = SimpleNamespace(model=model, ema=ema, optimizer=optimizer)
+        init = initialize_fresh_solver(cpu_solver, checkpoint)
         if torch.cuda.is_initialized():
             raise RuntimeError("official checkpoint load initialized CUDA")
         receipt.update({
