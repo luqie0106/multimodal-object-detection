@@ -27,7 +27,7 @@ def write(name,obj):
 
 def publish():
     download=STATE/'download';download.mkdir(exist_ok=True)
-    opts=['-o','BatchMode=yes','-o','ConnectTimeout=15']
+    opts=['-o','BatchMode=yes','-o','ConnectTimeout=15','-o','ServerAliveInterval=5','-o','ServerAliveCountMax=2']
     run(['ssh',*opts,'tx',f'test -f {REMOTE}/delivery/complete.json'],timeout=30)
     run(['scp',*opts,'-q',f'tx:{REMOTE}/delivery/complete.json',str(download/'complete.json')])
     receipt=json.loads((download/'complete.json').read_text())
@@ -75,9 +75,11 @@ def publish():
 
 def main():
     STATE.mkdir(parents=True,exist_ok=True)
-    if (STATE/'complete.json').exists(): return 0
-    remote=run(['git','ls-remote','origin','refs/heads/main'],WORKTREE)
-    write('preflight.json',{'github_read_access':True,'origin_main':remote,'time':time.time()})
+    if (STATE/'complete.json').exists():
+        # Publication and remote receipt upload are distinct; retry the latter
+        # after a campus-network interruption without making a duplicate commit.
+        run(['scp','-o','BatchMode=yes','-o','ConnectTimeout=15','-o','ServerAliveInterval=5','-o','ServerAliveCountMax=2','-q',str(STATE/'complete.json'),f'tx:{REMOTE}/delivery/published.json'])
+        return 0
     # Bounded transport checks; this never kills or restarts the research service.
     for attempt in range(180):
         try:
@@ -89,4 +91,16 @@ def main():
     write('failure.json',{'status':'failed','reason':'publisher transport retry budget exhausted','research_left_running':True})
     return 75
 
-if __name__=='__main__':raise SystemExit(main())
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--remote',default=REMOTE)
+    parser.add_argument('--state',type=Path,default=STATE)
+    parser.add_argument('--path',action='append',default=[])
+    args=parser.parse_args()
+    assert args.remote.startswith('/home/luqie/projects/mmd/runs/research/') and all(c.isalnum() or c in '/_-.' for c in args.remote)
+    assert args.state.is_relative_to(REPO/'runs/research')
+    REMOTE,STATE=args.remote,args.state
+    if args.path:
+        assert all(p.startswith('docs/') and '..' not in p for p in args.path)
+        ALLOWED=tuple(args.path)
+    raise SystemExit(main())
