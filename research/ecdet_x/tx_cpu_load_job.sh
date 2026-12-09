@@ -3,7 +3,7 @@ set -Eeuo pipefail
 
 ROOT=/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209
 SCRIPT_DIR="$ROOT/agent-scripts-02"
-JOB_DIR="$ROOT/tx-cpu-load-03"
+JOB_DIR="$ROOT/tx-cpu-load-04"
 SOURCE="$ROOT/source/EdgeCrafter-d8752b75c9beaecfcdd0e5cd207bae3b6946ae23/ecdetseg"
 SOURCE_ARCHIVE="$ROOT/EdgeCrafter-d8752b75.zip"
 STAGED_WEIGHT="$ROOT/ecdet_x_o3652coco.wap-relay.part"

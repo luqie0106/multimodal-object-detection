@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-09T11:19:42Z",
+  "updated_utc": "2026-12-09T11:25:00Z",
   "stage": "ecdet_x_migration_and_admission",
   "status": "in_progress",
   "official_checkpoint": {
@@ -68,9 +68,17 @@
   },
   "cpu_stage_03": {
     "unit": "mmd-ecdet-cpu-load-03-20261209",
-    "status": "script corrected locally; sync and launch pending",
-    "script": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/agent-scripts-02/tx_cpu_load_job.sh",
-    "run_directory": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/tx-cpu-load-03/"
+    "exit_code": 1,
+    "failure": "optimizer audit used id(param) keys where parameter-name strings were required",
+    "pretrained_strict_loader_and_ema_sync_completed": true,
+    "optimizer_group_audit_completed": false,
+    "gpu_used": false,
+    "receipt_directory": "docs/evidence/ecdet_x_20261209/tx_cpu_stage_03/"
+  },
+  "cpu_stage_04": {
+    "unit": "mmd-ecdet-cpu-load-04-20261209",
+    "status": "audit fixed locally; sync and launch pending",
+    "run_directory": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/tx-cpu-load-04/"
   },
   "implementation": {
     "config": "research/ecdet_x/ecdet_x_tx_1024_mmd.yml",
