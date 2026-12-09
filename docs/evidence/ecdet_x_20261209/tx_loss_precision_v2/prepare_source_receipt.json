@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "stage": "prepare_isolated_edgecrafter_source",
+  "updated_utc": "2026-12-09T12:37:26Z",
+  "source_commit": "d8752b75c9beaecfcdd0e5cd207bae3b6946ae23",
+  "source_archive": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/EdgeCrafter-d8752b75.zip",
+  "source_archive_bytes": 1018958,
+  "source_archive_sha256": "a993e375964d476c61cddd81e5ac6cfe233b2b75b6b86a98d97ce4e50cc8606a",
+  "upstream_source_root": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/source/EdgeCrafter-d8752b75c9beaecfcdd0e5cd207bae3b6946ae23/ecdetseg",
+  "archive_extraction_identity": {
+    "exact_file_set": true,
+    "member_count": 75,
+    "all_member_bytes_match_archive": true
+  },
+  "upstream_criterion_sha256": "298cc31b119b7a60e063559c820bdad750b0148e22b9d5a64d82ae074025f235",
+  "patched_source_root": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/source-guarded-04/ecdetseg",
+  "patched_criterion_sha256": "561e20b547f88937a875cd4553e517b20fbd558a826b7c0bf0edaa42af0d3e26",
+  "patch_id": "ecdet-fp32-criterion-and-raw-loss-fail-closed-v2",
+  "exact_replacements": 3,
+  "change": "replace criterion loss nan_to_num with a pre-return finite check and recursively promote floating criterion outputs to FP32",
+  "raw_loss_guard_cpu_validation": {
+    "finite_value_preserved": true,
+    "nonfinite_values_raise": {
+      "nan": "raised",
+      "posinf": "raised",
+      "neginf": "raised"
+    },
+    "torch_version": "2.7.1+cu128",
+    "device": "cpu"
+  },
+  "fp32_criterion_cpu_validation": {
+    "status": "passed",
+    "device": "cpu",
+    "torch_version": "2.7.1+cu128",
+    "input_dtype": "torch.float16",
+    "input_shape": [
+      2,
+      300,
+      4,
+      33
+    ],
+    "equal_teacher_corners": true,
+    "half_reduction_finite": false,
+    "half_zero_term_finite": false,
+    "fp32_reduction_value": 79200.0,
+    "fp32_zero_term_finite": true,
+    "promoted_nested_floating_outputs": true,
+    "integer_and_bool_metadata_preserved_by_identity": true,
+    "autograd_back_to_fp16_input": true,
+    "zero_term_gradient_finite_and_zero": true
+  },
+  "upstream_tree_modified": false
+}

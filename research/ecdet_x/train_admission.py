@@ -288,12 +288,15 @@ def verify_raw_loss_guard(source: Path, receipt_path: Path) -> dict[str, Any]:
     criterion_path = source / "engine/edgecrafter/criterion.py"
     criterion_text = criterion_path.read_text(encoding="utf-8")
     if (receipt.get("status") != "passed"
-            or receipt.get("patch_id") != "ecdet-raw-loss-fail-closed-v1"
+            or receipt.get("patch_id") != "ecdet-fp32-criterion-and-raw-loss-fail-closed-v2"
+            or receipt.get("fp32_criterion_cpu_validation", {}).get("status") != "passed"
             or Path(receipt.get("patched_source_root", "")).resolve() != source.resolve()
             or "MMD fail-closed loss check" not in criterion_text
             or "non-finite raw ECDet criterion losses before sanitization" not in criterion_text
+            or "def _mmd_criterion_outputs_fp32(value):" not in criterion_text
+            or "outputs = _mmd_criterion_outputs_fp32(outputs)" not in criterion_text
             or "losses = {k:torch.nan_to_num(v, nan=0.0) for k, v in losses.items()}" in criterion_text):
-        raise ValueError("training must use the audited pre-sanitization raw-loss guard")
+        raise ValueError("training must use audited FP32 criterion arithmetic and the raw-loss guard")
     if file_sha256(criterion_path) != receipt.get("patched_criterion_sha256"):
         raise ValueError("patched criterion SHA differs from its preparation receipt")
     return {
@@ -301,6 +304,8 @@ def verify_raw_loss_guard(source: Path, receipt_path: Path) -> dict[str, Any]:
         "criterion_sha256": receipt["patched_criterion_sha256"],
         "upstream_criterion_sha256": receipt["upstream_criterion_sha256"],
         "pre_sanitization_nonfinite_policy": "raise before returning any loss dictionary",
+        "criterion_arithmetic_policy": "recursively promote floating detector outputs to FP32 at ECCriterion.forward entry; preserve autograd and nonfloating metadata",
+        "fp32_criterion_cpu_validation": receipt["fp32_criterion_cpu_validation"],
     }
 
 
@@ -421,8 +426,8 @@ def main() -> int:
                       fresh_batch_cap=fresh_batch_limit,
                       batch_attempt_limit_this_attempt=gpu_batch_attempt_limit,
                       ema_policy="update only after a real optimizer.step; GradScaler-skipped steps do not update EMA",
-                      criterion_policy="fail closed on raw criterion losses before any sanitation",
-                      criterion_context_policy=f"detector forward under {args.amp_dtype} autocast, criterion with autocast disabled; output dtypes are recorded per update",
+                      criterion_policy="recursively promote floating detector outputs to FP32 at criterion entry, then fail closed on raw losses before sanitation",
+                      criterion_context_policy=f"detector forward under {args.amp_dtype} autocast; ECCriterion recursively promotes floating outputs to FP32 before matching/loss computation, retaining autograd; raw model output dtypes are recorded",
                       scaler_skip_policy="finite raw loss is required; enabled GradScaler overflow skips optimizer/EMA and must reduce the scaler before retry")
         expected_lrs = [2.5e-6, 2.5e-6, 5e-5, 5e-5, 5e-4, 5e-4]
         if sorted(solver1.optimizer_base_lrs) != expected_lrs:
@@ -439,7 +444,10 @@ def main() -> int:
         for step in range(fresh_batch_limit):
             require_time_remaining(gpu_admission_started, f"fresh batch {step} start")
             record_batch_attempt(gpu_budget_path, gpu_budget_attempt_id)
-            result = update_once(solver1, next(iterator), epoch=0, step=step)
+            result = update_once(
+                solver1, next(iterator), epoch=0, step=step,
+                diagnostic_receipt=report if step == 0 else None,
+            )
             require_time_remaining(gpu_admission_started, f"fresh batch {step} completion")
             if not math.isfinite(result["loss"]):
                 raise FloatingPointError("non-finite raw loss is an admission failure")

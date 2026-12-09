@@ -117,6 +117,64 @@ def require_finite_predictions(outputs, prefix="outputs"):
     return checked
 
 
+def ddf_zero_term_precision_diagnostics(outputs, *, reg_max: int = 32):
+    """Inspect existing teacher-corner pairs without another model forward."""
+    import torch
+
+    candidates = []
+
+    def visit(value, path):
+        if isinstance(value, dict):
+            pred = value.get("pred_corners")
+            teacher = value.get("teacher_corners")
+            if torch.is_tensor(pred) and torch.is_tensor(teacher):
+                record = {
+                    "path": path,
+                    "pred_dtype": str(pred.dtype),
+                    "pred_shape": list(pred.shape),
+                    "pred_finite": bool(torch.isfinite(pred.detach()).all().item()),
+                    "teacher_dtype": str(teacher.dtype),
+                    "teacher_shape": list(teacher.shape),
+                    "teacher_finite": bool(torch.isfinite(teacher.detach()).all().item()),
+                }
+                width = reg_max + 1
+                if pred.numel() % width == 0 and teacher.numel() % width == 0:
+                    pred_flat = pred.detach().reshape(-1, width)
+                    teacher_flat = teacher.detach().reshape(-1, width)
+                    record["pred_teacher_equal"] = bool(
+                        pred_flat.shape == teacher_flat.shape
+                        and torch.equal(pred_flat, teacher_flat)
+                    )
+                    native_sum = pred_flat.sum()
+                    fp32_sum = pred_flat.float().sum()
+                    record.update(
+                        native_sum_dtype=str(native_sum.dtype),
+                        native_sum_finite=bool(torch.isfinite(native_sum).item()),
+                        native_sum_value=str(float(native_sum.float().item())),
+                        native_zero_term_finite=bool(torch.isfinite(native_sum * 0).item()),
+                        fp32_sum_finite=bool(torch.isfinite(fp32_sum).item()),
+                        fp32_sum_value=str(float(fp32_sum.item())),
+                        fp32_zero_term_finite=bool(torch.isfinite(fp32_sum * 0).item()),
+                    )
+                else:
+                    record["pred_teacher_equal"] = False
+                    record["sum_diagnostic"] = "tensor numel is not divisible by reg_max+1"
+                candidates.append(record)
+            for key, child in value.items():
+                visit(child, f"{path}.{key}")
+        elif isinstance(value, (list, tuple)):
+            for index, child in enumerate(value):
+                visit(child, f"{path}[{index}]")
+
+    visit(outputs, "outputs")
+    return {
+        "candidate_count": len(candidates),
+        "candidates": candidates,
+        "dn_candidate_paths": [row["path"] for row in candidates
+                               if "dn" in row["path"].lower()],
+    }
+
+
 def compare_nested_state(expected, actual, torch):
     """Count recursively equal tensor/scalar leaves in restored state."""
     counts = {"equal": 0, "different": 0}
@@ -138,7 +196,8 @@ def compare_nested_state(expected, actual, torch):
     return {**counts, "exact": counts["different"] == 0}
 
 
-def update_once(solver, batch, epoch: int, step: int) -> dict[str, Any]:
+def update_once(solver, batch, epoch: int, step: int,
+                diagnostic_receipt: dict[str, Any] | None = None) -> dict[str, Any]:
     import torch
 
     update_started = time.perf_counter()
@@ -180,6 +239,16 @@ def update_once(solver, batch, epoch: int, step: int) -> dict[str, Any]:
                                 cache_enabled=True):
                 outputs = model(samples, targets=targets)
             prediction_finiteness = require_finite_predictions(outputs)
+            if step == 0 and diagnostic_receipt is not None:
+                try:
+                    diagnostic_receipt["first_batch_ddf_zero_term_precision_diagnostic"] = (
+                        ddf_zero_term_precision_diagnostics(outputs)
+                    )
+                except Exception as exc:
+                    # Evidence collection must not alter the detector's forward/loss path.
+                    diagnostic_receipt["first_batch_ddf_zero_term_precision_diagnostic"] = {
+                        "diagnostic_error": f"{type(exc).__name__}: {exc}"
+                    }
             with torch.autocast(device_type=device.type, enabled=False):
                 loss_dict = criterion(outputs, targets, **metas)
             loss = sum(loss_dict.values())
