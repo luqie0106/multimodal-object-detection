@@ -4,7 +4,7 @@
 
 两臂 Corners、P1 和旧 Sidecar 诊断均已完成；tx 收尾校验通过。当前 Corners 配方没有在 Off、负控制和同容量 RGB 全部对照上建立一致的高 IoU 定位增量，因此不晋级长训或生产融合。只换框分解和固定匹配四边统计共同用于解释，不能因某个 AP 阈值单独改善就宣布有效。
 
-当前已完成：P1 原协议恢复与全量结果、固定 8 图 Sidecar 机制诊断、Corners 专项 batch2 GPU 准入及 IR 臂 3000 步／280 图导出／三种分解评分归档。RGB 臂由同一 systemd 串行链执行，实际状态以回执为准。
+当前原任务与新增混杂修正均已完成：Corners IR/RGB各3000步、全部三种预测分解评分、原P1与修正版P1、旧Sidecar诊断，以及YOLO26相对当前强池的覆盖检查。所有科研计算和tx收尾 exit=0，GPU已释放。没有挂起的训练，没有自动LoRA或P2启动器。
 
 P1 不能作为 IR 阴性：120 次拟合中 37 次未收敛；CPU 坐标图测试确认原 ROI sampler 相对原生 patch 中心向右／向下各偏 8px。原实现及固定协议结果均保留，未因该发现重复全量提取。RGB+IR 没有超过 RGB 的主要点指标，P2 原晋级门为 false。现有证据也不足以自动准入 IR 顶部 LoRA，未启动 LoRA 或其他架构训练。用户给出的三小时空档不是放宽这些科学准入门的理由。
 
@@ -65,3 +65,15 @@ cat /Users/hualaiwu/Documents/mmd/runs/research/mmd-autonomous-closeout-20261209
 
 修正探针已完整结束，exit=0。修正版本仍未通过原条件增量门。结合完整 Corners 无收益，本次不自动启动 IR 顶部适配；若拟合全收敛，结论仅约束该冻结表示与线性读出。
 详细数据见 `MMD_P1_confound_correction_20261209.md`。修正代码及结果目录不可覆盖。
+
+
+## 最终关闭状态（2026-12-09，原窗口内提前完成）
+
+- `origin/main` 已先后收到完整Corners报告 `b80b63d`、修正协议 `8addb06`、完整修正P1报告 `23de15a`。最终路线报告及本交接另作一次main文档提交；以远端最新main为准。
+- 修正版P1：120/120折收敛、原目标最大梯度1.08e-6；RGB分类79.3761%，IR49.5608%，RGB+IR76.0867%；Real−Shuffle分类差+0.6728pp、95%CI跨0；Real−RGB −3.2895pp。二分类RGB AUC97.5933%，RGB+IR97.5108%。原增量门仍未通过；不是IR完全无信息的结论。
+- Corners和修正P1没有支持新增检测收益。P2与顶部LoRA均未启动；不因剩余窗口而追加训练。
+- 其他路线实际检查：YOLO26在V35–V38+R45原始输入池外仅新增0/3/12/7个GT（IoU .5/.75/.9/.95），不支持重训相同YOLO26s。高IoU共同缺口主要涉及中大目标，但历史RGB边界头和坐标选择已失败；没有足够依据开放新的GPU任务。详见 [MMD_score_route_triage_20261209.md](MMD_score_route_triage_20261209.md)。
+- 修正研究收尾与发布均完成。Mac publisher receipt：`runs/research/mmd-p1-corrected-publish-20261209/complete.json`；tx镜像：`runs/research/align_next_p1_corrected_20261209/delivery/published.json`。旧Corners同样有独立发布回执。
+- 校园网超时只影响读取和传输；systemd从未因此重启计算。单压缩包传输＋SHA核验已部署并成功。交接时先查真实完成标记，不重跑。
+- 代码分支：`research/cross-modal-alignment-20261208`（P1恢复、修正、强池检查）和`research/query-ir-residual-20261208`（Sidecar、Corners、独立收尾和发布）。报告链接中的结果与独立分支源码可复现；全部大产物留在tx忽略目录。
+- 最后资源快照：GPU无计算进程，MemAvailable12759MiB，memory PSI avg10=0；不扩大Swap。线上60.4%未改变，未进行Test1000推理、调参或提交。
