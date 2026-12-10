@@ -108,6 +108,24 @@ class CacheTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "distinct"):
                 cache.validate_joint([c4, c4])
 
+    def test_native_unclamped_boxes_stored_raw_and_clipped_on_read(self):
+        with patch_count(4), tempfile.TemporaryDirectory() as tmp:
+            dataset = _dataset()
+            writer = cache.CacheWriter(Path(tmp) / "C4", "C4", dataset, shard_size=2,
+                                       provenance=_provenance("C4"))
+            rows = _rows(2, 0.0)
+            rows["boxes_cxcywh"][0, 0] = np.array([.5, -.094, .3, .2], np.float32)  # measured C4 overshoot
+            bad = _rows(2, 0.0)
+            bad["boxes_cxcywh"][1, 5, 2] = 0.0
+            with self.assertRaisesRegex(ValueError, "non-positive"):
+                writer.append_shard(0, bad, _processed(dataset, 0, 2))
+            writer.append_shard(0, rows, _processed(dataset, 0, 2))
+            writer.append_shard(2, _rows(2, 0.0), _processed(dataset, 2, 4))
+            writer.finalize({"status": "synthetic_cpu_contract", "device": "cpu"})
+            got = cache.TeacherCache(Path(tmp) / "C4").get("image-0.png")["boxes"]
+            self.assertAlmostEqual(float(got[0, 1]), 0.0)  # clipped at read: y1 = -.094-.1 -> 0
+            self.assertTrue(np.all((got >= 0) & (got <= 1)))
+
     def test_orphan_shard_recovery_requires_asset_binding(self):
         with patch_count(4), tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
