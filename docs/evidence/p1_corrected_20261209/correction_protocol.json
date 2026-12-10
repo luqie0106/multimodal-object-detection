@@ -1,0 +1,24 @@
+{
+  "schema": "p1-confound-correction-v1",
+  "original_plan_sha256": "1feee049f22fc6f0c5f8af1e39216ac0a6ea8afd56827951044eb9759cc983c4",
+  "plan_file_sha256": "8fbac5c75d662c69bbab4e2a407660a37a2eca0f4b451c14e5bc3a63f1583ac7",
+  "base_script_sha256": "0533e8b2203929e301dff56664510a8fca2f4d4bcc68981bcbb5b6440ddfbcfc",
+  "wrapper_sha256": "56f19442db79c47a1d277a329560420197e702ce026936757d82e68920d7a4e9",
+  "geometry": "input coordinate / patch stride minus 0.5; other ROI operations unchanged",
+  "solver": "L-BFGS per binary/OvR head",
+  "alpha": 0.0001,
+  "C_formula": "1/(alpha*n_training_rows)",
+  "class_weights": "same SGD binary balanced / multiclass OvR positive n/(12*npositive), negative1",
+  "max_iter": 2000,
+  "solver_tol": 1e-06,
+  "objective_gradient_max_abs_required": 2e-05,
+  "cpu_stage_budget_seconds": 7200,
+  "gpu_stage_budget_seconds": 900,
+  "fixed_plan_donors_capacity_controls_evaluation_unchanged": true,
+  "protocol_changes": [
+    "correct patch-center geometry",
+    "solve same fixed regularized objective to convergence; no lambda search"
+  ],
+  "repeats": "one corrected extraction required: old pooled vectors cannot reconstruct shifted ROI samples",
+  "scope": "Train1400 only; no H600 or Test1000; separate outputs preserve original"
+}

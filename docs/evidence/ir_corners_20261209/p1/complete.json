@@ -1,0 +1,47 @@
+{
+  "exit_code": 0,
+  "stage": "run",
+  "plan_sha256": "1feee049f22fc6f0c5f8af1e39216ac0a6ea8afd56827951044eb9759cc983c4",
+  "finished_unix": 1796789610.2810414,
+  "p1_probe_signal": false,
+  "p2_increment_candidate": false,
+  "fit_convergence": {
+    "fit_count": 120,
+    "non_converged_count": 37,
+    "primary_class_fits_converged": false,
+    "primary_binary_fits_converged": true
+  },
+  "resources": {
+    "gpu_seconds_including_model_load_export_and_release": 377.76419377326965,
+    "gpu_peak_allocated_mib": 431,
+    "gpu_peak_reserved_mib": 604,
+    "gpu_memory_after_release": {
+      "gpus": [
+        {
+          "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+          "utilization_percent": 0,
+          "memory_used_mib": 160,
+          "memory_total_mib": 8151,
+          "power_w": 35.06
+        }
+      ],
+      "compute_apps": [
+        "170906, /home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python, 140"
+      ]
+    },
+    "gpu_precision": "BF16 autocast on frozen float32 DINOv3; ROI pooled vectors stored as float32",
+    "cpu_fit_and_bootstrap_seconds": 757.4632925987244,
+    "peak_rss_kib": 442756,
+    "memory_after_fit": {
+      "MemAvailable": 10528,
+      "SwapTotal": 11469,
+      "SwapFree": 10572,
+      "memory_psi": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 68068061.0
+      }
+    }
+  }
+}

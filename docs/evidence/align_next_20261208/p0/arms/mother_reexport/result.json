@@ -1,0 +1,34 @@
+{
+ "arm": "mother_reexport",
+ "h600_mAP50_95": 0.5597214633203847,
+ "delta_vs_rgb60_pp": 0.0,
+ "ci95_pp": [
+  0.0,
+  0.0
+ ],
+ "score_sha256": "2c968e99b691a7e1a95899c1cadde2d1ccd4ed68e6a76dd2a8b76b4c4e5cd719",
+ "candidate_sha256": "04ec988cdae49794c4543c297e67ef62eec0d23714995343ca5671890a0fa552",
+ "historical_score_nms70": 0.5597214633203847,
+ "metric_abs_deltas_fraction": {
+  "mAP50-95": 0.0,
+  "AP50": 0.0,
+  "AP75": 0.0,
+  "AP90": 0.0,
+  "AP95": 0.0
+ },
+ "candidate_reproduction": {
+  "left": "/home/luqie/projects/mmd/runs/research/align_next_p0_20261208/mother_reexport/export/real/candidates.json.gz",
+  "right": "/home/luqie/projects/mmd/runs/ops/rpsb-train-20261208/post-rgb/current/export/real/candidates.json.gz",
+  "left_sha256": "04ec988cdae49794c4543c297e67ef62eec0d23714995343ca5671890a0fa552",
+  "right_sha256": "91b971a813d6e51d71de7fbec238f1d19c681c846414b809b970ef697f6e8d06",
+  "stems": 600,
+  "rows": 179999,
+  "numeric_values": 899995,
+  "max_abs_delta": 0.0,
+  "tolerance": 1e-06,
+  "row_mismatches": 0,
+  "label_mismatches": 0,
+  "candidate_values_within_tolerance": true
+ },
+ "reproduction_gate_pass": true
+}

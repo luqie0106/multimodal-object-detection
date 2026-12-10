@@ -1,0 +1,26 @@
+{
+ "split": "H600",
+ "variant": {
+  "id": "C0",
+  "kind": "rgb",
+  "desc": "equal-budget RGB-only continuation control"
+ },
+ "ir_mode": "real",
+ "images": 600,
+ "candidate_sha256": "e60a8c78273700472f1ce6a726d2e093f84036cf5fa658941853429bef31b4b6",
+ "final_ema_sha256": "c9fd31fe33a8a7ed935636653944c9ba3581f7a1352449a34d380731efcbd20e",
+ "ema_updates": 1000,
+ "candidate_contract": {
+  "precision": "FP32",
+  "input_size": [
+   1024,
+   1024
+  ],
+  "topk": 300,
+  "nms": false,
+  "threshold": 0.0
+ },
+ "selection": "fixed Final EMA, no H600 best selection",
+ "labels_read": false,
+ "seconds": 187.62647533416748
+}

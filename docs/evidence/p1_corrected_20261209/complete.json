@@ -1,0 +1,124 @@
+{
+  "status": "completed",
+  "exit_code": 0,
+  "stage": "run",
+  "plan_sha256": "1feee049f22fc6f0c5f8af1e39216ac0a6ea8afd56827951044eb9759cc983c4",
+  "decisions": {
+    "pre_registered_gate": "P1 probe signal requires a positive 95% scene-bootstrap lower bound for RGB+real minus RGB+shuffle on at least one primary task (12-class macro accuracy or object/background ROC-AUC), and the corresponding small-object point delta must be non-negative. Primary RGB/real/shuffle/equal-capacity fits must converge. For P2, the same task must also have positive point deltas versus RGB-only and the equal-parameter RGB control.",
+    "class_primary_real_minus_shuffle": {
+      "delta": 0.0067278972017931205,
+      "ci95": [
+        -0.011420225985656342,
+        0.03238892949831921
+      ],
+      "bootstrap_valid": 1000
+    },
+    "class_small_real_minus_shuffle": {
+      "delta": 0.012404467210773151,
+      "ci95": [
+        -0.015179481581324341,
+        0.03983005939338163
+      ],
+      "bootstrap_valid": 1000
+    },
+    "binary_primary_real_minus_shuffle": {
+      "delta": 0.005999520120020474,
+      "ci95": [
+        -0.0010133083859994783,
+        0.015281201137423855
+      ],
+      "bootstrap_valid": 1000
+    },
+    "binary_small_real_minus_shuffle": {
+      "delta": 8.33955490605609e-05,
+      "ci95": [
+        -0.0037044182357051205,
+        0.00398554356563353
+      ],
+      "bootstrap_valid": 1000
+    },
+    "class_real_minus_rgb": {
+      "delta": -0.03289461206880506,
+      "ci95": [
+        -0.06361519115584396,
+        0.002343103820699271
+      ],
+      "bootstrap_valid": 1000
+    },
+    "class_real_minus_equal_parameter_rgb": {
+      "delta": 0.00995247571699831,
+      "ci95": [
+        -0.04645537580744122,
+        0.06096962069938185
+      ],
+      "bootstrap_valid": 1000
+    },
+    "binary_real_minus_rgb": {
+      "delta": -0.000824994483345387,
+      "ci95": [
+        -0.005762200669319389,
+        0.005674054780633327
+      ],
+      "bootstrap_valid": 1000
+    },
+    "binary_real_minus_equal_parameter_rgb": {
+      "delta": 0.0031624788528239467,
+      "ci95": [
+        0.000681273400850238,
+        0.006366755340237037
+      ],
+      "bootstrap_valid": 1000
+    },
+    "class_raw_signal_before_convergence_check": false,
+    "binary_raw_signal_before_convergence_check": false,
+    "class_primary_fits_converged": true,
+    "binary_primary_fits_converged": true,
+    "class_probe_signal": false,
+    "binary_probe_signal": false,
+    "p1_probe_signal": false,
+    "p2_increment_candidate": false,
+    "interpretation_limit": "A negative result only bounds this external COCO-pretrained frozen DINOv3 feature, linear ROI readout and current paired crop protocol. It does not rule out trainable IR encoders, independent IR detectors, multimodal fine-tuning, or target-aligned crops. P0-B local target status was mostly indeterminate (28.5% passed); 6d global matching was unreliable (37%), so a crop-based null is alignment-sensitive.",
+    "ci_note": "CI containing zero is inconclusive and is not statistical equivalence; a positive shuffle contrast alone does not establish an increment over RGB."
+  },
+  "fit_convergence": {
+    "fit_count": 120,
+    "non_converged_count": 0,
+    "primary_class_fits_converged": true,
+    "primary_binary_fits_converged": true
+  },
+  "resources": {
+    "gpu_seconds_including_model_load_export_and_release": 380.0200581550598,
+    "gpu_peak_allocated_mib": 431,
+    "gpu_peak_reserved_mib": 604,
+    "gpu_memory_after_release": {
+      "gpus": [
+        {
+          "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+          "utilization_percent": 0,
+          "memory_used_mib": 160,
+          "memory_total_mib": 8151,
+          "power_w": 33.5
+        }
+      ],
+      "compute_apps": [
+        "177979, /home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python, 140"
+      ]
+    },
+    "gpu_precision": "BF16 autocast on frozen float32 DINOv3; ROI pooled vectors stored as float32",
+    "cpu_fit_and_bootstrap_seconds": 907.0209081172943,
+    "peak_rss_kib": 415276,
+    "memory_after_fit": {
+      "MemAvailable": 12207,
+      "SwapTotal": 11469,
+      "SwapFree": 10572,
+      "memory_psi": {
+        "avg10": 0.0,
+        "avg60": 0.0,
+        "avg300": 0.0,
+        "total": 68073690.0
+      }
+    }
+  },
+  "results_sha256": "edd0e422f20c3f9d27335e494c8aae075acb55695fdf9f1b6d66bfda8cbf138d",
+  "script_sha256": "56f19442db79c47a1d277a329560420197e702ce026936757d82e68920d7a4e9"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "mmd-rpsb-v2-short-v1",
+  "variant": {
+    "id": "C0",
+    "kind": "rgb",
+    "desc": "equal-budget RGB-only continuation control"
+  },
+  "total_updates": 1000,
+  "data_epochs": [
+    92,
+    93
+  ],
+  "warmup": 100,
+  "head_lr": 0.0001,
+  "mother_lr_scale": 0.1,
+  "seed": 20261208,
+  "batch": 2,
+  "precision": "bf16",
+  "mother_sha256": {
+    "rgb": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+    "rpsb": "9b33d6f1aee407a664c8968e5c04da6a8523bb67d66a095f1f0672af9e752098"
+  },
+  "target_lrs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "sources": {
+    "research/rpsb_v2/run.py": "87d0b59448d632fe3ec1b5dd5852204bea235bea81a92da093ffce14f6c00786",
+    "research/rpsb_v2/model.py": "315cb6f69bb9f9a65bf739f2874b13399dd3d24b03e3cfcfeb171fad6e6e6d01",
+    "research/rpsb_train.py": "c67744c683d8f0c44ee3e9476cc513bbd9e3cc3a4e5965d34f9869a1c6a3dd95",
+    "research/rpsb/model.py": "7fee979c6a125c6263b72683d3d210d13a23816c5db46ef38edf63d533310bb8"
+  }
+}

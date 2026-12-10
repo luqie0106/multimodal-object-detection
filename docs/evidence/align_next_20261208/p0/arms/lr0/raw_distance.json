@@ -1,0 +1,64 @@
+{
+ "mother_vs_c0_ema": {
+  "parameters_and_other_buffers": {
+   "relative_l2": 3.711639681663952e-08,
+   "absolute_l2": 3.905547493890564e-05,
+   "numel": 51085908
+  },
+  "BN_buffers": {
+   "relative_l2": 0.033801665623277535,
+   "absolute_l2": 442.4098466890343,
+   "numel": 37760
+  }
+ },
+ "raw_vs_mother_ema": {
+  "parameters_and_other_buffers": {
+   "relative_l2": 0.0,
+   "absolute_l2": 0.0,
+   "numel": 51085908
+  },
+  "BN_buffers": {
+   "relative_l2": 0.03446585409315669,
+   "absolute_l2": 451.103013540833,
+   "numel": 37760
+  }
+ },
+ "raw_vs_c0_ema": {
+  "parameters_and_other_buffers": {
+   "relative_l2": 3.711639737933278e-08,
+   "absolute_l2": 3.905547493890564e-05,
+   "numel": 51085908
+  },
+  "BN_buffers": {
+   "relative_l2": 0.0027935148127811176,
+   "absolute_l2": 36.43050646347957,
+   "numel": 37760
+  }
+ },
+ "bn_raw_vs_mother": {
+  "BN_buffers": {
+   "relative_l2": 0.03446585409315669,
+   "absolute_l2": 451.103013540833,
+   "numel": 37760
+  }
+ },
+ "bn_ema_vs_mother": {
+  "BN_buffers": {
+   "relative_l2": 0.033801665623277535,
+   "absolute_l2": 442.4098466890343,
+   "numel": 37760
+  }
+ },
+ "raw_sha256": "4dd16dfe18cab930c7a9bcc8a1d1cc645202421253cd99c06897bb803d2cf404",
+ "mother_ema_updates": 42000,
+ "raw_training_provenance": {
+  "variant": {
+   "id": "C0",
+   "kind": "rgb",
+   "desc": "equal-budget RGB-only continuation control"
+  },
+  "updates": 1000,
+  "mother_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+  "source_sha256": "361c56ae9c3411b566d719735fe8dfa6ec4ef86cbe1063a3112130eb07ffabd6"
+ }
+}

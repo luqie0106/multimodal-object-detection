@@ -1,0 +1,118 @@
+{
+ "schema": "mmd-align-p0-ema-provenance-v1",
+ "ema_implementation": {
+  "path": "/home/luqie/projects/mmd/runs/research/align_next_p0_20261208/ema_inherited/train/source/DEIMv2-f005f50ce565e63f6c298feccb51901a98c3d035/engine/optim/ema.py",
+  "sha256": "bdd8ab69529b086f4ff4f229328a79e2153cbf6bda1c09fd015d7cb447bf208a",
+  "source_archive_relative_module": "engine/optim/ema.py",
+  "verified_source_semantics": {
+   "increment_before_decay_evaluation": true,
+   "decay_evaluated_at_current_update_count": true,
+   "floating_state_only": true,
+   "integer_buffers_updated_by_ema": false,
+   "before_start_initialized_to_zero": true,
+   "start_gate_is_before_start_less_than_start": true
+  }
+ },
+ "effective_config": {
+  "path": "/home/luqie/projects/mmd/runs/ops/r38-c3/train/effective_config.yml",
+  "sha256": "68892c5af15958de287252dfae6845eb48c1eb3f60e7e6d2e96edc3f92d1ed99",
+  "entry_path": "$root.ema",
+  "ema": {
+   "type": "ModelEMA",
+   "decay": 0.99995,
+   "warmups": 2000,
+   "start": 0
+  }
+ },
+ "counter_semantics": {
+  "fresh_ModelEMA_object": {
+   "before_start": 0,
+   "start": 0,
+   "updates": 0
+  },
+  "hook_runs_after_constructor_before_training": true,
+  "hook_overwrites_only_updates": true,
+  "before_first_optimizer_update": {
+   "before_start": 0,
+   "start": 0,
+   "updates": 42000
+  },
+  "first_update_counter_used_for_decay": 42001,
+  "counter_after_optimizer_updates": 43000,
+  "actual_optimizer_updates": 1000,
+  "mother_final_ema_updates": 42000,
+  "c0_final_ema_updates": 1000,
+  "c0_last_checkpoint_updates": 700,
+  "note": "C0 final EMA is after 1000 updates; its last.pt is the 700-update epoch-boundary checkpoint."
+ },
+ "effective_window_arithmetic": {
+  "mother_42000": {
+   "start_updates": 0,
+   "new_updates": 42000,
+   "decay_final": 0.9999499992417819,
+   "weight_retained_on_initial_state": 0.0,
+   "weight_mass_on_new_updates": 1.0000000000000087,
+   "effective_n_new_updates": 27424.117114901226,
+   "formula": "d(x)=0.99995*(1-exp(-x/2000)); EMA warmup schedule"
+  },
+  "c0_fresh_700_checkpoint": {
+   "start_updates": 0,
+   "new_updates": 700,
+   "decay_final": 0.2952971446857725,
+   "weight_retained_on_initial_state": 0.0,
+   "weight_mass_on_new_updates": 1.0,
+   "effective_n_new_updates": 1.8379400373828743,
+   "formula": "d(x)=0.99995*(1-exp(-x/2000)); EMA warmup schedule"
+  },
+  "c0_fresh_final_1000": {
+   "start_updates": 0,
+   "new_updates": 1000,
+   "decay_final": 0.3934496668203522,
+   "weight_retained_on_initial_state": 0.0,
+   "weight_mass_on_new_updates": 1.0,
+   "effective_n_new_updates": 2.2970335985583583,
+   "formula": "d(x)=0.99995*(1-exp(-x/2000)); EMA warmup schedule"
+  },
+  "inherited_42000_plus_1000": {
+   "start_updates": 42000,
+   "new_updates": 1000,
+   "decay_final": 0.9999499995401174,
+   "weight_retained_on_initial_state": 0.9512276679682534,
+   "weight_mass_on_new_updates": 0.048772332031746655,
+   "effective_n_new_updates": 999.7917530083078,
+   "formula": "d(x)=0.99995*(1-exp(-x/2000)); EMA warmup schedule"
+  },
+  "interpretation": "Inherited continuation retains the initialized mother EMA state; the normalized effective_n describes only new-update weights."
+ },
+ "training_hook": {
+  "source_path": "/home/luqie/projects/mmd/research/rpsb_v2/run.py",
+  "source_sha256": "87d0b59448d632fe3ec1b5dd5852204bea235bea81a92da093ffce14f6c00786",
+  "runtime_sha256": "361c56ae9c3411b566d719735fe8dfa6ec4ef86cbe1063a3112130eb07ffabd6",
+  "patches": [
+   {
+    "anchor_sha256": "7b2cdd323a2f7797de39173ca28554735cc190d0332d1477685ecf39abd22406",
+    "replacement_sha256": "27517cd08b8d8f4091bb48f4c2fc06b6841d9505357a2e9a80c5658dc90fbfb9"
+   },
+   {
+    "anchor_sha256": "f5040929d7ecfa8eedf2ceb05b93ad9c72e1b766b0acf0d5f8df690d0a12e6b3",
+    "replacement_sha256": "af95c234c5993c3d2d393c8d104d01e4cc91e9e8663f9d5eb8d5599ed5e23780"
+   },
+   {
+    "anchor_sha256": "5af5bb4c21480e546136e67bba7730c617c7d6bf4d340452e1acdfc1de4b9206",
+    "replacement_sha256": "f923caba6c2e7b391f169cab3a15e79ec815a695685af1f40f8abca17b521997"
+   },
+   {
+    "anchor_sha256": "902709dc63f053e1e195a9129df7bb905730edca2d24b67dd7683bf285fd9485",
+    "replacement_sha256": "c79d0624e60023573f11d4670d33f29d33be216ee965bcba01c8ab14538d4ac8"
+   },
+   {
+    "anchor_sha256": "7aee3c17894b1b5fc95b66ad3dfd3b93216acbe5bb5d3f6fbecfab3b0d560810",
+    "replacement_sha256": "65e53482a53706bbdc113e92b08719f13d72ba5e1e7ecb2435bb88494f0d9156"
+   }
+  ],
+  "lr_zero": false,
+  "inherited_ema_updates": 42000,
+  "save_raw_terminal_state": true
+ },
+ "training_complete_sha256": "19d68d2bbe17b64adadbe806cfda0d47bbb423bb72272303221ebd1a61a42c76"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "mmd-align-ir-probe-final-v2",
+  "status": "completed",
+  "decision": "inconclusive_no_conditional_increment_established",
+  "results_sha256": "40703172e47cdc89c2ef439c3449013f8bd2d055ade5ccc1caf1e5745aabc882",
+  "plan_sha256": "1feee049f22fc6f0c5f8af1e39216ac0a6ea8afd56827951044eb9759cc983c4",
+  "probe_metrics_run": true,
+  "p1_probe_signal": false,
+  "p2_increment_candidate": false,
+  "non_converged_fits": 37,
+  "interpretation": "IR is not declared negative: primary class fits did not all converge; RGB+IR did not beat RGB on either primary point metric.",
+  "resources": {
+    "historical_failed_gpu_seconds_charged": 239,
+    "historical_receipt_sha256": "ca5299ce375698fcefcb1163472b6dc618f63fa55f54b57382d0f1d2ea4a6b12",
+    "successful_gpu_seconds": 377.76419377326965,
+    "cumulative_gpu_seconds_charged": 617
+  },
+  "protocol_text_match": false,
+  "method_limitations": [
+    "37 of 120 fixed fits did not converge; primary classification convergence gate failed",
+    "Original ROI sampler has a verified +8px interior x/y shift relative to native patch centers; frozen numerical results were retained"
+  ],
+  "sampler_coordinate_audit_sha256": "db443a0539233e848049fefdbfb5527b25e1439554085c7aedef4d43d390372d",
+  "lora_admission_supported": false
+}

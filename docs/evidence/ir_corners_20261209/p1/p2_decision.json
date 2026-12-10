@@ -1,0 +1,84 @@
+{
+  "status": "not_run",
+  "reason": "Original P1 increment gate is false; partial class convergence also blocks a negative interpretation",
+  "p1_results_sha256": "40703172e47cdc89c2ef439c3449013f8bd2d055ade5ccc1caf1e5745aabc882",
+  "p1_decisions": {
+    "pre_registered_gate": "P1 probe signal requires a positive 95% scene-bootstrap lower bound for RGB+real minus RGB+shuffle on at least one primary task (12-class macro accuracy or object/background ROC-AUC), and the corresponding small-object point delta must be non-negative. Primary RGB/real/shuffle/equal-capacity fits must converge. For P2, the same task must also have positive point deltas versus RGB-only and the equal-parameter RGB control.",
+    "class_primary_real_minus_shuffle": {
+      "delta": 0.04874443623017677,
+      "ci95": [
+        0.017037855173358898,
+        0.06970140984492007
+      ],
+      "bootstrap_valid": 1000
+    },
+    "class_small_real_minus_shuffle": {
+      "delta": 0.00843558143486245,
+      "ci95": [
+        -0.025538778218887396,
+        0.05955261769608919
+      ],
+      "bootstrap_valid": 1000
+    },
+    "binary_primary_real_minus_shuffle": {
+      "delta": 0.0023170516155927023,
+      "ci95": [
+        -0.0005563734078187942,
+        0.0062174285849433825
+      ],
+      "bootstrap_valid": 1000
+    },
+    "binary_small_real_minus_shuffle": {
+      "delta": -0.002456859350096985,
+      "ci95": [
+        -0.00684220034935461,
+        0.0018689013531586046
+      ],
+      "bootstrap_valid": 1000
+    },
+    "class_real_minus_rgb": {
+      "delta": -0.0070883415543507855,
+      "ci95": [
+        -0.02840431056300845,
+        0.008459148225363866
+      ],
+      "bootstrap_valid": 1000
+    },
+    "class_real_minus_equal_parameter_rgb": {
+      "delta": 0.006856092697682836,
+      "ci95": [
+        -0.036427425112389965,
+        0.03482872497686845
+      ],
+      "bootstrap_valid": 1000
+    },
+    "binary_real_minus_rgb": {
+      "delta": -0.0004842008391563457,
+      "ci95": [
+        -0.004919541021712315,
+        0.005000894702285854
+      ],
+      "bootstrap_valid": 1000
+    },
+    "binary_real_minus_equal_parameter_rgb": {
+      "delta": 0.004070835696736386,
+      "ci95": [
+        -0.0009701424405335835,
+        0.009101058366949162
+      ],
+      "bootstrap_valid": 1000
+    },
+    "class_raw_signal_before_convergence_check": true,
+    "binary_raw_signal_before_convergence_check": false,
+    "class_primary_fits_converged": false,
+    "binary_primary_fits_converged": true,
+    "class_probe_signal": false,
+    "binary_probe_signal": false,
+    "p1_probe_signal": false,
+    "p2_increment_candidate": false,
+    "interpretation_limit": "A negative result only bounds this external COCO-pretrained frozen DINOv3 feature, linear ROI readout and current paired crop protocol. It does not rule out trainable IR encoders, independent IR detectors, multimodal fine-tuning, or target-aligned crops. P0-B local target status was mostly indeterminate (28.5% passed); 6d global matching was unreliable (37%), so a crop-based null is alignment-sensitive.",
+    "ci_note": "CI containing zero is inconclusive and is not statistical equivalence; a positive shuffle contrast alone does not establish an increment over RGB."
+  },
+  "training_started": false,
+  "protocol_unchanged": true
+}

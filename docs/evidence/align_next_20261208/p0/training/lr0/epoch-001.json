@@ -1,0 +1,53 @@
+{
+ "epoch": 1,
+ "abs_epoch": 92,
+ "updates": 700,
+ "run_iter": 700,
+ "first_batch_sha256": "8dc1d88796a49fee3a666fa9e1587a4e82c02aaa5bc2a18ad739fb7689d12b71",
+ "loss": {
+  "n": 700,
+  "mean": 21.98474073614393,
+  "median": 21.901338577270508,
+  "p95": 30.243988037109375,
+  "max": 40.57101821899414,
+  "min": 7.621689319610596
+ },
+ "update_seconds": {
+  "n": 700,
+  "mean": 0.3062009779699812,
+  "median": 0.29939300449041184,
+  "p95": 0.3032981819997076,
+  "max": 4.232588881015545,
+  "min": 0.28045742798713036
+ },
+ "seconds": 222.36687922477722,
+ "peak_allocated_mib": 2977.26953125,
+ "peak_reserved_mib": 3262.0,
+ "gpu": {
+  "samples": 445,
+  "util_percent": {
+   "mean": 69.40674157303371,
+   "max": 100.0
+  },
+  "memory_used_mib": {
+   "mean": 3392.179775280899,
+   "max": 3424.0
+  },
+  "power_w": {
+   "mean": 58.268876404494385,
+   "max": 62.06
+  },
+  "sm_clock_mhz": {
+   "mean": 2672.7078651685392,
+   "max": 2737.0
+  },
+  "temperature_c": {
+   "mean": 58.406314606741574,
+   "max": 62.84
+  }
+ },
+ "digests": {
+  "model": "84e8a6f762cea286fc12d67bcaffbd03f63f499cc41b75b1dafd0b57ec6fe907",
+  "ema": "1315b41b01613ecc3abdd3b6f898d01753b996e28b87943e92214b29474ec52a"
+ }
+}

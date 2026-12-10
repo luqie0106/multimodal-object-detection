@@ -1,0 +1,82 @@
+{
+  "status": "completed",
+  "exit_code": 0,
+  "updates": 3000,
+  "ema_updates": 3000,
+  "mother_digest": "ca07028f606eeabcc7770cc6a59e4f3062c5a7919fe8785fa35384516661083c",
+  "mother_unchanged": true,
+  "primary_weights": "raw",
+  "peak_allocated_mib": 667.828125,
+  "peak_reserved_mib": 910.0,
+  "wall_seconds": 1190.6401117930072,
+  "identity": {
+    "mother_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+    "mother_ema_updates": 42000,
+    "source_archive_sha256": "cb9ad7c72b25ab22388c30631ded5a2ffaf54e897bdd421777d3a482923e5a9e",
+    "config": {
+      "schema": "mmd-query-ir-v1",
+      "source": "ir",
+      "head": {
+        "width": 128,
+        "heads": 4,
+        "grid": 9,
+        "corners": true
+      },
+      "split": "fit",
+      "holdout_fold": 0,
+      "p1_plan": "runs/research/align_next_p1_20261208/plan.json",
+      "seed": 20261208,
+      "updates": 3000,
+      "accumulate": 1,
+      "learning_rate": 0.0001,
+      "weight_decay": 0.0001,
+      "warmup": 100,
+      "clip_norm": 1.0,
+      "aux_weight": 0.1,
+      "ema_decay": 0.999,
+      "ema_warmups": 100,
+      "primary_weights": "raw",
+      "checkpoint_every": 250,
+      "wall_seconds": 3600,
+      "precision": "bf16",
+      "note": "Prepared mechanism screen, NOT a formal training approval. Same config with source=rgb is the capacity control; corners=true enables native FDR. GPU guard consumes completed P0/P1/P2 receipts or an explicit owner release, plus idle-process checks.",
+      "batch": 2
+    },
+    "head_parameters": 153376,
+    "plan_sha256": "8fbac5c75d662c69bbab4e2a407660a37a2eca0f4b451c14e5bc3a63f1583ac7",
+    "train_images": 1120,
+    "head_config": {
+      "feature_dim": 384,
+      "query_dim": 256,
+      "width": 128,
+      "heads": 4,
+      "grid": 9,
+      "expansion": 1.5,
+      "min_window_px": 64.0,
+      "classes": 12,
+      "reg_max": 32,
+      "aux_topk": 8,
+      "corners": true
+    },
+    "sources": {
+      "research/query_ir/audit_existing.py": "26ee5766c19503253e2f941f56de8fe5f051d64a50335851b2f5e67cb6a1c403",
+      "research/query_ir/diagnose.py": "992bb22d532ce1957c5c24ce54b741b4fa03be020736feaef683d28950c277e1",
+      "research/query_ir/model.py": "b767bae8eb397ee3cbca6916edcdb5bc02e628b0f955041771b91d52c169468a",
+      "research/query_ir/night.py": "c13a7d7ce17684e89eebe2f74ec67c017065587f1650db24aa4d07f3f4d07ded",
+      "research/query_ir/phase2.py": "654d831d2d2796d381247a830ce45075456fd33da39d8a306150dec0c1f0ea26",
+      "research/query_ir/run.py": "04dd3e090466ebe9c20cf987380edc05d95550705b8e7f2c3d44f8b89235936d",
+      "research/query_ir/runtime.py": "4ea75984e9691cd14eb84be70074a508908cd9607c57fc42c6162ff908b10cee",
+      "research/query_ir/score_valid.py": "0b65fcb3ec36a2657f05b0b09ff01179d0d42579172e6bb34e1b42be05802199",
+      "research/query_ir/tests.py": "84644b572b03a95eef891fd48342290e8e9d8c391419a25b9290cc233f7cb512"
+    },
+    "dependencies": {
+      "research/rpsb_train.py": "c67744c683d8f0c44ee3e9476cc513bbd9e3cc3a4e5965d34f9869a1c6a3dd95",
+      "research/rpsb_detect_admission.py": "90c12d549a4a5bb0f4a65f95fce3ab7a62c07b4b71bf07b35c26276f50c64ec4",
+      "research/rpsb/preflight.py": "7fc022030d5a9859efbba560852aca41e56355d1dbfde567f066261cb1c5ffc6",
+      "research/rpsb_v2/run.py": "87d0b59448d632fe3ec1b5dd5852204bea235bea81a92da093ffce14f6c00786",
+      "research/rpsb_batch2_admission.py": "d423d24621c60763e281a9f5c880c7c6d4b0a56bef7e24bab4ba0dcf04c6eb59",
+      "r38_data.py": "079512deb5b9c56eda252d6164a6b9fddea119776c85af89c4d2c32236bd6ccd"
+    }
+  },
+  "final_sha256": "5b546350955e0b481fb2ddd5b713a598beb61b113aebe56277e8d7b02759d0ec"
+}

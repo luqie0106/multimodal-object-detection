@@ -1,0 +1,250 @@
+{
+  "schema": "mmd-query-ir-train1400-scene-score-v1",
+  "arm": "qcorner-rgb",
+  "smoke": false,
+  "scope": "Train1400 fold 0 validation only; labels sourced from the frozen Train1400 plan; no image/H600/Test1000 data",
+  "fold": 0,
+  "images": 280,
+  "validation_scenes": 108,
+  "truth_boxes": 2344,
+  "plan_sha256": "1feee049f22fc6f0c5f8af1e39216ac0a6ea8afd56827951044eb9759cc983c4",
+  "bootstrap": {
+    "unit": "reviewed scene",
+    "scenes": 108,
+    "draws": 600,
+    "seed": 20261207
+  },
+  "candidate_sha256": {
+    "qcorner-rgb_real": "4bc458a3c5216a583be02fd85dfd75d82641c13e50e4d7eae39f2267d1081ad5",
+    "qcorner-rgb_off": "a38e03a3e07c212f0161b31c20b5af8f599472e1fc60c0fa32fc03a3ff897f9b",
+    "qcorner-rgb_zero_keepmask": "4bc547ec38b45f57e4c5d2f262ab7cb9d4beb6aa326f76495304a00330835fd3",
+    "qcorner-rgb_shuffle_keepmask": "139c2c9d30973b19ecdbfe75725928b3a2dfef8db60305b1db520565e0026323",
+    "ir_real": "6c9372f585e40a4edc973f4b29c388fdc6a7f9defc455f12fe21d8b4a6937c49"
+  },
+  "export_receipts": {
+    "qcorner-rgb_real": {
+      "report_sha256": "6bc994f2309642128ed6f8f3161546756663e8ec14f63af91d910c03cfe04938",
+      "checkpoint_sha256": "8ca31fba53c451983eeed75742bfb9590aaa784dd71bd0c5deff6db6d61f2f62",
+      "mother_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+      "images": 280,
+      "mode": "real"
+    },
+    "qcorner-rgb_off": {
+      "report_sha256": "77fcd2bdd1d22325ab5c44260bb01f93c9f3486dc0a40284a882ef7175c311c9",
+      "checkpoint_sha256": "8ca31fba53c451983eeed75742bfb9590aaa784dd71bd0c5deff6db6d61f2f62",
+      "mother_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+      "images": 280,
+      "mode": "off"
+    },
+    "qcorner-rgb_zero_keepmask": {
+      "report_sha256": "abccd106c82825bf680cdb82c725ebb508abf2eb677ce8ba931ae1846a31d78f",
+      "checkpoint_sha256": "8ca31fba53c451983eeed75742bfb9590aaa784dd71bd0c5deff6db6d61f2f62",
+      "mother_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+      "images": 280,
+      "mode": "zero_keepmask"
+    },
+    "qcorner-rgb_shuffle_keepmask": {
+      "report_sha256": "f2993ab1d4bbf749c0e11352d1c1b2eb12016409400bb9f3a5543ab2c25e8b0d",
+      "checkpoint_sha256": "8ca31fba53c451983eeed75742bfb9590aaa784dd71bd0c5deff6db6d61f2f62",
+      "mother_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+      "images": 280,
+      "mode": "shuffle_keepmask"
+    },
+    "ir_real": {
+      "report_sha256": "77ad46c534398b5faf9ca9062d2b84148e2664c1894eac9cccc9badbbfb0bbf2",
+      "checkpoint_sha256": "5b546350955e0b481fb2ddd5b713a598beb61b113aebe56277e8d7b02759d0ec",
+      "mother_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+      "images": 280,
+      "mode": "real"
+    }
+  },
+  "metrics": {
+    "qcorner-rgb_real/nms70": {
+      "mAP50-95": 0.8434968018874025,
+      "AP50": 0.9764592921267482,
+      "AP75": 0.9202864358143469,
+      "AP90": 0.6478382391906886,
+      "AP95": 0.3583099273183989
+    },
+    "qcorner-rgb_off/nms70": {
+      "mAP50-95": 0.8441860530984696,
+      "AP50": 0.9763304088926477,
+      "AP75": 0.9209942087260874,
+      "AP90": 0.6460887350298351,
+      "AP95": 0.36550447253723406
+    },
+    "qcorner-rgb_zero_keepmask/nms70": {
+      "mAP50-95": 0.8433020844765291,
+      "AP50": 0.9762159135071032,
+      "AP75": 0.9203842027448991,
+      "AP90": 0.6498684772344044,
+      "AP95": 0.3594390272381402
+    },
+    "qcorner-rgb_shuffle_keepmask/nms70": {
+      "mAP50-95": 0.8435531199763371,
+      "AP50": 0.9762337532564583,
+      "AP75": 0.9201179603029385,
+      "AP90": 0.6501334892823055,
+      "AP95": 0.35950356035475844
+    },
+    "ir_real/nms70": {
+      "mAP50-95": 0.8428539302770195,
+      "AP50": 0.9762200406780712,
+      "AP75": 0.9186382544878727,
+      "AP90": 0.6436400366846574,
+      "AP95": 0.35820849850724096
+    }
+  },
+  "pairs": {
+    "qcorner-rgb_real-ir_real/nms70": {
+      "mAP50-95": {
+        "delta_pp": 0.06428716103830112,
+        "ci95_pp": [
+          -0.2974581094449828,
+          0.2790330787004136
+        ]
+      },
+      "AP50": {
+        "delta_pp": 0.023925144867698034,
+        "ci95_pp": [
+          -0.0468330371745207,
+          0.05658207010404839
+        ]
+      },
+      "AP75": {
+        "delta_pp": 0.16481813264741518,
+        "ci95_pp": [
+          -0.20539805331227484,
+          0.5261995998275131
+        ]
+      },
+      "AP90": {
+        "delta_pp": 0.4198202506031201,
+        "ci95_pp": [
+          -0.0734089387692871,
+          2.8592678089824237
+        ]
+      },
+      "AP95": {
+        "delta_pp": 0.010142881115793312,
+        "ci95_pp": [
+          -0.3007262444736465,
+          0.6129906053767443
+        ]
+      }
+    },
+    "qcorner-rgb_real-qcorner-rgb_off/nms70": {
+      "mAP50-95": {
+        "delta_pp": -0.06892512110671101,
+        "ci95_pp": [
+          -0.38571350306711216,
+          0.18629614790881655
+        ]
+      },
+      "AP50": {
+        "delta_pp": 0.012888323410054081,
+        "ci95_pp": [
+          -0.022271105941857605,
+          0.026545171081380207
+        ]
+      },
+      "AP75": {
+        "delta_pp": -0.07077729117405118,
+        "ci95_pp": [
+          -0.27110091431295336,
+          0.03011251744914062
+        ]
+      },
+      "AP90": {
+        "delta_pp": 0.174950416085351,
+        "ci95_pp": [
+          -0.4089903258369415,
+          2.5599910670094306
+        ]
+      },
+      "AP95": {
+        "delta_pp": -0.7194545218835169,
+        "ci95_pp": [
+          -1.8621090849322974,
+          0.07852674815608288
+        ]
+      }
+    },
+    "qcorner-rgb_real-qcorner-rgb_zero_keepmask/nms70": {
+      "mAP50-95": {
+        "delta_pp": 0.019471741087340178,
+        "ci95_pp": [
+          -0.1544544416816717,
+          0.33066973422127927
+        ]
+      },
+      "AP50": {
+        "delta_pp": 0.024337861964496277,
+        "ci95_pp": [
+          -0.009737196881921815,
+          0.23248006215377592
+        ]
+      },
+      "AP75": {
+        "delta_pp": -0.009776693055218999,
+        "ci95_pp": [
+          -0.07150754652832825,
+          0.048847791330339785
+        ]
+      },
+      "AP90": {
+        "delta_pp": -0.20302380437158263,
+        "ci95_pp": [
+          -0.5198976280421094,
+          0.9355795794912795
+        ]
+      },
+      "AP95": {
+        "delta_pp": -0.11290999197413054,
+        "ci95_pp": [
+          -1.5338117956192685,
+          3.3069132772264873
+        ]
+      }
+    },
+    "qcorner-rgb_real-qcorner-rgb_shuffle_keepmask/nms70": {
+      "mAP50-95": {
+        "delta_pp": -0.005631808893458157,
+        "ci95_pp": [
+          -0.18632678925946247,
+          0.3072257498264846
+        ]
+      },
+      "AP50": {
+        "delta_pp": 0.02255388702898653,
+        "ci95_pp": [
+          -0.009703557505533755,
+          0.22888722949355206
+        ]
+      },
+      "AP75": {
+        "delta_pp": 0.016847551140841688,
+        "ci95_pp": [
+          -0.06664283354252704,
+          0.06487044285972714
+        ]
+      },
+      "AP90": {
+        "delta_pp": -0.22952500916169072,
+        "ci95_pp": [
+          -0.5549311016105143,
+          0.4279922128234289
+        ]
+      },
+      "AP95": {
+        "delta_pp": -0.11936330363595538,
+        "ci95_pp": [
+          -1.4767375948950683,
+          3.297604318094628
+        ]
+      }
+    }
+  },
+  "seconds": 11.40018150297692,
+  "smoke_warning": null
+}
