@@ -1,0 +1,29 @@
+{
+  "new_images": 64,
+  "requested_images": 64,
+  "wall_s": 14.251744642970152,
+  "cpu_s": 14.410750556,
+  "forward_gpu_s": 4.715820949554444,
+  "peak_reserved_bytes": 559939584,
+  "student_checkpoint": "/home/luqie/projects/mmd/runs/ops/rpsb-train-20261208/rgb-60/final-ema.pth",
+  "student_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+  "cache_manifests": {
+    "C4": "8393077b51b5c0b9ed10068b858ec0e554c2f1292c01ce750041e301a47628a7",
+    "ECDet": "44a0acbf455bf03ac815994e9768461733b4ce12bd9c0f6e88f4ba3355b7f3e7"
+  },
+  "train_sha256": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+  "native_matcher": {
+    "change_matcher": true,
+    "matcher_change_epoch": 83,
+    "iou_order_alpha": 4.0,
+    "cost_class": 2,
+    "cost_bbox": 5,
+    "cost_giou": 2
+  },
+  "matcher_sha256": "1e53f31e94b5d66934cb3b41602e72ab8ca854038cad48eec8bcb02f05581084",
+  "criterion_sha256": "23f21500fba49b5bf26c7d165a109270d0832ce10a6eea4083f4174569730141",
+  "script_sha256": "a223b9e9c5b732da94d6fb29d55f3bfb24512d01b24a35b15721b077cc7e7d64",
+  "source_commit": "ca0979de64fbc0b99cc4e6d049d4bc228dbf68c3",
+  "view": "eval, deterministic square1024, exact RGB SHA checked against both teachers; BF16; no DN/augmentation",
+  "epoch": 99
+}

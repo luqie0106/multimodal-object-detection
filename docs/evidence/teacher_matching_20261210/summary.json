@@ -1,0 +1,227 @@
+{
+  "totals": {
+    "images": 512,
+    "gt": 3622,
+    "teacher_better": 374
+  },
+  "conditions": {
+    "teacher_min_iou": 0.75,
+    "teacher_advantage": 0.05,
+    "band_fraction_of_median_abs_native_assigned_cost": [
+      0.01,
+      0.05
+    ],
+    "bonus": "epsilon * IoU(query,teacher), only native-cost-near entries of eligible columns; full global Hungarian; native assignment feasible",
+    "teacher": "best GT IoU of same-class IoU>=.5 globally one-to-one C4/ECDet assignments"
+  },
+  "settings": {
+    "0.01": {
+      "opportunity": 4,
+      "changed": 0,
+      "changed_images": 0,
+      "positive_iou": 0,
+      "negative_iou": 0,
+      "positive_iou_ge02": 0,
+      "negative_iou_le02": 0,
+      "collateral_changed": 0,
+      "collateral_negative": 0,
+      "class_correct_lost": 0,
+      "class_correct_gained": 0,
+      "delta_iou": {
+        "sum": 0,
+        "mean": null,
+        "quantiles": []
+      },
+      "delta_probability": {
+        "sum": 0,
+        "mean": null,
+        "quantiles": []
+      },
+      "delta_native_cost": {
+        "sum": 0,
+        "mean": null,
+        "quantiles": []
+      },
+      "by_class": {
+        "0": {
+          "gt": 1357,
+          "opportunity": 2,
+          "changed": 0,
+          "delta_iou_sum": 0
+        },
+        "1": {
+          "gt": 33,
+          "opportunity": 0,
+          "changed": 0,
+          "delta_iou_sum": 0
+        },
+        "2": {
+          "gt": 821,
+          "opportunity": 1,
+          "changed": 0,
+          "delta_iou_sum": 0
+        },
+        "3": {
+          "gt": 143,
+          "opportunity": 1,
+          "changed": 0,
+          "delta_iou_sum": 0
+        },
+        "4": {
+          "gt": 220,
+          "opportunity": 0,
+          "changed": 0,
+          "delta_iou_sum": 0
+        },
+        "5": {
+          "gt": 125,
+          "opportunity": 0,
+          "changed": 0,
+          "delta_iou_sum": 0
+        },
+        "6": {
+          "gt": 385,
+          "opportunity": 0,
+          "changed": 0,
+          "delta_iou_sum": 0
+        },
+        "7": {
+          "gt": 25,
+          "opportunity": 0,
+          "changed": 0,
+          "delta_iou_sum": 0
+        },
+        "8": {
+          "gt": 376,
+          "opportunity": 0,
+          "changed": 0,
+          "delta_iou_sum": 0
+        },
+        "9": {
+          "gt": 76,
+          "opportunity": 0,
+          "changed": 0,
+          "delta_iou_sum": 0
+        },
+        "10": {
+          "gt": 56,
+          "opportunity": 0,
+          "changed": 0,
+          "delta_iou_sum": 0
+        },
+        "11": {
+          "gt": 5,
+          "opportunity": 0,
+          "changed": 0,
+          "delta_iou_sum": 0
+        }
+      },
+      "top_changed_images": []
+    },
+    "0.05": {
+      "opportunity": 7,
+      "changed": 0,
+      "changed_images": 0,
+      "positive_iou": 0,
+      "negative_iou": 0,
+      "positive_iou_ge02": 0,
+      "negative_iou_le02": 0,
+      "collateral_changed": 0,
+      "collateral_negative": 0,
+      "class_correct_lost": 0,
+      "class_correct_gained": 0,
+      "delta_iou": {
+        "sum": 0,
+        "mean": null,
+        "quantiles": []
+      },
+      "delta_probability": {
+        "sum": 0,
+        "mean": null,
+        "quantiles": []
+      },
+      "delta_native_cost": {
+        "sum": 0,
+        "mean": null,
+        "quantiles": []
+      },
+      "by_class": {
+        "0": {
+          "gt": 1357,
+          "opportunity": 4,
+          "changed": 0,
+          "delta_iou_sum": 0
+        },
+        "1": {
+          "gt": 33,
+          "opportunity": 0,
+          "changed": 0,
+          "delta_iou_sum": 0
+        },
+        "2": {
+          "gt": 821,
+          "opportunity": 1,
+          "changed": 0,
+          "delta_iou_sum": 0
+        },
+        "3": {
+          "gt": 143,
+          "opportunity": 1,
+          "changed": 0,
+          "delta_iou_sum": 0
+        },
+        "4": {
+          "gt": 220,
+          "opportunity": 0,
+          "changed": 0,
+          "delta_iou_sum": 0
+        },
+        "5": {
+          "gt": 125,
+          "opportunity": 0,
+          "changed": 0,
+          "delta_iou_sum": 0
+        },
+        "6": {
+          "gt": 385,
+          "opportunity": 0,
+          "changed": 0,
+          "delta_iou_sum": 0
+        },
+        "7": {
+          "gt": 25,
+          "opportunity": 0,
+          "changed": 0,
+          "delta_iou_sum": 0
+        },
+        "8": {
+          "gt": 376,
+          "opportunity": 1,
+          "changed": 0,
+          "delta_iou_sum": 0
+        },
+        "9": {
+          "gt": 76,
+          "opportunity": 0,
+          "changed": 0,
+          "delta_iou_sum": 0
+        },
+        "10": {
+          "gt": 56,
+          "opportunity": 0,
+          "changed": 0,
+          "delta_iou_sum": 0
+        },
+        "11": {
+          "gt": 5,
+          "opportunity": 0,
+          "changed": 0,
+          "delta_iou_sum": 0
+        }
+      },
+      "top_changed_images": []
+    }
+  },
+  "analysis_wall_s": 0.5932460150215775,
+  "analysis_cpu_s": 0.5723194509999985
+}

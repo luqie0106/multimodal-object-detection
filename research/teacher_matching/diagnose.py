@@ -46,7 +46,7 @@ def collect(a):
                         teacher_boxes[g]=tb[q]; teacher_iou[g]=iou[q,g]; family[g]=fi
             ev0=torch.cuda.Event(enable_timing=True); ev1=torch.cuda.Event(enable_timing=True)
             with torch.inference_mode(),torch.autocast('cuda',dtype=torch.bfloat16):
-                ev0.record(); output=model(image.cuda()); ev1.record()
+                ev0.record(); output=model(image.cuda(),None); ev1.record()
             torch.cuda.synchronize(); events+=ev0.elapsed_time(ev1)/1000
             out={k:output[k].detach().float().cpu() for k in ('pred_logits','pred_boxes')}
             captured.clear(); native=matcher(out,[target],epoch=99)['indices'][0]
