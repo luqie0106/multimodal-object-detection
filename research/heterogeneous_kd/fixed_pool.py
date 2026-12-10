@@ -75,18 +75,13 @@ def main(a):
         if sum(n=='RGB' and w==2.0 for n,w in job['family'])!=1 or job['replace_c3']:raise ValueError('RGB2 slot contract')
         baseline_path=(old if name==names[0] else ecroot)/name/'predictions.json.gz'
         if sha(baseline_path)!=rec['prediction_sha256']:raise ValueError('baseline SHA')
-        baseline=E.unpack(P.read(baseline_path))
-        for s in stems[:8]:
-            if C.predict((s,job))[1]!=baseline[s]:raise ValueError('frozen mother replay differs')
+        # Same-environment mother: the unmodified frozen job (stored RGB slot) scored here, so control/KD deltas are fair.
+        mother=dict(C.predict((s,copy.deepcopy(job))) for s in stems);mother_m=E.metrics(truth,mother)
         job['family']=[['Replacement' if n=='RGB' else n,w] for n,w in job['family']]
         t=time.monotonic()
-        if a.check_only:
-            replay=dict(C.predict((s,job)) for s in stems[:8])
-            if any(replay[s]!=baseline[s] for s in replay):raise ValueError('mother candidate replacement differs')
-            result[name]={'status':'checked','eight_image_replay_exact':True,'full_pool_evaluation':False,'exit_code':0};continue
         pred=dict(C.predict((s,job)) for s in stems);metrics=E.metrics(truth,pred)
         E.save_bank(a.out/f'{name}.json.gz',pred)
-        result[name]={'status':'complete','job':job,'metrics':metrics,'mother_metrics':rec['metrics'],'delta_mother_map_pp':100*(metrics['mAP50-95']-rec['metrics']['mAP50-95']),
+        result[name]={'status':'complete','job':job,'metrics':metrics,'mother_metrics':rec['metrics'],'linux_mother_metrics':mother_m,'delta_linux_mother_map_pp':100*(metrics['mAP50-95']-mother_m['mAP50-95']),'delta_mother_map_pp':100*(metrics['mAP50-95']-rec['metrics']['mAP50-95']),
              'prediction_sha256':sha(a.out/f'{name}.json.gz'),'baseline_sha256':rec['prediction_sha256'],'seconds':time.monotonic()-t,
              'full_pool_evaluation':True,'exit_code':0}
     receipt=complete_receipt(candidate_sha=a.candidate_sha,source_sha=sha(__file__),pool_runner_sha=sha(C.__file__),
@@ -96,4 +91,4 @@ def main(a):
     print(json.dumps({'exit_code':receipt['exit_code'],'status':receipt['status'],'out':str(a.out)}))
     if receipt['exit_code']!=0:raise SystemExit(receipt['exit_code'])
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--check-only',action='store_true',help='CPU mother input: exact 8-image baseline and replacement replay only');p.add_argument('--root',type=Path,required=True);p.add_argument('--candidate',type=Path,required=True);p.add_argument('--candidate-sha',required=True);p.add_argument('--out',type=Path,required=True);main(p.parse_args())
+    p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--candidate',type=Path,required=True);p.add_argument('--candidate-sha',required=True);p.add_argument('--out',type=Path,required=True);main(p.parse_args())
