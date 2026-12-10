@@ -1,11 +1,21 @@
 {
-  "schema": "mmd-heterogeneous-kd-proposal-v1",
-  "status": "research_proposal_not_formal_training_authorization",
-  "data": {"train": "Train1400", "evaluation": "frozen H600 diagnostic only", "forbidden_supervision": ["H600", "Test1000"], "classes": 12},
+  "schema": "mmd-heterogeneous-kd-pilot-v2-20261210",
+  "status": "frozen_design_cpu_implementation_pending_gpu_admission_no_launch_authorization",
+  "data": {
+    "train": "Train1400",
+    "evaluation": "frozen H600 diagnostic only",
+    "forbidden_supervision": [
+      "H600",
+      "Test1000"
+    ],
+    "classes": 12
+  },
   "fixed_pool_evaluation": {
-    "primary": "V36 + R45Best4 + RGB2 mother control; KD replaces only RGB2",
-    "secondary": "V38 + R45Final2+Best2 + RGB2 mother control; KD replaces only RGB2",
-    "heads_and_all_other_parent_budgets": "frozen, no refitting or weight search"
+    "historical": "V36-dual22-addRGB2, only RGB2 replaced by same-weight control or KD; other members fixed",
+    "current_ecdet_primary": "V36-dual22-addRGB2-ECDet2, only RGB2 replaced; original C3/R45/ECDet and all heads/weights fixed",
+    "selection_basis": "existing H600 legal noFull proxy, predefined same-context incremental ECDet comparison; online scores not inputs",
+    "heads_and_all_other_parent_budgets": "frozen OOF heads, no fitting/weight/threshold search",
+    "evaluation_required_before_next_arm": true
   },
   "student": {
     "model": "DEIMv2-X RGB-only Final60",
@@ -13,20 +23,43 @@
     "sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
     "load": "ema.module strict, both arms model and EMA identical at step 0",
     "inference_architecture_change": false,
-    "frozen": ["DINOv3 trunk", "all BN running mean/variance"],
+    "frozen": [
+      "DINOv3 trunk",
+      "all BN running mean/variance"
+    ],
     "trainable": "same adapter/encoder/decoder parameters in both arms; BN affine retained"
   },
   "teachers": {
-    "candidate_families": ["RF-DETR", "LT-DETR", "C4 DEIM-D-FINE-X"],
-    "excluded": ["student itself", "R38 C3", "RGB-only Final60 derivatives", "RPSB", "Train2000 Full teachers"],
-    "selection": "up to one identity per family, selected from Train1400 audit before any new H600 score",
+    "candidate_families": [
+      "C4 DEIM-D-FINE-X",
+      "ECDet-X"
+    ],
+    "excluded": [
+      "student itself",
+      "R38 C3",
+      "RGB-only Final60 derivatives",
+      "RPSB",
+      "Train2000 Full teachers"
+    ],
+    "selection": "Frozen in docs/MMD_KD_teacher_decision_20261210.md from existing H600 geometric proxies; no automatic alternate or triple",
     "minimum_agreeing_families": 2,
     "complete_response_cache_required": true,
     "postprocessed_score_is_full_logits": false,
-    "new_teacher_inference_authorized": false
+    "new_teacher_inference_authorized": false,
+    "primary": [
+      "C4 Final100 EMA",
+      "ECDet-X Final50 EMA"
+    ],
+    "alternate": [
+      "LT-DETR Final72",
+      "C4 Final100 EMA"
+    ]
   },
   "paired_experiment": {
-    "arms": ["ordinary continuation", "same continuation plus offline response KD"],
+    "arms": [
+      "ordinary continuation",
+      "same continuation plus offline response KD"
+    ],
     "seed": 20261209,
     "resolution": 1024,
     "physical_batch": 2,
@@ -34,21 +67,30 @@
     "precision": "BF16 forward, FP32 native and KD losses",
     "workers": 0,
     "optimizer": "fresh AdamW in both arms; no EMA-weight/model-moment mismatch",
-    "lr_trainable": 0.00001,
+    "lr_trainable": 1e-05,
     "weight_decay_non_norm": 0.000125,
     "weight_decay_bias_norm": 0,
     "clip_norm": 0.1,
     "warmup_updates": 100,
-    "lr_after_warmup": "constant for pilot, formal schedule must be frozen before approval",
+    "lr_after_warmup": "constant 1e-5 through update2100; standalone 3epoch screen, any 20epoch study is a new matched pair from identical mother",
     "matcher_absolute_epoch": 99,
     "augmentation": "pilot uses deterministic square1024 identity view only; identical image order; no horizontal flip/mosaic/mixup/copyblend/crop/photo jitter, so cached responses match the actual image view",
     "pilot_epochs_proposed": 3,
-    "formal_epochs_proposed": 20,
+    "formal_epochs_proposed": null,
     "updates_per_epoch": 700,
     "formal_requires_new_decision": true,
-    "ema": {"initialization": "copy loaded mother after all buffers fixed", "updates": 0, "decay": 0.999, "warmups": 200, "update_only_on_optimizer_success": true},
+    "ema": {
+      "initialization": "copy loaded mother after all buffers fixed",
+      "updates": 0,
+      "decay": 0.999,
+      "warmups": 200,
+      "update_only_on_optimizer_success": true
+    },
     "primary_weights": "fixed final EMA, raw final separately reported; never choose whichever scores higher",
-    "resume": "exact model/EMA/update counter/AdamW/scheduler/RNG/sampler cursor/teacher manifest SHA/source SHA"
+    "resume": "epoch-boundary only; model/EMA/AdamW/LR successful update state/RNG/cache/source identities; no arbitrary mid-epoch recovery",
+    "pilot_epochs": 3,
+    "pilot_extends_unbiased_to_longer_run": false,
+    "warmup_first_update_lr": 1e-07
   },
   "kd": {
     "scope": "final native student queries only, native MAL/FGL/DDF/aux/DN unchanged",
@@ -71,11 +113,40 @@
   },
   "admission": {
     "cpu": "numeric and leakage rejection contracts; synthetic only",
-    "gpu_pending": ["native zero-KD equality", "real teacher identity and augmentation", "finite per-loss before native nan_to_num", "nonzero useful KD gradients", "box/parameter gradient conflict measurement", "BN buffer invariance", "save/resume next-update replay", "native export and scoring", "archive receipts and failure-stop replay"],
+    "gpu_pending": [
+      "ECDet true full native response/view boundary (4 Train images)",
+      "same formal CLI bounded loop control/KD zero-KD parity already evidenced in old runner but verify new route integration",
+      "native BF16-forward/FP32-loss and no GradScaler",
+      "finite prediction/loss/gradient failure before optimizer/EMA",
+      "actual shared loader ordering, epoch transition and epoch-boundary state/RNG resume",
+      "Final EMA 4-image coordinate/export plumbing and positive/negative adapter scorer controls; complete600 mandatory only after each approved pilot arm",
+      "resource/throughput/source/effective config receipt"
+    ],
     "mem_available_min_gib": 6,
     "memory_psi_avg10_max": 1,
-    "cpu_memory_max_gib": 4,
+    "cpu_memory_max_gib": 6,
     "gpu_reserved_max_gib": 6.5,
     "no_automatic_long_train": true
+  },
+  "coverage_gates": {
+    "stage": "after full Train1400 cache generation; never H600-derived training masks",
+    "geometry_consensus_min_fraction_all_gt": 0.1,
+    "genuine_full_response_min_fraction_consensus_gt": 0.8,
+    "actual_geometry_acceptance_min_fraction_matched_gt_first_epoch": 0.01,
+    "responses_min_fraction_geometry_accepted_first_epoch": 0.8,
+    "negative_parameter_gradient_policy": "report score/box norms and cosines independently; negative one-step cosine alone does not reject. Stop if epoch-median box cosine <-0.2 and weighted KD/native norm >1.0",
+    "stop_on_failure": "no threshold lowering, no automatic alternate/cache/teacher expansion"
+  },
+  "scientific_screen": {
+    "primary": "KD Final EMA vs ordinary continuation Final EMA unified H600 mAP50-95",
+    "advance_requires": {
+      "delta_map_pp_min": 0.1,
+      "delta_ap90_pp_min": 0.0,
+      "delta_ap95_pp_min": 0.0,
+      "current_frozen_pool_delta_map_pp_min": 0.0,
+      "historical_pool_delta_map_pp_min": -0.05
+    },
+    "uncertainty": "scene paired intervals are descriptive with historical H600 selection; report negative/cross-zero intervals, no proof of robust gain from points",
+    "stop": "If any advance gate fails, close 3epoch screen; no longer training automatically. Ordinary continuation decline >0.5pp vs mother invalidates continuation recipe for long-run approval. Engineering/export failure is not scientific failure; reuse checkpoint."
   }
 }

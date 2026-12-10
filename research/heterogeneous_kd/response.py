@@ -82,6 +82,8 @@ def build_targets(gt_boxes, gt_labels, teachers, *, min_iou=.5, consensus_iou=.7
             raise ValueError("Unique native instance IDs required before GT matching")
         if labels.shape != scores.shape or len(labels) != len(boxes):
             raise ValueError("Teacher row mismatch")
+        if labels.dtype not in (torch.int32, torch.int64) or ((labels < 0) | (labels >= 12)).any():
+            raise ValueError("Teacher labels must be native integer class IDs")
         if not torch.isfinite(scores).all() or ((scores < 0) | (scores > 1)).any():
             raise ValueError("Scores must be finite probabilities")
         probs = t.get("class_probs")
@@ -90,6 +92,8 @@ def build_targets(gt_boxes, gt_labels, teachers, *, min_iou=.5, consensus_iou=.7
                 raise ValueError("Full class responses must be Nx12, never a scattered top-k vector")
             if ((probs < 0) | (probs > 1)).any():
                 raise ValueError("Invalid independent class probabilities")
+            if not torch.equal(probs.argmax(-1), labels):
+                raise ValueError("Native query labels differ from full-response argmax")
         if not len(boxes) or not len(gt_boxes):
             continue
         ious = pair_iou(boxes, gt_boxes)
