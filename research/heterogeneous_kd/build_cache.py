@@ -376,13 +376,15 @@ def _load_c4(root: Path, out: Path, device: str, torch):
         raise ValueError("C4 Final100 checkpoint/config/source/runtime/EMA identity mismatch")
     _verify_extracted_source(archive, source, allowed_missing=C4_ARCHIVE_FILES_NOT_EXTRACTED)
     sys.path.insert(0, str(root))
+    # Both paths import the pinned DEIM tree, whose dataset module eagerly imports the unused
+    # faster_coco_eval; install the same fail-loud shim before either load path runs.
+    _install_unused_c4_import_shims()
     if device == "cuda":
         from research.r43_production.native_runtime import load_model
         model, _post, loaded_sha = load_model(source, config, checkpoint, record)
     else:
         # CPU path mirrors native_runtime.load_model's strict EMA loading; it
         # keeps the same pinned source tree, effective config and checkpoint.
-        _install_unused_c4_import_shims()
         sys.path.insert(0, str(source.resolve()))
         from engine.core import YAMLConfig
         torchvision_version = importlib.metadata.version("torchvision").split("+")[0]
