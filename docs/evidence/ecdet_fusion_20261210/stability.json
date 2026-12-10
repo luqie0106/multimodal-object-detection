@@ -1,0 +1,104 @@
+{
+ "plan": {
+  "pairs": [
+   [
+    "V37-dual22-familyRGB4-ECDet2",
+    "V37-dual22-familyRGB4"
+   ],
+   [
+    "V36-dual22-addRGB2-ECDet2",
+    "V36-dual22-addRGB2"
+   ]
+  ],
+  "scenes": 364,
+  "draws": 600,
+  "seed": 20261207,
+  "selection": "top two positive screen contexts by absolute mAP, best of declared weights1/2/4; descriptive after selection, no multiplicity adjustment",
+  "summary_sha256": "bb2aeeebcc23d47e8340f55213829afd39ac2ad9c9f8ffa76da5bbeebae19b5a"
+ },
+ "pairs": {
+  "V37-dual22-familyRGB4-ECDet2 vs V37-dual22-familyRGB4": {
+   "mAP50-95": {
+    "delta_pp": 0.11367544084180989,
+    "ci95_pp": [
+     -0.025083171873923713,
+     0.35822589605594335
+    ],
+    "fraction_positive": 0.9366666666666666
+   },
+   "AP75": {
+    "delta_pp": -0.009815075743380142,
+    "ci95_pp": [
+     -0.3090591714711313,
+     0.3438583635360614
+    ],
+    "fraction_positive": 0.5533333333333333
+   },
+   "AP90": {
+    "delta_pp": 0.1595153185686593,
+    "ci95_pp": [
+     -0.02995600857619768,
+     0.4101528803254364
+    ],
+    "fraction_positive": 0.9483333333333334
+   },
+   "AP95": {
+    "delta_pp": 0.11101670154686633,
+    "ci95_pp": [
+     -0.16473352168754937,
+     1.0064548360787555
+    ],
+    "fraction_positive": 0.695
+   },
+   "fold_delta_mAP_pp": [
+    -0.04337639555255207,
+    0.18084820825449202,
+    -0.03756796819244963,
+    -0.014725910110984508,
+    0.468477785782923
+   ]
+  },
+  "V36-dual22-addRGB2-ECDet2 vs V36-dual22-addRGB2": {
+   "mAP50-95": {
+    "delta_pp": 0.11008619154035101,
+    "ci95_pp": [
+     -0.08638991927727226,
+     0.42458749510014987
+    ],
+    "fraction_positive": 0.8533333333333334
+   },
+   "AP75": {
+    "delta_pp": -0.04022767385810644,
+    "ci95_pp": [
+     -0.4295868213396717,
+     0.384761980089113
+    ],
+    "fraction_positive": 0.3616666666666667
+   },
+   "AP90": {
+    "delta_pp": 0.07879459771132913,
+    "ci95_pp": [
+     -0.29662253895351387,
+     0.4551045189487962
+    ],
+    "fraction_positive": 0.7466666666666667
+   },
+   "AP95": {
+    "delta_pp": 0.10712708055482384,
+    "ci95_pp": [
+     -0.11504009798570507,
+     0.39165681803563884
+    ],
+    "fraction_positive": 0.7666666666666667
+   },
+   "fold_delta_mAP_pp": [
+    0.11381745793506275,
+    0.07967853534571433,
+    0.042855203187769364,
+    -0.19815190076898276,
+    0.32401949561952315
+   ]
+  }
+ },
+ "exit_code": 0
+}
