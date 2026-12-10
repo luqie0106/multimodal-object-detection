@@ -42,10 +42,13 @@ def run(root: Path = ROOT) -> dict:
 
         def step(student, ema, ref, change_student):
             if change_student:  # general formula coverage; production keeps student BN frozen
+                # Increment depends only on (update index, key), so the restored branch and the
+                # uninterrupted twin see identical student values regardless of global RNG use.
                 with torch.no_grad():
-                    for k, v in K.bn_state(student).items():
+                    for n, (k, v) in enumerate(K.bn_state(student).items()):
                         if v.dtype.is_floating_point:
-                            v.add_(torch.rand_like(v) * .01)
+                            gen = torch.Generator().manual_seed(1000 * int(ema.updates) + n)
+                            v.add_(torch.rand(v.shape, generator=gen, dtype=v.dtype) * .01)
             ema.update(student)  # native
             K.ema_bn_reference_update(torch, ref, K.bn_state(student), ema.decay_fn(int(ema.updates)))
 
