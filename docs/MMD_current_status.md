@@ -4,8 +4,10 @@
 
 - **线上最佳60.5%**：P2+ECDet2、P13+ECDet2（用户回报，记录于 `research/heterogeneous-kd-20261209` 分支 `docs/MMD_heterogeneous_KD_execution_20261210.md`）。其余ECDet2配方为60.3–60.4%；此前最佳为R45的P2/P3/P4/P13/P23，60.4%。
 - 12-04之后的记录不在本页下文：[R44生产](MMD_R44_production.md)、[R45生产](MMD_R45_production_delivery.md)、Final60/RPSB（分支 `research/rpsb-final60-joint-20261208`）、ECDet-X [结案](MMD_ECDet_X_closeout_20261210.md)·[融合](MMD_ECDet_X_fusion_20261210.md)·[生产](MMD_ECDet_X_production_20261210.md)、[IR/Corners](MMD_IR_semantic_and_corners_20261209.md)、[路线筛选](MMD_score_route_triage_20261209.md)。
-- 未入main：异构KD三轮配对筛查（分支 `research/heterogeneous-kd-20261209`，main尚无评分回执）；DN提示框精修已实现、未运行（分支 `codex/deimv2-prompt-refinement`）。
-- 审阅与后续建议：[MMD_review_and_proposals_20261210.md](MMD_review_and_proposals_20261210.md)。
+- 已结案（用户回报，详细回执未入main）：异构KD普通续训与KD续训均无正向收益（分支 `research/heterogeneous-kd-20261209`）；DN去噪解码器精修H600从60.5399%降到56.8117%，AP75 −7.32pp、AP90 −3.09pp，当前配方结案，不追加中点融合（分支 `codex/deimv2-prompt-refinement`）。
+- 进行中（用户负责）：教师辅助匹配蒸馏机会诊断，之后可能做高IoU候选损失追踪。
+- 待服务器执行：强DETR成员水平翻转TTA，代码与冻结协议在分支 `research/flip-tta-20261211` 的 `research/flip_tta/README.md`；Train2000重训的冻结方案与赛规核对见 [MMD_Train2000_full_plan_20261211.md](MMD_Train2000_full_plan_20261211.md)。
+- 审阅与后续建议：[MMD_review_and_proposals_20261210.md](MMD_review_and_proposals_20261210.md)、[自由研究：标签噪声上限](MMD_free_research_20261211.md)。
 
 ## 2026-12-04｜V26线上59.7%，R42统一结案
 
