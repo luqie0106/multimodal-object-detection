@@ -1,0 +1,975 @@
+{
+  "V37-dual22-familyRGB4-ECDet2": {
+    "status": "delivered",
+    "exit_code": 0,
+    "id": "V37-dual22-familyRGB4-ECDet2",
+    "source_id": "V37-dual22-familyRGB4-ECDet2",
+    "job": {
+      "id": "V37-dual22-familyRGB4-ECDet2",
+      "version": "V37",
+      "r45": [
+        [
+          "R45Final",
+          2.0
+        ],
+        [
+          "R45Best",
+          2.0
+        ]
+      ],
+      "tau": 0.001,
+      "family": [
+        [
+          "RGB",
+          4.0
+        ],
+        [
+          "ECDet",
+          2.0
+        ]
+      ],
+      "replace_c3": false,
+      "kind": "ecdet-add",
+      "control": "V37-dual22-control",
+      "baseline": "V37-dual22-familyRGB4"
+    },
+    "version": "V37",
+    "tau": 0.001,
+    "members": {
+      "base_streams": 20,
+      "base_weights": [
+        0.1590909090909091,
+        0.3181818181818182,
+        0.1590909090909091,
+        0.3181818181818182,
+        0.3181818181818182,
+        0.1590909090909091,
+        0.3181818181818182,
+        0.6363636363636364,
+        0.3181818181818182,
+        0.3181818181818182,
+        0.1590909090909091,
+        0.3181818181818182,
+        2,
+        2,
+        4,
+        4,
+        0.5,
+        0.5,
+        4,
+        4
+      ],
+      "context_additions": {
+        "Best": 2,
+        "Final": 2,
+        "C4": 4
+      },
+      "r45": [
+        [
+          "R45Final",
+          2.0
+        ],
+        [
+          "R45Best",
+          2.0
+        ]
+      ],
+      "family": [
+        [
+          "RGB",
+          4.0
+        ],
+        [
+          "ECDet",
+          2.0
+        ]
+      ]
+    },
+    "production_total_weight": 42.5,
+    "full4_in_base": true,
+    "expected_total_weight": 42.5,
+    "h600_proxy_mAP50_95": 0.6055302368008112,
+    "results_sha256": "da0308e9d5ab93b23f55093519018ea77cee8cd8d94cab331d809c21bb1654b5",
+    "results_bytes": 2504956,
+    "prediction_sha256": "fed18a89315a9471f81647318a434bdba9a892fae8f0dcce2d7088faf6dc6178",
+    "head": {
+      "path": "runs/ops/r44-production/adaptation/models/V32-full.joblib",
+      "sha256": "45506a0eb191523913a136a1611fc3e0e4b435bd21e4c52de9cb3b4b8f6f2f55",
+      "n_features": 35,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "control": {
+      "control_ref": "runs/ops/rpsb-final60-production-20261208/delivery/V37-dual22-familyRGB4/results.zip",
+      "control_byte_identical": true,
+      "control_sha256": "c533d9146e2dbd519a4a9d75bde22b159cc9c0bd853ce336cf03c6e689507e1f",
+      "reference_sha256": "42be5598cc980b3bf2830591f0e02c894769701f3bb5e16d35cad5d3f08874fa"
+    },
+    "ecdet": {
+      "candidate_sha256": "d2c333c21cc0d7aee238f0470e01fd03d8ce13a5c78dff19651891c85114b1b4",
+      "checkpoint_sha256": "3359122db844dfe45df396a72304b51831f56e6c7722b888bd6e5a176f0ece4b",
+      "report_sha256": "bd830679cc5dbe6544e014d656bf8a42f54842282b0008d0a2a63d425aeb4be2",
+      "nms70_rows": 256696
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "final60_candidates": {
+      "RGB": {
+        "candidate_sha256": "429782e4334166a2ac46525bb6c9aa27e4d3b64f9aac57f3d1324c58ae21eb0b",
+        "checkpoint_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+        "report_sha256": "4f7a5250f09b59c3753cddac78e3664a4010bac8ea9db220b16e2a037fffcfdc"
+      },
+      "RPSB": {
+        "candidate_sha256": "2c789c87a5f86320a40ed9d2f28c3e1eb9982f177bcb3bfffb3aa95d7ea8b0a7",
+        "checkpoint_sha256": "9b33d6f1aee407a664c8968e5c04da6a8523bb67d66a095f1f0672af9e752098",
+        "report_sha256": "e48b0962c75e4c021f4a38a73abc8ee60a7e0f8555f47bf59294d8c6ff385f5c"
+      }
+    },
+    "frozen_plan_sha256": "7c3add90d3832cce0aeb18b5456d8a9c9f26d2b3a54f4dc21444d039e5d05f22",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 283.55817127227783,
+    "images": 1000,
+    "boxes": 99842,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "9babf0e9d4f203aa1f3b7081f4c4c1276ea76989e4a9969e14ab5a58337b640e"
+  },
+  "V36-dual22-addRGB2-ECDet2": {
+    "status": "delivered",
+    "exit_code": 0,
+    "id": "V36-dual22-addRGB2-ECDet2",
+    "source_id": "V36-dual22-addRGB2-ECDet2",
+    "job": {
+      "id": "V36-dual22-addRGB2-ECDet2",
+      "version": "V36",
+      "r45": [
+        [
+          "R45Final",
+          2.0
+        ],
+        [
+          "R45Best",
+          2.0
+        ]
+      ],
+      "tau": 0.001,
+      "family": [
+        [
+          "RGB",
+          2.0
+        ],
+        [
+          "ECDet",
+          2.0
+        ]
+      ],
+      "replace_c3": false,
+      "kind": "ecdet-add",
+      "control": "V36-dual22-control",
+      "baseline": "V36-dual22-addRGB2"
+    },
+    "version": "V36",
+    "tau": 0.001,
+    "members": {
+      "base_streams": 20,
+      "base_weights": [
+        0.1590909090909091,
+        0.3181818181818182,
+        0.1590909090909091,
+        0.3181818181818182,
+        0.3181818181818182,
+        0.1590909090909091,
+        0.3181818181818182,
+        0.6363636363636364,
+        0.3181818181818182,
+        0.3181818181818182,
+        0.1590909090909091,
+        0.3181818181818182,
+        2,
+        2,
+        4,
+        4,
+        0.5,
+        0.5,
+        4,
+        4
+      ],
+      "context_additions": {
+        "Best": 2,
+        "Final": 2,
+        "C4": 4
+      },
+      "r45": [
+        [
+          "R45Final",
+          2.0
+        ],
+        [
+          "R45Best",
+          2.0
+        ]
+      ],
+      "family": [
+        [
+          "RGB",
+          2.0
+        ],
+        [
+          "ECDet",
+          2.0
+        ]
+      ]
+    },
+    "production_total_weight": 40.5,
+    "full4_in_base": true,
+    "expected_total_weight": 40.5,
+    "h600_proxy_mAP50_95": 0.6053990743599432,
+    "results_sha256": "8051c49fbdc00b34206478c116eb2f0969c18d2a97c6e0e59b9e74f402c757dd",
+    "results_bytes": 2507861,
+    "prediction_sha256": "d8c717a89f599895e5b990eba6f68f5e406dccac32d9e4995242900663efc40d",
+    "head": {
+      "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+      "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+      "n_features": 32,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "control": {
+      "control_ref": "runs/ops/rpsb-final60-production-20261208/delivery/V36-dual22-addRGB2/results.zip",
+      "control_byte_identical": true,
+      "control_sha256": "5486030cdc84f79216deb0e1594887964352289b688c1bd4a95b485f9dfa1a2a",
+      "reference_sha256": "60327fb760c6aaaec625931ac96846e453de9150081911c5c0060ceefaa32fd6"
+    },
+    "ecdet": {
+      "candidate_sha256": "d2c333c21cc0d7aee238f0470e01fd03d8ce13a5c78dff19651891c85114b1b4",
+      "checkpoint_sha256": "3359122db844dfe45df396a72304b51831f56e6c7722b888bd6e5a176f0ece4b",
+      "report_sha256": "bd830679cc5dbe6544e014d656bf8a42f54842282b0008d0a2a63d425aeb4be2",
+      "nms70_rows": 256696
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "final60_candidates": {
+      "RGB": {
+        "candidate_sha256": "429782e4334166a2ac46525bb6c9aa27e4d3b64f9aac57f3d1324c58ae21eb0b",
+        "checkpoint_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+        "report_sha256": "4f7a5250f09b59c3753cddac78e3664a4010bac8ea9db220b16e2a037fffcfdc"
+      },
+      "RPSB": {
+        "candidate_sha256": "2c789c87a5f86320a40ed9d2f28c3e1eb9982f177bcb3bfffb3aa95d7ea8b0a7",
+        "checkpoint_sha256": "9b33d6f1aee407a664c8968e5c04da6a8523bb67d66a095f1f0672af9e752098",
+        "report_sha256": "e48b0962c75e4c021f4a38a73abc8ee60a7e0f8555f47bf59294d8c6ff385f5c"
+      }
+    },
+    "frozen_plan_sha256": "7c3add90d3832cce0aeb18b5456d8a9c9f26d2b3a54f4dc21444d039e5d05f22",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 282.65460300445557,
+    "images": 1000,
+    "boxes": 99889,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "f07c919014a42edeab4631b5ec32daeb3dd3fd744d0704462846ab9c51c7c8d7"
+  },
+  "P2+ECDet2": {
+    "status": "delivered",
+    "exit_code": 0,
+    "id": "P2+ECDet2",
+    "source_id": "V38-dual22-control-ECDet2",
+    "job": {
+      "version": "V38",
+      "r45": [
+        [
+          "R45Final",
+          2.0
+        ],
+        [
+          "R45Best",
+          2.0
+        ]
+      ],
+      "tau": 0.001,
+      "family": [
+        [
+          "ECDet",
+          2.0
+        ]
+      ],
+      "replace_c3": false
+    },
+    "version": "V38",
+    "tau": 0.001,
+    "members": {
+      "base_streams": 20,
+      "base_weights": [
+        0.1590909090909091,
+        0.3181818181818182,
+        0.1590909090909091,
+        0.3181818181818182,
+        0.3181818181818182,
+        0.1590909090909091,
+        0.3181818181818182,
+        0.6363636363636364,
+        0.3181818181818182,
+        0.3181818181818182,
+        0.1590909090909091,
+        0.3181818181818182,
+        2,
+        2,
+        4,
+        4,
+        0.5,
+        0.5,
+        4,
+        4
+      ],
+      "context_additions": {
+        "C3": 4,
+        "Best": 4,
+        "C4": 4
+      },
+      "r45": [
+        [
+          "R45Final",
+          2.0
+        ],
+        [
+          "R45Best",
+          2.0
+        ]
+      ],
+      "family": [
+        [
+          "ECDet",
+          2.0
+        ]
+      ]
+    },
+    "production_total_weight": 42.5,
+    "full4_in_base": true,
+    "expected_total_weight": 42.5,
+    "h600_proxy_mAP50_95": 0.603620793545629,
+    "results_sha256": "1f58550c0ee30c208f3787802218da47745f01f7d2cbb729c2fb44a575a7c8a8",
+    "results_bytes": 2507737,
+    "prediction_sha256": "5486fba5944a3387df00e4ace85d97a16994a01ab9b4972a57c61942af00656f",
+    "head": {
+      "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+      "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+      "n_features": 32,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "control": {
+      "control_ref": "runs/ops/r45-production-20261207/delivery/R45J-P2/results.zip",
+      "control_byte_identical": true,
+      "control_sha256": "691404cf5d554c120d5a7bbe79e13a9fcb3a236d41036823e3749d1ddf7a875c",
+      "reference_sha256": "fb90ee57a40997f5298ec8ee511408831ce789cbe118dd5ea786f3af35a7d2e5"
+    },
+    "ecdet": {
+      "candidate_sha256": "d2c333c21cc0d7aee238f0470e01fd03d8ce13a5c78dff19651891c85114b1b4",
+      "checkpoint_sha256": "3359122db844dfe45df396a72304b51831f56e6c7722b888bd6e5a176f0ece4b",
+      "report_sha256": "bd830679cc5dbe6544e014d656bf8a42f54842282b0008d0a2a63d425aeb4be2",
+      "nms70_rows": 256696
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "final60_candidates": {
+      "RGB": {
+        "candidate_sha256": "429782e4334166a2ac46525bb6c9aa27e4d3b64f9aac57f3d1324c58ae21eb0b",
+        "checkpoint_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+        "report_sha256": "4f7a5250f09b59c3753cddac78e3664a4010bac8ea9db220b16e2a037fffcfdc"
+      },
+      "RPSB": {
+        "candidate_sha256": "2c789c87a5f86320a40ed9d2f28c3e1eb9982f177bcb3bfffb3aa95d7ea8b0a7",
+        "checkpoint_sha256": "9b33d6f1aee407a664c8968e5c04da6a8523bb67d66a095f1f0672af9e752098",
+        "report_sha256": "e48b0962c75e4c021f4a38a73abc8ee60a7e0f8555f47bf59294d8c6ff385f5c"
+      }
+    },
+    "frozen_plan_sha256": "7c3add90d3832cce0aeb18b5456d8a9c9f26d2b3a54f4dc21444d039e5d05f22",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 277.17324662208557,
+    "images": 1000,
+    "boxes": 99947,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "02dbfa0f670f65359306c6f9f67df859723155fb238eaa9fe5e8c9ddb79f31a8"
+  },
+  "P3+ECDet2": {
+    "status": "delivered",
+    "exit_code": 0,
+    "id": "P3+ECDet2",
+    "source_id": "V36-Final4-control-ECDet2",
+    "job": {
+      "version": "V36",
+      "r45": [
+        [
+          "R45Final",
+          4.0
+        ]
+      ],
+      "tau": 0.001,
+      "family": [
+        [
+          "ECDet",
+          2.0
+        ]
+      ],
+      "replace_c3": false
+    },
+    "version": "V36",
+    "tau": 0.001,
+    "members": {
+      "base_streams": 20,
+      "base_weights": [
+        0.1590909090909091,
+        0.3181818181818182,
+        0.1590909090909091,
+        0.3181818181818182,
+        0.3181818181818182,
+        0.1590909090909091,
+        0.3181818181818182,
+        0.6363636363636364,
+        0.3181818181818182,
+        0.3181818181818182,
+        0.1590909090909091,
+        0.3181818181818182,
+        2,
+        2,
+        4,
+        4,
+        0.5,
+        0.5,
+        4,
+        4
+      ],
+      "context_additions": {
+        "Best": 2,
+        "Final": 2,
+        "C4": 4
+      },
+      "r45": [
+        [
+          "R45Final",
+          4.0
+        ]
+      ],
+      "family": [
+        [
+          "ECDet",
+          2.0
+        ]
+      ]
+    },
+    "production_total_weight": 38.5,
+    "full4_in_base": true,
+    "expected_total_weight": 38.5,
+    "h600_proxy_mAP50_95": 0.6042641707744598,
+    "results_sha256": "1daf2e39da18e88ae08b69ca40acc276a00218fcbcf3415d72d35d9230032dc1",
+    "results_bytes": 2507051,
+    "prediction_sha256": "027b8e4a044211cc5fe6e3f1ecde88a9178736f89174286ad4bb8ab90b4da8b2",
+    "head": {
+      "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+      "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+      "n_features": 32,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "control": {
+      "control_ref": "runs/ops/r45-production-20261207/delivery/R45J-P3/results.zip",
+      "control_byte_identical": true,
+      "control_sha256": "60bdf0a079f754ed47d8d139ae826b6490ac941c54d54fb3aff9e1ed46f972b6",
+      "reference_sha256": "9eb275b966373204ab71800531dbd552ab045ce16f6c66307ff89e25d3eb85b7"
+    },
+    "ecdet": {
+      "candidate_sha256": "d2c333c21cc0d7aee238f0470e01fd03d8ce13a5c78dff19651891c85114b1b4",
+      "checkpoint_sha256": "3359122db844dfe45df396a72304b51831f56e6c7722b888bd6e5a176f0ece4b",
+      "report_sha256": "bd830679cc5dbe6544e014d656bf8a42f54842282b0008d0a2a63d425aeb4be2",
+      "nms70_rows": 256696
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "final60_candidates": {
+      "RGB": {
+        "candidate_sha256": "429782e4334166a2ac46525bb6c9aa27e4d3b64f9aac57f3d1324c58ae21eb0b",
+        "checkpoint_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+        "report_sha256": "4f7a5250f09b59c3753cddac78e3664a4010bac8ea9db220b16e2a037fffcfdc"
+      },
+      "RPSB": {
+        "candidate_sha256": "2c789c87a5f86320a40ed9d2f28c3e1eb9982f177bcb3bfffb3aa95d7ea8b0a7",
+        "checkpoint_sha256": "9b33d6f1aee407a664c8968e5c04da6a8523bb67d66a095f1f0672af9e752098",
+        "report_sha256": "e48b0962c75e4c021f4a38a73abc8ee60a7e0f8555f47bf59294d8c6ff385f5c"
+      }
+    },
+    "frozen_plan_sha256": "7c3add90d3832cce0aeb18b5456d8a9c9f26d2b3a54f4dc21444d039e5d05f22",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 215.5642967224121,
+    "images": 1000,
+    "boxes": 99911,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "20aaf938140dfbce84599ccecdfdfd4a5cb62674ed86d0ed8f30d83cbdf5a2cb"
+  },
+  "P4+ECDet2": {
+    "status": "delivered",
+    "exit_code": 0,
+    "id": "P4+ECDet2",
+    "source_id": "V36-Best4-control-ECDet2",
+    "job": {
+      "version": "V36",
+      "r45": [
+        [
+          "R45Best",
+          4.0
+        ]
+      ],
+      "tau": 0.001,
+      "family": [
+        [
+          "ECDet",
+          2.0
+        ]
+      ],
+      "replace_c3": false
+    },
+    "version": "V36",
+    "tau": 0.001,
+    "members": {
+      "base_streams": 20,
+      "base_weights": [
+        0.1590909090909091,
+        0.3181818181818182,
+        0.1590909090909091,
+        0.3181818181818182,
+        0.3181818181818182,
+        0.1590909090909091,
+        0.3181818181818182,
+        0.6363636363636364,
+        0.3181818181818182,
+        0.3181818181818182,
+        0.1590909090909091,
+        0.3181818181818182,
+        2,
+        2,
+        4,
+        4,
+        0.5,
+        0.5,
+        4,
+        4
+      ],
+      "context_additions": {
+        "Best": 2,
+        "Final": 2,
+        "C4": 4
+      },
+      "r45": [
+        [
+          "R45Best",
+          4.0
+        ]
+      ],
+      "family": [
+        [
+          "ECDet",
+          2.0
+        ]
+      ]
+    },
+    "production_total_weight": 38.5,
+    "full4_in_base": true,
+    "expected_total_weight": 38.5,
+    "h600_proxy_mAP50_95": 0.604874219764294,
+    "results_sha256": "d35c7919bdeb273c94b554fa8ddf273bff38ab66371c43d2f8ac3c2087a67f7d",
+    "results_bytes": 2505891,
+    "prediction_sha256": "56d99858e31407864087f7c0ab98fd99c3b5c5610797722821bc4fce554c4e76",
+    "head": {
+      "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+      "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+      "n_features": 32,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "control": {
+      "control_ref": "runs/ops/r45-production-20261207/delivery/R45J-P4/results.zip",
+      "control_byte_identical": true,
+      "control_sha256": "adf198027d23cedb3d42aa0459f3a475a1e2d7f1cf8e47871ed08d8b3423cbed",
+      "reference_sha256": "1f4235dd7a37fcc3d1046ceb1f4261b3de1fa6ec47cafa41ec76af0b68734817"
+    },
+    "ecdet": {
+      "candidate_sha256": "d2c333c21cc0d7aee238f0470e01fd03d8ce13a5c78dff19651891c85114b1b4",
+      "checkpoint_sha256": "3359122db844dfe45df396a72304b51831f56e6c7722b888bd6e5a176f0ece4b",
+      "report_sha256": "bd830679cc5dbe6544e014d656bf8a42f54842282b0008d0a2a63d425aeb4be2",
+      "nms70_rows": 256696
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "final60_candidates": {
+      "RGB": {
+        "candidate_sha256": "429782e4334166a2ac46525bb6c9aa27e4d3b64f9aac57f3d1324c58ae21eb0b",
+        "checkpoint_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+        "report_sha256": "4f7a5250f09b59c3753cddac78e3664a4010bac8ea9db220b16e2a037fffcfdc"
+      },
+      "RPSB": {
+        "candidate_sha256": "2c789c87a5f86320a40ed9d2f28c3e1eb9982f177bcb3bfffb3aa95d7ea8b0a7",
+        "checkpoint_sha256": "9b33d6f1aee407a664c8968e5c04da6a8523bb67d66a095f1f0672af9e752098",
+        "report_sha256": "e48b0962c75e4c021f4a38a73abc8ee60a7e0f8555f47bf59294d8c6ff385f5c"
+      }
+    },
+    "frozen_plan_sha256": "7c3add90d3832cce0aeb18b5456d8a9c9f26d2b3a54f4dc21444d039e5d05f22",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 233.62768387794495,
+    "images": 1000,
+    "boxes": 99997,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "394d12ac552bfabf71ba2ed928b9947ca2b618e8151dc41240a063e004dddc4d"
+  },
+  "P13+ECDet2": {
+    "status": "delivered",
+    "exit_code": 0,
+    "id": "P13+ECDet2",
+    "source_id": "V38-dual44-control-ECDet2",
+    "job": {
+      "version": "V38",
+      "r45": [
+        [
+          "R45Final",
+          4.0
+        ],
+        [
+          "R45Best",
+          4.0
+        ]
+      ],
+      "tau": 0.001,
+      "family": [
+        [
+          "ECDet",
+          2.0
+        ]
+      ],
+      "replace_c3": false
+    },
+    "version": "V38",
+    "tau": 0.001,
+    "members": {
+      "base_streams": 20,
+      "base_weights": [
+        0.1590909090909091,
+        0.3181818181818182,
+        0.1590909090909091,
+        0.3181818181818182,
+        0.3181818181818182,
+        0.1590909090909091,
+        0.3181818181818182,
+        0.6363636363636364,
+        0.3181818181818182,
+        0.3181818181818182,
+        0.1590909090909091,
+        0.3181818181818182,
+        2,
+        2,
+        4,
+        4,
+        0.5,
+        0.5,
+        4,
+        4
+      ],
+      "context_additions": {
+        "C3": 4,
+        "Best": 4,
+        "C4": 4
+      },
+      "r45": [
+        [
+          "R45Final",
+          4.0
+        ],
+        [
+          "R45Best",
+          4.0
+        ]
+      ],
+      "family": [
+        [
+          "ECDet",
+          2.0
+        ]
+      ]
+    },
+    "production_total_weight": 46.5,
+    "full4_in_base": true,
+    "expected_total_weight": 46.5,
+    "h600_proxy_mAP50_95": 0.6036018883734949,
+    "results_sha256": "711f6ba58f020073c02b8f36716a543a2ab7f6dbcb0b4682d78633058123fd71",
+    "results_bytes": 2507106,
+    "prediction_sha256": "0b158744a0723f11b2e2715552642b3a74a7088cd8906ad79555e0f12c113bf1",
+    "head": {
+      "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+      "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+      "n_features": 32,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "control": {
+      "control_ref": "runs/ops/r45-production-20261207/delivery/R45J-P13/results.zip",
+      "control_byte_identical": true,
+      "control_sha256": "3580622f012c5c2b8dfedf4d6b538fdcac845136e6f1a11cae622c92295e7a51",
+      "reference_sha256": "3bfb8e476988e52642d8534baf8b0b480745dadf9fd411bdb9e68f1aaf20d5f0"
+    },
+    "ecdet": {
+      "candidate_sha256": "d2c333c21cc0d7aee238f0470e01fd03d8ce13a5c78dff19651891c85114b1b4",
+      "checkpoint_sha256": "3359122db844dfe45df396a72304b51831f56e6c7722b888bd6e5a176f0ece4b",
+      "report_sha256": "bd830679cc5dbe6544e014d656bf8a42f54842282b0008d0a2a63d425aeb4be2",
+      "nms70_rows": 256696
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "final60_candidates": {
+      "RGB": {
+        "candidate_sha256": "429782e4334166a2ac46525bb6c9aa27e4d3b64f9aac57f3d1324c58ae21eb0b",
+        "checkpoint_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+        "report_sha256": "4f7a5250f09b59c3753cddac78e3664a4010bac8ea9db220b16e2a037fffcfdc"
+      },
+      "RPSB": {
+        "candidate_sha256": "2c789c87a5f86320a40ed9d2f28c3e1eb9982f177bcb3bfffb3aa95d7ea8b0a7",
+        "checkpoint_sha256": "9b33d6f1aee407a664c8968e5c04da6a8523bb67d66a095f1f0672af9e752098",
+        "report_sha256": "e48b0962c75e4c021f4a38a73abc8ee60a7e0f8555f47bf59294d8c6ff385f5c"
+      }
+    },
+    "frozen_plan_sha256": "7c3add90d3832cce0aeb18b5456d8a9c9f26d2b3a54f4dc21444d039e5d05f22",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 278.0130569934845,
+    "images": 1000,
+    "boxes": 99983,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "4608b9df6c16010b0dd156c3924185373fb908fcbf8b4e18bc549f2b20b2e174"
+  },
+  "P23+ECDet2": {
+    "status": "delivered",
+    "exit_code": 0,
+    "id": "P23+ECDet2",
+    "source_id": "V35-tau05-control-ECDet2",
+    "job": {
+      "version": "V35",
+      "r45": [
+        [
+          "R45Final",
+          2.0
+        ],
+        [
+          "R45Best",
+          2.0
+        ]
+      ],
+      "tau": 0.05,
+      "family": [
+        [
+          "ECDet",
+          2.0
+        ]
+      ],
+      "replace_c3": false
+    },
+    "version": "V35",
+    "tau": 0.05,
+    "members": {
+      "base_streams": 20,
+      "base_weights": [
+        0.1590909090909091,
+        0.3181818181818182,
+        0.1590909090909091,
+        0.3181818181818182,
+        0.3181818181818182,
+        0.1590909090909091,
+        0.3181818181818182,
+        0.6363636363636364,
+        0.3181818181818182,
+        0.3181818181818182,
+        0.1590909090909091,
+        0.3181818181818182,
+        2,
+        2,
+        4,
+        4,
+        0.5,
+        0.5,
+        4,
+        4
+      ],
+      "context_additions": {
+        "Best": 4,
+        "C4": 4
+      },
+      "r45": [
+        [
+          "R45Final",
+          2.0
+        ],
+        [
+          "R45Best",
+          2.0
+        ]
+      ],
+      "family": [
+        [
+          "ECDet",
+          2.0
+        ]
+      ]
+    },
+    "production_total_weight": 38.5,
+    "full4_in_base": true,
+    "expected_total_weight": 38.5,
+    "h600_proxy_mAP50_95": 0.6025017512911527,
+    "results_sha256": "725e9adac4716bb204b95a757f202fdb8c32ae281e3a49c1744ae47267146d82",
+    "results_bytes": 2328045,
+    "prediction_sha256": "66c88ae7f1c6574629c4599c1825657b3183cacbd19786d532dc54181e827f00",
+    "head": {
+      "path": "runs/ops/r44-production/adaptation/models/V30-full.joblib",
+      "sha256": "d7781dc605b36aef54997a76e30826ef929890c1312e471a0613287389395724",
+      "n_features": 35,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "full_parent": {
+      "id": "R34",
+      "weight": 4,
+      "policy": "restore existing frozen production parent; excluded from H600 no-Full proxy"
+    },
+    "control": {
+      "control_ref": "runs/ops/r45-production-20261207/delivery/R45J-P23/results.zip",
+      "control_byte_identical": true,
+      "control_sha256": "1c4d0bce287b14d454b0644630c7b7fdbc3a5bb6d2ad94730b5703082f7c80e5",
+      "reference_sha256": "d63d39a0a29c45e694ae06ef22584dc166fd566a26f1e6ae9654e6070bb20248"
+    },
+    "ecdet": {
+      "candidate_sha256": "d2c333c21cc0d7aee238f0470e01fd03d8ce13a5c78dff19651891c85114b1b4",
+      "checkpoint_sha256": "3359122db844dfe45df396a72304b51831f56e6c7722b888bd6e5a176f0ece4b",
+      "report_sha256": "bd830679cc5dbe6544e014d656bf8a42f54842282b0008d0a2a63d425aeb4be2",
+      "nms70_rows": 256696
+    },
+    "r45_candidates": {
+      "R45Final": {
+        "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+      },
+      "R45Best": {
+        "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+      }
+    },
+    "final60_candidates": {
+      "RGB": {
+        "candidate_sha256": "429782e4334166a2ac46525bb6c9aa27e4d3b64f9aac57f3d1324c58ae21eb0b",
+        "checkpoint_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+        "report_sha256": "4f7a5250f09b59c3753cddac78e3664a4010bac8ea9db220b16e2a037fffcfdc"
+      },
+      "RPSB": {
+        "candidate_sha256": "2c789c87a5f86320a40ed9d2f28c3e1eb9982f177bcb3bfffb3aa95d7ea8b0a7",
+        "checkpoint_sha256": "9b33d6f1aee407a664c8968e5c04da6a8523bb67d66a095f1f0672af9e752098",
+        "report_sha256": "e48b0962c75e4c021f4a38a73abc8ee60a7e0f8555f47bf59294d8c6ff385f5c"
+      }
+    },
+    "frozen_plan_sha256": "7c3add90d3832cce0aeb18b5456d8a9c9f26d2b3a54f4dc21444d039e5d05f22",
+    "detector_forwards_in_this_stage": 0,
+    "test_parameter_selection": false,
+    "seconds": 88.10078763961792,
+    "images": 1000,
+    "boxes": 98114,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "b7386bb0a7b60ae68f57762651bc9c50ea71b1c83cc900241ae5c65232828812"
+  }
+}

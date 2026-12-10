@@ -1,0 +1,556 @@
+{
+ "schema": "ecdet-production-receipt-v1",
+ "date": "2026-12-10",
+ "authorization": {
+  "weights_eligibility": "user confirmed in-session (project reading of rules; not organizer-confirmed)",
+  "scope": "Test1000 inference once, frozen-recipe fusion, packaging; no training/search/head refit/upload"
+ },
+ "frozen": {
+  "plan_sha256": "7c3add90d3832cce0aeb18b5456d8a9c9f26d2b3a54f4dc21444d039e5d05f22",
+  "recipes_sha256": "6b349f26cd9d3c3483ae289d2d88bd92c88a01ddd14a34a1884437a9ab492288",
+  "results_sha256": "bb2aeeebcc23d47e8340f55213829afd39ac2ad9c9f8ffa76da5bbeebae19b5a",
+  "frozen_before_test1000_read": true,
+  "duplicates_removed": 0
+ },
+ "ecdet_cache": {
+  "path": "/home/luqie/projects/mmd/runs/ops/ecdet-production-20261210/export-01/candidates.json.gz",
+  "candidate_sha256": "d2c333c21cc0d7aee238f0470e01fd03d8ce13a5c78dff19651891c85114b1b4",
+  "checkpoint_sha256": "3359122db844dfe45df396a72304b51831f56e6c7722b888bd6e5a176f0ece4b",
+  "official_init_sha256": "be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c",
+  "config_sha256": "463f51b9594cc0219f8716073aa8e43952607d4ef0b70699556942928fd779f0",
+  "ema_updates": 35000,
+  "images": 1000,
+  "raw_rows": 299978,
+  "nms70_rows": 256696,
+  "precision": "BF16 autocast forward, FP32 postprocess",
+  "export_source_sha256": "b0dfdd481877d82d40dcb0fab0fe8b576a06aecf64c4d4e3faf20f603d31cd7e",
+  "adapter_sha256": "3f9b4b2bdaecb624041c4bdaae47bd84720e56397d80d6cc49cf31f17c9fa3a7",
+  "identity_sha256": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931",
+  "gpu_seconds": 93.1,
+  "peak_cuda_mib": 436.6,
+  "exit_code": 0,
+  "labels_read": false,
+  "invalid_rows": 0,
+  "shared_by_all_recipes": true
+ },
+ "reused_caches": {
+  "R45": {
+   "R45Final": {
+    "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+    "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+    "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe"
+   },
+   "R45Best": {
+    "candidate_sha256": "9b9bd01cc6f01f955cd6fba56ce0ea48d4fe7c97b031e4ddda5241412f8bd7c2",
+    "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+    "report_sha256": "0de71d8ead8c7e2ad5c629993190e05a4bcbf0fcfe11ea025bcf0a0f09062f20"
+   }
+  },
+  "Final60": {
+   "RGB": {
+    "candidate_sha256": "429782e4334166a2ac46525bb6c9aa27e4d3b64f9aac57f3d1324c58ae21eb0b",
+    "checkpoint_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+    "report_sha256": "4f7a5250f09b59c3753cddac78e3664a4010bac8ea9db220b16e2a037fffcfdc"
+   },
+   "RPSB": {
+    "candidate_sha256": "2c789c87a5f86320a40ed9d2f28c3e1eb9982f177bcb3bfffb3aa95d7ea8b0a7",
+    "checkpoint_sha256": "9b33d6f1aee407a664c8968e5c04da6a8523bb67d66a095f1f0672af9e752098",
+    "report_sha256": "e48b0962c75e4c021f4a38a73abc8ee60a7e0f8555f47bf59294d8c6ff385f5c"
+   }
+  },
+  "note": "Final60 RGB reused from rpsb-final60-production-20261208/full-01; no other member re-inferred"
+ },
+ "source": {
+  "produce_sha256": "cb4d57dd05df4cfe42b23f8d501dc3a3bde072b553e74a6657eeadb0e0f7740c",
+  "export_sha256": "b0dfdd481877d82d40dcb0fab0fe8b576a06aecf64c4d4e3faf20f603d31cd7e",
+  "env": "runs/ops/r45-production-20261207/prodenv (R44 pins)",
+  "gpu_lock": "shared next-stage lock held during export"
+ },
+ "timing": {
+  "export_wall": "2026-12-10T10:28:46+08:00..10:30:30+08:00",
+  "fusion_attempt04_wall": "11:03:26..11:33:20+08:00 (29m54s incl. ~125s base load; 7 recipes x control+ECDet build, in-process, workers=1)"
+ },
+ "attempts": [
+  {
+   "id": "produce-01",
+   "exit": 1,
+   "cause": "produce.py resolved ROOT to runs/ops (path bug); no recipe built"
+  },
+  {
+   "id": "produce-02",
+   "cause": "systemd oom-kill at MemoryMax=10G, swap 0, forked 3-worker pool; no recipe delivered"
+  },
+  {
+   "id": "produce-03",
+   "exit": 1,
+   "cause": "my acceptance assertion added Full4 (+4) on a base weight list that already contains it; build was correct, assertion fixed to compare to frozen production total; output discarded and rebuilt"
+  },
+  {
+   "id": "produce-04",
+   "exit": 0,
+   "cause": "success; peak self RSS 5.07 GiB; 7/7 delivered"
+  }
+ ],
+ "acceptance": {
+  "zips_1000_txt": true,
+  "max_boxes_per_image": 100,
+  "classes_0_11": true,
+  "nonfinite_rows": 0,
+  "control_byte_identical_all": true,
+  "totals_match_frozen": true,
+  "head_sha_match_frozen": true,
+  "sha_zip_recomputed_matches_registry": true,
+  "workload_exit_code": 0
+ },
+ "known_warnings": "ensemble-boxes zero-area box skipped warnings from historical inputs, not sanitized (same as H600 study)",
+ "claims_not_made": "H600 numbers are no-Full OOF proxies with selection bias (+0.11 pp, CI crosses 0); no online gain implied; not uploaded",
+ "recipes": [
+  {
+   "id": "V37-dual22-familyRGB4-ECDet2",
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-production-20261210/run/V37-dual22-familyRGB4-ECDet2/results.zip",
+   "results_sha256": "da0308e9d5ab93b23f55093519018ea77cee8cd8d94cab331d809c21bb1654b5",
+   "bytes": 2504956,
+   "boxes": 99842,
+   "images": 1000,
+   "base_version": "V37",
+   "tau": 0.001,
+   "context_additions": {
+    "Best": 2,
+    "Final": 2,
+    "C4": 4
+   },
+   "r45": [
+    [
+     "R45Final",
+     2.0
+    ],
+    [
+     "R45Best",
+     2.0
+    ]
+   ],
+   "family": [
+    [
+     "RGB",
+     4.0
+    ],
+    [
+     "ECDet",
+     2.0
+    ]
+   ],
+   "base_stream_weights_incl_Full4": [
+    0.1590909090909091,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    0.6363636363636364,
+    0.3181818181818182,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    2,
+    2,
+    4,
+    4,
+    0.5,
+    0.5,
+    4,
+    4
+   ],
+   "production_total_weight": 42.5,
+   "head_sha256": "45506a0eb191523913a136a1611fc3e0e4b435bd21e4c52de9cb3b4b8f6f2f55",
+   "head_path": "runs/ops/r44-production/adaptation/models/V32-full.joblib",
+   "control_byte_identical": true,
+   "control_reference": "runs/ops/rpsb-final60-production-20261208/delivery/V37-dual22-familyRGB4/results.zip",
+   "control_reference_sha256": "42be5598cc980b3bf2830591f0e02c894769701f3bb5e16d35cad5d3f08874fa",
+   "prediction_sha256": "fed18a89315a9471f81647318a434bdba9a892fae8f0dcce2d7088faf6dc6178",
+   "txt_sha256": "9babf0e9d4f203aa1f3b7081f4c4c1276ea76989e4a9969e14ab5a58337b640e",
+   "h600_nofull_proxy_mAP50_95": 0.6055302368008112,
+   "build_seconds": 284,
+   "exit_code": 0
+  },
+  {
+   "id": "V36-dual22-addRGB2-ECDet2",
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-production-20261210/run/V36-dual22-addRGB2-ECDet2/results.zip",
+   "results_sha256": "8051c49fbdc00b34206478c116eb2f0969c18d2a97c6e0e59b9e74f402c757dd",
+   "bytes": 2507861,
+   "boxes": 99889,
+   "images": 1000,
+   "base_version": "V36",
+   "tau": 0.001,
+   "context_additions": {
+    "Best": 2,
+    "Final": 2,
+    "C4": 4
+   },
+   "r45": [
+    [
+     "R45Final",
+     2.0
+    ],
+    [
+     "R45Best",
+     2.0
+    ]
+   ],
+   "family": [
+    [
+     "RGB",
+     2.0
+    ],
+    [
+     "ECDet",
+     2.0
+    ]
+   ],
+   "base_stream_weights_incl_Full4": [
+    0.1590909090909091,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    0.6363636363636364,
+    0.3181818181818182,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    2,
+    2,
+    4,
+    4,
+    0.5,
+    0.5,
+    4,
+    4
+   ],
+   "production_total_weight": 40.5,
+   "head_sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+   "head_path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+   "control_byte_identical": true,
+   "control_reference": "runs/ops/rpsb-final60-production-20261208/delivery/V36-dual22-addRGB2/results.zip",
+   "control_reference_sha256": "60327fb760c6aaaec625931ac96846e453de9150081911c5c0060ceefaa32fd6",
+   "prediction_sha256": "d8c717a89f599895e5b990eba6f68f5e406dccac32d9e4995242900663efc40d",
+   "txt_sha256": "f07c919014a42edeab4631b5ec32daeb3dd3fd744d0704462846ab9c51c7c8d7",
+   "h600_nofull_proxy_mAP50_95": 0.6053990743599432,
+   "build_seconds": 283,
+   "exit_code": 0
+  },
+  {
+   "id": "P13+ECDet2",
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-production-20261210/run/P13+ECDet2/results.zip",
+   "results_sha256": "711f6ba58f020073c02b8f36716a543a2ab7f6dbcb0b4682d78633058123fd71",
+   "bytes": 2507106,
+   "boxes": 99983,
+   "images": 1000,
+   "base_version": "V38",
+   "tau": 0.001,
+   "context_additions": {
+    "C3": 4,
+    "Best": 4,
+    "C4": 4
+   },
+   "r45": [
+    [
+     "R45Final",
+     4.0
+    ],
+    [
+     "R45Best",
+     4.0
+    ]
+   ],
+   "family": [
+    [
+     "ECDet",
+     2.0
+    ]
+   ],
+   "base_stream_weights_incl_Full4": [
+    0.1590909090909091,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    0.6363636363636364,
+    0.3181818181818182,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    2,
+    2,
+    4,
+    4,
+    0.5,
+    0.5,
+    4,
+    4
+   ],
+   "production_total_weight": 46.5,
+   "head_sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+   "head_path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+   "control_byte_identical": true,
+   "control_reference": "runs/ops/r45-production-20261207/delivery/R45J-P13/results.zip",
+   "control_reference_sha256": "3bfb8e476988e52642d8534baf8b0b480745dadf9fd411bdb9e68f1aaf20d5f0",
+   "prediction_sha256": "0b158744a0723f11b2e2715552642b3a74a7088cd8906ad79555e0f12c113bf1",
+   "txt_sha256": "4608b9df6c16010b0dd156c3924185373fb908fcbf8b4e18bc549f2b20b2e174",
+   "h600_nofull_proxy_mAP50_95": 0.6036018883734949,
+   "build_seconds": 278,
+   "exit_code": 0
+  },
+  {
+   "id": "P3+ECDet2",
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-production-20261210/run/P3+ECDet2/results.zip",
+   "results_sha256": "1daf2e39da18e88ae08b69ca40acc276a00218fcbcf3415d72d35d9230032dc1",
+   "bytes": 2507051,
+   "boxes": 99911,
+   "images": 1000,
+   "base_version": "V36",
+   "tau": 0.001,
+   "context_additions": {
+    "Best": 2,
+    "Final": 2,
+    "C4": 4
+   },
+   "r45": [
+    [
+     "R45Final",
+     4.0
+    ]
+   ],
+   "family": [
+    [
+     "ECDet",
+     2.0
+    ]
+   ],
+   "base_stream_weights_incl_Full4": [
+    0.1590909090909091,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    0.6363636363636364,
+    0.3181818181818182,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    2,
+    2,
+    4,
+    4,
+    0.5,
+    0.5,
+    4,
+    4
+   ],
+   "production_total_weight": 38.5,
+   "head_sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+   "head_path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+   "control_byte_identical": true,
+   "control_reference": "runs/ops/r45-production-20261207/delivery/R45J-P3/results.zip",
+   "control_reference_sha256": "9eb275b966373204ab71800531dbd552ab045ce16f6c66307ff89e25d3eb85b7",
+   "prediction_sha256": "027b8e4a044211cc5fe6e3f1ecde88a9178736f89174286ad4bb8ab90b4da8b2",
+   "txt_sha256": "20aaf938140dfbce84599ccecdfdfd4a5cb62674ed86d0ed8f30d83cbdf5a2cb",
+   "h600_nofull_proxy_mAP50_95": 0.6042641707744598,
+   "build_seconds": 216,
+   "exit_code": 0
+  },
+  {
+   "id": "P4+ECDet2",
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-production-20261210/run/P4+ECDet2/results.zip",
+   "results_sha256": "d35c7919bdeb273c94b554fa8ddf273bff38ab66371c43d2f8ac3c2087a67f7d",
+   "bytes": 2505891,
+   "boxes": 99997,
+   "images": 1000,
+   "base_version": "V36",
+   "tau": 0.001,
+   "context_additions": {
+    "Best": 2,
+    "Final": 2,
+    "C4": 4
+   },
+   "r45": [
+    [
+     "R45Best",
+     4.0
+    ]
+   ],
+   "family": [
+    [
+     "ECDet",
+     2.0
+    ]
+   ],
+   "base_stream_weights_incl_Full4": [
+    0.1590909090909091,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    0.6363636363636364,
+    0.3181818181818182,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    2,
+    2,
+    4,
+    4,
+    0.5,
+    0.5,
+    4,
+    4
+   ],
+   "production_total_weight": 38.5,
+   "head_sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+   "head_path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+   "control_byte_identical": true,
+   "control_reference": "runs/ops/r45-production-20261207/delivery/R45J-P4/results.zip",
+   "control_reference_sha256": "1f4235dd7a37fcc3d1046ceb1f4261b3de1fa6ec47cafa41ec76af0b68734817",
+   "prediction_sha256": "56d99858e31407864087f7c0ab98fd99c3b5c5610797722821bc4fce554c4e76",
+   "txt_sha256": "394d12ac552bfabf71ba2ed928b9947ca2b618e8151dc41240a063e004dddc4d",
+   "h600_nofull_proxy_mAP50_95": 0.604874219764294,
+   "build_seconds": 234,
+   "exit_code": 0
+  },
+  {
+   "id": "P2+ECDet2",
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-production-20261210/run/P2+ECDet2/results.zip",
+   "results_sha256": "1f58550c0ee30c208f3787802218da47745f01f7d2cbb729c2fb44a575a7c8a8",
+   "bytes": 2507737,
+   "boxes": 99947,
+   "images": 1000,
+   "base_version": "V38",
+   "tau": 0.001,
+   "context_additions": {
+    "C3": 4,
+    "Best": 4,
+    "C4": 4
+   },
+   "r45": [
+    [
+     "R45Final",
+     2.0
+    ],
+    [
+     "R45Best",
+     2.0
+    ]
+   ],
+   "family": [
+    [
+     "ECDet",
+     2.0
+    ]
+   ],
+   "base_stream_weights_incl_Full4": [
+    0.1590909090909091,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    0.6363636363636364,
+    0.3181818181818182,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    2,
+    2,
+    4,
+    4,
+    0.5,
+    0.5,
+    4,
+    4
+   ],
+   "production_total_weight": 42.5,
+   "head_sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+   "head_path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+   "control_byte_identical": true,
+   "control_reference": "runs/ops/r45-production-20261207/delivery/R45J-P2/results.zip",
+   "control_reference_sha256": "fb90ee57a40997f5298ec8ee511408831ce789cbe118dd5ea786f3af35a7d2e5",
+   "prediction_sha256": "5486fba5944a3387df00e4ace85d97a16994a01ab9b4972a57c61942af00656f",
+   "txt_sha256": "02dbfa0f670f65359306c6f9f67df859723155fb238eaa9fe5e8c9ddb79f31a8",
+   "h600_nofull_proxy_mAP50_95": 0.603620793545629,
+   "build_seconds": 277,
+   "exit_code": 0
+  },
+  {
+   "id": "P23+ECDet2",
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-production-20261210/run/P23+ECDet2/results.zip",
+   "results_sha256": "725e9adac4716bb204b95a757f202fdb8c32ae281e3a49c1744ae47267146d82",
+   "bytes": 2328045,
+   "boxes": 98114,
+   "images": 1000,
+   "base_version": "V35",
+   "tau": 0.05,
+   "context_additions": {
+    "Best": 4,
+    "C4": 4
+   },
+   "r45": [
+    [
+     "R45Final",
+     2.0
+    ],
+    [
+     "R45Best",
+     2.0
+    ]
+   ],
+   "family": [
+    [
+     "ECDet",
+     2.0
+    ]
+   ],
+   "base_stream_weights_incl_Full4": [
+    0.1590909090909091,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    0.6363636363636364,
+    0.3181818181818182,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    2,
+    2,
+    4,
+    4,
+    0.5,
+    0.5,
+    4,
+    4
+   ],
+   "production_total_weight": 38.5,
+   "head_sha256": "d7781dc605b36aef54997a76e30826ef929890c1312e471a0613287389395724",
+   "head_path": "runs/ops/r44-production/adaptation/models/V30-full.joblib",
+   "control_byte_identical": true,
+   "control_reference": "runs/ops/r45-production-20261207/delivery/R45J-P23/results.zip",
+   "control_reference_sha256": "d63d39a0a29c45e694ae06ef22584dc166fd566a26f1e6ae9654e6070bb20248",
+   "prediction_sha256": "66c88ae7f1c6574629c4599c1825657b3183cacbd19786d532dc54181e827f00",
+   "txt_sha256": "b7386bb0a7b60ae68f57762651bc9c50ea71b1c83cc900241ae5c65232828812",
+   "h600_nofull_proxy_mAP50_95": 0.6025017512911527,
+   "build_seconds": 88,
+   "exit_code": 0
+  }
+ ]
+}

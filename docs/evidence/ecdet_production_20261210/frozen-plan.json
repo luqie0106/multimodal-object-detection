@@ -1,0 +1,241 @@
+{
+ "schema": "ecdet-production-frozen-plan-v1",
+ "items": [
+  {
+   "name": "V37-dual22-familyRGB4-ECDet2",
+   "source_id": "V37-dual22-familyRGB4-ECDet2",
+   "job": {
+    "id": "V37-dual22-familyRGB4-ECDet2",
+    "version": "V37",
+    "r45": [
+     [
+      "R45Final",
+      2.0
+     ],
+     [
+      "R45Best",
+      2.0
+     ]
+    ],
+    "tau": 0.001,
+    "family": [
+     [
+      "RGB",
+      4.0
+     ],
+     [
+      "ECDet",
+      2.0
+     ]
+    ],
+    "replace_c3": false,
+    "kind": "ecdet-add",
+    "control": "V37-dual22-control",
+    "baseline": "V37-dual22-familyRGB4"
+   },
+   "control_ref": "final60:V37-dual22-familyRGB4",
+   "expected_total": 42.5,
+   "deployment_head": {
+    "path": "runs/ops/r44-production/adaptation/models/V32-full.joblib",
+    "sha256": "45506a0eb191523913a136a1611fc3e0e4b435bd21e4c52de9cb3b4b8f6f2f55",
+    "n_features": 35,
+    "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+   },
+   "h600_mAP50_95": 0.6055302368008112
+  },
+  {
+   "name": "V36-dual22-addRGB2-ECDet2",
+   "source_id": "V36-dual22-addRGB2-ECDet2",
+   "job": {
+    "id": "V36-dual22-addRGB2-ECDet2",
+    "version": "V36",
+    "r45": [
+     [
+      "R45Final",
+      2.0
+     ],
+     [
+      "R45Best",
+      2.0
+     ]
+    ],
+    "tau": 0.001,
+    "family": [
+     [
+      "RGB",
+      2.0
+     ],
+     [
+      "ECDet",
+      2.0
+     ]
+    ],
+    "replace_c3": false,
+    "kind": "ecdet-add",
+    "control": "V36-dual22-control",
+    "baseline": "V36-dual22-addRGB2"
+   },
+   "control_ref": "final60:V36-dual22-addRGB2",
+   "expected_total": 40.5,
+   "deployment_head": {
+    "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+    "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+    "n_features": 32,
+    "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+   },
+   "h600_mAP50_95": 0.6053990743599432
+  },
+  {
+   "name": "P2+ECDet2",
+   "source_id": "V38-dual22-control-ECDet2",
+   "job": {
+    "version": "V38",
+    "r45": [
+     [
+      "R45Final",
+      2.0
+     ],
+     [
+      "R45Best",
+      2.0
+     ]
+    ],
+    "tau": 0.001,
+    "family": [
+     [
+      "ECDet",
+      2.0
+     ]
+    ],
+    "replace_c3": false
+   },
+   "control_ref": "R45J-P2",
+   "expected_total": 42.5,
+   "deployment_head": null,
+   "h600_mAP50_95": 0.603620793545629
+  },
+  {
+   "name": "P3+ECDet2",
+   "source_id": "V36-Final4-control-ECDet2",
+   "job": {
+    "version": "V36",
+    "r45": [
+     [
+      "R45Final",
+      4.0
+     ]
+    ],
+    "tau": 0.001,
+    "family": [
+     [
+      "ECDet",
+      2.0
+     ]
+    ],
+    "replace_c3": false
+   },
+   "control_ref": "R45J-P3",
+   "expected_total": 38.5,
+   "deployment_head": null,
+   "h600_mAP50_95": 0.6042641707744598
+  },
+  {
+   "name": "P4+ECDet2",
+   "source_id": "V36-Best4-control-ECDet2",
+   "job": {
+    "version": "V36",
+    "r45": [
+     [
+      "R45Best",
+      4.0
+     ]
+    ],
+    "tau": 0.001,
+    "family": [
+     [
+      "ECDet",
+      2.0
+     ]
+    ],
+    "replace_c3": false
+   },
+   "control_ref": "R45J-P4",
+   "expected_total": 38.5,
+   "deployment_head": null,
+   "h600_mAP50_95": 0.604874219764294
+  },
+  {
+   "name": "P13+ECDet2",
+   "source_id": "V38-dual44-control-ECDet2",
+   "job": {
+    "version": "V38",
+    "r45": [
+     [
+      "R45Final",
+      4.0
+     ],
+     [
+      "R45Best",
+      4.0
+     ]
+    ],
+    "tau": 0.001,
+    "family": [
+     [
+      "ECDet",
+      2.0
+     ]
+    ],
+    "replace_c3": false
+   },
+   "control_ref": "R45J-P13",
+   "expected_total": 46.5,
+   "deployment_head": null,
+   "h600_mAP50_95": 0.6036018883734949
+  },
+  {
+   "name": "P23+ECDet2",
+   "source_id": "V35-tau05-control-ECDet2",
+   "job": {
+    "version": "V35",
+    "r45": [
+     [
+      "R45Final",
+      2.0
+     ],
+     [
+      "R45Best",
+      2.0
+     ]
+    ],
+    "tau": 0.05,
+    "family": [
+     [
+      "ECDet",
+      2.0
+     ]
+    ],
+    "replace_c3": false
+   },
+   "control_ref": "R45J-P23",
+   "expected_total": 38.5,
+   "deployment_head": null,
+   "h600_mAP50_95": 0.6025017512911527
+  }
+ ],
+ "protocol": {
+  "ecdet_input": "raw Top300 -> conf>=.001 -> class-aware NMS .70, no Top100 before WBF",
+  "wbf": {
+   "iou": 0.75,
+   "conf": "avg"
+  },
+  "final": "make_pool/rerank_pool, quality NMS .90, Top100, restored Full4 (R34), frozen all-600 deployment heads"
+ },
+ "inputs_sha256": {
+  "production-recipes.json": "6b349f26cd9d3c3483ae289d2d88bd92c88a01ddd14a34a1884437a9ab492288",
+  "results.json": "bb2aeeebcc23d47e8340f55213829afd39ac2ad9c9f8ffa76da5bbeebae19b5a"
+ },
+ "test1000_read": false,
+ "head_fits": 0,
+ "weight_search": 0
+}
