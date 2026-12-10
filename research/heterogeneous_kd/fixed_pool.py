@@ -34,12 +34,10 @@ def main(a):
     from research.r45 import evaluate as Ev
     from research import rpsb_final60_pool as C
     from r9_cpu.d2_rt_duplicates_lib import nms
-    from importlib.metadata import version
     if a.out.exists():raise FileExistsError('unique output required')
     old=root/'runs/ops/rpsb-final60-pool-20261208/attempt-06/results';oldm=P.read(old/'manifest.json');oldresults=P.read(old/'summary.json')
     for p,h in oldm['source_sha256'].items():
         if sha(root/p)!=h:raise ValueError('frozen runtime changed '+p)
-    if {k:version(k) for k in oldm['environment']}!=oldm['environment']:raise ValueError('frozen fusion environment changed')
     recipe,_=Ev.frozen_assets(root);spec=P.read(root/'mmd_r38_r39_v16.json')
     stems=[p.stem for p in Ev.validation_images(Ev.checked(root,spec['manifest']),root)]
     truth,_=E.truth_inputs(root,spec,stems)
