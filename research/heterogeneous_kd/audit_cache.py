@@ -17,7 +17,7 @@ def audit(root,caches):
     coco=json.loads(path.read_text());anns={im['id']:[] for im in coco['images']}
     for row in coco['annotations']:anns[row['image_id']].append(row)
     records=caches[0].dataset['images'];counts={'gt':0,'consensus':0,'full_response':0};classes={n:dict(counts) for n in CLASSES};sizes={n:dict(counts) for n in ('small','medium','large')}
-    rejects={'zero_family_match':0,'single_family_match':0,'teacher_disagreement':0,'missing_full_response':0};families={c.teacher_id:{'same_class_iou50_gt':0} for c in caches}
+    rejects={'zero_family_match':0,'single_family_match':0,'teacher_disagreement':0,'missing_full_response':0};families={c.teacher_id:{'same_class_iou50_gt':0,'excluded_degenerate_queries':0} for c in caches}
     for rec in records:
         rows=anns[rec['image_id']];w,h=rec['width'],rec['height'];gt=[];labels=[]
         if len(rows)!=rec['annotation_count']:raise ValueError('cache annotation count changed')
@@ -26,7 +26,7 @@ def audit(root,caches):
         gb=torch.tensor(gt,dtype=torch.float32).reshape(-1,4);gl=torch.tensor(labels,dtype=torch.int64);validate_boxes(gb)
         teachers=[];matched=[]
         for c in caches:
-            data=c.get(rec['file_name']);p=torch.from_numpy(data['class_probabilities']);b=torch.from_numpy(data['boxes']);lab=p.argmax(-1)
+            data=c.get(rec['file_name']);families[c.teacher_id]['excluded_degenerate_queries']+=int((~data['valid_query_mask']).sum());p=torch.from_numpy(data['class_probabilities']);b=torch.from_numpy(data['boxes']);lab=p.argmax(-1)
             teachers.append(dict(family=c.family,boxes=b,labels=lab,scores=p.max(-1).values,instance_ids=data['query_ids'].tolist(),class_probs=p))
             ious=pair_iou(b,gb);legal=(lab[:,None]==gl[None])&(ious>=.5)
             rr,cc=linear_sum_assignment(torch.where(legal,1-ious,1e6).numpy());matched.append({int(g) for q,g in zip(rr,cc) if legal[q,g]})

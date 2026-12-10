@@ -11,6 +11,21 @@ def sha(p):
         for b in iter(lambda:f.read(1<<20),b''):h.update(b)
     return h.hexdigest()
 
+POOL_NAMES=('V36-dual22-addRGB2','V36-dual22-addRGB2-ECDet2')
+
+def complete_receipt(*,candidate_sha,source_sha,pool_runner_sha,old_manifest_sha,heads,results,scope):
+    """Persist the named recipe results consumed by the KD continuation gate."""
+    passed=(all(name in results and results[name].get('status')=='complete'
+                and results[name].get('exit_code')==0
+                and results[name].get('full_pool_evaluation') is True for name in POOL_NAMES))
+    checked=(all(name in results and results[name].get('status')=='checked'
+                 and results[name].get('exit_code')==0
+                 and results[name].get('full_pool_evaluation') is False for name in POOL_NAMES))
+    return {'schema':'mmd-heterogeneous-kd-fixed-pool-v1','status':'passed' if passed else ('checked' if checked else 'failed'),
+       'exit_code':0 if passed or checked else 1,'candidate_sha256':candidate_sha,
+       'source_sha256':source_sha,'pool_runner_sha256':pool_runner_sha,
+       'old_manifest_sha256':old_manifest_sha,'heads':heads,'results':results,'scope':scope}
+
 def main(a):
     root=a.root.resolve();sys.path.insert(0,str(Path(__file__).resolve().parents[2]));sys.path.append(str(root));os.chdir(root)
     import joblib
@@ -55,7 +70,7 @@ def main(a):
     heads=[joblib.load(Ev.checked(root,r)) for r in spec['heads']]
     C.STATE.clear();C.STATE.update(streams=streams,candidates=candidates,best_weight=cfg['best_weight'],method='TransferExpanded',heads=heads,fold=fold,
        r6=[x[0] for x in streams].index('R6'),r7=[x[0] for x in streams].index('R7'),c4={s:nms(native['C4'][s],.9) for s in stems},best={s:nms(native['Best'][s],.7) for s in stems})
-    names=['V36-dual22-addRGB2','V36-dual22-addRGB2-ECDet2'];ecroot=root/'runs/ops/ecdet-closeout-fusion-20261210/results';ecsum=P.read(ecroot/'summary.json');result={}
+    names=list(POOL_NAMES);ecroot=root/'runs/ops/ecdet-closeout-fusion-20261210/results';ecsum=P.read(ecroot/'summary.json');result={}
     for name in names:
         rec=(oldresults if name==names[0] else ecsum)[name];job=copy.deepcopy(rec['job'])
         # Both exact frozen jobs must contain a unique same-weight RGB2 slot.
@@ -70,13 +85,17 @@ def main(a):
         if a.check_only:
             replay=dict(C.predict((s,job)) for s in stems[:8])
             if any(replay[s]!=baseline[s] for s in replay):raise ValueError('mother candidate replacement differs')
-            result[name]={'eight_image_replay_exact':True,'full_pool_evaluation':False,'exit_code':0};continue
+            result[name]={'status':'checked','eight_image_replay_exact':True,'full_pool_evaluation':False,'exit_code':0};continue
         pred=dict(C.predict((s,job)) for s in stems);metrics=E.metrics(truth,pred)
         E.save_bank(a.out/f'{name}.json.gz',pred)
-        result[name]={'job':job,'metrics':metrics,'mother_metrics':rec['metrics'],'delta_mother_map_pp':100*(metrics['mAP50-95']-rec['metrics']['mAP50-95']),
-             'prediction_sha256':sha(a.out/f'{name}.json.gz'),'baseline_sha256':rec['prediction_sha256'],'seconds':time.monotonic()-t,'exit_code':0}
-    C.write(a.out/'complete.json',{'exit_code':0,'candidate_sha256':a.candidate_sha,'source_sha256':sha(__file__),'pool_runner_sha256':sha(C.__file__),
-       'old_manifest_sha256':sha(old/'manifest.json'),'heads':[r['sha256'] for r in spec['heads']],'results':result,'scope':'H600 noFull OOF frozen RGB2 replacement only; compare control versus KD receipts; online scores unused'})
-    print(json.dumps({'exit_code':0,'out':str(a.out)}))
+        result[name]={'status':'complete','job':job,'metrics':metrics,'mother_metrics':rec['metrics'],'delta_mother_map_pp':100*(metrics['mAP50-95']-rec['metrics']['mAP50-95']),
+             'prediction_sha256':sha(a.out/f'{name}.json.gz'),'baseline_sha256':rec['prediction_sha256'],'seconds':time.monotonic()-t,
+             'full_pool_evaluation':True,'exit_code':0}
+    receipt=complete_receipt(candidate_sha=a.candidate_sha,source_sha=sha(__file__),pool_runner_sha=sha(C.__file__),
+       old_manifest_sha=sha(old/'manifest.json'),heads=[r['sha256'] for r in spec['heads']],results=result,
+       scope='H600 noFull OOF frozen RGB2 replacement only; compare control versus KD receipts; online scores unused')
+    C.write(a.out/'complete.json',receipt)
+    print(json.dumps({'exit_code':receipt['exit_code'],'status':receipt['status'],'out':str(a.out)}))
+    if receipt['exit_code']!=0:raise SystemExit(receipt['exit_code'])
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--check-only',action='store_true',help='CPU mother input: exact 8-image baseline and replacement replay only');p.add_argument('--root',type=Path,required=True);p.add_argument('--candidate',type=Path,required=True);p.add_argument('--candidate-sha',required=True);p.add_argument('--out',type=Path,required=True);main(p.parse_args())

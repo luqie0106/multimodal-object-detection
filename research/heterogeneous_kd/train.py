@@ -202,6 +202,17 @@ def resource_preflight(torch, device: str) -> dict:
     return report
 
 
+def training_resource_guard(torch):
+    """Called before optimizer/EMA and after every training update; no recovery mutation."""
+    peak = torch.cuda.max_memory_reserved()
+    mem = {line.split()[0]: int(line.split()[1]) for line in Path("/proc/meminfo").read_text().splitlines()
+           if line.startswith("MemAvailable:")}
+    some = next(row for row in Path("/proc/pressure/memory").read_text().splitlines() if row.startswith("some "))
+    avg10 = float(next(f.split("=")[1] for f in some.split() if f.startswith("avg10=")))
+    if peak > int(6.5 * 2**30) or mem["MemAvailable:"] < 6 * 1024 * 1024 or avg10 > 1.0:
+        raise RuntimeError(f"training resource stop: reserved_peak={peak}, available_kib={mem['MemAvailable:']}, PSI={avg10}")
+
+
 def load_runtime(root: Path, run: Path, device: str):
     """Reuse yesterday's pinned DEIM builder and its deterministic crop transform."""
     sys.path.insert(0, str(CODE_ROOT))
@@ -291,9 +302,10 @@ def canonical_sample(torch, np, dataset, name: str, native_names: dict, caches: 
             probs = torch.as_tensor(row["class_probabilities"], dtype=torch.float32)
             boxes = torch.as_tensor(row["boxes"], dtype=torch.float32)
             query_ids = torch.as_tensor(row["query_ids"], dtype=torch.int64)
-            if tuple(probs.shape) != (300, 12) or tuple(boxes.shape) != (300, 4) or tuple(query_ids.shape) != (300,):
-                raise ValueError(f"Incomplete native 300x12 cache row for {name}")
-            if len(set(query_ids.tolist())) != 300:
+            count = int(row["valid_query_mask"].sum())
+            if tuple(probs.shape) != (count, 12) or tuple(boxes.shape) != (count, 4) or tuple(query_ids.shape) != (count,):
+                raise ValueError(f"Misaligned filtered native full-response cache row for {name}")
+            if len(set(query_ids.tolist())) != count:
                 raise ValueError(f"Repeated query identity in teacher cache for {name}")
             rows.append({"family": cache.family, "boxes": boxes,
                          "labels": probs.argmax(-1), "scores": probs.max(-1).values,
@@ -330,8 +342,10 @@ def source_identity(root: Path, cache_manifests: list[dict], manifest_paths: lis
     archive = root / base.SOURCE_ARCHIVE_REL
     if sha(archive) != base.EXPECTED_SOURCE_ARCHIVE_SHA256:
         raise ValueError("Pinned DEIMv2 source archive changed after loader construction")
-    sources[str(archive)] = sha(archive)
-    sources[str(criterion_path.resolve())] = sha(criterion_path)
+    # These are deployment/runtime files, but source identity must be portable
+    # across the ordinary and KD run directories.
+    sources[base.SOURCE_ARCHIVE_REL.as_posix()] = sha(archive)
+    sources["staged/engine/deim/deim_criterion.py"] = sha(criterion_path)
     effective_config_sha = hashlib.sha256(json.dumps(effective_config, sort_keys=True,
                                                         separators=(",", ":"), allow_nan=False).encode()).hexdigest()
     commit = None
@@ -411,15 +425,45 @@ def verify_ordinary_control(path: Path, pool_receipt: Path, control_identity: di
     score = json.loads(score_path.read_text(encoding="utf-8"))
     if score.get("status") != "scored" or score.get("images") != 600 or score.get("split") != "H600":
         raise ValueError("Ordinary control does not contain complete 600-image H600 score")
+    candidate_path = path.resolve() / "h600-export-score/real/candidates.json.gz"
+    candidate_sha = sha(candidate_path)
+    if score.get("candidate_sha256") != candidate_sha:
+        raise ValueError("Ordinary H600 score does not bind the exported candidate bytes")
+    if (not complete.get("final_ema_sha256")
+            or score.get("checkpoint_sha256") != complete.get("final_ema_sha256")):
+        raise ValueError("Ordinary H600 score is not bound to the completed Final EMA checkpoint")
+    if complete.get("h600_score_sha256") != sha(score_path):
+        raise ValueError("Ordinary completion receipt does not bind its H600 score receipt")
     pools = json.loads(pool_receipt.read_text(encoding="utf-8"))
-    if pools.get("status") != "passed":
+    if (pools.get("schema") != "mmd-heterogeneous-kd-fixed-pool-v1"
+            or pools.get("status") != "passed" or pools.get("exit_code") != 0):
         raise ValueError("Both frozen-pool evaluations must pass before KD")
-    for name in ("historical", "current_ecdet_primary"):
-        row = pools.get(name, {})
-        if row.get("status") != "complete" or row.get("exit_code") != 0:
-            raise ValueError(f"Frozen H600 pool receipt incomplete: {name}")
+    if pools.get("candidate_sha256") != candidate_sha:
+        raise ValueError("Frozen-pool receipt candidate differs from ordinary H600 score")
+    results = pools.get("results", {})
+    pool_names = {"historical": "V36-dual22-addRGB2",
+                  "current_ecdet_primary": "V36-dual22-addRGB2-ECDet2"}
+    for alias, name in pool_names.items():
+        row = results.get(name, {})
+        if (row.get("status") != "complete" or row.get("exit_code") != 0
+                or row.get("full_pool_evaluation") is not True):
+            raise ValueError(f"Frozen H600 pool receipt incomplete: {alias} ({name})")
     return {"complete_sha256": sha(complete_path), "h600_score_sha256": sha(score_path),
-            "pool_receipt_sha256": sha(pool_receipt)}
+            "candidate_sha256": candidate_sha, "pool_receipt_sha256": sha(pool_receipt)}
+
+
+def paired_source_identity(source: dict) -> dict:
+    """Common source identity; deployment paths and KD-only evidence are excluded."""
+    return {key: value for key, value in source.items()
+            if key not in ("code_checkout", "cache_manifests")}
+
+
+def paired_control_identity(identity: dict, source: dict) -> dict:
+    """Configuration shared by the arms, retaining KD-specific data only in its own identity."""
+    control = {key: value for key, value in identity.items()
+               if key not in ("arm", "cache_joint_identity", "coverage_receipt_sha256", "source")}
+    control["source"] = paired_source_identity(source)
+    return control
 
 
 def run(args) -> dict:
@@ -446,6 +490,8 @@ def run(args) -> dict:
     if args.mode == "train" and args.arm == "kd" and not args.coverage_receipt:
         raise ValueError("KD formal screen requires a passed full Train1400 cache coverage receipt")
 
+    if args.verify_gradient_rejection and (args.mode != "admission" or args.device != "cuda" or args.resume):
+        raise ValueError("gradient rejection probe requires fresh bounded CUDA admission")
     is_resume = bool(args.resume)
     if not is_resume and run_dir.exists():
         raise FileExistsError(f"refusing existing run directory: {run_dir}")
@@ -488,7 +534,7 @@ def run(args) -> dict:
             cache_manifest_paths = [cache.root / "manifest.json" for cache in caches]
             if len({cache.family for cache in caches}) != 2:
                 raise ValueError("KD family slots must resolve to two manifest-derived families")
-            if args.mode == "train":
+            if args.mode == "train" or args.coverage_receipt:
                 cache_receipt_gate(args.coverage_receipt, caches, cache_manifest_paths, N.TRAIN_JSON_SHA)
                 coverage_receipt_sha = sha(args.coverage_receipt)
         elif args.cache:
@@ -513,9 +559,7 @@ def run(args) -> dict:
                     "data": {"view": "deterministic square1024 PIL bilinear RGB", "augmentation": "none",
                              "batch": 2, "image_order_sha256": hashlib.sha256("\n".join(names).encode()).hexdigest(),
                              "dataset_size": len(names)}}
-        paired_source = {k: v for k, v in source.items() if k != "cache_manifests"}
-        control_identity = {k: v for k, v in identity.items() if k not in ("arm", "cache_joint_identity", "source")}
-        control_identity["source"] = paired_source
+        control_identity = paired_control_identity(identity, source)
         control_binding = None
         if args.mode == "train" and args.arm == "kd":
             if not args.control_run or not args.control_pool_receipt:
@@ -559,7 +603,27 @@ def run(args) -> dict:
                 raise ValueError("Refusing to resume a KD run whose first-epoch coverage gate failed")
             if args.mode == "train" and args.arm == "kd" and start_epoch > 0 and gate_state.get("status") != "passed":
                 raise ValueError("KD resume cannot bypass the required complete first-epoch coverage gate")
+            # Record exact restoration before any new forward consumes RNG.
+            restored = {"model": N.compare_state(state["model"], model.state_dict(), torch)["exact"],
+                        "ema": N.compare_state(state["ema"], ema.state_dict(), torch)["exact"],
+                        "optimizer": N.compare_state(state["optimizer"], optimizer.state_dict(), torch)["exact"]}
+            if not all(restored.values()):
+                raise RuntimeError(f"Restored training state differs: {restored}")
             rng_restore(state["rng"], torch, np)
+            current_rng, saved_rng = rng_capture(torch, np), state["rng"]
+            rng_exact = (current_rng["python"] == saved_rng["python"] and
+                         current_rng["numpy"][0] == saved_rng["numpy"][0] and
+                         np.array_equal(current_rng["numpy"][1], saved_rng["numpy"][1]) and
+                         current_rng["numpy"][2:] == saved_rng["numpy"][2:] and
+                         torch.equal(current_rng["torch_cpu"], saved_rng["torch_cpu"]) and
+                         len(current_rng["torch_cuda"]) == len(saved_rng["torch_cuda"]) and
+                         all(torch.equal(a, b) for a, b in zip(current_rng["torch_cuda"], saved_rng["torch_cuda"])))
+            if not rng_exact:
+                raise RuntimeError("RNG restoration differs at pre-forward boundary")
+            write_json(run_dir / "resume_verification.json", {"restored": restored, "rng_exact": rng_exact,
+                       "next_epoch": start_epoch, "global_update": global_update,
+                       "ema_updates": int(ema.updates), "scheduler": state["scheduler"],
+                       "rng_restored_at_pre_forward_boundary": True, "checkpoint_sha256": sha(run_dir / "last.pth")})
             T.rebind_trunk(model); T.rebind_trunk(ema.module)
             del state
         else:
@@ -601,15 +665,48 @@ def run(args) -> dict:
                         group["lr"] = BASE_LR * warm
                     before_ema = int(ema.updates)
                     tic = time.monotonic()
+                    if args.verify_gradient_rejection and global_update == 0:
+                        # A backward-only negative control through the SAME native update.
+                        # Hook one trainable parameter; diagnostics off so the final backward rejects it.
+                        probe = next(p for n, p in model.named_parameters() if p.requires_grad and "dec_score_head" in n)
+                        saved_rng = rng_capture(torch, np)
+                        before_model = N.state_sha(model.state_dict())
+                        before_ema_digest = N.state_sha(ema.module.state_dict())
+                        if optimizer.state:
+                            raise RuntimeError("gradient rejection control requires fresh optimizer")
+                        hook = probe.register_hook(lambda g: g * float("nan"))
+                        rejected = False
+                        try:
+                            N.train_update(model, criterion, optimizer, ema, batch, kd_rows,
+                                           with_kd=(args.arm == "kd"), step=global_update, torch=torch,
+                                           device=args.device, precision="bf16", gradient_diagnostics=False,
+                                           update_guard=lambda: training_resource_guard(torch))
+                        except (RuntimeError, FloatingPointError) as exc:
+                            if "non-finite" not in str(exc) and "nonfinite" not in str(exc):
+                                raise
+                            rejected = True
+                        finally:
+                            hook.remove()
+                            optimizer.zero_grad(set_to_none=True)
+                        unchanged = (not optimizer.state and int(ema.updates) == before_ema and
+                                     before_model == N.state_sha(model.state_dict()) and
+                                     before_ema_digest == N.state_sha(ema.module.state_dict()))
+                        write_json(run_dir / "gradient_rejection.json", {"rejected": rejected,
+                                   "model_optimizer_ema_unchanged": unchanged, "global_update": global_update})
+                        if not rejected or not unchanged:
+                            raise RuntimeError("nonfinite gradient rejection contract failed")
+                        rng_restore(saved_rng, torch, np)
                     step_report = N.train_update(model, criterion, optimizer, ema, batch, kd_rows,
                                                  with_kd=(args.arm == "kd"), step=global_update,
                                                  torch=torch, device=args.device,
                                                  precision="bf16" if args.device == "cuda" else "fp32",
+                                                 update_guard=(lambda: training_resource_guard(torch)) if args.device == "cuda" else None,
                                                  gradient_diagnostics=(args.arm == "kd" and
                                                      (batch_index % args.gradient_audit_every == 0 or args.mode == "admission")))
                     elapsed = time.monotonic() - tic
                     if args.device == "cuda":
                         torch.cuda.synchronize()
+                        training_resource_guard(torch)
                         gpu_seconds += elapsed
                     if not step_report["optimizer_step_executed"] or int(ema.updates) != before_ema + 1:
                         raise RuntimeError("Optimizer and EMA did not each advance once on an accepted update")
@@ -788,6 +885,7 @@ def main() -> int:
     parser.add_argument("--max-wall-seconds", type=float)
     parser.add_argument("--stop-after-epoch", type=int)
     parser.add_argument("--gpu-lock", type=Path, default=DEFAULT_GPU_LOCK)
+    parser.add_argument("--verify-gradient-rejection", action="store_true")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--skip-export", action="store_true", help="training receipt only; export can be resumed separately")
     args = parser.parse_args()

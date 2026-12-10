@@ -28,10 +28,46 @@ def score_adapter_controls() -> dict:
     p = score_competition(truth, good)["per_class"]["person"]["AP50"]
     x = score_competition(truth, wrong_xy)["per_class"]["person"]["AP50"]
     c = score_competition(truth, wrong_class)["per_class"]["person"]["AP50"]
-    if p != 1.0 or x != 0.0 or c != 0.0:
+    # The frozen unified scorer samples recall with strict `>` semantics, so
+    # one perfect GT/prediction pair reaches 100 of its 101 points.
+    expected_positive = 100 / 101
+    if p != expected_positive or x != 0.0 or c != 0.0:
         raise RuntimeError(f"Scoring adapter positive/negative controls failed: {p}, {x}, {c}")
     return {"positive_control_person_AP50": p, "wrong_coordinate_person_AP50": x,
             "wrong_class_person_AP50": c, "passed": True}
+
+
+def adapt_candidates_for_competition(raw: dict, stems: list[str]) -> dict:
+    """Apply the frozen candidate-to-scorer conversion used by the export path."""
+    import r38_r39_evaluate as E
+    from postproc_eval import submit
+    from r9_cpu.d2_rt_duplicates_lib import nms
+    bank = E.unpack(raw)
+    if set(bank) != set(stems):
+        raise ValueError("Candidate image coverage differs from the frozen H600 manifest")
+    return {stem: submit(nms([box for box in bank[stem] if box.confidence >= .001], .70), 0)
+            for stem in stems}
+
+
+def score_candidate_file(root: Path, candidates_path: Path) -> dict:
+    """CPU-only frozen H600 score for an existing candidate export."""
+    import gzip
+    from e05_competition_eval import score_competition, validation_images
+    import r38_r39_evaluate as E
+    import r15_score as P
+    root, candidates_path = root.resolve(strict=True), candidates_path.resolve(strict=True)
+    spec = P.read(root / "mmd_r38_r39_v16.json")
+    stems = [path.stem for path in validation_images(E.checked(root, spec["manifest"]), root)]
+    if len(stems) != 600 or len(set(stems)) != 600:
+        raise ValueError("Frozen H600 manifest must contain 600 unique images")
+    truth, _dims = E.truth_inputs(root, spec, stems)
+    with gzip.open(candidates_path, "rt", encoding="utf-8") as stream:
+        raw = json.load(stream)
+    predictions = adapt_candidates_for_competition(raw, stems)
+    return {"status": "scored", "split": "H600", "images": len(stems),
+            "ground_truth": sum(map(len, truth.values())), "candidate_sha256": sha(candidates_path),
+            "metrics": score_competition(truth, predictions),
+            "adapter_controls": score_adapter_controls()}
 
 
 def export_and_score(root: Path, run: Path, out: Path, *, device: str = "cuda", limit: int = 0) -> dict:
@@ -80,8 +116,6 @@ def export_and_score(root: Path, run: Path, out: Path, *, device: str = "cuda", 
     from e05_competition_eval import score_competition, validation_images
     import r38_r39_evaluate as E
     import r15_score as P
-    from postproc_eval import submit
-    from r9_cpu.d2_rt_duplicates_lib import nms
     spec = P.read(root / "mmd_r38_r39_v16.json")
     stems = [p.stem for p in validation_images(E.checked(root, spec["manifest"]), root)]
     if report.get("image_stems") != stems or len(set(stems)) != 600:
@@ -91,8 +125,7 @@ def export_and_score(root: Path, run: Path, out: Path, *, device: str = "cuda", 
         raw = json.load(stream)
     if set(raw) != set(stems):
         raise ValueError("Candidate export image coverage differs from H600")
-    bank = E.unpack(raw)
-    predictions = {stem: submit(nms([b for b in bank[stem] if b.confidence >= .001], .70), 0) for stem in stems}
+    predictions = adapt_candidates_for_competition(raw, stems)
     controls = score_adapter_controls()
     score = score_competition(truth, predictions)
     result = {"schema": "mmd-kd-export-v1", "status": "scored", "split": "H600", "images": len(stems),

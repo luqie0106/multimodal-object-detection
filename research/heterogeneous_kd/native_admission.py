@@ -276,7 +276,7 @@ def make_optimizer(model, torch):
 
 
 def train_update(model, criterion, optimizer, ema, batch, teacher_targets, *, with_kd, step, torch,
-                 device=None, precision="bf16", gradient_diagnostics=True):
+                 device=None, precision="bf16", gradient_diagnostics=True, update_guard=None):
     """The shared native optimizer step used by bounded admission and formal fitting.
 
     ``precision='fp32'`` exists only for CPU execution-path checks. Formal GPU
@@ -303,7 +303,11 @@ def train_update(model, criterion, optimizer, ema, batch, teacher_targets, *, wi
     autocast = (torch.autocast(device_type="cuda",dtype=torch.bfloat16)
                 if precision == "bf16" else nullcontext())
     with autocast:
+        autocast_active = torch.is_autocast_enabled("cuda") if device.type == "cuda" else False
         outputs=model(rgb,None,targets)
+    prediction_dtypes = {k: str(outputs[k].dtype) for k in ("pred_logits", "pred_boxes")}
+    if precision == "bf16" and (not autocast_active or outputs["pred_logits"].dtype != torch.bfloat16):
+        raise RuntimeError(f"BF16 runtime contract failed: {prediction_dtypes}")
     require_finite_tree(outputs, torch)
     outputs=tree_fp32(outputs,torch)
     for key in ("pred_logits", "pred_boxes"):
@@ -321,6 +325,8 @@ def train_update(model, criterion, optimizer, ema, batch, teacher_targets, *, wi
             detail=[]
     finally:
         torch.nan_to_num=original_nan_to_num
+    if any(v.is_floating_point() and v.dtype != torch.float32 for v in loss_dict.values()):
+        raise RuntimeError("Criterion losses must be FP32")
     raw=finite_losses(loss_dict,torch)
     native={k:v for k,v in raw.items() if not k.startswith("kd_")}
     kd={k:v for k,v in raw.items() if k.startswith("kd_")}
@@ -358,11 +364,15 @@ def train_update(model, criterion, optimizer, ema, batch, teacher_targets, *, wi
     gnorm=torch.nn.utils.clip_grad_norm_(model.parameters(),.1,error_if_nonfinite=True)
     if not torch.isfinite(gnorm): raise FloatingPointError("nonfinite clipped gradient norm")
     before=param.detach().float().clone()
+    if update_guard is not None:
+        update_guard()
     optimizer.step()
     ema.update(model)
     delta=float((param.detach().float()-before).abs().max())
     if device.type == "cuda": torch.cuda.synchronize(device)
-    return {"logical_step":step,"losses":raw,"native_loss_sum":float(native_loss.detach()),
+    return {"logical_step":step,"prediction_dtypes":prediction_dtypes,
+            "autocast_bf16_active":autocast_active,"criterion_loss_dtypes":sorted({str(v.dtype) for v in loss_dict.values()}),
+            "grad_scaler_enabled":False,"losses":raw,"native_loss_sum":float(native_loss.detach()),
             "kd_loss_sum":float(kd_loss.detach()),"kd_detail":detail,"gradient_norm_before_clip":float(gnorm),
             "gradient_probe_parameter":name,"native_parameter_gradient_norm":nnorm,
             "kd_parameter_gradient_norm":knorm,"native_kd_parameter_gradient_dot":dot,

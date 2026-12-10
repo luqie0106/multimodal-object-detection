@@ -115,6 +115,7 @@ class CacheTests(unittest.TestCase):
                                        provenance=_provenance("C4"))
             rows = _rows(2, 0.0)
             rows["boxes_cxcywh"][0, 0] = np.array([.5, -.094, .3, .2], np.float32)  # measured C4 overshoot
+            rows["class_logits"][1] = np.arange(300, dtype=np.float32)[:, None] / 100
             rows["boxes_cxcywh"][1, 5] = np.array([.4, .4, .175, -.151], np.float32)  # measured inverted row
             writer.append_shard(0, rows, _processed(dataset, 0, 2))
             writer.append_shard(2, _rows(2, 0.0), _processed(dataset, 2, 4))
@@ -123,9 +124,16 @@ class CacheTests(unittest.TestCase):
             got = reader.get("image-0.png")["boxes"]
             self.assertAlmostEqual(float(got[0, 1]), 0.0)  # clipped at read: y1 = -.094-.1 -> 0
             self.assertTrue(np.all((got >= 0) & (got <= 1)))
-            # Stored raw; the reader still fails closed on the degenerate row (policy undecided).
-            with self.assertRaisesRegex(ValueError, "degenerate"):
-                reader.get("image-1.png")
+            sample = reader.get("image-1.png")
+            ids = np.delete(np.arange(300), 5)
+            self.assertEqual(sample["boxes"].shape, (299, 4))
+            np.testing.assert_array_equal(sample["query_ids"], ids)
+            np.testing.assert_array_equal(sample["logits"], np.repeat((ids.astype(np.float32) / 100)[:, None], 12, axis=1))
+            self.assertFalse(sample["valid_query_mask"][5])
+            # The original inverted row and all 300 responses are still stored unchanged.
+            with np.load(reader.root / "shard-0000-0001.npz") as raw:
+                np.testing.assert_array_equal(raw["boxes_cxcywh"], rows["boxes_cxcywh"])
+                np.testing.assert_array_equal(raw["class_logits"], rows["class_logits"])
 
     def test_orphan_shard_recovery_requires_asset_binding(self):
         with patch_count(4), tempfile.TemporaryDirectory() as tmp:

@@ -600,8 +600,12 @@ class TeacherCache:
             self._loaded_shard_path = path
         assert self._loaded_shard is not None
         record = self._records_by_name[file_name]
-        logits = self._loaded_shard["class_logits"][index].copy()
         boxes = _cxcywh_to_clipped_xyxy(self._loaded_shard["boxes_cxcywh"][index])
+        # One read-boundary mask for audit and training. Raw 300-row shards stay intact.
+        valid = np.all(boxes[:, 2:] > boxes[:, :2], axis=1)
+        boxes = boxes[valid]
+        logits = self._loaded_shard["class_logits"][index][valid].copy()
+        query_ids = self._loaded_shard["query_ids"][index][valid].copy()
         sigmoid = np.empty_like(logits, dtype=np.float32)
         positive = logits >= 0
         sigmoid[positive] = 1.0 / (1.0 + np.exp(-logits[positive]))
@@ -611,7 +615,8 @@ class TeacherCache:
             "logits": logits,
             "class_probabilities": sigmoid,
             "boxes": boxes,
-            "query_ids": self._loaded_shard["query_ids"][index].copy(),
+            "query_ids": query_ids,
+            "valid_query_mask": valid,
             "rgb_sha256": record["view_sha256"],
             "image_sha256": record["image_sha256"],
             "image_id": record["image_id"],
@@ -629,8 +634,6 @@ def _cxcywh_to_clipped_xyxy(boxes: np.ndarray) -> np.ndarray:
                        cx + width / 2, cy + height / 2), axis=-1)
     result[:, (0, 2)] = np.clip(result[:, (0, 2)], 0, 1)
     result[:, (1, 3)] = np.clip(result[:, (1, 3)], 0, 1)
-    if np.any(result[:, 2:] <= result[:, :2]):
-        raise ValueError("Clipping produced a degenerate native teacher box")
     return result.astype(np.float32, copy=False)
 
 
