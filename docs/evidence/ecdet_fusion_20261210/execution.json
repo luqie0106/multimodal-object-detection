@@ -1,0 +1,162 @@
+{
+ "status": "complete",
+ "stage_exit_codes": {
+  "closeout": 0,
+  "fusion": 0,
+  "stability": 0,
+  "report": 0,
+  "complementarity": 0
+ },
+ "python": "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/bin/python",
+ "environment": {
+  "numpy": "1.26.4",
+  "scikit-learn": "1.7.2",
+  "ensemble-boxes": "1.0.11",
+  "numba": "0.67.0",
+  "scipy": "1.15.3",
+  "joblib": "1.6.0"
+ },
+ "units": {
+  "mmd-ecdet-fusion-20261210.service": "ActiveState=inactive\nResult=success\nExecMainStartTimestamp=\nExecMainExitTimestamp=\nExecMainCode=0\nExecMainStatus=0\nMemoryPeak=[not set]\nCPUUsageNSec=[not set]\n",
+  "mmd-ecdet-fusion-stability-20261210.service": "ActiveState=inactive\nResult=success\nExecMainStartTimestamp=\nExecMainExitTimestamp=\nExecMainCode=0\nExecMainStatus=0\nMemoryPeak=[not set]\nCPUUsageNSec=[not set]\n"
+ },
+ "source_git_head_context_only": "2083d5b92b1c7edcd2a7e19880832fbc9caa95e1",
+ "identity_policy": "Executed modules are bound by plan source SHA, not presumed identical to this Git HEAD or Mac main.",
+ "artifacts": [
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/source/complementarity.py",
+   "bytes": 4919,
+   "sha256": "e276720a67fad6ecb05840dfb7f4ac82542e09adddee74b5d28e1bba9eedee43"
+  },
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/source/receipt.py",
+   "bytes": 2528,
+   "sha256": "13965022fcc78f1d62b6348bb4f013d40bfe2ff54e1c7512cad222efbb715312"
+  },
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/source/report.py",
+   "bytes": 9897,
+   "sha256": "82fdeeb1b675c03ec6597d5d8e08fb75a124614140be895621332ed3b20f4111"
+  },
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/source/rpsb_final60_complementarity.py",
+   "bytes": 23900,
+   "sha256": "d7e10aa847be0210f55bec1ad1a4b19d6eddefc9b163bed2c6a104d31cebea05"
+  },
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/source/run.py",
+   "bytes": 9683,
+   "sha256": "096311012468a047a08d1fab5a4340d13c6bd7b18cecec328840b67a466070e3"
+  },
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/source/stability.py",
+   "bytes": 3967,
+   "sha256": "2268bcbc34b313a617229f6918b18333dea0450a462b9f8c3ba9ded3f8b49a0e"
+  },
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/source/followup.sh",
+   "bytes": 877,
+   "sha256": "563c7ae8563aefcd8617e2e44b668b99abc74ee0382011b2a11f92d82cb5c9d1"
+  },
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/source/job.sh",
+   "bytes": 580,
+   "sha256": "6dc6075ddd749862fa75a3005a277acba70c75b4b4ca140b80336f5151c6b81d"
+  },
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/closeout.attempt01.stderr.log",
+   "bytes": 547,
+   "sha256": "17d2cb7291d52cbcd513e0c723ba4caaf6caebf47b0de57cac6a029e82ff6e58"
+  },
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/closeout.stderr.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/closeout.stdout.log",
+   "bytes": 449,
+   "sha256": "2e44b61d1c9cf521e200801930c7289f6731f24d5b54aa6d25217770a23810e7"
+  },
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/complementarity.attempt01.stderr.log",
+   "bytes": 585,
+   "sha256": "3cd39714c8774aa134204aa222f70d2e3c39ccda5aff67671cc9fa319baf59fe"
+  },
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/complementarity.stderr.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/complementarity.stdout.log",
+   "bytes": 535,
+   "sha256": "cb473d7abea1a2bf169e70139edfa08b1c5e7e9b04ecbe776ae048e25dc396bb"
+  },
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/report.stderr.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/report.stdout.log",
+   "bytes": 146,
+   "sha256": "31053b389b909e92265619f66ff7de79613b55c5a3d0bbd4f59d6f22ede7d806"
+  },
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/stability.stderr.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/stability.stdout.log",
+   "bytes": 132,
+   "sha256": "6a0528217a7e7c63e6829dd6f0801402942c335147b2491a88fd61b4a8f41dcb"
+  },
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/stderr.log",
+   "bytes": 8862506,
+   "sha256": "3eacdb7bc366fcc7eae9f8f4af1aa8d4cebdd5280624470b4bfbe363ae9a4bf1"
+  },
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/stdout.log",
+   "bytes": 4594,
+   "sha256": "a5de0513f4026d08e4c8526b91192e0ce46f6d0dfe48101dcff8ae3c8f907d03"
+  },
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/results/complete.json",
+   "bytes": 81,
+   "sha256": "7a6ace57a94d80c9b162a4d85e9f223da8fb8abbc92e8fba792a420ec499a291"
+  },
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/results/refinement_plan.json",
+   "bytes": 2155,
+   "sha256": "9ae8fb5e29a08293dcbb137ace07c1efdc8583c49ab25a6275ebcee32b69e383"
+  },
+  {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/closeout.json",
+   "bytes": 137010,
+   "sha256": "7abe92914d8371ee1daf5862f7dfa8fa729c844f0d644d5685ad0d8a55f8b204"
+  }
+ ],
+ "scope": {
+  "new_training": 0,
+  "new_detector_forwards": 0,
+  "test1000_reads": 0,
+  "head_refits": 0,
+  "submitted": false
+ },
+ "resolved_failures": [
+  {
+   "stage": "closeout attempt01",
+   "exit_code": 1,
+   "cause": "scalar tensor byte-view serialization in read-only fingerprint helper; fixed reshape(-1), no training change"
+  },
+  {
+   "stage": "complementarity attempt01",
+   "exit_code": 1,
+   "cause": "existing helper absent from deployed package; copied unchanged into isolated source directory and imported there"
+  }
+ ],
+ "next_action": "No computation remains. Two frozen recipes await separate user authorization for production validation; no automatic launch."
+}

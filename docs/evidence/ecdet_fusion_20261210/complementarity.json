@@ -1,0 +1,623 @@
+{
+ "exit_code": 0,
+ "selected": "V37-dual22-familyRGB4-ECDet2",
+ "baseline": "V37-dual22-familyRGB4",
+ "sources": {
+  "baseline_final": {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/results/V37-dual22-familyRGB4/predictions.json.gz",
+   "sha256": "c7a1a2acbc504aed13c530bc135703e2e46f77bed1e517e5e7387af5a6a842d8"
+  },
+  "fused_final": {
+   "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/results/V37-dual22-familyRGB4-ECDet2/predictions.json.gz",
+   "sha256": "a62b5b60ce31e4b39c57da3d75658cc3d097ea0cc9edf79fa0b886bfbef13dcf"
+  },
+  "ecdet_raw": {
+   "path": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/formal-final-20261209a/final_export/final_ema_h600_raw_top300.json",
+   "sha256": "ce201580dae3ba6c176811f4306c4f6ba2fb4e6d74d5b40ba21dcc9121e19dc0"
+  },
+  "ecdet_final": {
+   "path": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/formal-final-20261209a/final_export/final_ema_h600_nms70_top100.json",
+   "sha256": "fd60a16a259f719c91013a49b116eff1ce892f63eb3c2ee09a20e18ecd49e215"
+  }
+ },
+ "source_sha256": {
+  "r38_r39_evaluate.py": "61e0d885e80a6ce34c42b11be99423a449147b0a2c64ecc4449d32614eaf3f40",
+  "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/source/rpsb_final60_complementarity.py": "d7e10aa847be0210f55bec1ad1a4b19d6eddefc9b163bed2c6a104d31cebea05"
+ },
+ "reference": "strong pool FINAL predictions, not union of all raw input streams",
+ "interpretation": "GT-wise best same-class IoU; can reuse predictions across GTs; not one-to-one recall, AP or an AP upper bound. Retention is GT identity, not candidate identity. Size uses original pixel area32^2/96^2; class counts include denominators.",
+ "coverage": {
+  "thresholds": [
+   0.5,
+   0.75,
+   0.9,
+   0.95
+  ],
+  "size_definition": "original pixel area <32^2 / <96^2 / >=96^2",
+  "interpretation": "GT-wise coverage, not COCO APs/recall. Retention means the same GT remains covered by actual fused output, not candidate identity survival.",
+  "by_size": {
+   "all": {
+    "gt": 4028,
+    "hits": {
+     "baseline_final": [
+      3906,
+      3205,
+      1314,
+      473
+     ],
+     "fused_final": [
+      3912,
+      3199,
+      1324,
+      478
+     ],
+     "ecdet_raw": [
+      3902,
+      2981,
+      1320,
+      524
+     ],
+     "ecdet_final": [
+      3847,
+      2821,
+      1165,
+      448
+     ]
+    }
+   },
+   "small": {
+    "gt": 459,
+    "hits": {
+     "baseline_final": [
+      416,
+      248,
+      23,
+      1
+     ],
+     "fused_final": [
+      416,
+      245,
+      24,
+      1
+     ],
+     "ecdet_raw": [
+      416,
+      198,
+      18,
+      1
+     ],
+     "ecdet_final": [
+      399,
+      183,
+      14,
+      0
+     ]
+    }
+   },
+   "medium": {
+    "gt": 1850,
+    "hits": {
+     "baseline_final": [
+      1786,
+      1371,
+      344,
+      62
+     ],
+     "fused_final": [
+      1790,
+      1370,
+      352,
+      62
+     ],
+     "ecdet_raw": [
+      1790,
+      1233,
+      335,
+      65
+     ],
+     "ecdet_final": [
+      1759,
+      1145,
+      278,
+      41
+     ]
+    }
+   },
+   "large": {
+    "gt": 1719,
+    "hits": {
+     "baseline_final": [
+      1704,
+      1586,
+      947,
+      410
+     ],
+     "fused_final": [
+      1706,
+      1584,
+      948,
+      415
+     ],
+     "ecdet_raw": [
+      1696,
+      1550,
+      967,
+      458
+     ],
+     "ecdet_final": [
+      1689,
+      1493,
+      873,
+      407
+     ]
+    }
+   }
+  },
+  "new_coverage_retention": null
+ },
+ "new_final_residual_coverage": {
+  "0.75": {
+   "all": {
+    "gt": 4028,
+    "baseline_uncovered": 823,
+    "raw_new": 136,
+    "ecdet_final_new": 87,
+    "retained_in_fused": 10,
+    "fused_new": 14,
+    "fused_lost": 20,
+    "joint_uncovered_raw": 687
+   },
+   "by_class": {
+    "person": {
+     "gt": 1542,
+     "baseline_uncovered": 383,
+     "raw_new": 60,
+     "ecdet_final_new": 42,
+     "retained_in_fused": 3,
+     "fused_new": 5,
+     "fused_lost": 6
+    },
+    "boat": {
+     "gt": 40,
+     "baseline_uncovered": 4,
+     "raw_new": 1,
+     "ecdet_final_new": 0,
+     "retained_in_fused": 0,
+     "fused_new": 0,
+     "fused_lost": 0
+    },
+    "animal": {
+     "gt": 833,
+     "baseline_uncovered": 130,
+     "raw_new": 32,
+     "ecdet_final_new": 15,
+     "retained_in_fused": 1,
+     "fused_new": 1,
+     "fused_lost": 7
+    },
+    "seat": {
+     "gt": 161,
+     "baseline_uncovered": 12,
+     "raw_new": 0,
+     "ecdet_final_new": 0,
+     "retained_in_fused": 0,
+     "fused_new": 0,
+     "fused_lost": 0
+    },
+    "sign": {
+     "gt": 218,
+     "baseline_uncovered": 68,
+     "raw_new": 6,
+     "ecdet_final_new": 5,
+     "retained_in_fused": 2,
+     "fused_new": 2,
+     "fused_lost": 2
+    },
+    "bicycle": {
+     "gt": 203,
+     "baseline_uncovered": 56,
+     "raw_new": 5,
+     "ecdet_final_new": 5,
+     "retained_in_fused": 0,
+     "fused_new": 0,
+     "fused_lost": 2
+    },
+    "car": {
+     "gt": 439,
+     "baseline_uncovered": 83,
+     "raw_new": 14,
+     "ecdet_final_new": 9,
+     "retained_in_fused": 3,
+     "fused_new": 4,
+     "fused_lost": 1
+    },
+    "ball": {
+     "gt": 25,
+     "baseline_uncovered": 10,
+     "raw_new": 2,
+     "ecdet_final_new": 2,
+     "retained_in_fused": 1,
+     "fused_new": 1,
+     "fused_lost": 0
+    },
+    "light": {
+     "gt": 412,
+     "baseline_uncovered": 54,
+     "raw_new": 12,
+     "ecdet_final_new": 6,
+     "retained_in_fused": 0,
+     "fused_new": 0,
+     "fused_lost": 1
+    },
+    "garbage can": {
+     "gt": 74,
+     "baseline_uncovered": 9,
+     "raw_new": 2,
+     "ecdet_final_new": 2,
+     "retained_in_fused": 0,
+     "fused_new": 0,
+     "fused_lost": 0
+    },
+    "uav": {
+     "gt": 71,
+     "baseline_uncovered": 13,
+     "raw_new": 2,
+     "ecdet_final_new": 1,
+     "retained_in_fused": 0,
+     "fused_new": 1,
+     "fused_lost": 1
+    },
+    "tricycle": {
+     "gt": 10,
+     "baseline_uncovered": 1,
+     "raw_new": 0,
+     "ecdet_final_new": 0,
+     "retained_in_fused": 0,
+     "fused_new": 0,
+     "fused_lost": 0
+    }
+   },
+   "by_size": {
+    "small": {
+     "gt": 459,
+     "baseline_uncovered": 211,
+     "raw_new": 18,
+     "ecdet_final_new": 13,
+     "retained_in_fused": 2,
+     "fused_new": 4,
+     "fused_lost": 7
+    },
+    "medium": {
+     "gt": 1850,
+     "baseline_uncovered": 479,
+     "raw_new": 78,
+     "ecdet_final_new": 51,
+     "retained_in_fused": 7,
+     "fused_new": 9,
+     "fused_lost": 10
+    },
+    "large": {
+     "gt": 1719,
+     "baseline_uncovered": 133,
+     "raw_new": 40,
+     "ecdet_final_new": 23,
+     "retained_in_fused": 1,
+     "fused_new": 1,
+     "fused_lost": 3
+    }
+   }
+  },
+  "0.90": {
+   "all": {
+    "gt": 4028,
+    "baseline_uncovered": 2714,
+    "raw_new": 271,
+    "ecdet_final_new": 178,
+    "retained_in_fused": 18,
+    "fused_new": 24,
+    "fused_lost": 14,
+    "joint_uncovered_raw": 2443
+   },
+   "by_class": {
+    "person": {
+     "gt": 1542,
+     "baseline_uncovered": 1086,
+     "raw_new": 89,
+     "ecdet_final_new": 63,
+     "retained_in_fused": 5,
+     "fused_new": 8,
+     "fused_lost": 3
+    },
+    "boat": {
+     "gt": 40,
+     "baseline_uncovered": 20,
+     "raw_new": 1,
+     "ecdet_final_new": 1,
+     "retained_in_fused": 0,
+     "fused_new": 0,
+     "fused_lost": 0
+    },
+    "animal": {
+     "gt": 833,
+     "baseline_uncovered": 544,
+     "raw_new": 76,
+     "ecdet_final_new": 40,
+     "retained_in_fused": 5,
+     "fused_new": 5,
+     "fused_lost": 5
+    },
+    "seat": {
+     "gt": 161,
+     "baseline_uncovered": 41,
+     "raw_new": 3,
+     "ecdet_final_new": 1,
+     "retained_in_fused": 0,
+     "fused_new": 0,
+     "fused_lost": 2
+    },
+    "sign": {
+     "gt": 218,
+     "baseline_uncovered": 146,
+     "raw_new": 10,
+     "ecdet_final_new": 9,
+     "retained_in_fused": 1,
+     "fused_new": 1,
+     "fused_lost": 0
+    },
+    "bicycle": {
+     "gt": 203,
+     "baseline_uncovered": 150,
+     "raw_new": 14,
+     "ecdet_final_new": 11,
+     "retained_in_fused": 2,
+     "fused_new": 2,
+     "fused_lost": 0
+    },
+    "car": {
+     "gt": 439,
+     "baseline_uncovered": 318,
+     "raw_new": 28,
+     "ecdet_final_new": 16,
+     "retained_in_fused": 2,
+     "fused_new": 5,
+     "fused_lost": 1
+    },
+    "ball": {
+     "gt": 25,
+     "baseline_uncovered": 22,
+     "raw_new": 0,
+     "ecdet_final_new": 0,
+     "retained_in_fused": 0,
+     "fused_new": 0,
+     "fused_lost": 0
+    },
+    "light": {
+     "gt": 412,
+     "baseline_uncovered": 272,
+     "raw_new": 44,
+     "ecdet_final_new": 33,
+     "retained_in_fused": 2,
+     "fused_new": 2,
+     "fused_lost": 3
+    },
+    "garbage can": {
+     "gt": 74,
+     "baseline_uncovered": 45,
+     "raw_new": 2,
+     "ecdet_final_new": 2,
+     "retained_in_fused": 0,
+     "fused_new": 0,
+     "fused_lost": 0
+    },
+    "uav": {
+     "gt": 71,
+     "baseline_uncovered": 68,
+     "raw_new": 4,
+     "ecdet_final_new": 2,
+     "retained_in_fused": 1,
+     "fused_new": 1,
+     "fused_lost": 0
+    },
+    "tricycle": {
+     "gt": 10,
+     "baseline_uncovered": 2,
+     "raw_new": 0,
+     "ecdet_final_new": 0,
+     "retained_in_fused": 0,
+     "fused_new": 0,
+     "fused_lost": 0
+    }
+   },
+   "by_size": {
+    "small": {
+     "gt": 459,
+     "baseline_uncovered": 436,
+     "raw_new": 13,
+     "ecdet_final_new": 9,
+     "retained_in_fused": 0,
+     "fused_new": 2,
+     "fused_lost": 1
+    },
+    "medium": {
+     "gt": 1850,
+     "baseline_uncovered": 1506,
+     "raw_new": 117,
+     "ecdet_final_new": 76,
+     "retained_in_fused": 8,
+     "fused_new": 11,
+     "fused_lost": 3
+    },
+    "large": {
+     "gt": 1719,
+     "baseline_uncovered": 772,
+     "raw_new": 141,
+     "ecdet_final_new": 93,
+     "retained_in_fused": 10,
+     "fused_new": 11,
+     "fused_lost": 10
+    }
+   }
+  },
+  "0.95": {
+   "all": {
+    "gt": 4028,
+    "baseline_uncovered": 3555,
+    "raw_new": 186,
+    "ecdet_final_new": 129,
+    "retained_in_fused": 11,
+    "fused_new": 18,
+    "fused_lost": 13,
+    "joint_uncovered_raw": 3369
+   },
+   "by_class": {
+    "person": {
+     "gt": 1542,
+     "baseline_uncovered": 1385,
+     "raw_new": 57,
+     "ecdet_final_new": 46,
+     "retained_in_fused": 3,
+     "fused_new": 4,
+     "fused_lost": 3
+    },
+    "boat": {
+     "gt": 40,
+     "baseline_uncovered": 31,
+     "raw_new": 3,
+     "ecdet_final_new": 3,
+     "retained_in_fused": 0,
+     "fused_new": 1,
+     "fused_lost": 0
+    },
+    "animal": {
+     "gt": 833,
+     "baseline_uncovered": 726,
+     "raw_new": 46,
+     "ecdet_final_new": 22,
+     "retained_in_fused": 7,
+     "fused_new": 8,
+     "fused_lost": 1
+    },
+    "seat": {
+     "gt": 161,
+     "baseline_uncovered": 101,
+     "raw_new": 16,
+     "ecdet_final_new": 13,
+     "retained_in_fused": 0,
+     "fused_new": 2,
+     "fused_lost": 2
+    },
+    "sign": {
+     "gt": 218,
+     "baseline_uncovered": 190,
+     "raw_new": 10,
+     "ecdet_final_new": 9,
+     "retained_in_fused": 1,
+     "fused_new": 2,
+     "fused_lost": 0
+    },
+    "bicycle": {
+     "gt": 203,
+     "baseline_uncovered": 191,
+     "raw_new": 8,
+     "ecdet_final_new": 7,
+     "retained_in_fused": 0,
+     "fused_new": 0,
+     "fused_lost": 1
+    },
+    "car": {
+     "gt": 439,
+     "baseline_uncovered": 407,
+     "raw_new": 17,
+     "ecdet_final_new": 13,
+     "retained_in_fused": 0,
+     "fused_new": 0,
+     "fused_lost": 1
+    },
+    "ball": {
+     "gt": 25,
+     "baseline_uncovered": 25,
+     "raw_new": 0,
+     "ecdet_final_new": 0,
+     "retained_in_fused": 0,
+     "fused_new": 0,
+     "fused_lost": 0
+    },
+    "light": {
+     "gt": 412,
+     "baseline_uncovered": 363,
+     "raw_new": 25,
+     "ecdet_final_new": 13,
+     "retained_in_fused": 0,
+     "fused_new": 1,
+     "fused_lost": 5
+    },
+    "garbage can": {
+     "gt": 74,
+     "baseline_uncovered": 61,
+     "raw_new": 1,
+     "ecdet_final_new": 1,
+     "retained_in_fused": 0,
+     "fused_new": 0,
+     "fused_lost": 0
+    },
+    "uav": {
+     "gt": 71,
+     "baseline_uncovered": 69,
+     "raw_new": 1,
+     "ecdet_final_new": 0,
+     "retained_in_fused": 0,
+     "fused_new": 0,
+     "fused_lost": 0
+    },
+    "tricycle": {
+     "gt": 10,
+     "baseline_uncovered": 6,
+     "raw_new": 2,
+     "ecdet_final_new": 2,
+     "retained_in_fused": 0,
+     "fused_new": 0,
+     "fused_lost": 0
+    }
+   },
+   "by_size": {
+    "small": {
+     "gt": 459,
+     "baseline_uncovered": 458,
+     "raw_new": 1,
+     "ecdet_final_new": 0,
+     "retained_in_fused": 0,
+     "fused_new": 1,
+     "fused_lost": 1
+    },
+    "medium": {
+     "gt": 1850,
+     "baseline_uncovered": 1788,
+     "raw_new": 45,
+     "ecdet_final_new": 26,
+     "retained_in_fused": 2,
+     "fused_new": 3,
+     "fused_lost": 3
+    },
+    "large": {
+     "gt": 1719,
+     "baseline_uncovered": 1309,
+     "raw_new": 140,
+     "ecdet_final_new": 103,
+     "retained_in_fused": 9,
+     "fused_new": 14,
+     "fused_lost": 9
+    }
+   }
+  }
+ },
+ "common_localization": {
+  "common_gt_iou50": 3845,
+  "rule": "both baseline FINAL and ECDet raw best same-class box IoU>=.5",
+  "signed_residual_pearson": {
+   "dx_gtw": 0.7027018567339924,
+   "dy_gth": 0.7409139555489358,
+   "log_width_ratio": 0.7745218078397658,
+   "log_height_ratio": 0.7162634556145023
+  }
+ }
+}
