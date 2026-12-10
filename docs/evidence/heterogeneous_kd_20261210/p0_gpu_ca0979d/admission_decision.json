@@ -1,0 +1,59 @@
+{
+  "schema": "mmd-kd-bounded-gpu-admission-decision-v1",
+  "status": "passed",
+  "checks": {
+    "stage_exits": true,
+    "bf16_forward": true,
+    "fp32_losses_no_scaler": true,
+    "finite_gradient_norms": true,
+    "nonfinite_gradient_rejected_without_mutation": true,
+    "eight_optimizer_and_ema_updates": true,
+    "model_and_ema_changed_across_epochs": true,
+    "nonzero_kd_parameter_gradient": true,
+    "epoch_boundary_state_and_rng_exact": true,
+    "four_image_export": true,
+    "training_reserved_peak_below_6_5_gib": true
+  },
+  "source_commit": "e01dfd6462b7a70d8c9c4cadc7663822b8579ed5",
+  "executed_code": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261210/deploy-p0-e01dfd6",
+  "precision": "BF16+FP32",
+  "successful_updates": 8,
+  "gradient_rejection_attempts": 1,
+  "epochs": 2,
+  "batches_per_epoch": 4,
+  "training_peak_allocated_mib": 2949.78173828125,
+  "training_peak_reserved_mib": 3204.0,
+  "step_seconds": [
+    0.5684887129464187,
+    0.3215679330169223,
+    0.31708104896824807,
+    0.32110774103784934,
+    2.971101336996071,
+    0.3197340170154348,
+    0.31803420500364155,
+    0.3162885540514253
+  ],
+  "epoch_seconds": [
+    6.687555390992202,
+    4.808899731957354
+  ],
+  "export": {
+    "schema": "mmd-kd-export-v1",
+    "status": "bounded_export_only",
+    "images": 4,
+    "candidate_sha256": "94fa4de646eb5e7b63861ae11d3c4a99649576f665661424d7c0ac92a2010c7c",
+    "checkpoint_sha256": "d9c25bd3a23fea3d6f33d32337c954ab372dfd8f04f5481d253b9eafc9b5fb08",
+    "score": "NOT RUN: bounded diagnostic"
+  },
+  "receipt_sha256": {
+    "native/result.json": "e6102ba9aed5bdc5cdcb7675c94ba28b2f10bd45d473a650f3966229c06e546a",
+    "native/updates.jsonl": "4238d56cdeb5580a4c38a2dcb36d5f337b70c1b8162aa125c7c785c0ee9ffe27",
+    "native/gradient_rejection.json": "c2efff334bfaba52597012c176e8fa2503438ba1853d300a2e2362ca2e857e8d",
+    "native/resume_verification.json": "f5d0c562fb627e1e1991b8cf1b324d5d76785d2c0597804bd16612288dd4adb8",
+    "export4/score.json": "0aec87a44696f4a04bc7312504fd06167d942ccd6081b58dced59a5f722994ea"
+  },
+  "scope": "Requested bounded formal-entrypoint GPU admission only: 8 accepted KD updates, one rejected backward, epoch-boundary restore, 4-image H600 export. Not a complete 700-update epoch, full H600 new-model scoring, efficacy or production acceptance.",
+  "original_full_execution_path_admitted": false,
+  "original_admission_passed": false,
+  "decision_basis": "Separate bounded acceptance contract requested on 2026-12-10; original stricter full-run fields and historical failed receipts preserved."
+}

@@ -1,0 +1,126 @@
+{
+  "schema": "mmd-train1400-kd-coverage-v1",
+  "status": "passed",
+  "coverage_passed": true,
+  "dataset_sha256": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+  "cache_manifest_sha256": {
+    "C4": "8393077b51b5c0b9ed10068b858ec0e554c2f1292c01ce750041e301a47628a7",
+    "ECDet": "44a0acbf455bf03ac815994e9768461733b4ce12bd9c0f6e88f4ba3355b7f3e7"
+  },
+  "coverage": {
+    "gt": 10389,
+    "consensus": 9037,
+    "full_response": 9037,
+    "geometry_fraction": 0.8698623544133218,
+    "full_response_fraction": 1.0
+  },
+  "by_class": {
+    "person": {
+      "gt": 3957,
+      "consensus": 3308,
+      "full_response": 3308
+    },
+    "boat": {
+      "gt": 95,
+      "consensus": 77,
+      "full_response": 77
+    },
+    "animal": {
+      "gt": 2228,
+      "consensus": 2114,
+      "full_response": 2114
+    },
+    "seat": {
+      "gt": 460,
+      "consensus": 409,
+      "full_response": 409
+    },
+    "sign": {
+      "gt": 591,
+      "consensus": 484,
+      "full_response": 484
+    },
+    "bicycle": {
+      "gt": 463,
+      "consensus": 389,
+      "full_response": 389
+    },
+    "car": {
+      "gt": 1132,
+      "consensus": 1037,
+      "full_response": 1037
+    },
+    "ball": {
+      "gt": 64,
+      "consensus": 46,
+      "full_response": 46
+    },
+    "light": {
+      "gt": 1043,
+      "consensus": 866,
+      "full_response": 866
+    },
+    "garbage can": {
+      "gt": 208,
+      "consensus": 170,
+      "full_response": 170
+    },
+    "uav": {
+      "gt": 133,
+      "consensus": 124,
+      "full_response": 124
+    },
+    "tricycle": {
+      "gt": 15,
+      "consensus": 13,
+      "full_response": 13
+    }
+  },
+  "by_size": {
+    "small": {
+      "gt": 1309,
+      "consensus": 813,
+      "full_response": 813
+    },
+    "medium": {
+      "gt": 5032,
+      "consensus": 4339,
+      "full_response": 4339
+    },
+    "large": {
+      "gt": 4048,
+      "consensus": 3885,
+      "full_response": 3885
+    }
+  },
+  "by_family": {
+    "C4": {
+      "same_class_iou50_gt": 9579,
+      "excluded_degenerate_queries": 179
+    },
+    "ECDet": {
+      "same_class_iou50_gt": 10263,
+      "excluded_degenerate_queries": 39
+    }
+  },
+  "rejections": {
+    "zero_family_match": 95,
+    "single_family_match": 746,
+    "teacher_disagreement": 511,
+    "missing_full_response": 0
+  },
+  "gt_box_policy": "pinned COCO FP32 pixel xywh to xyxy, clip to original image, normalize; no GT rows dropped",
+  "gates": {
+    "min_geometry_fraction": 0.1,
+    "min_full_response_fraction": 0.8
+  },
+  "scope": "Full Train1400 actual native full-response query matching and cross-family consensus only; student advantage/box-gradient gates are measured by actual trainer; no H600-derived supervision.",
+  "source_sha256": {
+    "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261210/deploy-p0-e01dfd6/research/heterogeneous_kd/audit_cache.py": "2763d185bb6cdf1a8d533cbc47d089a046bf45607ec6f1ec641b0dbba1dd13ab",
+    "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261210/deploy-p0-e01dfd6/research/heterogeneous_kd/cache.py": "cd15debfede175d58031660f33d663b99ef65ed9fe1fc23ec891232faecb0e7f",
+    "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261210/deploy-p0-e01dfd6/research/heterogeneous_kd/response.py": "7e39deadb032a996cbe5fad31322cc49578c32b7dbd995bd027fe0a68835db4a"
+  },
+  "cuda_initialized": false,
+  "seconds": 4.305067700042855,
+  "peak_rss_kib": 535312
+}

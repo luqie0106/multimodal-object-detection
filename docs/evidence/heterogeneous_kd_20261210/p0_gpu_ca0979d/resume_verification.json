@@ -1,0 +1,17 @@
+{
+  "checkpoint_sha256": "215b4507eb6d5807c84dc466c7b7935e6f74f1b05f4e7b7b28e95c3d460fc283",
+  "ema_updates": 4,
+  "global_update": 4,
+  "next_epoch": 1,
+  "restored": {
+    "ema": true,
+    "model": true,
+    "optimizer": true
+  },
+  "rng_exact": true,
+  "rng_restored_at_pre_forward_boundary": true,
+  "scheduler": {
+    "global_update": 4,
+    "policy": "linear-100-then-constant-v1"
+  }
+}
