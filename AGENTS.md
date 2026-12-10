@@ -1,72 +1,423 @@
-# MMD 项目科研与工程规范
+# MMD Project Guidance
 
-本文件适用于本仓库的研究、代码修改、训练、恢复、推理、评分和交付。新 Agent 开始任务时从本文件和 [MMD 项目记忆](docs/MMD_PROJECT_MEMORY.md) 恢复上下文。项目记忆记录长期教训和证据入口，动态实验状态保存在相应交接文档、台账和机器回执中。
+## 1. Authority and Project Scope
 
-## 1. 项目上下文与边界
+This repository is a multimodal object detection research and competition project, not a general-purpose industrial training framework.
 
-- 开始新任务前，核对个人远端 `origin/main` 的最新相关科研报告、实验台账、工作分支及历史失败记录。若当前无法核实最新证据，记录核查范围及缺口，暂停依赖这些证据的决策。
-- 先确认已验证事实、研究假设、工程准入和正式训练授权。旧配置必须重新核对当前数据、代码、软硬件和研究目标。不得因换会话而重做已完成的研究或无依据重试失败实验。
-- 优先用仓库证据解决不确定性。全局 Codex 记忆只作背景参考，限于与 MMD 相关的事实及明确适用的跨项目偏好。不得引入 Imprint 等无关项目规则。记忆与当前项目指令或已核实的仓库状态冲突时，以后两者为准。
-- 修改多模态行为前阅读相关数据、模型和训练源码。核对 RGB、红外、深度在加载、模型配置、训练和推理中的通道顺序。
-- 保持修改聚焦。下载竞赛数据、安装依赖或启动模型训练须由用户请求或明确授权，并受授权范围约束。适合分工的有界小任务可交给 Luna 子 Agent，事先明确负责的文件或事项。
+The authoritative AGENTS.md is maintained on `origin/main`. Agents working on any research, implementation, or production branch must follow the current main-branch guidance. Historical branch-local copies must not override it. Read the main-branch version once at the beginning of a task; do not repeatedly fetch it during execution.
 
-## 2. 预训练权重与初始化
+Do not merge main into a research branch merely to obtain this guidance.
 
-- 新增检测模型原则上使用合规的官方预训练权重。核实来源、版本、竞赛规则和许可、SHA256、训练入口实际解析的加载路径及参数覆盖率。适配后记录实际加载参数和覆盖率、缺失键、额外键、重建缓冲区及其依据。
-- 分开记录下载及完整性校验、权重结构或 CPU 载入审计、目标设备训练入口实际载入。启动有界真实 GPU 更新前，从实际训练进程验证载入回执。载入或身份核对失败时立即停止。严禁静默回退到随机初始化。
-- 类别变更时，根据映射和结构证据处理分类头及相关去噪模块，记录所有重新初始化项及理由。预训练权重加载完成后，从实际载入的模型初始化 EMA，并核对初值。
-- 随机初始化必须有明确的研究目的和用户对该初始化方式的明确授权。配置、启动回执及报告都应标明实际初始化方式。
+Follow current user instructions, approved experiment contracts, and verified repository state. Use global agent memories only as relevant contextual references. Ignore unrelated project-specific requirements.
 
-## 3. 混合精度与数值稳定性
+Read only the reports, code, and evidence relevant to the current task. Do not reconstruct the entire project history before making a local change.
 
-- 对官方源码和本地改动统一审计 FP16/BF16、autocast、FP32 损失计算、GradScaler、梯度裁剪、optimizer 的实际执行顺序和语义。数值敏感的归约、概率及损失计算按需在 FP32 中执行。
-- 在 `nan_to_num` 等清理前检查原始逐项 Loss 及总 Loss，检查梯度及参与更新的参数是否有限。保留异常日志和可复验的 batch 标识。禁止靠删除损失项、降低权重或静默替换非有限值来掩盖工程错误。定位根因后用同一 batch 复验。
-- GradScaler 跳过 optimizer 更新时，EMA 和有效更新计数不得推进。明确 scheduler 按 batch、有效更新或 epoch 何时推进，并验证跳步和恢复行为。报告实际更新与跳步次数。
-- FP16 持续不稳定时可以提出 BF16 方案。采用前在目标设备重新验证硬件、算子和训练契约。
+## 2. Research Value and Resource Efficiency
 
-## 4. 正式训练的阻断门槛
+The objective is to obtain trustworthy scientific results and competition improvements with limited resources.
 
-新架构、新训练器或实质性训练改动，都必须用目标设备、真实训练数据和拟用训练入口做最小充分准入。为拟执行的代码、配置、权重和设备逐项给出通过、失败或未验证状态及可复核证据。
+Correctness is mandatory. Engineering completeness is not the objective.
 
-1. **数据**：确认数据身份、固定划分、类别映射、几何增强及坐标。
-2. **初始化**：确认真实训练入口已载入核对过的预训练权重。研究设计明确使用随机初始化且获授权时，核验该初始化及回执。除此之外，缺少真实加载证据即阻断。
-3. **参数组**：核对所有应训练参数在 optimizer 所属组中恰好出现一次，冻结范围和分组配置符合方案。
-4. **真实 GPU 更新**：验证真实 batch 前向、反向和 optimizer 成功提交，检查预期参数发生有效更新。
-5. **数值**：验证清理前的原始逐项及总 Loss、梯度与更新参数，核查实际精度、裁剪和跳步行为。
-6. **EMA**：核验初始模型来源、有效步更新及跳步时的状态。
-7. **保存与恢复**：完成检查点写入、独立恢复及真实后续更新验证，按第 5 节处理恢复差异。
-8. **资源**：记录峰值显存、内存、实际吞吐及耗时，核对目标设备和批准预算。
-9. **交付链**：跑通推理、导出、评分、记录和归档，并检查产物及其身份。
+GPU time, CPU time, wall-clock time, agent tokens, subscription quotas, paid API costs, human attention, and remaining competition time are all research resources.
 
-CPU smoke、合成测试、单次 GPU 前向和退出码 0 只提供各自的局部证据。**任一适用项失败、未验证或缺少回执，阻断正式长训。** 自己的工程准入须接受独立代码审查，重点核查阻断项及高风险问题。准入通过后仍须取得针对具体方案与预算的明确长训授权。训练入口、初始化、精度、设备或关键配置有实质变化时，复验受影响的准入项。工程准入与科研有效性分别判断。
+- Evaluate engineering effort against the expected scientific value of the experiment.
+- Prefer bounded, falsifiable experiments over extended theoretical investigation.
+- Reuse mature implementations and existing evidence.
+- Stop when sufficient evidence exists for the next decision.
+- Do not reopen completed research without materially new evidence or user authorization.
+- Do not continue an unproductive route merely because substantial resources have already been invested.
+- Do not transfer inefficient work to a more expensive agent as a substitute for reducing its scope.
 
-## 5. 检查点与断点恢复
+An engineering budget is a spending limit, not a deadline that justifies rushing or weakening correctness.
 
-- 检查适用的模型、EMA、optimizer、scheduler、GradScaler、RNG、数据游标及更新计数。用独立载入的同一冻结 checkpoint 进行配对恢复。诊断不得修改原 checkpoint 或共享可变状态。
-- 状态遗漏或恢复错误必须修复。对已定位到 GPU 非确定性算术的差异，量化绝对误差、相对误差及实际训练或评分影响。不无限追求逐 bit 重放。若原验收门槛未通过，保留原结论，并单独记录新证据和后续决定。
+If a task materially exceeds its expected engineering cost, report the blocker and the cheapest remaining option. Do not silently expand the budget.
 
-## 6. 科研与评价
+## 3. Minimal Sufficient Engineering
 
-- 严守固定 Train1400/H600 划分及统一评价协议。严禁反复利用 Test1000 或线上榜单调参。未经授权不得修改类别映射、置信度阈值、NMS、TopK 或评分实现。
-- 以最新强池和已冻结生产配方为决策基线。对照明确训练预算、初始化、增强、学习率和 EMA 的差异。使用 H600 选择 Best 轮次时披露选择偏差。
-- GT-wise 覆盖率、Oracle 上限和候选框数量只能用于对应诊断，不得直接换算成实际 AP 收益。工程失败不构成科研阴性证据，短段训练通过只支持已测试的工程环节。记录负结果和适用条件。
+Prefer the smallest implementation that satisfies the actual scientific and execution contract.
 
-## 7. 执行、资源与 Windows SSH 作业
+Reuse native training, inference, scoring, checkpoint, and deployment infrastructure whenever practical.
 
-- 优先最小充分实验。GPU 训练前明确预计耗时、显存、停止条件与失败回退方案。未经授权不得增加 GPU 预算、实验组或启动长训练。
-- 长任务支持断线继续，启动前核对是否已有同一作业。夜间串行任务每项训练结束后立即推理、评分、记录并归档，再进入下一项。
-- 记录实验 ID、代码提交、配置哈希、权重哈希、退出码及评分和回执路径。保留失败回执，修复后用独立实验 ID 重新验证。优先在当前环境和负责 Agent 内诊断，必要时再找队友协助。
-- Windows 上经 SSH 启动的训练、推理和评分，包括前台、计划任务及分离任务，须将 stdout 与 stderr 直接重定向到两个日志文件。Ultralytics 进度条保留在日志里，不得在交互式 SSH 终端渲染或流式转发。
-- SSH 启动器只输出启动状态、日志路径和最终退出码。分离任务立即返回启动状态和日志路径，并在结束后持久化实际退出码供查询。仅调整启动、日志或调度时，保留原训练、推理和评分参数。
+Trust verified internal contracts unless concrete evidence indicates a problem.
 
-## 8. 代码与 Git
+Do not introduce unnecessary:
 
-- 最小修改，校验关键边界，发现错误即停止并暴露异常，修复根因。禁止静默吞异常、伪造成功回执或自动回退至错误配置。不为缺乏现实证据的假设无限加抽象或防御代码。
-- 保留官方基线历史，`upstream` 指向 `Hongyao-Chen/MMD_baseline`，项目修改在个人远端 `origin` 的分支上完成。禁止擅自强推、破坏性 reset、删除队友文件或覆盖历史实验。
-- 竞赛数据、权重、检查点、运行产物、缓存、密钥、本地环境和无关上游源码副本不得入 Git。新增本地产物类型时补充 `.gitignore`。
-- 阶段性研究结论及时归档，正式科研报告及时同步 `main`。
+- Abstractions, wrappers, adapters, compatibility layers, or fallback systems.
+- State machines, configuration frameworks, or duplicate implementations.
+- Identity fields, receipts, hash hierarchies, or integrity-verification frameworks.
+- Defensive assertions, synthetic fixtures, or exhaustive test matrices.
 
-## 9. 独立审查与交付
+Validate meaningful boundaries. Do not repeatedly prove properties already guaranteed by trusted components.
 
-- 独立代码审查优先处理 P0 阻断和 P1 高风险问题，围绕训练契约、证据和用户任务，避免无关的风格扩张。
-- 报告分别列出已实现、已测试、已通过、未验证和待授权事项。给出可复核的路径、行号、机器回执及具体数值。证据满足本次任务即可交付，避免继续消耗 Token 或 GPU 追求形式上的完美。
+Fix root causes rather than suppressing symptoms. Never silently substitute incorrect data, weights, configurations, or numerical values.
+
+Once sufficient evidence exists to make a focused correction, implement it. Do not repeatedly perform broad preliminary investigations.
+
+### Semantic correctness takes precedence over formal consistency
+
+This rule takes precedence over other engineering verification requirements.
+
+Every blocking assertion, admission condition, and review finding must correspond to a concrete risk to scientific validity, actual execution, resource safety, or artifact integrity.
+
+Do not treat semantically irrelevant differences as defects.
+
+In particular:
+
+- Data associated by unique identities does not require identical traversal order. Validate identity coverage and alignment, then use the required canonical order where necessary.
+- Absolute paths, directory names, serialization order, and irrelevant metadata are not scientific identities when their underlying semantics are unchanged.
+- Legitimate upstream numerical behavior is not a defect merely because it violates an independently invented assertion.
+- Missing documentation, examples, images, or other unused archive files must not block verified runtime code.
+- Native predictions must not be rejected merely because they violate an assumed representation constraint that the model does not guarantee.
+- A harmless numerical difference must not trigger a new reproducibility subsystem.
+
+When an assertion fails, first determine whether the assertion is valid.
+
+If an unnecessary check blocks a correct result, remove or simplify the check. Do not modify correct algorithms, regenerate valid artifacts, or introduce compensating state merely to satisfy it.
+
+Do not require a replacement test framework for an assertion that should not exist.
+
+A semantically irrelevant difference is not a P0, P1, or P2 defect.
+
+## 4. Authorization and Experiment Scope
+
+Follow the user's explicit authorization.
+
+Do not download datasets, install dependencies, start new training workloads, or expand compute-intensive experiments without approval.
+
+Permission to repair an execution pipeline does not authorize changing its scientific design.
+
+Permission for a bounded engineering test does not automatically authorize long training. However, once conditional continuation has been explicitly authorized, proceed when the stated conditions are met without requesting redundant approval.
+
+Preserve frozen experiment variables, evaluation criteria, resource budgets, and stopping conditions.
+
+Distinguish three workload categories:
+
+### A. Exploratory screening
+
+Short experiments intended to establish whether a mechanism has scientific value.
+
+Require only the evidence necessary to establish a valid experiment:
+
+- Correct data, initialization, precision, and intended supervision.
+- A real forward, backward, and effective parameter update.
+- Protection against corrupting model state.
+- Reasonable resource bounds.
+- A usable checkpoint, inference, and scoring path.
+
+Inherit existing evidence for unchanged components.
+
+Do not require production-grade fault tolerance, exhaustive recovery testing, or independent review of every component before a small screening experiment.
+
+### B. Formal extended training
+
+For longer or expensive training, additionally verify material risks introduced by the actual configuration, including relevant resource usage, checkpoint recovery, and training-stage transitions.
+
+The verification effort must remain proportional to the workload's cost and risk.
+
+### C. Competition production
+
+Use frozen, validated recipes and the approved scoring and submission protocol.
+
+Prioritize artifact identity, complete inference, correct output format, and preservation of existing production results.
+
+Do not modify a frozen production recipe based on Test1000 or leaderboard feedback.
+
+## 5. End-to-End Execution Before Local Completeness
+
+Admission tests exist to establish that an actual workload can execute correctly.
+
+Prefer a minimal end-to-end run through the real executable path over extensive isolated tests.
+
+Use the actual entrypoint, model initialization, training step, optimizer, precision policy, data loader, checkpoint, inference, and scoring implementation.
+
+Do not create a separate trainer merely for admission.
+
+Focus on interfaces between stages, especially:
+
+- Training to checkpoint.
+- Checkpoint to inference.
+- Inference to scoring.
+- Scoring to fixed-pool evaluation.
+- One experimental arm to the next.
+
+Use existing real artifacts to validate downstream stages before committing substantial GPU time.
+
+A small-subset export does not establish complete validation scoring. An isolated component test does not establish that the serial execution chain works.
+
+Synthetic tests are appropriate when they are the cheapest way to verify a specific material behavior. They are not a substitute for testing the real integration path.
+
+After fixing a defect, verify the affected path. Do not rerun unrelated successful admission stages.
+
+Do not introduce a new validation layer merely because an earlier validation layer failed.
+
+Distinguish implementation, partial testing, successful bounded execution, complete experiment execution, scientific efficacy, and production readiness.
+
+Never fabricate or rewrite historical failure receipts.
+
+## 6. Essential Training Correctness
+
+Preserve the following scientific and numerical requirements without building redundant verification systems.
+
+### Initialization
+
+Use eligible official pretrained weights for new architectures unless a different initialization is explicitly authorized.
+
+Verify that the actual training model loads the intended checkpoint, with appropriate parameter coverage and intentional handling of changed heads.
+
+Do not infer successful initialization from checkpoint existence alone.
+
+Never silently fall back to random initialization.
+
+Initialize EMA from the correctly initialized model. When starting fresh training from EMA weights, do not reuse incompatible optimizer state.
+
+### Precision and updates
+
+Use the precision mode approved for the experiment in the actual training entrypoint.
+
+If FP16 failed and BF16 passed, do not leave FP16 as the effective formal default.
+
+Preserve intended autocast, loss dtype, optimizer, scheduler, EMA, and gradient-clipping semantics.
+
+Detect unexpected non-finite losses and gradients before unsafe parameter updates. Do not conceal numerical faults through sanitization or silent replacement.
+
+Rejected optimizer updates must not incorrectly advance EMA or successful-update accounting.
+
+Preserve legitimate upstream masks and numerical conventions.
+
+Verify trainable parameters, frozen components, optimizer groups, and effective update budget when introducing or materially changing training behavior.
+
+Do not repeatedly audit unchanged native optimizer, scheduler, or EMA implementations.
+
+### Checkpoint and Final semantics
+
+Use the recovery mechanism appropriate to the approved workload.
+
+Save the state necessary for the promised recovery scope. Do not claim arbitrary mid-epoch recovery when only epoch-boundary recovery is supported.
+
+Preserve recoverable checkpoints for expensive workloads.
+
+For fixed-Final comparisons, preserve continuous training and do not silently reload Best checkpoints.
+
+Treat exact restoration of required state and harmless numerical nondeterminism as separate issues.
+
+Do not pursue bit-exact training trajectories or implement reference-state systems unless they are necessary for the actual experiment.
+
+If inference or scoring fails after training, reuse the completed checkpoint.
+
+## 7. Data, Evaluation, and Scientific Validity
+
+These requirements are non-negotiable:
+
+- Preserve the frozen Train1400/H600 identities and class order.
+- Never use Test1000 or leaderboard feedback for research selection, threshold tuning, loss tuning, fusion optimization, or model selection.
+- Do not inspect Test1000 outside authorized production inference.
+- Do not use H600 labels or teacher responses as training supervision under the existing split contract.
+- Preserve modality identity, channel order, image pairing, and synchronized geometric transforms.
+- Verify coordinate conventions, original image dimensions, class mapping, and prediction-to-image association when introducing or modifying relevant interfaces.
+- Use the frozen evaluation protocol, including the approved confidence threshold, NMS, candidate limits, and scoring implementation.
+
+For controlled experiments, match initialization, training budget, data order, seed policy, augmentation, optimizer, precision, EMA lifecycle, and evaluation rules except for the intended research variable.
+
+Do not give an experimental arm additional training and attribute its gain solely to the proposed mechanism.
+
+Do not assume short-run schedules can be extended into longer experiments without considering scheduler semantics.
+
+Evaluate new models against the relevant frozen strong pool. Distinguish adding a model from replacing a fixed-weight slot.
+
+Do not refit fusion heads, change thresholds, or sweep weights merely to rescue a negative experiment.
+
+Report single-model quality and fixed-pool marginal contribution separately.
+
+GT-wise coverage, Oracle results, activation statistics, and gradient diagnostics are mechanism evidence, not direct AP gains.
+
+Disclose meaningful selection bias and uncertainty.
+
+An engineering failure is not a scientific negative result.
+
+Do not claim online improvement from validation-only evidence.
+
+## 8. Specialized Research Contracts
+
+Apply specialized requirements only when relevant to the current task. Do not impose them on unrelated work.
+
+### Knowledge distillation
+
+Preserve verified teacher identities, legal training-data provenance, class semantics, shared-view requirements, and query-to-response alignment.
+
+Do not treat sparse Top-K responses as complete class distributions.
+
+Do not manufacture independent teacher-family consensus using duplicate assets or caller-provided labels.
+
+Preserve the approved matching, loss direction, normalization, detachment, coverage gates, and native supervision.
+
+Exclude invalid candidates using the appropriate semantic mask without changing unrelated query identities or GT denominators.
+
+Do not change a scientific gate after observing results merely to rescue the experiment.
+
+Reuse verified teacher caches. Do not regenerate them because an unrelated reader, audit, or scoring component fails.
+
+### Architecture and activation research
+
+Inspect the actual runtime operator and module being modified.
+
+Distinguish local derivatives, task gradients, perturbation magnitude, and demonstrated AP improvement.
+
+Prefer a specific mechanism and bounded comparison over broad architecture or activation searches.
+
+Do not interpret diagnostic evidence alone as established scientific efficacy.
+
+Detailed historical implementation lessons belong in project memory or experiment-specific reports, not in an expanding global admission checklist.
+
+## 9. Deployment, Execution, and Artifact Reuse
+
+The Mac is primarily the orchestration and development host. Use the designated training host for substantial numerical computation unless otherwise authorized.
+
+Before launching, confirm the actual executable, relevant source version, environment, effective configuration, initialization, and available resources.
+
+Record meaningful source changes. A Git push alone is not proof of remote deployment.
+
+Use a concise deployment identity sufficient to distinguish the actual execution from stale or incorrect code.
+
+Do not build a new per-file integrity framework when the existing trusted deployment mechanism already establishes the required identity.
+
+Use existing verified environments. Do not install unnecessary dependencies.
+
+Respect the shared GPU lock and approved compute allocation.
+
+Use systemd or another approved persistent mechanism for long-running remote jobs.
+
+Keep output directories unique and preserve valid existing artifacts.
+
+For approved serial experiments, complete each arm in this order before proceeding:
+
+1. Training.
+2. Required inference or export.
+3. Unified scoring.
+4. Fixed-pool evaluation, when required.
+5. Result recording.
+
+If a required stage fails, preserve its evidence and stop scientifically invalid continuation.
+
+Resume from the earliest incomplete stage. Do not repeat valid training, cache generation, inference, or scoring.
+
+When a failure is confined to evaluation infrastructure, preserve the training contract and reuse the existing checkpoint or candidates.
+
+For Windows SSH jobs, redirect stdout and stderr into separate log files. Do not stream interactive progress bars over SSH.
+
+Keep monitoring concise: current stage, progress, resource usage, relevant metrics, and exit status.
+
+After a persistent service has successfully taken ownership, stop agent polling unless the user explicitly requests continued monitoring.
+
+Estimate runtime using measured throughput when available, clearly distinguishing estimates from completed work.
+
+## 10. Git and Reproducibility
+
+Preserve the official baseline history. Keep `upstream` pointed at `Hongyao-Chen/MMD_baseline` and perform project changes on the personal `origin` repository.
+
+Inspect the working tree before modifications.
+
+Never discard, reset, overwrite, or clean another contributor's changes. Do not force-push or rewrite shared history without authorization.
+
+Use isolated worktrees when necessary.
+
+Keep research implementation on its appropriate branch. Publish approved reports and compact evidence to main without merging unrelated implementation changes.
+
+Do not commit datasets, checkpoints, model weights, large prediction caches, raw logs, credentials, or local environments.
+
+Record only the information necessary to reproduce and interpret the experiment:
+
+- Experiment ID, scientific purpose, and effective configuration.
+- Actual source and initialization identity.
+- Relevant dataset and evaluation identity.
+- Completed training budget, exit status, and artifact locations.
+- Primary metrics, relevant resource measurements, and material limitations.
+
+Reuse existing receipts instead of generating multiple equivalent records.
+
+Do not invent missing results or hide failures.
+
+## 11. Independent Review and Anti-Overengineering
+
+Independent reviewers are responsible for both scientific correctness and engineering cost.
+
+Reviewers must actively identify unnecessary checks, abstractions, validation layers, and execution blockers, not merely search for missing checks.
+
+A finding must identify:
+
+- Concrete evidence and the triggering condition.
+- Actual impact on scientific validity, execution, or safety.
+- The smallest sufficient remediation.
+- Whether the expected benefit justifies the cost.
+
+Classify findings by real impact:
+
+- P0: A demonstrated material correctness, safety, data-leakage, or execution blocker. An invalid assertion blocking a correct workload is itself a P0 requiring removal or simplification.
+- P1: A credible material risk requiring proportional mitigation before the relevant stage.
+- P2: A genuine but non-blocking limitation or optional improvement.
+
+A harmless semantic-equivalent difference is not a finding.
+
+Do not manufacture findings, require new tests without a material reason, or turn optional improvements into admission gates.
+
+Recommend removal, simplification, reuse, or deferral when appropriate.
+
+Independent review is not mandatory after every routine fix. Use focused review for material scientific changes, high-risk implementations, or expensive training when justified.
+
+Review only the relevant changes after a targeted fix.
+
+Do not require multiple agents to repeat the same investigation.
+
+A reviewer may recommend proceeding with explicitly acknowledged non-blocking limitations.
+
+When evidence is sufficient, recommend closure.
+
+## 12. Stopping, Handoff, and Delivery
+
+Fix the current material blocker rather than expanding the task.
+
+When the same stage repeatedly fails or engineering effort becomes disproportionate:
+
+- Reconsider whether the failing check is necessary.
+- Prefer simplifying the execution path.
+- Preserve valid artifacts.
+- Report the actual remaining blocker and the cheapest continuation option.
+
+Do not automatically begin another broad investigation.
+
+Respect user-defined budgets and stopping conditions.
+
+When the user is about to disconnect or the agent budget is nearly exhausted, stop at the nearest safe boundary. Do not rush unverified deployment.
+
+A minimal handoff identifies:
+
+- Current branch, commit, and actual deployment.
+- Completed stages and valid reusable artifacts.
+- Actual remaining blocker.
+- Next executable action.
+- Running service, logs, and monitoring command, when applicable.
+
+Do not require the receiving agent to repeat successful work.
+
+Do not wait for a remote workload to finish merely to produce a larger report.
+
+Deliver the requested result and stop.
+
+---
+
+## Core Principles
+
+Scientific value before engineering completeness.
+
+Semantic correctness before formal consistency.
+
+Actual end-to-end execution before exhaustive local validation.
+
+Trusted reuse before redundant implementation.
+
+Necessary checks before defensive expansion.
+
+Real evidence before additional research.
+
+Resource efficiency before theoretical perfection.
+
+Evidence sufficient: deliver and stop.
