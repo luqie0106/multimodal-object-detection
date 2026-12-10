@@ -72,6 +72,50 @@ def bn_drift(torch, initial: dict, current: dict) -> dict:
             "max_ulp": max((e["max_ulp"] or 0 for e in keys.values()), default=0), "keys": keys}
 
 
+BN_KEY_PARTS = ("running_mean", "running_var", "num_batches_tracked")
+
+
+def bn_state(module) -> dict:
+    """Live BN buffer tensors (same key filter as native_admission.snapshot_bn, no copy, no device move)."""
+    return {n: v for n, v in module.state_dict().items() if any(x in n for x in BN_KEY_PARTS)}
+
+
+def bn_exact(torch, left: dict, right: dict) -> bool:
+    return set(left) == set(right) and all(torch.equal(left[k].cpu(), right[k].cpu()) for k in left)
+
+
+def ema_bn_reference_update(torch, reference: dict, student: dict, decay: float) -> None:
+    """Replay of upstream ``ModelEMA.update`` restricted to the BN buffers.
+
+    Mirrors engine/optim/ema.py: ``v *= d; v += (1 - d) * msd[k].detach()`` for floating
+    point entries only, in place, on the EMA tensors' own dtype/device. ``decay`` must be
+    ``ema.decay_fn(ema.updates)`` evaluated after the native update incremented the counter.
+    """
+    with torch.no_grad():
+        for key, value in reference.items():
+            if value.dtype.is_floating_point:
+                value *= decay
+                value += (1 - decay) * student[key].detach()
+
+
+def verify_ema_bn_resume(torch, saved_initial: dict, saved_reference: dict, saved_reference_updates,
+                         ema_updates: int, student_bn: dict, ema_bn: dict) -> None:
+    """Exact restored-state checks; the reference is never re-derived from the initial BN."""
+    if not isinstance(saved_initial, dict) or not isinstance(saved_reference, dict):
+        raise ValueError("Resume lacks the frozen initial BN state or the EMA BN reference")
+    if not (set(saved_initial) == set(saved_reference) == set(student_bn) == set(ema_bn)):
+        raise ValueError("Resume BN key sets differ between saved initial/reference and restored student/EMA")
+    if saved_reference_updates != ema_updates:
+        raise ValueError("EMA BN reference update count differs from the restored EMA update count")
+    if not bn_exact(torch, saved_initial, student_bn):
+        raise ValueError("Restored student BN differs from the frozen initial BN")
+    if not bn_exact(torch, saved_reference, ema_bn):
+        raise ValueError("Restored EMA BN differs from the saved EMA BN reference")
+    for key, value in saved_reference.items():
+        if not value.dtype.is_floating_point and not torch.equal(value.cpu(), saved_initial[key].cpu()):
+            raise ValueError("Saved EMA BN reference changed a non-floating BN entry")
+
+
 def write_json(path: Path, obj: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")
@@ -483,6 +527,9 @@ def run(args) -> dict:
         initial_digest = N.state_sha(model.state_dict())
         start_epoch, global_update = 0, 0
         initial_bn = N.snapshot_bn(model, torch)
+        ema_bn_reference = {k: v.detach().clone() for k, v in bn_state(ema.module).items()}
+        if ema.updates != 0 or not bn_exact(torch, initial_bn, ema_bn_reference):
+            raise RuntimeError("Initial EMA BN is not an exact copy of the initial student BN")
         gate_state = {"status": "not_applicable" if args.arm == "ordinary" or args.mode != "train" else "pending"}
         if is_resume:
             state = torch.load(run_dir / "last.pth", map_location="cpu", weights_only=False)
@@ -501,14 +548,12 @@ def run(args) -> dict:
             if state.get("scheduler", {}).get("global_update") != global_update:
                 raise ValueError("Saved scheduler cursor differs from the successful update counter")
             saved_initial_bn = state.get("initial_bn")
-            if not isinstance(saved_initial_bn, dict):
-                raise ValueError("Resume lacks the frozen initial BatchNorm state")
-            current_bn, ema_bn = N.snapshot_bn(model, torch), N.snapshot_bn(ema.module, torch)
-            if (set(saved_initial_bn) != set(current_bn) or set(saved_initial_bn) != set(ema_bn)
-                    or any(not torch.equal(saved_initial_bn[k], current_bn[k])
-                           or not torch.equal(saved_initial_bn[k], ema_bn[k]) for k in saved_initial_bn)):
-                raise ValueError("Restored student/EMA BatchNorm state differs from the frozen start")
+            saved_reference = state.get("ema_bn_reference")
+            verify_ema_bn_resume(torch, saved_initial_bn, saved_reference, state.get("ema_bn_reference_updates"),
+                                 int(ema.updates), N.snapshot_bn(model, torch), N.snapshot_bn(ema.module, torch))
             initial_bn = saved_initial_bn
+            live_ema_bn = bn_state(ema.module)
+            ema_bn_reference = {k: v.detach().clone().to(live_ema_bn[k].device) for k, v in saved_reference.items()}
             gate_state = state.get("gate_state", gate_state)
             if gate_state.get("status") == "failed":
                 raise ValueError("Refusing to resume a KD run whose first-epoch coverage gate failed")
@@ -568,6 +613,7 @@ def run(args) -> dict:
                         gpu_seconds += elapsed
                     if not step_report["optimizer_step_executed"] or int(ema.updates) != before_ema + 1:
                         raise RuntimeError("Optimizer and EMA did not each advance once on an accepted update")
+                    ema_bn_reference_update(torch, ema_bn_reference, bn_state(model), ema.decay_fn(int(ema.updates)))
                     details = step_report.get("kd_detail", []) or []
                     for item in details:
                         for key in detail_counts:
@@ -590,15 +636,16 @@ def run(args) -> dict:
                 epoch += 1
                 bn = N.snapshot_bn(model, torch)
                 ema_bn = N.snapshot_bn(ema.module, torch)
-                bn_unchanged = (set(initial_bn) == set(bn) == set(ema_bn)
-                                and all(torch.equal(value, bn.get(key)) and torch.equal(value, ema_bn.get(key))
-                                        for key, value in initial_bn.items()))
+                student_bn_unchanged = bn_exact(torch, initial_bn, bn)
+                ema_bn_matches_reference = bn_exact(torch, ema_bn_reference, ema_bn)
+                bn_unchanged = student_bn_unchanged and ema_bn_matches_reference
                 if not bn_unchanged:
                     drift = {"student_vs_initial": bn_drift(torch, initial_bn, bn),
-                             "ema_vs_initial": bn_drift(torch, initial_bn, ema_bn),
+                             "ema_vs_reference": bn_drift(torch, {k: v.cpu() for k, v in ema_bn_reference.items()}, ema_bn),
                              "ema_updates": int(ema.updates)}
                     write_json(run_dir / "bn_drift.json", drift)
-                    raise RuntimeError("student/EMA BatchNorm buffers diverged: " + json.dumps(
+                    raise RuntimeError("BatchNorm contract violated (student must equal initial; EMA must equal "
+                                       "its native-formula reference): " + json.dumps(
                         {k: (v if k == "ema_updates" else {"failing_keys": v["failing_keys"],
                                                             "max_abs": v["max_abs"], "max_ulp": v["max_ulp"]})
                          for k, v in drift.items()}))
@@ -608,6 +655,8 @@ def run(args) -> dict:
                            "seconds": elapsed_epoch, "gpu_seconds_total": gpu_seconds,
                            "kd_coverage": detail_counts, "sampled_box_gradient_pairs": box_gradients,
                            "bn_buffers_equal": bn_unchanged,
+                           "student_bn_equals_initial": student_bn_unchanged,
+                           "ema_bn_equals_native_formula_reference": ema_bn_matches_reference,
                            "parameter_digest": N.state_sha(model.state_dict()),
                            "ema_digest": N.state_sha(ema.module.state_dict()),
                            "recovery_boundary": "epoch", "used_test1000": False,
@@ -640,7 +689,9 @@ def run(args) -> dict:
                         "optimizer": optimizer.state_dict(), "scheduler": {"policy": "linear-100-then-constant-v1",
                                                                             "global_update": global_update},
                         "rng": rng_capture(torch, np), "epoch_summary": summary, "gate_state": gate_state,
-                        "initial_bn": initial_bn}
+                        "initial_bn": initial_bn,
+                        "ema_bn_reference": {k: v.detach().cpu().clone() for k, v in ema_bn_reference.items()},
+                        "ema_bn_reference_updates": int(ema.updates)}
                 last_sha = atomic_torch_save(torch, ckpt, run_dir / "last.pth")
                 del ckpt
                 summary["last_sha256"] = last_sha

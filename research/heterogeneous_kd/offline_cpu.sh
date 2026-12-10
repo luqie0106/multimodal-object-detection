@@ -29,6 +29,7 @@ if [[ -f research/heterogeneous_kd/test_cache.py ]]; then
 else
   printf 'NOT RUN: cache contract test not present\n' > "$OUT/cache-contract.NOT_RUN.txt"
 fi
+stage ema-bn "$PY" -B -m research.heterogeneous_kd.test_ema_bn || exit $?
 stage native-fresh "$PY" -B -m research.heterogeneous_kd.train --root "$ROOT" --run "$OUT/native" --mode admission --arm ordinary --device cpu --epochs 2 --max-batches-per-epoch 1 --stop-after-epoch 1 --max-wall-seconds 180 --skip-export
 rc=$?
 if [[ "$rc" != 75 ]]; then [[ "$rc" != 0 ]] && exit "$rc"; exit 4; fi
