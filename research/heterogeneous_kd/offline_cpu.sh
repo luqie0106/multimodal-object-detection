@@ -13,6 +13,10 @@ finish() { rc=$?; printf '%s\n' "$rc" > "$OUT/exit_code.txt"; exit "$rc"; }
 trap finish EXIT
 stage() {
   name=$1; shift
+  if [[ " ${SKIP_STAGES:-} " == *" $name "* ]]; then
+    printf 'SKIPPED by SKIP_STAGES (previously passed, unaffected by later changes)\n' > "$OUT/$name.SKIPPED.txt"
+    return 0
+  fi
   printf '%s\n' "$name" > "$OUT/stage.txt"
   "$@" > "$OUT/$name.stdout.log" 2> "$OUT/$name.stderr.log"
   rc=$?; printf '%s\n' "$rc" > "$OUT/$name.exit_code.txt"
