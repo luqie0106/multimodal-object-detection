@@ -1,0 +1,37 @@
+{
+  "schema": "mmd-kd-teacher-decision-20261210-v1",
+  "status": "frozen_research_design_not_gpu_authorization",
+  "primary": [
+    "C4_Final100_EMA",
+    "ECDet_X_Final50_EMA"
+  ],
+  "alternate": [
+    "LT_Final72",
+    "C4_Final100_EMA"
+  ],
+  "student": "DEIMv2-X_RGB_Final60_EMA",
+  "student_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+  "evidence": "teacher_comparison.json",
+  "rule": "Prefer current pair with more high-IoU union opportunities and teacher-better consensus proxy; retain GT advantage and common-error safeguards. Single-model mAP and online scores are not selection inputs.",
+  "triple": "Not selected: 2-family sparse consensus proxy covers 84.63% GT; no demonstrated native full-response coverage deficit requiring third teacher. LT adds 115/75 raw opportunities at .90/.95 but a union opportunity alone is not useful consensus or justification of 16-minute extra forward.",
+  "limitations": [
+    "H600 historic selection and shared scenes",
+    "top300 query-class budgets; C4/ECDet sparse responses lack query identity, so row-matching consensus is only geometric proxy",
+    "C4+ECDet common residual direction 90.04%, stronger dependence than LT+C4 86.22%",
+    "Train1400 coverage and ECDet full-response semantics require actual cache audit; H600 data never supervision"
+  ],
+  "cpu_run": {
+    "host": "luqie-TX-linux",
+    "output": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261210/teacher_comparison.json",
+    "exit_code": 0,
+    "seconds": 14.705659141996875,
+    "peak_rss_kib": 1358892,
+    "memory_max_gib": 2,
+    "swap_max": 0
+  },
+  "failed_launcher": {
+    "unit": "mmd-kd-teacher-select-20261210",
+    "exit_code": 1,
+    "cause": "systemd default cwd caused relative stdout path failure before Python; corrected working directory in unit b, historical journal retained"
+  }
+}

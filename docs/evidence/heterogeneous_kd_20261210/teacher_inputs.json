@@ -1,0 +1,26 @@
+{
+  "student": {
+    "path": "runs/ops/rpsb-train-20261208/post-rgb/current/export/real/candidates.json.gz",
+    "sha256": "91b971a813d6e51d71de7fbec238f1d19c681c846414b809b970ef697f6e8d06",
+    "model": "DEIMv2-X RGB-only Final60",
+    "split": "H600"
+  },
+  "LT": {
+    "path": "/mnt/mmdtraining/r45-large-1616-01/endpoint-final/candidates.json.gz",
+    "sha256": "c97cd7e69eadae23276f79ab63069b0791ab165762d7bc0f74fdeef814cbe4dc",
+    "model": "LT-DETR ConvNeXt Large fixed Final72",
+    "split": "H600"
+  },
+  "C4": {
+    "path": "runs/incoming/r43-c4/endpoint/candidates.json.gz",
+    "sha256": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08",
+    "model": "DEIM-D-FINE-X HGNetv2-B5 fixed Final100 EMA",
+    "split": "H600"
+  },
+  "ECDet": {
+    "path": "runs/research/ecdet_x_migration_20261209/formal-final-20261209a/final_export/final_ema_h600_raw_top300.json",
+    "sha256": "ce201580dae3ba6c176811f4306c4f6ba2fb4e6d74d5b40ba21dcc9121e19dc0",
+    "model": "ECDet-X Final50 EMA",
+    "split": "H600"
+  }
+}
