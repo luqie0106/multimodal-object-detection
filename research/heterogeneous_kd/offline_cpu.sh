@@ -30,10 +30,14 @@ else
   printf 'NOT RUN: cache contract test not present\n' > "$OUT/cache-contract.NOT_RUN.txt"
 fi
 stage ema-bn "$PY" -B -m research.heterogeneous_kd.test_ema_bn || exit $?
-stage native-fresh "$PY" -B -m research.heterogeneous_kd.train --root "$ROOT" --run "$OUT/native" --mode admission --arm ordinary --device cpu --epochs 2 --max-batches-per-epoch 1 --stop-after-epoch 1 --max-wall-seconds 180 --skip-export
-rc=$?
-if [[ "$rc" != 75 ]]; then [[ "$rc" != 0 ]] && exit "$rc"; exit 4; fi
-stage native-resume "$PY" -B -m research.heterogeneous_kd.train --root "$ROOT" --run "$OUT/native" --mode admission --arm ordinary --device cpu --epochs 2 --max-batches-per-epoch 1 --max-wall-seconds 180 --skip-export --resume || exit $?
+if [[ " ${SKIP_STAGES:-} " == *" native-fresh "* ]]; then
+  printf 'SKIPPED native-fresh/native-resume (passed in an earlier output dir; source unaffected)\n' > "$OUT/native.SKIPPED.txt"
+else
+  stage native-fresh "$PY" -B -m research.heterogeneous_kd.train --root "$ROOT" --run "$OUT/native" --mode admission --arm ordinary --device cpu --epochs 2 --max-batches-per-epoch 1 --stop-after-epoch 1 --max-wall-seconds 180 --skip-export
+  rc=$?
+  if [[ "$rc" != 75 ]]; then [[ "$rc" != 0 ]] && exit "$rc"; exit 4; fi
+  stage native-resume "$PY" -B -m research.heterogeneous_kd.train --root "$ROOT" --run "$OUT/native" --mode admission --arm ordinary --device cpu --epochs 2 --max-batches-per-epoch 1 --max-wall-seconds 180 --skip-export --resume || exit $?
+fi
 # Generator probes remain CPU, one image each; incomplete caches cannot train.
 for teacher in C4 ECDet; do
  stage "generator-$teacher" /usr/bin/timeout 150 "$PY" -B -m research.heterogeneous_kd.build_cache --root "$ROOT" --teacher "$teacher" --device cpu --max-images 1 --shard-size 1 --max-wall-seconds 120 --out "$OUT/generator-$teacher" || exit $?

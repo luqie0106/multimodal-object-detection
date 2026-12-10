@@ -159,9 +159,30 @@ def _verify_config_overlay(root: Path, config: Path, overlay_receipt: Path) -> l
     return rows
 
 
+# Non-runtime files present in the pinned C4 DEIM archive but not in the R43 extracted tree
+# (measured 2026-12-10: the other 98 files are byte-identical to the archive).
+C4_ARCHIVE_FILES_NOT_EXTRACTED = frozenset({
+    ".DS_Store", ".gitignore", "README.md", "figures/teaser_a.png", "figures/teaser_b.png",
+    "requirements.txt", "tools/benchmark/dataset.py", "tools/benchmark/get_info.py",
+    "tools/benchmark/requirements.txt", "tools/benchmark/trt_benchmark.py", "tools/benchmark/utils.py",
+    "tools/dataset/remap_obj365.py", "tools/dataset/resize_obj365.py",
+    "tools/deployment/export_onnx.py", "tools/deployment/export_yolo_w_nms.py",
+    "tools/inference/onnx_inf.py", "tools/inference/openvino_inf.py",
+    "tools/inference/requirements.txt", "tools/inference/torch_inf.py",
+    "tools/inference/torch_inf_vis.py", "tools/inference/trt_inf.py",
+    "tools/reference/convert_weight.py", "tools/reference/safe_training.sh",
+    "tools/visualization/fiftyone_vis.py", "train.py"})
+
+
 def _verify_extracted_source(archive: Path, source: Path,
-                             allowed_modified: dict[str, str] | None = None) -> None:
-    """Bind the active source tree byte-for-byte to the pinned archive."""
+                             allowed_modified: dict[str, str] | None = None,
+                             allowed_missing: frozenset[str] = frozenset()) -> None:
+    """Bind the active source tree byte-for-byte to the pinned archive.
+
+    Every active file must exist in the archive with identical bytes (except the exactly
+    listed ``allowed_modified`` patches). Archive files absent from the active tree must be
+    listed exactly in ``allowed_missing``; any other missing or extra file fails closed.
+    """
     allowed_modified = allowed_modified or {}
     source = source.resolve(strict=True)
     with zipfile.ZipFile(archive) as bundle:
@@ -170,14 +191,19 @@ def _verify_extracted_source(archive: Path, source: Path,
             rel_names = {name.split("/ecdetseg/", 1)[1]: name for name in members
                          if "/ecdetseg/" in name}
         elif source.name == "DEIM":
-            rel_names = {name.split("/DEIM/", 1)[1]: name for name in members
-                         if "/DEIM/" in name}
+            roots = {name.split("/", 1)[0] for name in members}
+            if len(roots) != 1 or any("/" not in name for name in members):
+                raise ValueError(f"Pinned DEIM archive does not have a single root directory: {sorted(roots)[:4]}")
+            prefix = next(iter(roots)) + "/"
+            rel_names = {name[len(prefix):]: name for name in members}
         else:
             raise ValueError(f"Unknown pinned model source root: {source}")
+        if not allowed_missing <= set(rel_names):
+            raise ValueError(f"Allowed-missing list names files absent from the archive: {sorted(allowed_missing - set(rel_names))[:4]}")
         actual = {str(path.relative_to(source)): path for path in source.rglob("*")
                   if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc"}
-        if set(actual) != set(rel_names):
-            missing, extra = set(rel_names) - set(actual), set(actual) - set(rel_names)
+        missing, extra = set(rel_names) - set(actual) - allowed_missing, set(actual) - set(rel_names)
+        if missing or extra:
             raise ValueError(f"Active model source file set differs from pinned archive; missing={sorted(missing)[:4]} extra={sorted(extra)[:4]}")
         for rel, path in actual.items():
             if rel in allowed_modified:
@@ -348,7 +374,7 @@ def _load_c4(root: Path, out: Path, device: str, torch):
             or record.get("loaded_ema_sha256") != asset["loaded_ema_sha256"]
             or record.get("ema_updates") != asset["ema_updates"]):
         raise ValueError("C4 Final100 checkpoint/config/source/runtime/EMA identity mismatch")
-    _verify_extracted_source(archive, source)
+    _verify_extracted_source(archive, source, allowed_missing=C4_ARCHIVE_FILES_NOT_EXTRACTED)
     sys.path.insert(0, str(root))
     if device == "cuda":
         from research.r43_production.native_runtime import load_model
