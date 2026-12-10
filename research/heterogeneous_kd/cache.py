@@ -151,11 +151,11 @@ def _expected_arrays(rows: dict[str, np.ndarray], names: list[str], records: lis
         raise ValueError(f"Expected int16 [N,300] query ordinals, got {query_ids.shape}/{query_ids.dtype}")
     if not np.isfinite(logits).all() or not np.isfinite(boxes).all():
         raise ValueError("Non-finite teacher logits or boxes")
-    # Native DEIM/ECDet boxes are not clamped (measured: C4 cy=-0.094 on a real image), so the raw
-    # response is stored unmodified. Only structural invariants are enforced here; the reader clips to
-    # the image and rejects boxes that become degenerate (_cxcywh_to_clipped_xyxy).
-    if np.any(boxes[..., 2:] <= 0):
-        raise ValueError("Native cxcywh box has non-positive width or height")
+    # The cache stores the native raw response unmodified. Native DEIM/ECDet boxes are not clamped
+    # or ordered (measured on tx: C4 cy=-0.094; one C4 query with h=-0.151, score 0.012, in the first
+    # 16 images), so no range/sign policy is applied at write time. The reader clips to the image and
+    # still rejects degenerate boxes (_cxcywh_to_clipped_xyxy); how to treat such rows is a matching
+    # contract decision made after the full-cache audit, not a storage decision.
     expected_ids = np.broadcast_to(np.arange(QUERY_COUNT, dtype=np.int16), query_ids.shape)
     if not np.array_equal(query_ids, expected_ids):
         raise ValueError("Query IDs are not the raw native query ordinals 0..299")

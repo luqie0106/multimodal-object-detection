@@ -115,16 +115,17 @@ class CacheTests(unittest.TestCase):
                                        provenance=_provenance("C4"))
             rows = _rows(2, 0.0)
             rows["boxes_cxcywh"][0, 0] = np.array([.5, -.094, .3, .2], np.float32)  # measured C4 overshoot
-            bad = _rows(2, 0.0)
-            bad["boxes_cxcywh"][1, 5, 2] = 0.0
-            with self.assertRaisesRegex(ValueError, "non-positive"):
-                writer.append_shard(0, bad, _processed(dataset, 0, 2))
+            rows["boxes_cxcywh"][1, 5] = np.array([.4, .4, .175, -.151], np.float32)  # measured inverted row
             writer.append_shard(0, rows, _processed(dataset, 0, 2))
             writer.append_shard(2, _rows(2, 0.0), _processed(dataset, 2, 4))
             writer.finalize({"status": "synthetic_cpu_contract", "device": "cpu"})
-            got = cache.TeacherCache(Path(tmp) / "C4").get("image-0.png")["boxes"]
+            reader = cache.TeacherCache(Path(tmp) / "C4")
+            got = reader.get("image-0.png")["boxes"]
             self.assertAlmostEqual(float(got[0, 1]), 0.0)  # clipped at read: y1 = -.094-.1 -> 0
             self.assertTrue(np.all((got >= 0) & (got <= 1)))
+            # Stored raw; the reader still fails closed on the degenerate row (policy undecided).
+            with self.assertRaisesRegex(ValueError, "degenerate"):
+                reader.get("image-1.png")
 
     def test_orphan_shard_recovery_requires_asset_binding(self):
         with patch_count(4), tempfile.TemporaryDirectory() as tmp:
