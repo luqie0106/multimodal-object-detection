@@ -41,9 +41,8 @@ def _provenance(teacher_id: str) -> dict:
         "model_loader": {"C4": "research.r43_production.native_runtime.load_model",
                          "ECDet": "pinned EdgeCrafter YAMLConfig model + final.pth ema.module strict load",
                          "LT": "lightly_train.task_model_helpers.load_model"}[teacher_id],
-        "model_loader_sha256": {"C4": asset["runtime_sha256"],
-                                "ECDet": asset["source_archive_sha256"],
-                                "LT": asset["loader_module_sha256"]}[teacher_id],
+        "model_loader_sha256": asset[{"C4": "runtime_sha256", "ECDet": "source_archive_sha256",
+                                      "LT": "loader_module_sha256"}[teacher_id]],
         "resolved_config_files": [{"path": "fixture.yml", "sha256": _sha("fixture")}],
     }
     for key in ("source_archive_sha256", "config_sha256", "runtime_sha256",
