@@ -859,6 +859,8 @@ def run(args) -> dict:
                 score = export_and_score(root, run_dir, run_dir / "h600-export-score", device="cuda", limit=0)
                 result["full_h600_export_and_score"] = True
                 complete.update(result)
+                # Keep the native RGB exporter/control-gate modality contract.
+                complete["arm"] = "rgb"
                 complete["h600_score_sha256"] = score.get("score_sha256")
                 write_json(run_dir / "complete.json", complete)
         write_json(run_dir / "result.json", result)
