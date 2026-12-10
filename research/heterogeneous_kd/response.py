@@ -209,6 +209,7 @@ class NativeCriterionWithKD(torch.nn.Module):
         for i, (target, teachers, index) in enumerate(zip(targets, teacher_targets, matching)):
             extra, detail = kd_loss(cxcywh_to_xyxy(outputs["pred_boxes"][i]), outputs["pred_logits"][i],
                                     cxcywh_to_xyxy(target["boxes"]), index, teachers, normalizer=normalizer)
+            detail["matched"] = len(index[0])
             self.last_detail.append(detail)
             for key, value in extra.items():
                 summed[key] = summed.get(key, 0)+value

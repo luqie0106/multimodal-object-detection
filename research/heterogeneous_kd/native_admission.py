@@ -142,6 +142,20 @@ def tree_fp32(x, torch):
     return x
 
 
+def require_finite_tree(x, torch, path="output"):
+    """Reject nonfinite values in actual forward outputs, including nested aux/DN data."""
+    if torch.is_tensor(x):
+        if x.is_floating_point() and not torch.isfinite(x).all():
+            raise FloatingPointError(f"nonfinite floating output at {path}")
+        return
+    if isinstance(x, dict):
+        for key, value in x.items():
+            require_finite_tree(value, torch, f"{path}.{key}")
+    elif isinstance(x, (list, tuple)):
+        for index, value in enumerate(x):
+            require_finite_tree(value, torch, f"{path}[{index}]")
+
+
 def state_sha(state: dict) -> str:
     import torch
     h = hashlib.sha256()
@@ -261,21 +275,40 @@ def make_optimizer(model, torch):
                 "lr":1e-5,"weight_decay":1.25e-4,"no_decay_norm_bias":True}
 
 
-def train_update(model, criterion, optimizer, ema, batch, teacher_targets, *, with_kd, step, torch):
+def train_update(model, criterion, optimizer, ema, batch, teacher_targets, *, with_kd, step, torch,
+                 device=None, precision="bf16", gradient_diagnostics=True):
+    """The shared native optimizer step used by bounded admission and formal fitting.
+
+    ``precision='fp32'`` exists only for CPU execution-path checks. Formal GPU
+    runs must use the default BF16 autocast and have already passed the BF16
+    runtime check in the caller.
+    """
     import numpy as np
+    from contextlib import nullcontext
     from _mmd_native_kd_response import NativeCriterionWithKD
+    device = torch.device("cuda") if device is None else torch.device(device)
+    if precision not in ("bf16", "fp32"):
+        raise ValueError(f"Unsupported training precision: {precision}")
+    if precision == "bf16" and device.type != "cuda":
+        raise ValueError("BF16 formal path requires CUDA")
     model.train()
     for module in model.modules():
         if isinstance(module, torch.nn.modules.batchnorm._BatchNorm): module.eval()
     model.detector.backbone.dinov3.eval()
-    rgb=torch.cat([x[0] for x in batch],0).cuda(non_blocking=False)
+    rgb=torch.cat([x[0] for x in batch],0).to(device, non_blocking=False)
     targets=[x[1] for x in batch]
-    targets=[{k:(v.cuda() if torch.is_tensor(v) else v) for k,v in t.items()} for t in targets]
+    targets=[{k:(v.to(device) if torch.is_tensor(v) else v) for k,v in t.items()} for t in targets]
     optimizer.zero_grad(set_to_none=True)
     start=time.monotonic()
-    with torch.autocast(device_type="cuda",dtype=torch.bfloat16):
+    autocast = (torch.autocast(device_type="cuda",dtype=torch.bfloat16)
+                if precision == "bf16" else nullcontext())
+    with autocast:
         outputs=model(rgb,None,targets)
+    require_finite_tree(outputs, torch)
     outputs=tree_fp32(outputs,torch)
+    for key in ("pred_logits", "pred_boxes"):
+        if key not in outputs:
+            raise RuntimeError(f"missing native prediction field: {key}")
     finite_guard_calls, original_nan_to_num = no_sanitize_nonfinite(criterion,torch)
     try:
         if with_kd:
@@ -315,28 +348,31 @@ def train_update(model, criterion, optimizer, ema, batch, teacher_targets, *, wi
             used+=int(ngrad is not None or kgrad is not None)
         nn=math.sqrt(ns);kn=math.sqrt(ks)
         return {"native_norm":nn,"kd_norm":kn,"dot":dot,"cosine":dot/max(nn*kn,1e-30),"parameter_tensors_used":used}
-    score_grad=gradient_pair(score_params) if score_params else None
-    box_grad=gradient_pair(box_params) if box_params else None
+    score_grad=gradient_pair(score_params) if gradient_diagnostics and score_params else None
+    box_grad=gradient_pair(box_params) if gradient_diagnostics and box_params else None
     selected_group=score_grad or box_grad
-    nnorm,knorm,dot=selected_group["native_norm"],selected_group["kd_norm"],selected_group["dot"]
+    nnorm=(selected_group["native_norm"] if selected_group else None)
+    knorm=(selected_group["kd_norm"] if selected_group else None)
+    dot=(selected_group["dot"] if selected_group else None)
     loss.backward()
     gnorm=torch.nn.utils.clip_grad_norm_(model.parameters(),.1,error_if_nonfinite=True)
+    if not torch.isfinite(gnorm): raise FloatingPointError("nonfinite clipped gradient norm")
     before=param.detach().float().clone()
     optimizer.step()
     ema.update(model)
     delta=float((param.detach().float()-before).abs().max())
-    torch.cuda.synchronize()
+    if device.type == "cuda": torch.cuda.synchronize(device)
     return {"logical_step":step,"losses":raw,"native_loss_sum":float(native_loss.detach()),
             "kd_loss_sum":float(kd_loss.detach()),"kd_detail":detail,"gradient_norm_before_clip":float(gnorm),
             "gradient_probe_parameter":name,"native_parameter_gradient_norm":nnorm,
             "kd_parameter_gradient_norm":knorm,"native_kd_parameter_gradient_dot":dot,
-            "native_kd_parameter_gradient_cosine":selected_group["cosine"],
+            "native_kd_parameter_gradient_cosine":selected_group["cosine"] if selected_group else None,
             "score_head_gradient_pair":score_grad,"box_head_gradient_pair":box_grad,
             "optimizer_step_executed":True,"parameter_delta":delta,"ema_updates":int(ema.updates),
             "seconds_forward_loss_backward_step_sync":time.monotonic()-start,
             "criterion_nonfinite_sanitizer_guard_calls":finite_guard_calls["count"],
-            "gpu_memory_allocated_mib":torch.cuda.max_memory_allocated()/2**20,
-            "gpu_memory_reserved_mib":torch.cuda.max_memory_reserved()/2**20}
+            "gpu_memory_allocated_mib":torch.cuda.max_memory_allocated(device)/2**20 if device.type == "cuda" else None,
+            "gpu_memory_reserved_mib":torch.cuda.max_memory_reserved(device)/2**20 if device.type == "cuda" else None}
 
 
 def clone_to_cpu(x, torch):
