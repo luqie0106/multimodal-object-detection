@@ -1,5 +1,12 @@
 # MMD 当前状态
 
+## 2026-12-10｜线上最佳60.5%（ECDet2），状态入口
+
+- **线上最佳60.5%**：P2+ECDet2、P13+ECDet2（用户回报，记录于 `research/heterogeneous-kd-20261209` 分支 `docs/MMD_heterogeneous_KD_execution_20261210.md`）。其余ECDet2配方为60.3–60.4%；此前最佳为R45的P2/P3/P4/P13/P23，60.4%。
+- 12-04之后的记录不在本页下文：[R44生产](MMD_R44_production.md)、[R45生产](MMD_R45_production_delivery.md)、Final60/RPSB（分支 `research/rpsb-final60-joint-20261208`）、ECDet-X [结案](MMD_ECDet_X_closeout_20261210.md)·[融合](MMD_ECDet_X_fusion_20261210.md)·[生产](MMD_ECDet_X_production_20261210.md)、[IR/Corners](MMD_IR_semantic_and_corners_20261209.md)、[路线筛选](MMD_score_route_triage_20261209.md)。
+- 未入main：异构KD三轮配对筛查（分支 `research/heterogeneous-kd-20261209`，main尚无评分回执）；DN提示框精修已实现、未运行（分支 `codex/deimv2-prompt-refinement`）。
+- 审阅与后续建议：[MMD_review_and_proposals_20261210.md](MMD_review_and_proposals_20261210.md)。
+
 ## 2026-12-04｜V26线上59.7%，R42统一结案
 
 **当前正式最佳V26，线上59.7%（用户最新回报）。** R42在Windows CPU完成条件审计及用户指定的current/A/B/C/noC3/oldX6有限预算对照，两种Full上下文分别解释。历史留出C3独有.90/.95最终留存由current的5/2降为A 1/0、B 2/0、C 3/1；含Full最高分B在历史留出严格几何退化。局部互补存在，但未建立更有效接入机制，**不冻结V28，研究结案**。不继续信号/阈值/权重搜索，不启动正式生产或Test1000推理。V26两份正式ZIP及历史冻结配置完整SHA通过，R39未干预。[完整报告](MMD_R42_C3_family_budget.md) · [协议与代码](../research/r42/README.md)。
