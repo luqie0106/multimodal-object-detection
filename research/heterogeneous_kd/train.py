@@ -44,6 +44,34 @@ def sha(path: Path) -> str:
     return h.hexdigest()
 
 
+def bn_drift(torch, initial: dict, current: dict) -> dict:
+    """Diagnostic only: per-key mismatch count, max abs error and float32 ULP distance."""
+    if set(initial) != set(current):
+        return {"failing_keys": -1, "max_abs": None, "max_ulp": None,
+                "key_set_difference": sorted(set(initial) ^ set(current))}
+
+    def ordered(x):
+        i = x.contiguous().view(torch.int32).long()
+        return torch.where(i >= 0, i, -(i & 0x7FFFFFFF))
+    keys = {}
+    for name, ref in initial.items():
+        cur = current[name]
+        if torch.equal(ref, cur):
+            continue
+        entry = {"dtype": str(ref.dtype), "numel": ref.numel(),
+                 "unequal": int((ref != cur).sum())}
+        if ref.dtype == torch.float32:
+            entry["max_abs"] = float((cur.double() - ref.double()).abs().max())
+            entry["max_ulp"] = int((ordered(cur) - ordered(ref)).abs().max())
+        else:
+            entry["max_abs"] = float((cur.double() - ref.double()).abs().max())
+            entry["max_ulp"] = None
+        keys[name] = entry
+    return {"failing_keys": len(keys), "total_keys": len(initial),
+            "max_abs": max((e["max_abs"] for e in keys.values()), default=0.0),
+            "max_ulp": max((e["max_ulp"] or 0 for e in keys.values()), default=0), "keys": keys}
+
+
 def write_json(path: Path, obj: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + ".tmp")
@@ -566,7 +594,14 @@ def run(args) -> dict:
                                 and all(torch.equal(value, bn.get(key)) and torch.equal(value, ema_bn.get(key))
                                         for key, value in initial_bn.items()))
                 if not bn_unchanged:
-                    raise RuntimeError("student/EMA BatchNorm buffers diverged")
+                    drift = {"student_vs_initial": bn_drift(torch, initial_bn, bn),
+                             "ema_vs_initial": bn_drift(torch, initial_bn, ema_bn),
+                             "ema_updates": int(ema.updates)}
+                    write_json(run_dir / "bn_drift.json", drift)
+                    raise RuntimeError("student/EMA BatchNorm buffers diverged: " + json.dumps(
+                        {k: (v if k == "ema_updates" else {"failing_keys": v["failing_keys"],
+                                                            "max_abs": v["max_abs"], "max_ulp": v["max_ulp"]})
+                         for k, v in drift.items()}))
                 elapsed_epoch = time.monotonic() - epoch_start
                 summary = {"epoch": epoch, "batches": batch_count, "updates": len(updates),
                            "global_update": global_update, "ema_updates": int(ema.updates),
