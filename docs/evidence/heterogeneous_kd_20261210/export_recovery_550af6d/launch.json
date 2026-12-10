@@ -1,0 +1,27 @@
+{
+  "schema": "mmd-kd-export-only-recovery-launch-v1",
+  "service": "mmd-kd-export-recovery-550af6d.service",
+  "observed_systemd": "ActiveState=active\nSubState=running\nRuntimeMaxUSec=2h\nMainPID=239260\nResult=success\nExecMainStatus=0\nMemoryCurrent=3381035008\n",
+  "stage": "ordinary-export-score",
+  "run": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261210/paired-export-recovery-ca0979d-20261210a",
+  "training_deployment": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261210/deploy-formal-ca0979d",
+  "training_source_commit": "ca0979de64fbc0b99cc4e6d049d4bc228dbf68c3",
+  "recovery_script_sha256": "d108089e0101c199db4678d86aed5a9fcda044331e0bb06a614e3a34964132dd",
+  "original_run": "/home/luqie/projects/mmd/runs/ops/heterogeneous-kd-20261210/paired-3ep-ca0979d-20261210a",
+  "ordinary_retrained": false,
+  "export_process_policy": "fresh process for both ordinary and KD; KD train uses --skip-export",
+  "frozen_order": [
+    "ordinary-export-score",
+    "ordinary-pools",
+    "kd-train",
+    "kd-export-score",
+    "kd-pools"
+  ],
+  "original_failure_exit_code": 1,
+  "original_failure_stage": "ordinary-train-h600",
+  "root_cause": "The first build_data call installs faster_coco_eval without __spec__; the second call in in-process export triggers importlib.util.find_spec ValueError. Standalone export starts with a fresh module table.",
+  "original_failure_evidence_preserved": true,
+  "original_complete_sha256_after_launch": "447f69c1b7f9c6f97c3c5dbdd84ccfb5250fb4b4282b04d16c0d144652a9210a",
+  "checkpoint_receipt_sha256": "0e4e9d077d1884871eb767d319ee6d6dbfa12857ff412338d078fcc241ebb044",
+  "scope": "Recovery deployed; later workload results are not claimed by this snapshot."
+}
