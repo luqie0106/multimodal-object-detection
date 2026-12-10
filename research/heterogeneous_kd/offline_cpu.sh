@@ -21,7 +21,7 @@ stage() {
 sha256sum -c SHA256SUMS > "$OUT/source_verification.log" 2>&1 || exit 3
 stage response-boundary "$PY" -B -m research.heterogeneous_kd.test_response_boundary || exit $?
 if [[ -f research/heterogeneous_kd/test_cache.py ]]; then
-  stage cache-contract "$PY" -B -m pytest -q research/heterogeneous_kd/test_cache.py || exit $?
+  stage cache-contract "$PY" -B -m research.heterogeneous_kd.test_cache || exit $?
 else
   printf 'NOT RUN: cache contract test not present\n' > "$OUT/cache-contract.NOT_RUN.txt"
 fi
