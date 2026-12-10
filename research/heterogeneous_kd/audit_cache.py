@@ -7,6 +7,18 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from research.heterogeneous_kd.cache import TeacherCache,validate_joint,sha256_file,TRAIN_MANIFEST_SHA256,CLASSES
 
+def native_gt_boxes(rows,width,height,torch):
+    """Pinned COCO loader semantics: FP32 pixel xywh -> xyxy, clip, normalize.
+
+    Keep every frozen GT row; any row the native loader would drop fails here.
+    """
+    if any(row.get('iscrowd',0) for row in rows):raise ValueError('unexpected crowd GT changes native denominator')
+    boxes=torch.tensor([row['bbox'] for row in rows],dtype=torch.float32).reshape(-1,4)
+    boxes[:,2:]+=boxes[:,:2]
+    boxes[:,0::2].clamp_(min=0,max=width);boxes[:,1::2].clamp_(min=0,max=height)
+    if (boxes[:,2:]<=boxes[:,:2]).any():raise ValueError('native GT clipping would drop a frozen GT row')
+    return boxes/torch.tensor([width,height,width,height],dtype=torch.float32)
+
 def audit(root,caches):
     import torch
     from scipy.optimize import linear_sum_assignment
@@ -19,11 +31,11 @@ def audit(root,caches):
     records=caches[0].dataset['images'];counts={'gt':0,'consensus':0,'full_response':0};classes={n:dict(counts) for n in CLASSES};sizes={n:dict(counts) for n in ('small','medium','large')}
     rejects={'zero_family_match':0,'single_family_match':0,'teacher_disagreement':0,'missing_full_response':0};families={c.teacher_id:{'same_class_iou50_gt':0,'excluded_degenerate_queries':0} for c in caches}
     for rec in records:
-        rows=anns[rec['image_id']];w,h=rec['width'],rec['height'];gt=[];labels=[]
+        rows=anns[rec['image_id']];w,h=rec['width'],rec['height'];labels=[]
         if len(rows)!=rec['annotation_count']:raise ValueError('cache annotation count changed')
         for r in rows:
-            x,y,bw,bh=r['bbox'];gt.append([x/w,y/h,(x+bw)/w,(y+bh)/h]);labels.append(r['category_id'])
-        gb=torch.tensor(gt,dtype=torch.float32).reshape(-1,4);gl=torch.tensor(labels,dtype=torch.int64);validate_boxes(gb)
+            labels.append(r['category_id'])
+        gb=native_gt_boxes(rows,w,h,torch);gl=torch.tensor(labels,dtype=torch.int64);validate_boxes(gb)
         teachers=[];matched=[]
         for c in caches:
             data=c.get(rec['file_name']);families[c.teacher_id]['excluded_degenerate_queries']+=int((~data['valid_query_mask']).sum());p=torch.from_numpy(data['class_probabilities']);b=torch.from_numpy(data['boxes']);lab=p.argmax(-1)
@@ -43,7 +55,7 @@ def audit(root,caches):
     passed=counts['geometry_fraction']>=.10 and counts['full_response_fraction']>=.80
     return {'schema':'mmd-train1400-kd-coverage-v1','status':'passed' if passed else 'failed','coverage_passed':passed,'dataset_sha256':TRAIN_MANIFEST_SHA256,
        'cache_manifest_sha256':{c.teacher_id:sha256_file(c.root/'manifest.json') for c in caches},'coverage':counts,'by_class':classes,'by_size':sizes,'by_family':families,'rejections':rejects,
-       'gates':{'min_geometry_fraction':.10,'min_full_response_fraction':.80},'scope':'Full Train1400 actual native full-response query matching and cross-family consensus only; student advantage/box-gradient gates are measured by actual trainer; no H600-derived supervision.',
+       'gt_box_policy':'pinned COCO FP32 pixel xywh to xyxy, clip to original image, normalize; no GT rows dropped','gates':{'min_geometry_fraction':.10,'min_full_response_fraction':.80},'scope':'Full Train1400 actual native full-response query matching and cross-family consensus only; student advantage/box-gradient gates are measured by actual trainer; no H600-derived supervision.',
        'source_sha256':{str(p):sha256_file(p) for p in [Path(__file__),Path(__file__).with_name('cache.py'),Path(__file__).with_name('response.py')]},'cuda_initialized':torch.cuda.is_initialized()}
 
 def main(a):
