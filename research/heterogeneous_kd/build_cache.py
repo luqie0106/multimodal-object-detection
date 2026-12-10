@@ -532,13 +532,16 @@ def _resource_preflight(torch, device: str) -> dict[str, Any]:
         free, total = torch.cuda.mem_get_info(0)
         if free < 6 * 1024**3:
             raise RuntimeError(f"GPU has only {free / 2**20:.0f} MiB free; need 6144 MiB")
-        apps = subprocess.run(["nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader"],
-                              text=True, capture_output=True, check=True).stdout.strip()
+        # mem_get_info above creates this process's own CUDA context, which nvidia-smi then lists;
+        # only foreign compute processes violate the exclusive-GPU contract.
+        listed = subprocess.run(["nvidia-smi", "--query-compute-apps=pid", "--format=csv,noheader"],
+                                text=True, capture_output=True, check=True).stdout.split()
+        apps = ",".join(pid for pid in listed if int(pid) != os.getpid())
         if apps:
             raise RuntimeError(f"GPU compute processes already active: {apps}")
         result["gpu"] = {"device_name": torch.cuda.get_device_name(0),
                          "free_bytes_before_model": int(free), "total_bytes": int(total),
-                         "compute_apps_before_model": apps}
+                         "compute_apps_before_model": apps, "own_pid_excluded": os.getpid()}
     return result
 
 
