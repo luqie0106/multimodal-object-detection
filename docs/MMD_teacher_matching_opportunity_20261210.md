@@ -13,7 +13,7 @@ TX 执行目录 `/home/luqie/projects/mmd/runs/ops/teacher-matching-20261210/sou
 - 学生：RGB Final60 EMA，`runs/ops/rpsb-train-20261208/rgb-60/final-ema.pth`，SHA256 `20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1`，实际严格加载 EMA 参数。
 - 教师：复用 `runs/ops/heterogeneous-kd-20261210/full-cache-c4e3791/{C4,ECDet}`。manifest SHA 分别为 `8393077b51b5c0b9ed10068b858ec0e554c2f1292c01ce750041e301a47628a7`、`44a0acbf455bf03ac815994e9768461733b4ce12bd9c0f6e88f4ba3355b7f3e7`。教师身份、类别、原始查询与无效框过滤均复用已有 reader。
 - Train1400 标注 SHA256 `c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694`。固定种子 `20261210` 对 manifest 索引做一次随机排列，先取64，再扩至512，先前输出逐图复用。样本覆盖全部12类，但 tricycle 仅5 GT，不能对稀有类单独作强结论。
-- 同图同视图：原生 loader 的确定性 square1024 RGB，逐图与两个缓存的 RGB 像素 SHA 一致；原生 GT 坐标变换；BF16、冻结模型 eval、无 DN/随机增强。诊断不外推到其他增强视图或训练态随机查询。
+- 同图同视图：原生 loader 的确定性 square1024 RGB，逐图与两个缓存的 RGB 像素 SHA 一致；原生 GT 坐标变换；BF16、冻结模型 eval、无 DN/随机增强。本轮只诊断冻结eval返回的主预测查询；未诊断训练态aux、多层匹配union或DN查询，结论不外推到其他增强视图或这些未测路径。
 - 原生 matcher epoch99，实际启用 epoch83 后代价 `−p(class|query) × IoU(query,GT)^4`，直接截取原生 solver 接收到的矩阵，没有重写代价。matcher SHA256 `1e53f31e94b5d66934cb3b41602e72ab8ca854038cad48eec8bcb02f05581084`；criterion SHA256 `23f21500fba49b5bf26c7d165a109270d0832ce10a6eea4083f4174569730141`。criterion 未修改或用于训练。
 
 ## 诊断条件
@@ -49,7 +49,7 @@ TX 执行目录 `/home/luqie/projects/mmd/runs/ops/teacher-matching-20261210/sou
 
 ## 成本、故障和科研裁决
 
-64图/新增448图 forward GPU event 分别4.715821 / 25.042250秒，总计 **29.758071 GPU秒**；collection wall 14.251745 / 70.013286秒，总计84.265031秒；collection process CPU 14.410751 / 79.776363秒，总计94.187113秒。两次CPU分析0.073574 / 0.572319秒；这些口径不包含Python导入、网络传输和失败初始化的全部开销。成功全进程 `/usr/bin/time -v` 日志留在执行目录。峰值CUDA reserved 559,939,584 bytes（约534 MiB）。共享 GPU lock 在每次执行期间持有并已释放。
+64图/新增448图 forward GPU event 分别4.715821 / 25.042250秒，总计 **29.758071 GPU秒**；collection wall 14.251745 / 70.013286秒，总计84.265031秒；collection process CPU 14.410751 / 79.776363秒，总计94.187113秒。两次CPU分析0.073574 / 0.572319秒；这些口径不包含Python导入、网络传输和失败初始化的全部开销。成功全进程 `/usr/bin/time -v` 实测：64图 user14.55s/sys2.31s/wall15.80s，新增448图 user76.90s/sys5.84s/wall72.07s；合计CPU99.60s、wall87.87s（包括导入和主CPU分析，不含独立补充分析、传输和首次失败）。日志留在执行目录。峰值CUDA reserved 559,939,584 bytes（约534 MiB）。共享 GPU lock 在每次执行期间持有并已释放。
 
 一次前向调用前接口错误退出（缺少 `ir`），修正后只重跑未完成路径；失败日志 `sample.stderr.log` 保留。整仓38MB传输遇到网络停滞，已停止并改为复制远端既有部署及上传小脚本；未安装依赖、未生成教师缓存。
 

@@ -1,0 +1,458 @@
+{
+  "recipe": "V36-dual22-addRGB2-ECDet2",
+  "job": {
+    "id": "V36-dual22-addRGB2-ECDet2",
+    "version": "V36",
+    "r45": [
+      [
+        "R45Final",
+        2.0
+      ],
+      [
+        "R45Best",
+        2.0
+      ]
+    ],
+    "tau": 0.001,
+    "family": [
+      [
+        "RGB",
+        2.0
+      ],
+      [
+        "ECDet",
+        2.0
+      ]
+    ],
+    "replace_c3": false,
+    "kind": "ecdet-add",
+    "control": "V36-dual22-control",
+    "baseline": "V36-dual22-addRGB2"
+  },
+  "reference_h600_map": 0.6053990743599432,
+  "stems": 600,
+  "gt": 4028,
+  "cutoff": 0.0010000000474974513,
+  "weights": {
+    "F1/a1024": 0.1590909090909091,
+    "F1/b2long_1024": 0.3181818181818182,
+    "F1/a1152": 0.1590909090909091,
+    "F1/b1152": 0.3181818181818182,
+    "F1/b1024_flip": 0.3181818181818182,
+    "F1/a1024_flip": 0.1590909090909091,
+    "F1/r0_1024": 0.3181818181818182,
+    "F1/r1_1280": 0.6363636363636364,
+    "F1/r1_1280_flip": 0.3181818181818182,
+    "F1/r1_1536": 0.3181818181818182,
+    "F1/r1_tiles_2x2": 0.1590909090909091,
+    "F1/b2long_1280": 0.3181818181818182,
+    "RT1400-1024": 2.0,
+    "DEIM-Native-Final": 2.0,
+    "RF-native-Final": 4.0,
+    "FullLocal-A": 4.0,
+    "R6": 0.5,
+    "R7": 0.5,
+    "XFinal": 4.0,
+    "Best": 2.0,
+    "Final": 2.0,
+    "C4": 4.0,
+    "R45Final": 2.0,
+    "R45Best": 2.0,
+    "RGB": 2.0,
+    "ECDet": 2.0
+  },
+  "total_weight": 36.5,
+  "statistics": {
+    "0.75": {
+      "coverage": {
+        "available_input": 3811,
+        "parent_policy": 3777,
+        "wbf_prefilter": 3777,
+        "wbf_coordinates": 3487,
+        "fused_valid_cutoff": 3360,
+        "fused_pre200": 3178,
+        "expanded_pool": 3378,
+        "quality_rank": 3378,
+        "quality_nms90": 3321,
+        "final_cutoff": 3321,
+        "final_top100": 3223
+      },
+      "transitions": {
+        "parent_policy": {
+          "lost": 34,
+          "gained": 0
+        },
+        "wbf_prefilter": {
+          "lost": 0,
+          "gained": 0
+        },
+        "wbf_coordinates": {
+          "lost": 290,
+          "gained": 0
+        },
+        "fused_valid_cutoff": {
+          "lost": 127,
+          "gained": 0
+        },
+        "fused_pre200": {
+          "lost": 182,
+          "gained": 0
+        },
+        "expanded_pool": {
+          "lost": 0,
+          "gained": 200
+        },
+        "quality_rank": {
+          "lost": 0,
+          "gained": 0
+        },
+        "quality_nms90": {
+          "lost": 57,
+          "gained": 0
+        },
+        "final_cutoff": {
+          "lost": 0,
+          "gained": 0
+        },
+        "final_top100": {
+          "lost": 98,
+          "gained": 0
+        }
+      },
+      "terminal_loss": {
+        "parent_policy": 25,
+        "wbf_prefilter": 0,
+        "wbf_coordinates": 196,
+        "fused_valid_cutoff": 88,
+        "fused_pre200": 124,
+        "expanded_pool": 0,
+        "quality_rank": 0,
+        "quality_nms90": 57,
+        "final_cutoff": 0,
+        "final_top100": 98
+      },
+      "input_covered_final_missing": 588,
+      "coordinate_loss": 290,
+      "coordinate_loss_with_multi_gt_cluster": 4,
+      "coordinate_loss_with_repeated_source": 46
+    },
+    "0.9": {
+      "coverage": {
+        "available_input": 2437,
+        "parent_policy": 2283,
+        "wbf_prefilter": 2283,
+        "wbf_coordinates": 1286,
+        "fused_valid_cutoff": 1280,
+        "fused_pre200": 1272,
+        "expanded_pool": 1559,
+        "quality_rank": 1559,
+        "quality_nms90": 1373,
+        "final_cutoff": 1373,
+        "final_top100": 1343
+      },
+      "transitions": {
+        "parent_policy": {
+          "lost": 154,
+          "gained": 0
+        },
+        "wbf_prefilter": {
+          "lost": 0,
+          "gained": 0
+        },
+        "wbf_coordinates": {
+          "lost": 1005,
+          "gained": 8
+        },
+        "fused_valid_cutoff": {
+          "lost": 6,
+          "gained": 0
+        },
+        "fused_pre200": {
+          "lost": 8,
+          "gained": 0
+        },
+        "expanded_pool": {
+          "lost": 0,
+          "gained": 287
+        },
+        "quality_rank": {
+          "lost": 0,
+          "gained": 0
+        },
+        "quality_nms90": {
+          "lost": 186,
+          "gained": 0
+        },
+        "final_cutoff": {
+          "lost": 0,
+          "gained": 0
+        },
+        "final_top100": {
+          "lost": 30,
+          "gained": 0
+        }
+      },
+      "terminal_loss": {
+        "parent_policy": 132,
+        "wbf_prefilter": 0,
+        "wbf_coordinates": 737,
+        "fused_valid_cutoff": 6,
+        "fused_pre200": 6,
+        "expanded_pool": 0,
+        "quality_rank": 0,
+        "quality_nms90": 186,
+        "final_cutoff": 0,
+        "final_top100": 30
+      },
+      "input_covered_final_missing": 1097,
+      "coordinate_loss": 1005,
+      "coordinate_loss_with_multi_gt_cluster": 12,
+      "coordinate_loss_with_repeated_source": 141
+    },
+    "0.95": {
+      "coverage": {
+        "available_input": 1269,
+        "parent_policy": 1157,
+        "wbf_prefilter": 1157,
+        "wbf_coordinates": 469,
+        "fused_valid_cutoff": 468,
+        "fused_pre200": 467,
+        "expanded_pool": 642,
+        "quality_rank": 642,
+        "quality_nms90": 483,
+        "final_cutoff": 483,
+        "final_top100": 478
+      },
+      "transitions": {
+        "parent_policy": {
+          "lost": 112,
+          "gained": 0
+        },
+        "wbf_prefilter": {
+          "lost": 0,
+          "gained": 0
+        },
+        "wbf_coordinates": {
+          "lost": 698,
+          "gained": 10
+        },
+        "fused_valid_cutoff": {
+          "lost": 1,
+          "gained": 0
+        },
+        "fused_pre200": {
+          "lost": 1,
+          "gained": 0
+        },
+        "expanded_pool": {
+          "lost": 0,
+          "gained": 175
+        },
+        "quality_rank": {
+          "lost": 0,
+          "gained": 0
+        },
+        "quality_nms90": {
+          "lost": 159,
+          "gained": 0
+        },
+        "final_cutoff": {
+          "lost": 0,
+          "gained": 0
+        },
+        "final_top100": {
+          "lost": 5,
+          "gained": 0
+        }
+      },
+      "terminal_loss": {
+        "parent_policy": 105,
+        "wbf_prefilter": 0,
+        "wbf_coordinates": 528,
+        "fused_valid_cutoff": 1,
+        "fused_pre200": 0,
+        "expanded_pool": 0,
+        "quality_rank": 0,
+        "quality_nms90": 159,
+        "final_cutoff": 0,
+        "final_top100": 5
+      },
+      "input_covered_final_missing": 798,
+      "coordinate_loss": 698,
+      "coordinate_loss_with_multi_gt_cluster": 6,
+      "coordinate_loss_with_repeated_source": 86
+    }
+  },
+  "candidate_counts": {
+    "available_input": 4914336,
+    "parent_policy": 4575658,
+    "wbf_prefilter": 4573881,
+    "wbf_coordinates": 3405563,
+    "fused_valid_cutoff": 604759,
+    "fused_pre200": 118861,
+    "expanded_pool": 402464,
+    "quality_rank": 402464,
+    "quality_nms90": 328830,
+    "final_cutoff": 226149,
+    "final_top100": 59955
+  },
+  "cluster_counts": {
+    "total": 3405563,
+    "multi_member": 467916
+  },
+  "parity": {
+    "images": 600,
+    "max_coordinate_difference": 0.0,
+    "max_score_difference": 0.0
+  },
+  "cpu_s": 311.38381348400003,
+  "wall_s": 311.7227967439685,
+  "peak_rss_kib": 2357404,
+  "cuda_visible_devices": "",
+  "script_sha256": "033bee3980856679ff3c8b3506fc4c1c81217e3d70bc5229182e021e82abbcbe",
+  "sources": {
+    "research/rpsb_final60_pool.py": "ca15707741b345a4c8cc5f32102026b71a606d46868e7cce157e161126ad6aed",
+    "research/r44_production/recipes.json": "1ff2d17fe83375dda9537e5ab0ff04571c7606a276e2c9e978fb26aaf0c21838",
+    "research/r44_production/fusion.py": "9f5d9b0ba0b1bdf2b6e4c9e129459058d404b34868b79b964ef1eafbbbfa887b",
+    "research/r45/evaluate.py": "5e631eb31f220014725400035a452cd6446662bdab1d7bbca04d7ba7047ef69e",
+    "postproc_eval.py": "cdb6f6eef11ee59e5a4c010347c018ad7e7bd2529c7c76c9a3803f559675d702",
+    "r38_r39_credit.py": "d0c24ff909899d9775ebeca9fbf9be78eccb8383faf24cdc6415b416f82fe249",
+    "r38_r39_evaluate.py": "61e0d885e80a6ce34c42b11be99423a449147b0a2c64ecc4449d32614eaf3f40",
+    "e05_competition_eval.py": "22e1ed8895aa9081875fd4385369caa3cf64fad89a6a3bbbd102f1f57ce728a2",
+    "input:F1/a1024": {
+      "path": "runs/val/bt1ab-candidate-eval/candidates.json.gz",
+      "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+      "parent_nms": null
+    },
+    "input:F1/b2long_1024": {
+      "path": "runs/val/mmd-r3-r0r1-b2long-150ep-score/b2long_1024_candidates.json.gz",
+      "sha256": "d39513bb3016fc0dfb33fdf6dab395c5d23f3977ec6559a646d0a702f27a7ad7",
+      "parent_nms": null
+    },
+    "input:F1/a1152": {
+      "path": "runs/val/bt1ab-candidate-eval/candidates.json.gz",
+      "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+      "parent_nms": null
+    },
+    "input:F1/b1152": {
+      "path": "runs/val/bt1ab-candidate-eval/candidates.json.gz",
+      "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+      "parent_nms": null
+    },
+    "input:F1/b1024_flip": {
+      "path": "runs/val/bt1ab-candidate-eval/candidates.json.gz",
+      "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+      "parent_nms": null
+    },
+    "input:F1/a1024_flip": {
+      "path": "runs/val/bt1-followups/tta/a1024_flip.json.gz",
+      "sha256": "b6e65a87d07f1f5c0e08e027d5fc9f6de0576dab3ca0df79b8923cbefb7952e4",
+      "parent_nms": null
+    },
+    "input:F1/r0_1024": {
+      "path": "runs/val/mmd-r3-r0r1-b2long-150ep-score/r0_1024_candidates.json.gz",
+      "sha256": "1b9cd14c614a30ba8d33c3cd0b51c1d90c82045c8cee80ba0ea1b37e662ff491",
+      "parent_nms": null
+    },
+    "input:F1/r1_1280": {
+      "path": "runs/val/mmd-r3-r0r1-b2long-150ep-score/r1_1280_candidates.json.gz",
+      "sha256": "b551ce91d7c92f9830802db81d195c7b9183e562c0568ee5ba88ce96f04dcbcb",
+      "parent_nms": null
+    },
+    "input:F1/r1_1280_flip": {
+      "path": "runs/val/mmd-r4b-p0/candidates/r1_1280_flip.json.gz",
+      "sha256": "224384cc4b51c7ff2f413d284994a05faeb59a43ad0c9e9aa8a7306b56f672b0",
+      "parent_nms": null
+    },
+    "input:F1/r1_1536": {
+      "path": "runs/val/mmd-r4b-p0/candidates/r1_1536.json.gz",
+      "sha256": "c73d42a3e4b6bbe77bcaf4918b91a6d5f398e02d7336bb35aadfd36334c5064d",
+      "parent_nms": null
+    },
+    "input:F1/r1_tiles_2x2": {
+      "path": "runs/val/mmd-r4b-p0/candidates/r1_tiles_2x2.json.gz",
+      "sha256": "a515a73c0d4abebcc9bee5960cb46b866b5e724fc963a9ae53f481acea1ddee8",
+      "parent_nms": null
+    },
+    "input:F1/b2long_1280": {
+      "path": "runs/val/mmd-r4b-p0/candidates/b2long_1280.json.gz",
+      "sha256": "fca713567273d5110f7deb54b0f6e1b091f8f6b5c8e6ab6c71ef120e17c55487",
+      "parent_nms": null
+    },
+    "input:RT1400-1024": {
+      "path": "runs/val/mmd-r7-rtdetr-jobs/job-20261126-101940/candidate-export/candidates.json.gz",
+      "sha256": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725",
+      "parent_nms": 0.7
+    },
+    "input:DEIM-Native-Final": {
+      "path": "runs/val/mmd-r12-jobs/job-20261127-221714/deim-candidates/native/candidates.json.gz",
+      "sha256": "f2470b0253c23c6d63f5bbc9f050ed83b372e5451529274824f51dd1cbf17c98",
+      "parent_nms": 0.7
+    },
+    "input:RF-native-Final": {
+      "path": "runs/val/mmd-r12-rf-native/job-20261128-210723/result/candidates.json.gz",
+      "sha256": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895",
+      "parent_nms": 0.7
+    },
+    "input:FullLocal-A": {
+      "path": "runs/research/mmd-r29-astra/supplement/pretop/FullLocal-A.json.gz",
+      "sha256": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798",
+      "parent_nms": null
+    },
+    "input:R6": {
+      "path": "runs/research/mmd-r31-astra/input/round6/route2-dfine-rgbir-s0-bestAP.json.gz",
+      "sha256": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9",
+      "parent_nms": 0.7
+    },
+    "input:R7": {
+      "path": "runs/research/mmd-r31-astra/input/round7/route2-deimv2l-rgbir-1024-final.json.gz",
+      "sha256": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d",
+      "parent_nms": 0.7
+    },
+    "input:XFinal": {
+      "path": "runs/ops/r28-jobs/mmd-r28-x-1024-cpu3/managed/final/candidates.json.gz",
+      "sha256": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3",
+      "parent_nms": 0.7
+    },
+    "input:Best": {
+      "path": "cache\\route2-round8\\route2-deimv2l-rgbir-1280-best.json.gz",
+      "sha256": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3",
+      "parent_nms": 0.7
+    },
+    "input:Final": {
+      "path": "cache\\route2-round8\\route2-deimv2l-rgbir-1280-final.json.gz",
+      "sha256": "43bfcc617559bb3b35526e3a27f185192cc38503cede74d0c0e3af5b5fef8c98",
+      "parent_nms": 0.7
+    },
+    "input:C4": {
+      "path": "runs/incoming/r43-c4/endpoint/candidates.json.gz",
+      "sha256": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08",
+      "parent_nms": 0.7
+    },
+    "input:R45Final": {
+      "prepared": "/home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/results/prepared/R45Final-nms70.json.gz",
+      "sha256": "9fd910aacd82eb5bdece50c0e125d169c142019c02a04d016e3725fc9441ffef",
+      "earliest_available": "already NMS70; pre-NMS not traced"
+    },
+    "input:R45Best": {
+      "prepared": "/home/luqie/projects/mmd/runs/ops/r45-joint-production-20261207/attempt-02/results/prepared/R45Best-nms70.json.gz",
+      "sha256": "609e83a089706268d69fea6816f8677b96961c578b189acc68b0e292187e205f",
+      "earliest_available": "already NMS70; pre-NMS not traced"
+    },
+    "input:RGB": {
+      "path": "/home/luqie/projects/mmd/runs/ops/rpsb-train-20261208/post-rgb/current/export/real/candidates.json.gz",
+      "sha256": "91b971a813d6e51d71de7fbec238f1d19c681c846414b809b970ef697f6e8d06",
+      "report_sha256": "0e4a98c750f0f4639b1a4bfa1c2335399091c8ce71d56c19e89fc97aad4fc4b6",
+      "checkpoint_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1"
+    },
+    "input:ECDet": {
+      "path": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/formal-final-20261209a/final_export/final_ema_h600_raw_top300.json",
+      "sha256": "ce201580dae3ba6c176811f4306c4f6ba2fb4e6d74d5b40ba21dcc9121e19dc0"
+    }
+  },
+  "reference_predictions": {
+    "path": "/home/luqie/projects/mmd/runs/ops/ecdet-closeout-fusion-20261210/results/V36-dual22-addRGB2-ECDet2/predictions.json.gz",
+    "sha256": "5e4ea7effbb439b4d2dcc6be5d9335e62273ee85244964816514d2395e8b0790"
+  },
+  "interpretation": "GT-wise same-class coverage, not AP/recall or realizable gain. terminal loss uses last covered stage for input-covered/final-missing GT, no double counting. WBF association and averaging coupled; collision/repeated-source subsets overlap. R45 earliest inputs already NMS70."
+}
