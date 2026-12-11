@@ -29,13 +29,13 @@ def main(a):
     (a.out/'results.json').write_text(json.dumps(result,indent=2));print(json.dumps(result),flush=True)
     # Reuse the loaded frozen banks for C's requested missing-geometry accounting; no fusion or forwards.
     O=ROOT=a.root/'runs/ops/frozen-inference-20261211'
-    if (O/'C-score/results.json').exists():
+    if (O/'C-score-smallmedium/results.json').exists():
         tick=time.monotonic();ccpu=time.process_time()
         from score import coverage
-        E=d['E'];P=d['P'];rt=P.read(O/'C-route/route.json');raw=E.unpack(P.read(O/'C-view/candidates.json.gz'))
+        E=d['E'];P=d['P'];rt=P.read(O/'C-route/route-smallmedium.json');raw=E.unpack(P.read(O/'C-view/candidates.json.gz'))
         local={s:[] for s in d['stems']}
         for r in rt:local[r['stem']]+=raw[r['id']]
-        preds={n:E.unpack(P.read(O/'C-score'/(n+'.json.gz'))) for n in ('A-original','B-arbitrate','C-local-coordinate')}
+        preds={n:E.unpack(P.read(O/'C-score-smallmedium'/(n+'.json.gz'))) for n in ('A-original','B-arbitrate','C-local-coordinate')}
         ss,_=streams(d,True)
         available={s:sum([bank[s] for _,bank,_ in ss],[])+preds['A-original'][s] for s in d['stems']}
         cov=coverage(d,available,local,preds,'A-original')

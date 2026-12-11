@@ -90,7 +90,7 @@ def route(a,d):
         choices={}
         for j,b in enumerate(base[s]):
             scale=max(b.xywh[2:])*1024
-            if b.confidence<.05 or not 8<=scale<=192:continue
+            if b.confidence<.05 or not 8<=scale<=192 or b.xywh[2]*w*b.xywh[3]*h>=96**2:continue
             q=ious[:,j];valid=[k for k,c in enumerate(bank) if c.category==b.category and c.confidence>=.1 and .50<=q[k]<=.98 and abs(c.xywh[0]-b.xywh[0])<=.3*b.xywh[2] and abs(c.xywh[1]-b.xywh[1])<=.3*b.xywh[3]]
             for label,lo,hi in [('high',.50,.85),('low',.90,.98)]:
                 ks=[k for k in valid if lo<=q[k]<=hi]
