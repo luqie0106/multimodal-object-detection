@@ -8,7 +8,7 @@ from copy import deepcopy
 from hashlib import sha256
 import io
 import json
-from math import ceil, isfinite
+from math import ceil, cos, isfinite, pi
 import os
 from pathlib import Path, PureWindowsPath
 import sys
@@ -25,9 +25,74 @@ SOURCES = ('r39_c4.py', 'r39_runtime.py', 'r39_assets.py', 'r39_checks.py', 'r11
            'train_bt.py', 'e05_competition_eval.py')
 
 
+FINAL120 = {
+    'start_epoch': 100, 'end_epoch': 120, 'microbatches_per_epoch': 700,
+    'base_lrs': [1.25e-6, 1.25e-4, 1.25e-4], 'lr_end_fraction': 0.5,
+    'augmentation_stop_epoch': 88, 'warmup_iter': 0,
+    'parent_sha256': 'ce9127da2f044c1d6c0602391f1267d1abe604c5b0be99f141c9cb838175d12c',
+}
+TAIL_PROTOCOL = 'mmd-r39-c4-final120-v1'
+R39_PROTOCOL = 'mmd-r39-c4-run-v1'
+# Audited entrypoint in the 4e8beb0 deployment which created e100.
+R39_ENTRY_SHA = '281c6e49ae7f0af9a3d6f35254f1cd6c6cc96c06e5ed972c9a341b9a2001ab7f'
+
+
+class TailSchedule:
+    """Absolute microbatch clock with the inherited LR at 70000 and half at 83999."""
+
+    def __init__(self, last_iter):
+        self.last_iter = last_iter
+
+    def step(self, current_iter, optimizer):
+        first = FINAL120['start_epoch'] * FINAL120['microbatches_per_epoch']
+        last = FINAL120['end_epoch'] * FINAL120['microbatches_per_epoch'] - 1
+        if current_iter != self.last_iter + 1 or not first <= current_iter <= last:
+            raise ValueError('Final120 LR clock is not the next continuation microbatch')
+        progress = (current_iter - first) / (last - first)
+        low = FINAL120['lr_end_fraction']
+        fraction = low + (1 - low) * (1 + cos(pi * progress)) / 2
+        for group, lr in zip(optimizer.param_groups, FINAL120['base_lrs']):
+            group['lr'] = lr * fraction
+        self.last_iter = current_iter
+        return optimizer
+
+    def state_dict(self):
+        return {'last_iter': self.last_iter, 'schedule': FINAL120}
+
+    def load_state_dict(self, state):
+        if state['schedule'] != FINAL120:
+            raise ValueError('Final120 LR schedule identity differs')
+        self.last_iter = state['last_iter']
+
+
+def source_identity():
+    return {n: digest(ROOT / n) for n in SOURCES}
+
+
+def checkpoint_source_matches(record, actual, protocol):
+    if record == actual:
+        return True
+    return protocol == R39_PROTOCOL and record == {**actual, 'r39_c4.py': R39_ENTRY_SHA}
+
+
+def continuation_augmentation(loader):
+    policy = loader.dataset._transforms.policy
+    collate = loader.collate_fn
+    epoch = loader.dataset.epoch
+    cutoff = FINAL120['augmentation_stop_epoch']
+    if (epoch != collate.epoch or policy['name'] != 'stop_epoch' or
+            policy['epoch'][-1] != cutoff or collate.stop_epoch != cutoff or
+            epoch < cutoff or epoch < collate.mixup_epochs[-1] or collate.scales is not None):
+        raise ValueError('Final120 requires the actual last-stage C4 augmentation policy')
+    return {'epoch': epoch, 'stop_epoch': cutoff, 'closed_transforms': policy['ops'],
+            'mixup_enabled': False, 'multiscale_enabled': False}
+
+
 def plan(a):
     p = recipe(a.config)
     p.update(batch_size=a.batch_size, accumulate=a.accumulate, workers=a.workers)
+    if getattr(a, 'final120', False) and (a.batch_size, a.accumulate, a.workers) != (2, 8, 4):
+        raise ValueError('Final120 requires the original RGB1024 batch2/accumulate8/workers4')
     if a.batch_size < 1 or 1400 % a.batch_size or a.accumulate < 1 or a.workers < 0:
         raise ValueError('Positive batch must divide1400; positive accumulation; workers>=0')
     if a.batch_size * a.accumulate != 16:
@@ -97,12 +162,12 @@ def data_identity(a, hash_images=True):
 
 def identity(a, p):
     weight(a.weights)
-    return {'protocol': 'mmd-r39-c4-run-v1', 'recipe': p, 'classes': list(CLASSES),
+    return {'protocol': R39_PROTOCOL, 'recipe': p, 'classes': list(CLASSES),
             'training_images': 1400, 'validation_images': 600, 'epochs': 100,
             'data': data_identity(a), 'upstream_commit': COMMIT,
             'source_archive_sha256': ARCHIVE_SHA, 'initialization_sha256': WEIGHT_SHA,
             'training_runtime': {k: a.runtime_record[k] for k in ('torch', 'torchvision', 'dependencies')},
-            'source_sha256': {n: digest(ROOT / n) for n in SOURCES}}
+            'source_sha256': source_identity()}
 
 
 def effective_config(a, p, folder=None):
@@ -137,6 +202,9 @@ def effective_config(a, p, folder=None):
         mixup_prob=0.0 if p['batch_size'] == 1 else 0.5)
     assert d['train_dataloader']['collate_fn']['mixup_prob'] == (0.0 if p['batch_size'] == 1 else 0.5)
     d['warmup_iter'] = p['warmup_epochs'] * (1400 // p['batch_size'])
+    if getattr(a, 'final120', False):
+        d.update(epoches=FINAL120['end_epoch'], warmup_iter=FINAL120['warmup_iter'],
+                 final120_tail=FINAL120)
     # Enforce the C4-specific architecture/recipe, including deliberately frozen stem/BN.
     if (d['HGNetv2']['name'] != 'B5' or d['HGNetv2']['freeze_at'] != 0 or not d['HGNetv2']['freeze_norm'] or
             d['DFINETransformer']['activation'] != 'relu' or d['DFINETransformer']['mlp_act'] != 'relu' or
@@ -234,8 +302,14 @@ def snapshot(objects, ident, epoch, telemetry):
 def load_checkpoint(path, ident=None):
     import torch
     state = torch.load(path, map_location='cpu', weights_only=False)
-    if ident is not None and state['identity'] != ident:
-        raise ValueError('Resume recipe/data/source identity differs')
+    saved_identity = state['identity']
+    protocol = saved_identity['protocol']
+    if ident is not None:
+        checked_identity = saved_identity.copy()
+        if checkpoint_source_matches(saved_identity['source_sha256'], ident['source_sha256'], protocol):
+            checked_identity['source_sha256'] = ident['source_sha256']
+        if checked_identity != ident:
+            raise ValueError('Resume recipe/data/source identity differs')
     p = state['identity']['recipe']
     expected = recipe(ROOT / 'mmd_r39_c4.json')
     expected.update({key: p[key] for key in ('batch_size', 'accumulate', 'workers')})
@@ -246,7 +320,15 @@ def load_checkpoint(path, ident=None):
         raise ValueError('Checkpoint C4 recipe/initialization/source pin differs')
     epochs = state['last_epoch'] + 1
     iterations = 1400 // p['batch_size']
-    if (state['identity']['protocol'] != 'mmd-r39-c4-run-v1' or not 1 <= epochs <= 100 or
+    if protocol == TAIL_PROTOCOL:
+        if (saved_identity['tail'] != FINAL120 or saved_identity['epochs'] != FINAL120['end_epoch'] or
+                state['lr_scheduler']['schedule'] != FINAL120 or p['batch_size'] != 2 or
+                p['accumulate'] != 8 or p['workers'] != 4):
+            raise ValueError('Final120 checkpoint does not preserve the continuation contract')
+        epoch_ok = FINAL120['start_epoch'] < epochs <= FINAL120['end_epoch']
+    else:
+        epoch_ok = protocol == R39_PROTOCOL and 1 <= epochs <= 100
+    if (not epoch_ok or
             state['lr_scheduler']['last_iter'] != epochs * iterations - 1 or
             not 0 < state['ema']['updates'] <= epochs * ceil(iterations / p['accumulate'])):
         raise ValueError('Checkpoint epoch/scheduler/EMA boundary mismatch')
@@ -279,44 +361,93 @@ def fit(a):
     if not a.device.startswith('cuda') or not torch.cuda.is_available():
         raise RuntimeError('Formal C4 fit requires explicitly selected CUDA')
     torch.cuda.set_device(torch.device(a.device))
-    previous = load_checkpoint(a.run / 'last.pth', ident) if a.resume else None
-    if previous and previous['last_epoch'] == 99:
+    end_epoch = FINAL120['end_epoch'] if a.final120 else 100
+    from_e100 = a.final120 and not a.resume
+    if a.final120:
+        r39_identity = ident
+        ident = {**ident, 'protocol': TAIL_PROTOCOL, 'epochs': end_epoch, 'tail': FINAL120}
+    if from_e100:
+        if digest(a.checkpoint) != FINAL120['parent_sha256']:
+            raise ValueError('Final120 requires the verified original epoch100 checkpoint')
+        previous = load_checkpoint(a.checkpoint, r39_identity)
+        if (previous['last_epoch'], previous['ema']['updates'], previous['lr_scheduler']['last_iter']) != (99, 8786, 69999):
+            raise ValueError('Original e100 continuation clocks differ')
+    else:
+        previous = load_checkpoint(a.run / 'last.pth', ident) if a.resume else None
+    if previous and not from_e100 and previous['last_epoch'] == end_epoch - 1 and not a.check_resume:
         write_json(a.run / 'complete.json', inspection(a))
         return
     if not a.resume:
         a.run.mkdir(parents=True, exist_ok=False)
     setup_seed(p['seed'])
     cfg = configuration(a, p, a.run)
-    objects, migrated = build(a, p, cfg, tuning=not a.resume)
+    objects, migrated = build(a, p, cfg, tuning=previous is None)
+    if a.final120 and a.resume:
+        objects['lr_scheduler'] = TailSchedule(previous['lr_scheduler']['last_iter'])
     start_epoch, elapsed = 0, 0.
     if previous:
         restore(objects, previous)
         start_epoch, elapsed = previous['last_epoch'] + 1, previous['telemetry']['elapsed_seconds']
-    else:
+    if from_e100:
+        lrs = [group['lr'] for group in objects['optimizer'].param_groups]
+        if lrs != FINAL120['base_lrs']:
+            raise ValueError('Final120 initial LR does not equal the restored e100 LR')
+        objects['lr_scheduler'] = TailSchedule(previous['lr_scheduler']['last_iter'])
+        elapsed = 0.
+    if a.final120:
+        receipt = {'source_epoch': start_epoch, 'next_zero_based_epoch': start_epoch,
+                   'scheduler_last_iter': objects['lr_scheduler'].last_iter,
+                   'optimizer_steps': max(float(v['step']) for v in objects['optimizer'].state.values()),
+                   'ema_updates': objects['ema'].updates, 'grad_scaler': objects['scaler'].state_dict(),
+                   'rng_sources': sorted(previous['rng']),
+                   'lrs': [group['lr'] for group in objects['optimizer'].param_groups]}
+        print('R39_C4_RESTORE ' + json.dumps(receipt, allow_nan=False), flush=True)
+        if a.check_resume:
+            return receipt
+    if not a.resume:
         write_json(a.run / 'provenance.json', {'identity': ident, 'transfer': migrated,
             'paths': {k: str(getattr(a, k).resolve()) for k in ('src', 'archive', 'weights', 'images', 'train_ann', 'val_ann', 'run')},
-            'runtime': a.runtime_record, 'lifecycle': 'R11 accumulation; native C4 loss/optimizer/EMA; fixed Final100; no rollback'})
+            'runtime': a.runtime_record, 'parent_restore': receipt if a.final120 else None,
+            'lifecycle': f'R11 accumulation; native C4 loss/optimizer/EMA; fixed Final{end_epoch}; no rollback'})
     train_epoch, text = epoch_function(det_engine)
     (a.run / 'epoch_lifecycle_source.py').write_text(text)
     start = perf_counter()
     prior_steps = max(float(x['step']) for x in objects['optimizer'].state.values()) if previous else 0
     del previous
-    for epoch in range(start_epoch, 100):
+    for epoch in range(start_epoch, end_epoch):
         if a.stop_file and a.stop_file.exists():
             raise SystemExit(75)
         torch.cuda.reset_peak_memory_stats()
         t0 = perf_counter()
-        cfg.train_dataloader.set_epoch(epoch)
+        loader = cfg.train_dataloader
+        loader.set_epoch(epoch)
+        augmentation = continuation_augmentation(loader) if a.final120 else None
+        attempts = []
+        if from_e100 and epoch == start_epoch:
+            scaler = objects['scaler']
+            original_step = scaler.step
+
+            def observe_step(optimizer, *args, **kwargs):
+                attempts.append((objects['lr_scheduler'].last_iter, [g['lr'] for g in optimizer.param_groups]))
+                return original_step(optimizer, *args, **kwargs)
+
+            scaler.step = observe_step
         metrics = train_epoch(True, objects['lr_scheduler'], objects['model'], cfg.criterion,
             cfg.train_dataloader, objects['optimizer'], torch.device(a.device), epoch,
             max_norm=cfg.clip_max_norm, print_freq=100, ema=objects['ema'], scaler=objects['scaler'],
             accumulate=p['accumulate'])
+        if from_e100 and epoch == start_epoch:
+            del scaler.step
+            n, a8 = len(loader), p['accumulate']
+            boundaries = [epoch*n + i - 1 for i in range(a8, n, a8)] + [(epoch+1)*n - 1]
+            if [index for index, _ in attempts] != boundaries:
+                raise ValueError('Actual GradScaler attempts differ from full and tail accumulation boundaries')
         steps = max(float(x['step']) for x in objects['optimizer'].state.values())
         if steps <= prior_steps or not all(isfinite(float(v)) for v in metrics.values()):
             raise ValueError('Epoch has no applied optimizer progress or nonfinite metrics')
         prior_steps = steps
         native = None
-        if epoch+1 in p['validation_epochs']:
+        if epoch+1 in ([end_epoch] if a.final120 else p['validation_epochs']):
             native, _ = det_engine.evaluate(objects['ema'].module, cfg.criterion, cfg.postprocessor,
                                             cfg.val_dataloader, cfg.evaluator, torch.device(a.device))
             if not all(isfinite(float(x)) for x in native['coco_eval_bbox']):
@@ -330,8 +461,18 @@ def fit(a):
             'amp_skipped_boundaries_total': (epoch+1)*ceil(len(cfg.train_dataloader)/p['accumulate'])-steps,
             'ema_updates': objects['ema'].updates, 'lr_clock': 'consumed microbatches, applied before each microbatch',
             'lrs': [g['lr'] for g in objects['optimizer'].param_groups]}
+        if a.final120:
+            added = (epoch+1 - FINAL120['start_epoch']) * len(loader)
+            boundaries_total = telemetry['optimizer_boundaries_total'] - 8800
+            telemetry.update(augmentation=augmentation, continuation_microbatches=added,
+                continuation_boundaries=boundaries_total, continuation_successful_updates=steps-8786,
+                continuation_amp_skips=boundaries_total-(steps-8786))
+            if attempts:
+                telemetry['admission'] = {'full_group_microbatches': p['accumulate'],
+                    'tail_group_microbatches': len(loader) % p['accumulate'],
+                    'first_boundary': attempts[0], 'tail_boundary': attempts[-1], 'attempts': len(attempts)}
         state = snapshot(objects, ident, epoch, telemetry)
-        if epoch + 1 in p['save_epochs']:
+        if epoch + 1 in ([end_epoch] if a.final120 else p['save_epochs']):
             save_checkpoint(a.run / f'epoch{epoch+1:03}.pth', state)
         save_checkpoint(a.run / 'last.pth', state)
         del state
@@ -367,12 +508,17 @@ def collect(a):
     from r4b_collect_candidates import save_candidates
     checkpoint = a.checkpoint or a.run / 'last.pth'
     state = load_checkpoint(checkpoint)
-    if state['identity']['source_sha256'] != {n: digest(ROOT/n) for n in SOURCES}:
-        raise ValueError('Export code differs from training identity; preserve original or audit a specific repair')
-    if state['last_epoch'] != 99 and not a.preview:
-        raise ValueError('Full export requires fixed Final100 EMA')
-    if a.preview and state['last_epoch'] != 1:
-        raise ValueError('Preview requires completed resumed epoch2')
+    protocol = state['identity']['protocol']
+    expected_protocol = TAIL_PROTOCOL if a.final120 else R39_PROTOCOL
+    if protocol != expected_protocol or not checkpoint_source_matches(
+            state['identity']['source_sha256'], source_identity(), protocol):
+        raise ValueError('Export code/endpoint differs from checkpoint identity')
+    endpoint = FINAL120['end_epoch'] if a.final120 else 100
+    preview_epoch = FINAL120['start_epoch'] + 1 if a.final120 else 2
+    if state['last_epoch'] + 1 != (preview_epoch if a.preview else endpoint):
+        raise ValueError('Export checkpoint is not the requested fixed endpoint or admission epoch')
+    weights = (('Admission101-EMA' if a.final120 else 'Preview2-EMA')
+               if a.preview else f'Final{endpoint}-EMA')
     if a.split == 'Test1000' and (a.preview or not a.production or a.test_list is None):
         raise ValueError('Test1000 needs --production and explicit --test-list; preview forbidden')
     p = state['identity']['recipe']
@@ -461,7 +607,7 @@ def collect(a):
         'identity': state['identity'], 'export_identity': export_identity, 'loaded_ema_sha256': fingerprint.hexdigest(),
         'dimensions': dimensions, 'records': records, 'elapsed_seconds': perf_counter()-start,
         'candidate_contract': {'version': 'mmd-native-rgb1024-v1', 'model': 'R39-DEIM-D-FINE-X',
-            'weights': 'Preview2-EMA' if a.preview else 'Final100-EMA', 'color': 'RGB', 'input_size': [1024, 1024], 'precision': 'FP32',
+            'weights': weights, 'color': 'RGB', 'input_size': [1024, 1024], 'precision': 'FP32',
             'topk': 300, 'nms': False, 'coordinates': 'clipped-original-normalized-cxcywh', 'normalization': 'unit-range'},
         'annotation_sha256': digest(a.output / 'annotations.json') if a.split == 'H600' else None,
         'inference': {'precision': 'FP32', 'loader': 'RGB[0,1]; square1024 bilinear PIL; no normalize',
@@ -538,7 +684,9 @@ def parse():
     p.add_argument('--workers', type=int, default=2)
     p.add_argument('--threads', type=int, default=2)
     p.add_argument('--resume', action='store_true')
-    p.add_argument('--stop-after-epoch', type=int, choices=(1, 2))
+    p.add_argument('--final120', action='store_true')
+    p.add_argument('--check-resume', action='store_true')
+    p.add_argument('--stop-after-epoch', type=int, choices=(1, 2, 101))
     p.add_argument('--stop-file', type=Path)
     p.add_argument('--checkpoint', type=Path)
     p.add_argument('--preview', action='store_true')
@@ -547,6 +695,14 @@ def parse():
     p.add_argument('--test-list', type=Path)
     p.add_argument('--probe-images', type=int, default=128)
     a = p.parse_args()
+    if a.final120 and (a.split != 'H600' or a.mode not in ('fit', 'collect', 'inspect', 'native_score')):
+        p.error('Final120 is an H600-only continuation')
+    if a.mode == 'fit' and a.final120 and (a.checkpoint is None) == (not a.resume):
+        p.error('Final120 fit requires --checkpoint ORIGINAL_E100 or --resume with its own --run')
+    if a.check_resume and not (a.mode == 'fit' and a.final120 and a.resume):
+        p.error('--check-resume requires Final120 fit --resume')
+    if a.stop_after_epoch is not None and ((a.stop_after_epoch == 101) != a.final120):
+        p.error('Final120 admission stops at epoch 101')
     if a.mode in ('prepare', 'check_loader', 'memory_probe', 'collect', 'native_score') and a.output is None:
         p.error('This mode requires --output NEW_DIR (or --resume for partial collect)')
     return a
