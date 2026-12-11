@@ -27,6 +27,21 @@ def main(a):
                 else:c['different_geometry_already_covered_GT']+=1
     result=dict(statistics=counts,definition='Near-duplicate = same class and max normalized xyxy distance <=1/1024; score changed = no near-duplicate score within 1e-6. Candidate counts are not unique GT counts.',wall_s=time.monotonic()-start,cpu_s=time.process_time()-cpu,gpu_forwards=0,exit_code=0)
     (a.out/'results.json').write_text(json.dumps(result,indent=2));print(json.dumps(result),flush=True)
+    # Reuse the loaded frozen banks for C's requested missing-geometry accounting; no fusion or forwards.
+    O=ROOT=a.root/'runs/ops/frozen-inference-20261211'
+    if (O/'C-score/results.json').exists():
+        tick=time.monotonic();ccpu=time.process_time()
+        from score import coverage
+        E=d['E'];P=d['P'];rt=P.read(O/'C-route/route.json');raw=E.unpack(P.read(O/'C-view/candidates.json.gz'))
+        local={s:[] for s in d['stems']}
+        for r in rt:local[r['stem']]+=raw[r['id']]
+        preds={n:E.unpack(P.read(O/'C-score'/(n+'.json.gz'))) for n in ('A-original','B-arbitrate','C-local-coordinate')}
+        ss,_=streams(d,True)
+        available={s:sum([bank[s] for _,bank,_ in ss],[])+preds['A-original'][s] for s in d['stems']}
+        cov=coverage(d,available,local,preds,'A-original')
+        extra=dict(coverage=cov,existing_definition='Union of all original+flip pre-WBF inputs and existing final strong-pool coordinates; all mapped local candidates before identity gating.',wall_s=time.monotonic()-tick,cpu_s=time.process_time()-ccpu,exit_code=0,gpu_forwards=0)
+        (O/'C-coverage.json').write_text(json.dumps(extra,indent=2));print('C COVERAGE',json.dumps(extra),flush=True)
+
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--views',type=Path,required=True);p.add_argument('--closeout',type=Path,required=True);p.add_argument('--out',type=Path,required=True);main(p.parse_args())

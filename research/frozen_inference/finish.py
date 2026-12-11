@@ -9,7 +9,7 @@ r=dict(experiment='frozen-inference-20261211',finished_utc=datetime.datetime.now
 for task,p in [('A','A/results.json'),('B','B-score/results.json'),('C','C-score/results.json')]:
     value=read(p);gpu=read(task+'-view/report.json') if task!='A' else None
     r['tasks'][task]=dict(status='complete' if value and value.get('exit_code')==0 else 'engineering-incomplete',decision=value.get('decision') if value else None,result_path=str(O/p),cpu_s=value.get('cpu_s') if value else None,wall_s=value.get('wall_s') if value else None,gpu=gpu)
-r['A_geometry_supplement']=read('A-geometry/results.json');r['B_border_supplement']=read('B-border.json')
+r['A_geometry_supplement']=read('A-geometry/results.json');r['B_border_supplement']=read('B-border.json');r['C_coverage_supplement']=read('C-coverage.json')
 r['BC_execution']=read('complete-BC.json')
 r['GPU_total_wall_s']=sum((v['gpu'] or {}).get('wall_s',0) for v in r['tasks'].values())
 r['GPU_total_forwards']=sum((v['gpu'] or {}).get('forwards',0) for v in r['tasks'].values())
