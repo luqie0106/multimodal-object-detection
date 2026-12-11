@@ -1,0 +1,21 @@
+{
+  "experiment": "frozen-inference-20261211",
+  "A": {
+    "decision": "closed-mechanism-only",
+    "reason": "Most additional flip high-IoU geometry duplicates existing coverage. Genuine new input+final-missing GT: 62/49 at .90/.95, final retained 2/3. Actual coordinate-stage and downstream suppression losses observed; separate causal effects of split weights and changed membership not identified."
+  },
+  "B": {
+    "decision": "closed-no-further-action",
+    "point_estimate_flag": "positive-research-only-no-production",
+    "reason": "Strong-pool mAP +0.041017pp and AP90 +0.062155pp, but all paired intervals cross zero, 2/5 positive mAP folds, single-model high-IoU degradation, and new .90/.95 input coverage 9/8 GT with zero final retention. No evidence of actionable new geometry; no production or further views."
+  },
+  "C": {
+    "decision": "stop-current-route",
+    "primary_scope": "87 original-image small/medium targets, 81 high-disagreement + 6 low-disagreement controls; 29 large-target forwards retained only as scope deviation.",
+    "reason": "6/87 matches, no arbitration changes; local coordinates reduce mAP and AP90. Only 3 matched targets have anchor GT IoU>=.50; insufficient to infer general arbitration or route value.",
+    "additional_gpu_forwards_for_scope_correction": 0
+  },
+  "historical_dual_context_STOP_unchanged": true,
+  "production_authorization": false,
+  "additional_research": false
+}

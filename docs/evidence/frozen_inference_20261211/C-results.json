@@ -1,0 +1,419 @@
+{
+ "experiment": "C-sparse-Final60-20261211",
+ "counts": {
+  "attempted": 87,
+  "matched": 6,
+  "ambiguous": 10,
+  "neighbor_collision": 58,
+  "unmatched": 13,
+  "B_changed": 0,
+  "C_changed": 6
+ },
+ "match_rate": 0.06896551724137931,
+ "metrics": {
+  "A-original": {
+   "metrics": {
+    "mAP50-95": 0.6055266534863099,
+    "AP50": 0.8535103512658531,
+    "AP75": 0.6596030286792711,
+    "AP90": 0.28574218198082535,
+    "AP95": 0.09619448277808984
+   },
+   "fold_metrics": [
+    {
+     "mAP": 0.6533150898818371,
+     "AP90": 0.36866297449275826,
+     "AP95": 0.0713691524525256
+    },
+    {
+     "mAP": 0.5882668639897131,
+     "AP90": 0.2608847809080694,
+     "AP95": 0.05022956324362702
+    },
+    {
+     "mAP": 0.5545247086734105,
+     "AP90": 0.235312140818024,
+     "AP95": 0.053291001916848
+    },
+    {
+     "mAP": 0.6420105953321509,
+     "AP90": 0.32842998791715694,
+     "AP95": 0.17677082024383392
+    },
+    {
+     "mAP": 0.5931551387825145,
+     "AP90": 0.3245674522057356,
+     "AP95": 0.12240982749836217
+    }
+   ],
+   "fold_delta_mAP_pp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "paired": {
+    "mAP50-95": {
+     "ci95_pp": [
+      0.0,
+      0.0
+     ],
+     "fraction_positive": 0.0
+    },
+    "AP50": {
+     "ci95_pp": [
+      0.0,
+      0.0
+     ],
+     "fraction_positive": 0.0
+    },
+    "AP75": {
+     "ci95_pp": [
+      0.0,
+      0.0
+     ],
+     "fraction_positive": 0.0
+    },
+    "AP90": {
+     "ci95_pp": [
+      0.0,
+      0.0
+     ],
+     "fraction_positive": 0.0
+    },
+    "AP95": {
+     "ci95_pp": [
+      0.0,
+      0.0
+     ],
+     "fraction_positive": 0.0
+    }
+   }
+  },
+  "B-arbitrate": {
+   "metrics": {
+    "mAP50-95": 0.6055266534863099,
+    "AP50": 0.8535103512658531,
+    "AP75": 0.6596030286792711,
+    "AP90": 0.28574218198082535,
+    "AP95": 0.09619448277808984
+   },
+   "fold_metrics": [
+    {
+     "mAP": 0.6533150898818371,
+     "AP90": 0.36866297449275826,
+     "AP95": 0.0713691524525256
+    },
+    {
+     "mAP": 0.5882668639897131,
+     "AP90": 0.2608847809080694,
+     "AP95": 0.05022956324362702
+    },
+    {
+     "mAP": 0.5545247086734105,
+     "AP90": 0.235312140818024,
+     "AP95": 0.053291001916848
+    },
+    {
+     "mAP": 0.6420105953321509,
+     "AP90": 0.32842998791715694,
+     "AP95": 0.17677082024383392
+    },
+    {
+     "mAP": 0.5931551387825145,
+     "AP90": 0.3245674522057356,
+     "AP95": 0.12240982749836217
+    }
+   ],
+   "fold_delta_mAP_pp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "paired": {
+    "mAP50-95": {
+     "ci95_pp": [
+      0.0,
+      0.0
+     ],
+     "fraction_positive": 0.0
+    },
+    "AP50": {
+     "ci95_pp": [
+      0.0,
+      0.0
+     ],
+     "fraction_positive": 0.0
+    },
+    "AP75": {
+     "ci95_pp": [
+      0.0,
+      0.0
+     ],
+     "fraction_positive": 0.0
+    },
+    "AP90": {
+     "ci95_pp": [
+      0.0,
+      0.0
+     ],
+     "fraction_positive": 0.0
+    },
+    "AP95": {
+     "ci95_pp": [
+      0.0,
+      0.0
+     ],
+     "fraction_positive": 0.0
+    }
+   }
+  },
+  "C-local-coordinate": {
+   "metrics": {
+    "mAP50-95": 0.6055082593516481,
+    "AP50": 0.8535103512658531,
+    "AP75": 0.6596030286792711,
+    "AP90": 0.28561328272403486,
+    "AP95": 0.09619448277808984
+   },
+   "fold_metrics": [
+    {
+     "mAP": 0.6532796312680563,
+     "AP90": 0.3683083883549507,
+     "AP95": 0.0713691524525256
+    },
+    {
+     "mAP": 0.5882668639897131,
+     "AP90": 0.2608847809080694,
+     "AP95": 0.05022956324362702
+    },
+    {
+     "mAP": 0.5544988216332016,
+     "AP90": 0.235312140818024,
+     "AP95": 0.053291001916848
+    },
+    {
+     "mAP": 0.6420105953321509,
+     "AP90": 0.32842998791715694,
+     "AP95": 0.17677082024383392
+    },
+    {
+     "mAP": 0.5931551387825145,
+     "AP90": 0.3245674522057356,
+     "AP95": 0.12240982749836217
+    }
+   ],
+   "fold_delta_mAP_pp": [
+    -0.0035458613780753323,
+    0.0,
+    -0.0025887040208927292,
+    0.0,
+    0.0
+   ],
+   "paired": {
+    "mAP50-95": {
+     "ci95_pp": [
+      -0.004082118927233272,
+      0.0
+     ],
+     "fraction_positive": 0.0
+    },
+    "AP50": {
+     "ci95_pp": [
+      0.0,
+      0.0
+     ],
+     "fraction_positive": 0.0
+    },
+    "AP75": {
+     "ci95_pp": [
+      0.0,
+      0.0
+     ],
+     "fraction_positive": 0.0
+    },
+    "AP90": {
+     "ci95_pp": [
+      -0.02850200500272765,
+      0.0
+     ],
+     "fraction_positive": 0.0
+    },
+    "AP95": {
+     "ci95_pp": [
+      0.0,
+      0.0
+     ],
+     "fraction_positive": 0.0
+    }
+   }
+  }
+ },
+ "target_groups": {
+  "high": {
+   "paired": 1,
+   "mean_delta_IoU_B": 0.0,
+   "mean_delta_IoU_C": -0.03640686248403224,
+   "win_B": 0,
+   "win_C": 0
+  },
+  "low": {
+   "paired": 2,
+   "mean_delta_IoU_B": 0.0,
+   "mean_delta_IoU_C": -0.0068173414319571135,
+   "win_B": 0,
+   "win_C": 1
+  }
+ },
+ "coverage": {
+  "0.9": {
+   "all": {
+    "gt": 4028,
+    "existing_covered": 2340,
+    "new_covered": 8,
+    "novel": 1,
+    "novel_retained": {
+     "A-original": 0,
+     "B-arbitrate": 0,
+     "C-local-coordinate": 0
+    },
+    "final_covered": {
+     "A-original": 1333,
+     "B-arbitrate": 1333,
+     "C-local-coordinate": 1332
+    },
+    "lost_control": {
+     "A-original": 0,
+     "B-arbitrate": 0,
+     "C-local-coordinate": 1
+    }
+   },
+   "border": {
+    "gt": 456,
+    "existing_covered": 356,
+    "new_covered": 0,
+    "novel": 0,
+    "novel_retained": {
+     "A-original": 0,
+     "B-arbitrate": 0,
+     "C-local-coordinate": 0
+    },
+    "final_covered": {
+     "A-original": 253,
+     "B-arbitrate": 253,
+     "C-local-coordinate": 253
+    },
+    "lost_control": {
+     "A-original": 0,
+     "B-arbitrate": 0,
+     "C-local-coordinate": 0
+    }
+   },
+   "interior": {
+    "gt": 3572,
+    "existing_covered": 1984,
+    "new_covered": 8,
+    "novel": 1,
+    "novel_retained": {
+     "A-original": 0,
+     "B-arbitrate": 0,
+     "C-local-coordinate": 0
+    },
+    "final_covered": {
+     "A-original": 1080,
+     "B-arbitrate": 1080,
+     "C-local-coordinate": 1079
+    },
+    "lost_control": {
+     "A-original": 0,
+     "B-arbitrate": 0,
+     "C-local-coordinate": 1
+    }
+   }
+  },
+  "0.95": {
+   "all": {
+    "gt": 4028,
+    "existing_covered": 1210,
+    "new_covered": 2,
+    "novel": 0,
+    "novel_retained": {
+     "A-original": 0,
+     "B-arbitrate": 0,
+     "C-local-coordinate": 0
+    },
+    "final_covered": {
+     "A-original": 472,
+     "B-arbitrate": 472,
+     "C-local-coordinate": 472
+    },
+    "lost_control": {
+     "A-original": 0,
+     "B-arbitrate": 0,
+     "C-local-coordinate": 0
+    }
+   },
+   "border": {
+    "gt": 456,
+    "existing_covered": 253,
+    "new_covered": 0,
+    "novel": 0,
+    "novel_retained": {
+     "A-original": 0,
+     "B-arbitrate": 0,
+     "C-local-coordinate": 0
+    },
+    "final_covered": {
+     "A-original": 111,
+     "B-arbitrate": 111,
+     "C-local-coordinate": 111
+    },
+    "lost_control": {
+     "A-original": 0,
+     "B-arbitrate": 0,
+     "C-local-coordinate": 0
+    }
+   },
+   "interior": {
+    "gt": 3572,
+    "existing_covered": 957,
+    "new_covered": 2,
+    "novel": 0,
+    "novel_retained": {
+     "A-original": 0,
+     "B-arbitrate": 0,
+     "C-local-coordinate": 0
+    },
+    "final_covered": {
+     "A-original": 361,
+     "B-arbitrate": 361,
+     "C-local-coordinate": 361
+    },
+    "lost_control": {
+     "A-original": 0,
+     "B-arbitrate": 0,
+     "C-local-coordinate": 0
+    }
+   }
+  }
+ },
+ "C_vs_B_mAP_pp": -0.0018394134661758876,
+ "C_vs_B_AP90_pp": -0.012889925679049341,
+ "decision": "stop",
+ "limitations": [
+  "GT is only used for posthoc paired IoU and scoring, never routing/matching.",
+  "Target IoU attribution keeps anchor GT identity; targets without IoU>=.50 GT match are excluded only from local IoU summaries, never AP.",
+  "All comparisons retain original scores, categories, order and per-image candidate count. No score recalibration or NMS rerun.",
+  "Low-disagreement control shares model/crop rule, but is observational, not a randomized causal route test."
+ ],
+ "wall_s": 84.14207618200453,
+ "cpu_s": 84.132046307,
+ "peak_rss_kib": 4241044,
+ "exit_code": 0,
+ "gpu_forwards_in_score": 0,
+ "test_reads": 0,
+ "head_fits": 0
+}

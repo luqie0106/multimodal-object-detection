@@ -1,0 +1,261 @@
+{
+  "experiment": "A-p13-hflip-attribution-20261211",
+  "statistics": {
+    "0.9": {
+      "original_input": 2262,
+      "flip_input": 1845,
+      "new_flip_input": 65,
+      "duplicate_high_iou": 1780,
+      "input_lost_at_wbf": 1051,
+      "new_input_lost_at_wbf": 63,
+      "old_input_lost_at_wbf": 988,
+      "old_final_lost": 60,
+      "final_new": 47,
+      "clusters_with_high_member": 2358,
+      "clusters_high_member_averaged_below": 1093,
+      "clusters_high_flip_member_averaged_below": 624,
+      "stage": {
+        "original": {
+          "input": {
+            "coverage": 2262,
+            "new_input_retained": 0,
+            "old_input_retained": 2262,
+            "lost_from_previous": 0,
+            "gained_from_previous": 0
+          },
+          "wbf": {
+            "coverage": 1288,
+            "new_input_retained": 2,
+            "old_input_retained": 1280,
+            "lost_from_previous": 982,
+            "gained_from_previous": 8
+          },
+          "pre200": {
+            "coverage": 1275,
+            "new_input_retained": 2,
+            "old_input_retained": 1267,
+            "lost_from_previous": 13,
+            "gained_from_previous": 0
+          },
+          "pool": {
+            "coverage": 1571,
+            "new_input_retained": 5,
+            "old_input_retained": 1545,
+            "lost_from_previous": 0,
+            "gained_from_previous": 296
+          },
+          "ranked": {
+            "coverage": 1571,
+            "new_input_retained": 5,
+            "old_input_retained": 1545,
+            "lost_from_previous": 0,
+            "gained_from_previous": 0
+          },
+          "nms": {
+            "coverage": 1379,
+            "new_input_retained": 4,
+            "old_input_retained": 1355,
+            "lost_from_previous": 192,
+            "gained_from_previous": 0
+          },
+          "final": {
+            "coverage": 1346,
+            "new_input_retained": 3,
+            "old_input_retained": 1330,
+            "lost_from_previous": 33,
+            "gained_from_previous": 0
+          }
+        },
+        "hflip": {
+          "input": {
+            "coverage": 2327,
+            "new_input_retained": 65,
+            "old_input_retained": 2262,
+            "lost_from_previous": 0,
+            "gained_from_previous": 0
+          },
+          "wbf": {
+            "coverage": 1286,
+            "new_input_retained": 2,
+            "old_input_retained": 1274,
+            "lost_from_previous": 1051,
+            "gained_from_previous": 10
+          },
+          "pre200": {
+            "coverage": 1265,
+            "new_input_retained": 2,
+            "old_input_retained": 1257,
+            "lost_from_previous": 21,
+            "gained_from_previous": 0
+          },
+          "pool": {
+            "coverage": 1566,
+            "new_input_retained": 6,
+            "old_input_retained": 1539,
+            "lost_from_previous": 0,
+            "gained_from_previous": 301
+          },
+          "ranked": {
+            "coverage": 1566,
+            "new_input_retained": 6,
+            "old_input_retained": 1539,
+            "lost_from_previous": 0,
+            "gained_from_previous": 0
+          },
+          "nms": {
+            "coverage": 1366,
+            "new_input_retained": 4,
+            "old_input_retained": 1342,
+            "lost_from_previous": 200,
+            "gained_from_previous": 0
+          },
+          "final": {
+            "coverage": 1333,
+            "new_input_retained": 3,
+            "old_input_retained": 1317,
+            "lost_from_previous": 33,
+            "gained_from_previous": 0
+          }
+        }
+      }
+    },
+    "0.95": {
+      "original_input": 1149,
+      "flip_input": 850,
+      "new_flip_input": 49,
+      "duplicate_high_iou": 801,
+      "input_lost_at_wbf": 747,
+      "new_input_lost_at_wbf": 46,
+      "old_input_lost_at_wbf": 701,
+      "old_final_lost": 22,
+      "final_new": 24,
+      "clusters_with_high_member": 1195,
+      "clusters_high_member_averaged_below": 746,
+      "clusters_high_flip_member_averaged_below": 415,
+      "stage": {
+        "original": {
+          "input": {
+            "coverage": 1149,
+            "new_input_retained": 0,
+            "old_input_retained": 1149,
+            "lost_from_previous": 0,
+            "gained_from_previous": 0
+          },
+          "wbf": {
+            "coverage": 455,
+            "new_input_retained": 0,
+            "old_input_retained": 446,
+            "lost_from_previous": 703,
+            "gained_from_previous": 9
+          },
+          "pre200": {
+            "coverage": 454,
+            "new_input_retained": 0,
+            "old_input_retained": 446,
+            "lost_from_previous": 1,
+            "gained_from_previous": 0
+          },
+          "pool": {
+            "coverage": 642,
+            "new_input_retained": 0,
+            "old_input_retained": 628,
+            "lost_from_previous": 0,
+            "gained_from_previous": 188
+          },
+          "ranked": {
+            "coverage": 642,
+            "new_input_retained": 0,
+            "old_input_retained": 628,
+            "lost_from_previous": 0,
+            "gained_from_previous": 0
+          },
+          "nms": {
+            "coverage": 475,
+            "new_input_retained": 0,
+            "old_input_retained": 462,
+            "lost_from_previous": 167,
+            "gained_from_previous": 0
+          },
+          "final": {
+            "coverage": 470,
+            "new_input_retained": 0,
+            "old_input_retained": 459,
+            "lost_from_previous": 5,
+            "gained_from_previous": 0
+          }
+        },
+        "hflip": {
+          "input": {
+            "coverage": 1198,
+            "new_input_retained": 49,
+            "old_input_retained": 1149,
+            "lost_from_previous": 0,
+            "gained_from_previous": 0
+          },
+          "wbf": {
+            "coverage": 461,
+            "new_input_retained": 3,
+            "old_input_retained": 448,
+            "lost_from_previous": 747,
+            "gained_from_previous": 10
+          },
+          "pre200": {
+            "coverage": 459,
+            "new_input_retained": 3,
+            "old_input_retained": 447,
+            "lost_from_previous": 2,
+            "gained_from_previous": 0
+          },
+          "pool": {
+            "coverage": 649,
+            "new_input_retained": 3,
+            "old_input_retained": 631,
+            "lost_from_previous": 0,
+            "gained_from_previous": 190
+          },
+          "ranked": {
+            "coverage": 649,
+            "new_input_retained": 3,
+            "old_input_retained": 631,
+            "lost_from_previous": 0,
+            "gained_from_previous": 0
+          },
+          "nms": {
+            "coverage": 478,
+            "new_input_retained": 3,
+            "old_input_retained": 461,
+            "lost_from_previous": 171,
+            "gained_from_previous": 0
+          },
+          "final": {
+            "coverage": 472,
+            "new_input_retained": 3,
+            "old_input_retained": 457,
+            "lost_from_previous": 6,
+            "gained_from_previous": 0
+          }
+        }
+      }
+    }
+  },
+  "parity": {
+    "images": 600,
+    "max_coord": 1.1102230246251565e-16,
+    "max_score": 1.1102230246251565e-16
+  },
+  "images": 600,
+  "gt": 4028,
+  "wall_s": 880.6869581370265,
+  "cpu_s": 880.123611946,
+  "peak_rss_kib": 4270292,
+  "gpu_forwards": 0,
+  "exit_code": 0,
+  "decision": "closed-mechanism-only",
+  "limitations": [
+    "GT-wise existence coverage permits prediction reuse; it is not AP or one-to-one recall.",
+    "Input means actual pre-WBF streams; some original historical caches already applied parent NMS.",
+    "Quality head changes scores only. Pool geometry equals ranked geometry; downstream NMS/rank loss cannot be attributed to the head alone.",
+    "Weight splitting, cluster association and coordinate averaging are coupled. No independent intervention distinguishes their separate causal effects.",
+    "Per-cluster losses can overlap per-GT; do not sum them as unique losses."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "statistics": {
+    "0.9": {
+      "high_flip_rows": 7836,
+      "near_duplicate_geometry": 5395,
+      "near_duplicate_with_score_change": 2960,
+      "different_geometry_already_covered_GT": 2391,
+      "different_geometry_newly_covered_GT": 50
+    },
+    "0.95": {
+      "high_flip_rows": 2701,
+      "near_duplicate_geometry": 1865,
+      "near_duplicate_with_score_change": 1125,
+      "different_geometry_already_covered_GT": 797,
+      "different_geometry_newly_covered_GT": 39
+    }
+  },
+  "definition": "Near-duplicate = same class and max normalized xyxy distance <=1/1024; score changed = no near-duplicate score within 1e-6. Candidate counts are not unique GT counts.",
+  "wall_s": 69.66852856904734,
+  "cpu_s": 69.660450102,
+  "gpu_forwards": 0,
+  "exit_code": 0
+}

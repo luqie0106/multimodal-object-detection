@@ -1,0 +1,34 @@
+{
+ "task": "C-route",
+ "selected": 116,
+ "high": 100,
+ "low": 16,
+ "gt_used": false,
+ "thresholds": {
+  "anchor_min_score": 0.05,
+  "competitor_min_score": 0.1,
+  "canvas_max_side": [
+   8,
+   192
+  ],
+  "high_pair_iou": [
+   0.5,
+   0.85
+  ],
+  "low_pair_iou": [
+   0.9,
+   0.98
+  ],
+  "crop_context_multiple": 3,
+  "crop_min_px": 128,
+  "max_crop_fraction": 0.8
+ },
+ "decision": "ready",
+ "wall_s": 74.97690823703306,
+ "cpu_s": 74.509565954,
+ "peak_rss_kib": 4216516,
+ "exit_code": 0,
+ "gpu_forwards_in_score": 0,
+ "test_reads": 0,
+ "head_fits": 0
+}

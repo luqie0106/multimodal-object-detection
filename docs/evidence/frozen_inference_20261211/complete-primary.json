@@ -1,0 +1,697 @@
+{
+  "experiment": "frozen-inference-20261211",
+  "finished_utc": "2026-12-11T02:59:53.428633+00:00",
+  "A_source_commit": "30e6962",
+  "BC_source_commit": "420d502ae1e41a9751afe2b78ea0ccdd20bcaf94",
+  "supplement_source_commit": "a2c78d58b946008bae6c37cb960b703aef08b10b",
+  "tasks": {
+    "A": {
+      "status": "complete",
+      "decision": "closed-mechanism-only",
+      "result_path": "/home/luqie/projects/mmd/runs/ops/frozen-inference-20261211/A/results.json",
+      "cpu_s": 880.123611946,
+      "wall_s": 880.6869581370265,
+      "gpu": null
+    },
+    "B": {
+      "status": "complete",
+      "decision": "positive-research-only-no-production",
+      "result_path": "/home/luqie/projects/mmd/runs/ops/frozen-inference-20261211/B-score/results.json",
+      "cpu_s": 247.744572694,
+      "wall_s": 248.44538788800128,
+      "gpu": {
+        "task": "B",
+        "split": "H600",
+        "identity": {
+          "checkpoint": "/home/luqie/projects/mmd/runs/ops/r38-c3/train/final100-ema.pth",
+          "checkpoint_sha256": "cb8e887c7579c86ac440701591efd98abe182de867f286fae692eb06d43841be",
+          "config": "/home/luqie/projects/mmd/runs/ops/r38-c3/train/effective_config.yml",
+          "config_sha256": "68892c5af15958de287252dfae6845eb48c1eb3f60e7e6d2e96edc3f92d1ed99",
+          "source": "/home/luqie/projects/mmd/runs/ops/rpsb-train-20261208/post-rgb/current/export/source/DEIMv2-f005f50ce565e63f6c298feccb51901a98c3d035"
+        },
+        "images": 600,
+        "forwards": 608,
+        "local_forwards": 0,
+        "parity_forwards": 8,
+        "gpu_forward_s": 137.24964226124575,
+        "wall_s": 167.76506300701294,
+        "cpu_s": 170.411618757,
+        "peak_cuda_allocated_mib": 420.91259765625,
+        "peak_cuda_reserved_mib": 546.0,
+        "boundary_rows_rejected": 18413,
+        "labels_read": false,
+        "test_reads": 0,
+        "exit_code": 0,
+        "candidate_sha256": "6d6bc030d7db0f714d2eeda51cf2a66c6859c9a23b5d0f702aca7822a940f2dd"
+      }
+    },
+    "C": {
+      "status": "complete",
+      "decision": "stop",
+      "result_path": "/home/luqie/projects/mmd/runs/ops/frozen-inference-20261211/C-score-smallmedium/results.json",
+      "cpu_s": 84.132046307,
+      "wall_s": 84.14207618200453,
+      "gpu": {
+        "task": "C",
+        "split": "H600",
+        "identity": {
+          "checkpoint": "/home/luqie/projects/mmd/runs/ops/rpsb-train-20261208/rgb-60/final-ema.pth",
+          "checkpoint_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+          "config": "/home/luqie/projects/mmd/runs/ops/r38-c3/train/effective_config.yml",
+          "config_sha256": "68892c5af15958de287252dfae6845eb48c1eb3f60e7e6d2e96edc3f92d1ed99",
+          "source": "/home/luqie/projects/mmd/runs/ops/rpsb-train-20261208/post-rgb/current/export/source/DEIMv2-f005f50ce565e63f6c298feccb51901a98c3d035"
+        },
+        "images": 116,
+        "forwards": 120,
+        "local_forwards": 116,
+        "parity_forwards": 4,
+        "gpu_forward_s": 28.360383536783047,
+        "wall_s": 39.54211492597824,
+        "cpu_s": 37.286764534,
+        "peak_cuda_allocated_mib": 421.9140625,
+        "peak_cuda_reserved_mib": 566.0,
+        "boundary_rows_rejected": 17832,
+        "labels_read": false,
+        "test_reads": 0,
+        "exit_code": 0,
+        "candidate_sha256": "9d2f851f9b4f366243e28b87fe79260a2540075369ccfa156cab0c63468495c4"
+      }
+    }
+  },
+  "A_geometry_supplement": {
+    "statistics": {
+      "0.9": {
+        "high_flip_rows": 7836,
+        "near_duplicate_geometry": 5395,
+        "near_duplicate_with_score_change": 2960,
+        "different_geometry_already_covered_GT": 2391,
+        "different_geometry_newly_covered_GT": 50
+      },
+      "0.95": {
+        "high_flip_rows": 2701,
+        "near_duplicate_geometry": 1865,
+        "near_duplicate_with_score_change": 1125,
+        "different_geometry_already_covered_GT": 797,
+        "different_geometry_newly_covered_GT": 39
+      }
+    },
+    "definition": "Near-duplicate = same class and max normalized xyxy distance <=1/1024; score changed = no near-duplicate score within 1e-6. Candidate counts are not unique GT counts.",
+    "wall_s": 69.66852856904734,
+    "cpu_s": 69.660450102,
+    "gpu_forwards": 0,
+    "exit_code": 0
+  },
+  "B_border_supplement": {
+    "images_with_border_GT": {
+      "images": 265,
+      "metrics": {
+        "control": {
+          "mAP50-95": 0.6133746896289397,
+          "AP50": 0.8525046026665702,
+          "AP75": 0.6554480701232401,
+          "AP90": 0.32125894794106213,
+          "AP95": 0.08531229538838342
+        },
+        "shift": {
+          "mAP50-95": 0.6145694941456016,
+          "AP50": 0.8525730817007325,
+          "AP75": 0.6589282709349555,
+          "AP90": 0.32145370764110215,
+          "AP95": 0.08487382768426513
+        }
+      }
+    },
+    "images_without_border_GT": {
+      "images": 335,
+      "metrics": {
+        "control": {
+          "mAP50-95": 0.6106312311103979,
+          "AP50": 0.8460431820607553,
+          "AP75": 0.6686249480098627,
+          "AP90": 0.2891941176026069,
+          "AP95": 0.09974489648113226
+        },
+        "shift": {
+          "mAP50-95": 0.6109154826047057,
+          "AP50": 0.8458513099766677,
+          "AP75": 0.6678029485670481,
+          "AP90": 0.2913102540955916,
+          "AP95": 0.1026227755712339
+        }
+      }
+    },
+    "border_definition": "Any GT within outer 8 pixels of the 1024 canvas; full images, all GT and predictions retained in each stratum.",
+    "wall_s": 1.0840374889667146,
+    "cpu_s": 1.083927786,
+    "exit_code": 0
+  },
+  "C_scope_correction": {
+    "primary_scope": "Original-image bbox area <96^2 pixels; small/medium only",
+    "reason": "Original canvas-side cap admitted 29 original-image large targets; preserve them as implementation scope deviation, exclude from primary analysis.",
+    "inference_visible_only": true,
+    "gt_read": false,
+    "AP_read": false,
+    "primary_pairs": 87,
+    "primary_high": 81,
+    "primary_low": 6,
+    "excluded": [
+      {
+        "id": "2",
+        "stem": "002724",
+        "original_bbox_area": 10124.148914961985
+      },
+      {
+        "id": "9",
+        "stem": "002692",
+        "original_bbox_area": 13640.572834240698
+      },
+      {
+        "id": "10",
+        "stem": "000016_008_00000265",
+        "original_bbox_area": 15102.466416285153
+      },
+      {
+        "id": "15",
+        "stem": "shuming_620_00000388",
+        "original_bbox_area": 9680.715056736335
+      },
+      {
+        "id": "16",
+        "stem": "000022_014_00000269",
+        "original_bbox_area": 9545.057972573659
+      },
+      {
+        "id": "23",
+        "stem": "001353",
+        "original_bbox_area": 24159.040800967545
+      },
+      {
+        "id": "26",
+        "stem": "001035",
+        "original_bbox_area": 19412.947382800667
+      },
+      {
+        "id": "33",
+        "stem": "000284",
+        "original_bbox_area": 28376.156911894304
+      },
+      {
+        "id": "37",
+        "stem": "003200",
+        "original_bbox_area": 13930.465272504489
+      },
+      {
+        "id": "39",
+        "stem": "001499",
+        "original_bbox_area": 12804.34324483067
+      },
+      {
+        "id": "41",
+        "stem": "001555",
+        "original_bbox_area": 20962.85720100359
+      },
+      {
+        "id": "56",
+        "stem": "shuming_1080_00000016",
+        "original_bbox_area": 37823.86060480512
+      },
+      {
+        "id": "64",
+        "stem": "shuming_1049_00000372",
+        "original_bbox_area": 18202.40958772879
+      },
+      {
+        "id": "68",
+        "stem": "003093",
+        "original_bbox_area": 35979.4601699781
+      },
+      {
+        "id": "72",
+        "stem": "000982",
+        "original_bbox_area": 11830.306397783716
+      },
+      {
+        "id": "76",
+        "stem": "002604",
+        "original_bbox_area": 13786.380640725838
+      },
+      {
+        "id": "90",
+        "stem": "003192",
+        "original_bbox_area": 16399.426223349517
+      },
+      {
+        "id": "91",
+        "stem": "003455",
+        "original_bbox_area": 42072.9715440169
+      },
+      {
+        "id": "97",
+        "stem": "002897",
+        "original_bbox_area": 32551.39790807043
+      },
+      {
+        "id": "102",
+        "stem": "000013_033_00000001",
+        "original_bbox_area": 24680.402969006536
+      },
+      {
+        "id": "103",
+        "stem": "000809",
+        "original_bbox_area": 18446.020991184967
+      },
+      {
+        "id": "104",
+        "stem": "003752",
+        "original_bbox_area": 14046.747966976409
+      },
+      {
+        "id": "106",
+        "stem": "000554",
+        "original_bbox_area": 38351.96539565604
+      },
+      {
+        "id": "107",
+        "stem": "shuming_894_00000011",
+        "original_bbox_area": 29065.97318350532
+      },
+      {
+        "id": "110",
+        "stem": "003609",
+        "original_bbox_area": 30066.186833766096
+      },
+      {
+        "id": "111",
+        "stem": "000461",
+        "original_bbox_area": 48614.82451705001
+      },
+      {
+        "id": "112",
+        "stem": "002816",
+        "original_bbox_area": 13058.520144376927
+      },
+      {
+        "id": "113",
+        "stem": "000013_052_suppl_00000323",
+        "original_bbox_area": 9898.80887684285
+      },
+      {
+        "id": "114",
+        "stem": "hehe_268_000002_058_00000051",
+        "original_bbox_area": 11042.885659843978
+      }
+    ],
+    "additional_gpu_forwards": 0
+  },
+  "C_primary_source_commit": "0b3993e664674e9c5824b2b0422acaca17d635ff",
+  "BC_execution": {
+    "experiment": "frozen-inference-20261211-BC",
+    "source_commit": "420d502ae1e41a9751afe2b78ea0ccdd20bcaf94",
+    "started_utc": "2026-12-11T02:45:47.680596+00:00",
+    "stages": [
+      {
+        "stage": "B-gpu",
+        "exit_code": 0,
+        "wall_s": 168.57216875703307
+      },
+      {
+        "stage": "B-score",
+        "exit_code": 0,
+        "wall_s": 249.9955903989612
+      },
+      {
+        "stage": "route-score",
+        "exit_code": 0,
+        "wall_s": 76.50457651098259
+      },
+      {
+        "stage": "C-gpu",
+        "exit_code": 0,
+        "wall_s": 41.001575576956384
+      },
+      {
+        "stage": "C-score",
+        "exit_code": 0,
+        "wall_s": 73.93590116803534
+      }
+    ],
+    "test_reads": 0,
+    "training": false,
+    "production": false,
+    "finished_utc": "2026-12-11T02:55:57.693013+00:00",
+    "wall_s": 610.0124762459891,
+    "exit_code": 0,
+    "status": "complete"
+  },
+  "GPU_total_wall_s": 207.30717793299118,
+  "GPU_total_forwards": 728,
+  "A_total_cpu_s": 949.814856806,
+  "historical_decision": "stop",
+  "historical_decision_unchanged": true,
+  "test_reads": 0,
+  "production": false,
+  "upload": false,
+  "training": false,
+  "exit_code": 0,
+  "scientific_decisions": {
+    "experiment": "frozen-inference-20261211",
+    "A": {
+      "decision": "closed-mechanism-only",
+      "reason": "Most additional flip high-IoU geometry duplicates existing coverage. Genuine new input+final-missing GT: 62/49 at .90/.95, final retained 2/3. Actual coordinate-stage and downstream suppression losses observed; separate causal effects of split weights and changed membership not identified."
+    },
+    "B": {
+      "decision": "closed-no-further-action",
+      "point_estimate_flag": "positive-research-only-no-production",
+      "reason": "Strong-pool mAP +0.041017pp and AP90 +0.062155pp, but all paired intervals cross zero, 2/5 positive mAP folds, single-model high-IoU degradation, and new .90/.95 input coverage 9/8 GT with zero final retention. No evidence of actionable new geometry; no production or further views."
+    },
+    "C": {
+      "decision": "stop-current-route",
+      "primary_scope": "87 original-image small/medium targets, 81 high-disagreement + 6 low-disagreement controls; 29 large-target forwards retained only as scope deviation.",
+      "reason": "6/87 matches, no arbitration changes; local coordinates reduce mAP and AP90. Only 3 matched targets have anchor GT IoU>=.50; insufficient to infer general arbitration or route value.",
+      "additional_gpu_forwards_for_scope_correction": 0
+    },
+    "historical_dual_context_STOP_unchanged": true,
+    "production_authorization": false,
+    "additional_research": false
+  },
+  "legacy_all116_C_coverage": {
+    "coverage": {
+      "0.9": {
+        "all": {
+          "gt": 4028,
+          "existing_covered": 2340,
+          "new_covered": 29,
+          "novel": 2,
+          "novel_retained": {
+            "A-original": 0,
+            "B-arbitrate": 0,
+            "C-local-coordinate": 0
+          },
+          "final_covered": {
+            "A-original": 1333,
+            "B-arbitrate": 1333,
+            "C-local-coordinate": 1332
+          },
+          "lost_control": {
+            "A-original": 0,
+            "B-arbitrate": 0,
+            "C-local-coordinate": 1
+          }
+        },
+        "border": {
+          "gt": 456,
+          "existing_covered": 356,
+          "new_covered": 0,
+          "novel": 0,
+          "novel_retained": {
+            "A-original": 0,
+            "B-arbitrate": 0,
+            "C-local-coordinate": 0
+          },
+          "final_covered": {
+            "A-original": 253,
+            "B-arbitrate": 253,
+            "C-local-coordinate": 253
+          },
+          "lost_control": {
+            "A-original": 0,
+            "B-arbitrate": 0,
+            "C-local-coordinate": 0
+          }
+        },
+        "interior": {
+          "gt": 3572,
+          "existing_covered": 1984,
+          "new_covered": 29,
+          "novel": 2,
+          "novel_retained": {
+            "A-original": 0,
+            "B-arbitrate": 0,
+            "C-local-coordinate": 0
+          },
+          "final_covered": {
+            "A-original": 1080,
+            "B-arbitrate": 1080,
+            "C-local-coordinate": 1079
+          },
+          "lost_control": {
+            "A-original": 0,
+            "B-arbitrate": 0,
+            "C-local-coordinate": 1
+          }
+        }
+      },
+      "0.95": {
+        "all": {
+          "gt": 4028,
+          "existing_covered": 1210,
+          "new_covered": 10,
+          "novel": 1,
+          "novel_retained": {
+            "A-original": 0,
+            "B-arbitrate": 0,
+            "C-local-coordinate": 0
+          },
+          "final_covered": {
+            "A-original": 472,
+            "B-arbitrate": 472,
+            "C-local-coordinate": 472
+          },
+          "lost_control": {
+            "A-original": 0,
+            "B-arbitrate": 0,
+            "C-local-coordinate": 0
+          }
+        },
+        "border": {
+          "gt": 456,
+          "existing_covered": 253,
+          "new_covered": 0,
+          "novel": 0,
+          "novel_retained": {
+            "A-original": 0,
+            "B-arbitrate": 0,
+            "C-local-coordinate": 0
+          },
+          "final_covered": {
+            "A-original": 111,
+            "B-arbitrate": 111,
+            "C-local-coordinate": 111
+          },
+          "lost_control": {
+            "A-original": 0,
+            "B-arbitrate": 0,
+            "C-local-coordinate": 0
+          }
+        },
+        "interior": {
+          "gt": 3572,
+          "existing_covered": 957,
+          "new_covered": 10,
+          "novel": 1,
+          "novel_retained": {
+            "A-original": 0,
+            "B-arbitrate": 0,
+            "C-local-coordinate": 0
+          },
+          "final_covered": {
+            "A-original": 361,
+            "B-arbitrate": 361,
+            "C-local-coordinate": 361
+          },
+          "lost_control": {
+            "A-original": 0,
+            "B-arbitrate": 0,
+            "C-local-coordinate": 0
+          }
+        }
+      }
+    },
+    "existing_definition": "Union of all original+flip pre-WBF inputs and existing final strong-pool coordinates; all mapped local candidates before identity gating.",
+    "wall_s": 14.41988759895321,
+    "cpu_s": 14.417434967000005,
+    "exit_code": 0,
+    "gpu_forwards": 0
+  },
+  "primary_C_coverage": {
+    "0.9": {
+      "all": {
+        "gt": 4028,
+        "existing_covered": 2340,
+        "new_covered": 8,
+        "novel": 1,
+        "novel_retained": {
+          "A-original": 0,
+          "B-arbitrate": 0,
+          "C-local-coordinate": 0
+        },
+        "final_covered": {
+          "A-original": 1333,
+          "B-arbitrate": 1333,
+          "C-local-coordinate": 1332
+        },
+        "lost_control": {
+          "A-original": 0,
+          "B-arbitrate": 0,
+          "C-local-coordinate": 1
+        }
+      },
+      "border": {
+        "gt": 456,
+        "existing_covered": 356,
+        "new_covered": 0,
+        "novel": 0,
+        "novel_retained": {
+          "A-original": 0,
+          "B-arbitrate": 0,
+          "C-local-coordinate": 0
+        },
+        "final_covered": {
+          "A-original": 253,
+          "B-arbitrate": 253,
+          "C-local-coordinate": 253
+        },
+        "lost_control": {
+          "A-original": 0,
+          "B-arbitrate": 0,
+          "C-local-coordinate": 0
+        }
+      },
+      "interior": {
+        "gt": 3572,
+        "existing_covered": 1984,
+        "new_covered": 8,
+        "novel": 1,
+        "novel_retained": {
+          "A-original": 0,
+          "B-arbitrate": 0,
+          "C-local-coordinate": 0
+        },
+        "final_covered": {
+          "A-original": 1080,
+          "B-arbitrate": 1080,
+          "C-local-coordinate": 1079
+        },
+        "lost_control": {
+          "A-original": 0,
+          "B-arbitrate": 0,
+          "C-local-coordinate": 1
+        }
+      }
+    },
+    "0.95": {
+      "all": {
+        "gt": 4028,
+        "existing_covered": 1210,
+        "new_covered": 2,
+        "novel": 0,
+        "novel_retained": {
+          "A-original": 0,
+          "B-arbitrate": 0,
+          "C-local-coordinate": 0
+        },
+        "final_covered": {
+          "A-original": 472,
+          "B-arbitrate": 472,
+          "C-local-coordinate": 472
+        },
+        "lost_control": {
+          "A-original": 0,
+          "B-arbitrate": 0,
+          "C-local-coordinate": 0
+        }
+      },
+      "border": {
+        "gt": 456,
+        "existing_covered": 253,
+        "new_covered": 0,
+        "novel": 0,
+        "novel_retained": {
+          "A-original": 0,
+          "B-arbitrate": 0,
+          "C-local-coordinate": 0
+        },
+        "final_covered": {
+          "A-original": 111,
+          "B-arbitrate": 111,
+          "C-local-coordinate": 111
+        },
+        "lost_control": {
+          "A-original": 0,
+          "B-arbitrate": 0,
+          "C-local-coordinate": 0
+        }
+      },
+      "interior": {
+        "gt": 3572,
+        "existing_covered": 957,
+        "new_covered": 2,
+        "novel": 0,
+        "novel_retained": {
+          "A-original": 0,
+          "B-arbitrate": 0,
+          "C-local-coordinate": 0
+        },
+        "final_covered": {
+          "A-original": 361,
+          "B-arbitrate": 361,
+          "C-local-coordinate": 361
+        },
+        "lost_control": {
+          "A-original": 0,
+          "B-arbitrate": 0,
+          "C-local-coordinate": 0
+        }
+      }
+    }
+  },
+  "A_paired_stage_detail": {
+    "0.9": {
+      "novel_relative_original_input_and_final": 62,
+      "novel_retention": {
+        "input": 62,
+        "wbf": 2,
+        "pre200": 2,
+        "pool": 4,
+        "ranked": 4,
+        "nms": 3,
+        "final": 2
+      },
+      "paired_old_WBF_lost": 56,
+      "paired_new_WBF_gained": 54
+    },
+    "0.95": {
+      "novel_relative_original_input_and_final": 49,
+      "novel_retention": {
+        "input": 49,
+        "wbf": 3,
+        "pre200": 3,
+        "pool": 3,
+        "ranked": 3,
+        "nms": 3,
+        "final": 3
+      },
+      "paired_old_WBF_lost": 18,
+      "paired_new_WBF_gained": 24
+    },
+    "cpu_s": 0.030794758000000002
+  },
+  "C_primary_exit_code": 0,
+  "host_final_state": {
+    "research_service_main_pids": 0,
+    "research_service_exit_codes": 0,
+    "gpu_memory_used_mib": 12,
+    "no_additional_workload_started": true,
+    "shared_gpu_lock_available": true,
+    "cuda_compute_processes": 0
+  },
+  "receipt_kind": "consolidated delivery; original runtime complete*.json and all116 C-score preserved remotely",
+  "remote_delivery_path": "/home/luqie/projects/mmd/runs/ops/frozen-inference-20261211/delivery/complete.json",
+  "C_cpu_accounting": {
+    "route_cpu_s": 74.509565954,
+    "original_all116_score_cpu_s": 72.55303254,
+    "primary_smallmedium_score_cpu_s": 84.132046307,
+    "legacy_all116_coverage_cpu_s": 14.417434967,
+    "sum_cpu_s": 245.612079768
+  }
+}
