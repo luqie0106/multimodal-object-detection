@@ -141,7 +141,12 @@ def taskC(a,d):
     for g in ('high','low'):
         rs=[r for r in rows if r['group']==g];group[g]=dict(paired=len(rs),mean_delta_IoU_B=float(np.mean([r['IoU_B']-r['IoU_A'] for r in rs])) if rs else None,mean_delta_IoU_C=float(np.mean([r['IoU_C']-r['IoU_A'] for r in rs])) if rs else None,win_B=sum(r['IoU_B']>r['IoU_A'] for r in rs),win_C=sum(r['IoU_C']>r['IoU_A'] for r in rs))
     write(a.out/'target-pairs.json',rows)
-    return dict(experiment='C-sparse-Final60-20261211',counts=count,match_rate=count['matched']/len(route) if route else 0.,metrics=result,target_groups=group,C_vs_B_mAP_pp=100*(mc['mAP50-95']-mb['mAP50-95']),C_vs_B_AP90_pp=100*(mc['AP90']-mb['AP90']),decision='research-arbitration' if bpass and not cpass else 'research-new-geometry' if cpass else 'stop',limitations=['GT is only used for posthoc paired IoU and scoring, never routing/matching.','Target IoU attribution keeps anchor GT identity; targets without IoU>=.50 GT match are excluded only from local IoU summaries, never AP.','All comparisons retain original scores, categories, order and per-image candidate count. No score recalibration or NMS rerun.','Low-disagreement control shares model/crop rule, but is observational, not a randomized causal route test.'])
+    ss,_=streams(d,True)
+    available={s:sum([bank[s] for _,bank,_ in ss],[])+base[s] for s in d['stems']}
+    all_local={s:[] for s in d['stems']}
+    for r in route:all_local[r['stem']]+=raw[r['id']]
+    cov=coverage(d,available,all_local,preds,'A-original')
+    return dict(experiment='C-sparse-Final60-20261211',counts=count,match_rate=count['matched']/len(route) if route else 0.,metrics=result,target_groups=group,coverage=cov,C_vs_B_mAP_pp=100*(mc['mAP50-95']-mb['mAP50-95']),C_vs_B_AP90_pp=100*(mc['AP90']-mb['AP90']),decision='research-arbitration' if bpass and not cpass else 'research-new-geometry' if cpass else 'stop',limitations=['GT is only used for posthoc paired IoU and scoring, never routing/matching.','Target IoU attribution keeps anchor GT identity; targets without IoU>=.50 GT match are excluded only from local IoU summaries, never AP.','All comparisons retain original scores, categories, order and per-image candidate count. No score recalibration or NMS rerun.','Low-disagreement control shares model/crop rule, but is observational, not a randomized causal route test.'])
 
 def main(a):
     start=time.monotonic();cpu=time.process_time();d=load(a)

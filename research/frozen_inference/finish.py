@@ -21,5 +21,5 @@ r['A_total_cpu_s']=(r['tasks']['A']['cpu_s'] or 0)+(r['A_geometry_supplement'] o
 r['historical_decision']=json.loads((R/'runs/ops/flip-tta-20261211/h600/decision.json').read_text())['decision']
 r['historical_decision_unchanged']=hashlib.sha256((R/'runs/ops/flip-tta-20261211/h600/decision.json').read_bytes()).hexdigest()=='181a027d1843b388cf3789cf47830f0782e93966a30cdc34ba9ee81655f2dac5'
 r.update(test_reads=0,production=False,upload=False,training=False,exit_code=0 if all(v['status']=='complete' for v in r['tasks'].values()) else 1)
-(O/'complete.json').write_text(json.dumps(r,indent=2,allow_nan=False)+'\n');print(json.dumps(r),flush=True)
+(O/'complete-primary.json').write_text(json.dumps(r,indent=2,allow_nan=False)+'\n');print(json.dumps(r),flush=True)
 raise SystemExit(r['exit_code'])
