@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "scope": "Swin-B 36 epoch checkpoint provenance and independent synthetic operator validation",
+  "upstream": {
+    "source_commit": "26653521e47157fdd819e764b4bb949057ea9f3b",
+    "config": "projects/configs/co_deformable_detr/co_deformable_detr_swin_base_3x_coco.py",
+    "coco_ap_reported": 57.5
+  },
+  "checkpoint": {
+    "filename": "co_deformable_detr_swin_base_3x_coco.pth",
+    "official_source": "https://drive.google.com/file/d/1uX-9_Eb38FBjyA5HCkEeBwm_TWRRMAFX/view",
+    "download_exit_code": 0,
+    "bytes": 507000751,
+    "sha256": "56b80502c1b57cd8ffe272c66fb005158d4a25243102dd1a4396d98d5af7b2ba",
+    "published_hash_reference": "https://huggingface.co/dronefreak/co-deformable-detr-swin-b-3x-coco",
+    "competition_weight_eligibility": "unconfirmed",
+    "used_by_operator_probe": false
+  },
+  "server_root": "/root/autodl-tmp/r46",
+  "installation": {
+    "attempts": [
+      {
+        "directory": "codetr-legacy-86q5KykD",
+        "exit_code": 143,
+        "outcome": "Stopped during slow PyPI package downloads. Launcher receipt records the interruption."
+      },
+      {
+        "directory": "codetr-legacy-mirror-wmfIeL6t",
+        "exit_code": 143,
+        "outcome": "Python and foundational packages installed. Stopped only the slow official-CDN torch pip download after saving its prefix bytes."
+      },
+      {
+        "directory": "codetr-legacy-resume-B8hyePw7",
+        "exit_code": 0,
+        "outcome": "Reused the dedicated Python environment and resumed the torch wheel using the HTTPS mirror.",
+        "reused_download_bytes": 25466880
+      }
+    ],
+    "environment": "codetr-legacy-mirror-wmfIeL6t/py37",
+    "reported_environment_disk": "4.1 GiB",
+    "pip_check": "No broken requirements found.",
+    "versions": {
+      "python": "3.7.11",
+      "platform": "Linux-5.4.0-126-generic-x86_64-with-debian-bookworm-sid",
+      "torch": "1.11.0+cu113",
+      "torchvision": "0.12.0+cu113",
+      "torch_cuda": "11.3",
+      "mmcv": "1.5.0",
+      "mmdet": "2.25.3"
+    },
+    "wheel_sha256": {
+      "torch": "f56333470daea3c97078b37607e0035cccf72fc5c36fd84546e1a4b8d9944f2b",
+      "torchvision": "8bfaa4b594fee47418423b531edc4e57be750dcb0ff401ccb1257dfecbec1b30",
+      "mmcv_full": "6ec1496f23a347eddae63ac8007b4136d600d5977f1fc029fd8b4404318082cd"
+    }
+  },
+  "native_probe": {
+    "directory": "codetr-sm75-utOH58R0",
+    "exit_code": 1,
+    "passed_operations": [
+      "mmcv_multiscale_deformable_attention_fp32",
+      "mmcv_multiscale_deformable_attention_amp_dtype",
+      "mmcv_nms_fp32"
+    ],
+    "failures": [
+      {
+        "name": "mmcv_multiscale_deformable_attention_fp16_explicit",
+        "error": "RuntimeError: \"ms_deform_attn_forward_cuda\" not implemented for 'Half'"
+      },
+      {
+        "name": "mmcv_roi_align_fp32",
+        "error": "TypeError: apply() takes no keyword arguments"
+      }
+    ]
+  },
+  "adapted_probe": {
+    "directory": "codetr-sm75-adapted-OnvWa67A",
+    "exit_code": 0,
+    "passed": true,
+    "device": "NVIDIA GeForce RTX 2080 Ti",
+    "compute_capability": "7.5",
+    "native_deform_attention_fp16_supported": false,
+    "operations": [
+      {
+        "name": "mmcv_multiscale_deformable_attention_fp32",
+        "ok": true,
+        "output_dtype": "torch.float32",
+        "backward_completed": true,
+        "peak_allocated_bytes": 138240,
+        "peak_reserved_bytes": 2097152,
+        "gradient_checks": [
+          {
+            "input": "value",
+            "grad_present": true,
+            "grad_finite": true,
+            "grad_nonzero": true
+          },
+          {
+            "input": "sampling_locations",
+            "grad_present": true,
+            "grad_finite": true,
+            "grad_nonzero": true
+          },
+          {
+            "input": "attention_logits",
+            "grad_present": true,
+            "grad_finite": true,
+            "grad_nonzero": true
+          }
+        ]
+      },
+      {
+        "name": "mmcv_multiscale_deformable_attention_fp16_explicit",
+        "ok": false,
+        "error": "RuntimeError: \"ms_deform_attn_forward_cuda\" not implemented for 'Half'",
+        "expected_unsupported_dtype": true,
+        "gradient_checks": []
+      },
+      {
+        "name": "mmcv_multiscale_deformable_attention_amp_dtype",
+        "ok": true,
+        "output_dtype": "torch.float32",
+        "backward_completed": true,
+        "peak_allocated_bytes": 138240,
+        "peak_reserved_bytes": 2097152,
+        "gradient_checks": [
+          {
+            "input": "value",
+            "grad_present": true,
+            "grad_finite": true,
+            "grad_nonzero": true
+          },
+          {
+            "input": "sampling_locations",
+            "grad_present": true,
+            "grad_finite": true,
+            "grad_nonzero": true
+          },
+          {
+            "input": "attention_logits",
+            "grad_present": true,
+            "grad_finite": true,
+            "grad_nonzero": true
+          }
+        ]
+      },
+      {
+        "name": "mmcv_attention_module_torch_amp_fp32_adapter",
+        "ok": true,
+        "output_dtype": "torch.float16",
+        "query_dtype": "torch.float16",
+        "value_dtype": "torch.float16",
+        "projection_weight_dtype": "torch.float32",
+        "backward_completed": true,
+        "peak_allocated_bytes": 214528,
+        "peak_reserved_bytes": 2097152,
+        "gradient_checks": [
+          {
+            "input": "query_input",
+            "grad_present": true,
+            "grad_finite": true,
+            "grad_nonzero": true
+          },
+          {
+            "input": "value_input",
+            "grad_present": true,
+            "grad_finite": true,
+            "grad_nonzero": true
+          },
+          {
+            "input": "surrounding_projection",
+            "grad_present": true,
+            "grad_finite": true,
+            "grad_nonzero": true
+          },
+          {
+            "input": "attention_value_projection",
+            "grad_present": true,
+            "grad_finite": true,
+            "grad_nonzero": true
+          },
+          {
+            "input": "attention_sampling_offsets",
+            "grad_present": true,
+            "grad_finite": true,
+            "grad_nonzero": true
+          }
+        ]
+      },
+      {
+        "name": "mmcv_roi_align_fp32",
+        "ok": true,
+        "output_dtype": "torch.float32",
+        "backward_completed": true,
+        "peak_allocated_bytes": 19456,
+        "peak_reserved_bytes": 2097152,
+        "gradient_checks": [
+          {
+            "input": "feature",
+            "grad_present": true,
+            "grad_finite": true,
+            "grad_nonzero": true
+          }
+        ]
+      },
+      {
+        "name": "mmcv_nms_fp32",
+        "ok": true,
+        "output_dtype": "torch.float32",
+        "forward_completed": true,
+        "peak_allocated_bytes": 6656,
+        "gradient_checks": []
+      }
+    ],
+    "used_competition_data": false,
+    "loaded_checkpoint": false,
+    "end_to_end_detector_training": false
+  }
+}

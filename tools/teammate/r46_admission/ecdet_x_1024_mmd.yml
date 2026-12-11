@@ -1,0 +1,106 @@
+# Adapted from EdgeCrafter ecdetseg/configs/ecdet/ecdet_x.yml at d8752b7.
+# See EDGECRAFTER_LICENSE.md. The admission launcher uses a separate config
+# tree with copies of the upstream includes to preserve the pinned checkout.
+__include__: [
+  '../dataset/coco.yml',
+  'ecdet.yml',
+]
+
+output_dir: outputs/ecdet_x_1024_mmd
+
+# MMD COCO annotations already use contiguous class IDs 0..11.
+num_classes: 12
+remap_mscoco_category: False
+
+train_dataloader:
+  dataset:
+    img_folder: /root/autodl-tmp/mmd/datasets/Train2000/visible
+    ann_file: /root/autodl-tmp/dfine_work/coco/train.json
+    transforms:
+      ops:
+        - {type: Mosaic, output_size: 512, rotation_range: 10, translation_range: [0.1, 0.1], scaling_range: [0.5, 1.5], fill_value: 0, max_cached_images: 50, random_pop: True}
+        - {type: RandomPhotometricDistort, p: 0.5}
+        - {type: RandomZoomOut, fill: 0}
+        - {type: RandomIoUCrop, p: 0.8}
+        - {type: SanitizeBoundingBoxes, min_size: 1}
+        - {type: RandomHorizontalFlip}
+        - {type: Resize, size: [1024, 1024]}
+        - {type: SanitizeBoundingBoxes, min_size: 1}
+        - {type: ConvertPILImage, dtype: 'float32', scale: True}
+        - {type: Normalize, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+        - {type: ConvertBoxes, fmt: 'cxcywh', normalize: True}
+      # Retain ECDet-X's strong-augmentation window; for the 1-epoch admission
+      # run, stop_epoch=1 avoids YAMLConfig's automatic epochs-2 adjustment.
+      mosaic_epoch: 24
+      mosaic_prob: 1
+      stop_epoch: 1
+  collate_fn:
+    mixup_prob: 0
+    mixup_epoch: 24
+  total_batch_size: 1 # Single-GPU batch; override for available memory.
+
+val_dataloader:
+  dataset:
+    img_folder: /root/autodl-tmp/mmd/datasets/Train2000/visible
+    ann_file: /root/autodl-tmp/dfine_work/coco/val.json
+    transforms:
+      ops:
+        - {type: Resize, size: [1024, 1024]}
+        - {type: ConvertPILImage, dtype: 'float32', scale: True}
+        - {type: Normalize, mean: [0.485, 0.456, 0.406], std: [0.229, 0.224, 0.225]}
+  total_batch_size: 1
+
+ViTAdapter:
+  name: ecvitsplus
+  embed_dim: 384
+  num_heads: 6
+  proj_dim: 256
+  interaction_indexes: [10, 11]
+  ffn_ratio: 6
+  # Prevent ViTAdapter from falling back to torch.hub.load_state_dict_from_url.
+  # This is a scratch run; no external pretrained checkpoint is used.
+  weights_path: null
+  skip_load_backbone: True
+
+HybridEncoder:
+  in_channels: [256, 256, 256]
+  hidden_dim: 256
+  depth_mult: 1
+  expansion: 1.5
+  dim_feedforward: 2048
+
+ECTransformer:
+  feat_channels: [256, 256, 256]
+  hidden_dim: 256
+  num_layers: 4
+  eval_idx: -1
+  dim_feedforward: 2048
+
+optimizer:
+  type: AdamW
+  params:
+    -
+      # except norm/bn/bias in backbone
+      params: '^(?=.*.backbone)(?!.*(?:norm|bn|bias)).*$'
+      lr: 0.0000025
+    -
+      # including all norm/bn/bias in backbone
+      params: '^(?=.*.backbone)(?=.*(?:norm|bn|bias)).*$'
+      lr: 0.0000025
+      weight_decay: 0.
+    -
+      # including all norm/bn/bias except for the backbone
+      params: '^(?!.*\.backbone)(?=.*(?:norm|bn|bias)).*$'
+      weight_decay: 0.
+  lr: 0.0005
+  betas: [0.9, 0.999]
+  weight_decay: 0.000125
+
+# Safe admission default: one complete epoch. Longer runs must be explicitly
+# bounded by the probe launcher; this config is not a long-training preset.
+epochs: 1
+warmup_iter: 2000
+lr_gamma: 0.5
+
+# H=1024 drives both validation resize and the ECDet evaluation feature grid.
+eval_spatial_size: [1024, 1024]

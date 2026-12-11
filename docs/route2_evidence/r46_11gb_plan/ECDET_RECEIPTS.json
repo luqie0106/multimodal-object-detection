@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "scope": "Aggregate of archived ECDet-X admission receipts; no images, labels, predictions, logs, or checkpoint binaries included.",
+  "archive": {
+    "path": "runs/ops/r46-11gb-admission/ecdet-admission-evidence/ecdet-admission-evidence.tar.gz",
+    "sha256": "1738a7ee404967b5087a28b1e026291cc525c9c7b77d1a9c37cdb4da38338d72",
+    "sha256_matches_expected": true
+  },
+  "sources": {
+    "report": "docs/route2_evidence/r46_11gb_plan/RESULTS.md",
+    "receipts": [
+      "install.exit and stage install exit files",
+      "stages/00-checkpoint-audit/checkpoint_audit.json",
+      "source_geometry_audit.json",
+      "stages/01-sm75-fp16/operators.json",
+      "stages/02-batch1/probe_step_b1.json",
+      "stages/03-batch2/probe_step_b2.json",
+      "stages/04-epoch-b2/probe_epoch_b2.json",
+      "stages/05-resume-b2/probe_resume_b2.json",
+      "stages/05-resume-b2-retry/probe_resume_b2.json",
+      "post-epoch-b2/epoch_checkpoint.sha256",
+      "post-epoch-b2-retry/epoch_checkpoint.sha256",
+      "stages/06-h600-export/export.json",
+      "stages/07-h600-score/score.json"
+    ]
+  },
+  "installation": {
+    "python": "3.11.18",
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "cuda_build": "12.4",
+    "numpy": "2.0.1",
+    "scipy": "1.16.0",
+    "conda_create_exit": 0,
+    "pip_torch_exit": 0,
+    "pip_deps_exit": 0,
+    "pip_check_exit": 0,
+    "pip_freeze_exit": 0,
+    "imports_exit": 0,
+    "install_exit": 0,
+    "pip_check": "No broken requirements found"
+  },
+  "sm75": {
+    "device": "NVIDIA GeForce RTX 2080 Ti",
+    "compute_capability": "7.5",
+    "reported_memory_bytes": 11546394624,
+    "wheel_arches_include_sm75": true,
+    "native_bf16": false,
+    "fp16_autocast_ops_passed": [
+      "linear_matmul",
+      "layer_norm",
+      "softmax",
+      "grid_sample",
+      "interpolate_bilinear",
+      "scaled_dot_product_attention",
+      "torch_multihead_attention",
+      "native_ms_deformable_attention",
+      "decoder_MSDeformableAttention"
+    ],
+    "all_ops_backward_completed": true,
+    "ops_errors": []
+  },
+  "structural_audit": {
+    "status": "passed",
+    "source_checkpoint_sha256": "be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c",
+    "source_tensors": 775,
+    "target_state_keys": 775,
+    "strict_load": true,
+    "strict_missing_keys": [],
+    "strict_unexpected_keys": [],
+    "external_pretraining_used_for_training": false,
+    "weights_written_by_audit": false,
+    "images_read_by_audit": 0,
+    "input_resolution_change": {
+      "source_checkpoint_resolution": 640,
+      "target_resolution": 1024,
+      "anchors_source": [1, 8400, 4],
+      "anchors_regenerated": [1, 21504, 4],
+      "valid_mask_source": [1, 8400, 1],
+      "valid_mask_regenerated": [1, 21504, 1],
+      "architecture_regenerates_anchors_and_mask": true,
+      "source_anchor_or_mask_values_loaded": false
+    },
+    "class_change": {
+      "source_classes": 80,
+      "target_classes": 12,
+      "source_denoising_embedding_rows": 81,
+      "target_denoising_embedding_rows": 13,
+      "allowed_shape_difference_groups": [
+        "enc_score_head",
+        "dec_score_head",
+        "denoising_class_embed",
+        "decoder.anchors",
+        "decoder.valid_mask"
+      ],
+      "class_tensors_audited": 11,
+      "coco_rows_transferred": ["person", "boat", "bicycle", "car"],
+      "target_rows_left_initialized": ["animal", "seat", "sign", "ball", "light", "garbage can", "uav", "tricycle"],
+      "denoising_padding_row_left_initialized": true
+    },
+    "geometry_source_matches_pinned_upstream": {
+      "ecvit.py": true,
+      "hybrid_encoder.py": true
+    }
+  },
+  "training_probes": {
+    "input_hw": [1024, 1024],
+    "train_images": 1400,
+    "validation_images": 600,
+    "train_validation_overlap": 0,
+    "classes": 12,
+    "initialization": "random",
+    "amp_dtype": "float16",
+    "batch1_short": {
+      "status": "passed",
+      "batches": 8,
+      "optimizer_steps": 3,
+      "optimizer_skips": 5,
+      "images_per_second": 1.4628314099,
+      "peak_allocated_bytes": 2896907264,
+      "peak_reserved_bytes": 2975858688,
+      "final_lr_by_group": [3.0625e-11, 3.0625e-11, 6.125e-9, 6.125e-9]
+    },
+    "batch2_short": {
+      "status": "passed",
+      "batches": 8,
+      "optimizer_steps": 4,
+      "optimizer_skips": 4,
+      "images_per_second": 2.2987093405,
+      "peak_allocated_bytes": 4789678080,
+      "peak_reserved_bytes": 5024776192,
+      "final_lr_by_group": [3.0625e-11, 3.0625e-11, 6.125e-9, 6.125e-9]
+    },
+    "batch2_full_epoch": {
+      "status": "passed",
+      "epochs_completed": 1,
+      "iterations": 700,
+      "optimizer_steps": 695,
+      "optimizer_skips": 5,
+      "skipped_zero_based_steps": [0, 1, 2, 3, 144],
+      "final_grad_scaler_scale": 2048,
+      "elapsed_seconds": 397.6355221123,
+      "images_per_second": 3.5208122065,
+      "peak_allocated_bytes": 4844147200,
+      "peak_reserved_bytes": 5079302144,
+      "final_lr_by_group": [3.05375625e-7, 3.05375625e-7, 6.1075125e-5, 6.1075125e-5],
+      "lr_schedule": {
+        "warmup_iterations": 2000,
+        "epoch_iterations": 700,
+        "warmup_covers_epoch": true,
+        "cosine_branch_reachable": false
+      },
+      "checkpoint_sha256": "07f610d5da3961152a4b8e3d411d86368c92b400dadd75892d7dfb4f8c9b0dd2",
+      "checkpoint_last_epoch": 0,
+      "checkpoint_contains": ["criterion", "date", "ema", "last_epoch", "model", "optimizer", "postprocessor", "scaler"]
+    }
+  },
+  "resume": {
+    "checkpoint_sha256": "07f610d5da3961152a4b8e3d411d86368c92b400dadd75892d7dfb4f8c9b0dd2",
+    "first_attempt": {
+      "status": "failed",
+      "exit_code": 1,
+      "restored_state_exact": {"model_items": 775, "ema_items": 776, "optimizer_items": 2188, "scaler_items": 5, "last_epoch": 0},
+      "optimizer_steps": 0,
+      "optimizer_skips": 1,
+      "gradient_finite": false,
+      "grad_scaler": {"before": 2048, "after": 1024},
+      "failure": "no finite nonzero gradient was observed",
+      "peak_allocated_bytes": 4752487424,
+      "peak_reserved_bytes": 5255462912
+    },
+    "retry": {
+      "status": "passed",
+      "exit_code": 0,
+      "restored_state_exact": {"model_items": 775, "ema_items": 776, "optimizer_items": 2188, "scaler_items": 5, "last_epoch": 0},
+      "optimizer_steps": 1,
+      "optimizer_skips": 0,
+      "gradient_finite": true,
+      "grad_scaler": {"before": 2048, "after": 2048},
+      "peak_allocated_bytes": 4751469056,
+      "peak_reserved_bytes": 5255462912
+    }
+  },
+  "h600": {
+    "export": {
+      "status": "complete",
+      "input_hw": [1024, 1024],
+      "images": 600,
+      "candidates": 180000,
+      "seconds": 37.6772365421,
+      "images_per_second": 15.9247348019,
+      "peak_allocated_bytes": 429984768,
+      "peak_reserved_bytes": 522190848,
+      "checkpoint_sha256": "07f610d5da3961152a4b8e3d411d86368c92b400dadd75892d7dfb4f8c9b0dd2",
+      "candidate_sha256": "b0a66bde9fe711881380161a673086a0165c26b38cae16aeca247a07e23cb6d1",
+      "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+      "coco_sha256": "dc07c5f7be0d4018a1c9cceb2133bb58157f177635f2ee5136e6d4ff3873877f",
+      "config_sha256": "51d8a75256a2ee81910b7dd19032a0b3c9f78124466330b0014fb09d0ee49bb4",
+      "anchors_shape": [1, 21504, 4],
+      "valid_mask_shape": [1, 21504, 1],
+      "projection_max_abs_error_px": 0
+    },
+    "score": {
+      "status": "complete",
+      "images": 600,
+      "ground_truth": 4028,
+      "candidate_sha256": "b0a66bde9fe711881380161a673086a0165c26b38cae16aeca247a07e23cb6d1",
+      "holdout_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+      "checkpoint_sha256": "07f610d5da3961152a4b8e3d411d86368c92b400dadd75892d7dfb4f8c9b0dd2",
+      "mAP50": 0.0001144725285,
+      "mAP50_95": 0.00001993702794,
+      "AP75": 0,
+      "scope": "H600 internal admission only; one epoch from random initialization"
+    }
+  },
+  "report_claims_check": {
+    "mismatches": [],
+    "notes": [
+      "Reported SM75, package versions, all nine operator results, structural tensor shapes, batch/epoch resources, skipped epoch steps and final LR, resume restore counts and retry status, H600 counts/metrics/hashes, and raw archive checksum agree with the receipts checked.",
+      "The archive confirms the single-epoch checkpoint SHA-256 but does not contain the checkpoint binary or a byte-size receipt; RESULTS.md's 799504146-byte checkpoint size is not independently verifiable from this archive.",
+      "The archive does not contain a Python-environment disk-usage receipt; RESULTS.md's 6.1 GiB environment-size claim is not independently verifiable from this archive.",
+      "Original Python 3.10 installation-attempt details cited in RESULTS.md are outside this successful-install archive; this aggregate records the archived Python 3.11 install attempt."
+    ]
+  }
+}
