@@ -278,7 +278,9 @@ def build(a, p, cfg, tuning=True):
     optimizer = cfg.optimizer
     _ = cfg.lr_scheduler  # Native scheduler seeds optimizer initial_lr, as in BaseSolver.
     schedule = schedule_class(FlatCosineLRScheduler)(optimizer, lr_gamma=cfg.lr_gamma,
-        iter_per_epoch=1400 // p['batch_size'], total_epochs=100, warmup_iter=cfg.warmup_iter,
+        iter_per_epoch=1400 // p['batch_size'], total_epochs=100,
+        # Rebuild the original scheduler for strict e100 restore. Final120 replaces it before training.
+        warmup_iter=p['warmup_epochs'] * (1400 // p['batch_size']),
         flat_epochs=p['flat_epoch'], no_aug_epochs=p['no_aug_epoch'])
     scaler = torch.cuda.amp.GradScaler(enabled=a.device.startswith('cuda'))
     objects = {'model': model, 'ema': cfg.ema.to(a.device), 'optimizer': optimizer,
