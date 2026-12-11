@@ -1,0 +1,208 @@
+{
+  "experiment_id": "c4-final120-77f7fd4",
+  "training_commit": "77f7fd469aaba984d16cc51cdbfb920314bc0c7b",
+  "gpu_job_root": "/root/autodl-tmp/c4-final120-77f7fd4",
+  "planned_endpoint": 120,
+  "first_attempt": {
+    "commit": "1ff2814a81bb21dcddc6130926f5b6eef63ed429",
+    "root": "/root/autodl-tmp/c4-final120-1ff2814",
+    "fit_exit_code": 1,
+    "cause": "Native e100 schedule reconstruction used the new zero warmup rather than the original warmup specification."
+  },
+  "exit_codes": {
+    "fit-e101": 75,
+    "restore-e101": 0,
+    "export-e101": 0,
+    "admission": 0
+  },
+  "restore_e100": {
+    "source_epoch": 100,
+    "next_zero_based_epoch": 100,
+    "scheduler_last_iter": 69999,
+    "optimizer_steps": 8786,
+    "ema_updates": 8786,
+    "grad_scaler": {
+      "scale": 32,
+      "growth_factor": 2,
+      "backoff_factor": 0.5,
+      "growth_interval": 2000,
+      "_growth_tracker": 1585
+    },
+    "rng_sources": [
+      "cuda",
+      "numpy",
+      "python",
+      "torch"
+    ],
+    "lrs": [
+      0.00000125,
+      0.000125,
+      0.000125
+    ]
+  },
+  "restore_e101": {
+    "source_epoch": 101,
+    "next_zero_based_epoch": 101,
+    "scheduler_last_iter": 70699,
+    "optimizer_steps": 8874,
+    "ema_updates": 8874,
+    "grad_scaler": {
+      "scale": 32,
+      "growth_factor": 2,
+      "backoff_factor": 0.5,
+      "growth_interval": 2000,
+      "_growth_tracker": 1673
+    },
+    "rng_sources": [
+      "cuda",
+      "numpy",
+      "python",
+      "torch"
+    ],
+    "lrs": [
+      0.0000012461630216100537,
+      0.00012461630216100536,
+      0.00012461630216100536
+    ]
+  },
+  "recipe": {
+    "batch_size": 2,
+    "accumulate": 8,
+    "imgsz": 1024,
+    "workers": 4,
+    "amp": "FP16",
+    "optimizer": {
+      "type": "AdamW",
+      "params": [
+        {
+          "params": "^(?=.*backbone)(?!.*norm|bn).*$",
+          "lr": 0.00000125
+        },
+        {
+          "params": "^(?=.*(?:encoder|decoder))(?=.*(?:norm|bn)).*$",
+          "weight_decay": 0
+        }
+      ],
+      "lr": 0.000125,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "weight_decay": 0.000125
+    },
+    "ema": {
+      "type": "ModelEMA",
+      "decay": 0.9999,
+      "warmups": 1000,
+      "start": 0
+    },
+    "tail": {
+      "start_epoch": 100,
+      "end_epoch": 120,
+      "microbatches_per_epoch": 700,
+      "base_lrs": [
+        0.00000125,
+        0.000125,
+        0.000125
+      ],
+      "lr_end_fraction": 0.5,
+      "augmentation_stop_epoch": 88,
+      "warmup_iter": 0,
+      "parent_sha256": "ce9127da2f044c1d6c0602391f1267d1abe604c5b0be99f141c9cb838175d12c"
+    },
+    "weak_transforms": [
+      "SanitizeBoundingBoxes",
+      "RandomHorizontalFlip",
+      "Resize",
+      "SanitizeBoundingBoxes",
+      "ConvertPILImage",
+      "ConvertBoxes"
+    ]
+  },
+  "e101": {
+    "epoch": 101,
+    "elapsed_seconds": 311.799800619483,
+    "epoch_seconds": 311.7703395038843,
+    "peak_allocated_mib": 6200.42919921875,
+    "peak_reserved_mib": 6498,
+    "device_total_mib": 11004.5,
+    "optimizer_steps_max": 8874,
+    "optimizer_boundaries_total": 8888,
+    "amp_skipped_boundaries_total": 14,
+    "ema_updates": 8874,
+    "lr_clock": "consumed microbatches, applied before each microbatch",
+    "lrs": [
+      0.0000012461630216100537,
+      0.00012461630216100536,
+      0.00012461630216100536
+    ],
+    "augmentation": {
+      "epoch": 100,
+      "stop_epoch": 88,
+      "closed_transforms": [
+        "Mosaic",
+        "RandomPhotometricDistort",
+        "RandomZoomOut",
+        "RandomIoUCrop"
+      ],
+      "mixup_enabled": false,
+      "multiscale_enabled": false
+    },
+    "continuation_microbatches": 700,
+    "continuation_boundaries": 88,
+    "continuation_successful_updates": 88,
+    "continuation_amp_skips": 0,
+    "admission": {
+      "full_group_microbatches": 8,
+      "tail_group_microbatches": 4,
+      "first_boundary": [
+        70007,
+        [
+          0.0000012499996144135757,
+          0.00012499996144135756,
+          0.00012499996144135756
+        ]
+      ],
+      "tail_boundary": [
+        70699,
+        [
+          0.0000012461630216100537,
+          0.00012461630216100536,
+          0.00012461630216100536
+        ]
+      ],
+      "attempts": 88
+    }
+  },
+  "scoring_commit": "3fa1ede37089ccc01719a021b0a7a59e82227db9",
+  "unified_subset": {
+    "exit_code": 0,
+    "scope": "H600 admission sample",
+    "export": {
+      "checkpoint_epoch": 101,
+      "checkpoint_sha256": "a7937767ccd6a4a7e907cda0413f5d526a3af664856d0ce328ce99629b7318b5",
+      "candidate_sha256": "2c6b579c34233d02e1a667773d8248376df94b23cd87cc5591cd6a30f729a5ed",
+      "report_sha256": "04db32f43f4edc05cdca1af8cb2b671bbe951fd209036e0d3c47006167a38bee",
+      "inference_seconds": 4.503700032830238,
+      "images": 24
+    },
+    "metrics": {
+      "mAP50-95": 0.40079773651787776,
+      "AP50": 0.5965018991332443,
+      "AP75": 0.4007611027115842,
+      "AP90": 0.1403090639685086,
+      "AP95": 0.04654448912722189
+    },
+    "seconds": 0.043025300023145974
+  },
+  "tx_run_root": "/home/teammate/c4-final120-77f7fd4",
+  "formal_pid": 3479,
+  "pool_inputs": {
+    "source": "original TX scorer path checks",
+    "control_cache_sha256": {
+      "P2": "ed66ccb06a8f715bd8e8369c212a0a8f3415827c2e341d94502103b232d958ca",
+      "P13": "e516bf52db0f03692dad621d2d196972be8239e667381c4e0fadb634cef1c959"
+    },
+    "reviewed_scene_map": "runs/val/mmd-r4a-scene-reviewed.json"
+  }
+}
