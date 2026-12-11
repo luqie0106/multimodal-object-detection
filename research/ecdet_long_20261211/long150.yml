@@ -1,0 +1,14 @@
+__include__: ['/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/config-overlay-03/ecdet/ecdet_x_tx_1024_mmd_formal.yml']
+epochs: 150
+warmup_iter: 2000
+flat_epoch: 24
+lr_gamma: 0.5
+checkpoint_freq: 10
+train_dataloader:
+  dataset:
+    transforms:
+      mosaic_epoch: 24
+      stop_epoch: 145
+  collate_fn:
+    mixup_prob: 0
+    mixup_epoch: 24

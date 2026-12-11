@@ -1,0 +1,20 @@
+[Unit]
+Description=MMD authorized serial training queue
+After=default.target
+[Service]
+Type=simple
+WorkingDirectory=/home/luqie/projects/mmd
+ExecStart=/usr/bin/python3 /home/luqie/projects/mmd/runs/ops/training-queue/queue.py worker
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillMode=control-group
+Environment=PYTHONUNBUFFERED=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+MemoryHigh=9G
+MemoryMax=10G
+MemorySwapMax=0
+[Install]
+WantedBy=default.target
