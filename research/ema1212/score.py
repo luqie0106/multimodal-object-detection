@@ -79,7 +79,7 @@ def execute(name):
         raw=E.unpack(P.read(out/'candidates.json.gz'))
         cand={s:nms([b for b in raw[s] if b.confidence>=.001],.7) for s in stems}
         ref=E.unpack(P.read(ec/'final_export/final_ema_h600_nms70_top100.json')['rows'])
-        res['single']=compare({s:submit(cand[s],0) for s in stems},ref,'ec50')
+        res['single']=compare(E.unpack(P.read(out/'nms70.json.gz')),ref,'ec50')
         d['cand']['ECDet']=cand
     else:
         path=archive/'c4-final120-77f7fd4/Final120-H600/candidates.json.gz' if arm=='E120' else out/'candidates.json.gz'

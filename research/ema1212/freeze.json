@@ -1,12 +1,41 @@
 {
- "arms": ["prodEC150"],
- "reference": "runs/ops/ecdet-production-20261210/run/P13+ECDet2/results.zip",
- "reference_sha256": "711f6ba58f020073c02b8f36716a543a2ab7f6dbcb0b4682d78633058123fd71",
- "reference_score_source": "Captain's records, 60.5%, no independent upload receipt",
- "historical_plan_sha256": "7c3add90d3832cce0aeb18b5456d8a9c9f26d2b3a54f4dc21444d039e5d05f22",
- "job": {"version":"V38","r45":[["R45Final",4.0],["R45Best",4.0]],"tau":0.001,"family":[["ECDet",2.0]],"replace_c3":false},
- "total":46.5,
- "change":"Only ECDet Final50 EMA -> Final150 EMA, original view, weight 2.0, BF16 1024 + FP32 native top300, >=.001 class NMS .70; unchanged P13 fusion, all600 head and postprocessing.",
- "checkpoint_sha256":"701e1ad05c584d40b5dc81853ff82a21d8d254df25a9cce96bae321046abb5e1",
- "excluded":"C4 Final120: H600 NMS70 +1.8820pp but P2 -0.0146pp and P13 -0.0988pp, both paired intervals cross zero. No positive fixed-pool support."
+  "arms": [
+    "prodEC150",
+    "prodC4120"
+  ],
+  "reference": "runs/ops/ecdet-production-20261210/run/P13+ECDet2/results.zip",
+  "reference_sha256": "711f6ba58f020073c02b8f36716a543a2ab7f6dbcb0b4682d78633058123fd71",
+  "reference_score_source": "Captain's records, 60.5%, no independent upload receipt",
+  "historical_plan_sha256": "7c3add90d3832cce0aeb18b5456d8a9c9f26d2b3a54f4dc21444d039e5d05f22",
+  "job": {
+    "version": "V38",
+    "r45": [
+      [
+        "R45Final",
+        4.0
+      ],
+      [
+        "R45Best",
+        4.0
+      ]
+    ],
+    "tau": 0.001,
+    "family": [
+      [
+        "ECDet",
+        2.0
+      ]
+    ],
+    "replace_c3": false
+  },
+  "total": 46.5,
+  "checkpoint_sha256": {
+    "prodEC150": "701e1ad05c584d40b5dc81853ff82a21d8d254df25a9cce96bae321046abb5e1",
+    "prodC4120": "4279eb974e510d806a704ef55af8593a88a037a8d2402db9624007ce995e7fda"
+  },
+  "changes": {
+    "prodEC150": "Only ECDet Final50 EMA -> Final150 EMA, original view, weight 2.0, BF16 1024 + FP32 native top300, >=.001 class NMS .70; unchanged P13 fusion, all600 head and postprocessing.",
+    "prodC4120": "Only C4 EMA100 -> EMA120. Weight 4, both WBF .70 and native supplement .90, original RGB1024 FP32 top300, retain ECDet50."
+  },
+  "scope": "Two separate P13 external checks approved by captain before new Test1000 outputs. C4 exception does not grant production replacement. No joint arm, tuning or submission."
 }

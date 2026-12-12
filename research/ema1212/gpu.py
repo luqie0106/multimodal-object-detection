@@ -82,12 +82,12 @@ def main(arm):
     out=run/arm;out.mkdir(exist_ok=True)
     if (out/'export.json').exists():return
     torch.set_num_threads(2)
-    if not arm.startswith(('ec','prod')):
+    if not arm.startswith(('ec','prodEC')):
         torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
-    prod=arm=='prodEC150'
+    prod=arm.startswith('prod')
     if prod:
         frozen=json.loads((run/'freeze.json').read_text())
-        assert arm in frozen['arms'] and F.sha(paths[150])==frozen['checkpoint_sha256']
+        assert arm in frozen['arms'] and F.sha(paths[150 if arm=='prodEC150' else 120])==frozen['checkpoint_sha256'][arm]
     items=F.images(root,'test1000' if prod else 'h600',root/'datasets/Test1000')
     isec=arm.startswith('ec') or arm=='prodEC150'
     epoch=150 if arm=='prodEC150' else 50 if isec else 100 if '100' in arm else 120
@@ -103,6 +103,10 @@ def main(arm):
         with torch.inference_mode():bank=dict(ecdet(a,torch,w)(items,False))
     else:bank=dict(c4(w,items,arm.endswith('BN'),r))
     torch.cuda.synchronize()
+    if isec and not prod:
+        from ecdet_adapter import nms_top100
+        primary={k:nms_top100([x for x in v if x[5]>=.001],torch) for k,v in bank.items()}
+        with gzip.open(out/'nms70.json.gz','wt') as f:json.dump(primary,f,allow_nan=False)
     assert set(bank)=={x[0] for x in items}
     with gzip.open(out/'candidates.json.gz','wt',compresslevel=2) as f:json.dump(bank,f,allow_nan=False)
     r.update(images=len(bank),seconds=time.monotonic()-start,peak_MiB=torch.cuda.max_memory_allocated()/2**20,sha=F.sha(out/'candidates.json.gz'))
