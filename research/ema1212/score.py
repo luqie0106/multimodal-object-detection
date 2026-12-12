@@ -76,10 +76,14 @@ def execute(name):
         bank={s:nms(bank[s],.7) for s in stems}
         res['single']=P.read(rf/'fixed_pool/single.json')['endpoints']['R12-e50' if arm=='rf50' else 'lowenc-e50']['metrics']['mAP50-95']*100
     elif isec:
-        raw=E.unpack(P.read(out/'candidates.json.gz'))
+        raw=E.unpack(P.read(long/'final_export/final_ema_h600_raw_top300.json')['rows'] if arm=='ec150' else P.read(out/'candidates.json.gz'))
         cand={s:nms([b for b in raw[s] if b.confidence>=.001],.7) for s in stems}
         ref=E.unpack(P.read(ec/'final_export/final_ema_h600_nms70_top100.json')['rows'])
-        res['single']=compare(E.unpack(P.read(out/'nms70.json.gz')),ref,'ec50')
+        if arm=='ec150':
+            res['single']={k:100*v for k,v in P.read(long/'complete.json')['single_model'].items() if k in keys}
+        else:
+            primary=E.unpack(P.read(out/'nms70.json.gz'))
+            res['single']=compare({s:primary[s] for s in ref},ref,'ec50')
         d['cand']['ECDet']=cand
     else:
         path=archive/'c4-final120-77f7fd4/Final120-H600/candidates.json.gz' if arm=='E120' else out/'candidates.json.gz'
@@ -102,7 +106,10 @@ def execute(name):
             ctrl=ops/f'flip-tta-20261211/h600/{label}-hflip/predictions.json.gz' if flip else close/f'results/{cid}/predictions.json.gz'
             key=label+('-hflip' if flip else '')
             path=out/(key+'.json.gz')
-            if not path.exists():
+            if not path.exists() and not isrf:
+                pred=dict(map(predict,stems))
+                E.save_bank(path,pred)
+            elif not path.exists():
                 with mp.get_context('fork').Pool(3) as pool:
                     pred=dict(pool.map(predict,stems,chunksize=8))
                 E.save_bank(path,pred)

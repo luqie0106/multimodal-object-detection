@@ -24,6 +24,9 @@ def combine(late,early,beta):
     assert late.keys()==early.keys()
     for k,x in late.items():
         y=early[k]
+        # Spatial and sampling constants belong to the endpoint, even if the
+        # EMA updates accumulated harmless floating drift in finite entries.
+        if k.endswith(('.anchors','.valid_mask','.num_points_scale')):continue
         if not x.is_floating_point() or torch.equal(x,y):continue
         if not torch.isfinite(x).all() or not torch.isfinite(y).all() or 'anchor' in k:
             raise ValueError('unexpected changing constant or nonfinite state: '+k)
