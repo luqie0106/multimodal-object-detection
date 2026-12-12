@@ -1,0 +1,317 @@
+{
+  "official_source_commit": "d8752b75c9beaecfcdd0e5cd207bae3b6946ae23",
+  "official_x_config_sha256": "c01f2f3145611bc606135d3bc6918ec258d83f09b318eef3ac4cde2bae6aac21",
+  "mmd_base_config_sha256": "6fd6834a9d330a7d378bd016388061b51782cffa6430842edd18ec30adba77e0",
+  "future_not_applied_regex": [
+    "^(?=^backbone\\.(?!projector\\.))(?!.*(?:norm|bn|bias)).*$",
+    "^(?=^backbone\\.(?!projector\\.))(?=.*(?:norm|bn|bias)).*$",
+    "^(?!^backbone\\.(?!projector\\.))(?!.*(?:enc_score_head|dec_score_head|denoising_class_embed))(?!.*(?:norm|bn|bias)).*$",
+    "^(?!^backbone\\.(?!projector\\.))(?!.*(?:enc_score_head|dec_score_head|denoising_class_embed))(?=.*(?:norm|bn|bias)).*$",
+    "^(?=.*(?:enc_score_head|dec_score_head|denoising_class_embed))(?!.*(?:norm|bn|bias)).*$",
+    "^(?=.*(?:enc_score_head|dec_score_head|denoising_class_embed))(?=.*(?:norm|bn|bias)).*$"
+  ],
+  "runs": {
+    "train1400_final50": {
+      "receipt_sha256": "38c93c6d6d7e342d0e8bc3e6ca943d86389f2ff95ac0d5a16edc9d9f059f3361",
+      "actual_config_sha256": "463f51b9594cc0219f8716073aa8e43952607d4ef0b70699556942928fd779f0",
+      "final_checkpoint_sha256": "3359122db844dfe45df396a72304b51831f56e6c7722b888bd6e5a176f0ece4b",
+      "names_reproduced": 536,
+      "duration_seconds": 20869.357454061508,
+      "loop_counts": {
+        "batch_attempts": 35000,
+        "optimizer_calls": 35000,
+        "zero_lr_optimizer_calls": 1,
+        "nonzero_lr_optimizer_calls": 34999,
+        "full_gradient_audits": 352
+      },
+      "initial_lr_by_group": [
+        2.5e-06,
+        2.5e-06,
+        5e-05,
+        5e-05,
+        0.0005,
+        0.0005
+      ],
+      "changed_tensors_in_future_not_applied": 9,
+      "projector": {
+        "backbone.projector.0.conv.weight": {
+          "recorded_mmd": {
+            "lr": 2.5e-06,
+            "weight_decay": 0.000125
+          },
+          "official": {
+            "lr": 0.0005,
+            "weight_decay": 0.000125
+          },
+          "future_not_applied": {
+            "lr": 5e-05,
+            "weight_decay": 0.000125
+          }
+        },
+        "backbone.projector.1.conv.weight": {
+          "recorded_mmd": {
+            "lr": 2.5e-06,
+            "weight_decay": 0.000125
+          },
+          "official": {
+            "lr": 0.0005,
+            "weight_decay": 0.000125
+          },
+          "future_not_applied": {
+            "lr": 5e-05,
+            "weight_decay": 0.000125
+          }
+        },
+        "backbone.projector.2.conv.weight": {
+          "recorded_mmd": {
+            "lr": 2.5e-06,
+            "weight_decay": 0.000125
+          },
+          "official": {
+            "lr": 0.0005,
+            "weight_decay": 0.000125
+          },
+          "future_not_applied": {
+            "lr": 5e-05,
+            "weight_decay": 0.000125
+          }
+        },
+        "backbone.projector.0.norm.bias": {
+          "recorded_mmd": {
+            "lr": 2.5e-06,
+            "weight_decay": 0.0
+          },
+          "official": {
+            "lr": 0.0005,
+            "weight_decay": 0.0
+          },
+          "future_not_applied": {
+            "lr": 5e-05,
+            "weight_decay": 0.0
+          }
+        },
+        "backbone.projector.0.norm.weight": {
+          "recorded_mmd": {
+            "lr": 2.5e-06,
+            "weight_decay": 0.0
+          },
+          "official": {
+            "lr": 0.0005,
+            "weight_decay": 0.0
+          },
+          "future_not_applied": {
+            "lr": 5e-05,
+            "weight_decay": 0.0
+          }
+        },
+        "backbone.projector.1.norm.bias": {
+          "recorded_mmd": {
+            "lr": 2.5e-06,
+            "weight_decay": 0.0
+          },
+          "official": {
+            "lr": 0.0005,
+            "weight_decay": 0.0
+          },
+          "future_not_applied": {
+            "lr": 5e-05,
+            "weight_decay": 0.0
+          }
+        },
+        "backbone.projector.1.norm.weight": {
+          "recorded_mmd": {
+            "lr": 2.5e-06,
+            "weight_decay": 0.0
+          },
+          "official": {
+            "lr": 0.0005,
+            "weight_decay": 0.0
+          },
+          "future_not_applied": {
+            "lr": 5e-05,
+            "weight_decay": 0.0
+          }
+        },
+        "backbone.projector.2.norm.bias": {
+          "recorded_mmd": {
+            "lr": 2.5e-06,
+            "weight_decay": 0.0
+          },
+          "official": {
+            "lr": 0.0005,
+            "weight_decay": 0.0
+          },
+          "future_not_applied": {
+            "lr": 5e-05,
+            "weight_decay": 0.0
+          }
+        },
+        "backbone.projector.2.norm.weight": {
+          "recorded_mmd": {
+            "lr": 2.5e-06,
+            "weight_decay": 0.0
+          },
+          "official": {
+            "lr": 0.0005,
+            "weight_decay": 0.0
+          },
+          "future_not_applied": {
+            "lr": 5e-05,
+            "weight_decay": 0.0
+          }
+        }
+      }
+    },
+    "train2000_full50": {
+      "receipt_sha256": "c4377666e8a1074866273719d00cc4cc490a03d1ca5d705da25384c15ec09461",
+      "actual_config_sha256": "fa1a08a178900b0057a5b3053ca1b3efc420ecf31ceb39936aaf6dc208b6afd7",
+      "final_checkpoint_sha256": "1fbfbf7f325660cd2eba5c94a946661b79fce98f2b2ab000c70d1c239e31f937",
+      "names_reproduced": 536,
+      "duration_seconds": 19941.014724969864,
+      "loop_counts": {
+        "batch_attempts": 50000,
+        "optimizer_calls": 50000,
+        "zero_lr_optimizer_calls": 1,
+        "nonzero_lr_optimizer_calls": 49999,
+        "full_gradient_audits": 502
+      },
+      "initial_lr_by_group": [
+        2.5e-06,
+        2.5e-06,
+        5e-05,
+        5e-05,
+        0.0005,
+        0.0005
+      ],
+      "changed_tensors_in_future_not_applied": 9,
+      "projector": {
+        "backbone.projector.0.conv.weight": {
+          "recorded_mmd": {
+            "lr": 2.5e-06,
+            "weight_decay": 0.000125
+          },
+          "official": {
+            "lr": 0.0005,
+            "weight_decay": 0.000125
+          },
+          "future_not_applied": {
+            "lr": 5e-05,
+            "weight_decay": 0.000125
+          }
+        },
+        "backbone.projector.1.conv.weight": {
+          "recorded_mmd": {
+            "lr": 2.5e-06,
+            "weight_decay": 0.000125
+          },
+          "official": {
+            "lr": 0.0005,
+            "weight_decay": 0.000125
+          },
+          "future_not_applied": {
+            "lr": 5e-05,
+            "weight_decay": 0.000125
+          }
+        },
+        "backbone.projector.2.conv.weight": {
+          "recorded_mmd": {
+            "lr": 2.5e-06,
+            "weight_decay": 0.000125
+          },
+          "official": {
+            "lr": 0.0005,
+            "weight_decay": 0.000125
+          },
+          "future_not_applied": {
+            "lr": 5e-05,
+            "weight_decay": 0.000125
+          }
+        },
+        "backbone.projector.0.norm.bias": {
+          "recorded_mmd": {
+            "lr": 2.5e-06,
+            "weight_decay": 0.0
+          },
+          "official": {
+            "lr": 0.0005,
+            "weight_decay": 0.0
+          },
+          "future_not_applied": {
+            "lr": 5e-05,
+            "weight_decay": 0.0
+          }
+        },
+        "backbone.projector.0.norm.weight": {
+          "recorded_mmd": {
+            "lr": 2.5e-06,
+            "weight_decay": 0.0
+          },
+          "official": {
+            "lr": 0.0005,
+            "weight_decay": 0.0
+          },
+          "future_not_applied": {
+            "lr": 5e-05,
+            "weight_decay": 0.0
+          }
+        },
+        "backbone.projector.1.norm.bias": {
+          "recorded_mmd": {
+            "lr": 2.5e-06,
+            "weight_decay": 0.0
+          },
+          "official": {
+            "lr": 0.0005,
+            "weight_decay": 0.0
+          },
+          "future_not_applied": {
+            "lr": 5e-05,
+            "weight_decay": 0.0
+          }
+        },
+        "backbone.projector.1.norm.weight": {
+          "recorded_mmd": {
+            "lr": 2.5e-06,
+            "weight_decay": 0.0
+          },
+          "official": {
+            "lr": 0.0005,
+            "weight_decay": 0.0
+          },
+          "future_not_applied": {
+            "lr": 5e-05,
+            "weight_decay": 0.0
+          }
+        },
+        "backbone.projector.2.norm.bias": {
+          "recorded_mmd": {
+            "lr": 2.5e-06,
+            "weight_decay": 0.0
+          },
+          "official": {
+            "lr": 0.0005,
+            "weight_decay": 0.0
+          },
+          "future_not_applied": {
+            "lr": 5e-05,
+            "weight_decay": 0.0
+          }
+        },
+        "backbone.projector.2.norm.weight": {
+          "recorded_mmd": {
+            "lr": 2.5e-06,
+            "weight_decay": 0.0
+          },
+          "official": {
+            "lr": 0.0005,
+            "weight_decay": 0.0
+          },
+          "future_not_applied": {
+            "lr": 5e-05,
+            "weight_decay": 0.0
+          }
+        }
+      }
+    }
+  }
+}
