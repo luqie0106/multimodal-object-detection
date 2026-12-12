@@ -1,0 +1,110 @@
+{
+  "id": "SAM-G1",
+  "title": "SAM independent pixel geometry evidence for high-IoU localization, round 1",
+  "frozen_on": "2026-12-12, before any SAM output on project data was seen",
+  "base_commit": "843d491ee2490a277f91fe7de0f5388c85d96b4c",
+  "scope": "H600 only. RGB visible only. No Test1000, no detector inference, no training, no fusion refit.",
+  "spec": "mmd_r38_r39_v16.json",
+  "dataset": "datasets/Train2000",
+  "sources": {
+    "ECDet": {
+      "path": "runs/research/ecdet_x_migration_20261209/formal-final-20261209a/final_export/final_ema_h600_nms70_top100.json",
+      "sha256": "fd60a16a259f719c91013a49b116eff1ce892f63eb3c2ee09a20e18ecd49e215",
+      "selector": "rows",
+      "recorded_map50_95": 0.5665179608184597,
+      "receipt": "docs/evidence/ecdet_closeout_20261210/receipt.json",
+      "role": "single model, ECDet-X Final50 EMA, NMS70 Top100 (stage C)"
+    },
+    "P2E2": {
+      "path": "runs/ops/ecdet-closeout-fusion-20261210/results/V38-dual22-control-ECDet2/predictions.json.gz",
+      "sha256": "bad2f3f74ac570b9d6f6c877d829e68394c411389bfee2fd4b675db6db89e52a",
+      "selector": "",
+      "recorded_map50_95": 0.603620793545629,
+      "receipt": "docs/evidence/ecdet_fusion_20261210/results.json#V38-dual22-control-ECDet2",
+      "role": "fixed strong pool P2+ECDet2, H600 no-Full OOF proxy, frozen final Top100 (stage D, primary)"
+    },
+    "P13E2": {
+      "path": "runs/ops/ecdet-closeout-fusion-20261210/results/V38-dual44-control-ECDet2/predictions.json.gz",
+      "sha256": "fc88e8a49c6ce3b41ea725a8a453f8d423f84f816babfd763a6b53c12d7986b1",
+      "selector": "",
+      "recorded_map50_95": 0.6036018883734949,
+      "receipt": "docs/evidence/ecdet_fusion_20261210/results.json#V38-dual44-control-ECDet2",
+      "role": "fixed strong pool P13+ECDet2, H600 no-Full OOF proxy, frozen final Top100 (stage D)"
+    }
+  },
+  "primary_source": "P2E2",
+  "model": {
+    "family": "SAM 2.1 Hiera-L (Meta, official implementation)",
+    "repo": "https://github.com/facebookresearch/sam2",
+    "commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+    "config": "configs/sam2.1/sam2.1_hiera_l.yaml",
+    "checkpoint_url": "https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_large.pt",
+    "license": "Apache-2.0 (code and checkpoints)",
+    "build": "sam2.build_sam.build_sam2(config, checkpoint, device), official defaults (apply_postprocessing=True)",
+    "predictor": "SAM2ImagePredictor defaults: mask_threshold 0.0, no hole or sprinkle filling",
+    "prompt": "one box per candidate, no points, no mask input, multimask_output=False",
+    "image": "RGB visible PNG/JPEG at original resolution; the official transform resizes to 1024x1024",
+    "precision": "bfloat16 autocast on CUDA (official usage); float32 on CPU"
+  },
+  "extraction": {
+    "chunk": 32,
+    "stability_offset": 1.0,
+    "component_connectivity": 8,
+    "gpu_lock": "/home/luqie/projects/mmd/runs/ops/mmd-next-stage-20261209.gpu.lock",
+    "min_free_gib": 6.0
+  },
+  "probe": {
+    "seed": 20261212,
+    "scenes_per_resolution": {"1920x1080": 48, "640x360": 12},
+    "rule": "per resolution stratum, sample scenes without replacement from the sorted scene list, then one image per scene, all with one numpy default_rng(seed) in this order"
+  },
+  "analysis": {
+    "match_iou": 0.5,
+    "thresholds": [0.75, 0.9, 0.95],
+    "gate_threshold": 0.9,
+    "size_band_edges_px": [16, 32, 96],
+    "size_band_names": ["tiny", "small", "medium", "large"],
+    "crowding_ioa_edges": [0.0, 0.25],
+    "crowding_names": ["isolated", "touching", "overlapped"],
+    "edge_move_px": 0.5,
+    "control_seed": 20261213,
+    "control": "permute relative edge moves (move / box extent) of valid SAM boxes among GT-primary candidates within the same size band"
+  },
+  "strategies": {
+    "S0": "original frozen coordinates",
+    "S1": "SAM mask bounding box replaces all four edges when the mask is non-empty",
+    "S2": {"step": 0.5, "max_move_fraction": 0.1,
+           "rule": "each edge moves half-way to the SAM edge only when |move| <= 0.1 x original extent along that axis"}
+  },
+  "gates": {
+    "probe": {
+      "min_valid_mask_fraction": 0.95,
+      "min_median_box_iou": 0.5,
+      "median_box_iou_population": "valid GT-primary candidates of the primary source (IoU(original, SAM box))",
+      "valid_mask_population": "all candidates of the primary source",
+      "require_positive_point": ["oracle_gain_over_control_pp", "direction_accuracy_over_control"],
+      "on_engineering_failure": "stop and debug extraction; not a scientific result",
+      "on_scientific_failure": "close SAM-G1 without full H600"
+    },
+    "B": {
+      "oracle_gain_over_control_pp": {"min_point": 2.0, "ci_lower_gt": 0.0},
+      "direction_accuracy_over_control": {"ci_lower_gt": 0.0,
+        "definition": "share of SAM edge moves (>0.5 px) toward GT minus the same share for the permuted control; controls shared systematic bias"},
+      "source": "primary_source",
+      "on_failure": "close SAM-G1; do not run stages C/D"
+    },
+    "CD": {
+      "pools": ["P2E2", "P13E2"],
+      "strategies": ["S1", "S2"],
+      "rule": "a strategy is escalated only if, on both pools, delta mAP50-95 > 0 with paired CI lower > 0 and the AP75 CI upper bound >= 0",
+      "on_failure": "close SAM-G1",
+      "on_success": "report to the owner; production use needs a separate decision"
+    }
+  },
+  "bootstrap": {"draws": 600, "seed": 20261207, "scenes": "spec folds scene field (docs/evidence/r31_astra/split.json)"},
+  "budget": {
+    "probe_gpu_wall_s": 900,
+    "full_gpu_wall_s": 3600,
+    "rule": "after the probe, stop if measured seconds/image x 600 exceeds full_gpu_wall_s"
+  }
+}
