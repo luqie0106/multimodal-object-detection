@@ -57,4 +57,14 @@ Raw 是机制对照，不能把未经独立选定的 Raw 端点直接提升为�
 | prodEC150，保留 C4 Final100 | 4b161e12aa5940797267858ead0adfec02e6198b3d7c053961ce6794730da36a | 99970 |
 | prodC4120，保留 ECDet Final50 | a16d536de18d5b5e6bad9ff00045dbfb029ad31d1768e0ce9d5b8d4eaca0dc92 | 99981 |
 
-天选路径为 `~/projects/mmd/runs/research/ema1212/delivery/<臂名>/results.zip`，本机为主工作区 `runs/delivery/ema1212/<臂名>/results.zip`。GPU 导出阶段墙钟 102.53、170.12 秒，CPU 对照及打包 550.86 秒，最终均 exit 0。两包已通过格式检查、复制后 SHA 及 ZIP 检查，均未提交。融合保留历史 WBF 对零面积候选的既有处理。
+天选路径为 `~/projects/mmd/runs/research/ema1212/delivery/<臂名>/results.zip`，本机为主工作区 `runs/delivery/ema1212/<臂名>/results.zip`。GPU 导出阶段墙钟 102.53、170.12 秒，CPU 对照及打包 550.86 秒，最终均 exit 0。两包已通过格式检查、复制后 SHA 及 ZIP 检查，归档时线上结果已由队长补充，见下表。融合保留历史 WBF 对零面积候选的既有处理。
+
+### 线上正式评分（2026-12-12 补录）
+
+来源：队长提供的线上评分记录。归档未重新提交或评分。SHA 为提交 ZIP 的 SHA-256 前缀，不是 Git commit。
+
+| 配方 | ZIP SHA-256 前缀 | 线上评分 |
+|---|---|---:|
+| 历史 P13+ECDet2 | `711f6ba5` | 60.5% |
+| ECDet Final150 单槽替换，保留 C4 Final100 | `4b161e12aa594079` | 60.2% |
+| C4 Final120 单槽替换，保留 ECDet Final50 | `a16d536de18d5b5e` | 60.3% |

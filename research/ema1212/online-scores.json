@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-12",
+  "source": "队长提供的线上正式评分；未独立访问评分平台或重新评分",
+  "score_scale": "0–1",
+  "results": [
+    {
+      "arm": "control",
+      "recipe": "历史 P13+ECDet2",
+      "zip_sha256": "711f6ba58f020073c02b8f36716a543a2ab7f6dbcb0b4682d78633058123fd71",
+      "online_score": 0.605
+    },
+    {
+      "arm": "prodEC150",
+      "recipe": "ECDet Final150 单槽替换，保留 C4 Final100",
+      "zip_sha256": "4b161e12aa5940797267858ead0adfec02e6198b3d7c053961ce6794730da36a",
+      "online_score": 0.602
+    },
+    {
+      "arm": "prodC4120",
+      "recipe": "C4 Final120 单槽替换，保留 ECDet Final50",
+      "zip_sha256": "a16d536de18d5b5e6bad9ff00045dbfb029ad31d1768e0ce9d5b8d4eaca0dc92",
+      "online_score": 0.603
+    }
+  ]
+}
