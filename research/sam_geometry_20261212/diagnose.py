@@ -59,11 +59,13 @@ def permuted_moves(d, m, valid, groups, rng):
     return d + out * extent(d)
 
 
-def build(stems, truth, dims, scene, fold, rows, evid, an):
+def build(stems, truth, dims, scene, fold, rows, evid, an, s2_params=None):
     """GT-level table (one GT-primary candidate per GT) and candidate-level arrays for one source."""
     G, Cn = {k: [] for k in ("img", "cls", "side", "crowd", "res", "fold", "g", "has", "d", "m", "valid", "conf",
                              "iou_pred", "stability", "area", "inside", "ncomp", "largest")}, \
         {k: [] for k in ("img", "d", "m", "valid", "anchor_g", "has_anchor", "cls")}
+    if s2_params is not None:
+        G["s2"] = []
     for i, s in enumerate(stems):
         size = dims[s]
         gt = truth[s]
@@ -95,6 +97,10 @@ def build(stems, truth, dims, scene, fold, rows, evid, an):
         G["fold"].append(np.full(len(g), fold[s])); G["g"].append(g); G["has"].append(has)
         G["d"].append(np.where(has[:, None], d[k], empty4) if len(d) else empty4)
         G["m"].append(np.where(has[:, None], m[k], empty4) if len(d) else empty4)
+        if s2_params is not None:
+            # Same S2 path as C/D, but keep the GT-primary rows chosen from S0.
+            s2, _, _ = C.apply(rows[s], ev, size, "S2", s2_params)
+            G["s2"].append(np.where(has[:, None], C.to_pixel(s2, size)[k], empty4) if len(d) else empty4)
         G["valid"].append(has & valid[k] if len(d) else has)
         G["conf"].append(np.where(has, conf[k], np.nan) if len(d) else np.full(len(g), np.nan))
         for key in ("iou_pred", "stability", "area", "inside", "ncomp", "largest"):
@@ -281,6 +287,16 @@ def oracle_ap(truth, dims, stems, rows, A):
     return out
 
 
+def probe_s2_coverage(T, t):
+    """Paired GT-primary coverage only. Not AP, a gate, or permission to continue."""
+    before = T["iou_d"] >= t
+    after = T["has"] & (C.iou_pairs(T["s2"], T["g"]) >= t)
+    gained = ~before & after
+    new, lost = int(gained.sum()), int((before & ~after).sum())
+    return {"iou_threshold": t, "gt": len(before), "new": new, "lost": lost, "net": new - lost,
+            "new_missed_by_box_oracle": int((gained & (T["iou_m"] < t)).sum())}
+
+
 def gate_metrics(T, weights, an):
     t = an["gate_threshold"]
     n_img = weights.shape[1]
@@ -333,12 +349,14 @@ def decide(stage, protocol, primary, gm):
             "decision": "run-stage-CD" if passed else "close"}
 
 
-def diagnose(stems, truth, dims, scene, fold, rows_by_source, evid, protocol):
+def diagnose(stems, truth, dims, scene, fold, rows_by_source, evid, protocol, *, stage="full"):
     an = protocol["analysis"]
     weights = C.scene_draws(stems, scene, protocol["bootstrap"]["draws"], protocol["bootstrap"]["seed"])
     report = {}
     for name, rows in rows_by_source.items():
-        T, A = build(stems, truth, dims, scene, fold, rows, {s: evid[s][name] for s in stems}, an)
+        probe_primary = stage == "probe" and name == protocol["primary_source"]
+        T, A = build(stems, truth, dims, scene, fold, rows, {s: evid[s][name] for s in stems}, an,
+                     s2_params=protocol["strategies"]["S2"] if probe_primary else None)
         T, A = derive(T, A, an)
         everyone = np.ones(len(T["img"]), bool)
         strata = {
@@ -357,6 +375,8 @@ def diagnose(stems, truth, dims, scene, fold, rows_by_source, evid, protocol):
             "oracle_ap": oracle_ap(truth, dims, stems, rows, A),
             "gate_metrics": gate_metrics(T, weights, an),
         }
+        if probe_primary:
+            report[name]["s2_vs_s0_coverage"] = probe_s2_coverage(T, an["gate_threshold"])
     return report
 
 
@@ -380,7 +400,7 @@ def main():
     gt = C.truth(root, spec, all_stems)
     sources = C.load_sources(root, protocol, all_stems)
     evid = {s: C.read_evidence(evidence, s, sources, dims[s]) for s in stems}
-    report = diagnose(stems, gt, dims, scene, fold, sources, evid, protocol)
+    report = diagnose(stems, gt, dims, scene, fold, sources, evid, protocol, stage=a.stage)
     primary = report[protocol["primary_source"]]
     gate = decide(a.stage, protocol, primary, primary["gate_metrics"])
     C.write_json(out, {"stage": a.stage, "images": len(stems), "gate": gate, "sources": report,

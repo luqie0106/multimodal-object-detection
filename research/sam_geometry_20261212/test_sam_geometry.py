@@ -151,6 +151,23 @@ def small_protocol():
     return p
 
 
+def test_probe_s2_paired_coverage():
+    from diagnose import build, derive, probe_s2_coverage
+    p, size = small_protocol(), (128, 128)
+    gt = [Box(c, (50 / 128, 50 / 128, 100 / 128, 100 / 128)) for c in range(5)]
+    rows = [C.to_box([0, 0, w, w], size, b) for w, b in zip((94, 96, 96, 94), gt)]
+    # New missed by both whole boxes; lost; empty mask; new also found by S1; last GT has no row.
+    ev = {key: np.ones(4) for key in C.FIELDS}
+    ev.update(prompt=C.to_pixel(rows, size), area=np.array([7000, 88**2, 0, 10000]),
+              sam=np.array([[0, 0, 100, 70], [0, 0, 88, 88], [np.nan] * 4, [0, 0, 100, 100]]))
+    T, A = build(["x"], {"x": gt}, {"x": size}, {}, {"x": 0}, {"x": rows}, {"x": ev},
+                 p["analysis"], s2_params=p["strategies"]["S2"])
+    derive(T, A, p["analysis"])
+    assert np.isclose(C.iou_pairs(T["s2"], T["g"])[0], 0.9118)  # 97 x 94
+    assert probe_s2_coverage(T, p["analysis"]["gate_threshold"]) == {
+        "iou_threshold": 0.9, "gt": 5, "new": 2, "lost": 1, "net": 1, "new_missed_by_box_oracle": 1}
+
+
 def test_diagnosis_separates_information_from_order_statistics():
     from diagnose import decide, diagnose
     p = small_protocol()
@@ -281,6 +298,7 @@ def test_cli_chain_on_synthetic_h600():
             diagnose.main()
             dp = json.loads((ev.parent / "diagnosis-probe.json").read_text())
             assert dp["gate"]["stage"] == "probe" and set(dp["sources"]) == set(C.SOURCES)
+            assert "s2_vs_s0_coverage" in dp["sources"]["P2E2"]
             sys.argv = ["extract.py", *common, "--stage", "full"]
             extract.main()
             full = json.loads((ev / "stage-full.json").read_text())

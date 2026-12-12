@@ -15,7 +15,7 @@
 | H3 | 存在不依赖 GT 的可靠判断依据 | 逐个检查 GT-free 特征（SAM 预测 IoU、稳定性、填充率、外溢、连通分量、原框与 SAM 框的 IoU、尺寸、置信度）对"SAM 更好"的 AUC 和 Spearman，并给出 5 折一致性。只描述，不拟合 |
 | H4 | 单框几何改善能在固定强池中兑现 | 预登记的 S1、S2 作用在 P2+ECDet2 与 P13+ECDet2 的冻结最终 Top100 上，用统一评分和 600 次场景配对 bootstrap 评价 |
 
-Oracle（GT 选框、逐边 GT 选择）只用来判断信息是否存在，属于不可部署的上限。可部署收益只看阶段 C/D。
+Oracle（GT 选框、逐边 GT 选择）只用于诊断。原框和 SAM 整框二选一的 Oracle 不是逐边半步修正 S2 的上限。可部署收益只看阶段 C/D。
 
 ## 2. 干预位置与历史研究的关系
 
@@ -113,7 +113,8 @@ Oracle（GT 选框、逐边 GT 选择）只用来判断信息是否存在，属�
 | C/D | 某策略在 P2E2 和 P13E2 上的 ΔmAP 都 >0 且 CI 下界 >0，并且 AP75 的 CI 上界 ≥0 | **关闭** |
 | 通过 C/D | 只出一份给负责人的报告。不自动生产，不改阈值，不追加提示变体 | — |
 
-- 2.0pp 的理由：Oracle 是完美选择。若它扣除次序统计后只多覆盖不到 2% 的 GT，任何 GT-free 规则能兑现的部分换算成 mAP 都远低于 0.1pp，而 H600 到线上只兑现 3–9%。
+- 2.0pp 是预登记的整框筛选门槛，不能由此推算 S2 的 mAP 上限。
+- 探针补充诊断：用已有缓存重放冻结 S2，见 `diagnosis-probe.json` 的 `sources.P2E2.s2_vs_s0_coverage`。固定 S0 的 GT 主候选，报告 IoU≥.90 的新增、丢失、净增 GT 数；`new_missed_by_box_oracle` 是新增中原框与 SAM 整框都未达标的数量。这是覆盖变化，不是 AP，不参与任何放行或停止判定。
 - 方向正确率用"减去对照"的形式，是因为检测框和 SAM 框之间的共同系统偏差（例如框偏松、掩码偏紧）会同时抬高两者的正确率。合成 CPU 测试中，随机权重 SAM 的原始正确率就达到 0.59。
 - 统计口径：bootstrap 与 EB/EH 相同，按 split.json 场景做 multinomial，600 次，种子 20261207。阶段 C/D 的 AP 核心使用 `r4b_evaluate.rank_diagnostics` 与 `r9_validate_cpu.weighted_metrics`，并要求点值与统一评分器的差 <1e-9。
 
