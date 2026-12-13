@@ -120,7 +120,13 @@ Use frozen, validated recipes and the approved scoring and submission protocol.
 
 Prioritize artifact identity, complete inference, correct output format, and preservation of existing production results.
 
-Do not modify a frozen production recipe based on Test1000 or leaderboard feedback.
+Competition production and scientific research have distinct evaluation contracts.
+
+With explicit user authorization, aggregate leaderboard feedback may guide selection and adjustment of global inference and post-processing recipes for competition submissions, subject to all official competition rules. If the organizer restricts such selection, follow that restriction.
+
+Freeze each individual submission recipe before execution. Preserve previous valid submissions and record the effective configuration, parent assets, and resulting leaderboard score.
+
+This exception does not authorize training on Test1000, manual annotation, manual prediction editing, or per-image and per-object manual intervention.
 
 ## 5. End-to-End Execution Before Local Completeness
 
@@ -209,12 +215,16 @@ If inference or scoring fails after training, reuse the completed checkpoint.
 These requirements are non-negotiable:
 
 - Preserve the frozen Train1400/H600 identities and class order.
-- Never use Test1000 or leaderboard feedback for research selection, threshold tuning, loss tuning, fusion optimization, or model selection.
+- Never use Test1000 or leaderboard feedback for scientific research selection, training, loss tuning, or independent validation claims.
+- For explicitly authorized competition production, aggregate leaderboard scores may guide global inference thresholds, fusion weights, model combinations, TTA recipes, and geometric refinement strengths, provided these operations comply with official competition rules.
+- All competition predictions must be generated autonomously by offline algorithms. No manual test annotations, manual prediction edits, test-data training, pseudo-label training on Test1000, or external training or inference APIs are permitted.
+- Use only competition-authorized data and model assets. Preserve test-data confidentiality.
+- Leaderboard-selected results must be reported as competition optimization outcomes, not independent scientific validation.
 - Do not inspect Test1000 outside authorized production inference.
 - Do not use H600 labels or teacher responses as training supervision under the existing split contract.
 - Preserve modality identity, channel order, image pairing, and synchronized geometric transforms.
 - Verify coordinate conventions, original image dimensions, class mapping, and prediction-to-image association when introducing or modifying relevant interfaces.
-- Use the frozen evaluation protocol, including the approved confidence threshold, NMS, candidate limits, and scoring implementation.
+- Use the frozen evaluation protocol for scientific experiments, including the approved confidence threshold, NMS, candidate limits, and scoring implementation. Authorized competition production may compare global inference and post-processing parameters without changing the official evaluation metric.
 
 For controlled experiments, match initialization, training budget, data order, seed policy, augmentation, optimizer, precision, EMA lifecycle, and evaluation rules except for the intended research variable.
 
