@@ -1,0 +1,73 @@
+--- a/research/kiro/hedge/hedge.py
++++ b/research/kiro/hedge/hedge.py
+@@ -149,7 +149,7 @@
+     return [b for b, _ in rows], [f for _, f in rows]
+ 
+ 
+-def accounting(truth, pred, flags, stems):
++def accounting(truth, pred, flags, stems, ref=None):
+     """Hedge true positives per IoU threshold, mirroring e05.score_competition's greedy matching
+     (images in `stems` order, rows by confidence, highest-IoU unused GT at or above the threshold)."""
+     from e05_competition_eval import IOU_THRESHOLDS, iou
+@@ -158,19 +158,31 @@
+         for b in truth[s]:
+             targets[s, b.category].append(b.xyxy)
+         for b, f in sorted(zip(pred[s], flags[s]), key=lambda r: -r[0].confidence):
+-            ranked[b.category].append((s, b.confidence, b.xyxy, f))
++            ranked[b.category].append((s, b.confidence, b.xyxy, f, id(b)))
++    matched = [dict() for _ in IOU_THRESHOLDS]
++    retained = {id(b) for s in stems for b, f in zip(pred[s], flags[s]) if not f}
+     tp = np.zeros(len(IOU_THRESHOLDS), int)
+     for c, rows in ranked.items():
+         rows.sort(key=lambda r: -r[1])
+-        cand = [sorted(((k, iou(xy, g)) for k, g in enumerate(targets[s, c])), key=lambda x: -x[1]) for s, _, xy, _ in rows]
++        cand = [sorted(((k, iou(xy, g)) for k, g in enumerate(targets[s, c])), key=lambda x: -x[1]) for s, _, xy, _, _ in rows]
+         for t, thr in enumerate(IOU_THRESHOLDS):
+             used = set()
+-            for (s, _, _, f), cc in zip(rows, cand):
++            for (s, _, _, f, row_id), cc in zip(rows, cand):
+                 m = next(((s, k) for k, o in cc if o >= thr and (s, k) not in used), None)
+                 if m is not None:
+                     used.add(m)
++                    matched[t][(c,) + m] = row_id
+                     tp[t] += int(f)
+-    return {f"{t:.2f}": int(v) for t, v in zip(IOU_THRESHOLDS, tp)}
++    if ref is None:
++        return matched
++    net = {}
++    for thr, a, b in zip(IOU_THRESHOLDS, ref, matched):
++        net[f"{thr:.2f}"] = {
++            "ref_tp":len(a), "arm_tp":len(b), "gained_gt":len(b.keys()-a.keys()),
++            "lost_gt":len(a.keys()-b.keys()), "net_tp":len(b)-len(a),
++            "ref_tp_rows_displaced_at_top100":len(set(a.values())-retained),
++            "ref_tp_rows_no_longer_tp":len(set(a.values())-set(b.values()))}
++    return {f"{t:.2f}": int(v) for t, v in zip(IOU_THRESHOLDS, tp)}, net
+ 
+ 
+ def build(prim, alts, sources, dims, stems, lam, lo, hi):
+@@ -227,12 +239,24 @@
+     base_met, base_table, base_sizes = V.score_table(truth, dims, stems, ref_pred, weights)
+     result = {"baseline_check": check, "arms": {"REF": {
+         "metrics": {**{k: base_met[k] for k in KEYS}, "by_iou": base_met["by_iou"]}, "size_band_metrics": base_sizes}}}
++    from e05_competition_eval import top_predictions
++    base_top = {s: top_predictions(prim[s]) for s in stems}
++    assert all([b.confidence for b in base_top[s]] == [b.confidence for b in top_predictions(bank[s])] for s in stems)
++    assert abs(check["REF"] - {"P2E2":0.6035080636564452,"P13E2":0.6051178831949492}[name]) <= 1e-12
++    ref_hits = accounting(truth, base_top, {s:[False]*len(base_top[s]) for s in stems}, stems)
++    print(json.dumps({"pool":name, "REF":check, "bank_scores_exact":True}),flush=True)
+     for arm, (sources, lam) in arms.items():
+         pred, flags, counts = build(prim, alts, sources, dims, stems, lam, lo, hi)
+         met, table, sizes = V.score_table(truth, dims, stems, pred, weights)
++        for s in stems:
++            kept = [b for b, f in zip(pred[s],flags[s]) if not f]
++            assert kept == base_top[s][:len(kept)] and pred[s] == top_predictions(pred[s])
++        counts["rows_post_cap"] = sum(map(len,pred.values()))
++        counts["max_per_image"] = max(map(len,pred.values()))
++        hedge_tp, net = accounting(truth, pred, flags, stems, ref_hits)
+         result["arms"][arm] = {
+             "sources": sources, "lambda": lam, "counts": counts,
+-            "hedge_tp_by_iou": accounting(truth, pred, flags, stems),
++            "hedge_tp_by_iou": hedge_tp, "tp_turnover_by_iou": net,
+             "metrics": {**{k: met[k] for k in KEYS}, "by_iou": met["by_iou"]}, "size_band_metrics": sizes,
+             "vs_REF": V.paired(table, base_table),
+             "delta_by_iou_pp": {t: 100 * (met["by_iou"][t] - base_met["by_iou"][t]) for t in met["by_iou"]},
