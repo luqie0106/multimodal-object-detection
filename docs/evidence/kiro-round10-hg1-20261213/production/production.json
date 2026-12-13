@@ -1,0 +1,61 @@
+{
+ "id": "20261213-HG1-production-HE-HS",
+ "scope": "Local preparation only. No submission or leaderboard result. No training, forward passes, test labels, manual edits, fitting, random or permuted boxes, HSE, score/strength search or GPU.",
+ "validation_main": "8e5841deb1b73df87d79510c1376cf21b1eef589",
+ "kiro_repo": "LouisLu010/multimodal-object-detection",
+ "kiro_commit": "cda16af1a8ad5303604d8e600bb62c87a5d12373",
+ "entry": "Place member.py, production.py and run.sh beside archived Kiro research/kiro/{hedge/{hedge.py,protocol.json},sam_next/{blend.py,rule.py}} in a fresh directory; bash run.sh from TX. Original production builder unchanged, H600 accounting patch not applied. Audit wraps assemble only to capture flags and verify primary order and bytes.",
+ "tx_and_mac": "runs/production/kiro-hg1-20261213a",
+ "anchor": "P13-swap3-SAM33-Agree20 (0.612), as submitted 8-decimal ZIP; old scores read from unchanged TXT, not recomputed.",
+ "recipe": "Independent HE and HS. Same class; clipped positive-area geometry; 0.5 <= IoU with anchor primary < 0.995. Confidence 0.03 x anchor primary. Primaries first; stable confidence sort, retain first 100 without post-hedge NMS.",
+ "HE": "Train2000 ECDet-X Full50 EMA, not the Train1400 H600 model. Use cached native Top300, >=0.001, class-aware NMS70 -> Top100 with same deployed adapter. Each primary picks highest same-class IoU row, used once by its highest-scoring qualifying primary.",
+ "HS": "SAM-G1 raw nonempty mask box from matching P13-swap3 prompt (not the S2 or SAM33 interpolated box). SAM cache digest, dimensions and original prompts verified; align by category and geometry to SAM33 before appending.",
+ "input_receipts": [
+  "docs/evidence/history-reuse-20261213/sam-agree-frozen.json",
+  "docs/evidence/history-reuse-20261213/sam-agree-online.json",
+  "docs/evidence/full-production-20261213/inference-completion.json#ECDetFull"
+ ],
+ "mac_old_zip_sha256_verified": {
+  "runs/production/historical-sam-consistency-20261213/delivery/P13-swap3-SAM33-Agree20/results.zip": "d05dc4d4adef491d44f687dcb5e2a7b679e654a889246cefd35f0779a6c20f62",
+  "runs/production/historical-sam-agree-20261213/delivery/P13-swap3-RPSB60x2-SAM33-Agree20/results.zip": "433d10aefb829ba1e284cfd7a22730def29888dac100aae99cb92fa4b1348716",
+  "runs/production/n2-test1000-20261213/delivery/P13-swap3-SAM33-Agree20-N2-full_flip/results.zip": "a4a3de2b1a9e1185f945aeac66ff42c58a07b3e4c7d58d6b56a8bc797a2f5b1b",
+  "runs/production/n2-test1000-20261213/delivery/P13-swap3-SAM33-Agree20-N2-full_prompt/results.zip": "7312aafd95b121606d3c87d9e30abe32a01ce696c5b97e1d8b8b4531ad95f2bf"
+ },
+ "course_rules": {
+  "source": "跨校竞赛说明.pdf p.7, sections VII/VIII; local original, also docs/跨校竞赛说明.txt:214-235",
+  "pdf_sha256": "d55bef9b7906fdd002cdfcd3dcfe71cceb7388f83f22d9fea1e30538d4cc84f2",
+  "decision": "Local only pending owner confirmation. Offline model outputs and <=100 valid rows/image verified. No explicit uniqueness/deduplication provision found; multiple hypotheses for one target not expressly authorized. No statement about hidden platform filtering."
+ },
+ "execution": {
+  "host": "tx",
+  "unit": "mmd-kiro-hg1-prod-20261213a",
+  "start": "2026-12-13T18:02:18+08:00",
+  "end": "2026-12-13T18:02:37+08:00",
+  "exit_code": 0,
+  "wall_s": 19.517,
+  "cpu_s": 18.821,
+  "service_peak_MiB": 484.9,
+  "peak_process_rss_KiB": 744324,
+  "swap_peak_bytes": 0,
+  "gpu": 0,
+  "cpu_threads": 1,
+  "nice": 19,
+  "ionice": "idle"
+ },
+ "mac": {
+  "HE": {
+   "path": "delivery/P13-swap3-SAM33-Agree20-HE/results.zip",
+   "bytes": 2505463,
+   "sha256": "9e1cffda5d6017c2dc042333e7e1d9a418679d4b7a6e905512cdc46e7c9be16a",
+   "crc_ok": true,
+   "unique_txt": 1000
+  },
+  "HS": {
+   "path": "delivery/P13-swap3-SAM33-Agree20-HS/results.zip",
+   "bytes": 2497311,
+   "sha256": "ddd8b273b3ff76f8f998a9e189de15573fba55bca66bb7937d7aa146cda0dcda",
+   "crc_ok": true,
+   "unique_txt": 1000
+  }
+ }
+}

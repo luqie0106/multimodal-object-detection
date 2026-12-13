@@ -1,0 +1,52 @@
+{
+ "arm": "HE",
+ "lambda": 0.03,
+ "iou_window": [
+  0.5,
+  0.995
+ ],
+ "intensity": 0.33,
+ "images": 1000,
+ "counts": {
+  "primaries": 99978,
+  "hedges_built": 40090,
+  "hedges_in_top100": 5383,
+  "primaries_displaced": 5361
+ },
+ "archive_boxes": 100000,
+ "results_zip_sha256": "9e1cffda5d6017c2dc042333e7e1d9a418679d4b7a6e905512cdc46e7c9be16a",
+ "inputs_sha256": {
+  "s0": "1536903f2f77b5f666da2b650ec664fae8b478cb54f1d6d46b89966b355417c7",
+  "package": "d05dc4d4adef491d44f687dcb5e2a7b679e654a889246cefd35f0779a6c20f62",
+  "member": "e5dd5f7747ceb475283a87e56779a329197c0cbc9094a01e70cdb36c13699025"
+ },
+ "evidence": "/home/luqie/projects/mmd/runs/production/sam-dose-20261213/geometry-cache",
+ "source_name": "base",
+ "identity": {
+  "protocol_sha256": "a80d70130cd7cfa399927840607e2db9e7a48c54b40d3aa1ee114c8091a5d104",
+  "hedge_sha256": "775c64197222b8f89f104a9245fe2b113b8b663e0d0bf2498b8839ae927ee6b1",
+  "rule_sha256": "07728110597f482daae015675b1d4b11e720c3476010dd3c877feb5a64c494da"
+ },
+ "exit_code": 0,
+ "qa": {
+  "images": 1000,
+  "boxes": 100000,
+  "classes_allowed": 12,
+  "max_boxes_contract": 100,
+  "txt_sha256": "9c8bbfd10de4ae6e742a9e9f2ac131224f58d967ec2ee5e0fe8e6867947a504c"
+ },
+ "retained_originals": 94617,
+ "original_txt_rows_byte_exact": true,
+ "score_stable_top100": true,
+ "images_with_hedges": 997,
+ "images_displacing_originals": 994,
+ "max_rows": 100,
+ "cache_digest": "a8bff43f6238316b02ca1a2ee10d154f5b46fc944830f81cdd9648dd76498682",
+ "cpu_s": 7.457110681,
+ "wall_s": 7.461411977070384,
+ "process_peak_rss_KiB": 266664,
+ "gpu": 0,
+ "test_labels_read": false,
+ "submitted": false,
+ "online_score": null
+}
