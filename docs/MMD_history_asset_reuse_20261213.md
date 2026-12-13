@@ -32,3 +32,4 @@ Mac 交付目录：`~/Documents/mmd/runs/production/historical-kd-20261213a/deli
 | --- | --- | --- | --- |
 | [P13-swap3-RGB60x2](evidence/history-reuse-20261213/P13-swap3-RGB60x2.json) | 原始学生，复用缓存 | 1,000 TXT / 99,954 框，SHA `11803a54698e` | [60.7%](evidence/history-reuse-20261213/model-online.json) |
 | [P13-swap3-RPSB60x2](evidence/history-reuse-20261213/P13-swap3-RPSB60x2.json) | RGB+IR 历史亲本，复用缓存 | 1,000 TXT / 99,957 框，SHA `7b8755176a9e` | [60.7%](evidence/history-reuse-20261213/model-online.json) |
+| [P13-swap3-KD3x2](evidence/history-reuse-20261213/P13-swap3-KD3x2.json) | 正式 KD Final EMA，唯一一次导出 | 1,000 TXT / 99,952 框，SHA `a3bba2c9f953` | 待回执 |
