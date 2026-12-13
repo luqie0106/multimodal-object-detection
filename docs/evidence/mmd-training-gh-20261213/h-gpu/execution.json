@@ -1,0 +1,82 @@
+{
+  "start_unix": 1797165912.5905545,
+  "gpu_wall_s": 1305.7902054250007,
+  "stages": [
+    {
+      "name": "A-train",
+      "attempt": 1,
+      "gpu": true,
+      "start_unix": 1797165912.5912738,
+      "source": "d273ab2dcc546a879697167150048a1c5dab7d60",
+      "exit_code": 0,
+      "wall_s": 328.6268660739297
+    },
+    {
+      "name": "A-export",
+      "attempt": 1,
+      "gpu": true,
+      "start_unix": 1797166241.2436826,
+      "source": "d273ab2dcc546a879697167150048a1c5dab7d60",
+      "exit_code": 0,
+      "wall_s": 325.90211627609096
+    },
+    {
+      "name": "A-score",
+      "attempt": 1,
+      "gpu": false,
+      "start_unix": 1797166567.1769497,
+      "source": "d273ab2dcc546a879697167150048a1c5dab7d60",
+      "exit_code": 0,
+      "wall_s": 1.5239958800375462
+    },
+    {
+      "name": "A-pools",
+      "attempt": 1,
+      "gpu": false,
+      "start_unix": 1797166568.7057788,
+      "source": "d273ab2dcc546a879697167150048a1c5dab7d60",
+      "exit_code": 0,
+      "wall_s": 264.66122584207915
+    },
+    {
+      "name": "B-train",
+      "attempt": 1,
+      "gpu": true,
+      "start_unix": 1797166833.3728733,
+      "source": "d273ab2dcc546a879697167150048a1c5dab7d60",
+      "exit_code": 0,
+      "wall_s": 328.58821691095363
+    },
+    {
+      "name": "B-export",
+      "attempt": 1,
+      "gpu": true,
+      "start_unix": 1797167161.9870236,
+      "source": "d273ab2dcc546a879697167150048a1c5dab7d60",
+      "exit_code": 0,
+      "wall_s": 322.67300616402645
+    },
+    {
+      "name": "B-score",
+      "attempt": 1,
+      "gpu": false,
+      "start_unix": 1797167484.6868596,
+      "source": "d273ab2dcc546a879697167150048a1c5dab7d60",
+      "exit_code": 0,
+      "wall_s": 1.5282182699302211
+    },
+    {
+      "name": "B-pools",
+      "attempt": 1,
+      "gpu": false,
+      "start_unix": 1797167486.2192733,
+      "source": "d273ab2dcc546a879697167150048a1c5dab7d60",
+      "exit_code": 0,
+      "wall_s": 264.363061169046
+    }
+  ],
+  "gpu_cap_s": 7200,
+  "source": "d273ab2dcc546a879697167150048a1c5dab7d60",
+  "end_unix": 1797167750.5925126,
+  "exit_code": 0
+}
