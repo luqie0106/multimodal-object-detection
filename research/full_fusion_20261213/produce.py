@@ -1,4 +1,4 @@
-"""Three offline competition recipes. Use tx project root and its R45 production environment."""
+"""First four fixed-slot competition recipes. Use tx project root and its R45 production environment."""
 import os
 import resource
 import sys
@@ -55,6 +55,7 @@ def main():
         rep = read(report)
         assert rep['split'] == 'Test1000' and rep['images'] == 1000 and rep['exit_code'] == 0, name
         assert rep['checkpoint_sha256'] == sha and rep['labels_read'] is False and rep['ema_used'] is True, name
+        assert rep['candidate_sha256'] == plan['previous_swap']['full_candidate_sha256'][name], name
         full_rc[name] = dict(report_sha256=P.sha(report), candidate_sha256=rep['candidate_sha256'], checkpoint_sha256=sha)
 
     stems, native, weights, base = P.load_base()
@@ -76,32 +77,41 @@ def main():
 
     for name, rec in full_rc.items():
         raw = load_bank(full / name, rec['candidate_sha256'], stems)
-        streams[name] = stream(raw, stems)
+        if name == 'ECDetFull':
+            streams[name] = stream(raw, stems)
         if name == 'C4Full':
             c4 = raw
         if name == 'RFFull':
             rf = raw
-    print('Ready', time.monotonic() - start)
+    # RF F4 is index 14 (r32_production.base). The same native C4 bank feeds WBF and the NMS90 supplement.
+    assert (weights[14], case['additions']['C4']) == (4, 4)
+    swapped = {s: [*base[s][:14], nms(rf[s], .7), *base[s][15:]] for s in stems}
+    native_full = {**native, 'C4': c4}
+
+    def bind(key, ref, revert):
+        job = registry[ref]['job']
+        assert job['family'] == [['ECDet', 2]]
+        P._S.update(native=native if revert == 'C4' else native_full,
+                    prepared=base if revert == 'RF' else swapped)
+        adds = job['r45'] + [['ECDet' if revert == 'ECDet' else 'ECDetFull', 2]]
+        P._S['jobs'][key] = (case, adds, job['tau'], model)
+        return adds
+
+    prev = plan['previous_swap']
+    bind('prior-swap', 'P13+ECDet2', None)
+    with ZipFile(checked(root / prev['directory'] / 'results.zip', prev['results_sha256'])) as z:
+        assert all(z.read(s + '.txt') == text(P.predict((s, 'prior-swap'))[1]) for s in stems[::50])
+    print('P13-swap3 20/20 TXT replay matched; ready', time.monotonic() - start)
     for arm in plan['arms']:
         key, ref = arm['id'], arm['reference']
         dest = out / key
         dest.mkdir(parents=True)
         t0 = time.monotonic()
-        job = registry[ref]['job']
-        adds = job['r45'] + job['family']
-        if arm['mode'] == 'append':
-            P._S.update(native=native, prepared=base)
-            adds = adds + plan['full_weights_order']
-        else:
-            assert arm['mode'] == 'swap' and job['family'] == [['ECDet', 2]]
-            assert (weights[14], case['additions']['C4']) == (4, 4)
-            # F4 is zero-based slot 14 per r32_production.base(). Native C4 feeds both WBF and NMS90 supplement.
-            swapped = {s: [*base[s][:14], nms(rf[s], .7), *base[s][15:]] for s in stems}
-            P._S.update(native={**native, 'C4': c4}, prepared=swapped)
-            adds = job['r45'] + [['ECDetFull', 2]]
+        revert = arm['revert']
+        assert (ref == 'P2+ECDet2' and revert is None) or (ref == 'P13+ECDet2' and revert in ('ECDet', 'RF', 'C4'))
+        adds = bind(key, ref, revert)
         total = sum(weights) + sum(case['additions'].values()) + sum(w for _, w in adds)
         assert total == arm['total_weight']
-        P._S['jobs'][key] = (case, adds, job['tau'], model)
         bank = dict(P.predict((s, key)) for s in stems)
         path = dest / 'results.zip'
         write_archive(bank, path)
@@ -113,8 +123,9 @@ def main():
         receipt = dict(arm=arm, plan_sha256=P.sha(plan_file), source_sha256=P.sha(__file__), full_inputs=full_rc,
                        historical_results_sha256=plan['historical_results_sha256'][ref], reference_txt_checks=20,
                        reference_txt_interval=50, head=head, base_weights=weights, context_weights=case['additions'],
-                       rf_slot14='RFFull' if arm['mode'] == 'swap' else 'F', r34_slot19='R34',
-                       c4_wbf_and_native='C4Full' if arm['mode'] == 'swap' else 'C4',
+                       previous_swap_sha256=prev['results_sha256'], previous_swap_txt_checks=20,
+                       rf_slot14='F' if revert == 'RF' else 'RFFull', r34_slot19='R34',
+                       c4_wbf_and_native='C4' if revert == 'C4' else 'C4Full',
                        streams_after_context=adds, audit=audit, results_sha256=P.sha(path), results_bytes=path.stat().st_size,
                        prediction_sha256=P.sha(cache), directory=str(dest.relative_to(root)), submitted=False, score=None,
                        elapsed_seconds=time.monotonic() - t0, total_seconds=time.monotonic() - start,
