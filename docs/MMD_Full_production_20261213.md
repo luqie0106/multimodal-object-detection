@@ -120,6 +120,8 @@ SAM 释放 GPU 后，S0 74 图探针通过（9.81 秒、峰值 reserved 902 MiB�
 | --- | --- | --- | --- | --- |
 | 轻 | 1:2:2 | 47.5；4/47.5 | `bc14f38fc567` | 60.5%，用户确认 |
 | 中 | 2:4:4 | 52.5；4/52.5 | `70808ca48e3c` | 60.6%，既有成绩 |
-| 重 | 3:6:6 | 57.5；4/57.5 | `3e231e02716d` | 待回执 |
+| 重 | 3:6:6 | 57.5；4/57.5 | `3e231e02716d` | 60.4%，用户确认 |
 
 [轻档回执](evidence/full-production-20261213/fusion-light.json) · [重档回执](evidence/full-production-20261213/fusion-heavy.json) · [执行与验收摘要](evidence/full-production-20261213/fusion-weights-summary.json)。结果仅比较这组全局权重在固定生产配方的实际线上表现，不是对未见数据的独立统计验证。
+
+[三档线上回执](evidence/full-production-20261213/fusion-weights-online.json)：轻／中／重为 60.5%／60.6%／60.4%。保留中档；不继续加重。该结果仅支持当前 P2 配方、这三个权重点的选择，不证明全局最优或单个 Full 亲本的贡献。
