@@ -125,3 +125,13 @@ SAM 释放 GPU 后，S0 74 图探针通过（9.81 秒、峰值 reserved 902 MiB�
 [轻档回执](evidence/full-production-20261213/fusion-light.json) · [重档回执](evidence/full-production-20261213/fusion-heavy.json) · [执行与验收摘要](evidence/full-production-20261213/fusion-weights-summary.json)。结果仅比较这组全局权重在固定生产配方的实际线上表现，不是对未见数据的独立统计验证。
 
 [三档线上回执](evidence/full-production-20261213/fusion-weights-online.json)：轻／中／重为 60.5%／60.6%／60.4%。保留中档；不继续加重。该结果仅支持当前 P2 配方、这三个权重点的选择，不证明全局最优或单个 Full 亲本的贡献。
+
+## 单次比赛生产验证：P13-swap3 + SAM 33%
+
+用户于北京时间 13:00 明确确认公开预训练权重可用于此单包。核对赛事说明第 7 页和公开 baseline，未见专门针对 SAM 的书面答复；按用户确认口径，只使用 [Meta 官方 Apache-2.0 权重](https://github.com/facebookresearch/sam2/blob/2b90b9f5ceec907a1c18123530e92e794ad901a4/README.md) 本地离线后处理。不用在线服务，不使用外部训练数据做任何训练，不读测试标签，不作人工逐框干预。
+
+固定 60.6% P13-swap3，沿用 G1 的 S2 门及原 CPU 验证插值：`S0 + 0.33 × (S2 − S0)`。不重跑检测器与融合；不再 NMS、排序或截断。天选单 GPU 独占现有锁：1,000 图、98,648 去重提示、空掩码 15，392.64 秒、峰值 reserved 3,742 MiB，退出 0。首个工程预检因脚本未定义候选变量而退出，未进行 GPU 前向，保留失败日志；修复变量读取后完成唯一正式推理，配方未变。
+
+Mac 副本已核验 SHA 和 CRC。与旧包逐行比较，99,978 个候选的类别、置信度、数量及顺序均不变，97,436 行坐标有变化。旧 60.6% ZIP 未改。交付 `~/Documents/mmd/runs/production/sam-p13-swap3-33-20261213/delivery/results.zip`，SHA-256 `e7d702a7adbf738f1720ebb0cbaacfe0491c9ca1d97e3ddeaec7d56870bd6833`。未代提交，线上结果待用户回执；若未超过 60.6%，关闭 SAM 比赛生产方向。原 G1 科研结案不变，不测试其他强度或 Depth。
+
+[冻结配方](evidence/full-production-20261213/sam33-production-recipe.json) · [执行回执](evidence/full-production-20261213/sam33-production-receipt.json) · [隔离实现 8ef0b45](https://github.com/luqie0106/multimodal-object-detection/tree/8ef0b45fe5cde255c035dfad46225128afd91108/research/sam_p13_swap3_33_20261213)。
