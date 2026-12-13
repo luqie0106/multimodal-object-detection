@@ -1,0 +1,122 @@
+{
+  "ECDetFull": {
+    "run": "runs/production/train2000-20261212/ecdet-x-full50-20261212a",
+    "exit_code": 0,
+    "started_unix": 1797049002.6845355,
+    "finished_unix": 1797068944.4981859,
+    "checkpoint": "final.pth",
+    "checkpoint_bytes": 799575298,
+    "completion": {
+      "status": "complete",
+      "production_weight_state": "ema.module",
+      "validation": "none; H600 is part of training",
+      "test1000_read": false
+    },
+    "source_commit": "d8752b75c9beaecfcdd0e5cd207bae3b6946ae23",
+    "config_sha256": "fa1a08a178900b0057a5b3053ca1b3efc420ecf31ceb39936aaf6dc208b6afd7",
+    "formal_epochs": 50,
+    "data_contract": {
+      "train": {
+        "path": "/home/luqie/projects/mmd/runs/ops/r34-x-full/data/train2000.json",
+        "sha256": "7f9e98340850ac4531e705b43e81534bb3640b3f1889d736d4d048feb08da89e",
+        "images": 2000
+      },
+      "validation": {
+        "path": "/home/luqie/projects/mmd/runs/data/mmd-r11-coco/val.json",
+        "sha256": "0c57974a0a4e56f102a8da8deffcb10e99875bccddc73449291139133ade304d",
+        "role": "unused; H600 overlaps training"
+      },
+      "train_manifest_sha256": "7f9e98340850ac4531e705b43e81534bb3640b3f1889d736d4d048feb08da89e",
+      "h600_manifest_sha256": "0c57974a0a4e56f102a8da8deffcb10e99875bccddc73449291139133ade304d",
+      "num_classes": 12,
+      "test1000_read": false
+    },
+    "final_checkpoint_sha256": "1fbfbf7f325660cd2eba5c94a946661b79fce98f2b2ab000c70d1c239e31f937",
+    "ema_step_guard": {
+      "optimizer_steps": 50000,
+      "ema_updates": 50000,
+      "ema_calls_without_step": 0
+    },
+    "duration_seconds": 19941.014724969864,
+    "scheduler": {
+      "scheduler": "FlatCosineLRScheduler",
+      "epochs": 50,
+      "steps_per_epoch": 1000,
+      "warmup_iter": 2000,
+      "flat_epoch": 24,
+      "stop_epoch": 48,
+      "no_aug_epochs": 2
+    },
+    "train_counters": {
+      "batch_attempts": 50000,
+      "optimizer_calls": 50000,
+      "zero_lr_optimizer_calls": 1,
+      "nonzero_lr_optimizer_calls": 49999,
+      "full_gradient_audits": 502
+    }
+  },
+  "RFFull": {
+    "run": "runs/production/train2000-20261212/rf-medium-full50-20261212a",
+    "exit_code": 0,
+    "started_unix": 1797068948.1113892,
+    "finished_unix": 1797082953.4654763,
+    "checkpoint": "last.ckpt",
+    "checkpoint_bytes": 552586020,
+    "completion": {
+      "status": "complete",
+      "completed_epoch": 50,
+      "scheduler_epochs": 100,
+      "production_weight_state": "EMA callback average_model_state_dict",
+      "test1000_read": false
+    },
+    "counts": {
+      "accumulation_boundaries": 6250,
+      "successful_optimizer_updates": 6241,
+      "amp_skips": 9,
+      "ema_updates": 6241
+    }
+  },
+  "C4Full": {
+    "run": "runs/production/train2000-20261212/c4-rgb1024-full120-20261212a",
+    "exit_code": 0,
+    "started_unix": 1797082953.5129037,
+    "finished_unix": 1797133814.452284,
+    "checkpoint": "epoch120.pth",
+    "checkpoint_bytes": 1003578551,
+    "completion": {
+      "status": "complete",
+      "epochs": 120,
+      "default_weight": "epoch120.pth:ema.module",
+      "test1000_read": false,
+      "finished_utc": "2026-12-13T03:50:13Z"
+    },
+    "counts": {
+      "elapsed_seconds": 50840.45046749397,
+      "epoch_seconds": 409.64609199692495,
+      "peak_allocated_mib": 6207.8818359375,
+      "peak_reserved_mib": 6716.0,
+      "optimizer_steps_max": 14986,
+      "optimizer_boundaries_total": 15000,
+      "amp_skipped_boundaries_total": 14,
+      "ema_updates": 14986,
+      "scheduler_last_iter": 119999,
+      "lrs": [
+        6.25e-07,
+        6.25e-05,
+        6.25e-05
+      ],
+      "augmentation_phase": "final"
+    },
+    "lineage": {
+      "protocol": "mmd-c4-train2000-full120-v1",
+      "train_ann_sha256": "7f9e98340850ac4531e705b43e81534bb3640b3f1889d736d4d048feb08da89e",
+      "training_images": 2000,
+      "initialization_sha256": "f240a1128280eb6ce0fff911e8811a8dff669e18be25f5160db7b4263452277d",
+      "upstream_commit": "09d35d53d39ee3145a1e61e3a989b28b9468d1dd",
+      "precision": "FP16",
+      "schedule": "R39 100 epochs then cosine tail 20 to 0.5",
+      "torch": "2.7.1+cu128",
+      "torchvision": "0.22.1+cu128"
+    }
+  }
+}

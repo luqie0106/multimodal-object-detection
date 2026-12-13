@@ -1,0 +1,19 @@
+# MMD Train2000 Full 生产｜2026-12-13
+
+## 三份训练资产准入
+
+核对天选实际训练记录、完成回执、权重文件和配置。三项训练均以退出码 0 结束；权重固定为各自终点 EMA，不择轮、不重训。
+
+| 亲本 | 训练产物 | 已完成轮次 | 成功 optimizer / EMA | AMP 跳步 |
+| --- | --- | ---: | ---: | ---: |
+| ECDet-X Full50 | `ecdet-x-full50-20261212a/final.pth:ema.module` | 50 | 50,000 / 50,000 | BF16，无 GradScaler；其中一次 optimizer 调用的 LR 为 0 |
+| RF-DETR Medium Full50 | `rf-medium-full50-20261212a/last.ckpt` EMA callback | 50 | 6,241 / 6,241 | 9 |
+| C4 Full120 | `c4-rgb1024-full120-20261212a/epoch120.pth:ema.module` | 120 | 14,986 / 14,986 | 14 |
+
+训练目录均位于天选 `runs/production/train2000-20261212/`。RF 使用原 Encoder LR 1.5e-4 与 100 轮调度，在第 50 轮固定终止，不是低 Encoder LR 臂；C4 Full120 是 Train2000 正式配方，不是此前 Train1400 Final100→120 续训结果。C4 完成回执为北京时间 12 月 13 日 11:50。见[紧凑回执与配置](evidence/full-production-20261213/)。
+
+## 生产与科研边界
+
+- 基准保留线上 60.5% 的 P13+ECDet2（历史结果包 SHA 前缀 `711f6ba5`）以及 P2+ECDet2 冻结产物。新增配方单独冻结，不覆盖现有资产。
+- 本地离线推理；Test1000 不用于训练、人工标注、人工修改预测或科研验证。参加过 Train2000 训练的 H600 只能作训练内诊断，不能作为三个亲本的独立验证集。榜单分数用于合规的全局生产选择时，只报告比赛优化结果。
+- 主仓 [AGENTS.md@a2b4002](https://github.com/luqie0106/multimodal-object-detection/blob/a2b4002eb01098df92281196164a079f644ec0f5/AGENTS.md) 与 [竞赛说明整理](COMPETITION_REQUIREMENTS.md)。此提交仅归档训练准入，不表示新推理、融合提交、SAM 或 BN 已完成。
