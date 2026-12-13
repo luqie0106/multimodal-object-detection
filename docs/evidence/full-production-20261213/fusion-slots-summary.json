@@ -1,0 +1,28 @@
+{
+  "phase": "offline Test1000 competition production, fixed-slot first batch only",
+  "production_exit_code": 0,
+  "service": "mmd-full-fusion-20261213b.service",
+  "program": "research/full_fusion_20261213/run.sh",
+  "code": "558e6d4515831d46eb1066bc4ae936c100a415dc",
+  "branch": "research/full-slots-20261213",
+  "agent_a_sources": "f4f7ac0949cd76814b6bb5061aa33fe76f9e6c2f",
+  "cpu_only": true,
+  "detector_forwards": 0,
+  "tx_root": "/home/luqie/projects/mmd/runs/production/full-fusion-20261213b",
+  "started": "2026-12-13T12:30:52+08:00",
+  "ended": "2026-12-13T12:43:26+08:00",
+  "clock_seconds": 753.897,
+  "cpu_seconds": 753.387,
+  "systemd_memory_peak_display": "5.1G",
+  "memory_swap_peak": 0,
+  "observer_exit_code": 0,
+  "stderr": "Legacy WBF zero-area skip warnings only. All final archive checks passed.",
+  "historical_text_replays": "Every 50th official stem: P13+ECDet2, P2+ECDet2 and P13-swap3 each 20/20 matching; not a full replay.",
+  "verification": "Four independent ZIP audits, every TXT compared against production outputs, TX ZIP plus bank SHA re-read, Mac ZIP + manifest SHA and 1000 flat TXT CRC; manifests reflect pre-submission status only.",
+  "manifests": {
+    "P13-oldC4": "72007def12c296260c913f7fb0c57d1855a3492fd0f48cbb0f40c455ca15328a",
+    "P13-oldECDet": "85c4deea76bd6831265cfabadead65ea58e8bcee649479fa1aba983ae0c151ab",
+    "P13-oldRF": "374e2555db1b262a2a06546be0e82e1bfcfbcf7f8f1719fdff9bc9e0d7a50f38",
+    "P2-swap3": "d50060be04474b7b7bd5530cbec0bf57c9f230295b6dbb9894c0974cbd99cc46"
+  }
+}

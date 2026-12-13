@@ -96,3 +96,16 @@ SAM 释放 GPU 后，S0 74 图探针通过（9.81 秒、峰值 reserved 902 MiB�
 | 一次性重估并替换全部 76 层统计 | 30.5653% | −26.2611 pp |
 
 4,312 个输入、279.71 秒、峰值 reserved 1,014 MiB，退出 0，已释放共享锁。两种干预均关闭；不进生产、不做 S1/Projector 训练，且不把结果推广为所有训练 BN 或逐层校准无效。详见[诊断及配对回执](evidence/full-production-20261213/bn-s0-paired.json)。
+
+## 后续授权：等权替换和单槽回退
+
+四套仅复用原 Test1000 候选，无模型前向，不用重叠 H600 排名。历史 P2、P13 和 P13-swap3 的 20 张各自样本 TXT 全部精确重放，四份新 ZIP 的 1,000 张 TXT、SHA 和跨机副本均通过验收。CPU 753.4 秒、GPU 0，进程退出 0。Mac 路径为 `~/Documents/mmd/runs/production/full-fusion-20261213b/delivery/<方案>/results.zip`。
+
+| 方案 | 相对参照只改变 | ZIP SHA 前缀 | 实际线上 |
+| --- | --- | --- | --- |
+| P2-swap3 | 相对旧 P2 等权换三槽为 Full，保留 R34 | `bb9f63b96ad0` | 60.5% |
+| P13-oldECDet | 相对 P13-swap3 只等权退回旧 ECDet | `5a9d1a3e4bb0` | 60.6% |
+| P13-oldRF | 相对 P13-swap3 只等权退回旧 RF | `fe434b89a188` | 60.6% |
+| P13-oldC4 | 相对 P13-swap3 只等权退回旧 C4，WBF 与原生补框同步 | `66e8b3a39390` | 待回执 |
+
+[冻结计划](evidence/full-production-20261213/fusion-slots-plan.json) · [执行与验收回执](evidence/full-production-20261213/fusion-slots-summary.json) · [实际线上回执](evidence/full-production-20261213/fusion-slots-online.json)。旧 60.6% 资产不改。没有依据把平台显示分相同解释为逐图无差异或任一亲本普遍无效。
