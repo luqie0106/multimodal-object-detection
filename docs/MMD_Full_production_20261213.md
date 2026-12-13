@@ -137,3 +137,17 @@ Mac 副本已核验 SHA 和 CRC。与旧包逐行比较，99,978 个候选的类
 [冻结配方](evidence/full-production-20261213/sam33-production-recipe.json) · [执行回执](evidence/full-production-20261213/sam33-production-receipt.json) · [隔离实现 8ef0b45](https://github.com/luqie0106/multimodal-object-detection/tree/8ef0b45fe5cde255c035dfad46225128afd91108/research/sam_p13_swap3_33_20261213)。
 
 线上更新（北京时间 13:09）：用户回报 P13-swap3 + SAM 33% 正式榜分 **61.0%**，较同底包 **60.6%** 高 **0.4 pp**，刷新最佳。保留该冻结包及原有 60.6% 回退资产。本次上线试验通过「超过 60.6%」的生产条件，但只是一份同一测试集上的对照；原 G1 独立科研裁决不变。不据此增加试验强度或 Depth。[线上回执](evidence/full-production-20261213/sam33-production-online.json)。
+
+## P13-swap3 SAM 强度优化：25% / 50% / 66%
+
+33% 的首次生产程序只落盘成品和回执，未保存逐框几何。8 位小数 TXT 在 50% 和 66% 上分别存在 4、9 行不同的可行恢复输出，未把推算值用于正式包。按用户补充批准，一次性用同一冻结模型重新提取并保留 1,000 图的真实几何证据（约 7.9 MiB），然后 CPU 串行使用同一缓存生成本批三档；不重跑检测器或融合。缓存位于天选 `runs/production/sam-dose-20261213/geometry-cache/`，不提交 Git。
+
+重新提取耗时 389.06 秒，随后从新缓存将旧 33% 的全部 1,000 个 TXT 逐字节精确回放。三个新档都使用 `S0 + α × (S2 − S0)`，99,978 个候选的类别、置信度、数量及顺序全部不变，不重做 NMS 或截断。三个 ZIP 的 Mac SHA 与 CRC 均通过，旧 61.0% 和 60.6% 文件不动。
+
+| 档位 | ZIP SHA 前缀 | 线上 |
+| --- | --- | --- |
+| 25% | `9607b50f6232` | 待回执 |
+| 50% | `a6a9d092ac15` | 待回执 |
+| 66% | `b6da87b7346d` | 待回执 |
+
+Mac：`~/Documents/mmd/runs/production/sam-dose-20261213/delivery/P13-swap3-SAM{25,50,66}/results.zip`（三个目录各取一份）。[冻结配方](evidence/full-production-20261213/sam-dose-first-recipe.json) · [25% 回执](evidence/full-production-20261213/sam-dose-25-receipt.json) · [50% 回执](evidence/full-production-20261213/sam-dose-50-receipt.json) · [66% 回执](evidence/full-production-20261213/sam-dose-66-receipt.json) · [隔离实现](https://github.com/luqie0106/multimodal-object-detection/tree/abbf996423a47d23109232205f2482ed6039fff7/research/sam_dose_20261213)。16.7% 仍待第一批线上反馈；不改原 G1 科研结论。
