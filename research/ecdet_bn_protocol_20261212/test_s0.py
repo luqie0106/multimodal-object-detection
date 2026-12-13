@@ -46,6 +46,14 @@ class S0Tests(TestCase):
         self.assertEqual(a[::2], b[::2])
         self.assertTrue(all(i != j for i, j in zip(a[1::2], b[1::2])))
 
+    def test_partner_control(self):
+        a = {"mAP50-95": .56, "by_iou": {"0.75": .59, "0.90": .26, "0.95": .13}}
+        self.assertEqual(s0.check_partner_control(a, a), [0] * 4)
+        for b in [dict(a, **{"mAP50-95": .562}),
+                  dict(a, by_iou={**a["by_iou"], "0.95": .128})]:
+            with self.assertRaises(RuntimeError):
+                s0.check_partner_control(a, b)
+
     def test_budget_and_lock(self):
         s0.check_budget(20, 1300, 380)
         for args in [(901, 1200, 500), (30, 6145, 500), (45, 1200, 901)]:

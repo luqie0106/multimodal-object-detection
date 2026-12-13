@@ -89,9 +89,9 @@ def order(n):
     return a, b
 
 
-def batches(dataset, collate, indices):
+def batches(dataset, collate, indices, workers=2):
     return torch.utils.data.DataLoader(dataset, sampler=indices, collate_fn=collate,
-                                       batch_size=2, num_workers=1,
+                                       batch_size=2, num_workers=workers,
                                        generator=torch.Generator().manual_seed(SEED))
 
 
@@ -147,8 +147,17 @@ def check_budget(elapsed, peak_mib, projected):
         raise RuntimeError(f"S0 stopped: {elapsed=:.1f}s {projected=:.1f}s {peak_mib=:.0f} MiB")
 
 
+def check_partner_control(a, b):
+    # A fresh frozen eval with different partners must be stable at the relevant IoUs too.
+    gaps = [100 * (b["mAP50-95"] - a["mAP50-95"])]
+    gaps += [100 * (b["by_iou"][k] - a["by_iou"][k]) for k in ("0.75", "0.90", "0.95")]
+    if max(map(abs, gaps)) > 0.10:
+        raise RuntimeError(f"b2 eval control changed with partner: {gaps} pp")
+    return gaps
+
+
 @torch.inference_mode()
-def run(out_dir, full=False, trace_b2=False):
+def run(out_dir, full=False, trace_b2=False, paired=None):
     start = time.monotonic()
     root = Path.cwd()
     lock = root / "runs/ops/mmd-next-stage-20261209.gpu.lock"
@@ -164,7 +173,7 @@ def run(out_dir, full=False, trace_b2=False):
     from export_final_h600 import _sha256
 
     out_dir.mkdir(parents=True, exist_ok=False)
-    torch.set_num_threads(1)
+    torch.set_num_threads(1 if trace_b2 or paired else 2)
     cfg = YAMLConfig(str(p / "config-overlay-03/ecdet/ecdet_x_tx_1024_mmd_formal.yml"),
                      device="cuda", output_dir=str(out_dir), resume=None, tuning=None)
     data_contract(cfg, src)
@@ -206,21 +215,23 @@ def run(out_dir, full=False, trace_b2=False):
         if count == 2 or count % 64 == 0:
             torch.cuda.synchronize()
             now = time.monotonic()
-            projected = (clock-start) + (now-clock)*total/count if full and count >= 64 else 0
+            projected = (clock-start) + (now-clock)*total/count if (full or paired) and count >= 64 else 0
             check_budget(now-start, torch.cuda.max_memory_reserved()/2**20, projected)
         return result
 
     if trace_b2:
         audit = {"checked": [], "post_mismatch": [], "tricycle": {}}
-        report["scores"]["eval2"] = evaluate(batches(ds, val.collate_fn, a), ann, forward, post, audit)
+        report["scores"]["eval2"] = evaluate(batches(ds, val.collate_fn, a, 1), ann, forward, post, audit)
         (out_dir / "tricycle.json").write_text(json.dumps(audit, allow_nan=False))
         report.update(trace_only=True, inputs=count, b1_same_input=len(audit["checked"]),
                       b1_post_differences=audit["post_mismatch"])
         save()
         return
 
+    workers = 1 if paired else 2
+
     def score(label, indices):
-        metrics = evaluate(batches(ds, val.collate_fn, indices), ann, forward, post)
+        metrics = evaluate(batches(ds, val.collate_fn, indices, workers), ann, forward, post)
         report["scores"][label] = metrics
         save()
         return metrics["mAP50-95"]*100
@@ -229,7 +240,7 @@ def run(out_dir, full=False, trace_b2=False):
     clean = copy.copy(train.dataset)
     clean._transforms = ds._transforms
     ids = order(len(clean))[0]
-    if not full:
+    if not full and not paired:
         # Bounded preflight, no AP. Exclude initialization and first forward from rate.
         prefix = iter(batches(ds, val.collate_fn, a[:66]))
         x, targets = next(prefix)
@@ -254,13 +265,24 @@ def run(out_dir, full=False, trace_b2=False):
         check_budget(report["seconds"], report["reserved_mib"], projected)
         return
 
-    base = score("eval2", a)
-    if abs(base - 56.65179608) > 0.10:
-        raise RuntimeError("b2 baseline outside 0.10 pp of historical b1; inspect before continuing")
+    if paired:
+        # B2-A trace already reproduced all 120 cells of the old stopped run.
+        if _sha256(paired) != "b46ed27fa7936f5eccdb76daaa716b576840724a77ae8958b2a6024c4be523c2":
+            raise ValueError("expected the frozen trace-01 b2-A reference")
+        reference = json.loads(paired.read_text())["scores"]["eval2"]
+        report.update(protocol="S0-paired-v2", eval2_a_source="trace-01/s0.json")
+        report["scores"]["eval2"] = reference
+        base = reference["mAP50-95"] * 100
+        other = score("eval2_b", b)
+        report["partner_control_pp"] = check_partner_control(reference, report["scores"]["eval2_b"])
+    else:
+        base = other = score("eval2", a)
+        if abs(base - 56.65179608) > 0.10:
+            raise RuntimeError("b2 baseline outside 0.10 pp of historical b1; inspect before continuing")
     with bn_only(bns):
-        report["eval_minus_batch_pp"] = [base-score("bn2_a", a), base-score("bn2_b", b)]
+        report["eval_minus_batch_pp"] = [base-score("bn2_a", a), other-score("bn2_b", b)]
 
-    chunks = collect(bns, batches(clean, val.collate_fn, ids), forward)
+    chunks = collect(bns, batches(clean, val.collate_fn, ids, workers), forward)
     pooled = {n: merge(chunks[n], m.eps) for n, m in bns.items()}
     subset = {n: merge(chunks[n][:128], m.eps) for n, m in bns.items()}
     del chunks
@@ -268,13 +290,13 @@ def run(out_dir, full=False, trace_b2=False):
     save()
     for epoch, label in [(0, "mosaic"), (24, "ordinary")]:
         train.set_epoch(epoch)
-        chunks = collect(bns, batches(train.dataset, train.collate_fn, ids[:256]), forward)
+        chunks = collect(bns, batches(train.dataset, train.collate_fn, ids[:256], workers), forward)
         aug = {n: merge(chunks[n], m.eps) for n, m in bns.items()}
         report[label + "256_vs_clean256"] = describe(bns, aug, subset)
         save()
     with bn_only(bns, pooled):
         report["clean_minus_eval_pp"] = score("clean_calibrated", a)-base
-    report["complete"] = True
+    report.update(complete=True, inputs=count)
     save()
 
 
@@ -283,6 +305,7 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, required=True, help="new run directory; queue only")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--trace-b2", action="store_true", help="fixed eval only; save class 11 rows")
+    mode.add_argument("--paired", type=Path, help="S0-v2 only; frozen trace-01/s0.json")
     mode.add_argument("--full", action="store_true", help="all S0 arms; default: 74-image probe only, no AP")
     args = parser.parse_args()
-    run(args.out, args.full, args.trace_b2)
+    run(args.out, args.full, args.trace_b2, args.paired)
