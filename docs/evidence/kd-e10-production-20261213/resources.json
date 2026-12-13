@@ -1,0 +1,39 @@
+{
+  "detector": {
+    "cpu_user_s": "300.17",
+    "cpu_sys_s": "22.58",
+    "wall": "5:17.99",
+    "rss_kib": "2171128"
+  },
+  "fusion": {
+    "cpu_user_s": "284.51",
+    "cpu_sys_s": "3.56",
+    "wall": "4:48.98",
+    "rss_kib": "5372768"
+  },
+  "sam_preflight": {
+    "cpu_user_s": "4.88",
+    "cpu_sys_s": "0.20",
+    "wall": "0:05.26",
+    "rss_kib": "146424"
+  },
+  "sam_extract": {
+    "cpu_user_s": "255.62",
+    "cpu_sys_s": "16.53",
+    "wall": "4:38.57",
+    "rss_kib": "2844616"
+  },
+  "emit": {
+    "cpu_user_s": "3.74",
+    "cpu_sys_s": "0.18",
+    "wall": "0:03.93",
+    "rss_kib": "212860"
+  },
+  "service_wall_s": 895.0,
+  "mac_verified": {
+    "zip_sha256": "47219e9e72bb27b1fedbe55581b07976d0bf24652006f4c69f4bd6d4715502b9",
+    "images": 1000,
+    "crc": true
+  },
+  "first_attempt": "Preparation assertion rejected stale human-readable Final3 label; Python export never started and no GPU work ran. Corrected only generation of stage-specific adapter."
+}
