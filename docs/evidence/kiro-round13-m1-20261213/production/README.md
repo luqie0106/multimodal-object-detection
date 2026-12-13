@@ -12,3 +12,6 @@
 - 原 REF 和 HS 的 1,000 份 TXT 均逐字节复现；两新包均经原写出器、逐行回读和 Top100 检查。无新增 SAM/检测器前向，无 MS、MR、SW1 或任何拟合、调参、人工逐框修改。只读官方训练标签，未读测试标签。新包相对各自线上对照分别记账，无进一步搜索。
 - TX 根目录 `~/projects/mmd/runs/production/kiro-round13-m1-20261213a/delivery/` 下，`P13-swap3-SAM33-Agree20-MG/results.zip` 与 `P13-swap3-SAM33-Agree20-MG_HS/results.zip`。同级原始预测、记忆缓存及 ZIP 留在天选，不入库。原有包未改动。
 - [双臂入口](dual.py) 仅复用一次检索、记录统计并校验基线。复算时在全新运行目录按 [清单](src.sha256) 提取固定 Kiro 原文件，放入双臂入口、清单及 [启动器](run.sh)，以相同单线程低优先级运行。服务墙钟 114.607 s、CPU 107.662 s，含文件缓存的 cgroup 峰值 4.4G、Swap 0。子进程墙钟 114.57 s、CPU 107.63 s、RSS 峰值 295,256 KiB、退出 0，GPU 0，未获取 GPU 锁。详见 [资源与路径](receipt.json)、[汇总](production.json)、[MG](MG.json) 和 [MG_HS](MG_HS.json)。两份臂回执中 timing_s 是同一次检索的共享读数，不得相加。
+
+## 线上反馈
+负责人回报 MG 61.0%（对 61.2%，−0.2 pp）、MG_HS 61.5%（对 61.6%，−0.1 pp）。两包均不替代各自基线，原 HS 仍为 61.6%。H600 科研裁决不变。[榜分与包 SHA](online.json)
