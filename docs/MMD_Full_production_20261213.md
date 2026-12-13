@@ -106,6 +106,8 @@ SAM 释放 GPU 后，S0 74 图探针通过（9.81 秒、峰值 reserved 902 MiB�
 | P2-swap3 | 相对旧 P2 等权换三槽为 Full，保留 R34 | `bb9f63b96ad0` | 60.5% |
 | P13-oldECDet | 相对 P13-swap3 只等权退回旧 ECDet | `5a9d1a3e4bb0` | 60.6% |
 | P13-oldRF | 相对 P13-swap3 只等权退回旧 RF | `fe434b89a188` | 60.6% |
-| P13-oldC4 | 相对 P13-swap3 只等权退回旧 C4，WBF 与原生补框同步 | `66e8b3a39390` | 待回执 |
+| P13-oldC4 | 相对 P13-swap3 只等权退回旧 C4，WBF 与原生补框同步 | `66e8b3a39390` | 60.6% |
 
 [冻结计划](evidence/full-production-20261213/fusion-slots-plan.json) · [执行与验收回执](evidence/full-production-20261213/fusion-slots-summary.json) · [实际线上回执](evidence/full-production-20261213/fusion-slots-online.json)。旧 60.6% 资产不改。没有依据把平台显示分相同解释为逐图无差异或任一亲本普遍无效。
+
+截至北京时间 12:44，三条 P13 单槽回退均显示 60.6%；P2 追加胜过此轮等权替换 0.1 pp，但两方案总权重、成员数与补框候选均可能不同，不作单因归因。第二批只测 P2-add3 的半权重追加 1:2:2，保留旧槽；暂不测加重 3:6:6 或 P13 的 4:4:4。
