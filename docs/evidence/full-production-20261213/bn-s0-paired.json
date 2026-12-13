@@ -1,0 +1,266 @@
+{
+  "path": "runs/research/ecdet_bn_s0_20261213",
+  "branch": "research/ecdet-bn-s0-paired-20261213",
+  "scope": "Train1400 Final50 EMA H600 only; no new training; no test data; no b1 detector forward. AP [0,1]; paired deltas intervention minus matched control in pp.",
+  "trace": {
+    "commit": "2122247ba4229c9c7376472402564781eebbdbab",
+    "source_sha256": "9ff25b48273d367974edef6b85140c7477c616cfc350533b69d251e1bf4cae80",
+    "exit_code": 0,
+    "inputs": 600,
+    "seconds": 40.24198052298743,
+    "peak_allocated_mib": 600.02783203125,
+    "peak_reserved_mib": 806.0,
+    "sha256": "b46ed27fa7936f5eccdb76daaa716b576840724a77ae8958b2a6024c4be523c2",
+    "original_stop_retained": true,
+    "b1_forward_count": 0,
+    "fixed_eval_b2_vs_original_stop_max120_err": 0.0,
+    "b1_b2_map": [
+      0.5665179608184597,
+      0.5682641176096709
+    ],
+    "delta_pp": 0.17461567912111509,
+    "tricycle_images_checked_input_and_post_equal": 7,
+    "tricycle_gt": 10,
+    "tricycle_ap95": [
+      0.3094059405940594,
+      0.5363036303630363
+    ],
+    "tricycle_tp95_ranks": [
+      [
+        2,
+        4,
+        5,
+        7,
+        8
+      ],
+      [
+        1,
+        2,
+        3,
+        5,
+        6,
+        8
+      ]
+    ],
+    "crossings_and_controls": [
+      {
+        "gt": 2351,
+        "image": 81,
+        "rank": [
+          1,
+          1
+        ],
+        "score": [
+          0.9511421918869019,
+          0.9458011984825134
+        ],
+        "iou": [
+          0.9481360116838357,
+          0.9519284696864454
+        ],
+        "tp": [
+          false,
+          true
+        ],
+        "xyxy_delta_px": [
+          2.26477,
+          1.41431,
+          1.65137,
+          0.57514
+        ]
+      },
+      {
+        "gt": 3014,
+        "image": 80,
+        "rank": [
+          3,
+          4
+        ],
+        "score": [
+          0.9324532747268677,
+          0.9334307909011841
+        ],
+        "iou": [
+          0.9488517612420659,
+          0.9475767884680364
+        ],
+        "tp": [
+          false,
+          false
+        ],
+        "xyxy_delta_px": [
+          0.46594,
+          0.21326,
+          -0.09106,
+          0.04303
+        ]
+      },
+      {
+        "gt": 2749,
+        "image": 1844,
+        "rank": [
+          5,
+          3
+        ],
+        "score": [
+          0.9273632764816284,
+          0.9343951344490051
+        ],
+        "iou": [
+          0.9698928314380393,
+          0.9703111133597585
+        ],
+        "tp": [
+          true,
+          true
+        ],
+        "xyxy_delta_px": [
+          0.09851,
+          0.07696,
+          -0.09461,
+          -0.08173
+        ]
+      }
+    ],
+    "ap95_only_at_previous_rank_order_with_gt2351_as_tp": 0.504950495049505,
+    "macro_pp_by_order": {
+      "rank1_crossing_first": 0.16295379537953797,
+      "then_other_rank_shifts": 0.02612761276127612,
+      "other119": -0.014465729019698975
+    },
+    "interpretation": "Observed boundary crossing + ranks, consistent with batch-size numerical sensitivity, not proof of a particular kernel. Changes are order-dependent."
+  },
+  "paired": {
+    "commit": "1ce88c3e6d8ea82ae469ef82897d58d5f4d309ec",
+    "source_sha256": "ca19bd907d87cb4478f03d0ce575c57a7dc6dcd6a347f2e5635e9eb446633f5e",
+    "protocol_sha256": "1d64254df9f7c87d7d81f2517eae8e9e84c98a04ee844f0206c5b1d8688ff50f",
+    "frozen_beijing": "2026-12-13T12:33:55+08:00",
+    "started_beijing": "2026-12-13T12:34:12+08:00",
+    "exit_code": 0,
+    "inputs": 4312,
+    "seconds": 279.7113633310655,
+    "peak_allocated_mib": 713.34716796875,
+    "peak_reserved_mib": 1014.0,
+    "sha256": "694c7b52b11577ed389278e255c3b5d2949bcd9f07e267c08fcc52cefa7bae6a",
+    "complete": true,
+    "seed": 20261212,
+    "bn_count": 76,
+    "checkpoint": "3359122db844dfe45df396a72304b51831f56e6c7722b888bd6e5a176f0ece4b",
+    "eval2_a_source": "trace-01/s0.json",
+    "cpu_unittests_passed": 6,
+    "control_fields": [
+      "mAP50-95",
+      "AP75",
+      "AP90",
+      "AP95"
+    ],
+    "max_control_abs_pp": 0.1,
+    "control_pp": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scores": {
+      "eval2": {
+        "mAP50-95": 0.5682641176096709,
+        "AP50": 0.8267086415041778,
+        "AP75": 0.5917639076421054,
+        "AP90": 0.2643843494632249,
+        "AP95": 0.12683451448098787
+      },
+      "eval2_b": {
+        "mAP50-95": 0.5682641176096709,
+        "AP50": 0.8267086415041778,
+        "AP75": 0.5917639076421054,
+        "AP90": 0.2643843494632249,
+        "AP95": 0.12683451448098787
+      },
+      "bn2_a": {
+        "mAP50-95": 0.5649444136530775,
+        "AP50": 0.82073680656944,
+        "AP75": 0.591091559204126,
+        "AP90": 0.2571712199933975,
+        "AP95": 0.12308011816281265
+      },
+      "bn2_b": {
+        "mAP50-95": 0.564133126504327,
+        "AP50": 0.8222658034459271,
+        "AP75": 0.5881382813713417,
+        "AP90": 0.25779285910322985,
+        "AP95": 0.12123260061211924
+      },
+      "clean_calibrated": {
+        "mAP50-95": 0.3056532159761125,
+        "AP50": 0.5819151077896805,
+        "AP75": 0.2737931635910902,
+        "AP90": 0.06872094584976335,
+        "AP95": 0.020631898173566626
+      }
+    },
+    "pair_delta_pp": {
+      "bn2_a_minus_eval2": {
+        "mAP50-95": -0.3319703956593423,
+        "AP50": -0.5971834934737741,
+        "AP75": -0.06723484379793643,
+        "AP90": -0.721312946982744,
+        "AP95": -0.37543963181752155
+      },
+      "bn2_b_minus_eval2_b": {
+        "mAP50-95": -0.4130991105343873,
+        "AP50": -0.4442838058250631,
+        "AP75": -0.3625626270763682,
+        "AP90": -0.6591490359995067,
+        "AP95": -0.560191386886863
+      },
+      "clean_calibrated_minus_eval2": {
+        "mAP50-95": -26.26109016335584,
+        "AP50": -24.47935337144973,
+        "AP75": -31.797074405101522,
+        "AP90": -19.566340361346157,
+        "AP95": -10.620261630742124
+      }
+    },
+    "statistics_columns": [
+      "rms_batch_mean",
+      "sd_log_batch_std",
+      "mean_shift",
+      "log_std_shift"
+    ],
+    "median_of_layer_medians": {
+      "clean1400_vs_running": [
+        0.08867912730043381,
+        0.14380066648778259,
+        0.02639580236309396,
+        0.061963350051261565
+      ],
+      "mosaic256_vs_clean256": [
+        0.082032987401647,
+        0.21901823200136103,
+        0.0831168058348578,
+        0.05244177539171008
+      ],
+      "ordinary256_vs_clean256": [
+        0.09363706870676976,
+        0.2476318018480122,
+        0.0748506108916339,
+        0.2573490181491591
+      ]
+    },
+    "eligible_for_additional_review_only": false,
+    "clean_delta_by_class_pp": {
+      "person": -23.98383162465208,
+      "boat": -36.93535736610222,
+      "animal": -23.35604122783882,
+      "seat": -29.674037565096008,
+      "sign": -25.78155974499231,
+      "bicycle": -27.3130583114487,
+      "car": -20.415066060392473,
+      "ball": -12.423031043653026,
+      "light": -16.97554903377695,
+      "garbage can": -36.42406936017492,
+      "uav": -34.85373190279404,
+      "tricycle": -26.997748719348515
+    }
+  }
+}
