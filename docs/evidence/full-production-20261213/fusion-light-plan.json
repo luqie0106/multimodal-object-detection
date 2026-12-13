@@ -1,0 +1,79 @@
+{
+  "scope": "Competition production only. Frozen before fusion. No labels, fitting, per-image changes, H600 ranking or leaderboard submission.",
+  "basis_main": "7182ec843827b81fd523b3174e0d7ea3de30dc3f",
+  "historical_directory": "runs/ops/ecdet-production-20261210",
+  "historical_plan_sha256": "7c3add90d3832cce0aeb18b5456d8a9c9f26d2b3a54f4dc21444d039e5d05f22",
+  "historical_registry_sha256": "245c2e34a11af17f229eab7f375390fc77a1412f384affeb99182a8b77481549",
+  "historical_results_sha256": {
+    "P2+ECDet2": "1f58550c0ee30c208f3787802218da47745f01f7d2cbb729c2fb44a575a7c8a8"
+  },
+  "full_directory": "runs/production/full-inference-20261213a",
+  "full_ema_checkpoint_sha256": {
+    "ECDetFull": "1fbfbf7f325660cd2eba5c94a946661b79fce98f2b2ab000c70d1c239e31f937",
+    "RFFull": "f1d0f8c670a4825e13f2067d25211e366d5c93a37361db57e5353635a7f5bb56",
+    "C4Full": "45e7e8e0128b87408b63d54049a6b5d258f9a0ba94fad3a1f2576630eb1a4deb"
+  },
+  "common": "V38 TransferExpanded head 32, historical 20-stream base including R34 Full x4 slot 19, C3/Best/C4 4 each, R45 Final+Best 2+2 (P2), ECDet x2. WBF .75 floor .001, native C4 NMS .90 and Best .70 each scaled 4/actual total, quality NMS .90 Top100.",
+  "append": "After old ECDet, add the three Full streams (NMS .70) to WBF only. Preserve old RF F4 slot 14 and Train1400 C4 in WBF and native stream.",
+  "full_weights_order": [
+    [
+      "ECDetFull",
+      1
+    ],
+    [
+      "RFFull",
+      2
+    ],
+    [
+      "C4Full",
+      2
+    ]
+  ],
+  "previous_add": {
+    "source_commit": "07d5d200db6b7a37952c932483f14487123ae9d6",
+    "directory": "runs/production/full-fusion-20261213a/delivery/P2-add3",
+    "results_sha256": "70808ca48e3c36caf66804174a8496c55f4efad9ab2978c0177bdec1585f11c3",
+    "online_score_user_reported": 0.606,
+    "streams_after_context": [
+      [
+        "R45Final",
+        2.0
+      ],
+      [
+        "R45Best",
+        2.0
+      ],
+      [
+        "ECDet",
+        2.0
+      ],
+      [
+        "ECDetFull",
+        2
+      ],
+      [
+        "RFFull",
+        4
+      ],
+      [
+        "C4Full",
+        4
+      ]
+    ],
+    "total_weight": 52.5,
+    "full_candidate_sha256": {
+      "ECDetFull": "e7e366ae306a447a2053df772b18c6a7264decd4ee097cc22dc0fe83b20e00b4",
+      "RFFull": "5c52933009e2570ebdccd0d3719ebf8387618f706ed8de8fe2fc5fde00332267",
+      "C4Full": "f66b193bd9fdee37b2092225caaaec59424925df749eb240cf185ec25facbfde"
+    }
+  },
+  "weight_policy": "Only halve the three new Full streams relative to P2-add3. Actual sum = 42.5+1+2+2=47.5; both unchanged native C4 and Best scores scale by 4/47.5. No threshold or ranker change.",
+  "arms": [
+    {
+      "id": "P2-add3-1-2-2",
+      "reference": "P2+ECDet2",
+      "mode": "append",
+      "total_weight": 47.5
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "arm": {
+    "id": "P2-add3-1-2-2",
+    "reference": "P2+ECDet2",
+    "mode": "append",
+    "total_weight": 47.5
+  },
+  "plan_sha256": "20199e75eb09dfd0becc4f72ebe81df3498f5c7743c170089452c00ad01678e7",
+  "source_sha256": "80d7df7259393fe35ced6149809d470fe59cfaaf682eefb3ef8686c0820dbfd7",
+  "full_inputs": {
+    "ECDetFull": {
+      "report_sha256": "8cee7033f670b7c8ede40c0cafb0fd4b800593f36b6ec0e7caef4817388625b5",
+      "candidate_sha256": "e7e366ae306a447a2053df772b18c6a7264decd4ee097cc22dc0fe83b20e00b4",
+      "checkpoint_sha256": "1fbfbf7f325660cd2eba5c94a946661b79fce98f2b2ab000c70d1c239e31f937"
+    },
+    "RFFull": {
+      "report_sha256": "8a066860088024a1c28ed662caab43f94b12bce9277b8aae57b654f76c080ea1",
+      "candidate_sha256": "5c52933009e2570ebdccd0d3719ebf8387618f706ed8de8fe2fc5fde00332267",
+      "checkpoint_sha256": "f1d0f8c670a4825e13f2067d25211e366d5c93a37361db57e5353635a7f5bb56"
+    },
+    "C4Full": {
+      "report_sha256": "a2902b5d4e31e319cca179a63d659f1efd218e856b81ff9632a6d73e4b9b9339",
+      "candidate_sha256": "f66b193bd9fdee37b2092225caaaec59424925df749eb240cf185ec25facbfde",
+      "checkpoint_sha256": "45e7e8e0128b87408b63d54049a6b5d258f9a0ba94fad3a1f2576630eb1a4deb"
+    }
+  },
+  "historical_results_sha256": "1f58550c0ee30c208f3787802218da47745f01f7d2cbb729c2fb44a575a7c8a8",
+  "reference_txt_checks": 20,
+  "reference_txt_interval": 50,
+  "head": {
+    "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+    "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+    "n_features": 32,
+    "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+  },
+  "base_weights": [
+    0.1590909090909091,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    0.6363636363636364,
+    0.3181818181818182,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    2,
+    2,
+    4,
+    4,
+    0.5,
+    0.5,
+    4,
+    4
+  ],
+  "context_weights": {
+    "C3": 4,
+    "Best": 4,
+    "C4": 4
+  },
+  "previous_add_sha256": "70808ca48e3c36caf66804174a8496c55f4efad9ab2978c0177bdec1585f11c3",
+  "previous_add_txt_checks": 20,
+  "rf_slot14": "F",
+  "r34_slot19": "R34",
+  "c4_wbf_and_native": "C4",
+  "c4_and_best_native_scale": 0.08421052631578947,
+  "streams_after_context": [
+    [
+      "R45Final",
+      2.0
+    ],
+    [
+      "R45Best",
+      2.0
+    ],
+    [
+      "ECDet",
+      2.0
+    ],
+    [
+      "ECDetFull",
+      1
+    ],
+    [
+      "RFFull",
+      2
+    ],
+    [
+      "C4Full",
+      2
+    ]
+  ],
+  "audit": {
+    "images": 1000,
+    "boxes": 99863,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "9a22343f833671f106c45a1ad65c3ccabcd72ae289399a0f1f67ebf603ceec77"
+  },
+  "results_sha256": "bc14f38fc56708a45f515602b688c2b4f150e710cdc7960e969c467b16ab1f12",
+  "results_bytes": 2508938,
+  "prediction_sha256": "9d84d9a8bab6bfe65f641021747e5a5249aea6d4ccd31f309c77182be0329d26",
+  "directory": "runs/production/full-fusion-20261213c/delivery/P2-add3-1-2-2",
+  "submitted": false,
+  "score": null,
+  "elapsed_seconds": 160.41887394001242,
+  "total_seconds": 290.8058160650544,
+  "peak_rss_mib": 5246.0390625,
+  "exit_code": 0
+}

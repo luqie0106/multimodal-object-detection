@@ -1,0 +1,38 @@
+{
+  "phase": "offline Test1000 competition production, P2-add3 Full-stream global scale only",
+  "cpu_only": true,
+  "detector_forwards": 0,
+  "reference_share": "P2-add3 (2:4:4, weight sum 52.5); pre-existing sealed result, no new full run.",
+  "verification": "Each arm reproduced a fixed 20 TXT sample from both original P2+ECDet2 and P2-add3. Both ZIPs audited, full TXT compared bytewise against algorithm output, checksums re-read on tx for ZIP and prediction cache. Mac verifies 1000 flat TXT, CRC, manifest and ZIP hashes.",
+  "stderr": "Legacy WBF zero-area skip warnings only.",
+  "arms": [
+    {
+      "id": "P2-add3-1-2-2",
+      "branch": "research/full-halves-20261213",
+      "commit": "7946198228daee98a2430b3573aa3019466f0497",
+      "service": "mmd-full-fusion-20261213c.service",
+      "production_exit_code": 0,
+      "started": "2026-12-13T12:44:58+08:00",
+      "ended": "2026-12-13T12:50:01+08:00",
+      "clock_seconds": 302.923,
+      "cpu_seconds": 302.013,
+      "systemd_memory_peak_display": "5.3G",
+      "memory_swap_peak": 0,
+      "manifest_sha256": "237a67f7299407b78b01269261e5bd3be62354f8f68794d7c1dca3b11ebc1eda"
+    },
+    {
+      "id": "P2-add3-3-6-6",
+      "branch": "research/full-heavy-20261213",
+      "commit": "9225a8e3f169b84ed1abf01d314c5a1131d6209b",
+      "service": "mmd-full-fusion-20261213d.service",
+      "production_exit_code": 0,
+      "started": "2026-12-13T12:50:05+08:00",
+      "ended": "2026-12-13T12:55:10+08:00",
+      "clock_seconds": 304.816,
+      "cpu_seconds": 304.919,
+      "systemd_memory_peak_display": "5G",
+      "memory_swap_peak": 0,
+      "manifest_sha256": "c9442c4bd56b75f9bccc31e77cd1bb126e582bcb26c0c242e3646987f6a6c9a3"
+    }
+  ]
+}

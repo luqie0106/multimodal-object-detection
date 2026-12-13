@@ -111,3 +111,15 @@ SAM 释放 GPU 后，S0 74 图探针通过（9.81 秒、峰值 reserved 902 MiB�
 [冻结计划](evidence/full-production-20261213/fusion-slots-plan.json) · [执行与验收回执](evidence/full-production-20261213/fusion-slots-summary.json) · [实际线上回执](evidence/full-production-20261213/fusion-slots-online.json)。旧 60.6% 资产不改。没有依据把平台显示分相同解释为逐图无差异或任一亲本普遍无效。
 
 截至北京时间 12:44，三条 P13 单槽回退均显示 60.6%；P2 追加胜过此轮等权替换 0.1 pp，但两方案总权重、成员数与补框候选均可能不同，不作单因归因。第二批只测 P2-add3 的半权重追加 1:2:2，保留旧槽；暂不测加重 3:6:6 或 P13 的 4:4:4。
+
+## P2 三亲本追加：轻、中、重
+
+沿用同一 P2 生产底池、相同成员与算法，只调整三个 Full 追加权重（ECDet/RF/C4）。中档复用先前产物，不重跑；轻与重事前分别冻结、串行 CPU 生成并同步 Mac。历史 P2 与 P2-add3 的抽样重放各 20/20；新包每份 1,000 TXT，ZIP SHA/CRC 与跨机副本核验通过。旧 C4 原生补框与 Best 按各自总权重缩放，执行过程无新模型前向和 GPU。P13 的 4:4:4 未执行。
+
+| 档位 | 追加权重 | 总权重；旧 C4/Best 原生系数 | ZIP SHA 前缀 | 线上 |
+| --- | --- | --- | --- | --- |
+| 轻 | 1:2:2 | 47.5；4/47.5 | `bc14f38fc567` | 60.5%，用户确认 |
+| 中 | 2:4:4 | 52.5；4/52.5 | `70808ca48e3c` | 60.6%，既有成绩 |
+| 重 | 3:6:6 | 57.5；4/57.5 | `3e231e02716d` | 待回执 |
+
+[轻档回执](evidence/full-production-20261213/fusion-light.json) · [重档回执](evidence/full-production-20261213/fusion-heavy.json) · [执行与验收摘要](evidence/full-production-20261213/fusion-weights-summary.json)。结果仅比较这组全局权重在固定生产配方的实际线上表现，不是对未见数据的独立统计验证。
