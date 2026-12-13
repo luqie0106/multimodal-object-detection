@@ -51,9 +51,11 @@ Mac 交付目录：`~/Documents/mmd/runs/production/historical-kd-20261213a/deli
 
 | 配方 | 复用精确旧提示的行数 | ZIP SHA 前缀 | 实际线上 |
 | --- | ---: | --- | --- |
-| [RGB60 + SAM33 + Agree20](evidence/history-reuse-20261213/P13-swap3-RGB60x2-SAM33-Agree20.json) | 51,351 | `e40c3a7ba34e` | 待回执 |
-| [RPSB60 + SAM33 + Agree20](evidence/history-reuse-20261213/P13-swap3-RPSB60x2-SAM33-Agree20.json) | 50,949 | `433d10aefb82` | 待回执 |
-| [KD3 + SAM33 + Agree20](evidence/history-reuse-20261213/P13-swap3-KD3x2-SAM33-Agree20.json) | 54,048 | `12aaae7c074c` | 待回执 |
-| [普通续训 + SAM33 + Agree20](evidence/history-reuse-20261213/P13-swap3-Ord3x2-SAM33-Agree20.json) | 54,121 | `eb96436fab34` | 待回执 |
+| [RGB60 + SAM33 + Agree20](evidence/history-reuse-20261213/P13-swap3-RGB60x2-SAM33-Agree20.json) | 51,351 | `e40c3a7ba34e` | [61.1%](evidence/history-reuse-20261213/model-sam-agree-online.json) |
+| [RPSB60 + SAM33 + Agree20](evidence/history-reuse-20261213/P13-swap3-RPSB60x2-SAM33-Agree20.json) | 50,949 | `433d10aefb82` | [61.2%](evidence/history-reuse-20261213/model-sam-agree-online.json) |
+| [KD3 + SAM33 + Agree20](evidence/history-reuse-20261213/P13-swap3-KD3x2-SAM33-Agree20.json) | 54,048 | `12aaae7c074c` | [61.1%](evidence/history-reuse-20261213/model-sam-agree-online.json) |
+| [普通续训 + SAM33 + Agree20](evidence/history-reuse-20261213/P13-swap3-Ord3x2-SAM33-Agree20.json) | 54,121 | `eb96436fab34` | [61.1%](evidence/history-reuse-20261213/model-sam-agree-online.json) |
 
 [完整重放](evidence/history-reuse-20261213/model-sam-agree-preflight.json) · [几何提取回执](evidence/history-reuse-20261213/model-sam-agree-extraction.json) · [Mac 验收](evidence/history-reuse-20261213/model-sam-agree-mac-qa.json)。本轮没有提交比赛平台、重跑检测器、开启新训练、调整任何系数或使用付费资源。
+
+**线上更新（北京时间 14:06）：** RPSB60 为 **61.2%**，追平原最佳；RGB60、KD3、普通续训均为 **61.1%**。相对各自 60.7% 裸包分别上涨 0.5 / 0.4 / 0.4 / 0.4 pp（RPSB / RGB / KD / 普通）。该结果只支持区分固定生产配方，不能把 RPSB 的 0.1 pp 优势归因于 IR，也不支持 KD 特有增益。保留原 61.2% 主包与 RPSB 同分备选，不追加试验。
