@@ -1,0 +1,223 @@
+{
+ "stage": "full",
+ "images": 600,
+ "receipt": {
+  "mean_seconds_per_image": 4.987022138636827,
+  "mean_load_encode_decode_passes": [
+   0.027680542551119017,
+   1.1135602319841618,
+   3.845781364101546,
+   7.9148148148148145
+  ],
+  "projected_full_s": 2992.2132831820963,
+  "projected_test1000_one_source_s_approx": 4987.022138636827,
+  "wall_s": 2711.5763721499825,
+  "peak_allocated_gib": 2.4114022254943848,
+  "peak_reserved_gib": 3.654296875,
+  "device": "NVIDIA GeForce RTX 5050 Laptop GPU"
+ },
+ "status_counts": {
+  "full|orig": {
+   "0": 119911,
+   "1": 0,
+   "2": 3,
+   "3": 0
+  },
+  "full|exp": {
+   "0": 119911,
+   "1": 0,
+   "2": 3,
+   "3": 0
+  },
+  "full|shr": {
+   "0": 119910,
+   "1": 0,
+   "2": 4,
+   "3": 0
+  },
+  "flip|orig": {
+   "0": 119907,
+   "1": 0,
+   "2": 7,
+   "3": 0
+  },
+  "flip|exp": {
+   "0": 119908,
+   "1": 0,
+   "2": 6,
+   "3": 0
+  },
+  "flip|shr": {
+   "0": 119908,
+   "1": 0,
+   "2": 6,
+   "3": 0
+  },
+  "tile|orig": {
+   "0": 118815,
+   "1": 1076,
+   "2": 10,
+   "3": 13
+  },
+  "tile|exp": {
+   "0": 118815,
+   "1": 1076,
+   "2": 9,
+   "3": 14
+  },
+  "tile|shr": {
+   "0": 118815,
+   "1": 1076,
+   "2": 10,
+   "3": 13
+  },
+  "tile_flip|orig": {
+   "0": 118816,
+   "1": 1076,
+   "2": 10,
+   "3": 12
+  },
+  "tile_flip|exp": {
+   "0": 118815,
+   "1": 1076,
+   "2": 8,
+   "3": 15
+  },
+  "tile_flip|shr": {
+   "0": 118823,
+   "1": 1076,
+   "2": 9,
+   "3": 6
+  }
+ },
+ "vs_full_orig": {
+  "full|orig": {
+   "edges": 479644,
+   "median_px": 0.0,
+   "p90_px": 0.0,
+   "median_rel": 0.0,
+   "gross_rate": 0.0
+  },
+  "full|exp": {
+   "edges": 479644,
+   "median_px": 0.0,
+   "p90_px": 4.0,
+   "median_rel": 0.0,
+   "gross_rate": 0.009138027370299638
+  },
+  "full|shr": {
+   "edges": 479640,
+   "median_px": 0.0,
+   "p90_px": 4.0,
+   "median_rel": 0.0,
+   "gross_rate": 0.0085459928279543
+  },
+  "flip|orig": {
+   "edges": 479616,
+   "median_px": 0.0,
+   "p90_px": 3.0,
+   "median_rel": 0.0,
+   "gross_rate": 0.008902955697891646
+  },
+  "flip|exp": {
+   "edges": 479620,
+   "median_px": 1.0,
+   "p90_px": 5.0,
+   "median_rel": 0.006872226373607072,
+   "gross_rate": 0.011938618072640841
+  },
+  "flip|shr": {
+   "edges": 479620,
+   "median_px": 1.0,
+   "p90_px": 5.0,
+   "median_rel": 0.007021453018701291,
+   "gross_rate": 0.010996205329218965
+  },
+  "tile|orig": {
+   "edges": 475248,
+   "median_px": 1.0,
+   "p90_px": 4.0,
+   "median_rel": 0.007156651191017448,
+   "gross_rate": 0.008831178668821332
+  },
+  "tile|exp": {
+   "edges": 475248,
+   "median_px": 1.0,
+   "p90_px": 5.0,
+   "median_rel": 0.010811053351862042,
+   "gross_rate": 0.011267801232198768
+  },
+  "tile|shr": {
+   "edges": 475248,
+   "median_px": 1.0,
+   "p90_px": 6.0,
+   "median_rel": 0.011433875930118721,
+   "gross_rate": 0.011164697168636165
+  },
+  "tile_flip|orig": {
+   "edges": 475252,
+   "median_px": 1.0,
+   "p90_px": 4.0,
+   "median_rel": 0.008294582848657302,
+   "gross_rate": 0.009449723515103566
+  },
+  "tile_flip|exp": {
+   "edges": 475248,
+   "median_px": 1.0,
+   "p90_px": 6.0,
+   "median_rel": 0.011144295586119674,
+   "gross_rate": 0.011486634346698986
+  },
+  "tile_flip|shr": {
+   "edges": 475280,
+   "median_px": 1.0,
+   "p90_px": 6.0,
+   "median_rel": 0.012312862117848641,
+   "gross_rate": 0.011877209224036357
+  }
+ },
+ "full_orig_vs_v1_px": {
+  "median": 0.0,
+  "p99": 0.0,
+  "max": 625.0,
+  "edges": 479644
+ },
+ "mapping_check": {
+  "flip_gross_rate_lt": true,
+  "tile_gross_rate_lt": true,
+  "v1_median_px_lt": true,
+  "thresholds": {
+   "gross_px": 20.0,
+   "gross_rel": 0.25,
+   "gross_rate": 0.1,
+   "v1_median_px": 0.5
+  },
+  "ok": true
+ },
+ "aggregations": {
+  "full_orig": {
+   "rows": 119914,
+   "valid": 119911
+  },
+  "full_prompt": {
+   "rows": 119914,
+   "valid": 119911
+  },
+  "full_flip": {
+   "rows": 119914,
+   "valid": 119911
+  },
+  "tile_orig": {
+   "rows": 119914,
+   "valid": 119911
+  },
+  "tile_prompt": {
+   "rows": 119914,
+   "valid": 119911
+  },
+  "all": {
+   "rows": 119914,
+   "valid": 119911
+  }
+ }
+}

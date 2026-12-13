@@ -1,0 +1,102 @@
+{
+ "scope": "H600 only after explicit owner approval; no Test1000, no training, no leaderboard feedback.",
+ "kiro_commit": "3e6860b3d396e680fd736211190e5d7a279f0412",
+ "main_at_start": "2f8fd8555add548c0a55a6a1b4e7faa07226e797",
+ "source_mac_archive_matching_sha256": {
+  "extract_v2.py": "cdc2404c68e004f04109172c09702ec140ab4b96b1e9c090ba33aad8d38757c3",
+  "aggregate.py": "cdcf064d3728f3e9d03f4c3923dd4cd2cedf2c81097baedb650225dc13a2a54f",
+  "blend.py": "e1af3bcab87d6b4394975f1a213ce6ff82d7cc041bb43a1255e836dbe1a787a4",
+  "rule.py": "07728110597f482daae015675b1d4b11e720c3476010dd3c877feb5a64c494da",
+  "protocol.json": "56758dbaca249f9a5023dbe6f27fb1fae160968889ad72cb76bc86a0abf2d12c",
+  "launch.sh": "93d37e65f4b7b559bb1d0059c965675710a6b825f846c2becdf0e3dc826c7c51"
+ },
+ "prior_pinned_budget_gate": "failed, unchanged",
+ "original_projection_s": 7713.750751365791,
+ "approved_scope": "7200s total H600 only; subtract hypothetical Test1000 projection from the frozen comparison by adding equal offset to its RHS, without changing extractor or prior receipts.",
+ "hard_limit_after_probe_s": 6800,
+ "probe_service_wall_s": 286.29,
+ "combined_extraction_loop_s": 2992.1749901589938,
+ "conservative_combined_gpu_service_wall_s": 3003.25,
+ "probe_reuse_checked": 60,
+ "status_counts": {
+  "0": 1432354,
+  "1": 6456,
+  "2": 85,
+  "3": 73
+ },
+ "raw_cache": "runs/research/kiro-sam-n/evidence-v2/images",
+ "resources": {
+  "n2-full": {
+   "wall_s": 2716.96,
+   "rss_kib": 2825120,
+   "cpu_s": 2716.46,
+   "exit_code": 0
+  },
+  "n2-aggregate": {
+   "wall_s": 12.12,
+   "rss_kib": 113592,
+   "cpu_s": 12.07,
+   "exit_code": 0
+  },
+  "n1-alt-all": {
+   "wall_s": 65.05,
+   "rss_kib": 389768,
+   "cpu_s": 65.03,
+   "exit_code": 0
+  },
+  "n1-mech-full_orig": {
+   "wall_s": 5.85,
+   "rss_kib": 242568,
+   "cpu_s": 5.84,
+   "exit_code": 0
+  },
+  "n1-mech-full_prompt": {
+   "wall_s": 5.83,
+   "rss_kib": 242256,
+   "cpu_s": 5.83,
+   "exit_code": 0
+  },
+  "n1-mech-full_flip": {
+   "wall_s": 5.82,
+   "rss_kib": 242340,
+   "cpu_s": 5.82,
+   "exit_code": 0
+  },
+  "n1-mech-tile_orig": {
+   "wall_s": 5.85,
+   "rss_kib": 242660,
+   "cpu_s": 5.84,
+   "exit_code": 0
+  },
+  "n1-mech-tile_prompt": {
+   "wall_s": 5.78,
+   "rss_kib": 242452,
+   "cpu_s": 5.77,
+   "exit_code": 0
+  },
+  "n1-mech-all": {
+   "wall_s": 5.85,
+   "rss_kib": 242640,
+   "cpu_s": 5.84,
+   "exit_code": 0
+  },
+  "n2-agree": {
+   "wall_s": 46.09,
+   "rss_kib": 291136,
+   "cpu_s": 46.07,
+   "exit_code": 0
+  }
+ },
+ "checksums_of_original_reports": {
+  "n1-alt-all": "fa119fcd72f4bea3b5cfbe147616e9e98ead576bc9476ff42655200f45938cfb",
+  "n1-mech-full_orig": "188f6ad6a33e46e0aea037b41aeb4d7bce44b61949a360d105679abf504ab429",
+  "n1-mech-full_prompt": "f826e28f8e675d0805094fe5ab77503393b91eddb045a626e948de7ba8a507f8",
+  "n1-mech-full_flip": "e9b315684e299205336376b951e3eb95cfbf383d6cb0d7df04944316be1c01b8",
+  "n1-mech-tile_orig": "4a43c4559da275040b7c39062c88a40c56609443f5f5862516d410a330ac2c15",
+  "n1-mech-tile_prompt": "9eb8a0974d977ca1b30d8be725711271a915d36e68bbbce9a0f335286e31a3ce",
+  "n1-mech-all": "129311f81ad780ab48a0c601ceee92e1ae9994547cf08744469be64e41c2f394",
+  "n2-agree": "a996411e160f23e6e51a1501cf77f5487d321ecf27a6dff48a2363313c0fb7cd"
+ },
+ "interpretation": "Gated mechanism samples may differ by aggregation. Alpha is the fitted raw-step LS diagnostic on its own rows; not the deployed step, AP estimate, or held-out gain. Fixed old Agree20 and recomputed Agree20 are kept separate. No all600 rule deployed.",
+ "exit_code": 0
+}
