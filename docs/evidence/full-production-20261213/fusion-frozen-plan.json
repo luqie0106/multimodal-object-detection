@@ -1,0 +1,54 @@
+{
+  "scope": "Competition production only. Frozen before fusion. No labels, fitting, per-image changes, H600 ranking or leaderboard submission.",
+  "basis_main": "a2b4002eb01098df92281196164a079f644ec0f5",
+  "historical_directory": "runs/ops/ecdet-production-20261210",
+  "historical_plan_sha256": "7c3add90d3832cce0aeb18b5456d8a9c9f26d2b3a54f4dc21444d039e5d05f22",
+  "historical_registry_sha256": "245c2e34a11af17f229eab7f375390fc77a1412f384affeb99182a8b77481549",
+  "historical_results_sha256": {
+    "P13+ECDet2": "711f6ba58f020073c02b8f36716a543a2ab7f6dbcb0b4682d78633058123fd71",
+    "P2+ECDet2": "1f58550c0ee30c208f3787802218da47745f01f7d2cbb729c2fb44a575a7c8a8"
+  },
+  "full_directory": "runs/production/full-inference-20261213a",
+  "full_ema_checkpoint_sha256": {
+    "ECDetFull": "1fbfbf7f325660cd2eba5c94a946661b79fce98f2b2ab000c70d1c239e31f937",
+    "RFFull": "f1d0f8c670a4825e13f2067d25211e366d5c93a37361db57e5353635a7f5bb56",
+    "C4Full": "45e7e8e0128b87408b63d54049a6b5d258f9a0ba94fad3a1f2576630eb1a4deb"
+  },
+  "common": "V38 TransferExpanded head 32, historical 20-stream base including R34 Full x4 slot 19, C3/Best/C4 4 each, R45 Final+Best 4+4 (P13) or 2+2 (P2), ECDet x2. WBF .75 floor .001, native C4 NMS .90 and Best .70 each scaled 4/actual total, quality NMS .90 Top100.",
+  "append": "After old ECDet, add the three Full streams (NMS .70) to WBF only. Preserve old RF F4 slot 14 and Train1400 C4 in WBF and native stream.",
+  "swap": "Replace F4 slot 14 by RF Full x4; replace C4 x4 in WBF (.70) AND native (.90); ECDet Full x2 replaces ECDet x2. Keep R34 Full x4; no other new stream.",
+  "full_weights_order": [
+    [
+      "ECDetFull",
+      2
+    ],
+    [
+      "RFFull",
+      4
+    ],
+    [
+      "C4Full",
+      4
+    ]
+  ],
+  "arms": [
+    {
+      "id": "P13-add3",
+      "reference": "P13+ECDet2",
+      "mode": "append",
+      "total_weight": 56.5
+    },
+    {
+      "id": "P2-add3",
+      "reference": "P2+ECDet2",
+      "mode": "append",
+      "total_weight": 52.5
+    },
+    {
+      "id": "P13-swap3",
+      "reference": "P13+ECDet2",
+      "mode": "swap",
+      "total_weight": 46.5
+    }
+  ]
+}

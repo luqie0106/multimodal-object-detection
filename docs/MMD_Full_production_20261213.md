@@ -37,3 +37,15 @@
 ## SAM G1：环境准备
 
 独立环境已补齐固定版官方 SAM 2 和轻量依赖；现有权重与训练环境未改。[CPU 预检回执](evidence/full-production-20261213/sam-g1-preflight.json)包含真实 H600 输入身份、冻结抽样和合成缓存回放。原探针抽样实际为 57 个场景（低分辨率场景仅 9 个，按固定实现不补样）。0/33/66/100% 强度使用全局统一坐标插值，仅属生产回放能力，未改科研门或执行 Test1000 SAM。新增公开预训练权重的正式赛事资格仍无主办方确认。
+
+## Full 强池：三套冻结生产包
+
+复用已锁定的 P13/P2 V38 头及缓存，先各抽 20 个 TXT 重放，均与已有线上资产字节一致。之后串行 CPU 生产，ZIP 逐 TXT 对生成结果校验；三包 Mac 副本的 SHA、CRC 与 1,000 图完整性均通过。总墙钟 592.1 秒，CPU 591.2 秒、峰值约 5.2 GiB、Swap 0、GPU 0。旧 60.5% 产物未覆盖。
+
+| 方案 | 冻结变化 | 总权重 | 框数 | ZIP SHA-256 前缀 | 线上 |
+| --- | --- | ---: | ---: | --- | --- |
+| P13-add3 | P13 加 ECDetFull×2、RFFull×4、C4Full×4 | 56.5 | 99,889 | `a1afbecb4435` | 60.5%，用户提交后确认，与旧最佳打平 |
+| P2-add3 | P2 同样追加 | 52.5 | 99,835 | `70808ca48e3c` | 未获回执 |
+| P13-swap3 | P13 等权替换 ECDet、RF 与 C4；C4 的 WBF 和原生补框同步替换，保留 R34 | 46.5 | 99,978 | `dad0e85d93a9` | 未获回执 |
+
+文件在 Mac 的 `~/Documents/mmd/runs/production/full-fusion-20261213a/delivery/<方案>/results.zip`，完整 SHA 与输入身份见[冻结配方](evidence/full-production-20261213/fusion-frozen-plan.json)、[P13-add3](evidence/full-production-20261213/fusion-P13-add3.json)、[P2-add3](evidence/full-production-20261213/fusion-P2-add3.json)、[P13-swap3](evidence/full-production-20261213/fusion-P13-swap3.json)和[独立线上回执](evidence/full-production-20261213/fusion-online-scores.json)。冻结 manifest 中的 `submitted=false` 表示生成时未提交，不回写历史。研究实现保持在独立分支。60.5% 是比赛生产结果，不能单独归因于任一亲本，也不构成泛化证据。
