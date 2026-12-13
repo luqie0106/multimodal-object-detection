@@ -1,0 +1,20 @@
+{
+  "purpose": "one bounded competition-only production batch; not a scientific holdout",
+  "anchor": "P13-swap3 + SAM33 + Agree20",
+  "anchor_online": 0.612,
+  "anchor_zip_sha256": "d05dc4d4adef491d44f687dcb5e2a7b679e654a889246cefd35f0779a6c20f62",
+  "historical_plan_sha256": "dbbc25eda3544c5e9aa5e91fd7cfbfd8e1855f10457f66faa98fd61bd0727db4",
+  "main_at_freeze": "11a6981395be63ea9ab58492c53e703d2938b5cd",
+  "kiro": "3e6860b3d396e680fd736211190e5d7a279f0412",
+  "extract_sha256": "cdc2404c68e004f04109172c09702ec140ab4b96b1e9c090ba33aad8d38757c3",
+  "aggregate_sha256": "cdcf064d3728f3e9d03f4c3923dd4cd2cedf2c81097baedb650225dc13a2a54f",
+  "rule_sha256": "07728110597f482daae015675b1d4b11e720c3476010dd3c877feb5a64c494da",
+  "arms": ["full_prompt", "full_flip", "tile_orig", "tile_prompt", "all"],
+  "alpha": 0.33,
+  "s2": {"step": 0.5, "max_move_fraction": 0.1},
+  "scores": "old Agree20 exactly; preserve candidate identities and stable sorted row order",
+  "reuse": "old exact pixel XYXY prompts only on unmodified full image; within each other image/view/crop use native exact prompt dedup",
+  "gpu_hard_limit_seconds": 5400,
+  "fit": false,
+  "submit": false
+}
