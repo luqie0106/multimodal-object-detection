@@ -1,0 +1,79 @@
+{
+  "study": "SAM-G1 preflight only, 2026-12-13",
+  "scope": "CPU-only; no real model inference, no Test1000 or GPU in this receipt",
+  "research_branch": "research/sam-s2-probe-diagnostic-20261212",
+  "research_commit": "411f0f1058f67a08d32a6c5e06c70d61ec6dc8e4",
+  "strength_branch": "research/sam-production-strength-20261213",
+  "strength_commit": "47bb080649dec75f26d65816dbeb8a5723f0c2d8",
+  "production_replay": {
+    "rule": "S0 + p * (frozen S2 - S0); one global p in {0, 0.33, 0.66, 1}. Not part of H600 research gates.",
+    "test": "synthetic prompt/cache to bank, wrong prompt order rejected",
+    "Mac_cpu_exit": 0,
+    "tx_cpu_exit": 0
+  },
+  "root": "runs/research/sam-geometry-20261212",
+  "sam_python": ".sam-envs/g1-411f0f1/venv/bin/python",
+  "checkpoint": {
+    "path": "weights/sam2.1_hiera_large.pt",
+    "bytes": 898083611,
+    "sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+    "source": "existing; Mac and tx bytes match; not an organizer endorsement"
+  },
+  "rule": "Apache-2.0 public checkpoint; RULE-01 organizer clarification unconfirmed. No SAM competition output under this authorization.",
+  "inputs": {
+    "protocol_sha": "96a5a00a138846fd86580513ada52a40cf1d056fc254441576eab9a0ea13ea3e",
+    "n": 600,
+    "draw": 57,
+    "scene_count": 57,
+    "resolutions": {
+      "(640, 360)": 9,
+      "(1920, 1080)": 48
+    },
+    "gt": 4028,
+    "missing": 0,
+    "source_rows": {
+      "ECDet": 60000,
+      "P2E2": 59946,
+      "P13E2": 59968
+    },
+    "probe_rows": {
+      "ECDet": 5700,
+      "P2E2": 5700,
+      "P13E2": 5700
+    }
+  },
+  "input_note": "H600 no-Full proxy, exact frozen source hashes. Existing selector chooses min(available scenes, quota); 9/12 low-resolution and 48/48 high-resolution scenes, no top-up.",
+  "cpu_smoke": {
+    "versions": {
+      "torch": "2.7.1+cu128",
+      "torchvision": "0.22.1+cu128",
+      "numpy": "1.26.4",
+      "scipy": "1.15.3",
+      "hydra-core": "1.3.8",
+      "iopath": "0.1.10",
+      "portalocker": "3.2.0"
+    },
+    "sam2_sha": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+    "cpu_only": true,
+    "tests": [
+      "test_mask_stats_uses_continuous_edges",
+      "test_official_sam2_prompt_path_with_random_weights",
+      "test_probe_s2_paired_coverage"
+    ],
+    "wall_s": 5.4743165880208835,
+    "max_rss_KiB": 1229540
+  },
+  "cpu_smoke_exit": 0,
+  "runtime_gates": {
+    "nonblocking_gpu_lock": true,
+    "min_free_gpu_GiB": 6,
+    "probe_max_s": 900,
+    "full_max_s": 3600,
+    "full_requires": "positive scientific gate, engineering pass, measured mean s/image * 600 <= 3600",
+    "supplemental_S2": "diagnostic only"
+  },
+  "source_receipts_sha256": {
+    "preflight.json": "5fec9c7c149a4b19b6c04601ea5d377cb4f200c707060db044fb76ce46862bee",
+    "cpu-smoke.json": "c46bd7e8b861110a8fc262e2bfd4305174f8b245bfe6d34b483ac08c8e19d967"
+  }
+}

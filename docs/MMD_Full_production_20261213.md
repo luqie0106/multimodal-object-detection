@@ -21,3 +21,19 @@
 ## BN S0：CPU 准备
 
 复用原研究实现 `11d25a4`，在天选原生环境通过 5 项 CPU 测试。严格载入 Train1400 e50 EMA（35,000 次更新），核对 76 层 BN、训练与 H600 的零重叠，四种实际输入链路各读一个有限的物理 b2 样本。[CPU 回执](evidence/full-production-20261213/bn-s0-cpu-smoke.json)。没有执行真实检测器前向、GPU 探针、S1 或 Projector 训练；不作科研正负结论。
+
+## Test1000 推理交付
+
+三份终点 EMA 在同一身份清单的 1,000 图上串行离线导出，独占项目现有 GPU 锁。保留原模型候选（每图至多 300、未做 NMS），融合无需重复前向。三个权重、有效配置和缓存均有独立哈希，实际执行均退出 0；未读取测试标注。配置哈希已与本次归档逐项核对。
+
+| 缓存 | 候选数 | 推理程序用时 | 峰值 CUDA allocated |
+| --- | ---: | ---: | ---: |
+| ECDetFull | 299,944 | 107.3 s | 437 MiB |
+| C4Full | 299,897 | 179.5 s | 633 MiB |
+| RFFull | 287,022 | 75.9 s | 319 MiB |
+
+缓存留在天选 `runs/production/full-inference-20261213a/<亲本>/candidates.json.gz`；只入库[紧凑推理回执](evidence/full-production-20261213/inference-completion.json)。
+
+## SAM G1：环境准备
+
+独立环境已补齐固定版官方 SAM 2 和轻量依赖；现有权重与训练环境未改。[CPU 预检回执](evidence/full-production-20261213/sam-g1-preflight.json)包含真实 H600 输入身份、冻结抽样和合成缓存回放。原探针抽样实际为 57 个场景（低分辨率场景仅 9 个，按固定实现不补样）。0/33/66/100% 强度使用全局统一坐标插值，仅属生产回放能力，未改科研门或执行 Test1000 SAM。新增公开预训练权重的正式赛事资格仍无主办方确认。
