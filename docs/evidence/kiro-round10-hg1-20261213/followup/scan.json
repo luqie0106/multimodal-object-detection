@@ -1,0 +1,4216 @@
+{
+ "members": {
+  "ECDet": {
+   "id": {
+    "path": "runs/research/ecdet_x_migration_20261209/formal-final-20261209a/final_export/final_ema_h600_nms70_top100.json",
+    "sha256": "fd60a16a259f719c91013a49b116eff1ce892f63eb3c2ee09a20e18ecd49e215",
+    "selector": "rows",
+    "recorded_map50_95": 0.5665179608184597,
+    "receipt": "docs/evidence/ecdet_closeout_20261210/receipt.json",
+    "role": "single model, ECDet-X Final50 EMA, NMS70 Top100 (stage C)"
+   },
+   "standalone": {
+    "mAP50-95": 0.5666030781700523,
+    "AP50": 0.8283490434590531,
+    "AP75": 0.5898103745416073,
+    "AP90": 0.26261112933836533,
+    "AP95": 0.1093297326141632
+   }
+  },
+  "C3": {
+   "id": {
+    "path": "runs/ops/r38-c3/endpoint/candidates.json.gz",
+    "sha256": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc"
+   },
+   "standalone": {
+    "mAP50-95": 0.5414872268222044,
+    "AP50": 0.8037255984307025,
+    "AP75": 0.5577181437932566,
+    "AP90": 0.2614553577684488,
+    "AP95": 0.0813817444628691
+   }
+  },
+  "C4": {
+   "id": {
+    "path": "runs/incoming/r43-c4/endpoint/candidates.json.gz",
+    "sha256": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08"
+   },
+   "standalone": {
+    "mAP50-95": 0.5292027622964971,
+    "AP50": 0.7805059920018659,
+    "AP75": 0.5574826336488234,
+    "AP90": 0.24607874746328204,
+    "AP95": 0.09201593790714038
+   }
+  },
+  "R45Final": {
+   "id": {
+    "path": "runs/ops/r45-joint-production-20261207/attempt-02/results/prepared/R45Final-nms70.json.gz",
+    "sha256": "9fd910aacd82eb5bdece50c0e125d169c142019c02a04d016e3725fc9441ffef"
+   },
+   "standalone": {
+    "mAP50-95": 0.5267995864256272,
+    "AP50": 0.787245562538659,
+    "AP75": 0.5631896785290419,
+    "AP90": 0.23084834945400481,
+    "AP95": 0.07800637603283476
+   }
+  },
+  "R45Best": {
+   "id": {
+    "path": "runs/ops/r45-joint-production-20261207/attempt-02/results/prepared/R45Best-nms70.json.gz",
+    "sha256": "609e83a089706268d69fea6816f8677b96961c578b189acc68b0e292187e205f"
+   },
+   "standalone": {
+    "mAP50-95": 0.5388286131597285,
+    "AP50": 0.8054708428798273,
+    "AP75": 0.5762856722001668,
+    "AP90": 0.20242650504770565,
+    "AP95": 0.06677296725008207
+   }
+  },
+  "RF-native": {
+   "id": {
+    "path": "runs/val/mmd-r12-rf-native/job-20261128-210723/result/candidates.json.gz",
+    "sha256": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895"
+   },
+   "standalone": {
+    "mAP50-95": 0.5183714391662473,
+    "AP50": 0.7917580855157677,
+    "AP75": 0.52845556651745,
+    "AP90": 0.21397083851728774,
+    "AP95": 0.08126758287360587
+   }
+  },
+  "RF-lowLR100": {
+   "id": {
+    "path": "runs/research/rf_medium_lowenc_20261211/epoch100/candidates.json.gz",
+    "sha256": "2a91d9251ce1eb45e784df7c4a506d8eddff4ec5fa89006bbfdd8149c86b2190"
+   },
+   "standalone": {
+    "mAP50-95": 0.5152032821078502,
+    "AP50": 0.7795031060712854,
+    "AP75": 0.5217070141998644,
+    "AP90": 0.2184587724779779,
+    "AP95": 0.10171517722208265
+   }
+  },
+  "RGB60": {
+   "id": {
+    "path": "/home/luqie/projects/mmd/runs/ops/rpsb-train-20261208/post-rgb/current/export/real/candidates.json.gz",
+    "sha256": "91b971a813d6e51d71de7fbec238f1d19c681c846414b809b970ef697f6e8d06"
+   },
+   "standalone": {
+    "mAP50-95": 0.5597214633203847,
+    "AP50": 0.8209461398666478,
+    "AP75": 0.5858512787738369,
+    "AP90": 0.26873775973470926,
+    "AP95": 0.10610447404616666
+   }
+  },
+  "RPSB60": {
+   "id": {
+    "path": "/home/luqie/projects/mmd/runs/ops/rpsb-train-20261208/post-rpsb/current/export/real/candidates.json.gz",
+    "sha256": "a274a7c44b6bbd2bdad75c69ec849f56b596bbaff4c0ca8992890321827faaa6"
+   },
+   "standalone": {
+    "mAP50-95": 0.5593847152059437,
+    "AP50": 0.8184045943082955,
+    "AP75": 0.5841937160206325,
+    "AP90": 0.2712284220371352,
+    "AP95": 0.11297471676055676
+   }
+  }
+ },
+ "pools": {
+  "P2E2": {
+   "REF": {
+    "0.9": 1365,
+    "0.95": 473
+   },
+   "HS": {
+    "cap": {
+     "in": 3964,
+     "out": 3910
+    },
+    "0.9": {
+     "single_source_cover": 954,
+     "raw_only_vs_REF": {
+      "n": 183,
+      "size": {
+       "L": 84,
+       "M": 79,
+       "S": 20
+      },
+      "classes": {
+       "car": 16,
+       "person": 83,
+       "light": 8,
+       "animal": 47,
+       "boat": 5,
+       "sign": 7,
+       "seat": 2,
+       "bicycle": 11,
+       "garbage can": 2,
+       "ball": 2
+      },
+      "scenes": 93,
+      "max_scene": 13,
+      "folds": [
+       22,
+       42,
+       37,
+       36,
+       46
+      ]
+     },
+     "after_match": 183,
+     "after_cap": {
+      "n": 98,
+      "size": {
+       "L": 62,
+       "M": 32,
+       "S": 4
+      },
+      "classes": {
+       "car": 10,
+       "animal": 35,
+       "person": 35,
+       "boat": 2,
+       "bicycle": 7,
+       "sign": 2,
+       "light": 4,
+       "ball": 1,
+       "garbage can": 1,
+       "seat": 1
+      },
+      "scenes": 60,
+      "max_scene": 7,
+      "folds": [
+       13,
+       21,
+       14,
+       16,
+       34
+      ]
+     },
+     "overlap": {
+      "ECDet": 11,
+      "C3": 9,
+      "C4": 12,
+      "R45Final": 19,
+      "R45Best": 21,
+      "RF-native": 14,
+      "RF-lowLR100": 25,
+      "RGB60": 13,
+      "RPSB60": 16
+     },
+     "distinct_gaps": {
+      "n": 0,
+      "size": {},
+      "classes": {},
+      "scenes": 0,
+      "max_scene": 0,
+      "folds": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "only_this": 42
+    },
+    "0.95": {
+     "single_source_cover": 358,
+     "raw_only_vs_REF": {
+      "n": 129,
+      "size": {
+       "L": 97,
+       "M": 29,
+       "S": 3
+      },
+      "classes": {
+       "bicycle": 5,
+       "person": 50,
+       "tricycle": 2,
+       "seat": 14,
+       "animal": 34,
+       "boat": 4,
+       "light": 7,
+       "car": 6,
+       "sign": 7
+      },
+      "scenes": 82,
+      "max_scene": 8,
+      "folds": [
+       17,
+       32,
+       23,
+       25,
+       32
+      ]
+     },
+     "after_match": 129,
+     "after_cap": {
+      "n": 97,
+      "size": {
+       "L": 79,
+       "M": 17,
+       "S": 1
+      },
+      "classes": {
+       "bicycle": 5,
+       "seat": 10,
+       "tricycle": 2,
+       "person": 35,
+       "animal": 25,
+       "boat": 2,
+       "light": 7,
+       "car": 5,
+       "sign": 6
+      },
+      "scenes": 61,
+      "max_scene": 8,
+      "folds": [
+       14,
+       24,
+       16,
+       20,
+       23
+      ]
+     },
+     "overlap": {
+      "ECDet": 19,
+      "C3": 7,
+      "C4": 19,
+      "R45Final": 9,
+      "R45Best": 12,
+      "RF-native": 16,
+      "RF-lowLR100": 21,
+      "RGB60": 8,
+      "RPSB60": 11
+     },
+     "distinct_gaps": {
+      "n": 0,
+      "size": {},
+      "classes": {},
+      "scenes": 0,
+      "max_scene": 0,
+      "folds": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "only_this": 44
+    }
+   },
+   "ECDet": {
+    "cap": {
+     "in": 3919,
+     "out": 3886
+    },
+    "0.9": {
+     "single_source_cover": 1165,
+     "raw_only_vs_REF": {
+      "n": 169,
+      "size": {
+       "L": 88,
+       "M": 73,
+       "S": 8
+      },
+      "classes": {
+       "person": 57,
+       "light": 36,
+       "car": 24,
+       "animal": 30,
+       "bicycle": 11,
+       "sign": 5,
+       "garbage can": 2,
+       "seat": 2,
+       "boat": 2
+      },
+      "scenes": 75,
+      "max_scene": 47,
+      "folds": [
+       66,
+       19,
+       34,
+       22,
+       28
+      ]
+     },
+     "after_match": 166,
+     "after_cap": {
+      "n": 137,
+      "size": {
+       "M": 55,
+       "L": 80,
+       "S": 2
+      },
+      "classes": {
+       "light": 34,
+       "car": 22,
+       "person": 37,
+       "bicycle": 9,
+       "animal": 29,
+       "sign": 4,
+       "seat": 1,
+       "boat": 1
+      },
+      "scenes": 65,
+      "max_scene": 47,
+      "folds": [
+       63,
+       14,
+       25,
+       14,
+       21
+      ]
+     },
+     "overlap": {
+      "HS": 11,
+      "C3": 30,
+      "C4": 34,
+      "R45Final": 18,
+      "R45Best": 31,
+      "RF-native": 32,
+      "RF-lowLR100": 40,
+      "RGB60": 36,
+      "RPSB60": 37
+     },
+     "distinct_gaps": {
+      "n": 0,
+      "size": {},
+      "classes": {},
+      "scenes": 0,
+      "max_scene": 0,
+      "folds": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "only_this": 39
+    },
+    "0.95": {
+     "single_source_cover": 448,
+     "raw_only_vs_REF": {
+      "n": 133,
+      "size": {
+       "L": 107,
+       "M": 26
+      },
+      "classes": {
+       "bicycle": 7,
+       "person": 50,
+       "sign": 8,
+       "car": 14,
+       "tricycle": 2,
+       "seat": 10,
+       "animal": 20,
+       "light": 19,
+       "boat": 2,
+       "garbage can": 1
+      },
+      "scenes": 81,
+      "max_scene": 25,
+      "folds": [
+       41,
+       26,
+       21,
+       23,
+       22
+      ]
+     },
+     "after_match": 132,
+     "after_cap": {
+      "n": 127,
+      "size": {
+       "L": 102,
+       "M": 25
+      },
+      "classes": {
+       "bicycle": 7,
+       "person": 47,
+       "sign": 7,
+       "car": 14,
+       "tricycle": 2,
+       "seat": 9,
+       "animal": 20,
+       "light": 18,
+       "boat": 2,
+       "garbage can": 1
+      },
+      "scenes": 78,
+      "max_scene": 25,
+      "folds": [
+       40,
+       26,
+       20,
+       20,
+       21
+      ]
+     },
+     "overlap": {
+      "HS": 19,
+      "C3": 28,
+      "C4": 33,
+      "R45Final": 18,
+      "R45Best": 24,
+      "RF-native": 31,
+      "RF-lowLR100": 37,
+      "RGB60": 36,
+      "RPSB60": 28
+     },
+     "distinct_gaps": {
+      "n": 0,
+      "size": {},
+      "classes": {},
+      "scenes": 0,
+      "max_scene": 0,
+      "folds": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "only_this": 37
+    }
+   },
+   "C3": {
+    "cap": {
+     "in": 3890,
+     "out": 3859
+    },
+    "0.9": {
+     "single_source_cover": 1071,
+     "raw_only_vs_REF": {
+      "n": 116,
+      "size": {
+       "M": 59,
+       "L": 52,
+       "S": 5
+      },
+      "classes": {
+       "light": 16,
+       "car": 17,
+       "animal": 27,
+       "sign": 6,
+       "person": 32,
+       "bicycle": 8,
+       "uav": 4,
+       "seat": 4,
+       "garbage can": 1,
+       "boat": 1
+      },
+      "scenes": 69,
+      "max_scene": 29,
+      "folds": [
+       41,
+       17,
+       17,
+       22,
+       19
+      ]
+     },
+     "after_match": 114,
+     "after_cap": {
+      "n": 103,
+      "size": {
+       "M": 48,
+       "L": 52,
+       "S": 3
+      },
+      "classes": {
+       "car": 17,
+       "animal": 25,
+       "sign": 5,
+       "person": 25,
+       "light": 14,
+       "bicycle": 7,
+       "uav": 4,
+       "seat": 4,
+       "garbage can": 1,
+       "boat": 1
+      },
+      "scenes": 62,
+      "max_scene": 27,
+      "folds": [
+       39,
+       15,
+       14,
+       18,
+       17
+      ]
+     },
+     "overlap": {
+      "HS": 9,
+      "ECDet": 30,
+      "C4": 23,
+      "R45Final": 14,
+      "R45Best": 26,
+      "RF-native": 31,
+      "RF-lowLR100": 29,
+      "RGB60": 66,
+      "RPSB60": 69
+     },
+     "distinct_gaps": {
+      "n": 67,
+      "size": {
+       "M": 40,
+       "S": 3,
+       "L": 24
+      },
+      "classes": {
+       "car": 13,
+       "animal": 14,
+       "boat": 1,
+       "sign": 3,
+       "person": 15,
+       "light": 9,
+       "bicycle": 5,
+       "uav": 4,
+       "seat": 2,
+       "garbage can": 1
+      },
+      "scenes": 44,
+      "max_scene": 18,
+      "folds": [
+       28,
+       9,
+       8,
+       10,
+       12
+      ]
+     },
+     "only_this": 8
+    },
+    "0.95": {
+     "single_source_cover": 386,
+     "raw_only_vs_REF": {
+      "n": 85,
+      "size": {
+       "L": 67,
+       "M": 18
+      },
+      "classes": {
+       "person": 33,
+       "sign": 3,
+       "animal": 21,
+       "light": 11,
+       "seat": 6,
+       "car": 5,
+       "uav": 1,
+       "bicycle": 3,
+       "garbage can": 1,
+       "boat": 1
+      },
+      "scenes": 59,
+      "max_scene": 14,
+      "folds": [
+       16,
+       20,
+       12,
+       18,
+       19
+      ]
+     },
+     "after_match": 84,
+     "after_cap": {
+      "n": 82,
+      "size": {
+       "L": 64,
+       "M": 18
+      },
+      "classes": {
+       "person": 31,
+       "sign": 3,
+       "animal": 21,
+       "light": 11,
+       "seat": 6,
+       "car": 5,
+       "uav": 1,
+       "bicycle": 3,
+       "garbage can": 1
+      },
+      "scenes": 56,
+      "max_scene": 14,
+      "folds": [
+       16,
+       17,
+       12,
+       18,
+       19
+      ]
+     },
+     "overlap": {
+      "HS": 7,
+      "ECDet": 28,
+      "C4": 26,
+      "R45Final": 16,
+      "R45Best": 16,
+      "RF-native": 23,
+      "RF-lowLR100": 22,
+      "RGB60": 49,
+      "RPSB60": 40
+     },
+     "distinct_gaps": {
+      "n": 50,
+      "size": {
+       "L": 37,
+       "M": 13
+      },
+      "classes": {
+       "person": 16,
+       "garbage can": 1,
+       "car": 4,
+       "animal": 15,
+       "light": 7,
+       "seat": 5,
+       "uav": 1,
+       "sign": 1
+      },
+      "scenes": 37,
+      "max_scene": 10,
+      "folds": [
+       10,
+       8,
+       8,
+       12,
+       12
+      ]
+     },
+     "only_this": 8
+    }
+   },
+   "C4": {
+    "cap": {
+     "in": 3805,
+     "out": 3751
+    },
+    "0.9": {
+     "single_source_cover": 1120,
+     "raw_only_vs_REF": {
+      "n": 115,
+      "size": {
+       "L": 64,
+       "M": 47,
+       "S": 4
+      },
+      "classes": {
+       "car": 15,
+       "light": 14,
+       "seat": 2,
+       "person": 44,
+       "bicycle": 9,
+       "garbage can": 2,
+       "animal": 22,
+       "uav": 2,
+       "sign": 4,
+       "boat": 1
+      },
+      "scenes": 69,
+      "max_scene": 18,
+      "folds": [
+       34,
+       20,
+       18,
+       16,
+       27
+      ]
+     },
+     "after_match": 113,
+     "after_cap": {
+      "n": 98,
+      "size": {
+       "L": 60,
+       "M": 36,
+       "S": 2
+      },
+      "classes": {
+       "car": 14,
+       "light": 13,
+       "person": 36,
+       "bicycle": 8,
+       "animal": 21,
+       "uav": 2,
+       "sign": 3,
+       "seat": 1
+      },
+      "scenes": 61,
+      "max_scene": 18,
+      "folds": [
+       32,
+       16,
+       15,
+       10,
+       25
+      ]
+     },
+     "overlap": {
+      "HS": 12,
+      "ECDet": 34,
+      "C3": 23,
+      "R45Final": 20,
+      "R45Best": 23,
+      "RF-native": 26,
+      "RF-lowLR100": 30,
+      "RGB60": 29,
+      "RPSB60": 30
+     },
+     "distinct_gaps": {
+      "n": 53,
+      "size": {
+       "L": 31,
+       "M": 20,
+       "S": 2
+      },
+      "classes": {
+       "person": 20,
+       "car": 7,
+       "animal": 11,
+       "bicycle": 6,
+       "light": 4,
+       "uav": 2,
+       "sign": 2,
+       "seat": 1
+      },
+      "scenes": 41,
+      "max_scene": 6,
+      "folds": [
+       15,
+       14,
+       4,
+       7,
+       13
+      ]
+     },
+     "only_this": 14
+    },
+    "0.95": {
+     "single_source_cover": 430,
+     "raw_only_vs_REF": {
+      "n": 100,
+      "size": {
+       "L": 82,
+       "M": 17,
+       "S": 1
+      },
+      "classes": {
+       "bicycle": 3,
+       "person": 48,
+       "animal": 21,
+       "car": 6,
+       "seat": 8,
+       "boat": 1,
+       "light": 8,
+       "tricycle": 2,
+       "sign": 3
+      },
+      "scenes": 74,
+      "max_scene": 8,
+      "folds": [
+       15,
+       21,
+       20,
+       22,
+       22
+      ]
+     },
+     "after_match": 100,
+     "after_cap": {
+      "n": 96,
+      "size": {
+       "L": 79,
+       "M": 16,
+       "S": 1
+      },
+      "classes": {
+       "bicycle": 3,
+       "person": 45,
+       "animal": 21,
+       "car": 6,
+       "seat": 7,
+       "boat": 1,
+       "light": 8,
+       "tricycle": 2,
+       "sign": 3
+      },
+      "scenes": 71,
+      "max_scene": 8,
+      "folds": [
+       15,
+       21,
+       20,
+       20,
+       20
+      ]
+     },
+     "overlap": {
+      "HS": 19,
+      "ECDet": 33,
+      "C3": 26,
+      "R45Final": 24,
+      "R45Best": 18,
+      "RF-native": 25,
+      "RF-lowLR100": 31,
+      "RGB60": 26,
+      "RPSB60": 26
+     },
+     "distinct_gaps": {
+      "n": 52,
+      "size": {
+       "L": 38,
+       "M": 13,
+       "S": 1
+      },
+      "classes": {
+       "person": 26,
+       "animal": 12,
+       "boat": 1,
+       "car": 2,
+       "bicycle": 1,
+       "sign": 2,
+       "seat": 4,
+       "light": 3,
+       "tricycle": 1
+      },
+      "scenes": 44,
+      "max_scene": 4,
+      "folds": [
+       8,
+       11,
+       11,
+       10,
+       12
+      ]
+     },
+     "only_this": 20
+    }
+   },
+   "R45Final": {
+    "cap": {
+     "in": 3821,
+     "out": 3782
+    },
+    "0.9": {
+     "single_source_cover": 1042,
+     "raw_only_vs_REF": {
+      "n": 124,
+      "size": {
+       "L": 66,
+       "M": 54,
+       "S": 4
+      },
+      "classes": {
+       "person": 42,
+       "animal": 25,
+       "bicycle": 3,
+       "light": 26,
+       "car": 17,
+       "sign": 6,
+       "seat": 3,
+       "tricycle": 1,
+       "uav": 1
+      },
+      "scenes": 72,
+      "max_scene": 29,
+      "folds": [
+       39,
+       25,
+       24,
+       15,
+       21
+      ]
+     },
+     "after_match": 122,
+     "after_cap": {
+      "n": 110,
+      "size": {
+       "M": 44,
+       "L": 64,
+       "S": 2
+      },
+      "classes": {
+       "person": 33,
+       "animal": 24,
+       "bicycle": 2,
+       "light": 26,
+       "car": 16,
+       "sign": 5,
+       "seat": 2,
+       "tricycle": 1,
+       "uav": 1
+      },
+      "scenes": 64,
+      "max_scene": 29,
+      "folds": [
+       37,
+       20,
+       21,
+       13,
+       19
+      ]
+     },
+     "overlap": {
+      "HS": 19,
+      "ECDet": 18,
+      "C3": 14,
+      "C4": 20,
+      "R45Best": 53,
+      "RF-native": 34,
+      "RF-lowLR100": 26,
+      "RGB60": 24,
+      "RPSB60": 24
+     },
+     "distinct_gaps": {
+      "n": 75,
+      "size": {
+       "M": 34,
+       "L": 39,
+       "S": 2
+      },
+      "classes": {
+       "car": 13,
+       "animal": 14,
+       "person": 18,
+       "light": 21,
+       "bicycle": 1,
+       "sign": 5,
+       "tricycle": 1,
+       "uav": 1,
+       "seat": 1
+      },
+      "scenes": 43,
+      "max_scene": 25,
+      "folds": [
+       30,
+       18,
+       10,
+       8,
+       9
+      ]
+     },
+     "only_this": 27
+    },
+    "0.95": {
+     "single_source_cover": 379,
+     "raw_only_vs_REF": {
+      "n": 99,
+      "size": {
+       "L": 80,
+       "M": 16,
+       "S": 3
+      },
+      "classes": {
+       "light": 22,
+       "person": 29,
+       "animal": 19,
+       "garbage can": 2,
+       "bicycle": 5,
+       "uav": 1,
+       "seat": 8,
+       "car": 8,
+       "sign": 4,
+       "boat": 1
+      },
+      "scenes": 65,
+      "max_scene": 25,
+      "folds": [
+       31,
+       20,
+       19,
+       16,
+       13
+      ]
+     },
+     "after_match": 99,
+     "after_cap": {
+      "n": 94,
+      "size": {
+       "L": 78,
+       "M": 14,
+       "S": 2
+      },
+      "classes": {
+       "light": 22,
+       "person": 26,
+       "animal": 19,
+       "garbage can": 2,
+       "uav": 1,
+       "seat": 7,
+       "bicycle": 4,
+       "car": 8,
+       "sign": 4,
+       "boat": 1
+      },
+      "scenes": 61,
+      "max_scene": 25,
+      "folds": [
+       31,
+       19,
+       19,
+       14,
+       11
+      ]
+     },
+     "overlap": {
+      "HS": 9,
+      "ECDet": 18,
+      "C3": 16,
+      "C4": 24,
+      "R45Best": 43,
+      "RF-native": 18,
+      "RF-lowLR100": 23,
+      "RGB60": 23,
+      "RPSB60": 20
+     },
+     "distinct_gaps": {
+      "n": 70,
+      "size": {
+       "L": 54,
+       "M": 14,
+       "S": 2
+      },
+      "classes": {
+       "light": 20,
+       "person": 18,
+       "animal": 13,
+       "garbage can": 2,
+       "boat": 1,
+       "car": 7,
+       "sign": 3,
+       "seat": 4,
+       "bicycle": 1,
+       "uav": 1
+      },
+      "scenes": 43,
+      "max_scene": 23,
+      "folds": [
+       28,
+       11,
+       14,
+       9,
+       8
+      ]
+     },
+     "only_this": 21
+    }
+   },
+   "R45Best": {
+    "cap": {
+     "in": 3846,
+     "out": 3812
+    },
+    "0.9": {
+     "single_source_cover": 1026,
+     "raw_only_vs_REF": {
+      "n": 128,
+      "size": {
+       "L": 68,
+       "M": 57,
+       "S": 3
+      },
+      "classes": {
+       "person": 42,
+       "car": 19,
+       "sign": 4,
+       "light": 25,
+       "animal": 30,
+       "boat": 1,
+       "bicycle": 3,
+       "garbage can": 1,
+       "seat": 3
+      },
+      "scenes": 71,
+      "max_scene": 28,
+      "folds": [
+       39,
+       22,
+       24,
+       19,
+       24
+      ]
+     },
+     "after_match": 127,
+     "after_cap": {
+      "n": 113,
+      "size": {
+       "L": 65,
+       "M": 47,
+       "S": 1
+      },
+      "classes": {
+       "car": 19,
+       "sign": 3,
+       "light": 25,
+       "person": 31,
+       "animal": 28,
+       "boat": 1,
+       "bicycle": 3,
+       "garbage can": 1,
+       "seat": 2
+      },
+      "scenes": 64,
+      "max_scene": 28,
+      "folds": [
+       36,
+       18,
+       21,
+       16,
+       22
+      ]
+     },
+     "overlap": {
+      "HS": 21,
+      "ECDet": 31,
+      "C3": 26,
+      "C4": 23,
+      "R45Final": 53,
+      "RF-native": 32,
+      "RF-lowLR100": 31,
+      "RGB60": 27,
+      "RPSB60": 26
+     },
+     "distinct_gaps": {
+      "n": 64,
+      "size": {
+       "M": 36,
+       "L": 27,
+       "S": 1
+      },
+      "classes": {
+       "car": 14,
+       "person": 14,
+       "sign": 3,
+       "animal": 13,
+       "light": 18,
+       "boat": 1,
+       "seat": 1
+      },
+      "scenes": 38,
+      "max_scene": 22,
+      "folds": [
+       24,
+       14,
+       7,
+       11,
+       8
+      ]
+     },
+     "only_this": 17
+    },
+    "0.95": {
+     "single_source_cover": 382,
+     "raw_only_vs_REF": {
+      "n": 108,
+      "size": {
+       "L": 80,
+       "M": 25,
+       "S": 3
+      },
+      "classes": {
+       "person": 35,
+       "animal": 26,
+       "garbage can": 2,
+       "seat": 8,
+       "tricycle": 1,
+       "light": 19,
+       "sign": 3,
+       "uav": 1,
+       "bicycle": 6,
+       "car": 6,
+       "boat": 1
+      },
+      "scenes": 68,
+      "max_scene": 26,
+      "folds": [
+       32,
+       21,
+       17,
+       23,
+       15
+      ]
+     },
+     "after_match": 107,
+     "after_cap": {
+      "n": 100,
+      "size": {
+       "L": 76,
+       "M": 22,
+       "S": 2
+      },
+      "classes": {
+       "person": 31,
+       "animal": 24,
+       "garbage can": 2,
+       "seat": 7,
+       "tricycle": 1,
+       "light": 19,
+       "uav": 1,
+       "bicycle": 6,
+       "sign": 2,
+       "car": 6,
+       "boat": 1
+      },
+      "scenes": 63,
+      "max_scene": 26,
+      "folds": [
+       31,
+       19,
+       15,
+       22,
+       13
+      ]
+     },
+     "overlap": {
+      "HS": 12,
+      "ECDet": 24,
+      "C3": 16,
+      "C4": 18,
+      "R45Final": 43,
+      "RF-native": 14,
+      "RF-lowLR100": 19,
+      "RGB60": 18,
+      "RPSB60": 14
+     },
+     "distinct_gaps": {
+      "n": 68,
+      "size": {
+       "L": 49,
+       "M": 17,
+       "S": 2
+      },
+      "classes": {
+       "animal": 19,
+       "garbage can": 2,
+       "boat": 1,
+       "person": 22,
+       "car": 4,
+       "light": 14,
+       "sign": 2,
+       "bicycle": 2,
+       "uav": 1,
+       "seat": 1
+      },
+      "scenes": 45,
+      "max_scene": 16,
+      "folds": [
+       18,
+       11,
+       13,
+       15,
+       11
+      ]
+     },
+     "only_this": 24
+    }
+   },
+   "RF-native": {
+    "cap": {
+     "in": 3809,
+     "out": 3778
+    },
+    "0.9": {
+     "single_source_cover": 1050,
+     "raw_only_vs_REF": {
+      "n": 136,
+      "size": {
+       "L": 73,
+       "M": 57,
+       "S": 6
+      },
+      "classes": {
+       "person": 50,
+       "uav": 1,
+       "bicycle": 7,
+       "light": 23,
+       "sign": 6,
+       "garbage can": 2,
+       "animal": 25,
+       "car": 17,
+       "seat": 3,
+       "boat": 2
+      },
+      "scenes": 78,
+      "max_scene": 31,
+      "folds": [
+       44,
+       26,
+       20,
+       21,
+       25
+      ]
+     },
+     "after_match": 135,
+     "after_cap": {
+      "n": 118,
+      "size": {
+       "M": 45,
+       "S": 4,
+       "L": 69
+      },
+      "classes": {
+       "person": 37,
+       "uav": 1,
+       "bicycle": 7,
+       "light": 21,
+       "animal": 25,
+       "car": 16,
+       "sign": 5,
+       "seat": 3,
+       "garbage can": 1,
+       "boat": 2
+      },
+      "scenes": 69,
+      "max_scene": 30,
+      "folds": [
+       42,
+       17,
+       17,
+       18,
+       24
+      ]
+     },
+     "overlap": {
+      "HS": 14,
+      "ECDet": 32,
+      "C3": 31,
+      "C4": 26,
+      "R45Final": 34,
+      "R45Best": 32,
+      "RF-lowLR100": 56,
+      "RGB60": 28,
+      "RPSB60": 29
+     },
+     "distinct_gaps": {
+      "n": 76,
+      "size": {
+       "L": 38,
+       "S": 4,
+       "M": 34
+      },
+      "classes": {
+       "car": 11,
+       "boat": 2,
+       "person": 24,
+       "animal": 12,
+       "uav": 1,
+       "bicycle": 5,
+       "light": 14,
+       "sign": 4,
+       "seat": 2,
+       "garbage can": 1
+      },
+      "scenes": 51,
+      "max_scene": 19,
+      "folds": [
+       27,
+       14,
+       8,
+       15,
+       12
+      ]
+     },
+     "only_this": 22
+    },
+    "0.95": {
+     "single_source_cover": 382,
+     "raw_only_vs_REF": {
+      "n": 102,
+      "size": {
+       "L": 81,
+       "M": 20,
+       "S": 1
+      },
+      "classes": {
+       "animal": 15,
+       "person": 40,
+       "light": 24,
+       "seat": 9,
+       "car": 5,
+       "sign": 4,
+       "ball": 1,
+       "bicycle": 2,
+       "garbage can": 2
+      },
+      "scenes": 63,
+      "max_scene": 23,
+      "folds": [
+       31,
+       20,
+       15,
+       15,
+       21
+      ]
+     },
+     "after_match": 101,
+     "after_cap": {
+      "n": 95,
+      "size": {
+       "L": 77,
+       "M": 17,
+       "S": 1
+      },
+      "classes": {
+       "animal": 15,
+       "person": 36,
+       "light": 23,
+       "seat": 8,
+       "car": 5,
+       "ball": 1,
+       "sign": 3,
+       "bicycle": 2,
+       "garbage can": 2
+      },
+      "scenes": 59,
+      "max_scene": 23,
+      "folds": [
+       30,
+       17,
+       15,
+       13,
+       20
+      ]
+     },
+     "overlap": {
+      "HS": 16,
+      "ECDet": 31,
+      "C3": 23,
+      "C4": 25,
+      "R45Final": 18,
+      "R45Best": 14,
+      "RF-lowLR100": 42,
+      "RGB60": 21,
+      "RPSB60": 23
+     },
+     "distinct_gaps": {
+      "n": 54,
+      "size": {
+       "L": 39,
+       "M": 14,
+       "S": 1
+      },
+      "classes": {
+       "person": 18,
+       "animal": 9,
+       "light": 14,
+       "garbage can": 2,
+       "seat": 4,
+       "car": 2,
+       "sign": 3,
+       "ball": 1,
+       "bicycle": 1
+      },
+      "scenes": 39,
+      "max_scene": 15,
+      "folds": [
+       21,
+       9,
+       6,
+       8,
+       10
+      ]
+     },
+     "only_this": 19
+    }
+   },
+   "RF-lowLR100": {
+    "cap": {
+     "in": 3839,
+     "out": 3810
+    },
+    "0.9": {
+     "single_source_cover": 1058,
+     "raw_only_vs_REF": {
+      "n": 144,
+      "size": {
+       "M": 55,
+       "L": 83,
+       "S": 6
+      },
+      "classes": {
+       "sign": 6,
+       "person": 58,
+       "light": 19,
+       "uav": 2,
+       "car": 22,
+       "animal": 27,
+       "bicycle": 7,
+       "seat": 3
+      },
+      "scenes": 77,
+      "max_scene": 32,
+      "folds": [
+       47,
+       32,
+       19,
+       25,
+       21
+      ]
+     },
+     "after_match": 142,
+     "after_cap": {
+      "n": 126,
+      "size": {
+       "M": 44,
+       "L": 78,
+       "S": 4
+      },
+      "classes": {
+       "sign": 4,
+       "person": 46,
+       "light": 18,
+       "uav": 2,
+       "car": 21,
+       "animal": 26,
+       "bicycle": 7,
+       "seat": 2
+      },
+      "scenes": 69,
+      "max_scene": 31,
+      "folds": [
+       44,
+       25,
+       16,
+       22,
+       19
+      ]
+     },
+     "overlap": {
+      "HS": 25,
+      "ECDet": 40,
+      "C3": 29,
+      "C4": 30,
+      "R45Final": 26,
+      "R45Best": 31,
+      "RF-native": 56,
+      "RGB60": 33,
+      "RPSB60": 35
+     },
+     "distinct_gaps": {
+      "n": 67,
+      "size": {
+       "M": 30,
+       "L": 33,
+       "S": 4
+      },
+      "classes": {
+       "animal": 9,
+       "person": 27,
+       "car": 13,
+       "sign": 3,
+       "uav": 2,
+       "light": 8,
+       "bicycle": 3,
+       "seat": 2
+      },
+      "scenes": 42,
+      "max_scene": 18,
+      "folds": [
+       25,
+       18,
+       6,
+       13,
+       5
+      ]
+     },
+     "only_this": 21
+    },
+    "0.95": {
+     "single_source_cover": 375,
+     "raw_only_vs_REF": {
+      "n": 102,
+      "size": {
+       "L": 84,
+       "M": 17,
+       "S": 1
+      },
+      "classes": {
+       "animal": 21,
+       "seat": 7,
+       "person": 40,
+       "light": 13,
+       "tricycle": 1,
+       "car": 10,
+       "sign": 4,
+       "bicycle": 5,
+       "boat": 1
+      },
+      "scenes": 69,
+      "max_scene": 18,
+      "folds": [
+       27,
+       27,
+       16,
+       13,
+       19
+      ]
+     },
+     "after_match": 100,
+     "after_cap": {
+      "n": 97,
+      "size": {
+       "L": 79,
+       "M": 17,
+       "S": 1
+      },
+      "classes": {
+       "animal": 21,
+       "seat": 6,
+       "person": 38,
+       "light": 13,
+       "tricycle": 1,
+       "car": 10,
+       "bicycle": 5,
+       "sign": 2,
+       "boat": 1
+      },
+      "scenes": 65,
+      "max_scene": 18,
+      "folds": [
+       26,
+       26,
+       15,
+       13,
+       17
+      ]
+     },
+     "overlap": {
+      "HS": 21,
+      "ECDet": 37,
+      "C3": 22,
+      "C4": 31,
+      "R45Final": 23,
+      "R45Best": 19,
+      "RF-native": 42,
+      "RGB60": 23,
+      "RPSB60": 26
+     },
+     "distinct_gaps": {
+      "n": 47,
+      "size": {
+       "L": 34,
+       "S": 1,
+       "M": 12
+      },
+      "classes": {
+       "person": 17,
+       "animal": 12,
+       "car": 6,
+       "light": 8,
+       "bicycle": 3,
+       "boat": 1
+      },
+      "scenes": 33,
+      "max_scene": 12,
+      "folds": [
+       16,
+       10,
+       6,
+       6,
+       9
+      ]
+     },
+     "only_this": 10
+    }
+   },
+   "RGB60": {
+    "cap": {
+     "in": 3895,
+     "out": 3866
+    },
+    "0.9": {
+     "single_source_cover": 1142,
+     "raw_only_vs_REF": {
+      "n": 157,
+      "size": {
+       "L": 78,
+       "M": 72,
+       "S": 7
+      },
+      "classes": {
+       "person": 51,
+       "car": 29,
+       "light": 25,
+       "animal": 29,
+       "bicycle": 8,
+       "sign": 6,
+       "ball": 1,
+       "seat": 5,
+       "garbage can": 1,
+       "uav": 1,
+       "boat": 1
+      },
+      "scenes": 81,
+      "max_scene": 36,
+      "folds": [
+       46,
+       34,
+       26,
+       25,
+       26
+      ]
+     },
+     "after_match": 157,
+     "after_cap": {
+      "n": 131,
+      "size": {
+       "L": 72,
+       "M": 56,
+       "S": 3
+      },
+      "classes": {
+       "car": 29,
+       "light": 23,
+       "animal": 27,
+       "person": 32,
+       "bicycle": 8,
+       "ball": 1,
+       "seat": 5,
+       "garbage can": 1,
+       "uav": 1,
+       "sign": 4
+      },
+      "scenes": 68,
+      "max_scene": 36,
+      "folds": [
+       46,
+       27,
+       18,
+       20,
+       20
+      ]
+     },
+     "overlap": {
+      "HS": 13,
+      "ECDet": 36,
+      "C3": 66,
+      "C4": 29,
+      "R45Final": 24,
+      "R45Best": 27,
+      "RF-native": 28,
+      "RF-lowLR100": 33,
+      "RPSB60": 100
+     },
+     "distinct_gaps": {
+      "n": 84,
+      "size": {
+       "M": 45,
+       "L": 36,
+       "S": 3
+      },
+      "classes": {
+       "car": 19,
+       "animal": 19,
+       "person": 22,
+       "bicycle": 5,
+       "light": 9,
+       "ball": 1,
+       "seat": 4,
+       "garbage can": 1,
+       "uav": 1,
+       "sign": 3
+      },
+      "scenes": 50,
+      "max_scene": 22,
+      "folds": [
+       29,
+       21,
+       9,
+       12,
+       13
+      ]
+     },
+     "only_this": 10
+    },
+    "0.95": {
+     "single_source_cover": 428,
+     "raw_only_vs_REF": {
+      "n": 114,
+      "size": {
+       "M": 24,
+       "L": 89,
+       "S": 1
+      },
+      "classes": {
+       "sign": 7,
+       "person": 40,
+       "seat": 9,
+       "animal": 21,
+       "light": 20,
+       "car": 6,
+       "uav": 1,
+       "bicycle": 4,
+       "ball": 1,
+       "boat": 3,
+       "garbage can": 1,
+       "tricycle": 1
+      },
+      "scenes": 79,
+      "max_scene": 21,
+      "folds": [
+       29,
+       20,
+       18,
+       31,
+       16
+      ]
+     },
+     "after_match": 114,
+     "after_cap": {
+      "n": 109,
+      "size": {
+       "M": 22,
+       "L": 86,
+       "S": 1
+      },
+      "classes": {
+       "sign": 7,
+       "seat": 9,
+       "animal": 21,
+       "light": 20,
+       "person": 37,
+       "car": 6,
+       "uav": 1,
+       "bicycle": 4,
+       "ball": 1,
+       "boat": 1,
+       "garbage can": 1,
+       "tricycle": 1
+      },
+      "scenes": 76,
+      "max_scene": 21,
+      "folds": [
+       29,
+       19,
+       18,
+       27,
+       16
+      ]
+     },
+     "overlap": {
+      "HS": 8,
+      "ECDet": 36,
+      "C3": 49,
+      "C4": 26,
+      "R45Final": 23,
+      "R45Best": 18,
+      "RF-native": 21,
+      "RF-lowLR100": 23,
+      "RPSB60": 68
+     },
+     "distinct_gaps": {
+      "n": 68,
+      "size": {
+       "L": 52,
+       "M": 15,
+       "S": 1
+      },
+      "classes": {
+       "person": 20,
+       "boat": 1,
+       "animal": 17,
+       "light": 13,
+       "car": 4,
+       "seat": 6,
+       "sign": 4,
+       "uav": 1,
+       "bicycle": 1,
+       "ball": 1
+      },
+      "scenes": 48,
+      "max_scene": 15,
+      "folds": [
+       18,
+       10,
+       11,
+       18,
+       11
+      ]
+     },
+     "only_this": 10
+    }
+   },
+   "RPSB60": {
+    "cap": {
+     "in": 3903,
+     "out": 3874
+    },
+    "0.9": {
+     "single_source_cover": 1133,
+     "raw_only_vs_REF": {
+      "n": 150,
+      "size": {
+       "L": 80,
+       "M": 61,
+       "S": 9
+      },
+      "classes": {
+       "person": 47,
+       "car": 30,
+       "light": 22,
+       "bicycle": 8,
+       "uav": 3,
+       "animal": 26,
+       "sign": 4,
+       "ball": 2,
+       "seat": 5,
+       "garbage can": 1,
+       "boat": 2
+      },
+      "scenes": 80,
+      "max_scene": 37,
+      "folds": [
+       51,
+       35,
+       19,
+       21,
+       24
+      ]
+     },
+     "after_match": 150,
+     "after_cap": {
+      "n": 131,
+      "size": {
+       "L": 75,
+       "M": 50,
+       "S": 6
+      },
+      "classes": {
+       "car": 30,
+       "person": 33,
+       "light": 22,
+       "bicycle": 7,
+       "uav": 3,
+       "animal": 25,
+       "ball": 2,
+       "seat": 4,
+       "garbage can": 1,
+       "boat": 1,
+       "sign": 3
+      },
+      "scenes": 70,
+      "max_scene": 37,
+      "folds": [
+       50,
+       28,
+       15,
+       17,
+       21
+      ]
+     },
+     "overlap": {
+      "HS": 16,
+      "ECDet": 37,
+      "C3": 69,
+      "C4": 30,
+      "R45Final": 24,
+      "R45Best": 26,
+      "RF-native": 29,
+      "RF-lowLR100": 35,
+      "RGB60": 100
+     },
+     "distinct_gaps": {
+      "n": 80,
+      "size": {
+       "M": 38,
+       "L": 36,
+       "S": 6
+      },
+      "classes": {
+       "car": 18,
+       "person": 22,
+       "light": 9,
+       "bicycle": 4,
+       "uav": 3,
+       "animal": 16,
+       "ball": 2,
+       "seat": 2,
+       "garbage can": 1,
+       "boat": 1,
+       "sign": 2
+      },
+      "scenes": 48,
+      "max_scene": 20,
+      "folds": [
+       28,
+       21,
+       6,
+       12,
+       13
+      ]
+     },
+     "only_this": 9
+    },
+    "0.95": {
+     "single_source_cover": 419,
+     "raw_only_vs_REF": {
+      "n": 104,
+      "size": {
+       "M": 24,
+       "L": 79,
+       "S": 1
+      },
+      "classes": {
+       "sign": 6,
+       "bicycle": 6,
+       "seat": 10,
+       "animal": 23,
+       "person": 32,
+       "light": 14,
+       "car": 8,
+       "garbage can": 1,
+       "tricycle": 1,
+       "boat": 3
+      },
+      "scenes": 73,
+      "max_scene": 14,
+      "folds": [
+       23,
+       24,
+       18,
+       23,
+       16
+      ]
+     },
+     "after_match": 104,
+     "after_cap": {
+      "n": 100,
+      "size": {
+       "M": 22,
+       "L": 77,
+       "S": 1
+      },
+      "classes": {
+       "sign": 6,
+       "seat": 10,
+       "animal": 23,
+       "light": 14,
+       "car": 8,
+       "person": 30,
+       "bicycle": 5,
+       "garbage can": 1,
+       "tricycle": 1,
+       "boat": 2
+      },
+      "scenes": 71,
+      "max_scene": 14,
+      "folds": [
+       23,
+       22,
+       18,
+       21,
+       16
+      ]
+     },
+     "overlap": {
+      "HS": 11,
+      "ECDet": 28,
+      "C3": 40,
+      "C4": 26,
+      "R45Final": 20,
+      "R45Best": 14,
+      "RF-native": 23,
+      "RF-lowLR100": 26,
+      "RGB60": 68
+     },
+     "distinct_gaps": {
+      "n": 65,
+      "size": {
+       "L": 47,
+       "M": 17,
+       "S": 1
+      },
+      "classes": {
+       "person": 16,
+       "seat": 7,
+       "car": 8,
+       "animal": 17,
+       "bicycle": 3,
+       "boat": 1,
+       "light": 9,
+       "sign": 4
+      },
+      "scenes": 46,
+      "max_scene": 12,
+      "folds": [
+       17,
+       14,
+       11,
+       12,
+       11
+      ]
+     },
+     "only_this": 11
+    }
+   }
+  },
+  "P13E2": {
+   "REF": {
+    "0.9": 1377,
+    "0.95": 481
+   },
+   "HS": {
+    "cap": {
+     "in": 3929,
+     "out": 3897
+    },
+    "0.9": {
+     "single_source_cover": 948,
+     "raw_only_vs_REF": {
+      "n": 170,
+      "size": {
+       "L": 78,
+       "M": 76,
+       "S": 16
+      },
+      "classes": {
+       "car": 15,
+       "person": 75,
+       "seat": 2,
+       "light": 8,
+       "animal": 46,
+       "boat": 5,
+       "garbage can": 3,
+       "bicycle": 9,
+       "ball": 2,
+       "sign": 5
+      },
+      "scenes": 92,
+      "max_scene": 13,
+      "folds": [
+       21,
+       38,
+       32,
+       33,
+       46
+      ]
+     },
+     "after_match": 170,
+     "after_cap": {
+      "n": 94,
+      "size": {
+       "L": 56,
+       "S": 5,
+       "M": 33
+      },
+      "classes": {
+       "car": 10,
+       "animal": 35,
+       "boat": 2,
+       "person": 33,
+       "bicycle": 5,
+       "light": 4,
+       "sign": 2,
+       "ball": 1,
+       "garbage can": 2
+      },
+      "scenes": 61,
+      "max_scene": 6,
+      "folds": [
+       12,
+       21,
+       13,
+       16,
+       32
+      ]
+     },
+     "overlap": {
+      "ECDet": 13,
+      "C3": 8,
+      "C4": 13,
+      "R45Final": 12,
+      "R45Best": 14,
+      "RF-native": 11,
+      "RF-lowLR100": 20,
+      "RGB60": 11,
+      "RPSB60": 13
+     },
+     "distinct_gaps": {
+      "n": 0,
+      "size": {},
+      "classes": {},
+      "scenes": 0,
+      "max_scene": 0,
+      "folds": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "only_this": 43
+    },
+    "0.95": {
+     "single_source_cover": 359,
+     "raw_only_vs_REF": {
+      "n": 127,
+      "size": {
+       "L": 96,
+       "M": 28,
+       "S": 3
+      },
+      "classes": {
+       "bicycle": 6,
+       "person": 50,
+       "tricycle": 2,
+       "seat": 14,
+       "animal": 37,
+       "boat": 3,
+       "light": 5,
+       "car": 4,
+       "sign": 6
+      },
+      "scenes": 83,
+      "max_scene": 8,
+      "folds": [
+       17,
+       30,
+       21,
+       28,
+       31
+      ]
+     },
+     "after_match": 127,
+     "after_cap": {
+      "n": 94,
+      "size": {
+       "L": 76,
+       "M": 17,
+       "S": 1
+      },
+      "classes": {
+       "bicycle": 5,
+       "seat": 10,
+       "tricycle": 2,
+       "person": 33,
+       "animal": 29,
+       "boat": 2,
+       "light": 5,
+       "car": 3,
+       "sign": 5
+      },
+      "scenes": 61,
+      "max_scene": 8,
+      "folds": [
+       14,
+       22,
+       14,
+       22,
+       22
+      ]
+     },
+     "overlap": {
+      "ECDet": 18,
+      "C3": 9,
+      "C4": 17,
+      "R45Final": 6,
+      "R45Best": 9,
+      "RF-native": 15,
+      "RF-lowLR100": 19,
+      "RGB60": 11,
+      "RPSB60": 11
+     },
+     "distinct_gaps": {
+      "n": 0,
+      "size": {},
+      "classes": {},
+      "scenes": 0,
+      "max_scene": 0,
+      "folds": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "only_this": 44
+    }
+   },
+   "ECDet": {
+    "cap": {
+     "in": 3881,
+     "out": 3865
+    },
+    "0.9": {
+     "single_source_cover": 1165,
+     "raw_only_vs_REF": {
+      "n": 170,
+      "size": {
+       "L": 86,
+       "M": 76,
+       "S": 8
+      },
+      "classes": {
+       "person": 56,
+       "light": 35,
+       "car": 23,
+       "animal": 33,
+       "bicycle": 12,
+       "sign": 5,
+       "garbage can": 2,
+       "seat": 2,
+       "boat": 2
+      },
+      "scenes": 79,
+      "max_scene": 45,
+      "folds": [
+       64,
+       18,
+       34,
+       24,
+       30
+      ]
+     },
+     "after_match": 167,
+     "after_cap": {
+      "n": 138,
+      "size": {
+       "M": 58,
+       "L": 78,
+       "S": 2
+      },
+      "classes": {
+       "light": 33,
+       "car": 21,
+       "person": 36,
+       "animal": 31,
+       "bicycle": 10,
+       "sign": 4,
+       "seat": 2,
+       "boat": 1
+      },
+      "scenes": 68,
+      "max_scene": 45,
+      "folds": [
+       62,
+       14,
+       25,
+       15,
+       22
+      ]
+     },
+     "overlap": {
+      "HS": 13,
+      "C3": 30,
+      "C4": 35,
+      "R45Final": 14,
+      "R45Best": 24,
+      "RF-native": 28,
+      "RF-lowLR100": 38,
+      "RGB60": 35,
+      "RPSB60": 37
+     },
+     "distinct_gaps": {
+      "n": 0,
+      "size": {},
+      "classes": {},
+      "scenes": 0,
+      "max_scene": 0,
+      "folds": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "only_this": 39
+    },
+    "0.95": {
+     "single_source_cover": 448,
+     "raw_only_vs_REF": {
+      "n": 133,
+      "size": {
+       "L": 107,
+       "M": 26
+      },
+      "classes": {
+       "bicycle": 7,
+       "person": 50,
+       "sign": 8,
+       "car": 15,
+       "light": 17,
+       "tricycle": 1,
+       "seat": 13,
+       "animal": 20,
+       "boat": 2
+      },
+      "scenes": 80,
+      "max_scene": 25,
+      "folds": [
+       38,
+       27,
+       20,
+       26,
+       22
+      ]
+     },
+     "after_match": 132,
+     "after_cap": {
+      "n": 126,
+      "size": {
+       "L": 102,
+       "M": 24
+      },
+      "classes": {
+       "bicycle": 7,
+       "person": 46,
+       "sign": 7,
+       "car": 15,
+       "light": 16,
+       "tricycle": 1,
+       "seat": 12,
+       "animal": 20,
+       "boat": 2
+      },
+      "scenes": 77,
+      "max_scene": 25,
+      "folds": [
+       37,
+       27,
+       19,
+       22,
+       21
+      ]
+     },
+     "overlap": {
+      "HS": 18,
+      "C3": 32,
+      "C4": 32,
+      "R45Final": 16,
+      "R45Best": 18,
+      "RF-native": 33,
+      "RF-lowLR100": 36,
+      "RGB60": 39,
+      "RPSB60": 29
+     },
+     "distinct_gaps": {
+      "n": 0,
+      "size": {},
+      "classes": {},
+      "scenes": 0,
+      "max_scene": 0,
+      "folds": [
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "only_this": 38
+    }
+   },
+   "C3": {
+    "cap": {
+     "in": 3852,
+     "out": 3839
+    },
+    "0.9": {
+     "single_source_cover": 1071,
+     "raw_only_vs_REF": {
+      "n": 115,
+      "size": {
+       "M": 57,
+       "L": 52,
+       "S": 6
+      },
+      "classes": {
+       "light": 13,
+       "car": 14,
+       "animal": 26,
+       "sign": 7,
+       "person": 33,
+       "boat": 2,
+       "bicycle": 10,
+       "uav": 4,
+       "seat": 4,
+       "garbage can": 2
+      },
+      "scenes": 69,
+      "max_scene": 25,
+      "folds": [
+       39,
+       20,
+       15,
+       23,
+       18
+      ]
+     },
+     "after_match": 113,
+     "after_cap": {
+      "n": 100,
+      "size": {
+       "M": 45,
+       "L": 51,
+       "S": 4
+      },
+      "classes": {
+       "car": 14,
+       "animal": 24,
+       "person": 26,
+       "light": 11,
+       "boat": 2,
+       "bicycle": 8,
+       "uav": 4,
+       "sign": 5,
+       "seat": 4,
+       "garbage can": 2
+      },
+      "scenes": 61,
+      "max_scene": 23,
+      "folds": [
+       36,
+       18,
+       12,
+       18,
+       16
+      ]
+     },
+     "overlap": {
+      "HS": 8,
+      "ECDet": 30,
+      "C4": 25,
+      "R45Final": 8,
+      "R45Best": 16,
+      "RF-native": 26,
+      "RF-lowLR100": 27,
+      "RGB60": 62,
+      "RPSB60": 66
+     },
+     "distinct_gaps": {
+      "n": 65,
+      "size": {
+       "M": 37,
+       "S": 3,
+       "L": 25
+      },
+      "classes": {
+       "car": 10,
+       "animal": 14,
+       "boat": 1,
+       "garbage can": 2,
+       "person": 17,
+       "light": 7,
+       "bicycle": 5,
+       "sign": 3,
+       "uav": 4,
+       "seat": 2
+      },
+      "scenes": 44,
+      "max_scene": 14,
+      "folds": [
+       24,
+       11,
+       8,
+       10,
+       12
+      ]
+     },
+     "only_this": 9
+    },
+    "0.95": {
+     "single_source_cover": 386,
+     "raw_only_vs_REF": {
+      "n": 92,
+      "size": {
+       "L": 74,
+       "M": 18
+      },
+      "classes": {
+       "person": 33,
+       "sign": 3,
+       "animal": 21,
+       "light": 13,
+       "seat": 9,
+       "car": 6,
+       "uav": 1,
+       "bicycle": 4,
+       "garbage can": 1,
+       "boat": 1
+      },
+      "scenes": 64,
+      "max_scene": 16,
+      "folds": [
+       19,
+       22,
+       12,
+       20,
+       19
+      ]
+     },
+     "after_match": 91,
+     "after_cap": {
+      "n": 89,
+      "size": {
+       "L": 71,
+       "M": 18
+      },
+      "classes": {
+       "person": 31,
+       "sign": 3,
+       "animal": 21,
+       "light": 13,
+       "seat": 9,
+       "car": 6,
+       "uav": 1,
+       "bicycle": 4,
+       "garbage can": 1
+      },
+      "scenes": 61,
+      "max_scene": 16,
+      "folds": [
+       19,
+       19,
+       12,
+       20,
+       19
+      ]
+     },
+     "overlap": {
+      "HS": 9,
+      "ECDet": 32,
+      "C4": 30,
+      "R45Final": 14,
+      "R45Best": 14,
+      "RF-native": 26,
+      "RF-lowLR100": 21,
+      "RGB60": 54,
+      "RPSB60": 44
+     },
+     "distinct_gaps": {
+      "n": 52,
+      "size": {
+       "L": 39,
+       "M": 13
+      },
+      "classes": {
+       "person": 16,
+       "light": 9,
+       "garbage can": 1,
+       "car": 4,
+       "animal": 14,
+       "seat": 5,
+       "uav": 1,
+       "sign": 1,
+       "bicycle": 1
+      },
+      "scenes": 37,
+      "max_scene": 11,
+      "folds": [
+       12,
+       9,
+       8,
+       12,
+       11
+      ]
+     },
+     "only_this": 9
+    }
+   },
+   "C4": {
+    "cap": {
+     "in": 3765,
+     "out": 3733
+    },
+    "0.9": {
+     "single_source_cover": 1120,
+     "raw_only_vs_REF": {
+      "n": 113,
+      "size": {
+       "L": 60,
+       "M": 49,
+       "S": 4
+      },
+      "classes": {
+       "car": 12,
+       "light": 14,
+       "seat": 3,
+       "person": 42,
+       "bicycle": 10,
+       "garbage can": 2,
+       "animal": 22,
+       "sign": 5,
+       "uav": 2,
+       "boat": 1
+      },
+      "scenes": 69,
+      "max_scene": 18,
+      "folds": [
+       35,
+       18,
+       20,
+       15,
+       25
+      ]
+     },
+     "after_match": 111,
+     "after_cap": {
+      "n": 97,
+      "size": {
+       "L": 57,
+       "M": 38,
+       "S": 2
+      },
+      "classes": {
+       "car": 11,
+       "light": 13,
+       "person": 35,
+       "bicycle": 9,
+       "animal": 21,
+       "sign": 4,
+       "uav": 2,
+       "seat": 2
+      },
+      "scenes": 61,
+      "max_scene": 18,
+      "folds": [
+       33,
+       15,
+       16,
+       10,
+       23
+      ]
+     },
+     "overlap": {
+      "HS": 13,
+      "ECDet": 35,
+      "C3": 25,
+      "R45Final": 16,
+      "R45Best": 16,
+      "RF-native": 21,
+      "RF-lowLR100": 28,
+      "RGB60": 28,
+      "RPSB60": 29
+     },
+     "distinct_gaps": {
+      "n": 51,
+      "size": {
+       "L": 28,
+       "M": 21,
+       "S": 2
+      },
+      "classes": {
+       "car": 5,
+       "animal": 11,
+       "bicycle": 6,
+       "light": 4,
+       "person": 19,
+       "uav": 2,
+       "sign": 3,
+       "seat": 1
+      },
+      "scenes": 40,
+      "max_scene": 6,
+      "folds": [
+       15,
+       14,
+       3,
+       7,
+       12
+      ]
+     },
+     "only_this": 14
+    },
+    "0.95": {
+     "single_source_cover": 430,
+     "raw_only_vs_REF": {
+      "n": 96,
+      "size": {
+       "L": 80,
+       "M": 15,
+       "S": 1
+      },
+      "classes": {
+       "bicycle": 3,
+       "person": 46,
+       "animal": 22,
+       "car": 5,
+       "seat": 8,
+       "boat": 1,
+       "light": 8,
+       "sign": 2,
+       "tricycle": 1
+      },
+      "scenes": 72,
+      "max_scene": 9,
+      "folds": [
+       16,
+       20,
+       18,
+       23,
+       19
+      ]
+     },
+     "after_match": 96,
+     "after_cap": {
+      "n": 92,
+      "size": {
+       "L": 77,
+       "M": 14,
+       "S": 1
+      },
+      "classes": {
+       "bicycle": 3,
+       "person": 43,
+       "animal": 22,
+       "car": 5,
+       "seat": 7,
+       "boat": 1,
+       "light": 8,
+       "sign": 2,
+       "tricycle": 1
+      },
+      "scenes": 69,
+      "max_scene": 9,
+      "folds": [
+       16,
+       20,
+       18,
+       21,
+       17
+      ]
+     },
+     "overlap": {
+      "HS": 17,
+      "ECDet": 32,
+      "C3": 30,
+      "R45Final": 18,
+      "R45Best": 13,
+      "RF-native": 26,
+      "RF-lowLR100": 27,
+      "RGB60": 29,
+      "RPSB60": 29
+     },
+     "distinct_gaps": {
+      "n": 50,
+      "size": {
+       "L": 37,
+       "M": 12,
+       "S": 1
+      },
+      "classes": {
+       "person": 25,
+       "light": 4,
+       "animal": 11,
+       "boat": 1,
+       "car": 1,
+       "bicycle": 1,
+       "sign": 2,
+       "seat": 4,
+       "tricycle": 1
+      },
+      "scenes": 43,
+      "max_scene": 4,
+      "folds": [
+       9,
+       10,
+       10,
+       10,
+       11
+      ]
+     },
+     "only_this": 19
+    }
+   },
+   "R45Final": {
+    "cap": {
+     "in": 3814,
+     "out": 3783
+    },
+    "0.9": {
+     "single_source_cover": 1042,
+     "raw_only_vs_REF": {
+      "n": 105,
+      "size": {
+       "L": 56,
+       "M": 46,
+       "S": 3
+      },
+      "classes": {
+       "person": 35,
+       "animal": 26,
+       "bicycle": 2,
+       "light": 20,
+       "car": 13,
+       "seat": 2,
+       "sign": 5,
+       "tricycle": 1,
+       "uav": 1
+      },
+      "scenes": 63,
+      "max_scene": 22,
+      "folds": [
+       31,
+       23,
+       22,
+       12,
+       17
+      ]
+     },
+     "after_match": 104,
+     "after_cap": {
+      "n": 93,
+      "size": {
+       "M": 37,
+       "L": 54,
+       "S": 2
+      },
+      "classes": {
+       "person": 27,
+       "animal": 25,
+       "bicycle": 1,
+       "light": 20,
+       "car": 12,
+       "sign": 5,
+       "seat": 1,
+       "tricycle": 1,
+       "uav": 1
+      },
+      "scenes": 57,
+      "max_scene": 22,
+      "folds": [
+       30,
+       19,
+       18,
+       11,
+       15
+      ]
+     },
+     "overlap": {
+      "HS": 12,
+      "ECDet": 14,
+      "C3": 8,
+      "C4": 16,
+      "R45Best": 38,
+      "RF-native": 26,
+      "RF-lowLR100": 21,
+      "RGB60": 15,
+      "RPSB60": 18
+     },
+     "distinct_gaps": {
+      "n": 69,
+      "size": {
+       "M": 29,
+       "L": 38,
+       "S": 2
+      },
+      "classes": {
+       "car": 9,
+       "animal": 16,
+       "person": 17,
+       "light": 18,
+       "bicycle": 1,
+       "sign": 5,
+       "tricycle": 1,
+       "uav": 1,
+       "seat": 1
+      },
+      "scenes": 42,
+      "max_scene": 20,
+      "folds": [
+       25,
+       18,
+       11,
+       7,
+       8
+      ]
+     },
+     "only_this": 28
+    },
+    "0.95": {
+     "single_source_cover": 379,
+     "raw_only_vs_REF": {
+      "n": 89,
+      "size": {
+       "L": 70,
+       "M": 16,
+       "S": 3
+      },
+      "classes": {
+       "light": 19,
+       "person": 28,
+       "animal": 16,
+       "garbage can": 2,
+       "bicycle": 5,
+       "uav": 1,
+       "seat": 7,
+       "car": 7,
+       "sign": 3,
+       "boat": 1
+      },
+      "scenes": 58,
+      "max_scene": 23,
+      "folds": [
+       28,
+       17,
+       18,
+       15,
+       11
+      ]
+     },
+     "after_match": 89,
+     "after_cap": {
+      "n": 84,
+      "size": {
+       "L": 68,
+       "M": 14,
+       "S": 2
+      },
+      "classes": {
+       "light": 19,
+       "person": 25,
+       "animal": 16,
+       "garbage can": 2,
+       "uav": 1,
+       "seat": 6,
+       "bicycle": 4,
+       "car": 7,
+       "sign": 3,
+       "boat": 1
+      },
+      "scenes": 54,
+      "max_scene": 23,
+      "folds": [
+       28,
+       16,
+       18,
+       13,
+       9
+      ]
+     },
+     "overlap": {
+      "HS": 6,
+      "ECDet": 16,
+      "C3": 14,
+      "C4": 18,
+      "R45Best": 37,
+      "RF-native": 17,
+      "RF-lowLR100": 18,
+      "RGB60": 21,
+      "RPSB60": 18
+     },
+     "distinct_gaps": {
+      "n": 64,
+      "size": {
+       "L": 48,
+       "M": 14,
+       "S": 2
+      },
+      "classes": {
+       "light": 18,
+       "person": 17,
+       "animal": 11,
+       "garbage can": 2,
+       "boat": 1,
+       "car": 6,
+       "sign": 3,
+       "seat": 4,
+       "bicycle": 1,
+       "uav": 1
+      },
+      "scenes": 40,
+      "max_scene": 21,
+      "folds": [
+       26,
+       9,
+       14,
+       9,
+       6
+      ]
+     },
+     "only_this": 21
+    }
+   },
+   "R45Best": {
+    "cap": {
+     "in": 3833,
+     "out": 3804
+    },
+    "0.9": {
+     "single_source_cover": 1026,
+     "raw_only_vs_REF": {
+      "n": 99,
+      "size": {
+       "L": 52,
+       "M": 45,
+       "S": 2
+      },
+      "classes": {
+       "person": 33,
+       "car": 12,
+       "sign": 3,
+       "light": 17,
+       "animal": 29,
+       "boat": 1,
+       "bicycle": 2,
+       "garbage can": 1,
+       "seat": 1
+      },
+      "scenes": 63,
+      "max_scene": 17,
+      "folds": [
+       26,
+       20,
+       18,
+       15,
+       20
+      ]
+     },
+     "after_match": 98,
+     "after_cap": {
+      "n": 88,
+      "size": {
+       "L": 49,
+       "M": 38,
+       "S": 1
+      },
+      "classes": {
+       "car": 12,
+       "sign": 3,
+       "light": 17,
+       "person": 24,
+       "animal": 27,
+       "boat": 1,
+       "bicycle": 2,
+       "garbage can": 1,
+       "seat": 1
+      },
+      "scenes": 57,
+      "max_scene": 17,
+      "folds": [
+       25,
+       17,
+       15,
+       14,
+       17
+      ]
+     },
+     "overlap": {
+      "HS": 14,
+      "ECDet": 24,
+      "C3": 16,
+      "C4": 16,
+      "R45Final": 38,
+      "RF-native": 19,
+      "RF-lowLR100": 23,
+      "RGB60": 15,
+      "RPSB60": 17
+     },
+     "distinct_gaps": {
+      "n": 53,
+      "size": {
+       "M": 29,
+       "L": 23,
+       "S": 1
+      },
+      "classes": {
+       "car": 9,
+       "sign": 3,
+       "person": 12,
+       "animal": 14,
+       "light": 13,
+       "boat": 1,
+       "seat": 1
+      },
+      "scenes": 34,
+      "max_scene": 15,
+      "folds": [
+       17,
+       13,
+       7,
+       10,
+       6
+      ]
+     },
+     "only_this": 17
+    },
+    "0.95": {
+     "single_source_cover": 382,
+     "raw_only_vs_REF": {
+      "n": 96,
+      "size": {
+       "L": 70,
+       "M": 23,
+       "S": 3
+      },
+      "classes": {
+       "person": 31,
+       "animal": 22,
+       "garbage can": 2,
+       "seat": 7,
+       "tricycle": 1,
+       "light": 16,
+       "sign": 3,
+       "uav": 1,
+       "bicycle": 6,
+       "car": 6,
+       "boat": 1
+      },
+      "scenes": 62,
+      "max_scene": 24,
+      "folds": [
+       28,
+       18,
+       15,
+       22,
+       13
+      ]
+     },
+     "after_match": 95,
+     "after_cap": {
+      "n": 88,
+      "size": {
+       "L": 66,
+       "M": 20,
+       "S": 2
+      },
+      "classes": {
+       "person": 27,
+       "animal": 20,
+       "garbage can": 2,
+       "seat": 6,
+       "tricycle": 1,
+       "light": 16,
+       "uav": 1,
+       "bicycle": 6,
+       "sign": 2,
+       "car": 6,
+       "boat": 1
+      },
+      "scenes": 56,
+      "max_scene": 24,
+      "folds": [
+       27,
+       16,
+       13,
+       21,
+       11
+      ]
+     },
+     "overlap": {
+      "HS": 9,
+      "ECDet": 18,
+      "C3": 14,
+      "C4": 13,
+      "R45Final": 37,
+      "RF-native": 13,
+      "RF-lowLR100": 16,
+      "RGB60": 17,
+      "RPSB60": 12
+     },
+     "distinct_gaps": {
+      "n": 64,
+      "size": {
+       "L": 46,
+       "M": 16,
+       "S": 2
+      },
+      "classes": {
+       "animal": 16,
+       "garbage can": 2,
+       "boat": 1,
+       "person": 21,
+       "car": 4,
+       "light": 14,
+       "sign": 2,
+       "bicycle": 2,
+       "uav": 1,
+       "seat": 1
+      },
+      "scenes": 43,
+      "max_scene": 16,
+      "folds": [
+       18,
+       10,
+       12,
+       15,
+       9
+      ]
+     },
+     "only_this": 23
+    }
+   },
+   "RF-native": {
+    "cap": {
+     "in": 3784,
+     "out": 3770
+    },
+    "0.9": {
+     "single_source_cover": 1050,
+     "raw_only_vs_REF": {
+      "n": 122,
+      "size": {
+       "L": 62,
+       "M": 54,
+       "S": 6
+      },
+      "classes": {
+       "person": 45,
+       "uav": 1,
+       "animal": 24,
+       "bicycle": 6,
+       "sign": 7,
+       "garbage can": 2,
+       "light": 19,
+       "car": 13,
+       "seat": 3,
+       "boat": 2
+      },
+      "scenes": 76,
+      "max_scene": 23,
+      "folds": [
+       36,
+       27,
+       16,
+       19,
+       24
+      ]
+     },
+     "after_match": 121,
+     "after_cap": {
+      "n": 105,
+      "size": {
+       "M": 43,
+       "S": 4,
+       "L": 58
+      },
+      "classes": {
+       "person": 33,
+       "uav": 1,
+       "animal": 24,
+       "bicycle": 6,
+       "sign": 6,
+       "light": 17,
+       "car": 12,
+       "seat": 3,
+       "garbage can": 1,
+       "boat": 2
+      },
+      "scenes": 67,
+      "max_scene": 22,
+      "folds": [
+       34,
+       18,
+       14,
+       16,
+       23
+      ]
+     },
+     "overlap": {
+      "HS": 11,
+      "ECDet": 28,
+      "C3": 26,
+      "C4": 21,
+      "R45Final": 26,
+      "R45Best": 19,
+      "RF-lowLR100": 46,
+      "RGB60": 23,
+      "RPSB60": 25
+     },
+     "distinct_gaps": {
+      "n": 71,
+      "size": {
+       "L": 36,
+       "S": 4,
+       "M": 31
+      },
+      "classes": {
+       "car": 9,
+       "boat": 2,
+       "person": 22,
+       "animal": 12,
+       "uav": 1,
+       "bicycle": 6,
+       "light": 11,
+       "sign": 5,
+       "seat": 2,
+       "garbage can": 1
+      },
+      "scenes": 50,
+      "max_scene": 15,
+      "folds": [
+       23,
+       15,
+       7,
+       15,
+       11
+      ]
+     },
+     "only_this": 22
+    },
+    "0.95": {
+     "single_source_cover": 382,
+     "raw_only_vs_REF": {
+      "n": 103,
+      "size": {
+       "L": 82,
+       "M": 20,
+       "S": 1
+      },
+      "classes": {
+       "animal": 15,
+       "person": 39,
+       "light": 22,
+       "seat": 13,
+       "car": 5,
+       "sign": 4,
+       "ball": 1,
+       "bicycle": 2,
+       "garbage can": 2
+      },
+      "scenes": 66,
+      "max_scene": 22,
+      "folds": [
+       30,
+       20,
+       16,
+       15,
+       22
+      ]
+     },
+     "after_match": 102,
+     "after_cap": {
+      "n": 96,
+      "size": {
+       "L": 78,
+       "M": 17,
+       "S": 1
+      },
+      "classes": {
+       "animal": 15,
+       "person": 35,
+       "light": 21,
+       "seat": 12,
+       "car": 5,
+       "ball": 1,
+       "sign": 3,
+       "bicycle": 2,
+       "garbage can": 2
+      },
+      "scenes": 62,
+      "max_scene": 22,
+      "folds": [
+       29,
+       17,
+       16,
+       13,
+       21
+      ]
+     },
+     "overlap": {
+      "HS": 15,
+      "ECDet": 33,
+      "C3": 26,
+      "C4": 26,
+      "R45Final": 17,
+      "R45Best": 13,
+      "RF-lowLR100": 41,
+      "RGB60": 24,
+      "RPSB60": 25
+     },
+     "distinct_gaps": {
+      "n": 54,
+      "size": {
+       "L": 39,
+       "M": 14,
+       "S": 1
+      },
+      "classes": {
+       "person": 18,
+       "animal": 9,
+       "light": 13,
+       "garbage can": 2,
+       "seat": 5,
+       "car": 2,
+       "sign": 3,
+       "ball": 1,
+       "bicycle": 1
+      },
+      "scenes": 40,
+      "max_scene": 14,
+      "folds": [
+       20,
+       10,
+       7,
+       7,
+       10
+      ]
+     },
+     "only_this": 20
+    }
+   },
+   "RF-lowLR100": {
+    "cap": {
+     "in": 3804,
+     "out": 3792
+    },
+    "0.9": {
+     "single_source_cover": 1058,
+     "raw_only_vs_REF": {
+      "n": 132,
+      "size": {
+       "M": 53,
+       "L": 73,
+       "S": 6
+      },
+      "classes": {
+       "sign": 6,
+       "person": 52,
+       "light": 16,
+       "uav": 2,
+       "animal": 27,
+       "bicycle": 6,
+       "seat": 4,
+       "car": 19
+      },
+      "scenes": 77,
+      "max_scene": 27,
+      "folds": [
+       41,
+       31,
+       16,
+       23,
+       21
+      ]
+     },
+     "after_match": 130,
+     "after_cap": {
+      "n": 116,
+      "size": {
+       "M": 44,
+       "L": 68,
+       "S": 4
+      },
+      "classes": {
+       "sign": 4,
+       "person": 42,
+       "light": 15,
+       "uav": 2,
+       "animal": 26,
+       "bicycle": 6,
+       "seat": 3,
+       "car": 18
+      },
+      "scenes": 69,
+      "max_scene": 26,
+      "folds": [
+       39,
+       24,
+       14,
+       20,
+       19
+      ]
+     },
+     "overlap": {
+      "HS": 20,
+      "ECDet": 38,
+      "C3": 27,
+      "C4": 28,
+      "R45Final": 21,
+      "R45Best": 23,
+      "RF-native": 46,
+      "RGB60": 31,
+      "RPSB60": 32
+     },
+     "distinct_gaps": {
+      "n": 63,
+      "size": {
+       "M": 28,
+       "S": 4,
+       "L": 31
+      },
+      "classes": {
+       "animal": 10,
+       "car": 11,
+       "sign": 3,
+       "person": 24,
+       "uav": 2,
+       "light": 7,
+       "bicycle": 4,
+       "seat": 2
+      },
+      "scenes": 43,
+      "max_scene": 15,
+      "folds": [
+       22,
+       17,
+       5,
+       13,
+       6
+      ]
+     },
+     "only_this": 21
+    },
+    "0.95": {
+     "single_source_cover": 375,
+     "raw_only_vs_REF": {
+      "n": 97,
+      "size": {
+       "L": 79,
+       "M": 17,
+       "S": 1
+      },
+      "classes": {
+       "animal": 19,
+       "seat": 7,
+       "person": 40,
+       "light": 11,
+       "tricycle": 1,
+       "car": 9,
+       "sign": 4,
+       "bicycle": 5,
+       "boat": 1
+      },
+      "scenes": 68,
+      "max_scene": 16,
+      "folds": [
+       25,
+       25,
+       17,
+       12,
+       18
+      ]
+     },
+     "after_match": 95,
+     "after_cap": {
+      "n": 92,
+      "size": {
+       "L": 74,
+       "M": 17,
+       "S": 1
+      },
+      "classes": {
+       "animal": 19,
+       "seat": 6,
+       "person": 38,
+       "light": 11,
+       "tricycle": 1,
+       "car": 9,
+       "bicycle": 5,
+       "sign": 2,
+       "boat": 1
+      },
+      "scenes": 64,
+      "max_scene": 16,
+      "folds": [
+       24,
+       24,
+       16,
+       12,
+       16
+      ]
+     },
+     "overlap": {
+      "HS": 19,
+      "ECDet": 36,
+      "C3": 21,
+      "C4": 27,
+      "R45Final": 18,
+      "R45Best": 16,
+      "RF-native": 41,
+      "RGB60": 23,
+      "RPSB60": 26
+     },
+     "distinct_gaps": {
+      "n": 44,
+      "size": {
+       "L": 31,
+       "S": 1,
+       "M": 12
+      },
+      "classes": {
+       "person": 17,
+       "animal": 11,
+       "car": 5,
+       "light": 6,
+       "bicycle": 3,
+       "boat": 1,
+       "seat": 1
+      },
+      "scenes": 33,
+      "max_scene": 10,
+      "folds": [
+       14,
+       9,
+       7,
+       6,
+       8
+      ]
+     },
+     "only_this": 10
+    }
+   },
+   "RGB60": {
+    "cap": {
+     "in": 3856,
+     "out": 3844
+    },
+    "0.9": {
+     "single_source_cover": 1142,
+     "raw_only_vs_REF": {
+      "n": 149,
+      "size": {
+       "L": 72,
+       "M": 70,
+       "S": 7
+      },
+      "classes": {
+       "person": 50,
+       "car": 23,
+       "light": 21,
+       "animal": 30,
+       "bicycle": 9,
+       "sign": 7,
+       "ball": 1,
+       "seat": 5,
+       "garbage can": 1,
+       "uav": 1,
+       "boat": 1
+      },
+      "scenes": 81,
+      "max_scene": 30,
+      "folds": [
+       41,
+       36,
+       23,
+       24,
+       25
+      ]
+     },
+     "after_match": 149,
+     "after_cap": {
+      "n": 123,
+      "size": {
+       "L": 66,
+       "M": 54,
+       "S": 3
+      },
+      "classes": {
+       "car": 23,
+       "light": 19,
+       "animal": 28,
+       "person": 31,
+       "bicycle": 9,
+       "sign": 5,
+       "ball": 1,
+       "seat": 5,
+       "garbage can": 1,
+       "uav": 1
+      },
+      "scenes": 68,
+      "max_scene": 30,
+      "folds": [
+       41,
+       29,
+       15,
+       19,
+       19
+      ]
+     },
+     "overlap": {
+      "HS": 11,
+      "ECDet": 35,
+      "C3": 62,
+      "C4": 28,
+      "R45Final": 15,
+      "R45Best": 15,
+      "RF-native": 23,
+      "RF-lowLR100": 31,
+      "RPSB60": 96
+     },
+     "distinct_gaps": {
+      "n": 79,
+      "size": {
+       "M": 42,
+       "L": 34,
+       "S": 3
+      },
+      "classes": {
+       "car": 14,
+       "animal": 20,
+       "person": 22,
+       "bicycle": 5,
+       "light": 7,
+       "sign": 4,
+       "ball": 1,
+       "seat": 4,
+       "garbage can": 1,
+       "uav": 1
+      },
+      "scenes": 50,
+      "max_scene": 17,
+      "folds": [
+       24,
+       23,
+       9,
+       11,
+       12
+      ]
+     },
+     "only_this": 10
+    },
+    "0.95": {
+     "single_source_cover": 428,
+     "raw_only_vs_REF": {
+      "n": 118,
+      "size": {
+       "M": 25,
+       "L": 92,
+       "S": 1
+      },
+      "classes": {
+       "sign": 7,
+       "animal": 23,
+       "person": 40,
+       "light": 21,
+       "seat": 12,
+       "car": 6,
+       "uav": 1,
+       "bicycle": 4,
+       "ball": 1,
+       "boat": 3
+      },
+      "scenes": 81,
+      "max_scene": 22,
+      "folds": [
+       31,
+       21,
+       18,
+       33,
+       15
+      ]
+     },
+     "after_match": 118,
+     "after_cap": {
+      "n": 112,
+      "size": {
+       "M": 22,
+       "L": 89,
+       "S": 1
+      },
+      "classes": {
+       "sign": 6,
+       "animal": 23,
+       "light": 21,
+       "seat": 12,
+       "person": 37,
+       "car": 6,
+       "uav": 1,
+       "bicycle": 4,
+       "ball": 1,
+       "boat": 1
+      },
+      "scenes": 78,
+      "max_scene": 22,
+      "folds": [
+       31,
+       20,
+       18,
+       28,
+       15
+      ]
+     },
+     "overlap": {
+      "HS": 11,
+      "ECDet": 39,
+      "C3": 54,
+      "C4": 29,
+      "R45Final": 21,
+      "R45Best": 17,
+      "RF-native": 24,
+      "RF-lowLR100": 23,
+      "RPSB60": 71
+     },
+     "distinct_gaps": {
+      "n": 66,
+      "size": {
+       "L": 51,
+       "M": 14,
+       "S": 1
+      },
+      "classes": {
+       "person": 20,
+       "light": 13,
+       "boat": 1,
+       "animal": 16,
+       "car": 4,
+       "seat": 6,
+       "sign": 3,
+       "uav": 1,
+       "bicycle": 1,
+       "ball": 1
+      },
+      "scenes": 46,
+      "max_scene": 14,
+      "folds": [
+       18,
+       10,
+       11,
+       17,
+       10
+      ]
+     },
+     "only_this": 9
+    }
+   },
+   "RPSB60": {
+    "cap": {
+     "in": 3859,
+     "out": 3848
+    },
+    "0.9": {
+     "single_source_cover": 1133,
+     "raw_only_vs_REF": {
+      "n": 146,
+      "size": {
+       "L": 75,
+       "M": 62,
+       "S": 9
+      },
+      "classes": {
+       "person": 46,
+       "car": 25,
+       "light": 20,
+       "bicycle": 9,
+       "animal": 27,
+       "uav": 3,
+       "sign": 5,
+       "ball": 2,
+       "seat": 5,
+       "garbage can": 2,
+       "boat": 2
+      },
+      "scenes": 80,
+      "max_scene": 34,
+      "folds": [
+       49,
+       37,
+       17,
+       20,
+       23
+      ]
+     },
+     "after_match": 146,
+     "after_cap": {
+      "n": 126,
+      "size": {
+       "L": 70,
+       "M": 51,
+       "S": 5
+      },
+      "classes": {
+       "car": 25,
+       "person": 32,
+       "light": 20,
+       "animal": 26,
+       "bicycle": 8,
+       "uav": 3,
+       "sign": 4,
+       "ball": 1,
+       "seat": 4,
+       "garbage can": 2,
+       "boat": 1
+      },
+      "scenes": 68,
+      "max_scene": 34,
+      "folds": [
+       48,
+       29,
+       13,
+       17,
+       19
+      ]
+     },
+     "overlap": {
+      "HS": 13,
+      "ECDet": 37,
+      "C3": 66,
+      "C4": 29,
+      "R45Final": 18,
+      "R45Best": 17,
+      "RF-native": 25,
+      "RF-lowLR100": 32,
+      "RGB60": 96
+     },
+     "distinct_gaps": {
+      "n": 78,
+      "size": {
+       "M": 38,
+       "L": 35,
+       "S": 5
+      },
+      "classes": {
+       "car": 14,
+       "person": 22,
+       "light": 9,
+       "bicycle": 4,
+       "uav": 3,
+       "animal": 17,
+       "sign": 3,
+       "ball": 1,
+       "seat": 2,
+       "garbage can": 2,
+       "boat": 1
+      },
+      "scenes": 47,
+      "max_scene": 18,
+      "folds": [
+       26,
+       22,
+       7,
+       12,
+       11
+      ]
+     },
+     "only_this": 9
+    },
+    "0.95": {
+     "single_source_cover": 419,
+     "raw_only_vs_REF": {
+      "n": 106,
+      "size": {
+       "M": 24,
+       "L": 81,
+       "S": 1
+      },
+      "classes": {
+       "sign": 6,
+       "animal": 24,
+       "bicycle": 6,
+       "light": 15,
+       "seat": 12,
+       "person": 32,
+       "car": 8,
+       "boat": 3
+      },
+      "scenes": 73,
+      "max_scene": 17,
+      "folds": [
+       25,
+       25,
+       18,
+       23,
+       15
+      ]
+     },
+     "after_match": 106,
+     "after_cap": {
+      "n": 102,
+      "size": {
+       "M": 22,
+       "L": 79,
+       "S": 1
+      },
+      "classes": {
+       "sign": 6,
+       "animal": 24,
+       "light": 15,
+       "seat": 12,
+       "car": 8,
+       "person": 30,
+       "bicycle": 5,
+       "boat": 2
+      },
+      "scenes": 71,
+      "max_scene": 17,
+      "folds": [
+       25,
+       23,
+       18,
+       21,
+       15
+      ]
+     },
+     "overlap": {
+      "HS": 11,
+      "ECDet": 29,
+      "C3": 44,
+      "C4": 29,
+      "R45Final": 18,
+      "R45Best": 12,
+      "RF-native": 25,
+      "RF-lowLR100": 26,
+      "RGB60": 71
+     },
+     "distinct_gaps": {
+      "n": 65,
+      "size": {
+       "L": 47,
+       "M": 17,
+       "S": 1
+      },
+      "classes": {
+       "person": 16,
+       "seat": 7,
+       "light": 10,
+       "car": 8,
+       "animal": 16,
+       "bicycle": 3,
+       "boat": 1,
+       "sign": 4
+      },
+      "scenes": 45,
+      "max_scene": 13,
+      "folds": [
+       19,
+       14,
+       11,
+       11,
+       10
+      ]
+     },
+     "only_this": 11
+    }
+   }
+  }
+ },
+ "selection": "maximize weaker pool post-cap count of (GT,t=.90/.95) beyond REF, HE and HS separately covered sets; require >=20 combined and >=3 folds in each pool, one detector. Counts are GT coverage not TP or AP.",
+ "distinct_counts": {
+  "C3": [
+   117,
+   117
+  ],
+  "C4": [
+   105,
+   101
+  ],
+  "R45Final": [
+   145,
+   133
+  ],
+  "R45Best": [
+   132,
+   117
+  ],
+  "RF-native": [
+   130,
+   125
+  ],
+  "RF-lowLR100": [
+   114,
+   107
+  ],
+  "RGB60": [
+   152,
+   145
+  ],
+  "RPSB60": [
+   145,
+   143
+  ]
+ },
+ "selected": "RGB60"
+}

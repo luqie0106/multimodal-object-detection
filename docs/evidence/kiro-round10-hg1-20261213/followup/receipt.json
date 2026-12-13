@@ -1,0 +1,53 @@
+{
+  "root_tx": "~/projects/mmd/runs/research/kiro-hg1-next-20261213a",
+  "input_scope": "local H600 caches only",
+  "cpu_threads": 1,
+  "memory_max_GiB": 6,
+  "swap_cgroup_max": 0,
+  "gpu": 0,
+  "nice": 19,
+  "ionice_class": 3,
+  "baseline": "509761fb45a960d0366d149575a30250ccd38f19",
+  "preflight": "Before work and during/end: available memory ~9–10 GiB, swap used ~975 MiB, CPU/memory PSI avg10=0 at checks. No detected pressure; not a controlled throughput comparison. No changes to KD.",
+  "attempt0": {
+    "stage": "scan",
+    "exit": 1,
+    "reason": "Initial guard expected empty CUDA_VISIBLE_DEVICES; existing CPU environment sets -1. Accepted both disabled sentinels before processing banks.",
+    "wall_s": 0.1,
+    "cpu_s": 0.1,
+    "rss_KiB": 41636
+  },
+  "steps": {
+    "scan": {
+      "wall_s": 39.98,
+      "cpu_s": 39.85,
+      "rss_KiB": 900456,
+      "exit": 0,
+      "swaps": 0
+    },
+    "audit": {
+      "wall_s": 69.75,
+      "cpu_s": 69.64,
+      "rss_KiB": 556776,
+      "exit": 0,
+      "swaps": 0
+    },
+    "response": {
+      "wall_s": 37.01,
+      "cpu_s": 36.74,
+      "rss_KiB": 214028,
+      "exit": 0,
+      "swaps": 0
+    }
+  },
+  "sha256": {
+    "audit.json": "e4465d746870bda9605540ea559c16bd307c2a38e3a18da3a9f9a3980f617486",
+    "audit.py": "13ad200a92d041aeba95a9cd9ecd4f74db9aaf613b56ad1b5cb2a3d052c5b641",
+    "response.json": "f718295f2730d554f7998d0ef0ff6fd45e7a1e0ffe54d5622777df3e93ef178f",
+    "response.py": "7a3eeff9dbe810e2ce57589877e2a94a733c0632272f784e1b225a58ffb6af1e",
+    "run.sh": "b4185261fda608a4e64dc738ae8479fa6ea9c09a3b0de5baa435b4afadb64c1f",
+    "scan.json": "0443eca10c78cc052304ca7e69e06368588908e8cff892c2a228af92a2159fd6",
+    "scan.py": "590bba54e1d0714d40836fa4c767dbca90384f79109c39b8c4c5b88d66551053",
+    "shared.py": "3947f2ead09c35f164902f310336df769cb3003409c95a2f619c479880b46a76"
+  }
+}
