@@ -34,4 +34,4 @@
 
 ## 复算与成本
 
-天选仓库根目录，沿用 runs/research/kiro-sam-n 下 src-n2/n2-env.sh、src-n1/env.sh，依次 source 后设 PYTHONPATH="$SAMG1:$PWD"。以 nice -n 19 ionice -c 3 "$CPU_PY" -B 脚本名 新输出.json 执行。geometry_c.py 复用 n2-subviews 原评分和聚合缓存，统一评分新规则、逐图追踪并比对三档 AP；two_scenes.py 仅复核上述两场景。两次外部墙钟 22.87 + 0.91 秒，峰值 RSS 426,368 KiB，单线程，退出均为 0，GPU 0，未修改原资产。原始逐框缓存不入库。
+天选仓库根目录，沿用 runs/research/kiro-sam-n 下 src-n2/n2-env.sh、src-n1/env.sh，依次 source 后设 PYTHONPATH="$SAMG1:$PWD"。以 nice -n 19 ionice -c 3 "$CPU_PY" -B 脚本名 新输出.json 执行。入口归档于天选 `runs/research/kiro-sam-n/next-stage-20261213/`。geometry_c.py 复用 n2-subviews 原评分和聚合缓存，统一评分新规则、逐图追踪并比对三档 AP；two_scenes.py 仅复核上述两场景。两次外部墙钟 22.87 + 0.91 秒，峰值 RSS 426,368 KiB，单线程，退出均为 0，GPU 0，未修改原资产。原始逐框缓存不入库。
