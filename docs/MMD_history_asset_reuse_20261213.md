@@ -19,3 +19,5 @@
 CPU 代理 7.46 秒、生产 3.99 秒、峰值约 164 MiB，退出 0，GPU 或新模型前向均为零。对原版的 1,000 份 TXT 先全部精确重放；新包逐图保留全部 99,978 个框的类别和坐标，99,963 个置信度有变化，15 空掩码原分。已同步 Mac `~/Documents/mmd/runs/production/historical-sam-consistency-20261213/delivery/P13-swap3-SAM33-Agree20/results.zip`。ZIP SHA-256 `d05dc4d4adef491d44f687dcb5e2a7b679e654a889246cefd35f0779a6c20f62`，Mac SHA/CRC 通过。未代提交，线上结果待回执。
 
 [冻结配方](evidence/history-reuse-20261213/sam-agree-frozen.json) · [代理对照](evidence/history-reuse-20261213/sam-agree-proxy.json) · [执行回执](evidence/history-reuse-20261213/sam-agree-produce.json) · [实现 e96f05a](https://github.com/luqie0106/multimodal-object-detection/tree/e96f05a97d589950ec25da3c7148e3c9d9dc6e1f/research/sam_consistency_20261213)。
+
+**线上更新（北京时间 13:41）：61.2%。** 用户报告唯一已交付的 Agree20 包提交成功，较未经本次调分的 SAM33 61.0% 增加 0.2 pp。保留 Agree20 为当前榜单最佳，SAM33/SAM50 与原 60.6% 均保留回退。不把这次线上结果归纳为 SAM 一致度在未见数据上有稳定增益，不继续扫这一规则的系数。[线上回执](evidence/history-reuse-20261213/sam-agree-online.json)。
