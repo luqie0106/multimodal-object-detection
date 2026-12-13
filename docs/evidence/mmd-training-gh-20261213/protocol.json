@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-13",
+  "scope": "H/depth: Train1400 only, existing P1 corrected 1.0x RGB + IR ROI, object versus matched background. No model inference, Test1000, H600, new feature extraction from encoders or sweeps.",
+  "cache": "runs/research/align_next_p1_corrected_20261209",
+  "source_plan_sha256": "8fbac5c75d662c69bbab4e2a407660a37a2eca0f4b451c14e5bc3a63f1583ac7",
+  "manifest_sha256": "3bc3eef9fa97447c8bfc33d259c60545ec39816b987c2d0aa00812525af2c2a0",
+  "readout": "As P1 corrected ir_probe_corrected.py:46-106. Fixed original 5 scene folds. Use all rows. StandardScaler fit only on training fold, L2 balanced binary logit, alpha=1e-4, C=1/(Ntrain*alpha), L-BFGS tol1e-6 max_iter2000, max objective gradient 2e-5. A/B/C each 800 columns (384+384+16+16).",
+  "depth": "Use paired native 16-bit PNG; 8-bit/JPEG or no valid cells abstain (keep ROI, zero unsupported depth values; original mask fixed). Map P1 1.0x xyxy_probe from 1024 to original image, assign pixel centers to half-open 4x4 cells, validity proxy raw>0. Per-cell validity = valid fraction. Content = mean log(raw) over valid cell pixels minus median log(raw) across valid ROI pixels; empty cells zero.",
+  "A": "RGB+IR plus 16 original validity fractions and 16 zero columns",
+  "B": "A with 16 real content columns replacing zeros",
+  "C": "A with the B values permuted over valid cells only within each ROI, numpy default_rng(20261213+sample_id); no reordering of validity mask, ROI or fold.",
+  "primary": "All 18030 OOF object/background ROI. No filtering. B-A and B-C both >=0.005 ROC AUC (units 0-1) and each >0 on >=4/5 folds. Secondary cannot rescue a failed primary.",
+  "secondary": "Same OOF fits; sqrt ROI area in original pixels >=96 and central 60% rectangle valid fraction >=0.5. Descriptive only.",
+  "stop": "Fail gate: close this probe. Pass: request decision, no automatic GPU. Fixed job cutoff 2026-12-13T21:08:00+08:00 within 40 minutes of starting asset checks. Single numerical thread, low priority, <=4 GiB."
+}
