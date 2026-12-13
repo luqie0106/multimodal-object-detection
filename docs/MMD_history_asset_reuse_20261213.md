@@ -1,0 +1,21 @@
+# 历史资产再利用：有界生产验证（2026-12-13）
+
+基于 `origin/main@e7ac7a4`。参照为 P13-swap3 原包（榜分 60.6%，ZIP SHA 前缀 `dad0e85d`）；SAM33/SAM50 两份 61.0% 的包留存，**不是下面无 SAM 模型追加的直接对照**。本轮判断的是已存在资产的比赛使用价值，不改写任何历史科研裁决，不用 Train2000 重叠的 H600 作为独立验证，不使用测试标签或新训练。
+
+## A / B：同位置、同权重分开验证
+
+只在同一个 P13-swap3 母池尾部单独追加一个 WBF 权重 2 的新流，未同时追加其他实验臂；母池总权重从 46.5 到 48.5，原生补框分母同步。原 RF Full、C4 Full（WBF 和原生流）、ECDet Full、R45 的两条流不替换；其余沿用冻结生产链（成员 NMS .70、WBF .75、TransferExpanded、质量 NMS .90、Top100）。
+
+历史训练及评分回执的有效对照为：DEIMv2-X RGB-only Final60 原学生 H600 55.972146%，同起点普通续训三轮 55.735172%，异构 KD 三轮 55.664821%。天选真实训练文件 `paired-3ep-ca0979d-20261210a/ordinary/final-ema.pth` 和 `paired-score-recovery-ca0979d-20261210d/kd/final-ema.pth` 分别为 `878977a8…`、`357cea8f…`；两臂各 2,100 次更新，最终配对恢复退出 0，并非 native admission 权重。普通续训与 KD 的同槽差用于区分续训共有变化和蒸馏臂差异；与原学生的差用于识别“做了续训”本身是否值得。即便上线相对排序有变化，也不是可泛化的蒸馏训练结论。
+
+另保留 **一份**缓存直用的 RPSB RGB+IR Final60 同槽对照。在旧 `V38-dual44` 上，追加权重 2 的 H600 mAP/AP75/AP95 分别 +0.0745/+0.5096/+0.0453 pp，AP90 −0.1598 pp，效果弱且不一致；这一历史池并非现用三 Full + ECDet Full 的池。走真实 learned gate，门很弱，不能把差异直接归因于 IR。原学生和 RPSB 均复用各自已存在、同身份的 Test1000 候选。
+
+## C：SAM33 几何不动，单次置信度保守校正
+
+不重开原 SAM 强度扫描，不用 SAM 自评分。复用原始检测框作为相同 prompt，由已有缓存取同一个 SAM bbox：设两框 IoU 为 q，将原置信度 s 改为 `s − 0.20 × max(s − 0.001, 0) × (1 − q)`；空掩码原分，按新分稳定排序，不重做 NMS 或 Top100。新输出逐图保留已上线 SAM33 的类别、坐标及成员，变化仅来自置信度及其排序。
+
+预先冻结规则后，在两套旧无 Full H600 代理各只验证一次：P13 总 mAP −0.00120 pp，AP50/75/90/95 分别 +0.04056/+0.03654/+0.01857/+0.06084 pp；P2 总 mAP −0.0703 pp，两个代理中的 light 都约 −0.6 pp。P13 方向有弱信号，但折内 AP 与汇总 AP 不等价，不称为稳定涨分。低成本仅生成一份比赛候选，不再调度扫描。
+
+CPU 代理 7.46 秒、生产 3.99 秒、峰值约 164 MiB，退出 0，GPU 或新模型前向均为零。对原版的 1,000 份 TXT 先全部精确重放；新包逐图保留全部 99,978 个框的类别和坐标，99,963 个置信度有变化，15 空掩码原分。已同步 Mac `~/Documents/mmd/runs/production/historical-sam-consistency-20261213/delivery/P13-swap3-SAM33-Agree20/results.zip`。ZIP SHA-256 `d05dc4d4adef491d44f687dcb5e2a7b679e654a889246cefd35f0779a6c20f62`，Mac SHA/CRC 通过。未代提交，线上结果待回执。
+
+[冻结配方](evidence/history-reuse-20261213/sam-agree-frozen.json) · [代理对照](evidence/history-reuse-20261213/sam-agree-proxy.json) · [执行回执](evidence/history-reuse-20261213/sam-agree-produce.json) · [实现 e96f05a](https://github.com/luqie0106/multimodal-object-detection/tree/e96f05a97d589950ec25da3c7148e3c9d9dc6e1f/research/sam_consistency_20261213)。

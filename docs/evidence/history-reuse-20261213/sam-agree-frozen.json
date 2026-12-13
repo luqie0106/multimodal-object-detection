@@ -1,0 +1,15 @@
+{
+  "id":"P13-swap3-SAM33-Agree20",
+  "purpose":"Single competition pilot. Keep all previously selected SAM33 geometry and labels (class predictions); downrank only. No score searches, NMS, extra prompts or fitting.",
+  "rule":"q=IoU(original prompt, corresponding SAM mask bounding box), q=1 if no mask. s'=s-0.20*max(s-0.001,0)*(1-q); stable sort descending. Only 20% of the above-cutoff score mass is exposed. No candidate additions or removals.",
+  "baseline_zip":"runs/production/sam-p13-swap3-33-20261213/delivery/results.zip",
+  "baseline_sha256":"e7d702a7adbf738f1720ebb0cbaacfe0491c9ca1d97e3ddeaec7d56870bd6833",
+  "prompt_bank":"runs/production/full-fusion-20261213a/delivery/P13-swap3/fused_predictions.json.gz",
+  "prompt_sha256":"1536903f2f77b5f666da2b650ec664fae8b478cb54f1d6d46b89966b355417c7",
+  "geometry":"runs/production/sam-dose-20261213/geometry-cache",
+  "geometry_digest":"a8bff43f6238316b02ca1a2ee10d154f5b46fc944830f81cdd9648dd76498682",
+  "g1_common_sha256":"b65c6510ae35315ce19969192eae726d3e08637d1984242c16ea4cb2faf5abec",
+  "h600_prior":"runs/research/sam-strength-20261213-01/results/summary.json",
+  "h600_control_sha256":{"P2E2":"4c10b8ab47b0ba2121dc93d0d1ac156e919848fc86df19a1a94bc67bc651dcf8","P13E2":"ae8782b384597e932650b9f3368a64b5fc67a8c9ffbcf24e76cd56105c0754ce"},
+  "scope":"Read-only candidate and geometry caches. No-Full H600 sanity comparison to each own prior SAM33. Stop if no discernible benefit or material harm. No automatic submission; if no online improvement beyond 61.0%, stop. Research closures unchanged."
+}
