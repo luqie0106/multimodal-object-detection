@@ -51,3 +51,21 @@
 文件在 Mac 的 `~/Documents/mmd/runs/production/full-fusion-20261213a/delivery/<方案>/results.zip`，完整 SHA 与输入身份见[冻结配方](evidence/full-production-20261213/fusion-frozen-plan.json)、[P13-add3](evidence/full-production-20261213/fusion-P13-add3.json)、[P2-add3](evidence/full-production-20261213/fusion-P2-add3.json)、[P13-swap3](evidence/full-production-20261213/fusion-P13-swap3.json)和[独立线上回执](evidence/full-production-20261213/fusion-online-scores.json)。冻结 manifest 中的 `submitted=false` 表示生成时未提交，不回写历史。研究实现保持在独立分支。60.5% 是比赛生产结果，不能单独归因于任一亲本，也不构成泛化证据。
 
 用户更新：P2-add3 与 P13-swap3 线上并列 **60.6%**，刷新旧最佳 0.1 pp。P13-add3 仍为 60.5%。P2-add3 和 P13-swap3 的基底与干预方式不同，不能据并列结果断言追加或替换整体更优，更不据此归因到单个亲本。
+
+## ECDet BN S0：停止在基准一致性门
+
+SAM 释放 GPU 后，S0 74 图探针通过（9.81 秒、峰值 reserved 902 MiB）。随后 600 图原生 eval-b2 得 **56.826412%**，比历史同权重 b1 的 **56.651796%** 高 **0.174616 pp**，超出预登记 ±0.10 pp。按原门退出 1，未跑 BN 干预臂。差异主要落在只有 10 个 GT 的 tricycle AP95（单格对整体变化贡献 +0.189081 pp），这不是 BN 改善证据；缺本次逐框候选，不能认定是哪些框跨阈值。未改门、未重跑、不据此启动 S1/Projector。[实跑与停止回执](evidence/full-production-20261213/bn-s0-stop.json)
+
+## SAM G1：几何信号成立，现有精修未兑现
+
+57 图探针通过；全量复用这 57 图，只新增 543 图，累计 123,514 个去重提示。全量 GPU 服务 361.75 秒，峰值 allocated/reserved 2.41/3.65 GiB，退出 0。P2 固定代理的 IoU≥.90 整框 Oracle 覆盖增量扣除置换对照仍为 **+2.582 pp**（场景配对 95% CI [+1.283,+3.856]），边移动方向正确率相对置换 **+3.054 pp**。这些量表明存在实例级定位信息，不是可部署的 AP 增益。
+
+全量 C/D 使用原冻结 S0/S1/S2 和门槛，仅用缓存。首次执行因单模历史同分跨图排序不同未精确复现 S0；保留失败记录，修复后按历史固定单模导出图序评分并按同一 stem 重排 bootstrap 列，P2/P13 不变。三套 S0 各 120 个类×阈值指标逐项精确复现，未放宽验收或科研门。
+
+| 全量 H600 固定无 Full 代理 | S0 mAP | S1 mAP 变化 | S2 mAP 变化 |
+| --- | ---: | ---: | ---: |
+| ECDet | 56.6518% | −10.3692 pp | −0.3126 pp |
+| P2+ECDet2 | 60.3621% | −12.5822 pp | −1.0040 pp |
+| P13+ECDet2 | 60.3602% | −12.5088 pp | −0.9893 pp |
+
+双池 S2 五折全负，mAP 差值置信区间不跨零。AP95 小幅点估计上升但区间跨零，AP75 与 AP90 下跌，不能只挑 AP95 放行。按原协议 **close**，不做 SAM 赛用推理、不扫 0/33/66/100 档、不追加 Depth；缓存与回放能力保留。见[完整紧凑回执](evidence/full-production-20261213/sam-g1-result.json)。

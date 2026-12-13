@@ -1,0 +1,25 @@
+{
+  "inputs": [
+    "runs/research/ecdet_x_migration_20261209/formal-final-20261209a/final_export/final_ema_h600_score.json",
+    "runs/research/ecdet_bn_s0_20261213/full-01/s0.json"
+  ],
+  "b1_score_sha256": "0482ef37dfbc22261c0addf9cb0daa41a33562006eb2850b0be2079e245cf9c9",
+  "b1_nms_sha256_from_receipt": "fd60a16a259f719c91013a49b116eff1ce892f63eb3c2ee09a20e18ecd49e215",
+  "b1_id_sorted_order": true,
+  "tricycle_gt": 10,
+  "tricycle_images": 7,
+  "b1_tricycle_top10_scores_unique": true,
+  "b1_tricycle_best_same_class_iou_by_rank": {
+    "1": 0.9481360116838357,
+    "3": 0.9488517612420659
+  },
+  "tricycle_ap95_b1_eval2": [
+    0.3094059405940594,
+    0.5363036303630363
+  ],
+  "macro_delta_pp": 0.17461567912111509,
+  "tricycle_ap95_macro_contribution_pp": 0.18908140814081406,
+  "other119_contribution_pp": -0.014465729019698975,
+  "eval2_candidates_saved": false,
+  "causality": "Not identifiable from the available receipts. No BN intervention reached."
+}

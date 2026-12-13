@@ -1,0 +1,68 @@
+{
+  "research_code": "11d25a44f2e170b62fceab2e45efcad60aa99cfb",
+  "upstream": "d8752b75c9beaecfcdd0e5cd207bae3b6946ae23",
+  "config_sha256": "463f51b9594cc0219f8716073aa8e43952607d4ef0b70699556942928fd779f0",
+  "checkpoint_sha256": "3359122db844dfe45df396a72304b51831f56e6c7722b888bd6e5a176f0ece4b",
+  "torch": "2.7.1+cu128",
+  "torchvision": "0.22.1+cu128",
+  "epoch": 50,
+  "ema_updates": 35000,
+  "train": 1400,
+  "val": 600,
+  "overlap": 0,
+  "bn_count": 76,
+  "strict_load": true,
+  "historical_b1_ap": 0.5665179608184597,
+  "source_sha256": {
+    "11d25a4/s0.py": "3bd6c4a0bbe6551362fa99db3f5b92a8426bb66073b47a8846455bb786bc6ad0",
+    "11d25a4/test_s0.py": "4adbdf0713c708356c6d3af205ae09eee77d8e23ac0f33cc6a3c44997a98578a",
+    "launch.sh": "160043e12bf0f2e0002b24d55451d4fc19b4a9f4f5144231732c3a8dc81cab7d"
+  },
+  "cpu_real_batches": [
+    "val",
+    "clean",
+    "mosaic",
+    "ordinary"
+  ],
+  "cpu_forward": false,
+  "cpu_rss_kib": 1073784,
+  "seed": 20261212,
+  "probe": {
+    "seconds": 9.807283262955025,
+    "peak_mib": 600.056640625,
+    "reserved_mib": 902.0,
+    "probe_images": 74,
+    "projected_forward_s": 230.76363446925825,
+    "exit": 0,
+    "receipt_sha256": "345998b8a16fecd8bbfe353d0cea0b72b0ac341080044a9d32fc95a6cdaddad2",
+    "elapsed_budget_s": 120
+  },
+  "full": {
+    "seconds": 38.07864793401677,
+    "peak_mib": 600.01904296875,
+    "reserved_mib": 806.0,
+    "exit": 1,
+    "receipt_sha256": "93c53f438592f6a8200a4080b2c11e82503adf442d28eeb92bc1163d3b824aea",
+    "complete": false,
+    "stop": "absolute eval2-b1 baseline gap exceeds 0.10 pp; no intervention arms run",
+    "elapsed_budget_s": 900,
+    "stderr_sha256": "92ce028975058d11df06b97cf6a051be18fab402444f1778ff22ab5f58d7dc54"
+  },
+  "scores": {
+    "eval2": {
+      "mAP50-95": 0.5682641176096709,
+      "AP50": 0.8267086415041778,
+      "AP75": 0.5917639076421054,
+      "AP90": 0.2643843494632249,
+      "AP95": 0.12683451448098787
+    }
+  },
+  "eval2_minus_b1_pp": 0.17461567912111509,
+  "statistics_columns": [
+    "rms_batch_mean",
+    "sd_log_batch_std",
+    "mean_shift",
+    "log_std_shift"
+  ],
+  "median_of_layer_medians": {}
+}
