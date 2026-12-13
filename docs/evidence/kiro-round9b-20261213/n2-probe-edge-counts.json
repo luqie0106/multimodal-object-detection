@@ -1,0 +1,230 @@
+{
+ "v1_vs_v2_summary": {
+  "rows": 12000,
+  "valid_both": 11997,
+  "valid_edges": 47988,
+  "validity_mismatch": 0,
+  "edge_diff_gt_0px": 126,
+  "edge_diff_gt_1px": 51,
+  "edge_diff_gt_5px": 16,
+  "edge_diff_gt_20px": 7,
+  "edge_diff_gt_100px": 2,
+  "gross_edges": 5,
+  "changed_rows": 72,
+  "changed_images": 22
+ },
+ "decode_batch_pairs": {
+  "(32, 32)": {
+   "valid_rows": 11024
+  },
+  "(15, 32)": {
+   "valid_rows": 75
+  },
+  "(10, 32)": {
+   "valid_rows": 61
+  },
+  "(22, 32)": {
+   "valid_rows": 66,
+   "changed_rows": 8
+  },
+  "(16, 32)": {
+   "valid_rows": 48
+  },
+  "(21, 32)": {
+   "valid_rows": 63,
+   "changed_rows": 1
+  },
+  "(4, 32)": {
+   "valid_rows": 12,
+   "changed_rows": 3
+  },
+  "(20, 32)": {
+   "valid_rows": 20,
+   "changed_rows": 3
+  },
+  "(24, 32)": {
+   "valid_rows": 61,
+   "changed_rows": 12
+  },
+  "(9, 32)": {
+   "valid_rows": 9
+  },
+  "(7, 32)": {
+   "valid_rows": 7,
+   "changed_rows": 2
+  },
+  "(26, 32)": {
+   "valid_rows": 78,
+   "changed_rows": 9
+  },
+  "(29, 32)": {
+   "valid_rows": 29,
+   "changed_rows": 10
+  },
+  "(3, 32)": {
+   "valid_rows": 9
+  },
+  "(28, 32)": {
+   "valid_rows": 84,
+   "changed_rows": 8
+  },
+  "(14, 32)": {
+   "valid_rows": 14
+  },
+  "(12, 32)": {
+   "valid_rows": 24
+  },
+  "(13, 32)": {
+   "valid_rows": 78
+  },
+  "(18, 32)": {
+   "valid_rows": 36,
+   "changed_rows": 8
+  },
+  "(31, 32)": {
+   "valid_rows": 115
+  },
+  "(2, 32)": {
+   "valid_rows": 2,
+   "changed_rows": 1
+  },
+  "(1, 32)": {
+   "valid_rows": 1
+  },
+  "(30, 32)": {
+   "valid_rows": 30
+  },
+  "(8, 32)": {
+   "valid_rows": 8
+  },
+  "(23, 32)": {
+   "valid_rows": 23,
+   "changed_rows": 3
+  },
+  "(19, 32)": {
+   "valid_rows": 20,
+   "changed_rows": 4
+  }
+ },
+ "vs_full_orig": {
+  "full|orig": {
+   "valid_edges": 47988,
+   "gross_edges": 0
+  },
+  "full|exp": {
+   "valid_edges": 47988,
+   "gross_edges": 316
+  },
+  "full|shr": {
+   "valid_edges": 47984,
+   "gross_edges": 381
+  },
+  "flip|orig": {
+   "valid_edges": 47988,
+   "gross_edges": 362
+  },
+  "flip|exp": {
+   "valid_edges": 47988,
+   "gross_edges": 462
+  },
+  "flip|shr": {
+   "valid_edges": 47988,
+   "gross_edges": 511
+  },
+  "tile|orig": {
+   "valid_edges": 47596,
+   "gross_edges": 415
+  },
+  "tile|exp": {
+   "valid_edges": 47584,
+   "gross_edges": 428
+  },
+  "tile|shr": {
+   "valid_edges": 47596,
+   "gross_edges": 501
+  },
+  "tile_flip|orig": {
+   "valid_edges": 47596,
+   "gross_edges": 397
+  },
+  "tile_flip|exp": {
+   "valid_edges": 47600,
+   "gross_edges": 419
+  },
+  "tile_flip|shr": {
+   "valid_edges": 47600,
+   "gross_edges": 561
+  }
+ },
+ "largest_changes": [
+  {
+   "stem": "003124",
+   "src": "P13E2",
+   "row": 69,
+   "v1_chunk_n": 26,
+   "v2_chunk_n": 32,
+   "max_px": 625.0,
+   "axis": 0,
+   "v1": {
+    "area": 4283.0,
+    "ncomp": 13.0,
+    "iou_pred": 0.388671875,
+    "stability": 0.8391788005828857,
+    "largest": 0.9160839319229126
+   },
+   "v2": {
+    "area": 8149.0,
+    "ncomp": 32.0,
+    "iou_pred": 0.0025482177734375,
+    "stability": 0.6161730289459229,
+    "largest": 0.7065868377685547
+   }
+  },
+  {
+   "stem": "002202",
+   "src": "P13E2",
+   "row": 84,
+   "v1_chunk_n": 19,
+   "v2_chunk_n": 32,
+   "max_px": 74.0,
+   "axis": 3,
+   "v1": {
+    "area": 2744.0,
+    "ncomp": 6.0,
+    "iou_pred": 0.78515625,
+    "stability": 0.8851788640022278,
+    "largest": 0.8659793734550476
+   },
+   "v2": {
+    "area": 1788.0,
+    "ncomp": 2.0,
+    "iou_pred": 0.6171875,
+    "stability": 0.7315041422843933,
+    "largest": 0.8793103694915771
+   }
+  },
+  {
+   "stem": "000016_016_suppl_00000324",
+   "src": "P13E2",
+   "row": 94,
+   "v1_chunk_n": 26,
+   "v2_chunk_n": 32,
+   "max_px": 72.0,
+   "axis": 2,
+   "v1": {
+    "area": 18842.0,
+    "ncomp": 6.0,
+    "iou_pred": 0.89453125,
+    "stability": 0.7945765852928162,
+    "largest": 0.5600676536560059
+   },
+   "v2": {
+    "area": 15886.0,
+    "ncomp": 5.0,
+    "iou_pred": 0.87890625,
+    "stability": 0.8076407313346863,
+    "largest": 0.61208575963974
+   }
+  }
+ ]
+}

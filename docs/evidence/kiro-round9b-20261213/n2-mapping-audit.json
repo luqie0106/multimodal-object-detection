@@ -1,0 +1,80 @@
+{
+ "draw": {
+  "original": 57,
+  "extra_360p": [
+   "00000257",
+   "00000435",
+   "00000147"
+  ],
+  "seed": 20261212,
+  "rule": "G1 plus remaining low-resolution images in manifest order sampled without replacement by restarted numpy.default_rng(seed)",
+  "distinct_scenes": 57,
+  "imgs": 60
+ },
+ "shape": {
+  "640x360": 12,
+  "1920x1080": 48
+ },
+ "prompt_max_error_px": {
+  "full": 0.0,
+  "flip": 1.1368683772161603e-13,
+  "tile": 0.0,
+  "tile_flip": 5.684341886080802e-14
+ },
+ "est_outside_view": {
+  "full": 0,
+  "flip": 0,
+  "tile": 0,
+  "tile_flip": 0
+ },
+ "wrong_status": {
+  "full": 0,
+  "flip": 0,
+  "tile": 0,
+  "tile_flip": 0
+ },
+ "n_prompt_rows": 12000,
+ "estimates": 144000,
+ "wall_per_image_s": 4.676643633483521,
+ "pinned_need_s": 7713.750751365791,
+ "budget_s": 7200,
+ "projected_remaining_h600_s": 2525.3875620811014,
+ "projected_h600_reuse_probe_s": 2805.9861800901126,
+ "identity": {
+  "extract_v2_sha256": "cdc2404c68e004f04109172c09702ec140ab4b96b1e9c090ba33aad8d38757c3",
+  "samg1_extract_sha256": "26860ae5b72bf708525943adab491e44784944cf82c6b2ec5f5c1566099aeb20",
+  "samg1_common_sha256": "b65c6510ae35315ce19969192eae726d3e08637d1984242c16ea4cb2faf5abec",
+  "checkpoint_sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+  "sam2_commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+  "config": "configs/sam2.1/sam2.1_hiera_l.yaml",
+  "precision": "bfloat16-autocast",
+  "labels": [
+   "full|orig",
+   "full|exp",
+   "full|shr",
+   "flip|orig",
+   "flip|exp",
+   "flip|shr",
+   "tile|orig",
+   "tile|exp",
+   "tile|shr",
+   "tile_flip|orig",
+   "tile_flip|exp",
+   "tile_flip|shr"
+  ],
+  "jitter": 0.05,
+  "tile_rule": [
+   1.2,
+   16.0,
+   0.1,
+   1.0
+  ],
+  "sources": {
+   "P2E2": "bad2f3f74ac570b9d6f6c877d829e68394c411389bfee2fd4b675db6db89e52a",
+   "P13E2": "fc88e8a49c6ce3b41ea725a8a453f8d423f84f816babfd763a6b53c12d7986b1"
+  }
+ },
+ "gpu_lock_held": true,
+ "exact_mapping_ok": true,
+ "pinned_admission": false
+}
