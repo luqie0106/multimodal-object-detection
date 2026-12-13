@@ -1,0 +1,50 @@
+{
+ "arm": "SW1",
+ "images": 1000,
+ "counts": {
+  "primaries": 99978,
+  "rescored": 99978,
+  "hedges_built": 0,
+  "hedges_in_top100": 0,
+  "primaries_displaced": 0
+ },
+ "archive_boxes": 99978,
+ "results_zip_sha256": "efef4c0d0bba2bfff13c6c15a002e1982ca0ffbc5fda1e13ccf1c95be239647c",
+ "inputs_sha256": {
+  "s0": "1536903f2f77b5f666da2b650ec664fae8b478cb54f1d6d46b89966b355417c7",
+  "package": "d05dc4d4adef491d44f687dcb5e2a7b679e654a889246cefd35f0779a6c20f62",
+  "head": "4667d4ae9570efde682b71692b676d345de740b9d33f12390ac5d6ee3acfddbb"
+ },
+ "evidence": "runs/production/sam-dose-20261213/geometry-cache",
+ "source_name": "base",
+ "head_pool": "P13E2",
+ "head_rows": 59968,
+ "identity": {
+  "protocol_sha256": "4060436d8f442881f480102df4b80c17548f147346092aa8e145c3207471f6b0",
+  "witness_sha256": "1356882bbd55308034e86c879e4280f2333005651c9ecfd73e00380307dea671",
+  "hedge_sha256": "775c64197222b8f89f104a9245fe2b113b8b663e0d0bf2498b8839ae927ee6b1"
+ },
+ "labels_read": false,
+ "exit_code": 0,
+ "qa": {
+  "images": 1000,
+  "boxes": 99978,
+  "classes_allowed": 12,
+  "max_boxes_contract": 100,
+  "txt_sha256": "e9b8529c94524aa09c37256126e0e48055aa9fb89c2d98ed25b8aa236006cb85"
+ },
+ "original_HS_sha256": "ddd8b273b3ff76f8f998a9e189de15573fba55bca66bb7937d7aa146cda0dcda",
+ "cache_digest": "a8bff43f6238316b02ca1a2ee10d154f5b46fc944830f81cdd9648dd76498682",
+ "stable_top100": true,
+ "retained_primary_rows": 99978,
+ "primary_row_check": "same class/coordinate TXT multiset as REF",
+ "images_with_hedges": 0,
+ "max_rows": 100,
+ "cpu_s": 7.315241261,
+ "wall_s": 7.316450544050895,
+ "process_peak_RSS_KiB": 301496,
+ "sklearn": "1.7.2",
+ "gpu": 0,
+ "submitted": false,
+ "online_score_at_creation": null
+}
