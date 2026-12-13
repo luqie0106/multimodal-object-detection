@@ -30,7 +30,7 @@ def _sha256(path: Path) -> str:
 
 def run_export(module, postprocessor, val_loader, ann_path: Path, out_dir: Path, *, torch,
                repo_root: Path, expected_images: int = 600, max_images: int | None = None,
-               label: str = "final_ema_h600") -> dict[str, Any]:
+               label: str = "final_ema_h600", ir_mode: str = "real") -> dict[str, Any]:
     sys.path.insert(0, str(repo_root))
     import e05_competition_eval as Eval
 
@@ -39,12 +39,16 @@ def run_export(module, postprocessor, val_loader, ann_path: Path, out_dir: Path,
     if max_images is None and len(images) != expected_images:
         raise ValueError(f"annotation has {len(images)} images, expected {expected_images}")
     truth, raw_rows, seen = {}, {}, {}
+    from irx_data import ir_stem, IMAGENET_MEAN, IMAGENET_STD
+    if ir_mode not in ("real", "zero", "shuffle") or val_loader.persistent_workers:
+        raise ValueError("unexpected H600 view or a stale-worker permutation risk")
+    val_loader.dataset.permute_ir = ir_mode == "shuffle"
     module.eval()
     started = time.perf_counter()
     with torch.inference_mode():
         for samples, targets in val_loader:
-            if tuple(samples.shape[:2]) != (1, 3):
-                raise ValueError(f"expected one RGB image per batch, got {tuple(samples.shape)}")
+            if tuple(samples.shape[:2]) != (1, 6):
+                raise ValueError(f"expected one RGB+IR image per batch, got {tuple(samples.shape)}")
             image_id = int(targets[0]["image_id"].item())
             image = images.get(image_id)
             if image is None or image_id in seen:
@@ -53,6 +57,8 @@ def run_export(module, postprocessor, val_loader, ann_path: Path, out_dir: Path,
             orig = targets[0]["orig_size"].tolist()  # dataset convention [w, h]
             if [float(orig[0]), float(orig[1])] != [width, height]:
                 raise ValueError(f"orig_size {orig} != annotation (w,h) {(width, height)} for {image_id}")
+            if ir_mode == "zero":
+                ir_stem.black_ir_(samples, IMAGENET_MEAN, IMAGENET_STD)
             with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
                 outputs = module(samples.to("cuda"))
             logits, boxes = outputs["pred_logits"].float(), outputs["pred_boxes"].float()
@@ -101,7 +107,7 @@ def run_export(module, postprocessor, val_loader, ann_path: Path, out_dir: Path,
         "primary_metrics_nms70_top100": primary, "diagnostic_metrics_raw_top300_scorer_top100": raw_view,
         "inference_seconds": elapsed, "annotation_sha256": _sha256(ann_path),
         "raw_sha256": _sha256(raw_path), "nms_sha256": _sha256(nms_path),
-        "ema_used": True, "test1000_read": False,
+        "ema_used": True, "ir_mode": ir_mode, "test1000_read": False,
     }
     (out_dir / f"{label}_score.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     return receipt

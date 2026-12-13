@@ -36,11 +36,11 @@ VAL_ANNOTATION_SHA256 = "0c57974a0a4e56f102a8da8deffcb10e99875bccddc734492911391
 OFFICIAL_WEIGHT_SHA256 = "be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c"
 MMD_CLASSES = ("person", "boat", "animal", "seat", "sign", "bicycle", "car",
                "ball", "light", "garbage can", "uav", "tricycle")
-FORMAL_EPOCHS = 150
+FORMAL_EPOCHS = 50
 FORMAL_BATCH = 2
 FORMAL_UPDATES_PER_EPOCH = 700
 FORMAL_FLAT_EPOCH = 24
-FORMAL_STOP_AUG_EPOCH = 145
+FORMAL_STOP_AUG_EPOCH = 48
 N_CLASSES = 12
 INPUT_HW = (1024, 1024)
 
@@ -398,7 +398,7 @@ def data_contract(cfg, source_root: Path) -> dict[str, Any]:
             or train_dl.get("collate_fn", {}).get("mixup_prob") != 0
             or train_ds.get("transforms", {}).get("mosaic_epoch") != FORMAL_FLAT_EPOCH
             or train_ds.get("transforms", {}).get("stop_epoch") != FORMAL_STOP_AUG_EPOCH):
-        raise ValueError("effective config differs from the approved ECDet long150 recipe")
+        raise ValueError("effective config differs from the approved ECDet IRX Final50 recipe")
     if adapter.get("skip_load_backbone") is not True or adapter.get("weights_path") is not None:
         raise ValueError("disable internal backbone URL loading; full checkpoint is loaded explicitly")
 

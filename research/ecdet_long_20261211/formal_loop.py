@@ -1,6 +1,6 @@
 """MMD fixed-Final formal loop for ECDet-X.
 
-Reuses upstream ``train_one_epoch``/``evaluate`` unchanged. Differences from the
+Reuses upstream ``train_one_epoch`` unchanged. Differences from the
 pinned ``ECSolver.fit``:
 
 * numeric guards (``TrainingGuard``) run as forward/optimizer-pre hooks, so a bad
@@ -8,8 +8,7 @@ pinned ``ECSolver.fit``:
   scheduler run after the step in the native loop and therefore never advance;
 * no ``best.pth`` reload at ``stop_epoch``: the final epochs continue the same model,
   optimizer, EMA, scheduler and RNG state (Final EMA, no H600 selection);
-* ``last.pth`` is saved atomically after every epoch, after
-  that epoch's H600 evaluation, so the saved RNG is the exact epoch boundary;
+* ``last.pth`` is saved atomically at each epoch boundary; H600 is evaluated only at Final;
 * upstream ``stats(cfg)`` (consumes RNG via ``torch.randn``) and the extra
   re-evaluation before resume are not run.
 """
@@ -24,9 +23,9 @@ from typing import Any
 
 from admission_core import gradient_evidence, require_finite_predictions
 
-FINAL_POLICY = "mmd-fixed-final-ema-no-best-reload-v1"
+FINAL_POLICY = "r12-irx-final50-ema-no-best-reload"
 EXPECTED_STEPS_PER_EPOCH = 700
-EXPECTED_EPOCHS = 150
+EXPECTED_EPOCHS = 50
 EXPECTED_BATCH = 2
 
 
@@ -143,7 +142,7 @@ class TrainingGuard:
 def formal_fit(solver, *, torch, output: Path, guard_factory, identity: dict[str, Any],
                log, train_fn=None, eval_fn=None, scheduler_fn=None,
                resource_fn=None, stop_after_batches: int | None = None) -> dict[str, Any]:
-    """Run epochs start_epoch..149 with the native train/eval functions.
+    """Run epochs start_epoch..49 with the native train/eval functions.
 
     ``*_fn`` default to the pinned upstream/admission implementations; they are
     injectable only so the epoch-boundary semantics can be tested on CPU.
@@ -167,15 +166,10 @@ def formal_fit(solver, *, torch, output: Path, guard_factory, identity: dict[str
     steps = len(loader)
     if (steps != EXPECTED_STEPS_PER_EPOCH or loader.batch_size != EXPECTED_BATCH
             or int(cfg.epochs) != EXPECTED_EPOCHS or len(loader.dataset) != 1400):
-        raise RuntimeError(f"formal loader must be Train1400/batch2/700 steps/150 epochs, got "
+        raise RuntimeError(f"formal loader must be Train1400/batch2/700 steps/50 epochs, got "
                            f"{len(loader.dataset)}/{loader.batch_size}/{steps}/{cfg.epochs}")
     stop_aug = int(transforms.stop_epoch)
     start_epoch = int(solver.last_epoch) + 1
-    best_path = output / "best.pth"
-    top1 = 0.0
-    if (output / "epoch_log.jsonl").exists():
-        top1 = max((json.loads(line).get("h600_coco_ap_diagnostic") or 0.0 for line in (output / "epoch_log.jsonl").read_text().splitlines()), default=0.0)
-    top1 = max(top1, getattr(solver, "_ecdet_best_ap", 0.0))
     history_path = output / "epoch_log.jsonl"
     if stop_after_batches:
         original_step = solver.lr_scheduler.step
@@ -225,21 +219,8 @@ def formal_fit(solver, *, torch, output: Path, guard_factory, identity: dict[str
             raise RuntimeError(f"epoch {epoch}: expected {steps} batches/optimizer calls, got {delta}")
         solver.last_epoch += 1
 
-        module = solver.ema.module if solver.ema else solver.model
-        t1 = time.perf_counter()
-        test_stats = {}
-        if (epoch + 1) % 5 == 0 or epoch + 1 == int(cfg.epochs):
-            test_stats, _evaluator = evaluate(module, solver.criterion, solver.postprocessor,
-                                              solver.val_dataloader, solver.evaluator, solver.device)
-        eval_seconds = time.perf_counter() - t1
-        h600_ap = float(test_stats["coco_eval_bbox"][0]) if "coco_eval_bbox" in test_stats else None
-        best_saved = False
-        if h600_ap is not None and h600_ap > top1:  # diagnostic only; never reloaded
-            top1 = h600_ap
-            solver._ecdet_best_ap = top1
-            atomic_torch_save(solver.state_dict(), output / "best.pth", torch)
-            best_saved = True
-
+        # H600 is scored only by the frozen Final EMA export, never for selection.
+        h600_ap, best_saved, eval_seconds = None, False, 0.
         t2 = time.perf_counter()
         atomic_torch_save(solver.state_dict(), output / "last.pth", torch)
         if (epoch + 1) % int(cfg.checkpoint_freq) == 0:

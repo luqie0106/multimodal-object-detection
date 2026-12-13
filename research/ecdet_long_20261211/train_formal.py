@@ -29,7 +29,7 @@ from admission_core import (
 from pretrained_init import (
     OFFICIAL_CHECKPOINT_SHA256,
     ema_updates_only_after_optimizer_step,
-    initialize_fresh_solver,
+    initialize_fresh_solver, load_pretrained_backbone_and_detector,
 )
 from export_final_h600 import run_export
 from formal_loop import FINAL_POLICY, TrainingGuard, TrainingPaused, formal_fit
@@ -43,7 +43,7 @@ from train_admission import (
 
 
 SOURCE_COMMIT = "d8752b75c9beaecfcdd0e5cd207bae3b6946ae23"
-FORMAL_EPOCHS = 150
+FORMAL_EPOCHS = 50
 FORMAL_GPU_LOCK = Path("/home/luqie/projects/mmd/runs/ops/mmd-next-stage-20261209.gpu.lock")
 
 
@@ -112,6 +112,8 @@ def load_solver(source: Path, config: Path, output: Path, resume: Path | None):
 
     cfg = YAMLConfig(str(config), device="cuda", output_dir=str(output),
                      resume=str(resume) if resume else None, tuning=None)
+    from irx_data import configure
+    configure(cfg)
     if int(cfg.yaml_cfg.get("epochs", -1)) != FORMAL_EPOCHS:
         raise ValueError(f"formal recipe must be exactly {FORMAL_EPOCHS} epochs")
     solver = TASKS[cfg.yaml_cfg["task"]](cfg)
@@ -152,7 +154,7 @@ def main() -> int:
 
     report_path = output / "run_receipt.json"
     attempt = {
-        "status": "failed", "stage": "ecdet_x_formal_150_epoch_train",
+        "status": "failed", "stage": "irx_train1400_final50",
         "host": socket.gethostname(),
         "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "resume_checkpoint": str(resume) if resume else None,
@@ -221,8 +223,10 @@ def main() -> int:
             "resume_policy": "epoch-boundary only; fresh runs initialize the official body and 12-class heads",
         }
 
+        atomic_json(output / "irx_config.json", {k: cfg.yaml_cfg[k] for k in
+                     ("optimizer", "train_dataloader", "val_dataloader", "ema", "scaler",
+                      "epochs", "warmup_iter", "flat_epoch", "lr_gamma", "clip_max_norm")})
         original_train = solver.train
-        original_load_resume = solver.load_resume_state
         original_state_dict = solver.state_dict
         if resume:
             import torch
@@ -230,6 +234,7 @@ def main() -> int:
             resume_meta = saved["ecdet_training"]
             require_identity_match(resume_meta, identity)
             identity["initialization"] = resume_meta["initialization"]
+            del saved
 
         def load_resume_state(path):
             path = Path(path).resolve(strict=True)
@@ -239,7 +244,7 @@ def main() -> int:
                 raise ValueError("resume checkpoint initialization receipt changed")
             if solver.scaler is None or solver.scaler.is_enabled():
                 solver.scaler = torch.amp.GradScaler("cuda", enabled=False)
-            result = original_load_resume(str(path))
+            result = solver.load_state_dict(saved_state)
             solver._ecdet_best_ap = saved_state.get("ecdet_best_ap", 0.0)
             restore_formal_rng(saved_state["ecdet_training_rng"], solver, torch)
             return result
@@ -257,15 +262,21 @@ def main() -> int:
 
         def setup_and_initialize():
             nonlocal ema_guard, ema_guard_counts
+            if initialized["done"]:
+                return
+            from irx_data import ir_stem
+            if resume is None:
+                init = load_pretrained_backbone_and_detector(cfg.model, weights)
+            # Constructed lazily by the native solver: wrap before all EMA/optimizer access.
+            with torch.random.fork_rng(devices=[]):
+                ir_stem.install(cfg.model)
             original_train()
             if solver.scaler is None or solver.scaler.is_enabled():
                 solver.scaler = torch.amp.GradScaler("cuda", enabled=False)
             if solver.scaler.is_enabled():
                 raise RuntimeError("formal BF16 training requires an explicitly disabled GradScaler")
-            if initialized["done"]:
-                return
             if resume is None:
-                init = initialize_fresh_solver(solver, weights)
+                init = initialize_fresh_solver(solver, weights, loaded=init)
                 identity["initialization"] = init
             else:
                 if not identity["initialization"]:
@@ -298,7 +309,7 @@ def main() -> int:
             "ema_policy": "initialized from loaded model; update only after a real optimizer.step",
             "scaler_policy": "disabled GradScaler (BF16); native loop autocasts with torch.set_autocast_dtype(cuda, bfloat16); criterion runs in FP32",
             "training_loop_policy": FINAL_POLICY,
-            "recipe_note": "MMD fixed Final-EMA recipe: continuous 150 epochs, no best.pth reload at epoch 145; not a reproduction of the official EdgeCrafter schedule",
+            "recipe_note": "MMD fixed Final-EMA recipe: continuous 50 epochs, no best.pth reload at epoch 48; not a reproduction of the official EdgeCrafter schedule",
             "test1000_read": False,
         })
         if resume:
@@ -320,6 +331,9 @@ def main() -> int:
                 torch, solver.model, solver.criterion, solver.optimizer,
                 max_norm=float(cfg.yaml_cfg.get("clip_max_norm", 0.0) or 0.0),
                 expect_pred_dtype=torch.bfloat16, expect_loss_dtype=torch.float32).install()
+            if resume is None:
+                from irx_g0 import arm
+                arm(solver, output)
             guard.ema_counts = ema_guard_counts
             guards.append(guard)
             return guard
@@ -331,6 +345,8 @@ def main() -> int:
         for guard in guards:
             guard.remove()
         attempt["loop_summary"] = loop_summary
+        if not args.admission_stop_after_batches and (solver.ema.updates != 35000 or solver.last_epoch != 49):
+            raise RuntimeError("unexpected Final50 EMA or epoch clock")
         if not initialized["done"]:
             raise RuntimeError("formal loop returned without constructing its trainer state")
         if args.admission_stop_after_batches:

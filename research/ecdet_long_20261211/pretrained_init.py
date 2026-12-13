@@ -320,7 +320,7 @@ def audit_optimizer_groups(model, optimizer) -> dict[str, Any]:
         digest = hashlib.sha256("\n".join(names).encode("utf-8")).hexdigest()
         expected = []
         for name in names:
-            backbone = "backbone" in name
+            backbone = "backbone" in name and "ir_conv" not in name
             no_decay = any(token in name for token in ("norm", "bn", "bias"))
             expected_lr = 5e-4 if _is_class_head(name) else (2.5e-6 if backbone else 5e-5)
             expected_wd = 0.0 if no_decay else 1.25e-4
@@ -344,7 +344,7 @@ def audit_optimizer_groups(model, optimizer) -> dict[str, Any]:
         raise ValueError(f"optimizer LR/decay assignment mismatch: {bad_hyperparameters[:20]}")
     trainable_numel = sum(params[name].numel() for name in by_id.values())
     return {
-        "learning_rate_policy": {"backbone": 2.5e-6, "pretrained_encoder_decoder_and_box_fdr": 5e-5,
+        "learning_rate_policy": {"ir_conv": 5e-5, "backbone": 2.5e-6, "pretrained_encoder_decoder_and_box_fdr": 5e-5,
                                  "fresh_classification_and_denoising_heads": 5e-4},
         "trainable_parameter_tensors": len(by_id),
         "assigned_parameter_tensors": sum(counts.values()),
@@ -402,13 +402,13 @@ def ema_updates_only_after_optimizer_step(ema, optimizer):
             delattr(ema, "update")
 
 
-def initialize_fresh_solver(solver, checkpoint_path: Path) -> dict[str, Any]:
+def initialize_fresh_solver(solver, checkpoint_path: Path, *, loaded=None) -> dict[str, Any]:
     """Initialize a newly constructed EdgeCrafter solver before training.
 
     Call after the solver constructor has created model, EMA and optimizer, but
     before any optimizer/EMA update or checkpoint restore.
     """
-    model_receipt = load_pretrained_backbone_and_detector(solver.model, checkpoint_path)
+    model_receipt = loaded if loaded is not None else load_pretrained_backbone_and_detector(solver.model, checkpoint_path)
     ema_fingerprint = synchronize_fresh_ema(solver.model, solver.ema)
     require_fresh_optimizer(solver.optimizer)
     model_receipt["optimizer_group_audit"] = audit_optimizer_groups(solver.model, solver.optimizer)

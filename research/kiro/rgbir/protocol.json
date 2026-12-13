@@ -1,0 +1,51 @@
+{
+  "id": "R12-IRX",
+  "title": "ECDet-X RGB+IR early fusion: IR evidence inside the strongest detector (bounded screen, then Full)",
+  "frozen_on": "2026-12-13, before any IRX training, export or score exists",
+  "status": "prepared; GPU training needs owner authorization",
+  "mechanism": "IR carries ranking evidence the RGB pool lacks (R31 real-vs-zero IR witness +0.404 pp OOF; route2 DEIMv2-L RGB+IR light +7.9/+9.8, car +3.7/+3.9, ball +3.3/+1.5 AP; IR-zero drop 1.2-1.7 pp on the Final). The strongest member, ECDet-X (unified 56.6518), has never seen IR; R46 trained ECDet-X RGB-only from random init.",
+  "model": {
+    "base": "ECDet-X formal recipe of ECDet Final50 (RB research/ecdet_x/ecdet_x_tx_1024_mmd.yml + _formal.yml, EdgeCrafter d8752b75, O365->COCO checkpoint be9c77cd...)",
+    "change": "research/kiro/rgbir/ir_stem.py: IRStem replaces backbone.backbone.patch_embed.convs[0]; ir_conv 3x3 stride 2, 3->C0, no bias, zero init; output act(BN(conv_rgb(RGB) + ir_conv(IR)))",
+    "install_order": "load pretrained detector -> install() -> EMA copy -> optimizer",
+    "ir_lr": 5e-05,
+    "optimizer_regex": {
+      "backbone_groups": "add (?!.*ir_conv) to both backbone regexes",
+      "new_group": {"params": "^(?=.*ir_conv).*$", "lr": 5e-05}
+    },
+    "everything_else": "unchanged: 50 epochs x 700 updates (Train1400), b2, no accumulation, BF16 forward + FP32 criterion, warmup 2000, flat 24, stop 48, Mosaic512 to e24, mixup 0, EMA as Final50, clip 0.1, Final EMA at e50, no Best reload"
+  },
+  "data": {
+    "ir_source": "datasets/Train2000/infrared/<same file name as visible>",
+    "channels": "6 = RGB then IR, each ImageNet-normalised (IR keeps its 3 decoded channels)",
+    "geometry": "every geometric op (Mosaic layout and its extra tiles, RandomZoomOut, RandomIoUCrop, SanitizeBoundingBoxes, RandomHorizontalFlip, Resize 1024) uses identical parameters for RGB and IR",
+    "photometric": "RandomPhotometricDistort on RGB only",
+    "reuse": "port the route2 DEIMv2 6-channel dataset/Mosaic rewrite (teammate AutoDL copy); EdgeCrafter transforms are DEIM-derived"
+  },
+  "gates": {
+    "G0_real_entry_point": [
+      "first real training batch, eval mode, FP32: max |out_6ch - out_rgb_model| == 0 for the full detector",
+      "one real update: ir_conv grad finite and non-zero; optimizer lists ir_conv only in the 5e-5 group; EMA state contains ir_conv",
+      "6-channel batch visual check on 2 Mosaic samples: IR tile layout equals RGB layout"
+    ],
+    "readout": "H600 unified scorer (e05.score_competition, NMS70, Top100); single model, per class; IR-zero (black IR) and IR-permuted (IR of the previous H600 stem in sorted order) inference controls",
+    "G1_ir_used": "single(real IR) - single(IR zero) >= +0.50 pp AND single(real IR) - single(IR permuted) >= +0.50 pp",
+    "G2_single": "single(real IR) >= 56.6518 - 0.30 (ECDet Final50 unified)",
+    "G3_pool": "P2E2 and P13E2 at S0 (fusion output before SAM): swap the ECDet2 stream (weight 2) for IRX with WBF, head, NMS and Top100 frozen; dmAP > 0 in both pools, dAP50 >= -0.10 in both, light dAP > 0 in both",
+    "power_note": "pool SE about 0.10 pp; the gate is sign-based and has low power for a true +0.1 pp effect; it is a screen, not a validation"
+  },
+  "on_pass": {
+    "full": "Train2000 Full50, 50,000 updates, same change, BF16 on the 5050",
+    "production": "at most two packages: P13-swap3 with ECDetFull swapped for IRX-Full at equal weight, SAM33 + Agree20 re-derived with SAM extraction only for new prompts (KD-e10 production precedent), anchor 61.2; the same + HS, anchor 61.6",
+    "online_stop": "if neither package exceeds its anchor, close and keep the current packages"
+  },
+  "on_fail": "any of G0-G3 fails -> close R12-IRX; no side-branch, LR, depth channel, schedule or other-detector variants",
+  "budget": {
+    "engineering": "<= 1 working day for the 6-channel data path; if the Mosaic port needs more, stop and report",
+    "gpu_hours_5050": {"screen": 4.1, "h600_exports_and_controls": 0.1, "full": 5.8, "production_sam": 0.3},
+    "vram": "ECDet-X train b2 1024 BF16 peak reserved 4.84-4.96 GiB measured; IR stem adds < 0.05 GiB",
+    "cpu": "H600 scoring and two pool swaps about 15 min"
+  },
+  "expected": "online +0 to +0.2 pp (subjective, median about +0.1); P(pass G1-G3) about 0.3 (subjective)",
+  "excluded": "Test1000 access outside production inference, H600 labels in training, leaderboard-driven changes to the screen"
+}
