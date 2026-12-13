@@ -1,4 +1,4 @@
-"""One fixed P2-add3 half-weight comparison. Use tx project root and its R45 production environment."""
+"""One fixed P2-add3 1.5x-weight comparison. Use tx project root and its R45 production environment."""
 import os
 import resource
 import sys
@@ -93,7 +93,7 @@ def main():
         job = registry[ref]['job']
         adds = job['r45'] + job['family']
         assert arm['mode'] == 'append' and adds == prev['streams_after_context'][:3]
-        assert plan['full_weights_order'] == [[k, w / 2] for k, w in prev['streams_after_context'][3:]]
+        assert plan['full_weights_order'] == [[k, w * 1.5] for k, w in prev['streams_after_context'][3:]]
         adds = adds + plan['full_weights_order']
         total = sum(weights) + sum(case['additions'].values()) + sum(w for _, w in adds)
         assert total == arm['total_weight']
