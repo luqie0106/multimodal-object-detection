@@ -17,3 +17,7 @@
 - 基准保留线上 60.5% 的 P13+ECDet2（历史结果包 SHA 前缀 `711f6ba5`）以及 P2+ECDet2 冻结产物。新增配方单独冻结，不覆盖现有资产。
 - 本地离线推理；Test1000 不用于训练、人工标注、人工修改预测或科研验证。参加过 Train2000 训练的 H600 只能作训练内诊断，不能作为三个亲本的独立验证集。榜单分数用于合规的全局生产选择时，只报告比赛优化结果。
 - 主仓 [AGENTS.md@a2b4002](https://github.com/luqie0106/multimodal-object-detection/blob/a2b4002eb01098df92281196164a079f644ec0f5/AGENTS.md) 与 [竞赛说明整理](COMPETITION_REQUIREMENTS.md)。此提交仅归档训练准入，不表示新推理、融合提交、SAM 或 BN 已完成。
+
+## BN S0：CPU 准备
+
+复用原研究实现 `11d25a4`，在天选原生环境通过 5 项 CPU 测试。严格载入 Train1400 e50 EMA（35,000 次更新），核对 76 层 BN、训练与 H600 的零重叠，四种实际输入链路各读一个有限的物理 b2 样本。[CPU 回执](evidence/full-production-20261213/bn-s0-cpu-smoke.json)。没有执行真实检测器前向、GPU 探针、S1 或 Projector 训练；不作科研正负结论。

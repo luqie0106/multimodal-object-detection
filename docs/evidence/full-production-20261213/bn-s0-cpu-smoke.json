@@ -1,0 +1,62 @@
+{
+  "device": "cpu",
+  "torch": "2.7.1+cu128",
+  "torchvision": "0.22.1+cu128",
+  "upstream": "d8752b75c9beaecfcdd0e5cd207bae3b6946ae23",
+  "config_sha256": "463f51b9594cc0219f8716073aa8e43952607d4ef0b70699556942928fd779f0",
+  "research_code": "11d25a44f2e170b62fceab2e45efcad60aa99cfb",
+  "train": 1400,
+  "val": 600,
+  "overlap": 0,
+  "checkpoint_sha256": "3359122db844dfe45df396a72304b51831f56e6c7722b888bd6e5a176f0ece4b",
+  "epoch": 50,
+  "ema_updates": 35000,
+  "strict_load": true,
+  "bn_count": 76,
+  "batch_examples": {
+    "val": {
+      "shape": [
+        2,
+        3,
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32",
+      "finite": true
+    },
+    "clean": {
+      "shape": [
+        2,
+        3,
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32",
+      "finite": true
+    },
+    "mosaic": {
+      "shape": [
+        2,
+        3,
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32",
+      "finite": true
+    },
+    "ordinary": {
+      "shape": [
+        2,
+        3,
+        1024,
+        1024
+      ],
+      "dtype": "torch.float32",
+      "finite": true
+    }
+  },
+  "historical_b1_ap": 0.5665179608184597,
+  "gpu_initialized": false,
+  "cpu_rss_kib": 1073784,
+  "real_model_forward": false
+}
