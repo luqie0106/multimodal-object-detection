@@ -1,0 +1,43 @@
+--- a/research/kiro/memory/memory.py
++++ b/research/kiro/memory/memory.py
+@@ -403,7 +403,7 @@
+     return prim, check
+ 
+ 
+-def run_pool(name, s0, ev, bank, ctx, mods, cfg, mem):
++def run_pool(name, s0, ev, bank, ctx, mods, cfg, mem, out):
+     C, V, R, B = mods
+     import r38_r39_evaluate as E_
+     stems, truth, dims, scene, fold, weights, g1 = ctx
+@@ -416,6 +416,10 @@
+     for arm, parts in TRACK1.items():
+         preds[arm] = arm_rows(prim, dims, stems, mem, plans, parts, rules)
+         preds[f"{arm}_HS"] = arm_rows(prim, dims, stems, mem, plans, parts, rules, sam, hp)
++    cache = out / "predictions" / name
++    cache.mkdir(parents=True, exist_ok=False)
++    for arm, rows in preds.items():
++        E_.save_bank(cache / (arm + ".json.gz"), rows)
+     scored = {arm: V.score_table(truth, dims, stems, p, weights) for arm, p in preds.items()}
+     result = {"baseline_check": check, "arms": {}}
+     for arm, (met, table, sizes) in scored.items():
+@@ -480,7 +484,6 @@
+     spec, stems, images, dims, scene, fold = C.h600(root, g1)
+     if C.stage_stems(resolve(a.evidence), "full") != stems:
+         raise SystemExit("Evidence must be the SAM-G1 full stage over the 600 H600 images.")
+-    truth = C.truth(root, spec, stems)
+     sources = C.load_sources(root, g1, stems)
+     pools = {k: sources[k] for k in POOLS}
+     evid = {s: C.read_evidence(resolve(a.evidence), s, pools, dims[s]) for s in stems}
+@@ -502,10 +505,11 @@
+     log = lambda m: print(json.dumps({"progress": m}), flush=True)
+     mem, timing = build_memory({s: (images[s], dims[s]) for s in stems}, train, cfg, log)
+     C.write_json(out / "memory.json", {"memory": "Train1400 labels only", "images": mem, "timing_s": timing})
++    truth = C.truth(root, spec, stems)
+     weights = C.scene_draws(stems, scene, cfg["bootstrap"]["draws"], cfg["bootstrap"]["seed"])
+     ctx = (stems, truth, dims, scene, fold, weights, g1)
+     t0 = time.time()
+-    report = {name: run_pool(name, pools[name], {s: evid[s][name] for s in stems}, banks[name], ctx, mods, cfg, mem)
++    report = {name: run_pool(name, pools[name], {s: evid[s][name] for s in stems}, banks[name], ctx, mods, cfg, mem, out)
+               for name in POOLS}
+     timing["arms_s"] = round(time.time() - t0, 1)
+     verdict = decide(report, cfg)

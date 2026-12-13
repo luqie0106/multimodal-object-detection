@@ -1,0 +1,75 @@
+{
+ "kiro_commit": "a6af35b573e2808e787897016dd93807657f6641",
+ "main": "a124e7db9dfa189dd6b69d37829c611b3ec37bfc",
+ "source": "Mac detached worktree -> git archive; only cache-only.patch applied in isolated copy for persistence and delayed GT read. Unchanged launcher and protocol.",
+ "units": [
+  "mmd-kiro-r13-m1-20261213a",
+  "mmd-kiro-r13-diagnostics-20261213a"
+ ],
+ "src_tx": "runs/research/kiro-round13-m1-20261213a",
+ "result_tx": "runs/research/kiro-memory/m1-h600",
+ "started": "2026-12-13T21:39:15+08:00",
+ "ended": "2026-12-13T21:42:54+08:00",
+ "resources": {
+  "wall_s": 218.75,
+  "cpu_s": 213.54,
+  "rss_KiB": 297592,
+  "swaps": 0,
+  "exit": 0
+ },
+ "diagnostics_started": "2026-12-13T21:42:56+08:00",
+ "diagnostics_ended": "2026-12-13T21:43:15+08:00",
+ "diagnostics_resources": {
+  "wall_s": 19.17,
+  "cpu_s": 19.12,
+  "rss_KiB": 199016,
+  "swaps": 0,
+  "exit": 0
+ },
+ "requested": {
+  "threads": 1,
+  "nice": 19,
+  "ionice": "idle",
+  "MemoryMax_GiB": 6,
+  "MemorySwapMax": 0,
+  "RuntimeMaxSec": [
+   2230,
+   140
+  ],
+  "TimeoutStopSec": 5
+ },
+ "gpu": 0,
+ "gpu_lock": false,
+ "Test1000": false,
+ "production": false,
+ "protocol_changes": false,
+ "checksum": {
+  "report.json": "748a8554068ce1e8d6282410c14a60404fe309e0626a1aa0697924f3ea3a548c",
+  "diagnostics.json": "9b389e1750f5d40bb8c1a61ab189bd02c616a710c914c7d7e404624e6c222f18",
+  "protocol.json": "1a33c3cdbff6d54f508a3b804461e133828a71cfd006f1fda4d484e89027d89a",
+  "preflight.json": "e567426c1e9c6b5d18f4f9176af9d359937567206cda420dea5722f8721973f4",
+  "cache-only.patch": "d7a6d364252576973dd6a6fd2f415abc69c83aa7ffcf87677f53f896f70005d0"
+ },
+ "service_including_preflight": {
+  "wall_s": 218.975,
+  "CPU_s": 213.729,
+  "memory_peak_GiB_rounded": 2.5,
+  "swap_B": 0,
+  "exit": 0
+ },
+ "diagnostics_service": {
+  "wall_s": 19.212,
+  "CPU_s": 19.15,
+  "memory_peak_MiB": 190.5,
+  "swap_B": 0,
+  "exit": 0
+ },
+ "IRX_observation": {
+  "train_seconds_e2_e3_e4": [
+   283.1653,
+   283.412,
+   283.4039
+  ],
+  "note": "Adjacent complete epochs, e4 overlapped the start of M1. No claim of causal zero impact."
+ }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "M1",
+  "title": "Training-scene memory: verified near-duplicate training labels as geometry, support and recall evidence (CPU)",
+  "frozen_on": "2026-12-13, before any memory box was computed on project data",
+  "mechanism": "The images are frames of sequences. 88/600 H600 images have a cross-split pixel near-neighbour in Train1400 and 237 of their 491 GT have a same-class training box at IoU >= .75 at the same position (random cross-prefix control 0; R4 Codex audit). Two labels of one static object in near-static frames agree at median IoU .86 (R5), about as well as the pool agrees with H600 GT, and their error is a second, independent annotation. The detectors use these labels only through parametric training; no production step reads a training label at inference. M1 retrieves pixel near-duplicates from the training set, aligns them by a global translation, keeps a training box only where the local image patch is unchanged, and uses the verified boxes three ways: move the matched primary halfway to the memory box (geometry), raise its confidence (support), and add a box where no primary exists (recall).",
+  "scope": "H600 only for evaluation, with Train1400 labels and images as the memory (never H600 labels or other H600 images). SAM-G1 pools P2E2/P13E2 with the production geometry S0 + 0.33 (S2 - S0) and the frozen production Agree20 scores (the N1/HG1/SW1 SCORE_BANK). No Test1000 for any choice, no training, no GPU, no detector, SAM or fusion run. Production memory is the full official training set (Train2000).",
+  "inputs": {
+    "samg1": "research/sam_geometry_20261212 at research/sam-independent-geometry-20261212@5b99d7e (loaders, scorer bridge)",
+    "hedge": "research/kiro/hedge (REF reconstruction, SAM hedge boxes, Top100 assembly, row alignment)",
+    "train_list": ".e02-split/multimodal_train_70.txt (Train1400; must be disjoint from the H600 manifest)",
+    "train_labels": "<dataset>/labels/<stem>.txt",
+    "images": "<dataset>/visible/<stem>.<ext>, RGB decoded to PIL 'L' (ITU-R 601-2 luma)"
+  },
+  "retrieval": {
+    "thumbnail_wh": [32, 18],
+    "resample": "PIL BOX on the uint8 luma image",
+    "phash": "orthonormal 2-D DCT-II of the thumbnail, top-left 8x8 without DC (63 bits) above their median",
+    "dhash": "horizontal neighbour comparison of the thumbnail (18 x 31 bits)",
+    "phash_max_bits": 6,
+    "dhash_max_fraction": 0.16,
+    "mae_max": 14.0,
+    "same_size": true,
+    "k": 3,
+    "source": "the R4 Codex near-duplicate criteria (pHash <= 6, dHash <= .16, grey MAE <= 14/255 on 32x18), nearest k by MAE"
+  },
+  "alignment": {
+    "method": "phase correlation of zero-mean, Hann-windowed luma; parabolic sub-pixel peak; wrap to [-n/2, n/2)",
+    "block_mean_factor": {"width_ge_1280": 2, "otherwise": 1},
+    "convention": "memory box in the query frame = neighbour box + (dx, dy), where query(x, y) ~ neighbour(x - dx, y - dy)"
+  },
+  "verification": {
+    "context_fraction": 0.2,
+    "min_context_px": 4,
+    "max_patch_side": 64,
+    "std_min": 2.0,
+    "ncc_min": 0.9,
+    "rule": "zero-mean NCC between the query patch and the shifted neighbour patch over the memory box enlarged by max(.2 x side, 4 px), integer shift, both patches std >= 2; keep the box if NCC >= .9; boxes with fewer than 1 px width or height after clipping are dropped"
+  },
+  "consensus": {"iou": 0.5, "rule": "same-class verified boxes of different neighbours with IoU >= .5 to a cluster's first box form one object; its memory box is the coordinate mean (one box per neighbour)"},
+  "assignment": {"iou": 0.5, "rule": "pairs (valid primary, memory object) of the same class with IoU >= .5, greedy one-to-one by primary confidence (desc) then IoU (desc); a memory object with no same-class valid primary at IoU >= .5 is uncovered"},
+  "rules": {
+    "MG": {"alpha": 0.5, "rule": "assigned primary xyxy -> P + alpha (M - P), clipped to the image; class and confidence kept"},
+    "MS": {"beta": 0.5, "rule": "assigned primary confidence s -> s + beta (1 - s)"},
+    "MR": {"rule": "one new row per uncovered memory object (its class and memory box), confidence 1.01 x the lowest valid primary confidence of the image (1e-3 if none); the image is cut to its 100 most confident rows"},
+    "C_RANK": {"rule": "control for MS: in each image the same number of rows as MS raises, taken as the most confident valid rows regardless of memory, raised by the same beta"},
+    "alpha_source": "fixed before any project number: midpoint of the LS-optimal range .34-.97 of the round-13 memory model; never refitted",
+    "beta_source": "fixed a priori; one value, never refitted"
+  },
+  "hedge": {"lambda": 0.03, "min_iou_to_primary": 0.5, "max_iou_to_primary": 0.995,
+            "source": "HG1 protocol unchanged; X_HS = arm X + SAM-box hedges of its (possibly moved, rescored) primaries; MR rows get no hedge"},
+  "arms": {
+    "REF": "production rows (SAM33 geometry, Agree20 scores)",
+    "MG": "REF + memory geometry",
+    "MS": "REF + memory support score",
+    "MR": "REF + memory recall rows",
+    "MGS": "MG + MS",
+    "MGSR": "MG + MS + MR",
+    "C_RANK": "mechanism control for MS",
+    "HS": "REF + HG1 SAM hedges (current online best form)",
+    "MG_HS": "MG + HG1 SAM hedges", "MS_HS": "MS + HG1 SAM hedges", "MR_HS": "MR + HG1 SAM hedges",
+    "MGS_HS": "MGS + HG1 SAM hedges", "MGSR_HS": "MGSR + HG1 SAM hedges"
+  },
+  "decision": {
+    "ap50_floor_pp": -0.10,
+    "owner_floor_pp": -0.03,
+    "min_P2E2_folds_positive": 3,
+    "level": "candidate: both pools delta mAP vs REF > 0, both AP50 deltas >= -0.10 pp, >= 3/5 P2E2 folds positive; owner-decision: one pool > 0, the other >= -0.03, AP50 ok; close: otherwise",
+    "support_condition": "MS, MGS and MGSR additionally need MS - C_RANK > 0 in both pools for candidate and in one pool for owner-decision (instance support, not image-level boosting)",
+    "track1": "single hypothesis. Recommended arm, first that applies: MGSR if MG, MS, MR and MGSR are candidate; MGS if MG, MS and MGS are candidate; MG if candidate; MS if candidate; MR if candidate; else none",
+    "track2": "the recommended arm X: X_HS vs HS with the same level rule; close if track 1 recommends none. Online use also needs the HG1 rule interpretation",
+    "ci": "reported, not a gate (reversible CPU post-process; nothing fitted on H600)",
+    "fixed": "no change of retrieval, alignment, verification, alpha, beta, recall score, arms or pools after any M1 number is seen"
+  },
+  "mechanism_readouts": "retrieval coverage; translation and NCC distributions; memory boxes as detections (best same-class GT IoU); assigned triples (primary P, memory M, GT L): median IoU(P,L), IoU(M,L), IoU(P,M), IoU(C,L), hit rates at .75/.85/.90/.95 and the edge-normalised LS step with per-fold values; support: IoU>=.5 TP rate of assigned vs unassigned primaries within REF score quintiles; recall: GT hit by MR rows",
+  "production": {
+    "memory": "all official training images and labels (Train2000), same retrieval, alignment and verification",
+    "packages": "at most two, each only after owner authorization: the track-1 arm on the 61.2 P13-swap3 SAM33+Agree20 package, and the track-2 arm from the same package if the HG1 interpretation stands",
+    "inputs": "package rows (json or results.zip); Test1000 visible images; Train2000 visible images and labels; for X_HS also the package S0 rows and its Test1000 SAM cache; no GPU"
+  },
+  "stop": "close -> M1 ends; no threshold, alpha, beta or retrieval variant. Online not above its base package -> M1 ends; the base package stays. Online above -> keep, no further search.",
+  "bootstrap": {"draws": 600, "seed": 20261207, "scenes": "SAM-G1 h600() scene map (same draws as N1/N2/HG1/SW1)"}
+}
