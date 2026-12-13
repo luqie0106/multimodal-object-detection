@@ -21,3 +21,13 @@ CPU 代理 7.46 秒、生产 3.99 秒、峰值约 164 MiB，退出 0，GPU 或�
 [冻结配方](evidence/history-reuse-20261213/sam-agree-frozen.json) · [代理对照](evidence/history-reuse-20261213/sam-agree-proxy.json) · [执行回执](evidence/history-reuse-20261213/sam-agree-produce.json) · [实现 e96f05a](https://github.com/luqie0106/multimodal-object-detection/tree/e96f05a97d589950ec25da3c7148e3c9d9dc6e1f/research/sam_consistency_20261213)。
 
 **线上更新（北京时间 13:41）：61.2%。** 用户报告唯一已交付的 Agree20 包提交成功，较未经本次调分的 SAM33 61.0% 增加 0.2 pp。保留 Agree20 为当前榜单最佳，SAM33/SAM50 与原 60.6% 均保留回退。不把这次线上结果归纳为 SAM 一致度在未见数据上有稳定增益，不继续扫这一规则的系数。[线上回执](evidence/history-reuse-20261213/sam-agree-online.json)。
+
+## 同槽模型包交付
+
+[正式训练与历史评分回执摘录](evidence/history-reuse-20261213/model-selection.json) · [冻结模型配方](evidence/history-reuse-20261213/model-frozen-plan.json) · [隔离实现 99fbbcd](https://github.com/luqie0106/multimodal-object-detection/tree/99fbbcd4c4b6ba045916d1d02845c758f31c3343/research/kd_production_20261213)。另两套旧强池，KD 相对普通续训合计 mAP 差分别为 −0.01027、−0.00553 pp；小差距不足以证明可泛化的负作用，但未能支持再做 KD 训练，故本轮只复用成品。
+
+Mac 交付目录：`~/Documents/mmd/runs/production/historical-kd-20261213a/delivery/<配方>/results.zip`。均未代提交。每个模型包都无 SAM，配对仍用 60.6% 的 P13-swap3，61.2% 只作当前榜单比较。
+
+| 配方 | 候选来源 | 交付验收 | 实际线上 |
+| --- | --- | --- | --- |
+| [P13-swap3-RGB60x2](evidence/history-reuse-20261213/P13-swap3-RGB60x2.json) | 原始学生，复用缓存 | 1,000 TXT / 99,954 框，SHA `11803a54698e` | 待回执 |

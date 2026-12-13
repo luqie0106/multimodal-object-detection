@@ -1,0 +1,170 @@
+{
+  "scope": "Archived Train1400 H600 results and actual checkpoint identification, not new validation. Ratios, not pp. Original single metric is NMS70.",
+  "original_student_export_source": "cd0345654de5c7ce4008d12bb9b020556c24eb39:research/rpsb_final60_production/export_test1000.py",
+  "fusion_source": "07d5d200db6b7a37952c932483f14487123ae9d6:research/full_fusion_20261213/produce.py",
+  "paired_completion": {
+    "path": "runs/ops/heterogeneous-kd-20261210/paired-score-recovery-ca0979d-20261210d/complete.json",
+    "sha256": "3cf7f1c933df568d2fa97d39bf8e1a8ac69cc6bfd889c5a2d95d9e359f6758ef",
+    "status": "complete",
+    "exit_code": 0,
+    "ordinary_retrained": false,
+    "ordinary_inference_repeated": false,
+    "ordinary_epochs_reused": 3,
+    "kd_epochs": 3,
+    "ordinary_and_kd_full_h600_and_both_fixed_pools": true
+  },
+  "selected": {
+    "RGB60": {
+      "path": "runs/ops/rpsb-train-20261208/rgb-60/complete.json",
+      "sha256": "8bcc9adcfe174e477a56cef00a5a8f25bb765837de0e052b661b6c6aca26d1b5",
+      "ema_path": "runs/ops/rpsb-train-20261208/rgb-60/final-ema.pth",
+      "status": "complete",
+      "exit_code": 0,
+      "epochs": 60,
+      "ema_updates": 42000,
+      "final_ema_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+      "single_receipt": {
+        "path": "runs/ops/rpsb-train-20261208/post-rgb/attempt-01/score/score.json",
+        "sha256": "bb06ee4f3b50a94f1e1b3f205cefebe44a9fbdf285ab0304994ede670149bf2c",
+        "metric_key": "metrics.rgb_real/nms70.mAP50-95"
+      },
+      "single_map": 0.5597214633203847
+    },
+    "RPSB60": {
+      "path": "runs/ops/rpsb-train-20261208/rpsb-60/complete.json",
+      "sha256": "cd7d32ea8fc9a9452b8f96501a1eec19f854a0163fcb6ac7cdcafb1df4192800",
+      "ema_path": "runs/ops/rpsb-train-20261208/rpsb-60/final-ema.pth",
+      "status": "complete",
+      "exit_code": 0,
+      "epochs": 60,
+      "ema_updates": 42000,
+      "final_ema_sha256": "9b33d6f1aee407a664c8968e5c04da6a8523bb67d66a095f1f0672af9e752098",
+      "single_receipt": {
+        "path": "runs/ops/rpsb-train-20261208/post-rpsb/attempt-01/score/score.json",
+        "sha256": "21367682e5b77b40d10fc018555cd5beafb69b7294e7cc4a45c6cc1e6fbec28c",
+        "metric_key": "metrics.rpsb_real/nms70.mAP50-95"
+      },
+      "single_map": 0.5593847152059437
+    },
+    "ordinary": {
+      "path": "runs/ops/heterogeneous-kd-20261210/paired-score-recovery-ca0979d-20261210a/ordinary/complete.json",
+      "sha256": "3752509297117e21b6dccfca259acd901822e62d75a4cf5237d80864bd993d8a",
+      "ema_path": "runs/ops/heterogeneous-kd-20261210/paired-3ep-ca0979d-20261210a/ordinary/final-ema.pth",
+      "mode": "train",
+      "status": "complete",
+      "exit_code": 0,
+      "epochs_completed": 3,
+      "global_update": 2100,
+      "ema_updates": 2100,
+      "no_test1000_read": true,
+      "no_h600_supervision": true,
+      "final_ema_sha256": "878977a8ea32210a7f51b52318e6e670dc19b4ffb4ecf6e17577431a3b9f534c",
+      "teachers": null,
+      "coverage_sha256": null,
+      "single_receipt": {
+        "path": "runs/ops/heterogeneous-kd-20261210/paired-score-recovery-ca0979d-20261210a/ordinary/h600-export-score/score.json",
+        "sha256": "a0747085551aa20a0c61348259b0650be82047ff5d27f1e851607a890e249e63"
+      },
+      "single": {
+        "mAP50-95": 0.5573517213051236,
+        "AP75": 0.5872377620571585,
+        "AP90": 0.270398156250609,
+        "AP95": 0.10616887481428816
+      },
+      "fixed_pools_receipt": {
+        "path": "runs/ops/heterogeneous-kd-20261210/paired-score-recovery-ca0979d-20261210c/ordinary-pools/complete.json",
+        "sha256": "9646fbe4afe387fba382190a40de55c516c135ff6a202970264babe42ae0d608"
+      },
+      "fixed_pools": {
+        "V36-dual22-addRGB2": {
+          "mAP50-95": 0.6040336019749977,
+          "AP75": 0.6547764603925429,
+          "AP90": 0.2858948541248463,
+          "AP95": 0.0966785900753034
+        },
+        "V36-dual22-addRGB2-ECDet2": {
+          "mAP50-95": 0.6046891903914169,
+          "AP75": 0.6546775933224975,
+          "AP90": 0.28607220503331665,
+          "AP95": 0.09810326536948544
+        }
+      }
+    },
+    "kd": {
+      "path": "runs/ops/heterogeneous-kd-20261210/paired-score-recovery-ca0979d-20261210d/kd/complete.json",
+      "sha256": "15846f3915df0a64f8e87bbb356eba270317b3c2883c84de4cae2f269cfd4727",
+      "ema_path": "runs/ops/heterogeneous-kd-20261210/paired-score-recovery-ca0979d-20261210d/kd/final-ema.pth",
+      "mode": "train",
+      "status": "complete",
+      "exit_code": 0,
+      "epochs_completed": 3,
+      "global_update": 2100,
+      "ema_updates": 2100,
+      "no_test1000_read": true,
+      "no_h600_supervision": true,
+      "final_ema_sha256": "357cea8f0d2f57e7a0e45cd4f93a6887182d693bbcf7e1eee1e1bce051cbc70a",
+      "teachers": [
+        "C4",
+        "ECDet"
+      ],
+      "coverage_sha256": "a05e06c95168688db607fbcff6af0b85ae9790140fdc6fcfcef1c576ce9b40cb",
+      "single_receipt": {
+        "path": "runs/ops/heterogeneous-kd-20261210/paired-score-recovery-ca0979d-20261210d/kd/h600-export-score/score.json",
+        "sha256": "9aad940768fe99572ace96e1f9fa74fd17d14f139b4759020749cc4677ae283a"
+      },
+      "single": {
+        "mAP50-95": 0.5566482114959901,
+        "AP75": 0.5867439408556968,
+        "AP90": 0.26974818179836074,
+        "AP95": 0.10499045200902313
+      },
+      "fixed_pools_receipt": {
+        "path": "runs/ops/heterogeneous-kd-20261210/paired-score-recovery-ca0979d-20261210d/kd-pools/complete.json",
+        "sha256": "41adcebf4089dbc8bfe11cd7c33d1575d5ffde6a7b20ed78b2aab771546b1257"
+      },
+      "fixed_pools": {
+        "V36-dual22-addRGB2": {
+          "mAP50-95": 0.6039309015845307,
+          "AP75": 0.6546049042186073,
+          "AP90": 0.2859880056056183,
+          "AP95": 0.09676854267134223
+        },
+        "V36-dual22-addRGB2-ECDet2": {
+          "mAP50-95": 0.6046339069519886,
+          "AP75": 0.6547042666566726,
+          "AP90": 0.286081078439385,
+          "AP95": 0.09809920016612497
+        }
+      }
+    }
+  },
+  "same_control_identity": true,
+  "paired_control": {
+    "annotation_sha256": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+    "student_sha256": "20c9039fcb23301f96a09cf732021dc6320163c7b8f7eaf26fae11874b4077e1",
+    "train_manifest_sha256": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+    "data": {
+      "augmentation": "none",
+      "batch": 2,
+      "dataset_size": 1400,
+      "image_order_sha256": "4ae233da8035a38cc42fd20a3ad2b3c5762f03b60f400fd598ac9edee4eb0da2",
+      "view": "deterministic square1024 PIL bilinear RGB"
+    },
+    "ema": {
+      "decay": 0.999,
+      "initial_updates": 0,
+      "warmups": 200
+    },
+    "optimizer": {
+      "clip_norm": 0.1,
+      "lr": 1e-05,
+      "norm_bias_weight_decay": 0,
+      "type": "AdamW fresh per run",
+      "warmup_updates": 100,
+      "weight_decay": 0.000125
+    },
+    "precision": "BF16+FP32",
+    "seed": 20261209,
+    "training_commit": "ca0979de64fbc0b99cc4e6d049d4bc228dbf68c3"
+  }
+}
