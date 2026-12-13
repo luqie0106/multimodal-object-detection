@@ -62,11 +62,15 @@ def paired(table, base):
                 "fraction_positive": float((d[1:, j] > 0).mean())} for j, k in enumerate(KEYS)}
 
 
-def evaluate(stems, truth, dims, scene, fold, sources, evid, protocol):
+def evaluate(manifest, truth, dims, scene, fold, sources, evid, protocol, *, ecdet_order=None):
     import r38_r39_evaluate as E
-    weights = C.scene_draws(stems, scene, protocol["bootstrap"]["draws"], protocol["bootstrap"]["seed"])
     report, predictions = {}, {}
     for name, rows in sources.items():
+        # E05 breaks cross-image confidence ties by insertion order. ECDet was
+        # scored in export order; pools in manifest order. Same order all arms.
+        stems = ecdet_order if name == "ECDet" and ecdet_order is not None else manifest
+        # Identical seeded scene draws, with columns indexed by this arm's stems.
+        weights = C.scene_draws(stems, scene, protocol["bootstrap"]["draws"], protocol["bootstrap"]["seed"])
         rec = protocol["sources"][name]
         by_arm, moved = arms(rows, {s: evid[s][name] for s in stems}, dims, stems, protocol)
         scored = {arm: score_table(truth, dims, stems, pred, weights) for arm, pred in by_arm.items()}
@@ -132,7 +136,9 @@ def main():
     gt = C.truth(root, spec, stems)
     sources = C.load_sources(root, protocol, stems)
     evid = {s: C.read_evidence(evidence, s, sources, dims[s]) for s in stems}
-    report, predictions = evaluate(stems, gt, dims, scene, fold, sources, evid, protocol)
+    rec = protocol["sources"]["ECDet"]
+    ecdet_order = list(P.read(E.checked(root, rec))[rec["selector"]])
+    report, predictions = evaluate(stems, gt, dims, scene, fold, sources, evid, protocol, ecdet_order=ecdet_order)
     out.mkdir(parents=True, exist_ok=False)
     files = {}
     for name, by_arm in predictions.items():
