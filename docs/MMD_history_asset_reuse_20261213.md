@@ -46,3 +46,14 @@ Mac 交付目录：`~/Documents/mmd/runs/production/historical-kd-20261213a/deli
 按用户北京时间 13:51 的追加条件，四套裸包均达到 60.7%，全部入选。沿用现有 61.2% 的模型、S2 门、33% 和 Agree20（0.20、分数下界质量分量 0.001、空掩码不降分），不重新拟合、不扫参。逐图以完全相同的原图像素 XYXY 复用旧几何；未命中的提示按同图精确去重后一次提取，并逐池保存对齐缓存。老 61.2% 资产和所有更早回退资产保留。
 
 [冻结计划](evidence/history-reuse-20261213/model-sam-agree-plan.json) · [执行实现 2518285](https://github.com/luqie0106/multimodal-object-detection/tree/2518285/research/historical_sam_agree_20261213)。
+
+四套均已完成离线生产并同步 Mac：`~/Documents/mmd/runs/production/historical-sam-agree-20261213/delivery/<配方>/results.zip`。同实现 CPU 逐字节复现原 61.2% 包 1,000/1,000 TXT，四个裸包也各自重放 1,000/1,000。真实提取共编码 1,000 图和 187,486 个去重后未命中旧缓存的提示，599.08 秒，峰值 reserved 3,742 MiB，GPU 已释放、退出 0。缓存含逐框几何与一致度（约 48 MiB，未提交 Git）；不同提示无误复用。逐包所有类别、框数与裸包一致，未重排以外地新增/删除候选，Mac SHA/CRC 均通过。
+
+| 配方 | 复用精确旧提示的行数 | ZIP SHA 前缀 | 实际线上 |
+| --- | ---: | --- | --- |
+| [RGB60 + SAM33 + Agree20](evidence/history-reuse-20261213/P13-swap3-RGB60x2-SAM33-Agree20.json) | 51,351 | `e40c3a7ba34e` | 待回执 |
+| [RPSB60 + SAM33 + Agree20](evidence/history-reuse-20261213/P13-swap3-RPSB60x2-SAM33-Agree20.json) | 50,949 | `433d10aefb82` | 待回执 |
+| [KD3 + SAM33 + Agree20](evidence/history-reuse-20261213/P13-swap3-KD3x2-SAM33-Agree20.json) | 54,048 | `12aaae7c074c` | 待回执 |
+| [普通续训 + SAM33 + Agree20](evidence/history-reuse-20261213/P13-swap3-Ord3x2-SAM33-Agree20.json) | 54,121 | `eb96436fab34` | 待回执 |
+
+[完整重放](evidence/history-reuse-20261213/model-sam-agree-preflight.json) · [几何提取回执](evidence/history-reuse-20261213/model-sam-agree-extraction.json) · [Mac 验收](evidence/history-reuse-20261213/model-sam-agree-mac-qa.json)。本轮没有提交比赛平台、重跑检测器、开启新训练、调整任何系数或使用付费资源。
