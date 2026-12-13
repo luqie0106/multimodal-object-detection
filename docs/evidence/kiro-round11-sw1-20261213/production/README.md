@@ -11,3 +11,5 @@
 - 天选 runs/production/kiro-round11-sw1-20261213a 与 Mac 同路径，delivery/P13-swap3-SAM33-Agree20-{SW1,SW1_HS}/results.zip。每包 1,000 份平铺 TXT，回读、类别、边界、分序、Top100、CRC 均通过；完整 SHA、单臂开销、原始回执字段见各 JSON。
 - 原始部署目录为天选 runs/research/kiro-round11-sw1-20261213a；run.sh 和 produce.py 放在独立空的生产目录下执行，复用原环境和实现。只在内存中核验 assemble 返回值，不改变输入及输出。
 - Mac 到件后已独立核对两份 ZIP 的 SHA-256、1,000 图文件计数及 CRC，均通过。
+
+**线上回报（北京时间 19:45）：** SW1 为 61.1%（相对 REF 61.2%：−0.1 pp），SW1_HS 为 61.6%，追平原 HS。榜单并列不代表两者预测等价。现有 HS 继续作主包，不追加变体；H600 研究结案不变。[榜分回执](online.json)。
