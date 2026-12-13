@@ -1,0 +1,69 @@
+{
+  "source": "work/historical-kd-production-20261213@99fbbcd4c4b6ba045916d1d02845c758f31c3343",
+  "deployment": {
+    "export_test1000.py": "e27312f8a604e70c83c9eae4f00727d543aa6a08b7e365b4d8fa3c5e52f5388f",
+    "produce.py": "ad323728613990a8db72b01aaee976eec3a7118e4ac1054c10d13be2bf7e5458",
+    "frozen-plan.json": "7b6e25654ce02f06b0ca29e2c30cbc0eef31f1f9d456645d2610558e64e93c5c",
+    "export.sh": "6b6ae6d05ee6f68952e54e8cfbf62d4d617a704cbeaf44f2109f4263568c8226",
+    "run.sh": "69629addcdd8be9ca8f1dcb29994415239649c5d7d2b37b3e8a910e27f13238a"
+  },
+  "root": "runs/production/historical-kd-20261213a",
+  "gpu": "RTX5050 Laptop, single nonblocking flock runs/ops/mmd-next-stage-20261209.gpu.lock, KD then ordinary; fresh detector exports only, no SAM",
+  "cpu": "single shared P13-swap3 publisher; reference 20/20 TXT byte checks; no GPU in fusion",
+  "exports": {
+    "kd": {
+      "start": "2026-12-13T13:37:13+08:00",
+      "end": "2026-12-13T13:42:32+08:00",
+      "exit_code": 0,
+      "resources": {
+        "User time (seconds)": "304.68",
+        "System time (seconds)": "21.31",
+        "Elapsed (wall clock) time (h:mm:ss or m:ss)": "5:18.76",
+        "Maximum resident set size (kbytes)": "2172236",
+        "Exit status": "0"
+      },
+      "seconds": 308.17817187309265,
+      "peak_cuda_allocated_mib": 433.94189453125,
+      "images": 1000,
+      "candidate_sha256": "f5b752f3caddfec193403c1ca8d00aee37c40a279e06b4abca241a1f9e2b2c24",
+      "final_ema_sha256": "357cea8f0d2f57e7a0e45cd4f93a6887182d693bbcf7e1eee1e1bce051cbc70a",
+      "ema_updates": 2100,
+      "identity_sha256": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931",
+      "labels_read": false,
+      "rows": 299987
+    },
+    "ordinary": {
+      "start": "2026-12-13T13:42:32+08:00",
+      "end": "2026-12-13T13:47:55+08:00",
+      "exit_code": 0,
+      "resources": {
+        "User time (seconds)": "305.22",
+        "System time (seconds)": "21.53",
+        "Elapsed (wall clock) time (h:mm:ss or m:ss)": "5:22.72",
+        "Maximum resident set size (kbytes)": "2171152",
+        "Exit status": "0"
+      },
+      "seconds": 308.8704445362091,
+      "peak_cuda_allocated_mib": 433.94189453125,
+      "images": 1000,
+      "candidate_sha256": "8bc8c7153c31486ec0759f135a6862aa9933a0e4bbbec4330584ed4fda389642",
+      "final_ema_sha256": "878977a8ea32210a7f51b52318e6e670dc19b4ffb4ecf6e17577431a3b9f534c",
+      "ema_updates": 2100,
+      "identity_sha256": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931",
+      "labels_read": false,
+      "rows": 299987
+    }
+  },
+  "fusion": {
+    "start": "2026-12-13T13:37:43+08:00",
+    "end": "2026-12-13T13:50:43+08:00",
+    "exit_code": 0,
+    "resources": {
+      "User time (seconds)": "774.87",
+      "System time (seconds)": "3.99",
+      "Elapsed (wall clock) time (h:mm:ss or m:ss)": "13:00.37",
+      "Maximum resident set size (kbytes)": "5373976",
+      "Exit status": "0"
+    }
+  }
+}

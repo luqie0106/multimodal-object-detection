@@ -1,0 +1,129 @@
+{
+  "arm": {
+    "id": "P13-swap3-Ord3x2",
+    "reference": "P13+ECDet2",
+    "mode": "swap",
+    "extra": "ordinary",
+    "weight": 2,
+    "total_weight": 48.5
+  },
+  "plan_sha256": "7b6e25654ce02f06b0ca29e2c30cbc0eef31f1f9d456645d2610558e64e93c5c",
+  "source_sha256": "ad323728613990a8db72b01aaee976eec3a7118e4ac1054c10d13be2bf7e5458",
+  "full_inputs": {
+    "ECDetFull": {
+      "report_sha256": "8cee7033f670b7c8ede40c0cafb0fd4b800593f36b6ec0e7caef4817388625b5",
+      "candidate_sha256": "e7e366ae306a447a2053df772b18c6a7264decd4ee097cc22dc0fe83b20e00b4",
+      "checkpoint_sha256": "1fbfbf7f325660cd2eba5c94a946661b79fce98f2b2ab000c70d1c239e31f937"
+    },
+    "RFFull": {
+      "report_sha256": "8a066860088024a1c28ed662caab43f94b12bce9277b8aae57b654f76c080ea1",
+      "candidate_sha256": "5c52933009e2570ebdccd0d3719ebf8387618f706ed8de8fe2fc5fde00332267",
+      "checkpoint_sha256": "f1d0f8c670a4825e13f2067d25211e366d5c93a37361db57e5353635a7f5bb56"
+    },
+    "C4Full": {
+      "report_sha256": "a2902b5d4e31e319cca179a63d659f1efd218e856b81ff9632a6d73e4b9b9339",
+      "candidate_sha256": "f66b193bd9fdee37b2092225caaaec59424925df749eb240cf185ec25facbfde",
+      "checkpoint_sha256": "45e7e8e0128b87408b63d54049a6b5d258f9a0ba94fad3a1f2576630eb1a4deb"
+    }
+  },
+  "parent_results_sha256": "dad0e85d93a92fe9b8c6504af5b4aa34c2d6907d708cef5ccc377c62a783a630",
+  "extra_input": {
+    "label": "ordinary",
+    "final_ema_sha256": "878977a8ea32210a7f51b52318e6e670dc19b4ffb4ecf6e17577431a3b9f534c",
+    "candidate_sha256": "8bc8c7153c31486ec0759f135a6862aa9933a0e4bbbec4330584ed4fda389642",
+    "images": 1000,
+    "rows": 299987,
+    "identity_sha256": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931",
+    "report_sha256": "1406fa26beca4069cca3f50af9065f6b2e77cc35bfd3ff729b68ee2517ad359c",
+    "source_sha256": "e27312f8a604e70c83c9eae4f00727d543aa6a08b7e365b4d8fa3c5e52f5388f",
+    "contract": {
+      "precision": "FP32",
+      "input_size": [
+        1024,
+        1024
+      ],
+      "topk": 300,
+      "nms": false,
+      "threshold": 0.0,
+      "coordinates": "clipped-original-normalized-cxcywh",
+      "color": "RGB"
+    },
+    "ema_updates": 2100,
+    "new_forward": true,
+    "seconds": 308.8704445362091,
+    "peak_cuda_allocated_mib": 433.94189453125
+  },
+  "reference_txt_checks": 20,
+  "reference_txt_interval": 50,
+  "head": {
+    "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+    "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+    "n_features": 32,
+    "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+  },
+  "base_weights": [
+    0.1590909090909091,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    0.6363636363636364,
+    0.3181818181818182,
+    0.3181818181818182,
+    0.1590909090909091,
+    0.3181818181818182,
+    2,
+    2,
+    4,
+    4,
+    0.5,
+    0.5,
+    4,
+    4
+  ],
+  "context_weights": {
+    "C3": 4,
+    "Best": 4,
+    "C4": 4
+  },
+  "rf_slot14": "RFFull",
+  "r34_slot19": "R34",
+  "c4_wbf_and_native": "C4Full",
+  "streams_after_context": [
+    [
+      "R45Final",
+      4.0
+    ],
+    [
+      "R45Best",
+      4.0
+    ],
+    [
+      "ECDetFull",
+      2
+    ],
+    [
+      "ordinary",
+      2
+    ]
+  ],
+  "audit": {
+    "images": 1000,
+    "boxes": 99952,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "f1c2a9fc1f32195ae4a6e77a0bd9473217b5141fd636cd0ae1bd76025c82e1d8"
+  },
+  "results_sha256": "0c3073fb214bd125c012ea9e01d7384b61e1df399ea62e60431b320ed2782923",
+  "results_bytes": 2505557,
+  "prediction_sha256": "342553cabbb778d76e47cbb2951e4c3e018b7db7872952e10267c61f22055673",
+  "directory": "runs/production/historical-kd-20261213a/delivery/P13-swap3-Ord3x2",
+  "submitted": false,
+  "score": null,
+  "elapsed_seconds": 153.61566922999918,
+  "total_seconds": 769.3039498830913,
+  "peak_rss_mib": 5248.0234375,
+  "exit_code": 0
+}
