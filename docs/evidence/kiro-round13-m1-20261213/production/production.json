@@ -1,0 +1,60 @@
+{
+ "kiro": "a6af35b573e2808e787897016dd93807657f6641",
+ "frozen": {
+  "lambda": 0.03,
+  "min_iou_to_primary": 0.5,
+  "max_iou_to_primary": 0.995,
+  "source": "HG1 protocol unchanged; X_HS = arm X + SAM-box hedges of its (possibly moved, rescored) primaries; MR rows get no hedge"
+ },
+ "alpha": 0.5,
+ "ref_sha256": "d05dc4d4adef491d44f687dcb5e2a7b679e654a889246cefd35f0779a6c20f62",
+ "hs_sha256": "ddd8b273b3ff76f8f998a9e189de15573fba55bca66bb7937d7aa146cda0dcda",
+ "s0_sha256": "1536903f2f77b5f666da2b650ec664fae8b478cb54f1d6d46b89966b355417c7",
+ "cache_digest": "a8bff43f6238316b02ca1a2ee10d154f5b46fc944830f81cdd9648dd76498682",
+ "ref_hs_txt_byte_exact": true,
+ "stable_top100": true,
+ "train_images": 2000,
+ "test_images": 1000,
+ "memory_searches": 1,
+ "memory_sha256": "8888cd93a837da1b04ba326915bfd2b5639aab2fa5f215718e097f1272c8a1ab",
+ "timing_shared_s": {
+  "train_signature_s": 56.5,
+  "query_s": 43.6
+ },
+ "images_with_neighbours": 249,
+ "neighbours": 630,
+ "verified": 1549,
+ "package": {
+  "MG": {
+   "moved_primaries_retained": 856,
+   "images_retaining_moved": 165,
+   "eligible": 0,
+   "kept": 0,
+   "displaced": 0,
+   "max_rows": 100,
+   "zip_sha256": "14bf859427cfac0364d7c5156db6e41d43c5534da56bb8dc252aa40bc4478da0",
+   "archive_rows": 99978,
+   "predictions_sha256": "126e28110252c4bff2a2ed681cce0aa29b182066f0b4db96c1810d2767f4e740",
+   "receipt_sha256": "1bf4dd1ded88182031750fbf0a6be87d4866fdbaa0de297c14fe18a5bb64182b",
+   "moved_after_rounding": 856,
+   "affected_images": 165
+  },
+  "MG_HS": {
+   "moved_primaries_retained": 856,
+   "images_retaining_moved": 165,
+   "eligible": 94459,
+   "kept": 5395,
+   "displaced": 5373,
+   "max_rows": 100,
+   "zip_sha256": "a79ade7b81dde459b74bba386697ba2cf43e058f618884477e3a1b119481e0c7",
+   "archive_rows": 100000,
+   "predictions_sha256": "dde6a085d7bd1d9655593b836f9f4ead3e981238bdb31bfaa770bb01b543a5b5",
+   "receipt_sha256": "e24cc2048432d3fa19bec6a37d4c134874671d443bd026bdb3da3509aacb80b1",
+   "images_changed_vs_HS": 165
+  }
+ },
+ "gpu": 0,
+ "submitted": false,
+ "online_score": null,
+ "seconds": 114.40224909002427
+}

@@ -1,0 +1,34 @@
+{
+ "arm": "MG",
+ "counts": {
+  "images": 1000,
+  "images_with_memory_object": 172,
+  "memory_objects": 875,
+  "assigned_primaries": 856,
+  "recall_candidates": 19,
+  "package_rows": 99978,
+  "output_rows": 99978
+ },
+ "archive_boxes": 99978,
+ "results_zip_sha256": "14bf859427cfac0364d7c5156db6e41d43c5534da56bb8dc252aa40bc4478da0",
+ "inputs_sha256": {
+  "package": "d05dc4d4adef491d44f687dcb5e2a7b679e654a889246cefd35f0779a6c20f62",
+  "s0": null
+ },
+ "train_root": "datasets/Train2000",
+ "train_images": 2000,
+ "images": "datasets/Test1000/visible",
+ "evidence": null,
+ "source_name": "base",
+ "identity": {
+  "protocol_sha256": "1a33c3cdbff6d54f508a3b804461e133828a71cfd006f1fda4d484e89027d89a",
+  "memory_sha256": "d20f023d1522a2cbad2511016ffa97e29e4ecd983a1ff186df98695d74e1f554",
+  "hedge_sha256": "775c64197222b8f89f104a9245fe2b113b8b663e0d0bf2498b8839ae927ee6b1"
+ },
+ "labels_read": "training labels only",
+ "timing_s": {
+  "train_signature_s": 56.5,
+  "query_s": 43.6
+ },
+ "exit_code": 0
+}

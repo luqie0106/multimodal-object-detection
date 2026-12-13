@@ -1,0 +1,35 @@
+{
+  "main_read": "8e52bb473c44446543f1801f9244a7adb0cd3aa6",
+  "kiro": "a6af35b573e2808e787897016dd93807657f6641",
+  "unit": "mmd-kiro-round13-m1-produce-20261213a",
+  "directory": "runs/production/kiro-round13-m1-20261213a",
+  "started": "2026-12-13T21:49:31+08:00",
+  "finished": "2026-12-13T21:51:26+08:00",
+  "exit": 0,
+  "wall_s": 114.57,
+  "cpu_s": 107.63,
+  "peak_RSS_KiB": 295256,
+  "swaps": 0,
+  "gpu": 0,
+  "gpu_lock": false,
+  "cpu_threads": 1,
+  "nice": 19,
+  "ionice": "idle",
+  "cgroup_cap_GiB": 6,
+  "cgroup_swap_max": 0,
+  "training_labels": "Train2000 only",
+  "test_labels": false,
+  "submitted": false,
+  "files": {
+    "MG": "runs/production/kiro-round13-m1-20261213a/delivery/P13-swap3-SAM33-Agree20-MG/results.zip",
+    "MG_HS": "runs/production/kiro-round13-m1-20261213a/delivery/P13-swap3-SAM33-Agree20-MG_HS/results.zip"
+  },
+  "sha256": {
+    "MG.json": "1bf4dd1ded88182031750fbf0a6be87d4866fdbaa0de297c14fe18a5bb64182b",
+    "MG_HS.json": "e24cc2048432d3fa19bec6a37d4c134874671d443bd026bdb3da3509aacb80b1",
+    "dual.py": "43e736103b1bf3ef1594463b33a79de156d96f601b1d4b297413d18df165ef4b",
+    "production.json": "433ae3a7d11657dc66c94733324e3522653f05fb9cf60760b9964f4fb8ebab96",
+    "run.sh": "89e98d7a22510bb47866cacab752bdbaf56f254c0f31face969abe41c173e5a4",
+    "src.sha256": "b046455c4b6821ca38bede67eb100c26f74d62ece93eb6d84ac9ae570531a197"
+  }
+}
