@@ -46,7 +46,11 @@ with ZipFile(z33) as old:
         assert M.np.array_equal(M.np.load(agree,allow_pickle=False),q)
         original=old.read(stem+".txt")
         assert M.text(orig)==original
-        geometry=M.interpolate(boxes,ev,size,M.params["strategies"]["S2"],50)
+        target,_,_=M.C.apply(boxes,ev,size,"S2",M.params["strategies"]["S2"])
+        # Same full-precision interpolation as the previous frozen SAM50 production.
+        geometry=[x if x is y else M.C.Box(x.category,
+                  tuple(i+.50*(j-i) for i,j in zip(x.xywh,y.xywh)),x.confidence)
+                  for x,y in zip(boxes,target)]
         tmp=[]
         for b,v in zip(geometry,q):
             s=b.confidence
