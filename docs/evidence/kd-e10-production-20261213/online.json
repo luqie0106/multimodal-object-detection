@@ -1,0 +1,23 @@
+{
+  "source": "owner-reported contest leaderboard",
+  "reported_at": "2026-12-13T20:04:41+08:00",
+  "metric": "displayed mAP50-95",
+  "results": [
+    {
+      "recipe": "P13-swap3-KD10x2-SAM33-Agree20",
+      "displayed_score": 0.611,
+      "package_sha256": "47219e9e72bb27b1fedbe55581b07976d0bf24652006f4c69f4bd6d4715502b9",
+      "reference": "P13-swap3-RGB60x2-SAM33-Agree20",
+      "reference_displayed_score": 0.611
+    },
+    {
+      "recipe": "P13-swap3-KD10x2-SAM33-Agree20-HS",
+      "displayed_score": 0.616,
+      "package_sha256": "5c11a56de213b622216a3f06766f7eef89d5a4f617fe769b3452348131a05c11",
+      "reference": "original P13-swap3-SAM33-Agree20-HS",
+      "reference_displayed_score": 0.616,
+      "reference_note": "Benchmark only: original HS has no RGB60/KD slot; this is not an isolated estimate of KD's effect."
+    }
+  ],
+  "verdict": "No confirmed leaderboard improvement at displayed precision. Underlying precision and rank change are not known for these KD submissions. Separate from SW1_HS. Existing H600 research conclusion unchanged."
+}
