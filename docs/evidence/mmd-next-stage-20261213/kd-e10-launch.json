@@ -1,0 +1,83 @@
+{
+  "execution.json": {
+    "gpu_limit_s": 6300,
+    "gpu_wall_s": 0.0,
+    "source": "bcbc81b0e777847a07accaeddd36be7af2e31568",
+    "stages": [
+      {
+        "command": [
+          "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python",
+          "-B",
+          "-m",
+          "research.heterogeneous_kd.train",
+          "--root",
+          "/home/luqie/projects/mmd",
+          "--mode",
+          "train",
+          "--arm",
+          "ordinary",
+          "--run",
+          "/home/luqie/projects/mmd/runs/ops/kd-e10-20261213/paired-01/ordinary",
+          "--extend-e3",
+          "--epochs",
+          "10",
+          "--seed",
+          "20261209",
+          "--skip-export",
+          "--device",
+          "cuda"
+        ],
+        "gpu": true,
+        "name": "ordinary-train",
+        "start_unix": 1797154082.5100958,
+        "timeout_s": 6285
+      }
+    ],
+    "start_unix": 1797154082.5100107,
+    "wall_limit_s": 8700
+  },
+  "ordinary/resume_verification.json": {
+    "checkpoint_sha256": "65dd420dac02e97beabf29e186901d129f2047687fc80c66ed1326dee7d19249",
+    "ema_updates": 2100,
+    "global_update": 2100,
+    "next_epoch": 3,
+    "restored": {
+      "ema": true,
+      "model": true,
+      "optimizer": true
+    },
+    "rng_exact": true,
+    "rng_restored_at_pre_forward_boundary": true,
+    "scheduler": {
+      "global_update": 2100,
+      "policy": "linear-100-then-constant-v1"
+    }
+  },
+  "ordinary/resource_preflight.json": {
+    "compute_apps": "",
+    "cuda_free_before_bytes": 8036352000,
+    "cuda_total_bytes": 8145141760,
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU, 12, 8151, 0",
+    "max_rss_platform_units": 469016,
+    "meminfo": {
+      "MemAvailable": 12632144,
+      "SwapFree": 10746108
+    },
+    "memory_psi": [
+      "some avg10=0.00 avg60=0.00 avg300=0.00 total=1538866264",
+      "full avg10=0.00 avg60=0.00 avg300=0.00 total=1319370327"
+    ]
+  },
+  "unit": "mmd-kd-e10-pair-20261213a.service",
+  "invocation": "1769cd77a02f469abf5d6a8ab3cf2d0c",
+  "state": "ordinary-e3-restored; active at initial handoff, not completion",
+  "branch": "research/kd-e10-20261213",
+  "runtime_max_s": 8680,
+  "kill_grace_s": 5,
+  "gpu_process_timeout_margin_s": 15,
+  "charge": "monotonic elapsed of all train/export processes including I/O and preflight, accumulated at each stage exit",
+  "recipe": "paired_e10.py e3->e10, e6 intermediate, H600 + 2 fixed no-Full pools per milestone, no automatic retries",
+  "output": "runs/ops/kd-e10-20261213/paired-01",
+  "launcher": "source-bcbc81b/research/heterogeneous_kd/paired_e10.py"
+}
