@@ -1,0 +1,51 @@
+{
+  "id": "SW1",
+  "title": "SAM-witness credit: the R31 RealCredit recipe with the unused SAM mask fields as the witness (CPU)",
+  "frozen_on": "2026-12-13, before any SW1 head was fitted or scored on project data",
+  "mechanism": "SAM-G1 stores, for every prompt in H600 and in the Test1000 production cache, the mask box, area, pixels inside the prompt, SAM's own predicted IoU, stability, connected components and largest-component share. Production reads only the mask box (S2 gate, Agree20 q). The only post-processing that transferred above its H600 estimate used an independent observation as a ranking witness (R31 RealCredit with IR parents: OOF +0.40, H600 +0.77, online +1.0; Agree20: H600 -0.07/-0.001, online +0.2). SW1 asks whether the unused SAM fields are such a witness.",
+  "scope": "H600 only for evaluation: SAM-G1 pools P2E2/P13E2 with the production geometry S0 + 0.33 (S2 - S0) and the frozen production Agree20 scores (N1/HG1 SCORE_BANK). No Test1000 for any choice, no detector, fusion or SAM run, no GPU. Classes, geometry and row sets of the primaries are unchanged; only confidences change.",
+  "reference": {"intensity": 0.33, "scores": "frozen Agree20 bank of each pool"},
+  "features": {
+    "context": ["score: REF confidence", "rank: rank of the row in its image by REF confidence / 100",
+                "log_side: log2 sqrt(box area px)", "log_aspect: ln(w/h)",
+                "dup_iou: max IoU to a higher-ranked same-class row of the image", "low_res: image width <= 640"],
+    "sam": ["q: IoU(prompt, mask box)", "iou_pred", "stability", "fill: inside / prompt area",
+            "spill: 1 - inside / mask area", "ncomp", "largest",
+            "out_l/out_t/out_r/out_b: outward SAM edge move / prompt extent per edge"],
+    "missing": "SAM fields are NaN for empty masks; non-finite values become NaN",
+    "excluded": "class id and image id (R31 rule)"
+  },
+  "target": "fraction of the ten official IoU thresholds at which the row is a true positive under e05.score_competition on the REF ranking (duplicates and unmatched rows score 0), as R31",
+  "head": {"max_iter": 80, "max_leaf_nodes": 15, "min_samples_leaf": 100, "l2_regularization": 1.0,
+           "learning_rate": 0.08, "early_stopping": false, "random_state": 31},
+  "head_source": "R31 RealCredit HistGradientBoostingRegressor parameters (r31_astra_config.json), unchanged",
+  "score": {"rule": "sqrt(s * clip(u, .001, 1)), stable sort, no NMS; Top100 unchanged (rows are already <= 100)", "clip": [0.001, 1.0]},
+  "folds": "the 5 frozen scene folds of the SAM-G1 h600() spec (the bootstrap and N1/HG1 folds); OOF over valid rows",
+  "hedge": {"lambda": 0.03, "min_iou_to_primary": 0.5, "max_iou_to_primary": 0.995,
+            "source": "HG1 protocol, unchanged; SW1_HS hedges score lambda x the SW1 confidence of their primary"},
+  "arms": {
+    "REF": "production rows (SAM33 geometry, Agree20 scores)",
+    "SW1": "REF rescored with the OOF head on context + SAM fields",
+    "SW1_CTX": "control: same head on context fields only (separates the SAM witness from re-learning the ranking)",
+    "HS": "REF + HG1 SAM hedges (the current online best form)",
+    "SW1_HS": "SW1 + HG1 SAM hedges"
+  },
+  "decision": {
+    "ap50_floor_pp": -0.10,
+    "owner_floor_pp": -0.03,
+    "min_P2E2_folds_positive": 3,
+    "track1": "SW1 vs REF. candidate: both pools delta mAP > 0, both AP50 deltas >= -0.10, >= 3/5 P2E2 folds positive, and SW1 - SW1_CTX > 0 in both pools. owner-decision: one pool > 0, the other >= -0.03, AP50 ok, SW1 - SW1_CTX > 0 in at least one pool. close: otherwise.",
+    "track2": "SW1_HS vs HS with the same rule and the same SAM-over-context condition; close whenever track 1 is close. Online use also needs the HG1 rule interpretation.",
+    "ci": "reported, not a gate: H600 underestimated the three independent SAM post-fusion effects by +0.24..+0.29 pp (round-11 report section 2)",
+    "fixed": "no change of features, target, head parameters, score rule, folds or pools after any SW1 number is seen; no class-wise heads"
+  },
+  "strata": "mechanism only: for SAM33 vs S0 (same scores), HS vs REF and SW1 vs REF, paired deltas inside 360p/1080p and, with --scene-groups, new/shared-scene images, plus the difference with the same scene draws",
+  "production": {
+    "deploy_pool": "P13E2",
+    "deploy_head": "same parameters fitted on all valid rows of the P13E2 REF (no-Full proxy of the P13-swap3 lineage); the shift to Full-pool rows on Test1000 is the same one the production fusion heads already carry",
+    "packages": "at most two, each only after owner authorization: SW1 on the 61.2 P13-swap3 SAM33+Agree20 package (track 1) and SW1_HS from the same package (track 2, if the HG1 interpretation stands)",
+    "inputs": "the package S0 rows (fused_predictions), its Test1000 SAM cache (sam-dose geometry-cache, source 'base') and its Agree20 rows; no GPU"
+  },
+  "stop": "close -> SW1 ends, no variants. Online not above its base package -> SW1 ends; the base package stays. Online above -> keep, no coefficient or feature search.",
+  "bootstrap": {"draws": 600, "seed": 20261207, "scenes": "SAM-G1 h600() scene map (same draws as N1/N2/HG1)"}
+}

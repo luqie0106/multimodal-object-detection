@@ -1,0 +1,72 @@
+{
+ "kiro_commit": "3c79cbb1fc7fead11e5836308e4f1745401f889d",
+ "main": "224388ee102a9c05fe8f26479c2b153f028cbcb6",
+ "source": "Mac detached git worktree -> git archive of witness and pinned hedge/sam_next dependencies; tx isolated files verified from deployed-sha256.txt",
+ "unit": "mmd-kiro-sw1-20261213a",
+ "src_tx": "runs/research/kiro-round11-sw1-20261213a",
+ "result_tx": "runs/research/kiro-witness/sw1-h600",
+ "started": "2026-12-13T19:34:34+08:00",
+ "ended": "2026-12-13T19:36:47+08:00",
+ "resources": {
+  "wall_s": 133.42,
+  "cpu_s": 133.21,
+  "rss_KiB": 422688,
+  "swaps": 0,
+  "exit": 0
+ },
+ "requested": {
+  "threads": 1,
+  "nice": 19,
+  "ionice": "idle",
+  "MemoryMax_GiB": 6,
+  "MemorySwapMax": 0,
+  "RuntimeMaxSec": 1795,
+  "TimeoutStopSec": 5
+ },
+ "gpu": 0,
+ "Test1000": false,
+ "production": false,
+ "protocol_changes": false,
+ "checks": {
+  "P2E2": {
+   "rows": 59946,
+   "REF_exact": true,
+   "HS_exact": true,
+   "HS_counts_exact": true,
+   "fold_SW1_minus_CTX_pp": [
+    -0.06010746120281851,
+    -0.3690394847613798,
+    -0.12220528315004531,
+    -0.03820774223652901,
+    0.10185098917014912
+   ]
+  },
+  "P13E2": {
+   "rows": 59968,
+   "REF_exact": true,
+   "HS_exact": true,
+   "HS_counts_exact": true,
+   "fold_SW1_minus_CTX_pp": [
+    0.04999141877213287,
+    -0.22776753127561333,
+    -0.045619894598625255,
+    0.03233958249110325,
+    0.13863590513690793
+   ]
+  }
+ },
+ "head_origin": "HGB sklearn; fitted only after out-of-fold evaluation on all P13E2 validation rows. Never used to produce OOF metrics. Not approved for production; do not unpickle unverified files.",
+ "checksum": {
+  "report.json": "099b52720574fc4392433dfe91680e00a280387769b23f37f66effd124019ee4",
+  "head-P13E2.pkl": "4667d4ae9570efde682b71692b676d345de740b9d33f12390ac5d6ee3acfddbb",
+  "protocol.json": "4060436d8f442881f480102df4b80c17548f147346092aa8e145c3207471f6b0",
+  "preflight.json": "db975bf35a715dbfb6a306679f89f61e1501dfbc0ac6480de800cf29d6a4285f"
+ },
+ "systemd_including_preflight": {
+  "wall_s": 133.578,
+  "cpu_s": 133.354,
+  "peak_MiB": 397.4,
+  "swap_bytes": 0,
+  "exit": 0
+ }
+}
