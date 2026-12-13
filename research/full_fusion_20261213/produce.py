@@ -1,4 +1,4 @@
-"""Three offline competition recipes. Use tx project root and its R45 production environment."""
+"""One fixed P2-add3 half-weight comparison. Use tx project root and its R45 production environment."""
 import os
 import resource
 import sys
@@ -45,7 +45,8 @@ def main():
     assert __debug__ and os.environ['CUDA_VISIBLE_DEVICES'] == ''
     checked(past / 'run/frozen-plan.json', plan['historical_plan_sha256'])
     registry = read(checked(past / 'run/registry.json', plan['historical_registry_sha256']))
-    prior = registry['P13+ECDet2']
+    prior = registry['P2+ECDet2']
+    prev = plan['previous_add']
     head = prior['head']
     model = joblib.load(checked(root / head['path'], head['sha256']))
     assert case['method'] == 'TransferExpanded' and model.n_features_in_ == 32 and case['c4_nms'] == .7
@@ -55,6 +56,7 @@ def main():
         rep = read(report)
         assert rep['split'] == 'Test1000' and rep['images'] == 1000 and rep['exit_code'] == 0, name
         assert rep['checkpoint_sha256'] == sha and rep['labels_read'] is False and rep['ema_used'] is True, name
+        assert rep['candidate_sha256'] == prev['full_candidate_sha256'][name], name
         full_rc[name] = dict(report_sha256=P.sha(report), candidate_sha256=rep['candidate_sha256'], checkpoint_sha256=sha)
 
     stems, native, weights, base = P.load_base()
@@ -77,10 +79,11 @@ def main():
     for name, rec in full_rc.items():
         raw = load_bank(full / name, rec['candidate_sha256'], stems)
         streams[name] = stream(raw, stems)
-        if name == 'C4Full':
-            c4 = raw
-        if name == 'RFFull':
-            rf = raw
+    del raw
+    P._S['jobs']['prior-add'] = (case, prev['streams_after_context'], prior['job']['tau'], model)
+    with ZipFile(checked(root / prev['directory'] / 'results.zip', prev['results_sha256'])) as z:
+        assert all(z.read(s + '.txt') == text(P.predict((s, 'prior-add'))[1]) for s in stems[::50])
+    print('P2-add3 20/20 TXT replay matched')
     print('Ready', time.monotonic() - start)
     for arm in plan['arms']:
         key, ref = arm['id'], arm['reference']
@@ -89,16 +92,9 @@ def main():
         t0 = time.monotonic()
         job = registry[ref]['job']
         adds = job['r45'] + job['family']
-        if arm['mode'] == 'append':
-            P._S.update(native=native, prepared=base)
-            adds = adds + plan['full_weights_order']
-        else:
-            assert arm['mode'] == 'swap' and job['family'] == [['ECDet', 2]]
-            assert (weights[14], case['additions']['C4']) == (4, 4)
-            # F4 is zero-based slot 14 per r32_production.base(). Native C4 feeds both WBF and NMS90 supplement.
-            swapped = {s: [*base[s][:14], nms(rf[s], .7), *base[s][15:]] for s in stems}
-            P._S.update(native={**native, 'C4': c4}, prepared=swapped)
-            adds = job['r45'] + [['ECDetFull', 2]]
+        assert arm['mode'] == 'append' and adds == prev['streams_after_context'][:3]
+        assert plan['full_weights_order'] == [[k, w / 2] for k, w in prev['streams_after_context'][3:]]
+        adds = adds + plan['full_weights_order']
         total = sum(weights) + sum(case['additions'].values()) + sum(w for _, w in adds)
         assert total == arm['total_weight']
         P._S['jobs'][key] = (case, adds, job['tau'], model)
@@ -113,8 +109,8 @@ def main():
         receipt = dict(arm=arm, plan_sha256=P.sha(plan_file), source_sha256=P.sha(__file__), full_inputs=full_rc,
                        historical_results_sha256=plan['historical_results_sha256'][ref], reference_txt_checks=20,
                        reference_txt_interval=50, head=head, base_weights=weights, context_weights=case['additions'],
-                       rf_slot14='RFFull' if arm['mode'] == 'swap' else 'F', r34_slot19='R34',
-                       c4_wbf_and_native='C4Full' if arm['mode'] == 'swap' else 'C4',
+                       previous_add_sha256=prev['results_sha256'], previous_add_txt_checks=20,
+                       rf_slot14='F', r34_slot19='R34', c4_wbf_and_native='C4', c4_and_best_native_scale=4/total,
                        streams_after_context=adds, audit=audit, results_sha256=P.sha(path), results_bytes=path.stat().st_size,
                        prediction_sha256=P.sha(cache), directory=str(dest.relative_to(root)), submitted=False, score=None,
                        elapsed_seconds=time.monotonic() - t0, total_seconds=time.monotonic() - start,
