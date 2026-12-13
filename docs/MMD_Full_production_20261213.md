@@ -146,8 +146,10 @@ Mac 副本已核验 SHA 和 CRC。与旧包逐行比较，99,978 个候选的类
 
 | 档位 | ZIP SHA 前缀 | 线上 |
 | --- | --- | --- |
-| 25% | `9607b50f6232` | 待回执 |
-| 50% | `a6a9d092ac15` | 待回执 |
-| 66% | `b6da87b7346d` | 待回执 |
+| 25% | `9607b50f6232` | 60.9%，用户确认 |
+| 50% | `a6a9d092ac15` | 61.0%，用户确认 |
+| 66% | `b6da87b7346d` | 60.8%，用户确认 |
 
 Mac：`~/Documents/mmd/runs/production/sam-dose-20261213/delivery/P13-swap3-SAM{25,50,66}/results.zip`（三个目录各取一份）。[冻结配方](evidence/full-production-20261213/sam-dose-first-recipe.json) · [25% 回执](evidence/full-production-20261213/sam-dose-25-receipt.json) · [50% 回执](evidence/full-production-20261213/sam-dose-50-receipt.json) · [66% 回执](evidence/full-production-20261213/sam-dose-66-receipt.json) · [隔离实现](https://github.com/luqie0106/multimodal-object-detection/tree/abbf996423a47d23109232205f2482ed6039fff7/research/sam_dose_20261213)。16.7% 仍待第一批线上反馈；不改原 G1 科研结论。
+
+[第一批线上回执](evidence/full-production-20261213/sam-dose-online.json)：新增三档均未超过 61.0%，按停止条件结案。保留 33% 为主包、50% 为同分备选、原 60.6% 配方为回退；未执行 16.7%，不再扫描强度，不追加 Depth。榜分只用于本次赛事生产，原 G1 科研结论不变。
