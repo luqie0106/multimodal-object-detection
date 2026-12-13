@@ -135,3 +135,5 @@ SAM 释放 GPU 后，S0 74 图探针通过（9.81 秒、峰值 reserved 902 MiB�
 Mac 副本已核验 SHA 和 CRC。与旧包逐行比较，99,978 个候选的类别、置信度、数量及顺序均不变，97,436 行坐标有变化。旧 60.6% ZIP 未改。交付 `~/Documents/mmd/runs/production/sam-p13-swap3-33-20261213/delivery/results.zip`，SHA-256 `e7d702a7adbf738f1720ebb0cbaacfe0491c9ca1d97e3ddeaec7d56870bd6833`。未代提交，线上结果待用户回执；若未超过 60.6%，关闭 SAM 比赛生产方向。原 G1 科研结案不变，不测试其他强度或 Depth。
 
 [冻结配方](evidence/full-production-20261213/sam33-production-recipe.json) · [执行回执](evidence/full-production-20261213/sam33-production-receipt.json) · [隔离实现 8ef0b45](https://github.com/luqie0106/multimodal-object-detection/tree/8ef0b45fe5cde255c035dfad46225128afd91108/research/sam_p13_swap3_33_20261213)。
+
+线上更新（北京时间 13:09）：用户回报 P13-swap3 + SAM 33% 正式榜分 **61.0%**，较同底包 **60.6%** 高 **0.4 pp**，刷新最佳。保留该冻结包及原有 60.6% 回退资产。本次上线试验通过「超过 60.6%」的生产条件，但只是一份同一测试集上的对照；原 G1 独立科研裁决不变。不据此增加试验强度或 Depth。[线上回执](evidence/full-production-20261213/sam33-production-online.json)。
