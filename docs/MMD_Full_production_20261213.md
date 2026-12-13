@@ -45,7 +45,9 @@
 | 方案 | 冻结变化 | 总权重 | 框数 | ZIP SHA-256 前缀 | 线上 |
 | --- | --- | ---: | ---: | --- | --- |
 | P13-add3 | P13 加 ECDetFull×2、RFFull×4、C4Full×4 | 56.5 | 99,889 | `a1afbecb4435` | 60.5%，用户提交后确认，与旧最佳打平 |
-| P2-add3 | P2 同样追加 | 52.5 | 99,835 | `70808ca48e3c` | 未获回执 |
-| P13-swap3 | P13 等权替换 ECDet、RF 与 C4；C4 的 WBF 和原生补框同步替换，保留 R34 | 46.5 | 99,978 | `dad0e85d93a9` | 未获回执 |
+| P2-add3 | P2 同样追加 | 52.5 | 99,835 | `70808ca48e3c` | 60.6%，用户提交后确认 |
+| P13-swap3 | P13 等权替换 ECDet、RF 与 C4；C4 的 WBF 和原生补框同步替换，保留 R34 | 46.5 | 99,978 | `dad0e85d93a9` | 60.6%，用户提交后确认 |
 
 文件在 Mac 的 `~/Documents/mmd/runs/production/full-fusion-20261213a/delivery/<方案>/results.zip`，完整 SHA 与输入身份见[冻结配方](evidence/full-production-20261213/fusion-frozen-plan.json)、[P13-add3](evidence/full-production-20261213/fusion-P13-add3.json)、[P2-add3](evidence/full-production-20261213/fusion-P2-add3.json)、[P13-swap3](evidence/full-production-20261213/fusion-P13-swap3.json)和[独立线上回执](evidence/full-production-20261213/fusion-online-scores.json)。冻结 manifest 中的 `submitted=false` 表示生成时未提交，不回写历史。研究实现保持在独立分支。60.5% 是比赛生产结果，不能单独归因于任一亲本，也不构成泛化证据。
+
+用户更新：P2-add3 与 P13-swap3 线上并列 **60.6%**，刷新旧最佳 0.1 pp。P13-add3 仍为 60.5%。P2-add3 和 P13-swap3 的基底与干预方式不同，不能据并列结果断言追加或替换整体更优，更不据此归因到单个亲本。
