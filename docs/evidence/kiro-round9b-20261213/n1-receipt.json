@@ -1,0 +1,43 @@
+{
+  "id": "20261213-kiro-round9b-n1",
+  "scope": "SAM-G1 cached evidence on H600 no-Full proxies only. No leaderboard, Test1000, GPU inference, detector training, production edits or new paid services.",
+  "implementation": {
+    "repo": "LouisLu010/multimodal-object-detection",
+    "commit": "3e6860b3d396e680fd736211190e5d7a279f0412",
+    "source": "research/kiro/sam_next",
+    "method": "git archive from pinned detached Mac worktree to dedicated TX src-n1; unchanged blend.py, rule.py and protocol.json verified against report.identity",
+    "launch_sha256": "93d37e65f4b7b559bb1d0059c965675710a6b825f846c2becdf0e3dc826c7c51",
+    "host_base_commit": "2083d5b92b1c7edcd2a7e19880832fbc9caa95e1",
+    "note": "launch.sh records TX enclosing checkout HEAD, not the archived Kiro implementation. report.identity.evidence_config.device_type refers to the existing SAM-G1 cache producer."
+  },
+  "main_evidence_base": "2f8fd8555add548c0a55a6a1b4e7faa07226e797",
+  "tx_directory": "runs/research/kiro-sam-n",
+  "entry": "source /home/luqie/projects/mmd/runs/research/kiro-sam-n/src-n1/env.sh; bash \"$d/src-n1/research/kiro/sam_next/launch.sh\" n1",
+  "cpu_python": "runs/ops/r45-production-20261207/prodenv/bin/python",
+  "source_g1": "runs/research/sam-geometry-20261212/src/research/sam_geometry_20261212",
+  "scene_groups": "runs/val/mmd-r4a-scene-reviewed.json",
+  "scene_sha256": "2f81b0167c74afae5fb2ae193dafdd32b49ffa26d9dcd754158fdb5207e9deb2",
+  "scene_identity": "600/600 scene IDs match the frozen fold file. Of 600, 455 share a scene with Train1400.",
+  "design": "Per pool, five scene folds: fit on four, evaluate on fifth. 600 paired scene bootstrap draws, seed 20261207. Frozen original Agree20 confidences for all arms, including S0. baseline_check is pre-Agree20; arms.REF is post-Agree20. No production authorization inferred for fits_all600 or specs_all600.",
+  "bank": "scores/score-replay.json; existing e96f05a replay() + E.save_bank(). Original proxy receipts match both score-bank controls, unchanged categories/coordinates and all five REF metrics exactly.",
+  "reference_match": {
+    "baseline_pre_score_ref_map": true,
+    "score_bank_identity": true,
+    "scored_ref_all_five_metrics": true
+  },
+  "run": {
+    "started": "2026-12-13T14:33:36+08:00",
+    "ended": "2026-12-13T14:34:23+08:00",
+    "unit": "mmd-kiro-r9b-n1-20261213",
+    "wall_s": 47.74,
+    "usr_s": 47.52,
+    "sys_s": 0.21,
+    "peak_rss_KiB": 313980,
+    "unit_swap_bytes": 0,
+    "gpu": 0,
+    "exit_code": 0
+  },
+  "report": "n1-v1/report.json",
+  "report_sha256": "99b48b8652f2834ba5fa02d36757d946f31fc4dfffa7fee86da1dbb26335c56d",
+  "score_replay_sha256": "fe464d11e237ca3c8f9de07fd5b46ebbfb47b8d26254e3f7b9f12f82d95c070d"
+}
