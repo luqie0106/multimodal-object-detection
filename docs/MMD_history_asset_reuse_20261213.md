@@ -64,4 +64,4 @@ Mac 交付目录：`~/Documents/mmd/runs/production/historical-kd-20261213a/deli
 
 按后续单次授权，仅将 61.2% 的 RPSB 备选包的 S2 坐标介入量从 33% 提至 50%；融合、S2 门及 Agree20 不变。复用逐框几何与一致度，CPU 先将 RPSB SAM33 的 1,000 张 TXT 逐字节重放，再生成 SAM50。Mac 验收 1,000 张、99,957 框，类别、置信度、框数及顺序均不变；ZIP SHA 和 CRC 一致。正式回放 4.86 秒、GPU 0、退出 0；初次调用的旧强度助手不接受 50，使用已验证的 SAM50 插值写法修正，未产生或提交失败包。两份 61.2% 与其他回退资产均保留。
 
-Mac 路径：`~/Documents/mmd/runs/production/rpsb-sam50-agree20-20261213/delivery/P13-swap3-RPSB60x2-SAM50-Agree20/results.zip`。SHA 前缀 `9343426d2f01`。未代提交，榜分待回执。[冻结配方](evidence/history-reuse-20261213/rpsb-sam50-agree20-plan.json) · [执行回执](evidence/history-reuse-20261213/rpsb-sam50-agree20-receipt.json)。
+Mac 路径：`~/Documents/mmd/runs/production/rpsb-sam50-agree20-20261213/delivery/P13-swap3-RPSB60x2-SAM50-Agree20/results.zip`。SHA 前缀 `9343426d2f01`。用户回报[线上 61.1%](evidence/history-reuse-20261213/rpsb-sam50-agree20-online.json)，比同池 SAM33 的 61.2% 低 0.1 pp。保留 SAM33 为同分备选，本轮不再扩档。[冻结配方](evidence/history-reuse-20261213/rpsb-sam50-agree20-plan.json) · [执行回执](evidence/history-reuse-20261213/rpsb-sam50-agree20-receipt.json)。
