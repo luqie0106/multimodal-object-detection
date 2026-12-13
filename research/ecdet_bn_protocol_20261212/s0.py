@@ -91,11 +91,11 @@ def order(n):
 
 def batches(dataset, collate, indices):
     return torch.utils.data.DataLoader(dataset, sampler=indices, collate_fn=collate,
-                                       batch_size=2, num_workers=2,
+                                       batch_size=2, num_workers=1,
                                        generator=torch.Generator().manual_seed(SEED))
 
 
-def evaluate(loader, ann, forward, post):
+def evaluate(loader, ann, forward, post, trace=None):
     # formal-scripts-07.run_export requires b1; use the same native conversions at b2.
     import e05_competition_eval as ev
     from ecdet_adapter import native_to_rows, nms_top100
@@ -108,19 +108,36 @@ def evaluate(loader, ann, forward, post):
         w, h = images[i]["width"], images[i]["height"]
         x, y, a, b = r["bbox"]
         truth[i].append(ev.Box(r["category_id"], ((x+a/2)/w, (y+b/2)/h, a/w, b/h)))
+    if trace is not None:
+        # B1 replay of preprocessing and post only: never rerun the detector at b1.
+        ds = loader.dataset
+        position = {i: j for j, i in enumerate(ds.ids)}
+        affected = {r["image_id"] for r in ann["annotations"] if r["category_id"] == 11}
     for x, targets in loader:
         out = forward(x)
         raw = {k: out[k].float() for k in ("pred_logits", "pred_boxes")}
         if not all(torch.isfinite(t).all() for t in raw.values()):
             raise FloatingPointError("non-finite prediction")
         wh = torch.stack([t["orig_size"] for t in targets]).to(raw["pred_boxes"])
-        for t, result in zip(targets, post(raw, wh), strict=True):
+        for j, (t, result) in enumerate(zip(targets, post(raw, wh), strict=True)):
             i = t["image_id"].item()
             w, h = images[i]["width"], images[i]["height"]
             if i in predictions or t["orig_size"].tolist() != [w, h]:
                 raise ValueError(f"duplicate image or mismatched W/H: {i}")
             rows = [r for r in native_to_rows(result, w, h) if r[5] >= CONF_FLOOR]
-            predictions[i] = [ev.Box(r[0], tuple(r[1:5]), r[5]) for r in nms_top100(rows, torch)]
+            kept = nms_top100(rows, torch)
+            predictions[i] = [ev.Box(r[0], tuple(r[1:5]), r[5]) for r in kept]
+            if trace is not None:
+                if i in affected:
+                    single, item = loader.collate_fn([ds[position[i]]])
+                    if item[0]["image_id"].item() != i or not torch.equal(single[0], x[j]):
+                        raise ValueError("preprocessing or identity differs at b1")
+                    ind = post({k:v[j:j+1] for k,v in raw.items()}, wh[j:j+1])[0]
+                    one = [r for r in native_to_rows(ind, w, h) if r[5] >= CONF_FLOOR]
+                    if nms_top100(one, torch) != kept:
+                        trace["post_mismatch"].append(i)
+                    trace["checked"].append(i)
+                trace["tricycle"][i] = [r for r in kept if r[0] == 11]
     # score_competition uses stable confidence sort: fix image order for tied scores.
     return ev.score_competition(truth, {i: predictions[i] for i in truth})
 
@@ -131,7 +148,7 @@ def check_budget(elapsed, peak_mib, projected):
 
 
 @torch.inference_mode()
-def run(out_dir, full=False):
+def run(out_dir, full=False, trace_b2=False):
     start = time.monotonic()
     root = Path.cwd()
     lock = root / "runs/ops/mmd-next-stage-20261209.gpu.lock"
@@ -147,7 +164,7 @@ def run(out_dir, full=False):
     from export_final_h600 import _sha256
 
     out_dir.mkdir(parents=True, exist_ok=False)
-    torch.set_num_threads(2)
+    torch.set_num_threads(1)
     cfg = YAMLConfig(str(p / "config-overlay-03/ecdet/ecdet_x_tx_1024_mmd_formal.yml"),
                      device="cuda", output_dir=str(out_dir), resume=None, tuning=None)
     data_contract(cfg, src)
@@ -192,6 +209,15 @@ def run(out_dir, full=False):
             projected = (clock-start) + (now-clock)*total/count if full and count >= 64 else 0
             check_budget(now-start, torch.cuda.max_memory_reserved()/2**20, projected)
         return result
+
+    if trace_b2:
+        audit = {"checked": [], "post_mismatch": [], "tricycle": {}}
+        report["scores"]["eval2"] = evaluate(batches(ds, val.collate_fn, a), ann, forward, post, audit)
+        (out_dir / "tricycle.json").write_text(json.dumps(audit, allow_nan=False))
+        report.update(trace_only=True, inputs=count, b1_same_input=len(audit["checked"]),
+                      b1_post_differences=audit["post_mismatch"])
+        save()
+        return
 
     def score(label, indices):
         metrics = evaluate(batches(ds, val.collate_fn, indices), ann, forward, post)
@@ -255,6 +281,8 @@ def run(out_dir, full=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True, help="new run directory; queue only")
-    parser.add_argument("--full", action="store_true", help="all S0 arms; default: 74-image probe only, no AP")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--trace-b2", action="store_true", help="fixed eval only; save class 11 rows")
+    mode.add_argument("--full", action="store_true", help="all S0 arms; default: 74-image probe only, no AP")
     args = parser.parse_args()
-    run(args.out, args.full)
+    run(args.out, args.full, args.trace_b2)
