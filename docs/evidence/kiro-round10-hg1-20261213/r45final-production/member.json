@@ -1,0 +1,78 @@
+{
+ "role": "Final",
+ "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+ "checkpoint_path": "/mnt/mmdtraining/r45-large-1616-01/formal/native/exported_models/exported_last.pt",
+ "candidate_contract": {
+  "input_size": [
+   1024,
+   1024
+  ],
+  "normalization": {
+   "mean": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "std": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "precision": "FP32",
+  "color": "RGB",
+  "topk": null,
+  "queries": 300,
+  "classes_per_query": 12,
+  "nms": false,
+  "threshold": 0.0,
+  "coordinates": "clipped-original-normalized-cxcywh"
+ },
+ "candidate_sha256": "6d7fa7b84a1913203114090723b1564619e9f84f587a5d7073c62992c624dd55",
+ "source_sha256": "80b1c82b42c05bcb02f7efb8fb61cdb436ffbd3a678982da51de4055c4d2237d",
+ "labels_read": false,
+ "images": 1000,
+ "identity_sha256": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931",
+ "classes": [
+  "person",
+  "boat",
+  "animal",
+  "seat",
+  "sign",
+  "bicycle",
+  "car",
+  "ball",
+  "light",
+  "garbage can",
+  "uav",
+  "tricycle"
+ ],
+ "row_format": [
+  "class",
+  "cx",
+  "cy",
+  "w",
+  "h",
+  "confidence"
+ ],
+ "checkpoint_step": 6300,
+ "checkpoint_epoch": 72.0,
+ "checkpoint_selection": "fixed-final72",
+ "training_images": 1400,
+ "source_commit": "2083d5b92b1c7edcd2a7e19880832fbc9caa95e1",
+ "raw": "runs/ops/r45-test1000-20261207/full-01/Final/candidates.json.gz",
+ "report_sha256": "30b7368895b79e7bb92c4632daa90c2991634f32efe72d0722360d5e8ea42abe",
+ "h600_report_sha256": "dd88f90ceb59731824b5850c034bb3e61a28755f8048163aa8d27920fdeed804",
+ "weights": "native exported EMA",
+ "native_rows": 3600000,
+ "member_sha256": "5e5f0c8c4ed90e97f0d9f8054c9223f8fde0b486b687967eecf87791b93d3ddf",
+ "floor": 0.001,
+ "class_aware_nms": 0.7,
+ "top100_rows": 100000,
+ "nms_sha256": "57a903a5451e3ab2c4992ed86dc4ed98b4dfe59ee84e1b32a9da1ac82528c394",
+ "wall_s": 30.152052234043367,
+ "cpu_s": 30.096747927,
+ "peak_rss_KiB": 1465724,
+ "gpu": 0,
+ "exit_code": 0
+}
