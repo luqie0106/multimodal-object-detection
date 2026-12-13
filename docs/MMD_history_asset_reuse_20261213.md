@@ -33,8 +33,16 @@ Mac 交付目录：`~/Documents/mmd/runs/production/historical-kd-20261213a/deli
 | [P13-swap3-RGB60x2](evidence/history-reuse-20261213/P13-swap3-RGB60x2.json) | 原始学生，复用缓存 | 1,000 TXT / 99,954 框，SHA `11803a54698e` | [60.7%](evidence/history-reuse-20261213/model-online.json) |
 | [P13-swap3-RPSB60x2](evidence/history-reuse-20261213/P13-swap3-RPSB60x2.json) | RGB+IR 历史亲本，复用缓存 | 1,000 TXT / 99,957 框，SHA `7b8755176a9e` | [60.7%](evidence/history-reuse-20261213/model-online.json) |
 | [P13-swap3-KD3x2](evidence/history-reuse-20261213/P13-swap3-KD3x2.json) | 正式 KD Final EMA，唯一一次导出 | 1,000 TXT / 99,952 框，SHA `a3bba2c9f953` | [60.7%](evidence/history-reuse-20261213/model-online.json) |
-| [P13-swap3-Ord3x2](evidence/history-reuse-20261213/P13-swap3-Ord3x2.json) | 普通续训 Final EMA，唯一一次导出 | 1,000 TXT / 99,952 框，SHA `0c3073fb214b` | 待回执 |
+| [P13-swap3-Ord3x2](evidence/history-reuse-20261213/P13-swap3-Ord3x2.json) | 普通续训 Final EMA，唯一一次导出 | 1,000 TXT / 99,952 框，SHA `0c3073fb214b` | [60.7%](evidence/history-reuse-20261213/model-online.json) |
 
 四份包均在 Mac 独立核验 SHA、CRC、1,000 份 TXT 及每图 Top100；KD/普通虽然总框数相同，却没有一份 TXT 字节相同，并非重复用同一缓存。两臂各 1,000 图、各生成 299,987 条原生候选，GPU 进程分别 318.76/322.72 秒，峰值各 433.94 MiB allocated；原始学生/RPSB 不再前向。四臂 CPU 融合共 780.37 秒，峰值 RSS 5,248 MiB；均退出 0。[资源与跨机交付回执](evidence/history-reuse-20261213/model-execution.json)。
 
 历史翻转未复活：旧生产 60.3% 低于 60.5%，缓存的 ECDet/C4 属于历史亲本，不能等价用于当前 Full。旧 ECDet Final150、C4 Train1400 Final120 已有单槽线上 60.2%/60.3% 实测，不优先于本轮同槽缓存尝试。不将这些决定外推到所有翻转、多模态或长训设置。
+
+四套无 SAM 都为 60.7%，高于对应共同底池 0.1 pp；显示精度下没有蒸馏独有收益或 IR 独有收益证据。相同分数不等于相同框、置信度或叠加反应。不重启训练。
+
+## 追加许可：四个合格池使用固定 SAM33 + Agree20
+
+按用户北京时间 13:51 的追加条件，四套裸包均达到 60.7%，全部入选。沿用现有 61.2% 的模型、S2 门、33% 和 Agree20（0.20、分数下界质量分量 0.001、空掩码不降分），不重新拟合、不扫参。逐图以完全相同的原图像素 XYXY 复用旧几何；未命中的提示按同图精确去重后一次提取，并逐池保存对齐缓存。老 61.2% 资产和所有更早回退资产保留。
+
+[冻结计划](evidence/history-reuse-20261213/model-sam-agree-plan.json) · [执行实现 2518285](https://github.com/luqie0106/multimodal-object-detection/tree/2518285/research/historical_sam_agree_20261213)。

@@ -1,0 +1,49 @@
+{
+  "scope": "competition production, no Test labels or training",
+  "basis_main": "b9743de",
+  "score_cutoff": 0.607,
+  "anchor": {
+    "id": "P13-swap3-SAM33-Agree20",
+    "score": 0.612,
+    "results_sha256": "d05dc4d4adef491d44f687dcb5e2a7b679e654a889246cefd35f0779a6c20f62"
+  },
+  "alpha": 0.33,
+  "agree": 0.2,
+  "floor": 0.001,
+  "arms": {
+    "P13-swap3-RGB60x2": {
+      "online": 0.607,
+      "parent": "runs/production/historical-kd-20261213a/delivery/P13-swap3-RGB60x2",
+      "zip_sha": "11803a54698eba4565d4c1e13b7fa17182b626622c9d5fe7ddb59a44e6483a1d",
+      "bank_sha": "d3832b8253aaa3bf36e0a937081fcae06b5757e442ba05770215e017fd54b5a1"
+    },
+    "P13-swap3-RPSB60x2": {
+      "online": 0.607,
+      "parent": "runs/production/historical-kd-20261213a/delivery/P13-swap3-RPSB60x2",
+      "zip_sha": "7b8755176a9ea42028d68bf9fd321a863ed8c784ef48ddeb1b86336fdd4c8a11",
+      "bank_sha": "8214e9ceb4e1df355d1978d2f583bbfc30352acc5d732bda511fc5efc248325e"
+    },
+    "P13-swap3-KD3x2": {
+      "online": 0.607,
+      "parent": "runs/production/historical-kd-20261213a/delivery/P13-swap3-KD3x2",
+      "zip_sha": "a3bba2c9f9532e93233efdaaa66b54be5ce832ffd4caa7cf729e9cab2302e4d1",
+      "bank_sha": "2230569f2f1a5bf827503b6d09c3b7c5e03a354ad8da8abded342e73439cdcc5"
+    },
+    "P13-swap3-Ord3x2": {
+      "online": 0.607,
+      "parent": "runs/production/historical-kd-20261213a/delivery/P13-swap3-Ord3x2",
+      "zip_sha": "0c3073fb214bd125c012ea9e01d7384b61e1df399ea62e60431b320ed2782923",
+      "bank_sha": "342553cabbb778d76e47cbb2951e4c3e018b7db7872952e10267c61f22055673"
+    }
+  },
+  "contracts": {
+    "weights_sha": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+    "identity_sha": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931",
+    "protocol_sha": "96a5a00a138846fd86580513ada52a40cf1d056fc254441576eab9a0ea13ea3e",
+    "common_sha": "b65c6510ae35315ce19969192eae726d3e08637d1984242c16ea4cb2faf5abec",
+    "dimensions_sha": "8cee7033f670b7c8ede40c0cafb0fd4b800593f36b6ec0e7caef4817388625b5",
+    "old_prompt_sha": "1536903f2f77b5f666da2b650ec664fae8b478cb54f1d6d46b89966b355417c7",
+    "old_cache_digest": "a8bff43f6238316b02ca1a2ee10d154f5b46fc944830f81cdd9648dd76498682"
+  },
+  "reuse": "Per image and exact full-precision pixel XYXY only. Original frozen geometry reused when equal; missing prompts deduplicated across four arms, shared one SAM image embedding, split back by row identity. New cache for each arm. No parameter or score scans."
+}
