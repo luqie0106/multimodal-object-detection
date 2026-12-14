@@ -1,0 +1,40 @@
+{
+  "started": "2026-12-13T22:39:31.824454+08:00",
+  "wait_expires": "2026-12-14T22:39:31.824473+08:00",
+  "revision": "3c879f39826c281e95690f02c7821c4de09afae7",
+  "expected_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+  "checkpoint_bytes": 3450062241,
+  "budgets_s": {
+    "probe": 900,
+    "full": 3600
+  },
+  "stages": {
+    "probe": {
+      "wall_s": 134.7025646159891,
+      "exit_code": 0,
+      "checked": true
+    },
+    "full": {
+      "wall_s": 893.8437053560046,
+      "exit_code": 0,
+      "checked": true
+    },
+    "eval": {
+      "wall_s": 258.67196278693154,
+      "exit_code": 0,
+      "checked": true
+    }
+  },
+  "test1000": false,
+  "status": "complete",
+  "updated": "2026-12-14T08:23:13.903957+08:00",
+  "waiting": [],
+  "asset_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+  "predecessors_verified": [
+    "irx-r12-20261213a",
+    "irx-r12-20261213a-score",
+    "hdepth-b-20261213a"
+  ],
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "exit_code": 0
+}
