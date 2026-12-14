@@ -1,0 +1,23 @@
+{
+  "stage": "emit",
+  "argv": [
+    "/usr/bin/env",
+    "CUDA_VISIBLE_DEVICES=",
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/emit.time",
+    "/usr/bin/timeout",
+    "--kill-after=10",
+    "300",
+    "/home/luqie/projects/mmd/.sam-envs/g1-411f0f1/venv/bin/python",
+    "-Bu",
+    "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/source/sam_agree.py",
+    "emit"
+  ],
+  "exit_code": 0,
+  "started": 1797213782.6618674,
+  "finished": 1797213789.6104913,
+  "logs": "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/job",
+  "checkpoint": null
+}

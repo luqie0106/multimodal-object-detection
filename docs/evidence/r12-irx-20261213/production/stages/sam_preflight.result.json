@@ -1,0 +1,23 @@
+{
+  "stage": "sam_preflight",
+  "argv": [
+    "/usr/bin/env",
+    "CUDA_VISIBLE_DEVICES=",
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/sam_preflight.time",
+    "/usr/bin/timeout",
+    "--kill-after=10",
+    "300",
+    "/home/luqie/projects/mmd/.sam-envs/g1-411f0f1/venv/bin/python",
+    "-Bu",
+    "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/source/sam_agree.py",
+    "preflight"
+  ],
+  "exit_code": 0,
+  "started": 1797213357.0096884,
+  "finished": 1797213360.0791078,
+  "logs": "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/job",
+  "checkpoint": null
+}

@@ -1,0 +1,22 @@
+{
+  "stage": "close",
+  "argv": [
+    "/usr/bin/env",
+    "CUDA_VISIBLE_DEVICES=",
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/close.time",
+    "/usr/bin/timeout",
+    "--kill-after=10",
+    "90",
+    "/usr/bin/python3",
+    "-Bu",
+    "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/source/close.py"
+  ],
+  "exit_code": 0,
+  "started": 1797213804.773927,
+  "finished": 1797213804.9134467,
+  "logs": "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/job",
+  "checkpoint": null
+}

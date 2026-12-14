@@ -1,0 +1,613 @@
+{
+  "status": "complete",
+  "exit_code": 0,
+  "source": "dc87f9b27e36f4efa2faca2d095a496156323ae4",
+  "recipe_sha256": "498e60b4c2500e73e98f9190a213ce5c52a1b56140d880723dd807b6bb815efd",
+  "gate_sha256": "6640538e50f442799ca3c299241aee370e6fe2a6a64fa6dc32b0b693eae7c1fc",
+  "arms": {
+    "real": {
+      "fusion": {
+        "arm": {
+          "id": "P13-swap3-IRX-real",
+          "reference": "P13-swap3",
+          "mode": "swap",
+          "extra": "IRX-real",
+          "ir_mode": "real",
+          "weight": 2,
+          "total_weight": 46.5
+        },
+        "plan_sha256": "498e60b4c2500e73e98f9190a213ce5c52a1b56140d880723dd807b6bb815efd",
+        "source_sha256": "ac8ceb452b9cdfdb08bcbef68a3eb00dd6bcd0b7fe56c34b845fc55f3e8236d5",
+        "full_inputs": {
+          "ECDetFull": {
+            "report_sha256": "8cee7033f670b7c8ede40c0cafb0fd4b800593f36b6ec0e7caef4817388625b5",
+            "candidate_sha256": "e7e366ae306a447a2053df772b18c6a7264decd4ee097cc22dc0fe83b20e00b4",
+            "checkpoint_sha256": "1fbfbf7f325660cd2eba5c94a946661b79fce98f2b2ab000c70d1c239e31f937"
+          },
+          "RFFull": {
+            "report_sha256": "8a066860088024a1c28ed662caab43f94b12bce9277b8aae57b654f76c080ea1",
+            "candidate_sha256": "5c52933009e2570ebdccd0d3719ebf8387618f706ed8de8fe2fc5fde00332267",
+            "checkpoint_sha256": "f1d0f8c670a4825e13f2067d25211e366d5c93a37361db57e5353635a7f5bb56"
+          },
+          "C4Full": {
+            "report_sha256": "a2902b5d4e31e319cca179a63d659f1efd218e856b81ff9632a6d73e4b9b9339",
+            "candidate_sha256": "f66b193bd9fdee37b2092225caaaec59424925df749eb240cf185ec25facbfde",
+            "checkpoint_sha256": "45e7e8e0128b87408b63d54049a6b5d258f9a0ba94fad3a1f2576630eb1a4deb"
+          }
+        },
+        "parent_results_sha256": "dad0e85d93a92fe9b8c6504af5b4aa34c2d6907d708cef5ccc377c62a783a630",
+        "extra_input": {
+          "split": "Test1000",
+          "ir_mode": "real",
+          "images": 1000,
+          "rows_total": 299997,
+          "source_sha256": "9d6343133f83bf755429a363a0fc7066e22f52f85cc5e99d1e28bdfc37faf93b",
+          "checkpoint_path": "/home/luqie/projects/mmd/runs/research/irx-r12-20261213a/train/final.pth",
+          "checkpoint_sha256": "1eb8c4543b8855915ea87bd4a901809acdcffc7fb95d0d6aa43d67ccb6ebb826",
+          "train_split": "Train1400",
+          "config_sha256": "463f51b9594cc0219f8716073aa8e43952607d4ef0b70699556942928fd779f0",
+          "official_init_sha256": "be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c",
+          "ema_used": true,
+          "ema_updates": 35000,
+          "last_epoch": 49,
+          "identity_sha256": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931",
+          "adapter_sha256": "3f9b4b2bdaecb624041c4bdaae47bd84720e56397d80d6cc49cf31f17c9fa3a7",
+          "ir_stem_sha256": "4369876704ce4cf062f35124bc707e4f7c6c59c626a1b83a461369ca2a307be7",
+          "candidate_contract": {
+            "precision": "BF16 autocast forward, FP32 postprocess",
+            "input_size": [
+              1024,
+              1024
+            ],
+            "topk": 300,
+            "nms": false,
+            "coordinates": "clipped-original-normalized-cxcywh",
+            "color": "RGB + paired IR"
+          },
+          "row_format": [
+            "class",
+            "cx",
+            "cy",
+            "w",
+            "h",
+            "confidence"
+          ],
+          "labels_read": false,
+          "exit_code": 0,
+          "seconds": 59.010004279669374,
+          "candidate_sha256": "a69a0fd2358a214dfac527b6ad7327930bd97b275c723b1d19a59637b049cb18",
+          "peak_cuda_allocated_mib": 448.82177734375,
+          "peak_cuda_reserved_mib": 552.0,
+          "label": "IRX-real",
+          "report_sha256": "ddbc4c06416855f6e0bc532bf9f2bfa4d7f6ac9391bcc9e9a663c513c476f52d"
+        },
+        "reference_txt_checks": 20,
+        "reference_txt_interval": 50,
+        "head": {
+          "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+          "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+          "n_features": 32,
+          "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+        },
+        "base_weights": [
+          0.1590909090909091,
+          0.3181818181818182,
+          0.1590909090909091,
+          0.3181818181818182,
+          0.3181818181818182,
+          0.1590909090909091,
+          0.3181818181818182,
+          0.6363636363636364,
+          0.3181818181818182,
+          0.3181818181818182,
+          0.1590909090909091,
+          0.3181818181818182,
+          2,
+          2,
+          4,
+          4,
+          0.5,
+          0.5,
+          4,
+          4
+        ],
+        "context_weights": {
+          "C3": 4,
+          "Best": 4,
+          "C4": 4
+        },
+        "rf_slot14": "RFFull",
+        "r34_slot19": "R34",
+        "c4_wbf_and_native": "C4Full",
+        "streams_after_context": [
+          [
+            "R45Final",
+            4.0
+          ],
+          [
+            "R45Best",
+            4.0
+          ],
+          [
+            "IRX-real",
+            2
+          ]
+        ],
+        "audit": {
+          "images": 1000,
+          "boxes": 99980
+        },
+        "prediction_sha256": "b78ef0b7314f23e3a7fb27761abab3daec6c8271c558c58212a6002faa308b74",
+        "directory": "runs/production/irx-fixed-20261214b/fusion/P13-swap3-IRX-real",
+        "submitted": false,
+        "score": null,
+        "elapsed_seconds": 146.36761687404942,
+        "total_seconds": 269.4528274600161,
+        "peak_rss_mib": 5246.3203125,
+        "exit_code": 0
+      },
+      "agree": {
+        "id": "P13-swap3-IRX-real-SAM33-Agree20",
+        "parent": "P13-swap3-IRX-real",
+        "parent_bank_sha256": "b78ef0b7314f23e3a7fb27761abab3daec6c8271c558c58212a6002faa308b74",
+        "parent_online": null,
+        "result_score": null,
+        "sam_alpha": 0.33,
+        "agree_strength": 0.2,
+        "agree_floor": 0.001,
+        "anchor_1000_txt_exact": true,
+        "plan_sha256": "6640538e50f442799ca3c299241aee370e6fe2a6a64fa6dc32b0b693eae7c1fc",
+        "source_sha256": "f888f3d3dd42dbe91978a9348842e11bc574bd16a67272bba996ee2a765852d5",
+        "cache_sha256": "a82f46e53cfb321fb2b2acbe3e79b8b5f3ea85f2896b9ff4a70a1e57e9bf8413",
+        "cache_directory": "runs/production/irx-fixed-20261214b/geometry-cache/P13-swap3-IRX-real",
+        "cache_counts": {
+          "rows": 99980,
+          "old_exact_rows": 48350,
+          "new_rows": 51630,
+          "empty_masks": 15
+        },
+        "results_sha256": "21de318e8110e54bc97b775b12bf2357827a253fd5ca2f43e33496eccbc4fb8b",
+        "audit": {
+          "images": 1000,
+          "boxes": 99980,
+          "classes_allowed": 12,
+          "max_boxes_contract": 100,
+          "txt_sha256": "911d824355acd616938b89932c419ebdd187944bda576b7fe77f0d30ea858dca"
+        },
+        "emission_elapsed_seconds": 3.519048527930863,
+        "labels_read": false,
+        "submitted": false,
+        "exit_code": 0
+      },
+      "hs": {
+        "arm": "HS",
+        "lambda": 0.03,
+        "iou_window": [
+          0.5,
+          0.995
+        ],
+        "intensity": 0.33,
+        "images": 1000,
+        "counts": {
+          "primaries": 99980,
+          "hedges_built": 94522,
+          "hedges_in_top100": 5426,
+          "primaries_displaced": 5406
+        },
+        "archive_boxes": 100000,
+        "results_zip_sha256": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+        "inputs_sha256": {
+          "s0": "b78ef0b7314f23e3a7fb27761abab3daec6c8271c558c58212a6002faa308b74",
+          "package": "21de318e8110e54bc97b775b12bf2357827a253fd5ca2f43e33496eccbc4fb8b",
+          "member": null
+        },
+        "evidence": "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/geometry-cache/P13-swap3-IRX-real",
+        "source_name": "base",
+        "identity": {
+          "protocol_sha256": "a80d70130cd7cfa399927840607e2db9e7a48c54b40d3aa1ee114c8091a5d104",
+          "hedge_sha256": "775c64197222b8f89f104a9245fe2b113b8b663e0d0bf2498b8839ae927ee6b1",
+          "rule_sha256": "07728110597f482daae015675b1d4b11e720c3476010dd3c877feb5a64c494da"
+        },
+        "exit_code": 0,
+        "qa": {
+          "images": 1000,
+          "boxes": 100000,
+          "classes_allowed": 12,
+          "max_boxes_contract": 100,
+          "txt_sha256": "808b2f5d542737e77a8010f6c68e6c4df7ae2872b3def74d026308814b77d256"
+        },
+        "id": "P13-swap3-IRX-real-SAM33-Agree20-HS",
+        "parent": "P13-swap3-IRX-real-SAM33-Agree20",
+        "parent_manifests": {
+          "fusion": "a452f090f0eb40d28e74f98ab22eeb7cc9491cae699e7a22e4b20e771e831c69",
+          "agree": "6f809ca7770395e462bc8d4d8e82f40a42c5a6b60e6ae6d23d31b077d984346f"
+        },
+        "frozen_hg1": "cda16af1a8ad5303604d8e600bb62c87a5d12373",
+        "same_slot": "ECDetFull x2 -> P13-swap3-IRX-real x2",
+        "sw1": false,
+        "extra_forward_passes": 0,
+        "retained_originals": 94574,
+        "original_txt_rows_byte_exact": true,
+        "score_stable_top100": true,
+        "images_with_hedges": 993,
+        "images_displacing_originals": 990,
+        "max_rows": 100,
+        "cache_digest": "a82f46e53cfb321fb2b2acbe3e79b8b5f3ea85f2896b9ff4a70a1e57e9bf8413",
+        "cpu_s": 6.941853881,
+        "wall_s": 6.942589324084111,
+        "process_peak_rss_KiB": 220380,
+        "gpu": 0,
+        "test_labels_read": false,
+        "submitted": false,
+        "online_score": null
+      }
+    },
+    "zero": {
+      "fusion": {
+        "arm": {
+          "id": "P13-swap3-IRX-zero",
+          "reference": "P13-swap3",
+          "mode": "swap",
+          "extra": "IRX-zero",
+          "ir_mode": "zero",
+          "weight": 2,
+          "total_weight": 46.5
+        },
+        "plan_sha256": "498e60b4c2500e73e98f9190a213ce5c52a1b56140d880723dd807b6bb815efd",
+        "source_sha256": "ac8ceb452b9cdfdb08bcbef68a3eb00dd6bcd0b7fe56c34b845fc55f3e8236d5",
+        "full_inputs": {
+          "ECDetFull": {
+            "report_sha256": "8cee7033f670b7c8ede40c0cafb0fd4b800593f36b6ec0e7caef4817388625b5",
+            "candidate_sha256": "e7e366ae306a447a2053df772b18c6a7264decd4ee097cc22dc0fe83b20e00b4",
+            "checkpoint_sha256": "1fbfbf7f325660cd2eba5c94a946661b79fce98f2b2ab000c70d1c239e31f937"
+          },
+          "RFFull": {
+            "report_sha256": "8a066860088024a1c28ed662caab43f94b12bce9277b8aae57b654f76c080ea1",
+            "candidate_sha256": "5c52933009e2570ebdccd0d3719ebf8387618f706ed8de8fe2fc5fde00332267",
+            "checkpoint_sha256": "f1d0f8c670a4825e13f2067d25211e366d5c93a37361db57e5353635a7f5bb56"
+          },
+          "C4Full": {
+            "report_sha256": "a2902b5d4e31e319cca179a63d659f1efd218e856b81ff9632a6d73e4b9b9339",
+            "candidate_sha256": "f66b193bd9fdee37b2092225caaaec59424925df749eb240cf185ec25facbfde",
+            "checkpoint_sha256": "45e7e8e0128b87408b63d54049a6b5d258f9a0ba94fad3a1f2576630eb1a4deb"
+          }
+        },
+        "parent_results_sha256": "dad0e85d93a92fe9b8c6504af5b4aa34c2d6907d708cef5ccc377c62a783a630",
+        "extra_input": {
+          "split": "Test1000",
+          "ir_mode": "zero",
+          "images": 1000,
+          "rows_total": 299990,
+          "source_sha256": "9d6343133f83bf755429a363a0fc7066e22f52f85cc5e99d1e28bdfc37faf93b",
+          "checkpoint_path": "/home/luqie/projects/mmd/runs/research/irx-r12-20261213a/train/final.pth",
+          "checkpoint_sha256": "1eb8c4543b8855915ea87bd4a901809acdcffc7fb95d0d6aa43d67ccb6ebb826",
+          "train_split": "Train1400",
+          "config_sha256": "463f51b9594cc0219f8716073aa8e43952607d4ef0b70699556942928fd779f0",
+          "official_init_sha256": "be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c",
+          "ema_used": true,
+          "ema_updates": 35000,
+          "last_epoch": 49,
+          "identity_sha256": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931",
+          "adapter_sha256": "3f9b4b2bdaecb624041c4bdaae47bd84720e56397d80d6cc49cf31f17c9fa3a7",
+          "ir_stem_sha256": "4369876704ce4cf062f35124bc707e4f7c6c59c626a1b83a461369ca2a307be7",
+          "candidate_contract": {
+            "precision": "BF16 autocast forward, FP32 postprocess",
+            "input_size": [
+              1024,
+              1024
+            ],
+            "topk": 300,
+            "nms": false,
+            "coordinates": "clipped-original-normalized-cxcywh",
+            "color": "RGB + raw black IR (-mean/std), ir_stem.black_ir_"
+          },
+          "row_format": [
+            "class",
+            "cx",
+            "cy",
+            "w",
+            "h",
+            "confidence"
+          ],
+          "labels_read": false,
+          "exit_code": 0,
+          "seconds": 54.09559840988368,
+          "candidate_sha256": "a0d44b682962b56a736dd05b9ce6aa7cd8b641f56f113f0f32aa077eb71cf8b3",
+          "peak_cuda_allocated_mib": 448.82177734375,
+          "peak_cuda_reserved_mib": 552.0,
+          "label": "IRX-zero",
+          "report_sha256": "d62b95a98626ffa426ef741b7a1d752518e3a23aeaf4c567c3aa5bf93d6d1eee"
+        },
+        "reference_txt_checks": 20,
+        "reference_txt_interval": 50,
+        "head": {
+          "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+          "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+          "n_features": 32,
+          "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+        },
+        "base_weights": [
+          0.1590909090909091,
+          0.3181818181818182,
+          0.1590909090909091,
+          0.3181818181818182,
+          0.3181818181818182,
+          0.1590909090909091,
+          0.3181818181818182,
+          0.6363636363636364,
+          0.3181818181818182,
+          0.3181818181818182,
+          0.1590909090909091,
+          0.3181818181818182,
+          2,
+          2,
+          4,
+          4,
+          0.5,
+          0.5,
+          4,
+          4
+        ],
+        "context_weights": {
+          "C3": 4,
+          "Best": 4,
+          "C4": 4
+        },
+        "rf_slot14": "RFFull",
+        "r34_slot19": "R34",
+        "c4_wbf_and_native": "C4Full",
+        "streams_after_context": [
+          [
+            "R45Final",
+            4.0
+          ],
+          [
+            "R45Best",
+            4.0
+          ],
+          [
+            "IRX-zero",
+            2
+          ]
+        ],
+        "audit": {
+          "images": 1000,
+          "boxes": 99979
+        },
+        "prediction_sha256": "cfe56efd7cac956149c672655c531ce6b06e15b29b84974e6c12892ad1d4d4ad",
+        "directory": "runs/production/irx-fixed-20261214b/fusion/P13-swap3-IRX-zero",
+        "submitted": false,
+        "score": null,
+        "elapsed_seconds": 146.33011075295508,
+        "total_seconds": 415.83901658200193,
+        "peak_rss_mib": 5246.96875,
+        "exit_code": 0
+      },
+      "agree": {
+        "id": "P13-swap3-IRX-zero-SAM33-Agree20",
+        "parent": "P13-swap3-IRX-zero",
+        "parent_bank_sha256": "cfe56efd7cac956149c672655c531ce6b06e15b29b84974e6c12892ad1d4d4ad",
+        "parent_online": null,
+        "result_score": null,
+        "sam_alpha": 0.33,
+        "agree_strength": 0.2,
+        "agree_floor": 0.001,
+        "anchor_1000_txt_exact": true,
+        "plan_sha256": "6640538e50f442799ca3c299241aee370e6fe2a6a64fa6dc32b0b693eae7c1fc",
+        "source_sha256": "f888f3d3dd42dbe91978a9348842e11bc574bd16a67272bba996ee2a765852d5",
+        "cache_sha256": "71e6f25b70d289ee11fcd85631eed86acece7f78c88a541da926d3b4beea0f77",
+        "cache_directory": "runs/production/irx-fixed-20261214b/geometry-cache/P13-swap3-IRX-zero",
+        "cache_counts": {
+          "rows": 99979,
+          "old_exact_rows": 48398,
+          "new_rows": 51581,
+          "empty_masks": 15
+        },
+        "results_sha256": "9a6f0857d85950ddad71ab601a00755b57445548442e0a0ea0cf428bc55bc13d",
+        "audit": {
+          "images": 1000,
+          "boxes": 99979,
+          "classes_allowed": 12,
+          "max_boxes_contract": 100,
+          "txt_sha256": "a9d44ad70c25aa9b31c59f0bb0c63394ae69ab6d9b1f1d7a42b496736ee687a9"
+        },
+        "emission_elapsed_seconds": 6.45294926490169,
+        "labels_read": false,
+        "submitted": false,
+        "exit_code": 0
+      },
+      "hs": {
+        "arm": "HS",
+        "lambda": 0.03,
+        "iou_window": [
+          0.5,
+          0.995
+        ],
+        "intensity": 0.33,
+        "images": 1000,
+        "counts": {
+          "primaries": 99979,
+          "hedges_built": 94514,
+          "hedges_in_top100": 5429,
+          "primaries_displaced": 5408
+        },
+        "archive_boxes": 100000,
+        "results_zip_sha256": "1bc62cf975eb2b7e648e7df4dee7fedf3c99d6f778e1ec603b00421e9400c733",
+        "inputs_sha256": {
+          "s0": "cfe56efd7cac956149c672655c531ce6b06e15b29b84974e6c12892ad1d4d4ad",
+          "package": "9a6f0857d85950ddad71ab601a00755b57445548442e0a0ea0cf428bc55bc13d",
+          "member": null
+        },
+        "evidence": "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/geometry-cache/P13-swap3-IRX-zero",
+        "source_name": "base",
+        "identity": {
+          "protocol_sha256": "a80d70130cd7cfa399927840607e2db9e7a48c54b40d3aa1ee114c8091a5d104",
+          "hedge_sha256": "775c64197222b8f89f104a9245fe2b113b8b663e0d0bf2498b8839ae927ee6b1",
+          "rule_sha256": "07728110597f482daae015675b1d4b11e720c3476010dd3c877feb5a64c494da"
+        },
+        "exit_code": 0,
+        "qa": {
+          "images": 1000,
+          "boxes": 100000,
+          "classes_allowed": 12,
+          "max_boxes_contract": 100,
+          "txt_sha256": "ae9df342eef18bf048eae0fc1d3da3fd7690cf38af124d041169624a77014dcc"
+        },
+        "id": "P13-swap3-IRX-zero-SAM33-Agree20-HS",
+        "parent": "P13-swap3-IRX-zero-SAM33-Agree20",
+        "parent_manifests": {
+          "fusion": "64c3a680b37c484dfa0749a804d67548103a60436bba46703d489e9fbefd9c35",
+          "agree": "14b11115a05520546e1c878f857925cfa234834e8f0bf66c2d8bca148b907bf7"
+        },
+        "frozen_hg1": "cda16af1a8ad5303604d8e600bb62c87a5d12373",
+        "same_slot": "ECDetFull x2 -> P13-swap3-IRX-zero x2",
+        "sw1": false,
+        "extra_forward_passes": 0,
+        "retained_originals": 94571,
+        "original_txt_rows_byte_exact": true,
+        "score_stable_top100": true,
+        "images_with_hedges": 993,
+        "images_displacing_originals": 990,
+        "max_rows": 100,
+        "cache_digest": "71e6f25b70d289ee11fcd85631eed86acece7f78c88a541da926d3b4beea0f77",
+        "cpu_s": 6.951062966,
+        "wall_s": 6.9516822210280225,
+        "process_peak_rss_KiB": 220464,
+        "gpu": 0,
+        "test_labels_read": false,
+        "submitted": false,
+        "online_score": null
+      }
+    }
+  },
+  "anchors": {
+    "anchor_txt_exact": 1000,
+    "input_bank_identities": 1000,
+    "donor_plans": {
+      "hdepth-b-20261213a": "6f893e5c91e1740098cdbcf5f141a6dc0768fd6c21cb7a409d4918228be56a19",
+      "historical-sam-agree-20261213": "a76f70a092f307cc82a123c3849aa8fcbb832ad223893338b03cc90ce7103bba",
+      "kd-e10-production-20261213": "adfbb4cde83bbc85999bb794a8c8020343603dfd93790fa46612889cc8b2f149",
+      "sam-dose-20261213": "5fabc1260ffd97bdb538d8ff4c584db28ce6f348f27d260ac426548da468ac5a"
+    },
+    "scope": "CPU-only verifies frozen input and exact 61.2% anchor replay",
+    "arms": [
+      "P13-swap3-IRX-real",
+      "P13-swap3-IRX-zero"
+    ],
+    "exit_code": 0
+  },
+  "geometry": {
+    "counts": {
+      "P13-swap3-IRX-real": {
+        "rows": 99980,
+        "old_exact_rows": 48350,
+        "new_rows": 51630,
+        "empty_masks": 15
+      },
+      "P13-swap3-IRX-zero": {
+        "rows": 99979,
+        "old_exact_rows": 48398,
+        "new_rows": 51581,
+        "empty_masks": 15
+      }
+    },
+    "shared": {
+      "images_encoded": 1000,
+      "new_unique_prompts": 98038,
+      "reuse_base": 96306,
+      "reuse_P13-swap3-RGB60x2": 225,
+      "reuse_P13-swap3-RPSB60x2": 103,
+      "reuse_P13-swap3-KD3x2": 55,
+      "reuse_P13-swap3-KD10x2": 30,
+      "reuse_P13-swap3-RPSB60-HBx2": 20,
+      "reuse_P13-swap3-Ord3x2": 9,
+      "dedup_new_rows_saved": 5173
+    },
+    "model_commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+    "peak_allocated_mib": 2468.72119140625,
+    "peak_reserved_mib": 3742.0,
+    "wall_seconds": 419.37724899698514,
+    "plan_sha256": "6640538e50f442799ca3c299241aee370e6fe2a6a64fa6dc32b0b693eae7c1fc",
+    "exit_code": 0
+  },
+  "packages": {
+    "P13-swap3-IRX-real-SAM33-Agree20": {
+      "path": "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/delivery/P13-swap3-IRX-real-SAM33-Agree20/results.zip",
+      "sha256": "21de318e8110e54bc97b775b12bf2357827a253fd5ca2f43e33496eccbc4fb8b",
+      "bytes": 2503081,
+      "crc_pass": true,
+      "txt": 1000,
+      "submitted": false,
+      "online_score": null
+    },
+    "P13-swap3-IRX-real-SAM33-Agree20-HS": {
+      "path": "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/delivery/P13-swap3-IRX-real-SAM33-Agree20-HS/results.zip",
+      "sha256": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+      "bytes": 2497574,
+      "crc_pass": true,
+      "txt": 1000,
+      "submitted": false,
+      "online_score": null
+    },
+    "P13-swap3-IRX-zero-SAM33-Agree20": {
+      "path": "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/delivery/P13-swap3-IRX-zero-SAM33-Agree20/results.zip",
+      "sha256": "9a6f0857d85950ddad71ab601a00755b57445548442e0a0ea0cf428bc55bc13d",
+      "bytes": 2503348,
+      "crc_pass": true,
+      "txt": 1000,
+      "submitted": false,
+      "online_score": null
+    },
+    "P13-swap3-IRX-zero-SAM33-Agree20-HS": {
+      "path": "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/delivery/P13-swap3-IRX-zero-SAM33-Agree20-HS/results.zip",
+      "sha256": "1bc62cf975eb2b7e648e7df4dee7fedf3c99d6f778e1ec603b00421e9400c733",
+      "bytes": 2497736,
+      "crc_pass": true,
+      "txt": 1000,
+      "submitted": false,
+      "online_score": null
+    }
+  },
+  "stages": {
+    "detector": {
+      "exit_code": 0,
+      "seconds": 131.4041621685028,
+      "resources": "detector.time"
+    },
+    "fusion": {
+      "exit_code": 0,
+      "seconds": 426.9261665344238,
+      "resources": "fusion.time"
+    },
+    "sam_preflight": {
+      "exit_code": 0,
+      "seconds": 3.0694193840026855,
+      "resources": "sam_preflight.time"
+    },
+    "sam_extract": {
+      "exit_code": 0,
+      "seconds": 422.55128240585327,
+      "resources": "sam_extract.time"
+    },
+    "emit": {
+      "exit_code": 0,
+      "seconds": 6.948623895645142,
+      "resources": "emit.time"
+    },
+    "hs_real": {
+      "exit_code": 0,
+      "seconds": 7.546836614608765,
+      "resources": "hs_real.time"
+    },
+    "hs_zero": {
+      "exit_code": 0,
+      "seconds": 7.557008743286133,
+      "resources": "hs_zero.time"
+    }
+  },
+  "gpu_stage_wall_s": 553.9554445743561,
+  "sw1": false,
+  "mg": false,
+  "research_verdict": "unchanged: G1/G3 close. Competition production only, not IR attribution.",
+  "mac_transfer": false
+}

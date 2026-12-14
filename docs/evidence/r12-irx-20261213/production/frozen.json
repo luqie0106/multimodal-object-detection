@@ -1,0 +1,65 @@
+{
+  "scope": "Two IRX ECDetFull slot substitutions, each with SAM33+Agree20 and a separate frozen HG1 HS version. TX only; no SW1, no MG, no upload.",
+  "basis_main": "aadc8adb66c79f81ed40e891bcb146b6434cd9bb",
+  "anchor": {
+    "id": "P13-swap3-SAM33-Agree20",
+    "score": 0.612,
+    "results_sha256": "d05dc4d4adef491d44f687dcb5e2a7b679e654a889246cefd35f0779a6c20f62"
+  },
+  "alpha": 0.33,
+  "agree": 0.2,
+  "floor": 0.001,
+  "arms": {
+    "P13-swap3-IRX-real": {
+      "parent": "runs/production/irx-fixed-20261214b/fusion/P13-swap3-IRX-real",
+      "ir_mode": "real"
+    },
+    "P13-swap3-IRX-zero": {
+      "parent": "runs/production/irx-fixed-20261214b/fusion/P13-swap3-IRX-zero",
+      "ir_mode": "zero"
+    }
+  },
+  "contracts": {
+    "weights_sha": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+    "identity_sha": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931",
+    "protocol_sha": "96a5a00a138846fd86580513ada52a40cf1d056fc254441576eab9a0ea13ea3e",
+    "common_sha": "b65c6510ae35315ce19969192eae726d3e08637d1984242c16ea4cb2faf5abec",
+    "dimensions_sha": "8cee7033f670b7c8ede40c0cafb0fd4b800593f36b6ec0e7caef4817388625b5",
+    "old_prompt_sha": "1536903f2f77b5f666da2b650ec664fae8b478cb54f1d6d46b89966b355417c7",
+    "old_cache_digest": "a8bff43f6238316b02ca1a2ee10d154f5b46fc944830f81cdd9648dd76498682",
+    "extract_sha": "26860ae5b72bf708525943adab491e44784944cf82c6b2ec5f5c1566099aeb20"
+  },
+  "reuse": "Same original RGB image/size and identical original-pixel prompts only; base first. SAM2.1 G1 single mask only. New prompts deduplicated across both arms per image, never reused for nearby prompts.",
+  "historical_reuse": {
+    "P13-swap3-RGB60x2": {
+      "bank": "runs/production/historical-kd-20261213a/delivery/P13-swap3-RGB60x2/fused_predictions.json.gz",
+      "bank_sha": "d3832b8253aaa3bf36e0a937081fcae06b5757e442ba05770215e017fd54b5a1",
+      "cache": "runs/production/historical-sam-agree-20261213/geometry-cache/P13-swap3-RGB60x2"
+    },
+    "P13-swap3-RPSB60x2": {
+      "bank": "runs/production/historical-kd-20261213a/delivery/P13-swap3-RPSB60x2/fused_predictions.json.gz",
+      "bank_sha": "8214e9ceb4e1df355d1978d2f583bbfc30352acc5d732bda511fc5efc248325e",
+      "cache": "runs/production/historical-sam-agree-20261213/geometry-cache/P13-swap3-RPSB60x2"
+    },
+    "P13-swap3-KD3x2": {
+      "bank": "runs/production/historical-kd-20261213a/delivery/P13-swap3-KD3x2/fused_predictions.json.gz",
+      "bank_sha": "2230569f2f1a5bf827503b6d09c3b7c5e03a354ad8da8abded342e73439cdcc5",
+      "cache": "runs/production/historical-sam-agree-20261213/geometry-cache/P13-swap3-KD3x2"
+    },
+    "P13-swap3-Ord3x2": {
+      "bank": "runs/production/historical-kd-20261213a/delivery/P13-swap3-Ord3x2/fused_predictions.json.gz",
+      "bank_sha": "342553cabbb778d76e47cbb2951e4c3e018b7db7872952e10267c61f22055673",
+      "cache": "runs/production/historical-sam-agree-20261213/geometry-cache/P13-swap3-Ord3x2"
+    },
+    "P13-swap3-KD10x2": {
+      "bank": "runs/production/kd-e10-production-20261213/delivery/P13-swap3-KD10x2/fused_predictions.json.gz",
+      "bank_sha": "45cdac78eba1a1b1191f1ccf907f8549a82b21ce266c9b19dc8febdf54d1d3e0",
+      "cache": "runs/production/kd-e10-production-20261213/geometry-cache/P13-swap3-KD10x2"
+    },
+    "P13-swap3-RPSB60-HBx2": {
+      "bank": "runs/production/hdepth-b-20261213a/fusion/P13-swap3-RPSB60-HBx2/fused_predictions.json.gz",
+      "bank_sha": "55d016c47cb132b1060a451e472a5979f18c50ffccf5163d506ce97fb426e693",
+      "cache": "runs/production/hdepth-b-20261213a/geometry-cache/P13-swap3-RPSB60-HBx2"
+    }
+  }
+}

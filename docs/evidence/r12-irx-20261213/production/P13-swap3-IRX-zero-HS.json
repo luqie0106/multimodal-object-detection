@@ -1,0 +1,62 @@
+{
+ "arm": "HS",
+ "lambda": 0.03,
+ "iou_window": [
+  0.5,
+  0.995
+ ],
+ "intensity": 0.33,
+ "images": 1000,
+ "counts": {
+  "primaries": 99979,
+  "hedges_built": 94514,
+  "hedges_in_top100": 5429,
+  "primaries_displaced": 5408
+ },
+ "archive_boxes": 100000,
+ "results_zip_sha256": "1bc62cf975eb2b7e648e7df4dee7fedf3c99d6f778e1ec603b00421e9400c733",
+ "inputs_sha256": {
+  "s0": "cfe56efd7cac956149c672655c531ce6b06e15b29b84974e6c12892ad1d4d4ad",
+  "package": "9a6f0857d85950ddad71ab601a00755b57445548442e0a0ea0cf428bc55bc13d",
+  "member": null
+ },
+ "evidence": "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/geometry-cache/P13-swap3-IRX-zero",
+ "source_name": "base",
+ "identity": {
+  "protocol_sha256": "a80d70130cd7cfa399927840607e2db9e7a48c54b40d3aa1ee114c8091a5d104",
+  "hedge_sha256": "775c64197222b8f89f104a9245fe2b113b8b663e0d0bf2498b8839ae927ee6b1",
+  "rule_sha256": "07728110597f482daae015675b1d4b11e720c3476010dd3c877feb5a64c494da"
+ },
+ "exit_code": 0,
+ "qa": {
+  "images": 1000,
+  "boxes": 100000,
+  "classes_allowed": 12,
+  "max_boxes_contract": 100,
+  "txt_sha256": "ae9df342eef18bf048eae0fc1d3da3fd7690cf38af124d041169624a77014dcc"
+ },
+ "id": "P13-swap3-IRX-zero-SAM33-Agree20-HS",
+ "parent": "P13-swap3-IRX-zero-SAM33-Agree20",
+ "parent_manifests": {
+  "fusion": "64c3a680b37c484dfa0749a804d67548103a60436bba46703d489e9fbefd9c35",
+  "agree": "14b11115a05520546e1c878f857925cfa234834e8f0bf66c2d8bca148b907bf7"
+ },
+ "frozen_hg1": "cda16af1a8ad5303604d8e600bb62c87a5d12373",
+ "same_slot": "ECDetFull x2 -> P13-swap3-IRX-zero x2",
+ "sw1": false,
+ "extra_forward_passes": 0,
+ "retained_originals": 94571,
+ "original_txt_rows_byte_exact": true,
+ "score_stable_top100": true,
+ "images_with_hedges": 993,
+ "images_displacing_originals": 990,
+ "max_rows": 100,
+ "cache_digest": "71e6f25b70d289ee11fcd85631eed86acece7f78c88a541da926d3b4beea0f77",
+ "cpu_s": 6.951062966,
+ "wall_s": 6.9516822210280225,
+ "process_peak_rss_KiB": 220464,
+ "gpu": 0,
+ "test_labels_read": false,
+ "submitted": false,
+ "online_score": null
+}

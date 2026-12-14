@@ -1,0 +1,18 @@
+{
+  "cpu_only": true,
+  "transforms_equal_json": true,
+  "native_resize": "tuple",
+  "receipt_resize": "list",
+  "batch_shape": [
+    1,
+    6,
+    1024,
+    1024
+  ],
+  "black_ir_exact": true,
+  "ema_updates": 35000,
+  "strict_load": true,
+  "images": 1000,
+  "new_forward": 0,
+  "exit_code": 0
+}

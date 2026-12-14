@@ -1,0 +1,22 @@
+{
+  "stage": "detector",
+  "argv": [
+    "/usr/bin/env",
+    "CUDA_VISIBLE_DEVICES=0",
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/detector.time",
+    "/usr/bin/timeout",
+    "--kill-after=10",
+    "1200",
+    "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python",
+    "-Bu",
+    "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/source/export_test1000.py"
+  ],
+  "exit_code": 0,
+  "started": 1797212798.649816,
+  "finished": 1797212930.0539782,
+  "logs": "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/job",
+  "checkpoint": null
+}

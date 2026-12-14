@@ -1,0 +1,23 @@
+{
+  "stage": "hs_real",
+  "argv": [
+    "/usr/bin/env",
+    "CUDA_VISIBLE_DEVICES=",
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/hs_real.time",
+    "/usr/bin/timeout",
+    "--kill-after=10",
+    "300",
+    "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/bin/python",
+    "-Bu",
+    "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/source/hs.py",
+    "P13-swap3-IRX-real"
+  ],
+  "exit_code": 0,
+  "started": 1797213789.6339946,
+  "finished": 1797213797.1808312,
+  "logs": "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/job",
+  "checkpoint": null
+}
