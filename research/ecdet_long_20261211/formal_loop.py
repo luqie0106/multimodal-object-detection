@@ -8,7 +8,7 @@ pinned ``ECSolver.fit``:
   scheduler run after the step in the native loop and therefore never advance;
 * no ``best.pth`` reload at ``stop_epoch``: the final epochs continue the same model,
   optimizer, EMA, scheduler and RNG state (Final EMA, no H600 selection);
-* ``last.pth`` is saved atomically at each epoch boundary; H600 is evaluated only at Final;
+* ``last.pth`` is saved atomically at each epoch boundary; no validation or selection;
 * upstream ``stats(cfg)`` (consumes RNG via ``torch.randn``) and the extra
   re-evaluation before resume are not run.
 """
@@ -23,8 +23,8 @@ from typing import Any
 
 from admission_core import gradient_evidence, require_finite_predictions
 
-FINAL_POLICY = "r12-irx-final50-ema-no-best-reload"
-EXPECTED_STEPS_PER_EPOCH = 700
+FINAL_POLICY = "irx-train2000-final50-ema-no-best-reload"
+EXPECTED_STEPS_PER_EPOCH = 1000
 EXPECTED_EPOCHS = 50
 EXPECTED_BATCH = 2
 
@@ -165,8 +165,8 @@ def formal_fit(solver, *, torch, output: Path, guard_factory, identity: dict[str
     sched = configure_formal_scheduler(solver)
     steps = len(loader)
     if (steps != EXPECTED_STEPS_PER_EPOCH or loader.batch_size != EXPECTED_BATCH
-            or int(cfg.epochs) != EXPECTED_EPOCHS or len(loader.dataset) != 1400):
-        raise RuntimeError(f"formal loader must be Train1400/batch2/700 steps/50 epochs, got "
+            or int(cfg.epochs) != EXPECTED_EPOCHS or len(loader.dataset) != 2000):
+        raise RuntimeError(f"formal loader must be Train2000/batch2/1000 steps/50 epochs, got "
                            f"{len(loader.dataset)}/{loader.batch_size}/{steps}/{cfg.epochs}")
     stop_aug = int(transforms.stop_epoch)
     start_epoch = int(solver.last_epoch) + 1
@@ -218,8 +218,12 @@ def formal_fit(solver, *, torch, output: Path, guard_factory, identity: dict[str
         if delta["batch_attempts"] != steps or delta["optimizer_calls"] != steps:
             raise RuntimeError(f"epoch {epoch}: expected {steps} batches/optimizer calls, got {delta}")
         solver.last_epoch += 1
+        if solver.last_epoch != epoch or solver.ema.updates != (epoch + 1) * steps:
+            raise RuntimeError("optimizer / EMA clock mismatch")
+        if delta["zero_lr_optimizer_calls"] != int(epoch == 0):
+            raise RuntimeError("unexpected zero-LR step")
 
-        # H600 is scored only by the frozen Final EMA export, never for selection.
+        # H600 overlaps training. Do not score or select.
         h600_ap, best_saved, eval_seconds = None, False, 0.
         t2 = time.perf_counter()
         atomic_torch_save(solver.state_dict(), output / "last.pth", torch)
@@ -260,6 +264,8 @@ def formal_fit(solver, *, torch, output: Path, guard_factory, identity: dict[str
                         "uncertainty": "epochs >= 24 lose mosaic and speed may change"}
             (output / "budget_estimate.json").write_text(json.dumps(estimate, indent=2) + "\n")
             summary["budget_estimate"] = estimate
+            if epoch == 1 and estimate["projected_total_hours_if_fresh"] > 7:
+                raise TrainingPaused("first two epochs project >7 hours; last.pth saved")
         if os.environ.get("MMD_PAUSE_FILE") and Path(os.environ["MMD_PAUSE_FILE"]).exists():
             raise TrainingPaused("saved last.pth at epoch boundary")
         if torch.cuda.is_available():

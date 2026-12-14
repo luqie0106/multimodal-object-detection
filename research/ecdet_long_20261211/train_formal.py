@@ -31,7 +31,7 @@ from pretrained_init import (
     ema_updates_only_after_optimizer_step,
     initialize_fresh_solver, load_pretrained_backbone_and_detector,
 )
-from export_final_h600 import run_export
+from full_state import clock, check_loaded, effective_hash, load_guarded, ordered_names
 from formal_loop import FINAL_POLICY, TrainingGuard, TrainingPaused, formal_fit
 from train_admission import (
     acquire_gpu_lock,
@@ -98,7 +98,7 @@ def require_identity_match(saved: dict[str, Any], expected: dict[str, Any]) -> N
         "source_commit", "source_archive_sha256", "official_checkpoint_sha256",
         "config_sha256", "train_annotation_sha256", "h600_annotation_sha256",
         "train_manifest_sha256", "h600_manifest_sha256", "raw_loss_guard_patch_id",
-        "raw_loss_guard_criterion_sha256", "amp_dtype", "training_loop_policy",
+        "raw_loss_guard_criterion_sha256", "amp_dtype", "training_loop_policy", "effective_sha256", "run_id",
     )
     mismatches = {key: {"saved": saved.get(key), "expected": expected.get(key)}
                   for key in keys if saved.get(key) != expected.get(key)}
@@ -106,11 +106,11 @@ def require_identity_match(saved: dict[str, Any], expected: dict[str, Any]) -> N
         raise ValueError(f"resume checkpoint identity differs from this run: {mismatches}")
 
 
-def load_solver(source: Path, config: Path, output: Path, resume: Path | None):
+def load_solver(source: Path, config: Path, output: Path, resume: Path | None, device="cuda"):
     from engine.core import YAMLConfig
     from engine.solver import TASKS
 
-    cfg = YAMLConfig(str(config), device="cuda", output_dir=str(output),
+    cfg = YAMLConfig(str(config), device=device, output_dir=str(output),
                      resume=str(resume) if resume else None, tuning=None)
     from irx_data import configure
     configure(cfg)
@@ -128,12 +128,6 @@ def main() -> int:
     parser.add_argument("--pretrained-checkpoint", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--resume", type=Path)
-    parser.add_argument("--skip-final-export", action="store_true")
-    parser.add_argument("--repo-root", type=Path, default=Path("/home/luqie/projects/mmd"),
-                        help="directory holding the unified scorer e05_competition_eval.py")
-    parser.add_argument("--admission-stop-after-batches", type=int, default=None,
-                        help="bounded GPU admission through this same entrypoint: stop after N completed "
-                             "batches, save admission_last.pth, skip H600 eval/last.pth/final.pth")
     parser.add_argument("--amp-dtype", choices=("bfloat16",), default="bfloat16",
                         help="locked: only the admitted BF16 + FP32-criterion route exists")
     args = parser.parse_args()
@@ -141,7 +135,7 @@ def main() -> int:
     output = args.output_dir.resolve()
     resume = args.resume.resolve(strict=True) if args.resume else None
     if resume:
-        if not output.is_dir() or resume.parent.resolve() != output:
+        if not output.is_dir() or resume != output / "last.pth":
             raise ValueError("epoch-boundary resume must use the original run directory/checkpoint")
         if not (output / "run_receipt.json").is_file():
             raise ValueError("resume run lacks its original run receipt")
@@ -154,7 +148,7 @@ def main() -> int:
 
     report_path = output / "run_receipt.json"
     attempt = {
-        "status": "failed", "stage": "irx_train1400_final50",
+        "status": "failed", "stage": "irx_train2000_final50",
         "host": socket.gethostname(),
         "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "resume_checkpoint": str(resume) if resume else None,
@@ -207,6 +201,8 @@ def main() -> int:
         contract = data_contract(cfg, source)
         identity = {
             "schema_version": 1,
+            "run_id": output.parent.name,
+            "effective_sha256": effective_hash(cfg),
             "source_commit": SOURCE_COMMIT,
             "source_archive_sha256": source_receipt["source_archive_sha256"],
             "official_checkpoint_sha256": OFFICIAL_CHECKPOINT_SHA256,
@@ -223,6 +219,9 @@ def main() -> int:
             "resume_policy": "epoch-boundary only; fresh runs initialize the official body and 12-class heads",
         }
 
+        cpu = json.loads((output.parent / "cpu.json").read_text())
+        if cpu["status"] != "passed" or identity["effective_sha256"] != cpu["effective_sha256"]:
+            raise RuntimeError("effective configuration differs from the CPU-approved run")
         atomic_json(output / "irx_config.json", {k: cfg.yaml_cfg[k] for k in
                      ("optimizer", "train_dataloader", "val_dataloader", "ema", "scaler",
                       "epochs", "warmup_iter", "flat_epoch", "lr_gamma", "clip_max_norm")})
@@ -244,14 +243,14 @@ def main() -> int:
                 raise ValueError("resume checkpoint initialization receipt changed")
             if solver.scaler is None or solver.scaler.is_enabled():
                 solver.scaler = torch.amp.GradScaler("cuda", enabled=False)
-            result = solver.load_state_dict(saved_state)
-            solver._ecdet_best_ap = saved_state.get("ecdet_best_ap", 0.0)
+            result = load_guarded(solver, saved_state)
             restore_formal_rng(saved_state["ecdet_training_rng"], solver, torch)
             return result
 
         def state_dict_with_identity():
             state = original_state_dict()
-            state["ecdet_best_ap"] = getattr(solver, "_ecdet_best_ap", 0.0)
+            state["ecdet_scheduler"] = clock(solver.optimizer_base_lrs, solver.last_epoch)
+            state["optimizer_parameter_names"] = ordered_names(solver)
             state["ecdet_training"] = identity
             state["ecdet_training_rng"] = capture_formal_rng(solver, torch)
             return state
@@ -281,6 +280,7 @@ def main() -> int:
             else:
                 if not identity["initialization"]:
                     raise RuntimeError("resume state did not restore a pretrained initialization receipt")
+            check_loaded(solver)
             ema_guard = ema_updates_only_after_optimizer_step(solver.ema, solver.optimizer)
             ema_guard_counts = ema_guard.__enter__()
             attempt["identity"] = identity
@@ -341,29 +341,14 @@ def main() -> int:
         guards: list[Any] = []
         loop_summary = formal_fit(solver, torch=torch, output=output, guard_factory=make_guard,
                                   identity=identity, log=lambda m: print(m, flush=True),
-                                  stop_after_batches=args.admission_stop_after_batches)
+                                  stop_after_batches=None)
         for guard in guards:
             guard.remove()
         attempt["loop_summary"] = loop_summary
-        if not args.admission_stop_after_batches and (solver.ema.updates != 35000 or solver.last_epoch != 49):
+        if solver.ema.updates != 50000 or solver.last_epoch != 49:
             raise RuntimeError("unexpected Final50 EMA or epoch clock")
         if not initialized["done"]:
             raise RuntimeError("formal loop returned without constructing its trainer state")
-        if args.admission_stop_after_batches:
-            post = solver.postprocessor.to("cuda") if hasattr(solver.postprocessor, "to") else solver.postprocessor
-            attempt["admission_export_8_images"] = run_export(
-                solver.ema.module, post, solver.val_dataloader,
-                Path(contract["validation"]["path"]), output / "admission_export", torch=torch,
-                repo_root=args.repo_root.resolve(strict=True), max_images=8, label="admission_ema_8img")
-            attempt.update({
-                "status": "passed", "stage": "ecdet_x_formal_entry_bounded_admission",
-                "admission_checkpoint": str(output / "admission_last.pth"),
-                "admission_checkpoint_sha256": sha256(output / "admission_last.pth"),
-                "ema_step_guard": dict(ema_guard_counts or {}), "identity": identity,
-                "gpu_after": gpu_snapshot(require_idle=False), "memory_after": memory_snapshot(admission=False),
-                "formal_training_started": False,
-            })
-            raise StopIteration  # leave through the shared receipt/finally path below
         final_path = output / "final.pth"
         if final_path.exists():
             raise FileExistsError(f"refusing to replace formal final checkpoint: {final_path}")
@@ -385,18 +370,10 @@ def main() -> int:
         })
         if (ema_guard_counts or {}).get("ema_updates") != (ema_guard_counts or {}).get("optimizer_steps"):
             raise RuntimeError(f"EMA update count differs from successful optimizer steps: {ema_guard_counts}")
-        # Final EMA (no H600 selection): export + unified scoring in the same locked process.
-        post = solver.postprocessor.to("cuda") if hasattr(solver.postprocessor, "to") else solver.postprocessor
-        if not args.skip_final_export:
-            attempt["final_export"] = run_export(
-                solver.ema.module, post, solver.val_dataloader,
-            Path(contract["validation"]["path"]), output / "final_export", torch=torch,
-            repo_root=args.repo_root.resolve(strict=True))
-    except TrainingPaused:
+    except TrainingPaused as exc:
         attempt["status"] = "interrupted"
         attempt["stage"] = "epoch_boundary_pause"
-    except StopIteration:
-        pass  # bounded admission finished normally
+        attempt["reason"] = str(exc)
     except Exception as exc:
         attempt["status"] = "failed"
         attempt["errors"].append({"type": type(exc).__name__, "message": str(exc),

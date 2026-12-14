@@ -25,20 +25,20 @@ from typing import Any
 UPSTREAM_COMMIT = "d8752b75c9beaecfcdd0e5cd207bae3b6946ae23"
 PROJECT_ROOT = Path("/home/luqie/projects/mmd")
 TRAIN_IMAGES = PROJECT_ROOT / "datasets/Train2000/visible"
-TRAIN_ANN = PROJECT_ROOT / "runs/data/mmd-r11-coco/train.json"
+TRAIN_ANN = PROJECT_ROOT / "runs/ops/r34-x-full/data/train2000.json"
 VAL_ANN = PROJECT_ROOT / "runs/data/mmd-r11-coco/val.json"
 TRAIN_MANIFEST = PROJECT_ROOT / ".e02-split/multimodal_train_70.txt"
 VAL_MANIFEST = PROJECT_ROOT / ".e02-split/multimodal_val_30.txt"
 TRAIN_MANIFEST_SHA256 = "096e357be43225c1edbc58f7c416571bcbf6f1308baa623392261af446b602e9"
 VAL_MANIFEST_SHA256 = "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa"
-TRAIN_ANNOTATION_SHA256 = "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694"
+TRAIN_ANNOTATION_SHA256 = "7f9e98340850ac4531e705b43e81534bb3640b3f1889d736d4d048feb08da89e"
 VAL_ANNOTATION_SHA256 = "0c57974a0a4e56f102a8da8deffcb10e99875bccddc73449291139133ade304d"
 OFFICIAL_WEIGHT_SHA256 = "be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c"
 MMD_CLASSES = ("person", "boat", "animal", "seat", "sign", "bicycle", "car",
                "ball", "light", "garbage can", "uav", "tricycle")
 FORMAL_EPOCHS = 50
 FORMAL_BATCH = 2
-FORMAL_UPDATES_PER_EPOCH = 700
+FORMAL_UPDATES_PER_EPOCH = 1000
 FORMAL_FLAT_EPOCH = 24
 FORMAL_STOP_AUG_EPOCH = 48
 N_CLASSES = 12
@@ -363,7 +363,7 @@ def update_once(solver, batch, epoch: int, step: int,
 
 
 def data_contract(cfg, source_root: Path) -> dict[str, Any]:
-    """Bind training to the previously frozen R38 Train1400/H600 contract."""
+    """Train2000 production: verify the exact union; H600 is never a holdout here."""
     raw = cfg.yaml_cfg
     adapter = raw.get("ViTAdapter", {})
     train_dl = raw["train_dataloader"]
@@ -430,7 +430,7 @@ def data_contract(cfg, source_root: Path) -> dict[str, Any]:
                 "target_label_id_min": min(label_ids), "target_label_id_max": max(label_ids),
                 "target_label_count": len(label_ids)}
 
-    train = annotation_contract(TRAIN_ANN, 1400, TRAIN_ANNOTATION_SHA256)
+    train = annotation_contract(TRAIN_ANN, 2000, TRAIN_ANNOTATION_SHA256)
     val = annotation_contract(VAL_ANN, 600, VAL_ANNOTATION_SHA256)
     manifests = {}
     for name, path, expected_hash in (
@@ -445,19 +445,20 @@ def data_contract(cfg, source_root: Path) -> dict[str, Any]:
         if len(entries) != len(set(entries)):
             raise ValueError(f"fixed {name} manifest has duplicate files")
         manifests[name] = {"names": set(entries), "sha256": digest}
-    if train["image_names"] != manifests["train"]["names"]:
-        raise ValueError("Train1400 annotation differs from frozen training manifest")
     if val["image_names"] != manifests["val"]["names"]:
         raise ValueError("H600 annotation differs from frozen validation manifest")
-    overlap = train["image_names"] & val["image_names"]
-    if overlap:
-        raise ValueError(f"Train1400 and H600 overlap by {len(overlap)} images")
+    if train["image_names"] != manifests["train"]["names"] | manifests["val"]["names"]:
+        raise ValueError("Train2000 differs from the frozen union of Train1400 and H600")
+    if (train_ds["type"] != "CocoDetectionRGBIR" or
+            Path(train_ds["ir_folder"]).resolve() != (TRAIN_IMAGES.parent / "infrared").resolve()):
+        raise ValueError("real paired IR required")
+    val["role"] = "unused, all 600 are training images"
     return {
         "train": {key: value for key, value in train.items() if key != "image_names"},
         "validation": {key: value for key, value in val.items() if key != "image_names"},
-        "train_manifest_sha256": manifests["train"]["sha256"],
+        "train_manifest_sha256": train["sha256"],
         "h600_manifest_sha256": manifests["val"]["sha256"],
-        "train_h600_overlap": 0, "num_classes": N_CLASSES,
+        "train_h600_overlap": 600, "num_classes": N_CLASSES,
         "class_names": list(MMD_CLASSES), "remap_mscoco_category": False,
         "skip_load_backbone": True, "weights_path": None,
         "official_initialization_sha256": OFFICIAL_WEIGHT_SHA256,

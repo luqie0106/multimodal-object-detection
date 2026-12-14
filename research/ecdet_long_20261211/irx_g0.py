@@ -17,7 +17,7 @@ def arm(solver, output):
             w.count_nonzero().item() or key not in solver.ema.module.state_dict()):
         raise RuntimeError("IR initialization/group/EMA contract failed")
     receipt = {"ir_name":key, "ir_lr":group["lr"], "start_unix":time.time(),
-               "effective_update_included_in_35000":True}
+               "effective_update_included_in_50000":True}
 
     @torch.no_grad()
     def compare(m, args):
