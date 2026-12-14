@@ -1,0 +1,25 @@
+{
+  "stage": "train",
+  "argv": [
+    "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python",
+    "-Bu",
+    "/home/luqie/projects/mmd/runs/production/irx-x-train2000-full50-20261214a/source/research/ecdet_long_20261211/train_formal.py",
+    "--source-root",
+    "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/source-guarded-04/ecdetseg",
+    "--source-patch-receipt",
+    "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/source-guarded-04/prepare_source_receipt.json",
+    "--config",
+    "/home/luqie/projects/mmd/runs/production/irx-x-train2000-full50-20261214a/source/research/ecdet_long_20261211/train2000.yml",
+    "--pretrained-checkpoint",
+    "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/ecdet_x_o3652coco.pth",
+    "--output-dir",
+    "/home/luqie/projects/mmd/runs/production/irx-x-train2000-full50-20261214a/train",
+    "--amp-dtype",
+    "bfloat16"
+  ],
+  "exit_code": 0,
+  "started": 1797221467.847121,
+  "finished": 1797242171.2479856,
+  "logs": "/home/luqie/projects/mmd/runs/production/irx-x-train2000-full50-20261214a/job",
+  "checkpoint": "/home/luqie/projects/mmd/runs/production/irx-x-train2000-full50-20261214a/train/last.pth"
+}
