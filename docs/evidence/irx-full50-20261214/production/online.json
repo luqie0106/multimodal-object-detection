@@ -1,0 +1,39 @@
+{
+  "source": "owner-reported displayed leaderboard mAP50-95; exact platform scores not independently available",
+  "reported_at": "2026-12-14T20:13:27+08:00",
+  "production_receipt_commit": "b620883b216da560d75335ab4a565404a6648d28",
+  "results": [
+    {
+      "recipe": "P13-swap3-IRXFull50-real-SAM33-Agree20",
+      "sha256": "a8c70daaab99b5dbb89f03f4dbb72d0dbdd13d0fa71491096bdbb4a126357352",
+      "displayed_score": null,
+      "train1400_reference_displayed_score": 0.612
+    },
+    {
+      "recipe": "P13-swap3-IRXFull50-real-SAM33-Agree20-HS",
+      "sha256": "8c9a866ff9975d71ba8f29fe0fa5eee828da81b4623ba8e2b988821bd4c4ec88",
+      "displayed_score": 0.617,
+      "train1400_reference_displayed_score": 0.617
+    },
+    {
+      "recipe": "P13-swap3-IRXFull50-zero-SAM33-Agree20",
+      "sha256": "80cf658d96883beea93f0a1517ff2ac7f918a2606f0c74c8dcc2176d6bbe765a",
+      "displayed_score": 0.612,
+      "train1400_reference_displayed_score": 0.612
+    },
+    {
+      "recipe": "P13-swap3-IRXFull50-zero-SAM33-Agree20-HS",
+      "sha256": "23288bbcb1e6d208c9ca8ce79a3ebb07ef3759cd2557fb8636aa534f9c8b0052",
+      "displayed_score": 0.617,
+      "train1400_reference_displayed_score": 0.617
+    }
+  ],
+  "rank_observation": {
+    "owner_current_rank": 11,
+    "previous_rank_10_entry_reported_to_be_rank_9_now": true,
+    "rank_9_current_result_reported_as_submitted_previous_day": true,
+    "reason": "unknown; no exact-score or ranking-rule evidence",
+    "hidden_precision_change": null
+  },
+  "verdict": "Both Full50 HS arms tie the Train1400 IRX HS anchors at displayed precision; no demonstrated improvement. Zero non-HS ties its anchor. Real non-HS not confirmed. Do not infer that a rank change proves a change in the owner's unrounded score. Preserve all anchors; no additional training or production started."
+}
