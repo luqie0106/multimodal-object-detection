@@ -1,0 +1,165 @@
+{
+  "id": "irx-full50-fixed-20261214a",
+  "authorized": true,
+  "gpu": true,
+  "cwd": "/home/luqie/projects/mmd",
+  "directory": "/home/luqie/projects/mmd/runs/production/irx-full50-fixed-20261214a/job",
+  "env": {
+    "PYTHONPATH": "/home/luqie/projects/mmd",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONUNBUFFERED": "1",
+    "HF_HUB_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "TORCH_HOME": "/home/luqie/.cache/torch",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "authorization": "IRX Full50 50k EMA replaces prior IRX Train1400 x2 at the ECDetFull slot. Real, raw black, SAM33 + Agree20 with and without original HS only. No training, tuning or submission.",
+  "stages": [
+    {
+      "name": "detector",
+      "argv": [
+        "/usr/bin/env",
+        "CUDA_VISIBLE_DEVICES=0",
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/home/luqie/projects/mmd/runs/production/irx-full50-fixed-20261214a/detector.time",
+        "/usr/bin/timeout",
+        "--kill-after=10",
+        "1200",
+        "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/production/irx-full50-fixed-20261214a/source/export_test1000.py"
+      ]
+    },
+    {
+      "name": "fusion",
+      "argv": [
+        "/usr/bin/env",
+        "CUDA_VISIBLE_DEVICES=",
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/home/luqie/projects/mmd/runs/production/irx-full50-fixed-20261214a/fusion.time",
+        "/usr/bin/timeout",
+        "--kill-after=10",
+        "1200",
+        "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/production/irx-full50-fixed-20261214a/source/produce.py"
+      ]
+    },
+    {
+      "name": "sam_preflight",
+      "argv": [
+        "/usr/bin/env",
+        "CUDA_VISIBLE_DEVICES=",
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/home/luqie/projects/mmd/runs/production/irx-full50-fixed-20261214a/sam_preflight.time",
+        "/usr/bin/timeout",
+        "--kill-after=10",
+        "300",
+        "/home/luqie/projects/mmd/.sam-envs/g1-411f0f1/venv/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/production/irx-full50-fixed-20261214a/source/sam_agree.py",
+        "preflight"
+      ]
+    },
+    {
+      "name": "sam_extract",
+      "argv": [
+        "/usr/bin/env",
+        "CUDA_VISIBLE_DEVICES=0",
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/home/luqie/projects/mmd/runs/production/irx-full50-fixed-20261214a/sam_extract.time",
+        "/usr/bin/timeout",
+        "--kill-after=10",
+        "1050",
+        "/home/luqie/projects/mmd/.sam-envs/g1-411f0f1/venv/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/production/irx-full50-fixed-20261214a/source/sam_agree.py",
+        "extract"
+      ]
+    },
+    {
+      "name": "emit",
+      "argv": [
+        "/usr/bin/env",
+        "CUDA_VISIBLE_DEVICES=",
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/home/luqie/projects/mmd/runs/production/irx-full50-fixed-20261214a/emit.time",
+        "/usr/bin/timeout",
+        "--kill-after=10",
+        "300",
+        "/home/luqie/projects/mmd/.sam-envs/g1-411f0f1/venv/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/production/irx-full50-fixed-20261214a/source/sam_agree.py",
+        "emit"
+      ]
+    },
+    {
+      "name": "hs_real",
+      "argv": [
+        "/usr/bin/env",
+        "CUDA_VISIBLE_DEVICES=",
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/home/luqie/projects/mmd/runs/production/irx-full50-fixed-20261214a/hs_real.time",
+        "/usr/bin/timeout",
+        "--kill-after=10",
+        "300",
+        "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/production/irx-full50-fixed-20261214a/source/hs.py",
+        "P13-swap3-IRXFull50-real"
+      ]
+    },
+    {
+      "name": "hs_zero",
+      "argv": [
+        "/usr/bin/env",
+        "CUDA_VISIBLE_DEVICES=",
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/home/luqie/projects/mmd/runs/production/irx-full50-fixed-20261214a/hs_zero.time",
+        "/usr/bin/timeout",
+        "--kill-after=10",
+        "300",
+        "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/production/irx-full50-fixed-20261214a/source/hs.py",
+        "P13-swap3-IRXFull50-zero"
+      ]
+    },
+    {
+      "name": "close",
+      "argv": [
+        "/usr/bin/env",
+        "CUDA_VISIBLE_DEVICES=",
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/home/luqie/projects/mmd/runs/production/irx-full50-fixed-20261214a/close.time",
+        "/usr/bin/timeout",
+        "--kill-after=10",
+        "90",
+        "/usr/bin/python3",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/production/irx-full50-fixed-20261214a/source/close.py"
+      ]
+    }
+  ]
+}

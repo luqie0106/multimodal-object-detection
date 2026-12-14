@@ -1,0 +1,62 @@
+{
+ "arm": "HS",
+ "lambda": 0.03,
+ "iou_window": [
+  0.5,
+  0.995
+ ],
+ "intensity": 0.33,
+ "images": 1000,
+ "counts": {
+  "primaries": 99975,
+  "hedges_built": 94503,
+  "hedges_in_top100": 5437,
+  "primaries_displaced": 5412
+ },
+ "archive_boxes": 100000,
+ "results_zip_sha256": "8c9a866ff9975d71ba8f29fe0fa5eee828da81b4623ba8e2b988821bd4c4ec88",
+ "inputs_sha256": {
+  "s0": "ecb88a8a6b61013c74ca13626142ba5263f994176face5a9711e70af004587a1",
+  "package": "a8c70daaab99b5dbb89f03f4dbb72d0dbdd13d0fa71491096bdbb4a126357352",
+  "member": null
+ },
+ "evidence": "/home/luqie/projects/mmd/runs/production/irx-full50-fixed-20261214a/geometry-cache/P13-swap3-IRXFull50-real",
+ "source_name": "base",
+ "identity": {
+  "protocol_sha256": "a80d70130cd7cfa399927840607e2db9e7a48c54b40d3aa1ee114c8091a5d104",
+  "hedge_sha256": "775c64197222b8f89f104a9245fe2b113b8b663e0d0bf2498b8839ae927ee6b1",
+  "rule_sha256": "07728110597f482daae015675b1d4b11e720c3476010dd3c877feb5a64c494da"
+ },
+ "exit_code": 0,
+ "qa": {
+  "images": 1000,
+  "boxes": 100000,
+  "classes_allowed": 12,
+  "max_boxes_contract": 100,
+  "txt_sha256": "63bea9b8d626415fa46965844cbc2c47ba6d701d311b72c297a78629c964fb9d"
+ },
+ "id": "P13-swap3-IRXFull50-real-SAM33-Agree20-HS",
+ "parent": "P13-swap3-IRXFull50-real-SAM33-Agree20",
+ "parent_manifests": {
+  "fusion": "c4fa3add0c1ae81a65772921f9cd09292d6ea7b827db1c312afe92c1ea7fae7a",
+  "agree": "c41b5eae7cacccd760661bc8643a50899a183302d50975df68bfd0363b42d12e"
+ },
+ "frozen_hg1": "cda16af1a8ad5303604d8e600bb62c87a5d12373",
+ "same_slot": "Train1400 IRX x2 -> P13-swap3-IRXFull50-real x2",
+ "sw1": false,
+ "extra_forward_passes": 0,
+ "retained_originals": 94563,
+ "original_txt_rows_byte_exact": true,
+ "score_stable_top100": true,
+ "images_with_hedges": 993,
+ "images_displacing_originals": 990,
+ "max_rows": 100,
+ "cache_digest": "7ec811b51f757d0556211fb492b82c03b3940fc5de4aadee6aae87d77e84fa53",
+ "cpu_s": 6.9501203170000005,
+ "wall_s": 6.950805102009326,
+ "process_peak_rss_KiB": 220420,
+ "gpu": 0,
+ "test_labels_read": false,
+ "submitted": false,
+ "online_score": null
+}

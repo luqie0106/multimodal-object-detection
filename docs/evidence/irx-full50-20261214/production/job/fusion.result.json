@@ -1,0 +1,22 @@
+{
+  "stage": "fusion",
+  "argv": [
+    "/usr/bin/env",
+    "CUDA_VISIBLE_DEVICES=",
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/luqie/projects/mmd/runs/production/irx-full50-fixed-20261214a/fusion.time",
+    "/usr/bin/timeout",
+    "--kill-after=10",
+    "1200",
+    "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/bin/python",
+    "-Bu",
+    "/home/luqie/projects/mmd/runs/production/irx-full50-fixed-20261214a/source/produce.py"
+  ],
+  "exit_code": 0,
+  "started": 1797248352.830695,
+  "finished": 1797248777.061892,
+  "logs": "/home/luqie/projects/mmd/runs/production/irx-full50-fixed-20261214a/job",
+  "checkpoint": null
+}

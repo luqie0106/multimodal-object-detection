@@ -1,0 +1,64 @@
+{
+  "scope": "Competition production only. Frozen before fusion. No labels, fitting, per-image changes, H600 ranking or leaderboard submission.",
+  "basis_main": "e3a014b8079467ccea3f0af011fb45b1088f845e",
+  "historical_directory": "runs/ops/ecdet-production-20261210",
+  "historical_plan_sha256": "7c3add90d3832cce0aeb18b5456d8a9c9f26d2b3a54f4dc21444d039e5d05f22",
+  "historical_registry_sha256": "245c2e34a11af17f229eab7f375390fc77a1412f384affeb99182a8b77481549",
+  "historical_results_sha256": {
+    "P13+ECDet2": "711f6ba58f020073c02b8f36716a543a2ab7f6dbcb0b4682d78633058123fd71"
+  },
+  "full_directory": "runs/production/full-inference-20261213a",
+  "full_ema_checkpoint_sha256": {
+    "ECDetFull": "1fbfbf7f325660cd2eba5c94a946661b79fce98f2b2ab000c70d1c239e31f937",
+    "RFFull": "f1d0f8c670a4825e13f2067d25211e366d5c93a37361db57e5353635a7f5bb56",
+    "C4Full": "45e7e8e0128b87408b63d54049a6b5d258f9a0ba94fad3a1f2576630eb1a4deb"
+  },
+  "common": "V38 TransferExpanded head 32, historical 20-stream base including R34 Full x4 slot 19, C3/Best/C4 4 each, R45 Final+Best 4+4 (P13) or 2+2 (P2), ECDet x2. WBF .75 floor .001, native C4 NMS .90 and Best .70 each scaled 4/actual total, quality NMS .90 Top100.",
+  "swap": "Replace F4 slot 14 by RF Full x4; replace C4 x4 in WBF (.70) AND native (.90); ECDet Full x2 replaces ECDet x2. Keep R34 Full x4; no other new stream.",
+  "arms": [
+    {
+      "id": "P13-swap3-IRXFull50-real",
+      "reference": "P13-swap3",
+      "mode": "swap",
+      "extra": "IRX-real",
+      "ir_mode": "real",
+      "weight": 2,
+      "total_weight": 46.5
+    },
+    {
+      "id": "P13-swap3-IRXFull50-zero",
+      "reference": "P13-swap3",
+      "mode": "swap",
+      "extra": "IRX-zero",
+      "ir_mode": "zero",
+      "weight": 2,
+      "total_weight": 46.5
+    }
+  ],
+  "parent_results_sha256": "dad0e85d93a92fe9b8c6504af5b4aa34c2d6907d708cef5ccc377c62a783a630",
+  "parent_directory": "runs/production/full-fusion-20261213a/delivery/P13-swap3",
+  "change": "Replace the Train1400 IRX x2 WBF slot with Train2000 IRX Full50 EMA x2 in the same P13-swap3 structure. Total 46.5. Frozen modes, no extra stream or tuning.",
+  "extra": {
+    "IRX-real": {
+      "folder": "runs/production/irx-full50-fixed-20261214a/detector/real",
+      "mode": "real"
+    },
+    "IRX-zero": {
+      "folder": "runs/production/irx-full50-fixed-20261214a/detector/zero",
+      "mode": "zero"
+    }
+  },
+  "checkpoint_sha256": "12a8108c18d35c9b1eba76f010b37310e3702f3619d4865c6c04e298b6bc1370",
+  "irx_commit": "ac47d7d3322fec9cf3053f5074050973424588e0",
+  "effective_sha256": "4c5d0c418d3b3d2a91f90180aee829b2cc7cbee5bf75364674f5ff16b1d5a581",
+  "reference_irx_train1400": {
+    "real": {
+      "base": "21de318e8110e54bc97b775b12bf2357827a253fd5ca2f43e33496eccbc4fb8b",
+      "hs": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a"
+    },
+    "zero": {
+      "base": "9a6f0857d85950ddad71ab601a00755b57445548442e0a0ea0cf428bc55bc13d",
+      "hs": "1bc62cf975eb2b7e648e7df4dee7fedf3c99d6f778e1ec603b00421e9400c733"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "split": "Test1000",
+  "ir_mode": "zero",
+  "images": 1000,
+  "rows_total": 299963,
+  "source_sha256": "2ba8e4602073982ff2a380398ee171a29078f559e9cc6de75fc2c962805cdeaf",
+  "checkpoint_path": "/home/luqie/projects/mmd/runs/production/irx-x-train2000-full50-20261214a/train/final.pth",
+  "checkpoint_sha256": "12a8108c18d35c9b1eba76f010b37310e3702f3619d4865c6c04e298b6bc1370",
+  "train_split": "Train2000",
+  "config_sha256": "fa1a08a178900b0057a5b3053ca1b3efc420ecf31ceb39936aaf6dc208b6afd7",
+  "official_init_sha256": "be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c",
+  "ema_used": true,
+  "ema_updates": 50000,
+  "last_epoch": 49,
+  "identity_sha256": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931",
+  "adapter_sha256": "3f9b4b2bdaecb624041c4bdaae47bd84720e56397d80d6cc49cf31f17c9fa3a7",
+  "ir_stem_sha256": "4369876704ce4cf062f35124bc707e4f7c6c59c626a1b83a461369ca2a307be7",
+  "candidate_contract": {
+    "precision": "BF16 autocast forward, FP32 postprocess",
+    "input_size": [
+      1024,
+      1024
+    ],
+    "topk": 300,
+    "nms": false,
+    "coordinates": "clipped-original-normalized-cxcywh",
+    "color": "RGB + raw black IR (-mean/std), ir_stem.black_ir_"
+  },
+  "row_format": [
+    "class",
+    "cx",
+    "cy",
+    "w",
+    "h",
+    "confidence"
+  ],
+  "labels_read": false,
+  "exit_code": 0,
+  "seconds": 54.02762518590316,
+  "candidate_sha256": "32c3786d5a788012e01d971efef1cf9f19e0ad1ac9e40ca9a5b7f4d19fb9ece0",
+  "peak_cuda_allocated_mib": 448.82177734375,
+  "peak_cuda_reserved_mib": 552.0
+}
