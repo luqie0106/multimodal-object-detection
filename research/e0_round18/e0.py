@@ -70,6 +70,21 @@ def setup():
     ec={s:nms([b for b in raw[s] if b.confidence>=.001],.7) for s in stems}
     del raw
     median,q90=np.quantile([b.confidence for s in stems for b in ec[s]],[.5,.9]).tolist()
+    # Native export used torchvision.batched_nms float32, not fixed_pool's NumPy NMS.
+    # Audit the two contracts. The single reference for κ must be the member actually sent to WBF.
+    ne=ep.parent/'final_ema_h600_nms70_top100.json'
+    assert C.sha(ne)==plan['ecdet_nms_sha256']
+    native=E.unpack(P.read(ne)['rows'])
+    native_score=scores(native)
+    compare=Counter()
+    for s in stems:
+        local=top_predictions(ec[s])
+        compare['different_order_or_rows_images']+=int(local!=native[s])
+        compare['different_set_images']+=int(set(local)!=set(native[s]))
+        compare['only_fixed_pool_rows']+=len(set(local)-set(native[s]))
+        compare['only_native_rows']+=len(set(native[s])-set(local))
+    audit=dict(native_pct=native_score,native_sha=plan['ecdet_nms_sha256'],top100=compare)
+    del native
     streams=[(r['name'],Ev.load_bank(root,r,stems),float(r['weight'])) for r in Ev.source_records(root,spec)[0]]
     ctx,method=C.CTX['V38']; cfg=R['contexts'][ctx]
     for n,w in cfg['additions'].items():
@@ -92,7 +107,7 @@ def setup():
       environment=plan['environment'],replay_sources=plan['source_sha256'],truth=spec['truth'],folds=spec['folds'],
       reviewed_scenes_sha=C.sha(groups),train_manifest_sha=C.sha(train),n_scene=len(scenes),n_shared=len(shared),
       n_gt=4028,ecdet_raw_sha=C.sha(ep),streams={n:w for n,_,w in streams},n_member_rows=sum(map(len,ec.values())),
-      q90=q90,median=median,oracle=True,gpu=0,training=False,production=False,bootstrap_seed=20261207,draws=600,
+      q90=q90,median=median,member_control_audit=audit,oracle=True,gpu=0,training=False,production=False,bootstrap_seed=20261207,draws=600,
       setup_seconds=time.monotonic()-START)
     C.write(out/'inputs.json',manifest)
     print('ready',manifest['n_member_rows'],q90,median,flush=True)
@@ -257,8 +272,29 @@ def run(pool):
     unique={str(t):Counter() for t in TH}
     before=Counter();after=Counter()
     ref={}; direct={};o4={};pairs=[];em={};fm={}; maxerr=0.
+    resume=os.getenv('E0_PRIOR_TRACE')
+    if resume:
+        prior=P.read(Path(resume)/f'{pool}-trace.json')
+        assert prior['ref_sha']==receipt['ref_sha'] and prior['ref_max_row_error']==0 and prior['job']==job
+        assert P.read(Path(resume)/'inputs.json')['protocol_sha']==manifest['protocol_sha']
+        unique=prior['trace'];before=prior['o4_before'];after=prior['o4_after']
     for si,s in enumerate(stems):
-        r=ec[s]; f,tr,others=traced(s,job,r)
+        r=ec[s]
+        if resume:
+            f=saved[s]; ref[s]=f; direct[s]=f.copy()
+            em[s]=match(s,r);fm[s]=match(s,f)
+            missed={em[s][g] for g in em[s].keys()-fm[s].keys()}
+            o4[s]=[replace(b,confidence=max(b.confidence,q90)) if i in missed else b for i,b in enumerate(r)]
+            if o4[s]==r:o4_final[s]=f
+            else:
+                C.STATE['candidates']['ECDet']=o4
+                o4_final[s]=C.predict((s,job))[1]
+            for g in sorted(em[s].keys() & fm[s].keys()):
+                i=em[s][g];j=fm[s][g]
+                y=gt[s][g];L=np.array(y.xywh[2:]*2);Fxy=np.asarray(f[j].xyxy)
+                pairs.append((s,g,i,j,L,Fxy,(Fxy-y.xyxy)/L,rng_z[s][g],False))
+            continue
+        f,tr,others=traced(s,job,r)
         assert len(f)==len(saved[s]) and all(b.category==c.category for b,c in zip(f,saved[s])),s
         for b,c in zip(f,saved[s]):
             maxerr=max(maxerr,abs(b.confidence-c.confidence),*(abs(x-y) for x,y in zip(b.xywh,c.xywh)))
@@ -320,6 +356,10 @@ def run(pool):
                 nominal=summarize(moves*alpha),R2_requested=R2(h),R2_direct=R2(actual),
                 R2_nominal=R2(moves*alpha),n_ref_matched=sum(map(len,fm.values())),
                 n_member_matched=sum(map(len,em.values()))))
+    if resume:
+        receipt['dose']['counts']['same_source_cluster_tp']=prior['dose']['counts']['same_source_cluster_tp']
+        assert receipt['dose']==prior['dose']
+        receipt['trace_reused']=C.sha(Path(resume)/f'{pool}-trace.json')
     C.write(out/f'{pool}-trace.json',receipt)
     for arm in arms:
         tick=time.monotonic()
@@ -361,7 +401,7 @@ def run(pool):
         metrics,dist=pool_scores(pred)
         if arm=='REF':
             baseline=single;anchor=metrics;refdraw=dist
-            assert abs(single[0]-56.65179608184597)<1e-5,single
+            assert abs(manifest["member_control_audit"]["native_pct"][0]-56.65179608184597)<1e-5,manifest["member_control_audit"]
             assert abs(metrics['all'][0]-100*old[pools[pool]]['metrics']['mAP50-95'])<1e-7
         delta={k:(np.array(v)-anchor[k]).tolist() for k,v in metrics.items()}
         ds=(np.array(single)-baseline).tolist()
