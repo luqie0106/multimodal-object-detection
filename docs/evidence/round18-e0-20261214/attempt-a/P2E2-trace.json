@@ -1,0 +1,189 @@
+{
+ "job": {
+  "id": "V38-dual22-control-ECDet2",
+  "version": "V38",
+  "r45": [
+   [
+    "R45Final",
+    2.0
+   ],
+   [
+    "R45Best",
+    2.0
+   ]
+  ],
+  "tau": 0.001,
+  "family": [
+   [
+    "ECDet",
+    2.0
+   ]
+  ],
+  "replace_c3": false,
+  "kind": "ecdet-add",
+  "baseline": "V38-dual22-control"
+ },
+ "ref_sha": "bad2f3f74ac570b9d6f6c877d829e68394c411389bfee2fd4b675db6db89e52a",
+ "alpha": 0.05194805194805195,
+ "order": [
+  "mAP",
+  "AP50",
+  "AP55",
+  "AP60",
+  "AP65",
+  "AP70",
+  "AP75",
+  "AP80",
+  "AP85",
+  "AP90",
+  "AP95"
+ ],
+ "arms": {},
+ "ref_max_row_error": 0.0,
+ "trace": {
+  "0.5": {},
+  "0.75": {
+   "opportunities": 5,
+   "any_final_match": 0,
+   "single_source": 1,
+   "sum_actual_coord_share": 2.9927307402236223,
+   "wbf_hit": 3,
+   "cut_or_pre200_or_dedup_loss": 2,
+   "wbf_coordinate_loss": 2,
+   "expanded_hit": 1,
+   "pre_rank_lt100": 0,
+   "reweighted_rank_lt100": 0,
+   "rerank_exit100": 0,
+   "rerank_enter100": 0,
+   "top100_loss": 1
+  },
+  "0.9": {
+   "opportunities": 29,
+   "any_final_match": 2,
+   "single_source": 0,
+   "sum_actual_coord_share": 3.4868146329338243,
+   "wbf_coordinate_loss": 25,
+   "wbf_hit": 4,
+   "expanded_hit": 3,
+   "pre_rank_lt100": 2,
+   "reweighted_rank_lt100": 2,
+   "rerank_exit100": 0,
+   "rerank_enter100": 0,
+   "top100_loss": 1,
+   "same_cluster_geometric_final": 2,
+   "same_cluster_tp": 2,
+   "cut_or_pre200_or_dedup_loss": 1
+  },
+  "0.95": {
+   "opportunities": 20,
+   "any_final_match": 1,
+   "single_source": 0,
+   "sum_actual_coord_share": 1.6126447997522233,
+   "wbf_coordinate_loss": 19,
+   "wbf_hit": 1,
+   "expanded_hit": 1,
+   "pre_rank_lt100": 1,
+   "reweighted_rank_lt100": 1,
+   "rerank_exit100": 0,
+   "rerank_enter100": 0,
+   "same_cluster_geometric_final": 1,
+   "same_cluster_tp": 1
+  }
+ },
+ "o4_before": {
+  "opportunities": 56,
+  "any_final_match": 0,
+  "single_source": 13,
+  "sum_actual_coord_share": 25.67339102695299,
+  "wbf_hit": 49,
+  "expanded_hit": 20,
+  "pre_rank_lt100": 1,
+  "reweighted_rank_lt100": 1,
+  "rerank_exit100": 0,
+  "rerank_enter100": 0,
+  "top100_loss": 19,
+  "cut_or_pre200_or_dedup_loss": 29,
+  "same_cluster_geometric_final": 1,
+  "assignment_loss": 1,
+  "wbf_coordinate_loss": 7
+ },
+ "o4_after": {
+  "additional_other_gt": 0,
+  "lost_ref_gt": 0,
+  "opportunities": 56,
+  "any_final_match": 1,
+  "single_source": 13,
+  "sum_actual_coord_share": 27.570208232863582,
+  "wbf_hit": 49,
+  "expanded_hit": 23,
+  "pre_rank_lt100": 1,
+  "reweighted_rank_lt100": 1,
+  "rerank_exit100": 0,
+  "rerank_enter100": 0,
+  "top100_loss": 21,
+  "promoted": 23,
+  "cut_or_pre200_or_dedup_loss": 26,
+  "same_cluster_geometric_final": 2,
+  "assignment_loss": 1,
+  "same_cluster_tp": 1,
+  "wbf_coordinate_loss": 7
+ },
+ "dose": {
+  "counts": {
+   "already_below_80": 339,
+   "same_source_cluster_tp": 3463,
+   "unchanged_infeasible": 301,
+   "shortened_nonzero": 3486,
+   "full_fraction": 18,
+   "member_image_clip": 234,
+   "direct_image_clip": 193
+  },
+  "pairs": 3805,
+  "sigma": [
+   0.09555707971148171,
+   0.06378976329102082,
+   0.09975497133097871,
+   0.08419120616860132
+  ],
+  "fraction": {
+   "n": 3805,
+   "mean": 0.20901517941101605,
+   "p50": 0.18361833691596985,
+   "p90": 0.37930668592453004,
+   "rms": 0.25570569586956704
+  },
+  "requested": {
+   "n": 3805,
+   "mean": 0.00011561986423513209,
+   "p50": -2.5155947686361906e-05,
+   "p90": 0.0247116194174776,
+   "rms": 0.019513602292618098
+  },
+  "member": {
+   "n": 3805,
+   "mean": -0.00012959978181360392,
+   "p50": 0.0,
+   "p90": 0.08401110295757697,
+   "rms": 0.06584331708157157
+  },
+  "direct": {
+   "n": 3805,
+   "mean": 0.0001271159864374044,
+   "p50": -2.5155947686598537e-05,
+   "p90": 0.024636148171285177,
+   "rms": 0.019405919950832684
+  },
+  "nominal": {
+   "n": 3805,
+   "mean": -6.7324561981093046e-06,
+   "p50": 0.0,
+   "p90": 0.004364213140653349,
+   "rms": 0.0034204320561855364
+  },
+  "R2_requested": 0.04184627379808015,
+  "R2_direct": 0.042111050622781865,
+  "R2_nominal": 0.0028087659939888265,
+  "n_ref_matched": 3896,
+  "n_member_matched": 3861
+ }
+}
