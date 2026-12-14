@@ -1,0 +1,34 @@
+{
+  "images": 600,
+  "annotation_sha256": "0c57974a0a4e56f102a8da8deffcb10e99875bccddc73449291139133ade304d",
+  "raw_top300_rows": 179987,
+  "nms70_top100_rows": 60000,
+  "inference_seconds": 36.790715808048844,
+  "raw_sha256": "ce201580dae3ba6c176811f4306c4f6ba2fb4e6d74d5b40ba21dcc9121e19dc0",
+  "nms_sha256": "fd60a16a259f719c91013a49b116eff1ce892f63eb3c2ee09a20e18ecd49e215",
+  "protocol": {
+    "nms_iou": 0.7,
+    "class_aware": true,
+    "conf_floor": 0.001,
+    "max_boxes": 100,
+    "scorer": "e05_competition_eval.score_competition"
+  },
+  "checkpoint": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/formal-final-20261209a/final.pth",
+  "checkpoint_sha256": "3359122db844dfe45df396a72304b51831f56e6c7722b888bd6e5a176f0ece4b",
+  "ema_tensors": 775,
+  "config": "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/config-overlay-03/ecdet/ecdet_x_tx_1024_mmd_formal.yml",
+  "torch": "2.7.1+cu128",
+  "torchvision": "0.22.1+cu128",
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "peak_mib": 436.6455078125,
+  "reserved_mib": 538.0,
+  "device_to_scored_s": 39.18466286698822,
+  "feature_bytes": 559859896,
+  "native_top300_exact": 180000,
+  "native_nms_exact": 60000,
+  "same_as_closeout": {
+    "raw_sha256": true,
+    "nms_sha256": true,
+    "annotation_sha256": true
+  }
+}
