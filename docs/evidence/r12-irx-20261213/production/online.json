@@ -1,0 +1,31 @@
+{
+  "source": "owner-reported displayed mAP50-95",
+  "reported_at": "2026-12-14T10:14:03+08:00",
+  "results": [
+    {
+      "recipe": "P13-swap3-IRX-real-SAM33-Agree20",
+      "sha256": "21de318e8110e54bc97b775b12bf2357827a253fd5ca2f43e33496eccbc4fb8b",
+      "displayed_score": null,
+      "reference_displayed_score": 0.612
+    },
+    {
+      "recipe": "P13-swap3-IRX-real-SAM33-Agree20-HS",
+      "sha256": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+      "displayed_score": 0.617,
+      "reference_displayed_score": 0.616
+    },
+    {
+      "recipe": "P13-swap3-IRX-zero-SAM33-Agree20",
+      "sha256": "9a6f0857d85950ddad71ab601a00755b57445548442e0a0ea0cf428bc55bc13d",
+      "displayed_score": 0.612,
+      "reference_displayed_score": 0.612
+    },
+    {
+      "recipe": "P13-swap3-IRX-zero-SAM33-Agree20-HS",
+      "sha256": "1bc62cf975eb2b7e648e7df4dee7fedf3c99d6f778e1ec603b00421e9400c733",
+      "displayed_score": 0.617,
+      "reference_displayed_score": 0.616
+    }
+  ],
+  "verdict": "Two displayed new-best HS packages at 0.617, +0.1 pp vs 0.616 anchor. Same displayed score does not establish true IR gain, exact ties, or independent statistical significance. Real without HS pending. Frozen H600 scientific conclusion unchanged."
+}

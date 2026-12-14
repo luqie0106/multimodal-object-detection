@@ -1,0 +1,121 @@
+{
+ "status": "complete",
+ "arm": "HS3",
+ "results_zip": "/home/luqie/projects/mmd/runs/production/kiro-hs3-20261214a/delivery/P13-swap3-SAM33-Agree20-HS3/results.zip",
+ "results_zip_sha256": "60332f7a1049b65022fb2976e494c447f95fea8a0a8de743d1e53fe3308dfcde",
+ "zip_bytes": 2497329,
+ "images": 1000,
+ "counts": {
+  "unique_prompts": 98648,
+  "positive_masks": 99972,
+  "primaries": 99978,
+  "hedges_built": 95927,
+  "hedges_in_top100": 5472,
+  "primaries_displaced": 5450,
+  "images_with_hedges": 991,
+  "retained_primaries": 94528,
+  "archive_boxes": 100000
+ },
+ "crc_ok": true,
+ "audit": {
+  "images": 1000,
+  "boxes": 100000,
+  "classes_allowed": 12,
+  "max_boxes_contract": 100,
+  "txt_sha256": "0150cc956d85c3377a4e7ce06edba322e6225426944e67d197a01580717082d0"
+ },
+ "inputs_sha256": {
+  "s0": "1536903f2f77b5f666da2b650ec664fae8b478cb54f1d6d46b89966b355417c7",
+  "ref": "d05dc4d4adef491d44f687dcb5e2a7b679e654a889246cefd35f0779a6c20f62",
+  "hs": "ddd8b273b3ff76f8f998a9e189de15573fba55bca66bb7937d7aa146cda0dcda"
+ },
+ "source": "0655f17670ddead7074483af4beabe040b74fca8",
+ "source_sha256": "50a2a9bf86aef7f3363f525316d6031d8c54e812acda9976d2332a82ce970019",
+ "pins": [
+  "official e5c4f025d249bee7882e25251e6c331f3830d101",
+  "kiro 8ad960bbab019fa5a4e5490d92f1fdf12ae57470"
+ ],
+ "gpu": {
+  "stage": "test1000",
+  "images": 1000,
+  "new": 1000,
+  "reused": 0,
+  "seconds": {
+   "load": 25.02999470930081,
+   "encode": 294.0824341910193,
+   "pvs": 279.32421846559737,
+   "pcs": 0.007023946731351316
+  },
+  "mean_seconds_per_image": 0.5984436713126488,
+  "projected_full_s": 359.06620278758925,
+  "wall_s": 599.7776170760626,
+  "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "peak_allocated_gib": 5.480184555053711,
+  "torch": "2.7.1+cu128",
+  "identity": {
+   "protocol_sha256": "8c7b42bbf7f9056611021c7f750c8515652a90db55b04b777a388ac834a1460f",
+   "s3_sha256": "9964eb862eec052b585126109b35d776578466cc04a87fbd2ccbfced203f1157",
+   "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+   "sam3_version": "0.1.0",
+   "precision": "bf16",
+   "device_type": "cuda",
+   "stage_family": "test1000",
+   "rows_sha256": "1536903f2f77b5f666da2b650ec664fae8b478cb54f1d6d46b89966b355417c7"
+  },
+  "gpu_lock_held": true,
+  "exit_code": 0,
+  "wall_s_including_load": 621.7270639569033,
+  "peak_reserved_gib": 6.724609375,
+  "concepts_run": false,
+  "concept_detection_passes": 0,
+  "scope": "SAM3 PVS geometry only; no PCS fields"
+ },
+ "gpu_stage_seconds": 625.1900646686554,
+ "preflight": {
+  "hs_txt_exact": 1000,
+  "counts": {
+   "primaries": 99978,
+   "hedges_built": 94490,
+   "hedges_in_top100": 5424,
+   "primaries_displaced": 5402,
+   "images_with_hedges": 991,
+   "retained_primaries": 94576,
+   "archive_boxes": 100000
+  },
+  "inputs": {
+   "s0": "1536903f2f77b5f666da2b650ec664fae8b478cb54f1d6d46b89966b355417c7",
+   "ref": "d05dc4d4adef491d44f687dcb5e2a7b679e654a889246cefd35f0779a6c20f62",
+   "hs": "ddd8b273b3ff76f8f998a9e189de15573fba55bca66bb7937d7aa146cda0dcda"
+  },
+  "source": "0655f17670ddead7074483af4beabe040b74fca8",
+  "test_images_verified": 1000,
+  "elapsed_s": 10.111434992984869,
+  "labels_read": false,
+  "exit_code": 0
+ },
+ "iou_window": [
+  0.5,
+  0.995
+ ],
+ "lambda_hedge": 0.03,
+ "receipt_scope": "Original HG1 producer using frozen eight-decimal REF rows and stable tie order. HS3 only replaces SAM2.1 raw alternate by SAM3 raw alternate aligned via S0. No PCS, no HSD.",
+ "reused": {
+  "detector_images": 1000,
+  "sam2_images": 1000,
+  "s0_rows": 99978,
+  "ref_rows": 99978
+ },
+ "detector_forwards": 0,
+ "sam2_forwards": 0,
+ "rows_changed": 0,
+ "retained_primary_txt_exact": true,
+ "sam3_cache": "/home/luqie/projects/mmd/runs/production/kiro-hs3-20261214a/geometry-cache",
+ "sam2_cache": "/home/luqie/projects/mmd/runs/production/sam-dose-20261213/geometry-cache",
+ "ref_path": "/home/luqie/projects/mmd/runs/production/historical-sam-consistency-20261213/delivery/P13-swap3-SAM33-Agree20/results.zip",
+ "s0_path": "/home/luqie/projects/mmd/runs/production/full-fusion-20261213a/delivery/P13-swap3/fused_predictions.json.gz",
+ "cpu_assembly_s": 8.015276710968465,
+ "labels_read": false,
+ "submitted": false,
+ "online_score": null,
+ "exit_code": 0
+}

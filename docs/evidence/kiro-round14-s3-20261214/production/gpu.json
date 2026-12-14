@@ -1,0 +1,35 @@
+{
+ "stage": "test1000",
+ "images": 1000,
+ "new": 1000,
+ "reused": 0,
+ "seconds": {
+  "load": 25.02999470930081,
+  "encode": 294.0824341910193,
+  "pvs": 279.32421846559737,
+  "pcs": 0.007023946731351316
+ },
+ "mean_seconds_per_image": 0.5984436713126488,
+ "projected_full_s": 359.06620278758925,
+ "wall_s": 599.7776170760626,
+ "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+ "peak_allocated_gib": 5.480184555053711,
+ "torch": "2.7.1+cu128",
+ "identity": {
+  "protocol_sha256": "8c7b42bbf7f9056611021c7f750c8515652a90db55b04b777a388ac834a1460f",
+  "s3_sha256": "9964eb862eec052b585126109b35d776578466cc04a87fbd2ccbfced203f1157",
+  "checkpoint_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+  "sam3_version": "0.1.0",
+  "precision": "bf16",
+  "device_type": "cuda",
+  "stage_family": "test1000",
+  "rows_sha256": "1536903f2f77b5f666da2b650ec664fae8b478cb54f1d6d46b89966b355417c7"
+ },
+ "gpu_lock_held": true,
+ "exit_code": 0,
+ "wall_s_including_load": 621.7270639569033,
+ "peak_reserved_gib": 6.724609375,
+ "concepts_run": false,
+ "concept_detection_passes": 0,
+ "scope": "SAM3 PVS geometry only; no PCS fields"
+}

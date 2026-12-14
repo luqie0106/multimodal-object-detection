@@ -1,0 +1,25 @@
+{
+  "stage": "emit",
+  "argv": [
+    "/usr/bin/env",
+    "CUDA_VISIBLE_DEVICES=",
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/luqie/projects/mmd/runs/production/kiro-hs3-20261214a/emit.time",
+    "/usr/bin/timeout",
+    "--kill-after=10",
+    "600",
+    "/bin/bash",
+    "-c",
+    "set -eu; source runs/research/kiro-round14-s3-20261213a/env.sh; exec \"$CPU_PY\" -Bu \"$1\" \"$2\"",
+    "_",
+    "/home/luqie/projects/mmd/runs/production/kiro-hs3-20261214a/source/hs3.py",
+    "emit"
+  ],
+  "exit_code": 0,
+  "started": 1797214430.1535556,
+  "finished": 1797214438.3757408,
+  "logs": "/home/luqie/projects/mmd/runs/production/kiro-hs3-20261214a/job",
+  "checkpoint": null
+}
