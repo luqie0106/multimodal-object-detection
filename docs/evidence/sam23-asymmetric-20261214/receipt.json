@@ -1,0 +1,65 @@
+{
+  "decision": "B",
+  "protocol_commit": "269eb361c2730f3c1bcf87078c6afd766df9c3c4",
+  "main_base": "4ed625c",
+  "host": "tx",
+  "directory": "~/projects/mmd/runs/research/sam23-asymmetric-20261214a",
+  "gpu": false,
+  "test1000": false,
+  "production": false,
+  "code_sha256": {
+    "study.py": "096215818a06b971ea2e47cb9759a7ce10272177a28d2a4939d4d7272e25ce23",
+    "predict.py": "4f18e7f0883019ca60163069cd51798d54881bf8e5703944086c23778c7fca50",
+    "run.sh": "c0173e58cb0da0ed237e38066b51e8849d8228d24c5f6e23219864af9e781785"
+  },
+  "tx_checkout": "2083d5b",
+  "kiro": "8ad960bbab019fa5a4e5490d92f1fdf12ae57470",
+  "g1": "411f0f1058f67a08d32a6c5e06c70d61ec6dc8e4",
+  "python": "3.10.20",
+  "numpy": "1.26.4",
+  "sklearn": "1.7.2",
+  "units": {
+    "oracle": {
+      "unit": "mmd-sam23-oracle-1214a",
+      "exit": 0,
+      "workers": {
+        "P2E2": {
+          "user_s": 54.85,
+          "system_s": 0.22,
+          "wall_s": 55.54,
+          "rss_kib": 263868,
+          "exit": 0
+        },
+        "P13E2": {
+          "user_s": 54.11,
+          "system_s": 0.27,
+          "wall_s": 54.84,
+          "rss_kib": 260868,
+          "exit": 0
+        }
+      }
+    },
+    "fit": {
+      "unit": "mmd-sam23-fit-1214a",
+      "exit": 0,
+      "workers": {
+        "P2E2": {
+          "user_s": 13.92,
+          "system_s": 0.24,
+          "wall_s": 14.35,
+          "rss_kib": 396332,
+          "exit": 0
+        },
+        "P13E2": {
+          "user_s": 13.86,
+          "system_s": 0.25,
+          "wall_s": 14.32,
+          "rss_kib": 396920,
+          "exit": 0
+        }
+      }
+    }
+  },
+  "cpu_total_s": 137.72,
+  "parallel_wall_estimate_s": 69.89
+}
