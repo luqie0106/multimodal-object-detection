@@ -1,0 +1,380 @@
+{
+  "status": "complete",
+  "exit_code": 0,
+  "source": "0d90431b9ff256e6a0be39366c35033aeac3cdf3",
+  "detector": {
+    "split": "Test1000",
+    "arm": "rpsb",
+    "ir_mode": "real",
+    "images": 1000,
+    "checkpoint_arm": "B",
+    "ema_used": true,
+    "candidate_sha256": "8dd1a724b82565688153eecb99f1ebf5cde9c8b0c32729bb29e1d28d8ebd0f81",
+    "final_ema_sha256": "9b33d6f1aee407a664c8968e5c04da6a8523bb67d66a095f1f0672af9e752098",
+    "parent_ema_updates": 42000,
+    "residual_sha256": "fea670b613e3a1baa54ff19c4b2f5a7953efe9a96187e7d10b3e3cdf263d396b",
+    "ema_updates": 1000,
+    "train_receipt_sha256": "4b7b0bcb6f842e3395c122c01a6f68d3c71a83f577a441e262c24a67ca72387b",
+    "h_commit": "d273ab2dcc546a879697167150048a1c5dab7d60",
+    "h_source": {
+      "data.py": "f5effefcce2597ed729d75e0a3ed8fa22ba06d145c46bf28af805b48562dc93d",
+      "residual.py": "77069869f902df4142e66fc06b9a7a9214bb70053cee90f640e030ab59cdfdc8"
+    },
+    "valid_depth_images": 845,
+    "nonzero_relative_images": 845,
+    "residual_ema_l2_by_input": [
+      0.4140866994857788,
+      0.25934600830078125
+    ],
+    "classes": [
+      "person",
+      "boat",
+      "animal",
+      "seat",
+      "sign",
+      "bicycle",
+      "car",
+      "ball",
+      "light",
+      "garbage can",
+      "uav",
+      "tricycle"
+    ],
+    "detector_images_forwarded": 1000,
+    "identity_path": "runs/data/mmd-test1000-identity/identity.json",
+    "identity_sha256": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931",
+    "source_sha256": "0cd9a10a0e5d9ea3b609afa8ac73aff0de5d6bee5067987a40595d96d35a66cf",
+    "candidate_contract": {
+      "precision": "FP32",
+      "input_size": [
+        1024,
+        1024
+      ],
+      "topk": 300,
+      "nms": false,
+      "threshold": 0.0,
+      "coordinates": "clipped-original-normalized-cxcywh",
+      "color": "RGB+IR+H-B Depth/mask"
+    },
+    "row_format": [
+      "class",
+      "cx",
+      "cy",
+      "w",
+      "h",
+      "confidence"
+    ],
+    "selection": "RPSB60 EMA + H-B residual EMA at 1000 updates",
+    "labels_read": false,
+    "device": "cuda",
+    "peak_cuda_allocated_mib": 441.81640625,
+    "seconds": 530.076504945755,
+    "exit_code": 0
+  },
+  "fusion": {
+    "arm": {
+      "id": "P13-swap3-RPSB60-HBx2",
+      "reference": "P13+ECDet2",
+      "mode": "swap",
+      "extra": "HB",
+      "weight": 2,
+      "total_weight": 48.5
+    },
+    "plan_sha256": "47a5b5e06f89cefc8823b48e02122d179bbc3a5011c4776c64b177410f940259",
+    "source_sha256": "4f8b15285c81b44a3586c119b1fab4394004e9f221bfd6a62219a0f595dacf89",
+    "full_inputs": {
+      "ECDetFull": {
+        "report_sha256": "8cee7033f670b7c8ede40c0cafb0fd4b800593f36b6ec0e7caef4817388625b5",
+        "candidate_sha256": "e7e366ae306a447a2053df772b18c6a7264decd4ee097cc22dc0fe83b20e00b4",
+        "checkpoint_sha256": "1fbfbf7f325660cd2eba5c94a946661b79fce98f2b2ab000c70d1c239e31f937"
+      },
+      "RFFull": {
+        "report_sha256": "8a066860088024a1c28ed662caab43f94b12bce9277b8aae57b654f76c080ea1",
+        "candidate_sha256": "5c52933009e2570ebdccd0d3719ebf8387618f706ed8de8fe2fc5fde00332267",
+        "checkpoint_sha256": "f1d0f8c670a4825e13f2067d25211e366d5c93a37361db57e5353635a7f5bb56"
+      },
+      "C4Full": {
+        "report_sha256": "a2902b5d4e31e319cca179a63d659f1efd218e856b81ff9632a6d73e4b9b9339",
+        "candidate_sha256": "f66b193bd9fdee37b2092225caaaec59424925df749eb240cf185ec25facbfde",
+        "checkpoint_sha256": "45e7e8e0128b87408b63d54049a6b5d258f9a0ba94fad3a1f2576630eb1a4deb"
+      }
+    },
+    "parent_results_sha256": "dad0e85d93a92fe9b8c6504af5b4aa34c2d6907d708cef5ccc377c62a783a630",
+    "extra_input": {
+      "label": "HB",
+      "final_ema_sha256": "9b33d6f1aee407a664c8968e5c04da6a8523bb67d66a095f1f0672af9e752098",
+      "candidate_sha256": "8dd1a724b82565688153eecb99f1ebf5cde9c8b0c32729bb29e1d28d8ebd0f81",
+      "images": 1000,
+      "rows": 299982,
+      "identity_sha256": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931",
+      "report_sha256": "bc7e239cc296b21ff6cd71d692a8a0e722c918f845eee9eaa6d6893377c2d227",
+      "source_sha256": "0cd9a10a0e5d9ea3b609afa8ac73aff0de5d6bee5067987a40595d96d35a66cf",
+      "contract": {
+        "precision": "FP32",
+        "input_size": [
+          1024,
+          1024
+        ],
+        "topk": 300,
+        "nms": false,
+        "threshold": 0.0,
+        "coordinates": "clipped-original-normalized-cxcywh",
+        "color": "RGB+IR+H-B Depth/mask"
+      },
+      "ema_updates": 1000,
+      "new_forward": true,
+      "residual_sha256": "fea670b613e3a1baa54ff19c4b2f5a7953efe9a96187e7d10b3e3cdf263d396b",
+      "parent_ema_updates": 42000,
+      "seconds": 530.076504945755,
+      "peak_cuda_allocated_mib": 441.81640625
+    },
+    "reference_txt_checks": 20,
+    "reference_txt_interval": 50,
+    "head": {
+      "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+      "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+      "n_features": 32,
+      "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+    },
+    "base_weights": [
+      0.1590909090909091,
+      0.3181818181818182,
+      0.1590909090909091,
+      0.3181818181818182,
+      0.3181818181818182,
+      0.1590909090909091,
+      0.3181818181818182,
+      0.6363636363636364,
+      0.3181818181818182,
+      0.3181818181818182,
+      0.1590909090909091,
+      0.3181818181818182,
+      2,
+      2,
+      4,
+      4,
+      0.5,
+      0.5,
+      4,
+      4
+    ],
+    "context_weights": {
+      "C3": 4,
+      "Best": 4,
+      "C4": 4
+    },
+    "rf_slot14": "RFFull",
+    "r34_slot19": "R34",
+    "c4_wbf_and_native": "C4Full",
+    "streams_after_context": [
+      [
+        "R45Final",
+        4.0
+      ],
+      [
+        "R45Best",
+        4.0
+      ],
+      [
+        "ECDetFull",
+        2
+      ],
+      [
+        "HB",
+        2
+      ]
+    ],
+    "audit": {
+      "images": 1000,
+      "boxes": 99956
+    },
+    "prediction_sha256": "55d016c47cb132b1060a451e472a5979f18c50ffccf5163d506ce97fb426e693",
+    "directory": "runs/production/hdepth-b-20261213a/fusion/P13-swap3-RPSB60-HBx2",
+    "submitted": false,
+    "score": null,
+    "elapsed_seconds": 150.4945182960946,
+    "total_seconds": 273.7195201260038,
+    "peak_rss_mib": 5246.42578125,
+    "exit_code": 0
+  },
+  "anchors": {
+    "anchor_txt_exact": 1000,
+    "input_bank_identities": 1000,
+    "rpsb60_sam33_agree20_exact": 1000,
+    "scope": "CPU-only verifies frozen input and exact 61.2% anchor replay",
+    "arms": [
+      "P13-swap3-RPSB60-HBx2"
+    ],
+    "exit_code": 0
+  },
+  "geometry": {
+    "counts": {
+      "P13-swap3-RPSB60-HBx2": {
+        "rows": 99956,
+        "old_exact_rows": 54214,
+        "new_rows": 45742,
+        "empty_masks": 15
+      }
+    },
+    "shared": {
+      "images_encoded": 1000,
+      "new_unique_prompts": 45742,
+      "reuse_P13-swap3-RPSB60x2": 53169,
+      "reuse_base": 1009,
+      "reuse_P13-swap3-RGB60x2": 20,
+      "reuse_P13-swap3-KD3x2": 11,
+      "reuse_P13-swap3-KD10x2": 4,
+      "reuse_P13-swap3-Ord3x2": 1
+    },
+    "model_commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+    "peak_allocated_mib": 2471.39306640625,
+    "peak_reserved_mib": 4198.0,
+    "wall_seconds": 300.6341313060839,
+    "plan_sha256": "6f893e5c91e1740098cdbcf5f141a6dc0768fd6c21cb7a409d4918228be56a19",
+    "exit_code": 0
+  },
+  "agree": {
+    "id": "P13-swap3-RPSB60-HBx2-SAM33-Agree20",
+    "parent": "P13-swap3-RPSB60-HBx2",
+    "parent_bank_sha256": "55d016c47cb132b1060a451e472a5979f18c50ffccf5163d506ce97fb426e693",
+    "parent_online": null,
+    "result_score": null,
+    "sam_alpha": 0.33,
+    "agree_strength": 0.2,
+    "agree_floor": 0.001,
+    "anchor_1000_txt_exact": true,
+    "plan_sha256": "6f893e5c91e1740098cdbcf5f141a6dc0768fd6c21cb7a409d4918228be56a19",
+    "source_sha256": "5cbc41fcb7d3a419a099894ac20065c4a4035e091cd107b7e3f5b104da75586c",
+    "cache_sha256": "f2478f2e34b647d06cc92171420564da28218d8402bdc0885d49af5b9a266da8",
+    "cache_directory": "runs/production/hdepth-b-20261213a/geometry-cache/P13-swap3-RPSB60-HBx2",
+    "cache_counts": {
+      "rows": 99956,
+      "old_exact_rows": 54214,
+      "new_rows": 45742,
+      "empty_masks": 15
+    },
+    "results_sha256": "17e5b1d03a466a3ad81e0b63c583d0952a889a1380eb3701674ce4759a18b44c",
+    "audit": {
+      "images": 1000,
+      "boxes": 99956,
+      "classes_allowed": 12,
+      "max_boxes_contract": 100,
+      "txt_sha256": "31f1a474194891ae240c48aa0751cfe302f432d512aa797218fd414bc44bc57c"
+    },
+    "emission_elapsed_seconds": 3.269872846081853,
+    "labels_read": false,
+    "submitted": false,
+    "exit_code": 0
+  },
+  "hs": {
+    "arm": "HS",
+    "lambda": 0.03,
+    "iou_window": [
+      0.5,
+      0.995
+    ],
+    "intensity": 0.33,
+    "images": 1000,
+    "counts": {
+      "primaries": 99956,
+      "hedges_built": 94472,
+      "hedges_in_top100": 5446,
+      "primaries_displaced": 5402
+    },
+    "archive_boxes": 100000,
+    "results_zip_sha256": "6966bb2004665193459933cbdf6749bb5d414d74cf49f517cced860e0f0a5142",
+    "inputs_sha256": {
+      "s0": "55d016c47cb132b1060a451e472a5979f18c50ffccf5163d506ce97fb426e693",
+      "package": "17e5b1d03a466a3ad81e0b63c583d0952a889a1380eb3701674ce4759a18b44c",
+      "member": null
+    },
+    "evidence": "/home/luqie/projects/mmd/runs/production/hdepth-b-20261213a/geometry-cache/P13-swap3-RPSB60-HBx2",
+    "source_name": "base",
+    "identity": {
+      "protocol_sha256": "a80d70130cd7cfa399927840607e2db9e7a48c54b40d3aa1ee114c8091a5d104",
+      "hedge_sha256": "775c64197222b8f89f104a9245fe2b113b8b663e0d0bf2498b8839ae927ee6b1",
+      "rule_sha256": "07728110597f482daae015675b1d4b11e720c3476010dd3c877feb5a64c494da"
+    },
+    "exit_code": 0,
+    "qa": {
+      "images": 1000,
+      "boxes": 100000,
+      "classes_allowed": 12,
+      "max_boxes_contract": 100,
+      "txt_sha256": "b9d1f6b07e0d16e4f0193ea54a27ff3c15de7596fa01121c3a2d3f500996c65b"
+    },
+    "id": "P13-swap3-RPSB60-HBx2-SAM33-Agree20-HS",
+    "parent": "P13-swap3-RPSB60-HBx2-SAM33-Agree20",
+    "parent_manifests": {
+      "fusion": "72e0d027f4a190e00ca271b90b3056b77c83853fc5de6accdfc02dffd504b771",
+      "agree": "6019c2fe5601dee84d3d21f4a037ca638b78863783c0cfa94807155d92daabaf"
+    },
+    "frozen_hg1": "cda16af1a8ad5303604d8e600bb62c87a5d12373",
+    "same_slot": "RPSB60x2 -> RPSB60+H-B x2",
+    "sw1": false,
+    "extra_forward_passes": 0,
+    "retained_originals": 94554,
+    "original_txt_rows_byte_exact": true,
+    "score_stable_top100": true,
+    "images_with_hedges": 991,
+    "images_displacing_originals": 987,
+    "max_rows": 100,
+    "cache_digest": "f2478f2e34b647d06cc92171420564da28218d8402bdc0885d49af5b9a266da8",
+    "cpu_s": 6.974871521,
+    "wall_s": 6.97552108799573,
+    "process_peak_rss_KiB": 220392,
+    "gpu": 0,
+    "test_labels_read": false,
+    "submitted": false,
+    "online_score": null
+  },
+  "packages": {
+    "P13-swap3-RPSB60-HBx2-SAM33-Agree20": {
+      "path": "delivery/P13-swap3-RPSB60-HBx2-SAM33-Agree20/results.zip",
+      "sha256": "17e5b1d03a466a3ad81e0b63c583d0952a889a1380eb3701674ce4759a18b44c",
+      "submitted": false,
+      "online_score": null
+    },
+    "P13-swap3-RPSB60-HBx2-SAM33-Agree20-HS": {
+      "path": "delivery/P13-swap3-RPSB60-HBx2-SAM33-Agree20-HS/results.zip",
+      "sha256": "6966bb2004665193459933cbdf6749bb5d414d74cf49f517cced860e0f0a5142",
+      "submitted": false,
+      "online_score": null
+    }
+  },
+  "stages": {
+    "detector": {
+      "exit_code": 0,
+      "seconds": 549.3728935718536,
+      "resources": "detector.time"
+    },
+    "fusion": {
+      "exit_code": 0,
+      "seconds": 284.95226073265076,
+      "resources": "fusion.time"
+    },
+    "sam_preflight": {
+      "exit_code": 0,
+      "seconds": 5.268589496612549,
+      "resources": "sam_preflight.time"
+    },
+    "sam_extract": {
+      "exit_code": 0,
+      "seconds": 303.6719629764557,
+      "resources": "sam_extract.time"
+    },
+    "emit": {
+      "exit_code": 0,
+      "seconds": 3.787461519241333,
+      "resources": "emit.time"
+    },
+    "hs": {
+      "exit_code": 0,
+      "seconds": 7.589055299758911,
+      "resources": "hs.time"
+    }
+  },
+  "sw1": false,
+  "research_verdict": "unchanged: closed",
+  "mac_transfer": false
+}

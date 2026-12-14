@@ -1,0 +1,62 @@
+{
+ "arm": "HS",
+ "lambda": 0.03,
+ "iou_window": [
+  0.5,
+  0.995
+ ],
+ "intensity": 0.33,
+ "images": 1000,
+ "counts": {
+  "primaries": 99956,
+  "hedges_built": 94472,
+  "hedges_in_top100": 5446,
+  "primaries_displaced": 5402
+ },
+ "archive_boxes": 100000,
+ "results_zip_sha256": "6966bb2004665193459933cbdf6749bb5d414d74cf49f517cced860e0f0a5142",
+ "inputs_sha256": {
+  "s0": "55d016c47cb132b1060a451e472a5979f18c50ffccf5163d506ce97fb426e693",
+  "package": "17e5b1d03a466a3ad81e0b63c583d0952a889a1380eb3701674ce4759a18b44c",
+  "member": null
+ },
+ "evidence": "/home/luqie/projects/mmd/runs/production/hdepth-b-20261213a/geometry-cache/P13-swap3-RPSB60-HBx2",
+ "source_name": "base",
+ "identity": {
+  "protocol_sha256": "a80d70130cd7cfa399927840607e2db9e7a48c54b40d3aa1ee114c8091a5d104",
+  "hedge_sha256": "775c64197222b8f89f104a9245fe2b113b8b663e0d0bf2498b8839ae927ee6b1",
+  "rule_sha256": "07728110597f482daae015675b1d4b11e720c3476010dd3c877feb5a64c494da"
+ },
+ "exit_code": 0,
+ "qa": {
+  "images": 1000,
+  "boxes": 100000,
+  "classes_allowed": 12,
+  "max_boxes_contract": 100,
+  "txt_sha256": "b9d1f6b07e0d16e4f0193ea54a27ff3c15de7596fa01121c3a2d3f500996c65b"
+ },
+ "id": "P13-swap3-RPSB60-HBx2-SAM33-Agree20-HS",
+ "parent": "P13-swap3-RPSB60-HBx2-SAM33-Agree20",
+ "parent_manifests": {
+  "fusion": "72e0d027f4a190e00ca271b90b3056b77c83853fc5de6accdfc02dffd504b771",
+  "agree": "6019c2fe5601dee84d3d21f4a037ca638b78863783c0cfa94807155d92daabaf"
+ },
+ "frozen_hg1": "cda16af1a8ad5303604d8e600bb62c87a5d12373",
+ "same_slot": "RPSB60x2 -> RPSB60+H-B x2",
+ "sw1": false,
+ "extra_forward_passes": 0,
+ "retained_originals": 94554,
+ "original_txt_rows_byte_exact": true,
+ "score_stable_top100": true,
+ "images_with_hedges": 991,
+ "images_displacing_originals": 987,
+ "max_rows": 100,
+ "cache_digest": "f2478f2e34b647d06cc92171420564da28218d8402bdc0885d49af5b9a266da8",
+ "cpu_s": 6.974871521,
+ "wall_s": 6.97552108799573,
+ "process_peak_rss_KiB": 220392,
+ "gpu": 0,
+ "test_labels_read": false,
+ "submitted": false,
+ "online_score": null
+}

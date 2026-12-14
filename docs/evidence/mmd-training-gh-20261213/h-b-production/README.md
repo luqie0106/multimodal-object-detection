@@ -1,0 +1,4 @@
+# H Depth B | fixed competition production
+This independently authorized production does not reopen the negative H600 verdict. Source 0d90431b9ff256e6a0be39366c35033aeac3cdf3. Same-slot RPSB60×2 → RPSB60 plus B residual EMA ×2. One frozen detector inference for 1,000 images; 54,214 exact SAM prompts reused and 45,742 new prompts extracted once. SAM33+Agree20 and its fixed HS variant; no SW1, sweeps, training, test labels or submissions. HS used λ=.03 and the fixed IoU window; 5,446 hedges entered Top100 and 5,402 primary rows were displaced.
+
+All stages exit 0. Queue elapsed wall ≈1,155 s; detector and SAM extraction stages total ≈853 s including setup, with SAM peak 4,198 MiB reserved. ZIPs were independently hashed in place on TX, matching complete.json; remain on TX as instructed, with no Mac transfer. Online scores are unknown. Original 61.6% HS retained.

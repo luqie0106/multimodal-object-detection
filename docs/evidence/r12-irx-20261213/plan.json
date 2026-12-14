@@ -1,0 +1,16 @@
+{
+ "recipe": "V38-dual22/44-control-ECDet2",
+ "ecdet_weight": 2,
+ "policy": "replace Final50 ECDet slot with IRX Final50; all other members, heads and postprocessing fixed",
+ "ecdet_raw_sha256": "537443f994342e54f44e391e373c24bfd90bcdfe6d3e97ae30b917d902202fec",
+ "environment": {
+  "numpy": "1.26.4",
+  "scikit-learn": "1.7.2",
+  "ensemble-boxes": "1.0.11",
+  "numba": "0.67.0",
+  "scipy": "1.15.3",
+  "joblib": "1.6.0"
+ },
+ "test1000_read": false,
+ "head_fits": 0
+}
