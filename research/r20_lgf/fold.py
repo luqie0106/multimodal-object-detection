@@ -49,7 +49,7 @@ def deim_config():
     p.update(training_images=700,validation_images=700,data_root=str(DIR/'deimdata'),
              id='D_A',selection='continuous e100 EMA',precision='BF16 forward, FP32 loss')
     d.base.runtime(p)
-    d.base.prepared=lambda path:dict(dataset=str(RGB))
+    d.base.prepared=lambda path:dict(dataset=str(RGB.parent))
     D.mkdir(exist_ok=True)
     assert sha(ROOT/p['initialization']['path'])==p['initialization']['sha256']
     cfg=d.configuration(p,D,True)
