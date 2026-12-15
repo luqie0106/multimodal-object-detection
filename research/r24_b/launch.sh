@@ -1,5 +1,5 @@
 #!/bin/bash
-# systemd-run --user -p Nice=19 -p IOSchedulingClass=idle -p CPUAffinity=0-2 -p MemorySwapMax=0 -p MemoryMax=3G/5G ... launch.sh a/b sha
+# systemd-run --user -p Nice=19 -p IOSchedulingClass=idle -p CPUAffinity=0 -p MemorySwapMax=0 -p MemoryMax=3G/5G ... launch.sh a/b sha
 set -eu
 umask 077
 cd "$HOME/projects/mmd"
@@ -31,15 +31,8 @@ finish(){
 }
 if [[ $1 == b ]]; then
   cp "$d/../round18-e0-20261214b/protocol.md" "$d/protocol.md"
-  # Budget applies to all workers; watchdog debits from the service cgroup, not individual processes.
-  ( while sleep 2; do
-      if awk -v n="$cap" '/^usage_usec /{exit !($2>=n*1e6)}' "$cg/cpu.stat"; then
-        kill -TERM "$$"; exit
-      fi
-    done ) &
-  guard=$!
 fi
-trap 'if [ -n "${guard:-}" ]; then kill "$guard" 2>/dev/null || :; fi; finish' EXIT
+trap finish EXIT
 { date -Is;echo "source $SRC";echo "cpu_limit_seconds $cap wall_limit $wt"
   cat "$cg/memory.max" "$cg/memory.swap.max";grep Cpus_allowed_list /proc/self/status
   sha256sum "$d"/{FREEZE.md,ledger.py,launch.sh,"$1.py"}

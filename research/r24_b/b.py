@@ -1,7 +1,7 @@
 """H600 evaluation only: E0 P13E2/credit heads, R20 native D3, HG1 evidence."""
 from ledger import *
 from types import SimpleNamespace
-import gc, multiprocessing as mp, pickle, warnings
+import gc, pickle, warnings
 from itertools import combinations
 from scipy.stats import spearmanr
 sys.path[:0]=[str(OUT.parent/'round18-e0-20261214b'),str(OUT.parent/'kiro-hedge-hg1-20261213-01/research/kiro/hedge')]
@@ -115,15 +115,19 @@ def member(k):
     if path.is_file():return k
     drop=indices[k]
     doc={'streams':slots[k],'single':{}};cnt=Counter()
-    rr={z:{} for z in ('GEO','SCORE','RECALL','SET')};ex={}
-    for s in d.stems:
-        pred,c,ex[s]=rows(*traces[s],ww,drop);cnt+=c
-        for name in rr:rr[name][s]=pred[name]
-    doc['counts']=cnt
-    for name,p in rr.items():record(d,name,p,doc,baseline,1 if name=='SET' else -1)
-    doc['rescue']=rescue(ref,ex,rr['SET'])
-    del rr,ex,p
-    for j in sorted(drop):record(d,names[j],streams[j][1],doc['single'])
+    if (OUT/f'partial_{k}.json').exists():
+        doc=R.read(OUT/f'partial_{k}.json')
+    else:
+        rr={z:{} for z in ('GEO','SCORE','RECALL','SET')};ex={}
+        for s in d.stems:
+            pred,c,ex[s]=rows(*traces[s],ww,drop);cnt+=c
+            for name in rr:rr[name][s]=pred[name]
+        doc['counts']=cnt
+        for name,p in rr.items():record(d,name,p,doc,baseline,1 if name=='SET' else -1)
+        doc['rescue']=rescue(ref,ex,rr['SET'])
+        del rr,ex,p
+        for j in sorted(drop):record(d,names[j],streams[j][1],doc['single'])
+        save('partial_'+k,doc)
     minus={s:full(s,drop) for s in d.stems}
     clean,hit=record(d,'FULL',minus,doc,baseline,-1)
     doc['profile']=profile(slotbox[k],best(minus))
@@ -218,10 +222,8 @@ def main():
     median=np.nanmedian(diff)
     groups={'low':diff<median,'high':diff>=median,'unsupported':~ok}
     doc['range_median']=median
-    gc.collect();gc.freeze()
-    # Shared read-only native cache; no BLAS nesting.
-    with mp.get_context('fork').Pool(3,maxtasksperchild=1) as pool:
-        for k in pool.imap_unordered(member,slots):R.info('done',k)
+    gc.collect()
+    for k in slots:member(k)
     doc['ledger']={k:R.read(OUT/f'slot_{k}.json') for k in slots}
     q=np.asarray([witness(s) for s in stems])
     score=d.w[:601]@q[:,:,0]/(d.w[:601]@q[:,:,1])

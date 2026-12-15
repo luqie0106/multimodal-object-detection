@@ -1,0 +1,12 @@
+ActiveState=failed
+Result=oom-kill
+ExecMainStartTimestamp=Tue 2026-12-15 21:56:36 CST
+ExecMainExitTimestamp=Tue 2026-12-15 21:58:51 CST
+ExecMainCode=2
+ExecMainStatus=15
+MemoryPeak=5368709120
+CPUUsageNSec=171629360000
+Dec 15 21:56:36 luqie-TX-linux systemd[2156]: Started mmd-r24bk1-b1.service - [systemd-run] /bin/bash /home/luqie/projects/mmd/runs/research/r24-b-k1-20261215/launch.sh b e6ad387025f0ee35160156b137aa69c0432b7bde.
+Dec 15 21:58:51 luqie-TX-linux systemd[2156]: mmd-r24bk1-b1.service: The kernel OOM killer killed some processes in this unit.
+Dec 15 21:58:52 luqie-TX-linux systemd[2156]: mmd-r24bk1-b1.service: Failed with result 'oom-kill'.
+Dec 15 21:58:52 luqie-TX-linux systemd[2156]: mmd-r24bk1-b1.service: Consumed 2min 51.629s CPU time over 2min 15.092s wall clock time, 5G memory peak.
