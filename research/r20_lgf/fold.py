@@ -17,7 +17,7 @@ def snapshot(model):
 
 class Admission:
     def __init__(self,out,model,epochs,n,cap):
-        self.out=out; self.epochs=epochs; self.n=n; self.cap=cap
+        self.out=out; self.epochs=epochs; self.n=n; self.cap=min(cap,int(os.environ['LGF_TRAIN_CAP']))
         self.start=snapshot(model);self.tim={0:CLOCK()}
 
     def record(self,i,model,ema,steps,updates,loss):
@@ -117,7 +117,7 @@ def deim():
     exec(compile(src,'<R28 BF16>','exec'),scope)
     for epoch in range(sol.last_epoch+1,100):
         t=CLOCK();loader.set_epoch(epoch)
-        if not epoch:probe=Admission(D,sol.model,100,350,14400)
+        if not epoch:probe=Admission(D,sol.model,100,350,16200)
         metrics=scope['train_one_epoch'](True,sol.lr_scheduler,sol.model,crit,loader,sol.optimizer,sol.device,epoch,
                      max_norm=cfg.clip_max_norm,print_freq=100,ema=sol.ema,scaler=sol.scaler,accumulate=8)
         sol.last_epoch=epoch

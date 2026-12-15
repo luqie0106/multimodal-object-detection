@@ -14,11 +14,16 @@ trap 'rc=$?; echo "$(date -Is) $rc" >>"$job/exits"' EXIT
 touch "$job/cost.tsv"
 run_gpu(){
   local stage="$1" cap="$2" cost="$3"
-  local all spent sec start rc end log
+  local all spent sec start rc end log reserved
   all=$(awk '{s+=$3} END{print s+0}' "$job/cost.tsv")
   spent=$(awk -v c="$cost" '$1==c{s+=$3} END{print s+0}' "$job/cost.tsv")
   sec=$(( cap - spent ))
   if (( sec>25200-all )); then sec=$((25200-all));fi
+  if [[ "$stage" == R ]];then
+    reserved=$(awk '$1=="export"{s+=$3} END{print 1800-s}' "$job/cost.tsv")
+    if ((sec>25200-all-reserved));then sec=$((25200-all-reserved));fi
+  fi
+  export LGF_TRAIN_CAP=$sec
   if [[ -f "$job/active" ]];then echo 'Unexpected interruption; charge elapsed GPU before resumption';exit 74;fi
   ((sec>12)) || exit 75
   start=$(date +%s); log=$job/$stage-$start
@@ -33,7 +38,7 @@ run_gpu(){
   if ((rc)); then tail -20 "$log.log";exit "$rc";fi
 }
 for model in D R; do
-  if [[ $model == D ]];then py=$PWD/.r45-envs/ltdetr/bin/python; cap=14400
+  if [[ $model == D ]];then py=$PWD/.r45-envs/ltdetr/bin/python; cap=16200
   else py=$PWD/.r45-envs/rfdetr-lowenc/bin/python;cap=10800;fi
   [[ -s "$job/$model/complete.json" ]] || run_gpu "$model" "$cap" "$model"
   [[ -s "$job/$model/H.json" && -s "$job/$model/A.json" && -s "$job/$model/B.json" ]] || run_gpu "$model-export" 1800 export
