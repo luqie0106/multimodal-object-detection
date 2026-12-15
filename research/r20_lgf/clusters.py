@@ -17,7 +17,14 @@ METRICS=['mAP50-95']+[f'AP{j}' for j in range(50,100,5)]
 def box_at(old,b):
     x,y,u,v=map(float,b)
     result=replace(old,xywh=((x+u)/2,(y+v)/2,u-x,v-y))
-    assert valid_box(result)
+    if not valid_box(result):
+        # A full-span edge can sum to 1+1 ULP under FP32 softmax.
+        # Preserve every previously accepted box; only repair roundoff at the image boundary.
+        eps=2*np.finfo(np.float32).eps
+        assert all(0 <= t <= 1+eps for t in (x,y,u,v)) and max(u,v)>1,(x,y,u,v)
+        u,v=min(1.,u),min(1.,v)
+        result=replace(old,xywh=((x+u)/2,(y+v)/2,u-x,v-y))
+        assert valid_box(result)
     return result
 
 def trace(per,ww,verify=True):

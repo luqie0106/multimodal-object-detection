@@ -15,7 +15,7 @@ else:
 PY
 fi
 exec >>"$d/cpu.log" 2>&1
-trap 'echo "$(date -Is) $?" >> "$d/cpu-exits"' EXIT
+trap 'rc=$?; echo "$(date -Is) $rc" >> "$d/cpu-exits"; exit "$rc"' EXIT
 [[ ! -e $d/active && -s $d/R/single.json && -s $d/D/single.json ]] || { echo 'waiting for valid detector endpoints';exit 77; }
 start=$(date +%s)
 # Count failed attempts too. Charge the entire D1–D3 process including bootstrap, not just fit.
@@ -26,7 +26,7 @@ status(){ if [[ -s $d/results/lgf.json ]];then python3 -c "import json; print(js
 case "$(status)" in
  G-C_passed) ;;
  stop_*|request_production_approval) exit 0;;
- *) echo "$(date -Is) D1-D3 start"; (ulimit -t "$remaining"; /usr/bin/time -v -o "$d/cpu-$start.time" "$py" -Bu "$d/src/run.py");;
+ *) echo "$(date -Is) D1-D3 start"; (ulimit -t "$remaining" && /usr/bin/time -v -o "$d/cpu-$start.time" "$py" -Bu "$d/src/run.py") || exit "$?";;
 esac
 if [[ $(status) == G-C_passed ]];then
   echo "$(date -Is) fixed-pool replay"

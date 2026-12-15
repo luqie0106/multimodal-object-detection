@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/luqie/projects/mmd/runs/research/r20-lgf-20261215a/src/run.py", line 130, in <module>
+    if __name__=='__main__':run()
+  File "/home/luqie/projects/mmd/runs/research/r20-lgf-20261215a/src/run.py", line 103, in run
+    a,rows=analysis(b,'D1',['W0','W0-med','W1','W2','W3','W4','PERM','O-edge','O-hull'],cache)
+  File "/home/luqie/projects/mmd/runs/research/r20-lgf-20261215a/src/run.py", line 64, in analysis
+    for arm in arms:evaluate(domain,name,rows,arm,cache,frozen)
+  File "/home/luqie/projects/mmd/runs/research/r20-lgf-20261215a/src/run.py", line 53, in evaluate
+    rec['individual_seed_ap']=[point(domain.gt,domain.predictions(y)).tolist() for y in seeds]
+  File "/home/luqie/projects/mmd/runs/research/r20-lgf-20261215a/src/run.py", line 53, in <listcomp>
+    rec['individual_seed_ap']=[point(domain.gt,domain.predictions(y)).tolist() for y in seeds]
+  File "/home/luqie/projects/mmd/runs/research/r20-lgf-20261215a/src/clusters.py", line 121, in predictions
+    for c,b in zip(self.multi,z):out[c.stem][c.row]=box_at(c.ref,b)
+  File "/home/luqie/projects/mmd/runs/research/r20-lgf-20261215a/src/clusters.py", line 20, in box_at
+    assert valid_box(result)
+AssertionError

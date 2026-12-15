@@ -17,3 +17,6 @@
 ssh tx 'cd ~/projects/mmd/runs/research/r20-lgf-20261215a; date -Is; tail -4 queue.log; cat cost.tsv; for f in active D/curve.jsonl R/curve.jsonl cpu.log cpu-exits; do if test -s "$f"; then echo "$f"; tail -1 "$f" | cut -c1-360; fi; done'
 ```
 
+## 资产验收与工程恢复
+
+[D_A 及 B700 互补诊断](evidence/da-accept/README.md) · [R_A 与累计 GPU 成本](evidence/rf-accept/README.md) · [D1 单种子边界中断与 CPU 服务 b 续行](evidence/cpu-recovery/README.md)。
