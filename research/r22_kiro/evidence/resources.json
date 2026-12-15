@@ -1,0 +1,50 @@
+[
+  {
+    "stage": "rank",
+    "source": "b5ee9873b0c6be65c1a386b4a26160e50e2e3857",
+    "start": "2026-12-15T19:23:34+08:00",
+    "end": "2026-12-15T19:24:13+08:00",
+    "exit": 0,
+    "wall_elapsed_round_s": 39,
+    "cpu_core_s": 38.383075,
+    "max_cpu_s": 714,
+    "max_wall_s": 714,
+    "mem_limit": 3221225472,
+    "swap_limit": 0,
+    "cpu": "Cpus_allowed_list:\t0",
+    "peak_bytes": 539951104,
+    "peak_swap_bytes": 0,
+    "oom_kill": 0,
+    "maxrss_kib": 663820,
+    "measured_elapsed": "0:38.37",
+    "sha256": {
+      "rank.py": "5a1fe2194c3a3e9e9969a2e6dd803cd29b096b785cd21fb9986230a157db93cf",
+      "r22_calcs.py": "55025fa619d77d20a4cdf4e4b1392c74ce59894da116dc59419696b22059ad03",
+      "a0.py": "8b9b2a90983ab7a083628b04ce91ebb1fb19ed4c9831a1efb8b88693b3574f10"
+    }
+  },
+  {
+    "stage": "zero",
+    "source": "870f643a72ed0de5b68464446f8c4859390b5fd6",
+    "start": "2026-12-15T19:18:28+08:00",
+    "end": "2026-12-15T19:23:33+08:00",
+    "exit": 0,
+    "wall_elapsed_round_s": 305,
+    "cpu_core_s": 304.8931,
+    "max_cpu_s": 3594,
+    "max_wall_s": 3594,
+    "mem_limit": 3221225472,
+    "swap_limit": 0,
+    "cpu": "Cpus_allowed_list:\t0",
+    "peak_bytes": 874823680,
+    "peak_swap_bytes": 0,
+    "oom_kill": 0,
+    "maxrss_kib": 1125628,
+    "measured_elapsed": "5:05.21",
+    "sha256": {
+      "r22.py": "504c311eebdf382b5457b1387f3d33f57c569bb4062c7eee6789a03e2cd996db",
+      "r22_calcs.py": "55025fa619d77d20a4cdf4e4b1392c74ce59894da116dc59419696b22059ad03",
+      "a0.py": "8b9b2a90983ab7a083628b04ce91ebb1fb19ed4c9831a1efb8b88693b3574f10"
+    }
+  }
+]
