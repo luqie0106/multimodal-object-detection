@@ -1,5 +1,5 @@
 """Label-free one-package Real+HS competition exception. No seat or geometry updates."""
-import sys,time,hashlib,os
+import sys,time,hashlib,os,importlib.util
 from pathlib import Path
 from types import SimpleNamespace
 from zipfile import ZipFile
@@ -31,6 +31,22 @@ def witness(path,sha0,stems,floor=False):
     a=P.read(path); raw=T.E.unpack(a.get('rows',a));assert set(raw)==set(stems)
     return {s:nms([b for b in raw[s] if b.confidence>=.001] if floor else raw[s],.7) for s in stems}
 
+def signed_hg(anchor,geometry_plan):
+    # A research helper imports a differently instrumented hedge module.
+    # Bind the signed producer explicitly rather than relying on the import cache.
+    path=HG/'hedge.py'
+    assert sha(path)==anchor['identity']['hedge_sha256']
+    spec=importlib.util.spec_from_file_location('r22_exact_production_hg1',path)
+    H=importlib.util.module_from_spec(spec);spec.loader.exec_module(H)
+    assert sha(H.PROTOCOL)==anchor['identity']['protocol_sha256']
+    strength=ROOT/'runs/research/sam-geometry-20261212/strength-47bb080/research/sam_geometry_20261212'
+    sys.path[:0]=[str(HG),str(G1),str(strength)]
+    G,V,L,B=H.setup(str(G1))
+    assert sha(Path(G.__file__))==geometry_plan['contracts']['common_sha'] and sha(G.PROTOCOL)==geometry_plan['contracts']['protocol_sha']
+    assert sha(Path(L.__file__))==anchor['identity']['rule_sha256']
+    from production_strength import interpolate
+    return H,G,L,interpolate
+
 def stage_anchor():
     t0=time.monotonic()
     receipt=gate()
@@ -48,6 +64,7 @@ def stage_anchor():
     assert real['exit_code']==sam['exit_code']==anchor['exit_code']==0 and not anchor['submitted']
     assert real['extra_input']['ema_updates']==35000 and real['extra_input']['ir_mode']=='real'
     assert real['extra_input']['checkpoint_sha256']=='1eb8c4543b8855915ea87bd4a901809acdcffc7fb95d0d6aa43d67ccb6ebb826'
+    H,G,L,interpolate=signed_hg(anchor,geometry_plan)
     case=cases(read(RECIPE))['V38'];assert case['method']=='TransferExpanded' and case['c4_nms']==.7
     assert (real['rf_slot14'],real['r34_slot19'],real['c4_wbf_and_native'])==('RFFull','R34','C4Full')
     assert case['additions']==real['context_weights']
@@ -79,14 +96,6 @@ def stage_anchor():
     before=T.E.unpack(P.read(S0))
     orig_primary=check_archive(PRIM,stems); old_hs=check_archive(ANCHOR,stems)
     dims=read(full/'ECDetFull/report.json')['dimensions']
-    g1path=str(G1)
-    strength=ROOT/'runs/research/sam-geometry-20261212/strength-47bb080/research/sam_geometry_20261212'
-    sys.path[:0]=[str(HG),g1path,str(strength)]
-    import hedge as H
-    G,V,L,B=H.setup(g1path)
-    from production_strength import interpolate
-    assert sha(Path(H.__file__))==anchor['identity']['hedge_sha256'] and sha(H.PROTOCOL)==anchor['identity']['protocol_sha256']
-    assert sha(Path(G.__file__))==geometry_plan['contracts']['common_sha'] and sha(G.PROTOCOL)==geometry_plan['contracts']['protocol_sha']
     cfg=G.load_protocol()
     cache=JOB/'geometry-cache'/REAL
     shadow={};shadow_rows=[]; prim_state={};names=Counter();occupancy=Counter();digest=hashlib.sha256()
