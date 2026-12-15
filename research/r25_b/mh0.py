@@ -66,7 +66,7 @@ def describe(d,ids,h,sel,after):
     anyhit=np.zeros(len(d.g))
     for j in sel:
         i=ids[j]
-        for k in d.truth[d.stems[d.im[i]]][d.cls[i]]:
+        for k in d.truth[d.stems[d.im[i]]].get(d.cls[i],()):
             anyhit[k]=max(anyhit[k],iou(h[j],d.g[k]))
     disp=tert(np.linalg.norm(v,axis=1))[pidx[b]]
     disp[~prop]=3
@@ -127,6 +127,7 @@ def main():
     k1=R.read(K1/'a.json')
     ledger=out['ledger']
     cache={}
+    if (HERE/'mh0_partial.json').exists():ledger.update(R.read(HERE/'mh0_partial.json')['ledger'])
     for src,p in proposals(d).items():
         ids=np.asarray(list(p));h=np.stack(list(p.values()))
         b=d.p[ids];w=d.side[ids];v=(h-b)/w
@@ -134,6 +135,19 @@ def main():
         rand=g*(np.linalg.norm(v,axis=1)/np.linalg.norm(g,axis=1))[:,None]
         perm=cycle(d,ids)
         variants={'REAL':h,'MIRROR':2*b-h,'RAND':b+rand*w,'PERM':b+v[perm]*w}
+        if src in ledger:
+            R.info('reuse',src)
+            # Rebuild only the missing reusable proposal cache, not the score.
+            bad=np.logical_or.reduce([~legality(x) for x in variants.values()])
+            for x in variants.values():x[bad]=h[bad]
+            chosen=[]
+            for i in range(700):
+                jj=np.flatnonzero(ids//100==i)
+                order=np.argsort(-np.r_[d.s[100*i:100*i+100],d.s[ids[jj]]*.03],kind='stable')[:100]
+                chosen.extend(jj[order[order>=100]-100])
+            assert len(chosen)==ledger[src]['seats']
+            cache[src+'_parents']=ids;cache[src+'_entered']=np.array(chosen);cache[src+'_versions']=np.stack(list(variants.values()))
+            continue
         doc,a,sel=seats(d,ids,variants)
         doc.update(singletons=(perm==np.arange(len(ids))).sum(),
                    contrasts={k:compare(a,'REAL',k) for k in [*list(variants)[1:],'NONE']},

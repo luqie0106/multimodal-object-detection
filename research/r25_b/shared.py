@@ -41,7 +41,7 @@ def mapping(d,p,identity):
     for s in d.stems:
         for c,jj in d.truth[s].items():
             rec=[(k,b) for k,b in zip(identity[s],p[s]) if b.category==c]
-            if not rec:continue
+            if not rec or not jj:continue
             table=[A.ovs(b.xyxy,d.g[jj]) for k,b in rec]
             rid=np.array([k for k,b in rec])
             for t,threshold in enumerate(T):
