@@ -79,7 +79,7 @@ def run():
     cfg=YAMLConfig(str(path_cfg),device='cuda',output_dir=str(OUT),resume=None,tuning=None)
     ds=cfg.yaml_cfg['val_dataloader']['dataset']
     tf=ds['transforms']['ops']
-    assert [i['type'] for i in tf]==['Resize','ConvertPILImage','Normalize'] and tf[0]['size']==[1024,1024]
+    assert [i['type'] for i in tf]==['Resize','ConvertPILImage','Normalize'] and tuple(tf[0]["size"])==(1024,1024)
     assert tf[1]['dtype']=='float32' and tf[1]['scale']
     rgb=Path(ds['img_folder'])
     model=cfg.model
