@@ -1,0 +1,120 @@
+{
+  "source": "1f0a2290ad5c262b6653e138f99aadc62a7ae814",
+  "checkpoint": "4d6a247891b5fdbb8d9916d27ef0c31b3bbe1e0b75b3602d25ef62cd5f495748",
+  "request": "FP32",
+  "historical": "BF16 autocast, FP32 post",
+  "first": [
+    {
+      "old_rows": 300,
+      "old_max": 0.0,
+      "stem": "00000008",
+      "fp32_valid": 300,
+      "fp32_max_roundtrip_px": 4.959106448154671e-05,
+      "precision_rank_label_disagreement": 238,
+      "common_ranks": 300,
+      "suffix_box": 0.0,
+      "suffix_prob": 0.0,
+      "single_box": 5.960464477539063e-08,
+      "single_probability": 6.556510925292969e-07,
+      "single_h": 4.231929779052734e-06
+    },
+    {
+      "old_rows": 300,
+      "old_max": 0.0,
+      "stem": "00000033",
+      "fp32_valid": 300,
+      "fp32_max_roundtrip_px": 4.959106448154671e-05,
+      "precision_rank_label_disagreement": 236,
+      "common_ranks": 300,
+      "suffix_box": 0.0,
+      "suffix_prob": 0.0,
+      "single_box": 1.1920928955078125e-07,
+      "single_probability": 1.8477439880371094e-06,
+      "single_h": 5.595386028289795e-06
+    },
+    {
+      "old_rows": 300,
+      "old_max": 0.0,
+      "stem": "00000036",
+      "fp32_valid": 300,
+      "fp32_max_roundtrip_px": 4.959106448154671e-05,
+      "precision_rank_label_disagreement": 240,
+      "common_ranks": 300,
+      "suffix_box": 0.0,
+      "suffix_prob": 0.0
+    },
+    {
+      "old_rows": 300,
+      "old_max": 0.0,
+      "stem": "00000038",
+      "fp32_valid": 300,
+      "fp32_max_roundtrip_px": 4.959106448154671e-05,
+      "precision_rank_label_disagreement": 247,
+      "common_ranks": 300,
+      "suffix_box": 0.0,
+      "suffix_prob": 0.0
+    },
+    {
+      "old_rows": 300,
+      "old_max": 0.0,
+      "stem": "00000043",
+      "fp32_valid": 300,
+      "fp32_max_roundtrip_px": 4.959106448154671e-05,
+      "precision_rank_label_disagreement": 236,
+      "common_ranks": 300,
+      "suffix_box": 0.0,
+      "suffix_prob": 0.0
+    },
+    {
+      "old_rows": 300,
+      "old_max": 0.0,
+      "stem": "00000045",
+      "fp32_valid": 300,
+      "fp32_max_roundtrip_px": 4.959106448154671e-05,
+      "precision_rank_label_disagreement": 248,
+      "common_ranks": 300,
+      "suffix_box": 0.0,
+      "suffix_prob": 0.0
+    },
+    {
+      "old_rows": 300,
+      "old_max": 0.0,
+      "stem": "00000047",
+      "fp32_valid": 300,
+      "fp32_max_roundtrip_px": 4.959106448154671e-05,
+      "precision_rank_label_disagreement": 245,
+      "common_ranks": 300,
+      "suffix_box": 0.0,
+      "suffix_prob": 0.0
+    },
+    {
+      "old_rows": 300,
+      "old_max": 0.0,
+      "stem": "00000049",
+      "fp32_valid": 300,
+      "fp32_max_roundtrip_px": 4.959106448154671e-05,
+      "precision_rank_label_disagreement": 252,
+      "common_ranks": 300,
+      "suffix_box": 0.0,
+      "suffix_prob": 0.0
+    }
+  ],
+  "lock": "/home/luqie/projects/mmd/runs/ops/mmd-next-stage-20261209.gpu.lock",
+  "embedding": [
+    13,
+    256
+  ],
+  "padding": 12,
+  "layers": 4,
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "parent_sha": "fb3666d928812f9f0ad4d05b6855e2f3d830dd3fe5847c1c884e032af231302a",
+  "first32_s": 12.671479289070703,
+  "seconds_per_image_9_32": 0.21705225321056787,
+  "forecast_s": 157.66238443373004,
+  "peak_reserved": 673185792,
+  "peak_allocated": 486374912,
+  "n": 700,
+  "requests": 70000,
+  "elapsed_before_write": 158.47250908403657,
+  "gpu_lock_seconds": 158.51894428604282
+}
