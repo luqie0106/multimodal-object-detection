@@ -24,8 +24,8 @@ def setup(d):
     return d
 
 
-def matrix(d,kind,base):
-    paths=(C.FA[kind],A.R20/f'R/{kind}.json.gz',A.R20/f'D/{kind}.json.gz')
+def matrix(d,kind,base,paths=None):
+    paths=paths or (C.FA[kind],A.R20/f'R/{kind}.json.gz',A.R20/f'D/{kind}.json.gz')
     x=[base]
     for p in paths:
         native=C.candidates(p,d.stems)

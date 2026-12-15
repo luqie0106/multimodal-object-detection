@@ -379,12 +379,12 @@ def summarize(curves):
                          slope_005=np.polyfit(x,y,1)[0]*.05)
     return out
 
-def features(d, kind='B'):
+def features(d, kind='B', *, raw_path=None, edge_path=None):
     import torch
     torch.set_num_threads(1)
-    p=A.R20/'D'/f'{kind}-edge.pt'
+    p=edge_path or A.R20/'D'/f'{kind}-edge.pt'
     edge=torch.load(p,map_location='cpu',weights_only=True)
-    raw=C.load(A.R20/'D'/f'{kind}.json.gz')
+    raw=C.load(raw_path or A.R20/'D'/f'{kind}.json.gz')
     raw=C.E.unpack(raw.get('rows',raw))
     out=[];joined=0;k=0
     for s,rows in d.ref.items():
