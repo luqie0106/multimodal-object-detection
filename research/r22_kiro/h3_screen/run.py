@@ -231,6 +231,7 @@ def run():
     assert sha(Path(HG1.__file__))==hg['identity']['hedge_sha256']
     # Only context loading from E0, not any E0 oracle replay.
     E0.out=OUT
+    assert sha(Path(E0.__file__))=='ed250d31566f987b7547abc25341c4004bf129c453a1a9ed5a53ae2cfa37f5ae'
     E0.setup()
     assert E0.stems==stems and set(E0.gt)==set(stems)
     _,scenes,draws,masks=T.partition(stems,E0.gt,'H')
