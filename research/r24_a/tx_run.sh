@@ -24,7 +24,7 @@ py="$PWD/runs/ops/r45-production-20261207/prodenv/bin/python"
 script="$d/replay.py"
 case "$s" in
  S0|QB) export CUDA_VISIBLE_DEVICES='';;
- capture) py="$PWD/.r45-envs/ltdetr/bin/python"; script="$d/capture.py";;
+ capture) export GPU_BUDGET=$((cap-3));py="$PWD/.r45-envs/ltdetr/bin/python"; script="$d/capture.py";;
  *) exit 90;;
 esac
 date -Is; echo "$R24_SOURCE"; sha256sum "$script"; cat "$cg/memory.max" "$cg/memory.swap.max"; grep Cpus_allowed_list /proc/self/status
