@@ -82,7 +82,10 @@ def replay(st,d,triples,ref,layout):
         trio=[b[s] for b in triples]
         per=[a[s] for _,a,_ in st['streams']]+[st['candidates'][k][s] for k in ('R45Final','R45Best')]+[trio[0]]
         ww=[w for _,_,w in st['streams']]+[4.,4.,2.]
-        assert per[layout[0]] is trio[0] and per[layout[1]]==trio[1] and per[layout[2]]==trio[2]
+        # E0's native banks apply NMS70 before WBF's strict reject s < .001.
+        # Validate the usable candidate IDs; keep the actual historical inputs unchanged.
+        assert per[layout[0]] is trio[0]
+        assert all([b for b in per[o] if b.confidence>=.001]==trio[i] for i,o in enumerate(layout[1:],1)),s
         native=[key_bank(x,w) for x,w in zip(trio,W3)]
         small,sm,_=T.trace(trio,W3,False)
         sh[s]=small[:100]
