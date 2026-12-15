@@ -26,3 +26,8 @@ D2只能使用D1选定臂在B全体拟合的冻结模型；G-B ΔmAP≥.10且95%
 ## 仅资源限额修订 · 2026-12-15 11:16 北京时间收到负责人批准
 
 首轮资源停止与证据见 ADMISSION.md、204eb60。D_A 累计限额由14400改为16200秒，首两次已记账78秒，余16122秒。因未到首个整轮检查点，从官方预训练起步；20边界仍作为实训内准入。GPU 总限25200秒、导出累计预留1800秒；R_A 限额为 min(10800−本臂已耗, 25200−已耗总额−(1800−已耗导出))，超出停。所有训练超参、效果门槛及分支范围不变。
+
+## D4 流身份及评价接线补记（2026-12-15 11:24 北京时间，D_A 初期，早于效果读数）
+
+Kiro §6.1 明确要求按真实来源去掉非对应族。实际 V38 的 Best 不是 DEIMv2-X：天选 runs/ops/rpsb-final60-pool-20261208/attempt-06/results/manifest.json 中 Best 对应 a3e4af44248d…，与 [Round 8 准入](../../docs/evidence/round8/admission.json) 的 route2-deimv2l-rgbir-1280-best 一致。故 Best 作为 U，仅继承原流与补框，不映射；[C3](../../docs/MMD_R38_implementation.md) 是 X，RF-native-Final 为 [R12 Medium 固定 e100](../../docs/MMD_R14_common_assets.md) 的 afc2e94e…。若晋级，M = ECDet 2 + RF-native-Final 4 + XFinal 4 + C3 4，可映射名义质量 14/38.5=36.36% 和 14/42.5=32.94%，非原推测18；逐簇实测另报。特征基于 M 内部，原簇 M 的总权重用于回注。未改 G-D。
+诊断权重判别用同簇同边内所有实际更近成员 vs 较远成员的成对一致率（同权记半，真实误差相同排除），并列固定权重、动态权重及仅学习偏置；不当作不同簇样本混合的 ROC-AUC。R、D、U 分母同时给全部 W0 匹配和可改多成员子集。D1 三臂 Bonferroni 按 α=.05/3 精确分位。
