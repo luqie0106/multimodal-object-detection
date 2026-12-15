@@ -68,3 +68,5 @@ W1/W3/W4 为 98.33% 配对区间，其余 95%；600 次共用场景抽样。区�
 - [D_A](evidence/da-accept/README.md) 100 轮 4,400 实际更新及 EMA，峰值 6,544 MiB；[R_A](evidence/rf-accept/README.md) 50 轮 2,192 实际更新及 EMA（2,200 边界、8 次 FP16 跳步），峰值 2,506 MiB。各原生终点与 A/B/H 候选已独立验收。RTX 5050 单机串行，计入失败与导出 **5:50:28 / 7:00:00**；无续跑 GPU。
 - D1 主进程首段 10:37.30、退出 1，续段 27:29.05、退出 0；总主进程墙钟 **38:06.35**，含 17.38 核秒根因核对的实测总量 **8,894.67 核秒（2:28:14.67） / 21,600**，非墙钟。主进程 RSS 峰值 1,420,548 KiB，0 进程 swap。单模评分与获批的 B700 两族覆盖核查另见各自回执。原外层误记和实际退出均保留，详见 [终点摘要](evidence/d1-final/terminal.json) 与 [续段计时](evidence/d1-final/cpu-1797326520.time)。
 - 天选原始资产根目录 `~/projects/mmd/runs/research/r20-lgf-20261215a`。所有候选、原始坐标、抽样分布及种子权重留天选；Git 只提交冻结实现、紧凑 [结果](evidence/d1-final/lgf.json)、[训练回执](evidence/d1-final/train.json) 及本报告。没有 Test1000 访问，没有 H600 用于本轮拟合/选参，没有生成生产包，不动 main 或 61.7% 资产。
+
+**后续已授权归因：** 上述最小 CPU 诊断已完成，见 [W3 覆盖与一对一归因](evidence/w3-coverage-ablation/README.md)。两例原匹配 tricycle 主导 AP95 下跌，不改变 D1 裁决。

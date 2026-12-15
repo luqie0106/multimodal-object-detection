@@ -1,0 +1,5589 @@
+{
+  "frozen_lgf_sha256": "40b4486365bfff0bb08e8504b840dd5be520825b5bd11a33a34ac08d53df638e",
+  "cache_sha256": {
+    "W0": "b4e74c23324901bf86fdaae615df55d052b4d2073b984a862c77561cf7f84611",
+    "W3": "ba8536b19e0f70caf98fd7d432460e833f17ae1984a5bff38edc6066c68ea696"
+  },
+  "scope": "B700 only; fixed scores, categories, identity, Top100, W3 coordinates from D1",
+  "metrics_order": [
+    "mAP50-95",
+    "AP50",
+    "AP55",
+    "AP60",
+    "AP65",
+    "AP70",
+    "AP75",
+    "AP80",
+    "AP85",
+    "AP90",
+    "AP95"
+  ],
+  "changed_multi": {
+    "matched": 4328,
+    "unmatched": 30603
+  },
+  "quartiles": {
+    "animal": [
+      0.0059356689453125,
+      0.014111919701099396,
+      0.03987667560577393
+    ],
+    "boat": [
+      0.009321852400898934,
+      0.015254415571689606,
+      0.025699038244783878
+    ],
+    "person": [
+      0.01313418447971344,
+      0.026955181360244752,
+      0.07953904420137406
+    ],
+    "seat": [
+      0.010794689785689116,
+      0.01853301674127579,
+      0.03498029690235853
+    ],
+    "tricycle": [
+      0.007618322223424912,
+      0.012047859281301499,
+      0.019992096349596977
+    ],
+    "car": [
+      0.011001057177782058,
+      0.020477300882339476,
+      0.0541748046875
+    ],
+    "garbage can": [
+      0.00938129797577858,
+      0.016476711630821227,
+      0.031645947694778444
+    ],
+    "sign": [
+      0.008746074140071869,
+      0.016801415383815764,
+      0.0339912474155426
+    ],
+    "light": [
+      0.00816914290189743,
+      0.014861440658569335,
+      0.02808410227298737
+    ],
+    "ball": [
+      0.006942136399447917,
+      0.011063906550407409,
+      0.0182652298361063
+    ],
+    "uav": [
+      0.004778600111603738,
+      0.008444464206695557,
+      0.01654350757598877
+    ],
+    "bicycle": [
+      0.012489436939358712,
+      0.02398529089987278,
+      0.05695806704461574
+    ]
+  },
+  "quartile_rule": "Per class, percentiles of all original Top100 scores incl. ties; equality goes to upper bin. Loss uses W0 winner, gain/ID-change uses arm winner original score.",
+  "definitions": {
+    "coverage": "at least one same-class eligible box above threshold, ignores one-to-one assignment",
+    "gain_with_prior_coverage": "not a W0 official TP despite coverage; now an official TP",
+    "loss_despite_coverage": "W0 official TP, arm has coverage but does not claim GT",
+    "tp_identity_changed": "both score as TP but different row IDs, not a TP gain/loss"
+  },
+  "identity": {
+    "frozen_w0_coordinates_exact": true,
+    "w0_score_parity": true,
+    "w3_score_parity": true,
+    "official_class_iou_ap_reproduced": true
+  },
+  "W0": {
+    "mAP50": 0.6865235620925192,
+    "mAP50-95": 0.4330130565133676,
+    "AP75": 0.43213116309832117,
+    "by_iou": {
+      "0.50": 0.6865235620925192,
+      "0.55": 0.6643909568095626,
+      "0.60": 0.6408872593850911,
+      "0.65": 0.5981874056535967,
+      "0.70": 0.5184867353144228,
+      "0.75": 0.43213116309832117,
+      "0.80": 0.3427094357798725,
+      "0.85": 0.249940213707517,
+      "0.90": 0.13956697538120563,
+      "0.95": 0.057306857911567075
+    },
+    "per_class": {
+      "person": {
+        "AP50": 0.8144864122601069,
+        "AP50-95": 0.47770502170887175,
+        "AP75": 0.4769952457777225,
+        "by_iou": {
+          "0.50": 0.8144864122601069,
+          "0.55": 0.7889771432856313,
+          "0.60": 0.7378823975688672,
+          "0.65": 0.6732766524888114,
+          "0.70": 0.5937310417349811,
+          "0.75": 0.4769952457777225,
+          "0.80": 0.34227351614940676,
+          "0.85": 0.21476894018408765,
+          "0.90": 0.10131650939986443,
+          "0.95": 0.03334235823923832
+        }
+      },
+      "boat": {
+        "AP50": 0.7402560679591204,
+        "AP50-95": 0.5252973071348099,
+        "AP75": 0.5650475499482647,
+        "by_iou": {
+          "0.50": 0.7402560679591204,
+          "0.55": 0.7029263737504998,
+          "0.60": 0.6905697542874661,
+          "0.65": 0.6855567529873361,
+          "0.70": 0.5970417587147194,
+          "0.75": 0.5650475499482647,
+          "0.80": 0.4655813217126565,
+          "0.85": 0.4258096359327407,
+          "0.90": 0.29153091181350255,
+          "0.95": 0.0886529442417926
+        }
+      },
+      "animal": {
+        "AP50": 0.8578141259526108,
+        "AP50-95": 0.5548835886747103,
+        "AP75": 0.5844372691252028,
+        "by_iou": {
+          "0.50": 0.8578141259526108,
+          "0.55": 0.8409936245062629,
+          "0.60": 0.8020355308947498,
+          "0.65": 0.7570443385453659,
+          "0.70": 0.6779036526650085,
+          "0.75": 0.5844372691252028,
+          "0.80": 0.46086672756767305,
+          "0.85": 0.3218932053786635,
+          "0.90": 0.19696624609875418,
+          "0.95": 0.04888116601281145
+        }
+      },
+      "seat": {
+        "AP50": 0.6245537534979833,
+        "AP50-95": 0.4721142070416333,
+        "AP75": 0.5237614869393468,
+        "by_iou": {
+          "0.50": 0.6245537534979833,
+          "0.55": 0.6224899208549318,
+          "0.60": 0.5933332333220359,
+          "0.65": 0.5775030341214208,
+          "0.70": 0.5617460724531999,
+          "0.75": 0.5237614869393468,
+          "0.80": 0.47622423752169224,
+          "0.85": 0.3951898897081437,
+          "0.90": 0.26514336842112146,
+          "0.95": 0.08119707357645761
+        }
+      },
+      "sign": {
+        "AP50": 0.43521978091949876,
+        "AP50-95": 0.27445035360024833,
+        "AP75": 0.28751962311379947,
+        "by_iou": {
+          "0.50": 0.43521978091949876,
+          "0.55": 0.4239913677313642,
+          "0.60": 0.405220028041525,
+          "0.65": 0.3674684135622031,
+          "0.70": 0.3384836814214634,
+          "0.75": 0.28751962311379947,
+          "0.80": 0.235351497631565,
+          "0.85": 0.15578351714030034,
+          "0.90": 0.08209406641300374,
+          "0.95": 0.013371560027760174
+        }
+      },
+      "bicycle": {
+        "AP50": 0.5940194324983592,
+        "AP50-95": 0.36967542270084663,
+        "AP75": 0.38578950649950716,
+        "by_iou": {
+          "0.50": 0.5940194324983592,
+          "0.55": 0.5720539756075382,
+          "0.60": 0.5573469799619705,
+          "0.65": 0.5277810741093213,
+          "0.70": 0.42927328985031593,
+          "0.75": 0.38578950649950716,
+          "0.80": 0.32436200418991246,
+          "0.85": 0.21748281246432144,
+          "0.90": 0.06915057030233948,
+          "0.95": 0.01949458152488094
+        }
+      },
+      "car": {
+        "AP50": 0.8463182642880073,
+        "AP50-95": 0.511481520539906,
+        "AP75": 0.5046912179665181,
+        "by_iou": {
+          "0.50": 0.8463182642880073,
+          "0.55": 0.8198580012012456,
+          "0.60": 0.7664202184808478,
+          "0.65": 0.7085897339469084,
+          "0.70": 0.6238295199337908,
+          "0.75": 0.5046912179665181,
+          "0.80": 0.39389300176509423,
+          "0.85": 0.2526526847732817,
+          "0.90": 0.14240126006809334,
+          "0.95": 0.0561613029752728
+        }
+      },
+      "ball": {
+        "AP50": 0.570304727067134,
+        "AP50-95": 0.23686572607474338,
+        "AP75": 0.10055329062317997,
+        "by_iou": {
+          "0.50": 0.570304727067134,
+          "0.55": 0.5039876330069982,
+          "0.60": 0.5039876330069982,
+          "0.65": 0.3981896558430182,
+          "0.70": 0.18643734141809343,
+          "0.75": 0.10055329062317997,
+          "0.80": 0.08339400116482236,
+          "0.85": 0.02122056743489475,
+          "0.90": 0.0005824111822947001,
+          "0.95": 0.0
+        }
+      },
+      "light": {
+        "AP50": 0.43360787530658557,
+        "AP50-95": 0.2409685729852368,
+        "AP75": 0.21343019149535608,
+        "by_iou": {
+          "0.50": 0.43360787530658557,
+          "0.55": 0.4108444170283809,
+          "0.60": 0.3906828806292802,
+          "0.65": 0.34776028787174296,
+          "0.70": 0.30011791967762996,
+          "0.75": 0.21343019149535608,
+          "0.80": 0.1497469064400324,
+          "0.85": 0.10366535602387125,
+          "0.90": 0.054661639602215276,
+          "0.95": 0.005168255777273513
+        }
+      },
+      "garbage can": {
+        "AP50": 0.5557113952747568,
+        "AP50-95": 0.3579021459886497,
+        "AP75": 0.41355822393269,
+        "by_iou": {
+          "0.50": 0.5557113952747568,
+          "0.55": 0.5300774943225776,
+          "0.60": 0.5066180762730385,
+          "0.65": 0.4844495321401267,
+          "0.70": 0.43684920207218286,
+          "0.75": 0.41355822393269,
+          "0.80": 0.34427662631488937,
+          "0.85": 0.19381916040866284,
+          "0.90": 0.09056552826742338,
+          "0.95": 0.023096220880149166
+        }
+      },
+      "uav": {
+        "AP50": 0.8501916378511519,
+        "AP50-95": 0.47872412591909874,
+        "AP75": 0.4119685695800489,
+        "by_iou": {
+          "0.50": 0.8501916378511519,
+          "0.55": 0.8406922581844049,
+          "0.60": 0.8207511079193972,
+          "0.65": 0.7348301199919898,
+          "0.70": 0.6011798190792136,
+          "0.75": 0.4119685695800489,
+          "0.80": 0.29858959352118813,
+          "0.85": 0.15904299966169827,
+          "0.90": 0.06603475736229085,
+          "0.95": 0.0039603960396039604
+        }
+      },
+      "tricycle": {
+        "AP50": 0.9157992722349158,
+        "AP50-95": 0.6960886857916561,
+        "AP75": 0.7178217821782178,
+        "by_iou": {
+          "0.50": 0.9157992722349158,
+          "0.55": 0.9157992722349158,
+          "0.60": 0.9157992722349158,
+          "0.65": 0.9157992722349158,
+          "0.70": 0.8752475247524752,
+          "0.75": 0.7178217821782178,
+          "0.80": 0.5379537953795379,
+          "0.85": 0.5379537953795379,
+          "0.90": 0.31435643564356436,
+          "0.95": 0.31435643564356436
+        }
+      }
+    },
+    "AP50": 0.6865235620925192,
+    "AP90": 0.13956697538120563,
+    "AP95": 0.057306857911567075
+  },
+  "arms": {
+    "W3-full": {
+      "evaluated": {
+        "mAP50": 0.6873208049106795,
+        "mAP50-95": 0.4315010849496127,
+        "AP75": 0.44262097936539335,
+        "by_iou": {
+          "0.50": 0.6873208049106795,
+          "0.55": 0.662301751630535,
+          "0.60": 0.6331492123365527,
+          "0.65": 0.5943881282402115,
+          "0.70": 0.5264759349178845,
+          "0.75": 0.44262097936539335,
+          "0.80": 0.3413324619835119,
+          "0.85": 0.24893082233632705,
+          "0.90": 0.14196598775319771,
+          "0.95": 0.036524766021834035
+        },
+        "per_class": {
+          "person": {
+            "AP50": 0.814599918477976,
+            "AP50-95": 0.47785149043669334,
+            "AP75": 0.4774133928276523,
+            "by_iou": {
+              "0.50": 0.814599918477976,
+              "0.55": 0.7884692457386232,
+              "0.60": 0.7382795994084308,
+              "0.65": 0.6716028239488706,
+              "0.70": 0.593720663736605,
+              "0.75": 0.4774133928276523,
+              "0.80": 0.344477188238142,
+              "0.85": 0.20842514895720637,
+              "0.90": 0.1047996662098853,
+              "0.95": 0.03672725682354168
+            }
+          },
+          "boat": {
+            "AP50": 0.7402560679591204,
+            "AP50-95": 0.5212696535317556,
+            "AP75": 0.5650475499482647,
+            "by_iou": {
+              "0.50": 0.7402560679591204,
+              "0.55": 0.7141585102218831,
+              "0.60": 0.6905697542874661,
+              "0.65": 0.6855567529873361,
+              "0.70": 0.6015081668939989,
+              "0.75": 0.5650475499482647,
+              "0.80": 0.4742002757133197,
+              "0.85": 0.4014524256486692,
+              "0.90": 0.2575473443203428,
+              "0.95": 0.08239968733715476
+            }
+          },
+          "animal": {
+            "AP50": 0.8613887701872392,
+            "AP50-95": 0.5555090356112748,
+            "AP75": 0.5744828093990131,
+            "by_iou": {
+              "0.50": 0.8613887701872392,
+              "0.55": 0.8382168512591032,
+              "0.60": 0.8020299498940225,
+              "0.65": 0.7577942151562915,
+              "0.70": 0.6725641310177476,
+              "0.75": 0.5744828093990131,
+              "0.80": 0.4649279083392656,
+              "0.85": 0.33401618316409815,
+              "0.90": 0.1983829723099965,
+              "0.95": 0.0512865653859716
+            }
+          },
+          "seat": {
+            "AP50": 0.6224899208549318,
+            "AP50-95": 0.4732276274583787,
+            "AP75": 0.5293657419709591,
+            "by_iou": {
+              "0.50": 0.6224899208549318,
+              "0.55": 0.6217985309348101,
+              "0.60": 0.601482096584776,
+              "0.65": 0.5754196790391563,
+              "0.70": 0.5497639062055513,
+              "0.75": 0.5293657419709591,
+              "0.80": 0.47357526260872124,
+              "0.85": 0.38362563293951374,
+              "0.90": 0.282728281809355,
+              "0.95": 0.0920272216360124
+            }
+          },
+          "sign": {
+            "AP50": 0.43521978091949876,
+            "AP50-95": 0.273819068325119,
+            "AP75": 0.2773715827357681,
+            "by_iou": {
+              "0.50": 0.43521978091949876,
+              "0.55": 0.42539368123939325,
+              "0.60": 0.41002011792733484,
+              "0.65": 0.3739453106193289,
+              "0.70": 0.3360045603893198,
+              "0.75": 0.2773715827357681,
+              "0.80": 0.23866023681253987,
+              "0.85": 0.15408185138841074,
+              "0.90": 0.07687805567665768,
+              "0.95": 0.01061550554293791
+            }
+          },
+          "bicycle": {
+            "AP50": 0.5950443793905639,
+            "AP50-95": 0.3682211257060823,
+            "AP75": 0.3889841385472511,
+            "by_iou": {
+              "0.50": 0.5950443793905639,
+              "0.55": 0.5654860156141606,
+              "0.60": 0.5368106812668223,
+              "0.65": 0.5113246017919506,
+              "0.70": 0.4653788233313497,
+              "0.75": 0.3889841385472511,
+              "0.80": 0.30461029191468514,
+              "0.85": 0.203079606714951,
+              "0.90": 0.08784035325256463,
+              "0.95": 0.023652365236523653
+            }
+          },
+          "car": {
+            "AP50": 0.851641779893993,
+            "AP50-95": 0.5208645099401349,
+            "AP75": 0.5342237466740337,
+            "by_iou": {
+              "0.50": 0.851641779893993,
+              "0.55": 0.8256385745852494,
+              "0.60": 0.7718210621901638,
+              "0.65": 0.7024475575756908,
+              "0.70": 0.6479506170141861,
+              "0.75": 0.5342237466740337,
+              "0.80": 0.4045110587881162,
+              "0.85": 0.2644469937468522,
+              "0.90": 0.15308403491427885,
+              "0.95": 0.052879674018784434
+            }
+          },
+          "ball": {
+            "AP50": 0.570304727067134,
+            "AP50-95": 0.24957698571364131,
+            "AP75": 0.13998894703981568,
+            "by_iou": {
+              "0.50": 0.570304727067134,
+              "0.55": 0.5039876330069982,
+              "0.60": 0.4833208935611849,
+              "0.65": 0.3981896558430182,
+              "0.70": 0.2884469872228051,
+              "0.75": 0.13998894703981568,
+              "0.80": 0.07875291205591148,
+              "0.85": 0.03219569015725102,
+              "0.90": 0.0005824111822947001,
+              "0.95": 0.0
+            }
+          },
+          "light": {
+            "AP50": 0.4308180680991817,
+            "AP50-95": 0.23643723107244402,
+            "AP75": 0.21036829147880598,
+            "by_iou": {
+              "0.50": 0.4308180680991817,
+              "0.55": 0.4153928254450793,
+              "0.60": 0.38269510158086617,
+              "0.65": 0.3379850342634587,
+              "0.70": 0.27600663436180195,
+              "0.75": 0.21036829147880598,
+              "0.80": 0.1481947590348071,
+              "0.85": 0.10102489887761913,
+              "0.90": 0.04850448687852827,
+              "0.95": 0.013382210704291906
+            }
+          },
+          "garbage can": {
+            "AP50": 0.5600953359924472,
+            "AP50-95": 0.35841319320907994,
+            "AP75": 0.3773198070772797,
+            "by_iou": {
+              "0.50": 0.5600953359924472,
+              "0.55": 0.5300774943225776,
+              "0.60": 0.5140611327802129,
+              "0.65": 0.4842894238463845,
+              "0.70": 0.4333609859009379,
+              "0.75": 0.3773198070772797,
+              "0.80": 0.298363094806851,
+              "0.85": 0.23874175033198097,
+              "0.90": 0.11822934619838342,
+              "0.95": 0.029593560833744297
+            }
+          },
+          "uav": {
+            "AP50": 0.8501916378511519,
+            "AP50-95": 0.46269150830866357,
+            "AP75": 0.5190639625076588,
+            "by_iou": {
+              "0.50": 0.8501916378511519,
+              "0.55": 0.8032023849636264,
+              "0.60": 0.7509008863224365,
+              "0.65": 0.7183032115761357,
+              "0.70": 0.5777582181878343,
+              "0.75": 0.5190639625076588,
+              "0.80": 0.21588157199143385,
+              "0.85": 0.12812589072983405,
+              "0.90": 0.060658464642521136,
+              "0.95": 0.0028288543140028285
+            }
+          },
+          "tricycle": {
+            "AP50": 0.9157992722349158,
+            "AP50-95": 0.6801315900820851,
+            "AP75": 0.7178217821782178,
+            "by_iou": {
+              "0.50": 0.9157992722349158,
+              "0.55": 0.9157992722349158,
+              "0.60": 0.9157992722349158,
+              "0.65": 0.9157992722349158,
+              "0.70": 0.8752475247524752,
+              "0.75": 0.7178217821782178,
+              "0.80": 0.6498349834983499,
+              "0.85": 0.5379537953795379,
+              "0.90": 0.31435643564356436,
+              "0.95": 0.0429042904290429
+            }
+          }
+        },
+        "AP50": 0.6873208049106795,
+        "AP90": 0.14196598775319771,
+        "AP95": 0.036524766021834035
+      },
+      "delta_pp": [
+        -0.15119715637548126,
+        0.07972428181602709,
+        -0.20892051790275445,
+        -0.7738047048538235,
+        -0.3799277413385269,
+        0.7989199603461685,
+        1.0489816267072172,
+        -0.13769737963605877,
+        -0.1009391371189956,
+        0.23990123719920753,
+        -2.078209188973304
+      ],
+      "actual_changed_rows": 34931,
+      "events": {
+        "0.50": {
+          "summary": {
+            "stable_tp": 4756,
+            "gain": 9,
+            "gain_new_coverage": 7,
+            "identity_changed_lower": 12,
+            "tp_identity_changed": 27,
+            "loss": 9,
+            "loss_no_remaining_coverage": 8,
+            "identity_changed_higher": 15,
+            "loss_despite_coverage": 1,
+            "gain_with_prior_coverage": 2,
+            "W0_tp": 4792,
+            "arm_tp": 4792,
+            "W0_coverage": 4816,
+            "arm_coverage": 4815,
+            "coverage_gain": 7,
+            "coverage_loss": 8
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q2": {},
+              "Q3": {
+                "tp_identity_changed": 3,
+                "tp_identity_changed_other": 3,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 3,
+                "gain_new_coverage_other": 3,
+                "tp_identity_changed": 7,
+                "tp_identity_changed_other": 7,
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "animal": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1,
+                "tp_identity_changed": 9,
+                "tp_identity_changed_other": 9,
+                "loss_despite_coverage": 1,
+                "loss_despite_coverage_W0_matched_multi": 1,
+                "gain_with_prior_coverage": 2,
+                "gain_with_prior_coverage_W0_matched_multi": 2
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              }
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 4,
+                "tp_identity_changed_other": 4,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_W0_matched_multi": 3,
+                "tp_identity_changed": 2,
+                "tp_identity_changed_other": 2
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.55": {
+          "summary": {
+            "stable_tp": 4628,
+            "identity_changed_lower": 18,
+            "tp_identity_changed": 35,
+            "gain": 21,
+            "gain_new_coverage": 18,
+            "loss": 22,
+            "loss_no_remaining_coverage": 21,
+            "identity_changed_higher": 17,
+            "gain_with_prior_coverage": 3,
+            "loss_despite_coverage": 1,
+            "W0_tp": 4685,
+            "arm_tp": 4684,
+            "W0_coverage": 4705,
+            "arm_coverage": 4702,
+            "coverage_gain": 19,
+            "coverage_loss": 22
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q3": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 5,
+                "gain_new_coverage_W0_matched_multi": 4,
+                "loss_no_remaining_coverage": 6,
+                "loss_no_remaining_coverage_W0_matched_multi": 5,
+                "tp_identity_changed": 11,
+                "tp_identity_changed_other": 5,
+                "tp_identity_changed_W0_matched_multi": 6,
+                "loss_no_remaining_coverage_other": 1,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_W0_matched_multi": 1,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              }
+            },
+            "animal": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_with_prior_coverage": 3,
+                "gain_with_prior_coverage_W0_matched_multi": 3,
+                "loss_no_remaining_coverage": 7,
+                "loss_no_remaining_coverage_W0_matched_multi": 7,
+                "tp_identity_changed": 10,
+                "tp_identity_changed_other": 7,
+                "gain_new_coverage": 3,
+                "gain_new_coverage_W0_matched_multi": 3,
+                "tp_identity_changed_W0_matched_multi": 3,
+                "loss_despite_coverage": 1,
+                "loss_despite_coverage_W0_matched_multi": 1
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              }
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q3": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q4": {
+                "tp_identity_changed": 3,
+                "tp_identity_changed_other": 1,
+                "tp_identity_changed_W0_matched_multi": 2,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 5,
+                "tp_identity_changed_W0_matched_multi": 2,
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2,
+                "tp_identity_changed_other": 3,
+                "gain_new_coverage": 4,
+                "gain_new_coverage_W0_matched_multi": 4
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 2,
+                "tp_identity_changed_W0_matched_multi": 2,
+                "gain_new_coverage": 2,
+                "gain_new_coverage_other": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2
+              }
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.60": {
+          "summary": {
+            "stable_tp": 4424,
+            "loss": 37,
+            "loss_no_remaining_coverage": 36,
+            "gain": 42,
+            "gain_new_coverage": 40,
+            "identity_changed_lower": 14,
+            "tp_identity_changed": 27,
+            "identity_changed_higher": 13,
+            "loss_despite_coverage": 1,
+            "gain_with_prior_coverage": 2,
+            "W0_tp": 4488,
+            "arm_tp": 4493,
+            "W0_coverage": 4503,
+            "arm_coverage": 4508,
+            "coverage_gain": 41,
+            "coverage_loss": 36
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1,
+                "gain_new_coverage": 3,
+                "gain_new_coverage_W0_matched_multi": 2,
+                "gain_new_coverage_other": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 16,
+                "loss_no_remaining_coverage_W0_matched_multi": 16,
+                "gain_new_coverage": 15,
+                "gain_new_coverage_W0_matched_multi": 15,
+                "tp_identity_changed": 8,
+                "tp_identity_changed_W0_matched_multi": 6,
+                "tp_identity_changed_other": 2
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "animal": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 4,
+                "loss_no_remaining_coverage_W0_matched_multi": 4,
+                "tp_identity_changed": 4,
+                "tp_identity_changed_other": 2,
+                "tp_identity_changed_W0_matched_multi": 2,
+                "loss_despite_coverage": 1,
+                "loss_despite_coverage_W0_matched_multi": 1,
+                "gain_with_prior_coverage": 2,
+                "gain_with_prior_coverage_W0_matched_multi": 2,
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 2,
+                "tp_identity_changed_W0_matched_multi": 2,
+                "gain_new_coverage": 3,
+                "gain_new_coverage_other": 2,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              }
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1,
+                "loss_no_remaining_coverage": 4,
+                "loss_no_remaining_coverage_W0_matched_multi": 4,
+                "tp_identity_changed": 2,
+                "tp_identity_changed_W0_matched_multi": 1,
+                "tp_identity_changed_other": 1
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 5,
+                "loss_no_remaining_coverage_W0_matched_multi": 5,
+                "gain_new_coverage": 8,
+                "gain_new_coverage_W0_matched_multi": 8
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              }
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q4": {
+                "tp_identity_changed": 2,
+                "tp_identity_changed_other": 1,
+                "gain_new_coverage": 4,
+                "gain_new_coverage_W0_matched_multi": 4,
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_W0_matched_multi": 3,
+                "tp_identity_changed_W0_matched_multi": 1
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_W0_matched_multi": 1,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q3": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.65": {
+          "summary": {
+            "stable_tp": 4147,
+            "gain": 54,
+            "gain_new_coverage": 53,
+            "identity_changed_lower": 23,
+            "tp_identity_changed": 37,
+            "loss": 59,
+            "loss_no_remaining_coverage": 56,
+            "identity_changed_higher": 14,
+            "loss_despite_coverage": 3,
+            "gain_with_prior_coverage": 1,
+            "W0_tp": 4243,
+            "arm_tp": 4238,
+            "W0_coverage": 4256,
+            "arm_coverage": 4253,
+            "coverage_gain": 53,
+            "coverage_loss": 56
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q2": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1,
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_other": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q3": {
+                "tp_identity_changed": 2,
+                "tp_identity_changed_other": 2,
+                "gain_new_coverage": 2,
+                "gain_new_coverage_other": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 20,
+                "gain_new_coverage_W0_matched_multi": 18,
+                "loss_no_remaining_coverage": 24,
+                "loss_no_remaining_coverage_W0_matched_multi": 23,
+                "gain_new_coverage_other": 2,
+                "tp_identity_changed": 8,
+                "tp_identity_changed_other": 3,
+                "tp_identity_changed_W0_matched_multi": 5,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "animal": {
+              "Q1": {
+                "loss_despite_coverage": 1,
+                "loss_despite_coverage_W0_matched_multi": 1
+              },
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1,
+                "loss_despite_coverage": 1,
+                "loss_despite_coverage_W0_matched_multi": 1,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q4": {
+                "tp_identity_changed": 9,
+                "tp_identity_changed_other": 6,
+                "tp_identity_changed_W0_matched_multi": 3,
+                "loss_no_remaining_coverage": 5,
+                "loss_no_remaining_coverage_W0_matched_multi": 5,
+                "gain_new_coverage": 10,
+                "gain_new_coverage_W0_matched_multi": 10,
+                "loss_despite_coverage": 1,
+                "loss_despite_coverage_W0_matched_multi": 1,
+                "gain_with_prior_coverage": 1,
+                "gain_with_prior_coverage_W0_matched_multi": 1
+              }
+            },
+            "seat": {
+              "Q1": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 6,
+                "gain_new_coverage_W0_matched_multi": 5,
+                "gain_new_coverage_other": 1,
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_W0_matched_multi": 3
+              }
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 4,
+                "tp_identity_changed_other": 1,
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2,
+                "tp_identity_changed_W0_matched_multi": 3
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q4": {
+                "tp_identity_changed": 2,
+                "tp_identity_changed_other": 2,
+                "loss_no_remaining_coverage": 10,
+                "loss_no_remaining_coverage_W0_matched_multi": 9,
+                "gain_new_coverage": 5,
+                "gain_new_coverage_W0_matched_multi": 5,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q3": {
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2,
+                "tp_identity_changed": 2,
+                "tp_identity_changed_other": 1,
+                "tp_identity_changed_W0_matched_multi": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 4,
+                "gain_new_coverage_W0_matched_multi": 4,
+                "loss_no_remaining_coverage": 7,
+                "loss_no_remaining_coverage_W0_matched_multi": 7,
+                "tp_identity_changed": 2,
+                "tp_identity_changed_W0_matched_multi": 2
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 2,
+                "tp_identity_changed_other": 2,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1,
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2
+              }
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.70": {
+          "summary": {
+            "stable_tp": 3758,
+            "gain": 84,
+            "gain_new_coverage": 83,
+            "identity_changed_lower": 11,
+            "tp_identity_changed": 23,
+            "loss": 80,
+            "loss_no_remaining_coverage": 79,
+            "identity_changed_higher": 12,
+            "loss_despite_coverage": 1,
+            "gain_with_prior_coverage": 1,
+            "W0_tp": 3861,
+            "arm_tp": 3865,
+            "W0_coverage": 3875,
+            "arm_coverage": 3879,
+            "coverage_gain": 83,
+            "coverage_loss": 79
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              },
+              "Q3": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              },
+              "Q4": {
+                "tp_identity_changed": 10,
+                "tp_identity_changed_W0_matched_multi": 6,
+                "gain_new_coverage": 29,
+                "gain_new_coverage_W0_matched_multi": 25,
+                "loss_no_remaining_coverage": 25,
+                "loss_no_remaining_coverage_W0_matched_multi": 25,
+                "gain_new_coverage_other": 4,
+                "tp_identity_changed_other": 4
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_W0_matched_multi": 1
+              }
+            },
+            "animal": {
+              "Q1": {},
+              "Q2": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 15,
+                "loss_no_remaining_coverage_other": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 14,
+                "loss_despite_coverage": 1,
+                "loss_despite_coverage_W0_matched_multi": 1,
+                "gain_new_coverage": 13,
+                "gain_new_coverage_W0_matched_multi": 12,
+                "tp_identity_changed": 7,
+                "tp_identity_changed_W0_matched_multi": 2,
+                "tp_identity_changed_other": 5,
+                "gain_new_coverage_other": 1,
+                "gain_with_prior_coverage": 1,
+                "gain_with_prior_coverage_W0_matched_multi": 1
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 5,
+                "gain_new_coverage_W0_matched_multi": 5,
+                "loss_no_remaining_coverage": 7,
+                "loss_no_remaining_coverage_W0_matched_multi": 7
+              }
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 7,
+                "gain_new_coverage_W0_matched_multi": 7,
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_W0_matched_multi": 1
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 4,
+                "tp_identity_changed_other": 2,
+                "loss_no_remaining_coverage": 7,
+                "loss_no_remaining_coverage_W0_matched_multi": 6,
+                "gain_new_coverage": 14,
+                "gain_new_coverage_W0_matched_multi": 13,
+                "loss_no_remaining_coverage_other": 1,
+                "tp_identity_changed_W0_matched_multi": 2,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 3,
+                "gain_new_coverage_W0_matched_multi": 3
+              }
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 11,
+                "loss_no_remaining_coverage_W0_matched_multi": 10,
+                "gain_new_coverage": 4,
+                "gain_new_coverage_W0_matched_multi": 3,
+                "gain_new_coverage_other": 1,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_W0_matched_multi": 3,
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2
+              }
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 3,
+                "gain_new_coverage_W0_matched_multi": 3,
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_W0_matched_multi": 3
+              }
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.75": {
+          "summary": {
+            "loss": 126,
+            "loss_no_remaining_coverage": 124,
+            "stable_tp": 3167,
+            "gain": 129,
+            "gain_new_coverage": 128,
+            "identity_changed_higher": 14,
+            "tp_identity_changed": 21,
+            "loss_despite_coverage": 2,
+            "identity_changed_lower": 7,
+            "gain_with_prior_coverage": 1,
+            "W0_tp": 3314,
+            "arm_tp": 3317,
+            "W0_coverage": 3327,
+            "arm_coverage": 3331,
+            "coverage_gain": 128,
+            "coverage_loss": 124
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q2": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q3": {
+                "gain_new_coverage": 3,
+                "gain_new_coverage_W0_matched_multi": 2,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1,
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_other": 3,
+                "gain_new_coverage_other": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 46,
+                "gain_new_coverage_W0_matched_multi": 45,
+                "tp_identity_changed": 7,
+                "tp_identity_changed_W0_matched_multi": 4,
+                "loss_no_remaining_coverage": 46,
+                "loss_no_remaining_coverage_W0_matched_multi": 45,
+                "tp_identity_changed_other": 3,
+                "gain_new_coverage_other": 1,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "animal": {
+              "Q1": {
+                "loss_despite_coverage": 1,
+                "loss_despite_coverage_other": 1
+              },
+              "Q2": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q3": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 33,
+                "loss_no_remaining_coverage_W0_matched_multi": 31,
+                "gain_new_coverage": 26,
+                "gain_new_coverage_other": 5,
+                "loss_despite_coverage": 1,
+                "loss_despite_coverage_W0_matched_multi": 1,
+                "gain_new_coverage_W0_matched_multi": 21,
+                "tp_identity_changed": 2,
+                "tp_identity_changed_W0_matched_multi": 2,
+                "loss_no_remaining_coverage_other": 2,
+                "gain_with_prior_coverage": 1,
+                "gain_with_prior_coverage_W0_matched_multi": 1
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q3": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 3,
+                "gain_new_coverage_W0_matched_multi": 3,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              }
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 6,
+                "loss_no_remaining_coverage_W0_matched_multi": 6,
+                "gain_new_coverage": 4,
+                "gain_new_coverage_W0_matched_multi": 4,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_W0_matched_multi": 1
+              }
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 3,
+                "gain_new_coverage_W0_matched_multi": 3,
+                "loss_no_remaining_coverage": 6,
+                "loss_no_remaining_coverage_W0_matched_multi": 5,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 19,
+                "gain_new_coverage_W0_matched_multi": 19,
+                "loss_no_remaining_coverage": 8,
+                "loss_no_remaining_coverage_W0_matched_multi": 8,
+                "tp_identity_changed": 4,
+                "tp_identity_changed_W0_matched_multi": 4
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 3,
+                "gain_new_coverage_W0_matched_multi": 3,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              }
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q3": {
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 1,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1,
+                "gain_new_coverage_other": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 10,
+                "loss_no_remaining_coverage_W0_matched_multi": 9,
+                "gain_new_coverage": 10,
+                "gain_new_coverage_W0_matched_multi": 9,
+                "loss_no_remaining_coverage_other": 1,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_W0_matched_multi": 1,
+                "loss_no_remaining_coverage": 5,
+                "loss_no_remaining_coverage_W0_matched_multi": 5
+              }
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 7,
+                "gain_new_coverage_W0_matched_multi": 7,
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_W0_matched_multi": 1
+              }
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.80": {
+          "summary": {
+            "loss": 161,
+            "loss_no_remaining_coverage": 160,
+            "stable_tp": 2504,
+            "gain": 153,
+            "gain_new_coverage": 152,
+            "loss_despite_coverage": 1,
+            "identity_changed_higher": 2,
+            "tp_identity_changed": 3,
+            "identity_changed_lower": 1,
+            "gain_with_prior_coverage": 1,
+            "W0_tp": 2668,
+            "arm_tp": 2660,
+            "W0_coverage": 2681,
+            "arm_coverage": 2673,
+            "coverage_gain": 152,
+            "coverage_loss": 160
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 1,
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_other": 3,
+                "gain_new_coverage_other": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 63,
+                "gain_new_coverage_W0_matched_multi": 61,
+                "loss_no_remaining_coverage": 59,
+                "loss_no_remaining_coverage_W0_matched_multi": 57,
+                "gain_new_coverage_other": 2,
+                "loss_no_remaining_coverage_other": 2
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2,
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2
+              }
+            },
+            "animal": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 34,
+                "loss_no_remaining_coverage_W0_matched_multi": 30,
+                "gain_new_coverage": 32,
+                "gain_new_coverage_W0_matched_multi": 31,
+                "loss_no_remaining_coverage_other": 4,
+                "loss_despite_coverage": 1,
+                "loss_despite_coverage_W0_matched_multi": 1,
+                "gain_new_coverage_other": 1,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1,
+                "gain_with_prior_coverage": 1,
+                "gain_with_prior_coverage_W0_matched_multi": 1
+              }
+            },
+            "seat": {
+              "Q1": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 6,
+                "loss_no_remaining_coverage_W0_matched_multi": 5,
+                "loss_no_remaining_coverage_other": 1,
+                "gain_new_coverage": 5,
+                "gain_new_coverage_W0_matched_multi": 5,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              }
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2
+              },
+              "Q4": {
+                "gain_new_coverage": 6,
+                "gain_new_coverage_W0_matched_multi": 6,
+                "loss_no_remaining_coverage": 5,
+                "loss_no_remaining_coverage_other": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 4
+              }
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 4,
+                "gain_new_coverage_W0_matched_multi": 4,
+                "loss_no_remaining_coverage": 5,
+                "loss_no_remaining_coverage_W0_matched_multi": 4,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 15,
+                "loss_no_remaining_coverage_W0_matched_multi": 15,
+                "gain_new_coverage": 18,
+                "gain_new_coverage_W0_matched_multi": 18
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 13,
+                "loss_no_remaining_coverage_W0_matched_multi": 13,
+                "gain_new_coverage": 12,
+                "gain_new_coverage_W0_matched_multi": 11,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_W0_matched_multi": 1,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 8,
+                "loss_no_remaining_coverage_W0_matched_multi": 8,
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2
+              }
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 6,
+                "loss_no_remaining_coverage_W0_matched_multi": 6
+              }
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            }
+          }
+        },
+        "0.85": {
+          "summary": {
+            "stable_tp": 1736,
+            "gain": 160,
+            "gain_new_coverage": 160,
+            "loss": 156,
+            "loss_no_remaining_coverage": 156,
+            "identity_changed_higher": 2,
+            "tp_identity_changed": 2,
+            "W0_tp": 1894,
+            "arm_tp": 1898,
+            "W0_coverage": 1905,
+            "arm_coverage": 1909,
+            "coverage_gain": 160,
+            "coverage_loss": 156
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 61,
+                "loss_no_remaining_coverage_W0_matched_multi": 60,
+                "gain_new_coverage": 48,
+                "gain_new_coverage_W0_matched_multi": 48,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              }
+            },
+            "animal": {
+              "Q1": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              },
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_W0_matched_multi": 2,
+                "loss_no_remaining_coverage_other": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 48,
+                "gain_new_coverage_W0_matched_multi": 48,
+                "loss_no_remaining_coverage": 34,
+                "loss_no_remaining_coverage_W0_matched_multi": 31,
+                "loss_no_remaining_coverage_other": 3,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_W0_matched_multi": 1
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 7,
+                "loss_no_remaining_coverage_W0_matched_multi": 6,
+                "loss_no_remaining_coverage_other": 1,
+                "gain_new_coverage": 3,
+                "gain_new_coverage_W0_matched_multi": 2,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 5,
+                "gain_new_coverage_W0_matched_multi": 5,
+                "loss_no_remaining_coverage": 10,
+                "loss_no_remaining_coverage_W0_matched_multi": 10
+              }
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_other": 2
+              },
+              "Q4": {
+                "gain_new_coverage": 9,
+                "gain_new_coverage_W0_matched_multi": 9,
+                "loss_no_remaining_coverage": 6,
+                "loss_no_remaining_coverage_other": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 5
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 11,
+                "loss_no_remaining_coverage_W0_matched_multi": 11,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_W0_matched_multi": 1,
+                "gain_new_coverage": 21,
+                "gain_new_coverage_W0_matched_multi": 19,
+                "gain_new_coverage_other": 2
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "gain_new_coverage": 3,
+                "gain_new_coverage_other": 1,
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_W0_matched_multi": 2,
+                "gain_new_coverage_W0_matched_multi": 2,
+                "loss_no_remaining_coverage_other": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 11,
+                "gain_new_coverage_W0_matched_multi": 11,
+                "loss_no_remaining_coverage": 12,
+                "loss_no_remaining_coverage_W0_matched_multi": 12
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 8,
+                "gain_new_coverage_W0_matched_multi": 8,
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2
+              }
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_W0_matched_multi": 3,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.90": {
+          "summary": {
+            "stable_tp": 991,
+            "loss": 135,
+            "loss_no_remaining_coverage": 135,
+            "gain": 148,
+            "gain_new_coverage": 148,
+            "W0_tp": 1126,
+            "arm_tp": 1139,
+            "W0_coverage": 1135,
+            "arm_coverage": 1148,
+            "coverage_gain": 148,
+            "coverage_loss": 135
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "gain_new_coverage": 2,
+                "gain_new_coverage_other": 1,
+                "gain_new_coverage_W0_matched_multi": 1,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 52,
+                "loss_no_remaining_coverage_W0_matched_multi": 52,
+                "gain_new_coverage": 53,
+                "gain_new_coverage_W0_matched_multi": 53
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 3,
+                "gain_new_coverage_W0_matched_multi": 3,
+                "loss_no_remaining_coverage": 4,
+                "loss_no_remaining_coverage_W0_matched_multi": 3,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "animal": {
+              "Q1": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              },
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 27,
+                "gain_new_coverage_W0_matched_multi": 26,
+                "loss_no_remaining_coverage": 30,
+                "loss_no_remaining_coverage_W0_matched_multi": 30,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 10,
+                "gain_new_coverage_W0_matched_multi": 10,
+                "loss_no_remaining_coverage": 5,
+                "loss_no_remaining_coverage_W0_matched_multi": 5
+              }
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 9,
+                "loss_no_remaining_coverage_W0_matched_multi": 9,
+                "gain_new_coverage": 3,
+                "gain_new_coverage_W0_matched_multi": 2,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 11,
+                "gain_new_coverage_W0_matched_multi": 11,
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_W0_matched_multi": 3
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 6,
+                "loss_no_remaining_coverage_W0_matched_multi": 6,
+                "gain_new_coverage": 16,
+                "gain_new_coverage_W0_matched_multi": 16
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_W0_matched_multi": 2,
+                "loss_no_remaining_coverage_other": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 13,
+                "gain_new_coverage_W0_matched_multi": 12,
+                "loss_no_remaining_coverage": 15,
+                "loss_no_remaining_coverage_W0_matched_multi": 14,
+                "gain_new_coverage_other": 1,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 5,
+                "gain_new_coverage_W0_matched_multi": 5,
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_other": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              }
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 4,
+                "loss_no_remaining_coverage_W0_matched_multi": 4,
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2
+              }
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.95": {
+          "summary": {
+            "gain": 80,
+            "gain_new_coverage": 80,
+            "loss": 64,
+            "loss_no_remaining_coverage": 64,
+            "stable_tp": 313,
+            "W0_tp": 377,
+            "arm_tp": 393,
+            "W0_coverage": 377,
+            "arm_coverage": 393,
+            "coverage_gain": 80,
+            "coverage_loss": 64
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 32,
+                "gain_new_coverage_W0_matched_multi": 32,
+                "loss_no_remaining_coverage": 21,
+                "loss_no_remaining_coverage_W0_matched_multi": 21
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              }
+            },
+            "animal": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 21,
+                "gain_new_coverage_W0_matched_multi": 21,
+                "loss_no_remaining_coverage": 11,
+                "loss_no_remaining_coverage_W0_matched_multi": 11
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 6,
+                "loss_no_remaining_coverage_W0_matched_multi": 6,
+                "gain_new_coverage": 10,
+                "gain_new_coverage_W0_matched_multi": 10
+              }
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 7,
+                "loss_no_remaining_coverage_W0_matched_multi": 7,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2,
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_other": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 4,
+                "gain_new_coverage_W0_matched_multi": 4,
+                "loss_no_remaining_coverage": 7,
+                "loss_no_remaining_coverage_W0_matched_multi": 7
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 5,
+                "loss_no_remaining_coverage_W0_matched_multi": 5,
+                "gain_new_coverage": 5,
+                "gain_new_coverage_W0_matched_multi": 5
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              }
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "W3-matched": {
+      "evaluated": {
+        "mAP50": 0.6855504566644622,
+        "mAP50-95": 0.431449875837297,
+        "AP75": 0.44290208685685817,
+        "by_iou": {
+          "0.50": 0.6855504566644622,
+          "0.55": 0.6622479920168154,
+          "0.60": 0.6329551653267972,
+          "0.65": 0.5943587827906451,
+          "0.70": 0.5264526114537141,
+          "0.75": 0.44290208685685817,
+          "0.80": 0.34189075149931536,
+          "0.85": 0.2493350646233688,
+          "0.90": 0.1422113279214455,
+          "0.95": 0.036594519219548226
+        },
+        "per_class": {
+          "person": {
+            "AP50": 0.8126306135784338,
+            "AP50-95": 0.47759143563153533,
+            "AP75": 0.47759646664336625,
+            "by_iou": {
+              "0.50": 0.8126306135784338,
+              "0.55": 0.7884774081016719,
+              "0.60": 0.7381592382531525,
+              "0.65": 0.6713411235380253,
+              "0.70": 0.5932241604783075,
+              "0.75": 0.47759646664336625,
+              "0.80": 0.3445262159878551,
+              "0.85": 0.2084322067011141,
+              "0.90": 0.1047996662098853,
+              "0.95": 0.03672725682354168
+            }
+          },
+          "boat": {
+            "AP50": 0.7402560679591204,
+            "AP50-95": 0.5215797907005173,
+            "AP75": 0.5650475499482647,
+            "by_iou": {
+              "0.50": 0.7402560679591204,
+              "0.55": 0.7141585102218831,
+              "0.60": 0.6905697542874661,
+              "0.65": 0.6855567529873361,
+              "0.70": 0.6015081668939989,
+              "0.75": 0.5650475499482647,
+              "0.80": 0.4742002757133197,
+              "0.85": 0.4014524256486692,
+              "0.90": 0.2606487160079596,
+              "0.95": 0.08239968733715476
+            }
+          },
+          "animal": {
+            "AP50": 0.8579954465111216,
+            "AP50-95": 0.5553993773307963,
+            "AP75": 0.573651825927203,
+            "by_iou": {
+              "0.50": 0.8579954465111216,
+              "0.55": 0.8382168512591032,
+              "0.60": 0.8020299498940225,
+              "0.65": 0.7578182312737874,
+              "0.70": 0.6727842164374159,
+              "0.75": 0.573651825927203,
+              "0.80": 0.46600723364102337,
+              "0.85": 0.3358651827507381,
+              "0.90": 0.1983382702275753,
+              "0.95": 0.0512865653859716
+            }
+          },
+          "seat": {
+            "AP50": 0.6224899208549318,
+            "AP50-95": 0.47345965801984935,
+            "AP75": 0.5319246393096083,
+            "by_iou": {
+              "0.50": 0.6224899208549318,
+              "0.55": 0.6217985309348101,
+              "0.60": 0.5992738936229877,
+              "0.65": 0.5754196790391563,
+              "0.70": 0.5497639062055513,
+              "0.75": 0.5319246393096083,
+              "0.80": 0.4748289786017855,
+              "0.85": 0.38434152818429496,
+              "0.90": 0.282728281809355,
+              "0.95": 0.0920272216360124
+            }
+          },
+          "sign": {
+            "AP50": 0.43521978091949876,
+            "AP50-95": 0.2736899373956888,
+            "AP75": 0.2773715827357681,
+            "by_iou": {
+              "0.50": 0.43521978091949876,
+              "0.55": 0.42539368123939325,
+              "0.60": 0.41002011792733484,
+              "0.65": 0.37245476207444494,
+              "0.70": 0.3360045603893198,
+              "0.75": 0.2773715827357681,
+              "0.80": 0.23976831090046397,
+              "0.85": 0.15408185138841074,
+              "0.90": 0.07596922083931586,
+              "0.95": 0.01061550554293791
+            }
+          },
+          "bicycle": {
+            "AP50": 0.5940194324983592,
+            "AP50-95": 0.3689472558280689,
+            "AP75": 0.3901982848271148,
+            "by_iou": {
+              "0.50": 0.5940194324983592,
+              "0.55": 0.5654860156141606,
+              "0.60": 0.5368106812668223,
+              "0.65": 0.5113246017919506,
+              "0.70": 0.4653788233313497,
+              "0.75": 0.3901982848271148,
+              "0.80": 0.30810343778914223,
+              "0.85": 0.20604401845965936,
+              "0.90": 0.08784035325256463,
+              "0.95": 0.024266909449565645
+            }
+          },
+          "car": {
+            "AP50": 0.8445481557518565,
+            "AP50-95": 0.5202388474220849,
+            "AP75": 0.5342237466740337,
+            "by_iou": {
+              "0.50": 0.8445481557518565,
+              "0.55": 0.8256385745852494,
+              "0.60": 0.7718210621901638,
+              "0.65": 0.7038236450191285,
+              "0.70": 0.648096985407922,
+              "0.75": 0.5342237466740337,
+              "0.80": 0.4045110587881162,
+              "0.85": 0.2637615368713161,
+              "0.90": 0.15308403491427885,
+              "0.95": 0.052879674018784434
+            }
+          },
+          "ball": {
+            "AP50": 0.570304727067134,
+            "AP50-95": 0.24957698571364131,
+            "AP75": 0.13998894703981568,
+            "by_iou": {
+              "0.50": 0.570304727067134,
+              "0.55": 0.5039876330069982,
+              "0.60": 0.4833208935611849,
+              "0.65": 0.3981896558430182,
+              "0.70": 0.2884469872228051,
+              "0.75": 0.13998894703981568,
+              "0.80": 0.07875291205591148,
+              "0.85": 0.03219569015725102,
+              "0.90": 0.0005824111822947001,
+              "0.95": 0.0
+            }
+          },
+          "light": {
+            "AP50": 0.4304473832741208,
+            "AP50-95": 0.236294583932906,
+            "AP75": 0.21061644741396718,
+            "by_iou": {
+              "0.50": 0.4304473832741208,
+              "0.55": 0.4147395477173952,
+              "0.60": 0.38269510158086617,
+              "0.65": 0.3379850342634587,
+              "0.70": 0.2758568022366513,
+              "0.75": 0.21061644741396718,
+              "0.80": 0.14756516160962674,
+              "0.85": 0.10102489887761913,
+              "0.90": 0.04863325165106295,
+              "0.95": 0.013382210704291906
+            }
+          },
+          "garbage can": {
+            "AP50": 0.5527030414729027,
+            "AP50-95": 0.35776296142093683,
+            "AP75": 0.3773198070772797,
+            "by_iou": {
+              "0.50": 0.5527030414729027,
+              "0.55": 0.5300774943225776,
+              "0.60": 0.5140611327802129,
+              "0.65": 0.4842894238463845,
+              "0.70": 0.4333609859009379,
+              "0.75": 0.3773198070772797,
+              "0.80": 0.298363094806851,
+              "0.85": 0.23874175033198097,
+              "0.90": 0.11889682867696837,
+              "0.95": 0.029816054993272608
+            }
+          },
+          "uav": {
+            "AP50": 0.8501916378511519,
+            "AP50-95": 0.46272608656945413,
+            "AP75": 0.5190639625076588,
+            "by_iou": {
+              "0.50": 0.8501916378511519,
+              "0.55": 0.8032023849636264,
+              "0.60": 0.7509008863224365,
+              "0.65": 0.7183032115761357,
+              "0.70": 0.5777582181878343,
+              "0.75": 0.5190639625076588,
+              "0.80": 0.21622735459933942,
+              "0.85": 0.12812589072983405,
+              "0.90": 0.060658464642521136,
+              "0.95": 0.0028288543140028285
+            }
+          },
+          "tricycle": {
+            "AP50": 0.9157992722349158,
+            "AP50-95": 0.6801315900820851,
+            "AP75": 0.7178217821782178,
+            "by_iou": {
+              "0.50": 0.9157992722349158,
+              "0.55": 0.9157992722349158,
+              "0.60": 0.9157992722349158,
+              "0.65": 0.9157992722349158,
+              "0.70": 0.8752475247524752,
+              "0.75": 0.7178217821782178,
+              "0.80": 0.6498349834983499,
+              "0.85": 0.5379537953795379,
+              "0.90": 0.31435643564356436,
+              "0.95": 0.0429042904290429
+            }
+          }
+        },
+        "AP50": 0.6855504566644622,
+        "AP90": 0.1422113279214455,
+        "AP95": 0.036594519219548226
+      },
+      "delta_pp": [
+        -0.15631806760705302,
+        -0.09731054280570106,
+        -0.21429647927472217,
+        -0.7932094058293799,
+        -0.3828622862951647,
+        0.7965876139291339,
+        1.0770923758537023,
+        -0.0818684280557207,
+        -0.06051490841482021,
+        0.2644352540239865,
+        -2.071233869201885
+      ],
+      "actual_changed_rows": 4328,
+      "events": {
+        "0.50": {
+          "summary": {
+            "stable_tp": 4771,
+            "identity_changed_lower": 12,
+            "tp_identity_changed": 12,
+            "loss": 9,
+            "loss_no_remaining_coverage": 8,
+            "loss_despite_coverage": 1,
+            "gain": 2,
+            "gain_with_prior_coverage": 2,
+            "W0_tp": 4792,
+            "arm_tp": 4785,
+            "W0_coverage": 4816,
+            "arm_coverage": 4808,
+            "coverage_gain": 0,
+            "coverage_loss": 8
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q2": {},
+              "Q3": {
+                "tp_identity_changed": 3,
+                "tp_identity_changed_other": 3,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q4": {
+                "tp_identity_changed": 3,
+                "tp_identity_changed_other": 3,
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "animal": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 2,
+                "tp_identity_changed_other": 2,
+                "loss_despite_coverage": 1,
+                "loss_despite_coverage_W0_matched_multi": 1,
+                "gain_with_prior_coverage": 2,
+                "gain_with_prior_coverage_W0_matched_multi": 2
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              }
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 2,
+                "tp_identity_changed_other": 2
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_W0_matched_multi": 3,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              }
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.55": {
+          "summary": {
+            "stable_tp": 4630,
+            "identity_changed_lower": 18,
+            "tp_identity_changed": 34,
+            "gain": 19,
+            "gain_new_coverage": 16,
+            "loss": 21,
+            "loss_no_remaining_coverage": 20,
+            "identity_changed_higher": 16,
+            "gain_with_prior_coverage": 3,
+            "loss_despite_coverage": 1,
+            "W0_tp": 4685,
+            "arm_tp": 4683,
+            "W0_coverage": 4705,
+            "arm_coverage": 4701,
+            "coverage_gain": 17,
+            "coverage_loss": 21
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q3": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 4,
+                "gain_new_coverage_W0_matched_multi": 4,
+                "loss_no_remaining_coverage": 5,
+                "loss_no_remaining_coverage_W0_matched_multi": 5,
+                "tp_identity_changed": 10,
+                "tp_identity_changed_W0_matched_multi": 6,
+                "tp_identity_changed_other": 4
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_W0_matched_multi": 1,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              }
+            },
+            "animal": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_with_prior_coverage": 3,
+                "gain_with_prior_coverage_W0_matched_multi": 3,
+                "loss_no_remaining_coverage": 7,
+                "loss_no_remaining_coverage_W0_matched_multi": 7,
+                "tp_identity_changed": 10,
+                "tp_identity_changed_other": 7,
+                "gain_new_coverage": 3,
+                "gain_new_coverage_W0_matched_multi": 3,
+                "tp_identity_changed_W0_matched_multi": 3,
+                "loss_despite_coverage": 1,
+                "loss_despite_coverage_W0_matched_multi": 1
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              }
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q3": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q4": {
+                "tp_identity_changed": 3,
+                "tp_identity_changed_other": 1,
+                "tp_identity_changed_W0_matched_multi": 2,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 5,
+                "tp_identity_changed_W0_matched_multi": 2,
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2,
+                "tp_identity_changed_other": 3,
+                "gain_new_coverage": 4,
+                "gain_new_coverage_W0_matched_multi": 4
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 2,
+                "tp_identity_changed_W0_matched_multi": 2,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2
+              }
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.60": {
+          "summary": {
+            "stable_tp": 4424,
+            "loss": 37,
+            "loss_no_remaining_coverage": 36,
+            "gain": 39,
+            "gain_new_coverage": 37,
+            "identity_changed_lower": 14,
+            "tp_identity_changed": 27,
+            "identity_changed_higher": 13,
+            "loss_despite_coverage": 1,
+            "gain_with_prior_coverage": 2,
+            "W0_tp": 4488,
+            "arm_tp": 4490,
+            "W0_coverage": 4503,
+            "arm_coverage": 4505,
+            "coverage_gain": 38,
+            "coverage_loss": 36
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1,
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 16,
+                "loss_no_remaining_coverage_W0_matched_multi": 16,
+                "gain_new_coverage": 15,
+                "gain_new_coverage_W0_matched_multi": 15,
+                "tp_identity_changed": 8,
+                "tp_identity_changed_W0_matched_multi": 6,
+                "tp_identity_changed_other": 2
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "animal": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 4,
+                "loss_no_remaining_coverage_W0_matched_multi": 4,
+                "tp_identity_changed": 4,
+                "tp_identity_changed_other": 2,
+                "tp_identity_changed_W0_matched_multi": 2,
+                "loss_despite_coverage": 1,
+                "loss_despite_coverage_W0_matched_multi": 1,
+                "gain_with_prior_coverage": 2,
+                "gain_with_prior_coverage_W0_matched_multi": 2,
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 2,
+                "tp_identity_changed_W0_matched_multi": 2,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              }
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1,
+                "loss_no_remaining_coverage": 4,
+                "loss_no_remaining_coverage_W0_matched_multi": 4,
+                "tp_identity_changed": 2,
+                "tp_identity_changed_W0_matched_multi": 1,
+                "tp_identity_changed_other": 1
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 5,
+                "loss_no_remaining_coverage_W0_matched_multi": 5,
+                "gain_new_coverage": 8,
+                "gain_new_coverage_W0_matched_multi": 8
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              }
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q4": {
+                "tp_identity_changed": 2,
+                "tp_identity_changed_other": 1,
+                "gain_new_coverage": 4,
+                "gain_new_coverage_W0_matched_multi": 4,
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_W0_matched_multi": 3,
+                "tp_identity_changed_W0_matched_multi": 1
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_W0_matched_multi": 1,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q3": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.65": {
+          "summary": {
+            "stable_tp": 4151,
+            "gain": 50,
+            "gain_new_coverage": 49,
+            "identity_changed_lower": 23,
+            "tp_identity_changed": 37,
+            "loss": 55,
+            "loss_no_remaining_coverage": 52,
+            "identity_changed_higher": 14,
+            "loss_despite_coverage": 3,
+            "gain_with_prior_coverage": 1,
+            "W0_tp": 4243,
+            "arm_tp": 4238,
+            "W0_coverage": 4256,
+            "arm_coverage": 4253,
+            "coverage_gain": 49,
+            "coverage_loss": 52
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q2": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q3": {
+                "tp_identity_changed": 2,
+                "tp_identity_changed_other": 2,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 18,
+                "gain_new_coverage_W0_matched_multi": 18,
+                "loss_no_remaining_coverage": 23,
+                "loss_no_remaining_coverage_W0_matched_multi": 23,
+                "tp_identity_changed": 8,
+                "tp_identity_changed_other": 3,
+                "tp_identity_changed_W0_matched_multi": 5
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "animal": {
+              "Q1": {
+                "loss_despite_coverage": 1,
+                "loss_despite_coverage_W0_matched_multi": 1
+              },
+              "Q2": {},
+              "Q3": {
+                "loss_despite_coverage": 1,
+                "loss_despite_coverage_W0_matched_multi": 1,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q4": {
+                "tp_identity_changed": 9,
+                "tp_identity_changed_other": 6,
+                "tp_identity_changed_W0_matched_multi": 3,
+                "loss_no_remaining_coverage": 5,
+                "loss_no_remaining_coverage_W0_matched_multi": 5,
+                "gain_new_coverage": 10,
+                "gain_new_coverage_W0_matched_multi": 10,
+                "loss_despite_coverage": 1,
+                "loss_despite_coverage_W0_matched_multi": 1,
+                "gain_with_prior_coverage": 1,
+                "gain_with_prior_coverage_W0_matched_multi": 1
+              }
+            },
+            "seat": {
+              "Q1": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 5,
+                "gain_new_coverage_W0_matched_multi": 5,
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_W0_matched_multi": 3
+              }
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 4,
+                "tp_identity_changed_other": 1,
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2,
+                "tp_identity_changed_W0_matched_multi": 3
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q4": {
+                "tp_identity_changed": 2,
+                "tp_identity_changed_other": 2,
+                "loss_no_remaining_coverage": 9,
+                "loss_no_remaining_coverage_W0_matched_multi": 9,
+                "gain_new_coverage": 5,
+                "gain_new_coverage_W0_matched_multi": 5
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q3": {
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2,
+                "tp_identity_changed": 2,
+                "tp_identity_changed_other": 1,
+                "tp_identity_changed_W0_matched_multi": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 4,
+                "gain_new_coverage_W0_matched_multi": 4,
+                "loss_no_remaining_coverage": 7,
+                "loss_no_remaining_coverage_W0_matched_multi": 7,
+                "tp_identity_changed": 2,
+                "tp_identity_changed_W0_matched_multi": 2
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 2,
+                "tp_identity_changed_other": 2,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1,
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2
+              }
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.70": {
+          "summary": {
+            "stable_tp": 3764,
+            "gain": 77,
+            "gain_new_coverage": 76,
+            "identity_changed_lower": 10,
+            "tp_identity_changed": 22,
+            "identity_changed_higher": 12,
+            "loss": 75,
+            "loss_no_remaining_coverage": 74,
+            "loss_despite_coverage": 1,
+            "gain_with_prior_coverage": 1,
+            "W0_tp": 3861,
+            "arm_tp": 3863,
+            "W0_coverage": 3875,
+            "arm_coverage": 3877,
+            "coverage_gain": 76,
+            "coverage_loss": 74
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q4": {
+                "tp_identity_changed": 9,
+                "tp_identity_changed_W0_matched_multi": 6,
+                "gain_new_coverage": 25,
+                "gain_new_coverage_W0_matched_multi": 25,
+                "loss_no_remaining_coverage": 25,
+                "loss_no_remaining_coverage_W0_matched_multi": 25,
+                "tp_identity_changed_other": 3
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_W0_matched_multi": 1
+              }
+            },
+            "animal": {
+              "Q1": {},
+              "Q2": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 14,
+                "loss_no_remaining_coverage_W0_matched_multi": 14,
+                "loss_despite_coverage": 1,
+                "loss_despite_coverage_W0_matched_multi": 1,
+                "gain_new_coverage": 12,
+                "gain_new_coverage_W0_matched_multi": 12,
+                "tp_identity_changed": 7,
+                "tp_identity_changed_W0_matched_multi": 2,
+                "tp_identity_changed_other": 5,
+                "gain_with_prior_coverage": 1,
+                "gain_with_prior_coverage_W0_matched_multi": 1
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 5,
+                "gain_new_coverage_W0_matched_multi": 5,
+                "loss_no_remaining_coverage": 7,
+                "loss_no_remaining_coverage_W0_matched_multi": 7
+              }
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 7,
+                "gain_new_coverage_W0_matched_multi": 7,
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_W0_matched_multi": 1
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 4,
+                "tp_identity_changed_other": 2,
+                "loss_no_remaining_coverage": 6,
+                "loss_no_remaining_coverage_W0_matched_multi": 6,
+                "gain_new_coverage": 13,
+                "gain_new_coverage_W0_matched_multi": 13,
+                "tp_identity_changed_W0_matched_multi": 2
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 3,
+                "gain_new_coverage_W0_matched_multi": 3
+              }
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 10,
+                "loss_no_remaining_coverage_W0_matched_multi": 10,
+                "gain_new_coverage": 3,
+                "gain_new_coverage_W0_matched_multi": 3
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_W0_matched_multi": 3,
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2
+              }
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 3,
+                "gain_new_coverage_W0_matched_multi": 3,
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_W0_matched_multi": 3
+              }
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.75": {
+          "summary": {
+            "loss": 118,
+            "loss_no_remaining_coverage": 117,
+            "stable_tp": 3178,
+            "gain": 120,
+            "gain_new_coverage": 119,
+            "identity_changed_higher": 13,
+            "tp_identity_changed": 18,
+            "loss_despite_coverage": 1,
+            "identity_changed_lower": 5,
+            "gain_with_prior_coverage": 1,
+            "W0_tp": 3314,
+            "arm_tp": 3316,
+            "W0_coverage": 3327,
+            "arm_coverage": 3329,
+            "coverage_gain": 119,
+            "coverage_loss": 117
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q2": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q3": {
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 45,
+                "gain_new_coverage_W0_matched_multi": 45,
+                "tp_identity_changed": 6,
+                "tp_identity_changed_W0_matched_multi": 4,
+                "loss_no_remaining_coverage": 46,
+                "loss_no_remaining_coverage_W0_matched_multi": 46,
+                "tp_identity_changed_other": 2
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "animal": {
+              "Q1": {},
+              "Q2": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q3": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 31,
+                "loss_no_remaining_coverage_W0_matched_multi": 31,
+                "loss_despite_coverage": 1,
+                "loss_despite_coverage_W0_matched_multi": 1,
+                "gain_new_coverage": 21,
+                "gain_new_coverage_W0_matched_multi": 21,
+                "tp_identity_changed": 2,
+                "tp_identity_changed_W0_matched_multi": 2,
+                "gain_with_prior_coverage": 1,
+                "gain_with_prior_coverage_W0_matched_multi": 1
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 3,
+                "gain_new_coverage_W0_matched_multi": 3,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              }
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 6,
+                "loss_no_remaining_coverage_W0_matched_multi": 6,
+                "gain_new_coverage": 4,
+                "gain_new_coverage_W0_matched_multi": 4,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_W0_matched_multi": 1
+              }
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 3,
+                "gain_new_coverage_W0_matched_multi": 3,
+                "loss_no_remaining_coverage": 5,
+                "loss_no_remaining_coverage_W0_matched_multi": 5
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 19,
+                "gain_new_coverage_W0_matched_multi": 19,
+                "loss_no_remaining_coverage": 8,
+                "loss_no_remaining_coverage_W0_matched_multi": 8,
+                "tp_identity_changed": 4,
+                "tp_identity_changed_W0_matched_multi": 4
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 3,
+                "gain_new_coverage_W0_matched_multi": 3,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              }
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q3": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 9,
+                "loss_no_remaining_coverage_W0_matched_multi": 9,
+                "gain_new_coverage": 9,
+                "gain_new_coverage_W0_matched_multi": 9
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_W0_matched_multi": 1,
+                "loss_no_remaining_coverage": 5,
+                "loss_no_remaining_coverage_W0_matched_multi": 5
+              }
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 7,
+                "gain_new_coverage_W0_matched_multi": 7,
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_W0_matched_multi": 1
+              }
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.80": {
+          "summary": {
+            "loss": 148,
+            "loss_no_remaining_coverage": 147,
+            "stable_tp": 2518,
+            "gain": 148,
+            "gain_new_coverage": 147,
+            "loss_despite_coverage": 1,
+            "identity_changed_lower": 1,
+            "tp_identity_changed": 2,
+            "identity_changed_higher": 1,
+            "gain_with_prior_coverage": 1,
+            "W0_tp": 2668,
+            "arm_tp": 2668,
+            "W0_coverage": 2681,
+            "arm_coverage": 2681,
+            "coverage_gain": 147,
+            "coverage_loss": 147
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 61,
+                "gain_new_coverage_W0_matched_multi": 61,
+                "loss_no_remaining_coverage": 57,
+                "loss_no_remaining_coverage_W0_matched_multi": 57
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2,
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2
+              }
+            },
+            "animal": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 30,
+                "loss_no_remaining_coverage_W0_matched_multi": 30,
+                "gain_new_coverage": 31,
+                "gain_new_coverage_W0_matched_multi": 31,
+                "loss_despite_coverage": 1,
+                "loss_despite_coverage_W0_matched_multi": 1,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1,
+                "gain_with_prior_coverage": 1,
+                "gain_with_prior_coverage_W0_matched_multi": 1
+              }
+            },
+            "seat": {
+              "Q1": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 5,
+                "loss_no_remaining_coverage_W0_matched_multi": 5,
+                "gain_new_coverage": 5,
+                "gain_new_coverage_W0_matched_multi": 5
+              }
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2
+              },
+              "Q4": {
+                "gain_new_coverage": 6,
+                "gain_new_coverage_W0_matched_multi": 6,
+                "loss_no_remaining_coverage": 4,
+                "loss_no_remaining_coverage_W0_matched_multi": 4
+              }
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 4,
+                "gain_new_coverage_W0_matched_multi": 4,
+                "loss_no_remaining_coverage": 4,
+                "loss_no_remaining_coverage_W0_matched_multi": 4
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 15,
+                "loss_no_remaining_coverage_W0_matched_multi": 15,
+                "gain_new_coverage": 18,
+                "gain_new_coverage_W0_matched_multi": 18
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 13,
+                "loss_no_remaining_coverage_W0_matched_multi": 13,
+                "gain_new_coverage": 11,
+                "gain_new_coverage_W0_matched_multi": 11,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_W0_matched_multi": 1
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 8,
+                "loss_no_remaining_coverage_W0_matched_multi": 8,
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2
+              }
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 6,
+                "loss_no_remaining_coverage_W0_matched_multi": 6
+              }
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            }
+          }
+        },
+        "0.85": {
+          "summary": {
+            "stable_tp": 1746,
+            "gain": 155,
+            "gain_new_coverage": 155,
+            "loss": 146,
+            "loss_no_remaining_coverage": 146,
+            "identity_changed_higher": 2,
+            "tp_identity_changed": 2,
+            "W0_tp": 1894,
+            "arm_tp": 1903,
+            "W0_coverage": 1905,
+            "arm_coverage": 1914,
+            "coverage_gain": 155,
+            "coverage_loss": 146
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 60,
+                "loss_no_remaining_coverage_W0_matched_multi": 60,
+                "gain_new_coverage": 48,
+                "gain_new_coverage_W0_matched_multi": 48
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              }
+            },
+            "animal": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2
+              },
+              "Q4": {
+                "gain_new_coverage": 48,
+                "gain_new_coverage_W0_matched_multi": 48,
+                "loss_no_remaining_coverage": 31,
+                "loss_no_remaining_coverage_W0_matched_multi": 31,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_W0_matched_multi": 1
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 6,
+                "loss_no_remaining_coverage_W0_matched_multi": 6,
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2
+              }
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 5,
+                "gain_new_coverage_W0_matched_multi": 5,
+                "loss_no_remaining_coverage": 10,
+                "loss_no_remaining_coverage_W0_matched_multi": 10
+              }
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 9,
+                "gain_new_coverage_W0_matched_multi": 9,
+                "loss_no_remaining_coverage": 5,
+                "loss_no_remaining_coverage_W0_matched_multi": 5
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 11,
+                "loss_no_remaining_coverage_W0_matched_multi": 11,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_W0_matched_multi": 1,
+                "gain_new_coverage": 19,
+                "gain_new_coverage_W0_matched_multi": 19
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2,
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2
+              },
+              "Q4": {
+                "gain_new_coverage": 11,
+                "gain_new_coverage_W0_matched_multi": 11,
+                "loss_no_remaining_coverage": 12,
+                "loss_no_remaining_coverage_W0_matched_multi": 12
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 8,
+                "gain_new_coverage_W0_matched_multi": 8,
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2
+              }
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_W0_matched_multi": 3,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.90": {
+          "summary": {
+            "stable_tp": 995,
+            "loss": 131,
+            "loss_no_remaining_coverage": 131,
+            "gain": 143,
+            "gain_new_coverage": 143,
+            "W0_tp": 1126,
+            "arm_tp": 1138,
+            "W0_coverage": 1135,
+            "arm_coverage": 1147,
+            "coverage_gain": 143,
+            "coverage_loss": 131
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 52,
+                "loss_no_remaining_coverage_W0_matched_multi": 52,
+                "gain_new_coverage": 53,
+                "gain_new_coverage_W0_matched_multi": 53
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 3,
+                "gain_new_coverage_W0_matched_multi": 3,
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_W0_matched_multi": 3
+              }
+            },
+            "animal": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 26,
+                "gain_new_coverage_W0_matched_multi": 26,
+                "loss_no_remaining_coverage": 30,
+                "loss_no_remaining_coverage_W0_matched_multi": 30
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 10,
+                "gain_new_coverage_W0_matched_multi": 10,
+                "loss_no_remaining_coverage": 5,
+                "loss_no_remaining_coverage_W0_matched_multi": 5
+              }
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 9,
+                "loss_no_remaining_coverage_W0_matched_multi": 9,
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2
+              }
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 11,
+                "gain_new_coverage_W0_matched_multi": 11,
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_W0_matched_multi": 3
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 6,
+                "loss_no_remaining_coverage_W0_matched_multi": 6,
+                "gain_new_coverage": 16,
+                "gain_new_coverage_W0_matched_multi": 16
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2
+              },
+              "Q4": {
+                "gain_new_coverage": 12,
+                "gain_new_coverage_W0_matched_multi": 12,
+                "loss_no_remaining_coverage": 14,
+                "loss_no_remaining_coverage_W0_matched_multi": 14
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 5,
+                "gain_new_coverage_W0_matched_multi": 5,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              }
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 4,
+                "loss_no_remaining_coverage_W0_matched_multi": 4,
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2
+              }
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.95": {
+          "summary": {
+            "gain": 80,
+            "gain_new_coverage": 80,
+            "loss": 62,
+            "loss_no_remaining_coverage": 62,
+            "stable_tp": 315,
+            "W0_tp": 377,
+            "arm_tp": 395,
+            "W0_coverage": 377,
+            "arm_coverage": 395,
+            "coverage_gain": 80,
+            "coverage_loss": 62
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 32,
+                "gain_new_coverage_W0_matched_multi": 32,
+                "loss_no_remaining_coverage": 21,
+                "loss_no_remaining_coverage_W0_matched_multi": 21
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              }
+            },
+            "animal": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 21,
+                "gain_new_coverage_W0_matched_multi": 21,
+                "loss_no_remaining_coverage": 11,
+                "loss_no_remaining_coverage_W0_matched_multi": 11
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 6,
+                "loss_no_remaining_coverage_W0_matched_multi": 6,
+                "gain_new_coverage": 10,
+                "gain_new_coverage_W0_matched_multi": 10
+              }
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 7,
+                "loss_no_remaining_coverage_W0_matched_multi": 7,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1
+              }
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 4,
+                "gain_new_coverage_W0_matched_multi": 4,
+                "loss_no_remaining_coverage": 7,
+                "loss_no_remaining_coverage_W0_matched_multi": 7
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 5,
+                "loss_no_remaining_coverage_W0_matched_multi": 5,
+                "gain_new_coverage": 5,
+                "gain_new_coverage_W0_matched_multi": 5
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 2,
+                "gain_new_coverage_W0_matched_multi": 2
+              }
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_W0_matched_multi": 1,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_W0_matched_multi": 1
+              }
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_W0_matched_multi": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "W3-unmatched": {
+      "evaluated": {
+        "mAP50": 0.6884509754854145,
+        "mAP50-95": 0.4331175443381464,
+        "AP75": 0.4320535686116626,
+        "by_iou": {
+          "0.50": 0.6884509754854145,
+          "0.55": 0.6644946310333892,
+          "0.60": 0.6410510707563621,
+          "0.65": 0.5982348401006075,
+          "0.70": 0.5184513044826008,
+          "0.75": 0.4320535686116626,
+          "0.80": 0.342177566264521,
+          "0.85": 0.24966114043360174,
+          "0.90": 0.13930739418670796,
+          "0.95": 0.05729295202659655
+        },
+        "per_class": {
+          "person": {
+            "AP50": 0.8183060764730075,
+            "AP50-95": 0.47808952154107637,
+            "AP75": 0.4768165029424804,
+            "by_iou": {
+              "0.50": 0.8183060764730075,
+              "0.55": 0.788964535727675,
+              "0.60": 0.7379489625623521,
+              "0.65": 0.6734730319298555,
+              "0.70": 0.5939294930479806,
+              "0.75": 0.4768165029424804,
+              "0.80": 0.3422876039432923,
+              "0.85": 0.21451014114501785,
+              "0.90": 0.10131650939986443,
+              "0.95": 0.03334235823923832
+            }
+          },
+          "boat": {
+            "AP50": 0.7402560679591204,
+            "AP50-95": 0.5249871699660482,
+            "AP75": 0.5650475499482647,
+            "by_iou": {
+              "0.50": 0.7402560679591204,
+              "0.55": 0.7029263737504998,
+              "0.60": 0.6905697542874661,
+              "0.65": 0.6855567529873361,
+              "0.70": 0.5970417587147194,
+              "0.75": 0.5650475499482647,
+              "0.80": 0.4655813217126565,
+              "0.85": 0.4258096359327407,
+              "0.90": 0.2884295401258858,
+              "0.95": 0.0886529442417926
+            }
+          },
+          "animal": {
+            "AP50": 0.8608766291654367,
+            "AP50-95": 0.5551536959396013,
+            "AP75": 0.5855933406517437,
+            "by_iou": {
+              "0.50": 0.8608766291654367,
+              "0.55": 0.8409936245062629,
+              "0.60": 0.8020355308947498,
+              "0.65": 0.7573121458459867,
+              "0.70": 0.6774552671832802,
+              "0.75": 0.5855933406517437,
+              "0.80": 0.4599292722383929,
+              "0.85": 0.32149373679859483,
+              "0.90": 0.19696624609875418,
+              "0.95": 0.04888116601281145
+            }
+          },
+          "seat": {
+            "AP50": 0.6245537534979833,
+            "AP50-95": 0.4719710419598059,
+            "AP75": 0.5223997598558766,
+            "by_iou": {
+              "0.50": 0.6245537534979833,
+              "0.55": 0.6224899208549318,
+              "0.60": 0.595232404783805,
+              "0.65": 0.5775030341214208,
+              "0.70": 0.5617460724531999,
+              "0.75": 0.5223997598558766,
+              "0.80": 0.47465837368363417,
+              "0.85": 0.39478665834962834,
+              "0.90": 0.26514336842112146,
+              "0.95": 0.08119707357645761
+            }
+          },
+          "sign": {
+            "AP50": 0.43521978091949876,
+            "AP50-95": 0.27452267535217,
+            "AP75": 0.28751962311379947,
+            "by_iou": {
+              "0.50": 0.43521978091949876,
+              "0.55": 0.4239913677313642,
+              "0.60": 0.405220028041525,
+              "0.65": 0.36862781361243147,
+              "0.70": 0.3384836814214634,
+              "0.75": 0.28751962311379947,
+              "0.80": 0.23455502945411272,
+              "0.85": 0.15578351714030034,
+              "0.90": 0.08245435205944444,
+              "0.95": 0.013371560027760174
+            }
+          },
+          "bicycle": {
+            "AP50": 0.5950443793905639,
+            "AP50-95": 0.3690614060769721,
+            "AP75": 0.3854280573111101,
+            "by_iou": {
+              "0.50": 0.5950443793905639,
+              "0.55": 0.5720539756075382,
+              "0.60": 0.5573469799619705,
+              "0.65": 0.5277810741093213,
+              "0.70": 0.42927328985031593,
+              "0.75": 0.3854280573111101,
+              "0.80": 0.32117126708394145,
+              "0.85": 0.21386988562773898,
+              "0.90": 0.06915057030233948,
+              "0.95": 0.01949458152488094
+            }
+          },
+          "car": {
+            "AP50": 0.8536859602968008,
+            "AP50-95": 0.5122235735266152,
+            "AP75": 0.5046912179665181,
+            "by_iou": {
+              "0.50": 0.8536859602968008,
+              "0.55": 0.8198580012012456,
+              "0.60": 0.7664202184808478,
+              "0.65": 0.7075353605191449,
+              "0.70": 0.6235557603440888,
+              "0.75": 0.5046912179665181,
+              "0.80": 0.39389300176509423,
+              "0.85": 0.2540336516490456,
+              "0.90": 0.14240126006809334,
+              "0.95": 0.0561613029752728
+            }
+          },
+          "ball": {
+            "AP50": 0.570304727067134,
+            "AP50-95": 0.23686572607474338,
+            "AP75": 0.10055329062317997,
+            "by_iou": {
+              "0.50": 0.570304727067134,
+              "0.55": 0.5039876330069982,
+              "0.60": 0.5039876330069982,
+              "0.65": 0.3981896558430182,
+              "0.70": 0.18643734141809343,
+              "0.75": 0.10055329062317997,
+              "0.80": 0.08339400116482236,
+              "0.85": 0.02122056743489475,
+              "0.90": 0.0005824111822947001,
+              "0.95": 0.0
+            }
+          },
+          "light": {
+            "AP50": 0.4339785601316465,
+            "AP50-95": 0.2411717951121027,
+            "AP75": 0.2132449052360217,
+            "by_iou": {
+              "0.50": 0.4339785601316465,
+              "0.55": 0.4121011152722569,
+              "0.60": 0.3906828806292802,
+              "0.65": 0.34776028787174296,
+              "0.70": 0.3002164434541965,
+              "0.75": 0.2132449052360217,
+              "0.80": 0.15011158036500843,
+              "0.85": 0.10360993567536056,
+              "0.90": 0.05484398670823991,
+              "0.95": 0.005168255777273513
+            }
+          },
+          "garbage can": {
+            "AP50": 0.5631948608377145,
+            "AP50-95": 0.35857818194309876,
+            "AP75": 0.41355822393269,
+            "by_iou": {
+              "0.50": 0.5631948608377145,
+              "0.55": 0.5300774943225776,
+              "0.60": 0.5066180762730385,
+              "0.65": 0.4844495321401267,
+              "0.70": 0.43684920207218286,
+              "0.75": 0.41355822393269,
+              "0.80": 0.34427662631488937,
+              "0.85": 0.19381916040866284,
+              "0.90": 0.09000929286860261,
+              "0.95": 0.02292935026050293
+            }
+          },
+          "uav": {
+            "AP50": 0.8501916378511519,
+            "AP50-95": 0.47869705877386687,
+            "AP75": 0.4119685695800489,
+            "by_iou": {
+              "0.50": 0.8501916378511519,
+              "0.55": 0.8406922581844049,
+              "0.60": 0.8207511079193972,
+              "0.65": 0.7348301199919898,
+              "0.70": 0.6011798190792136,
+              "0.75": 0.4119685695800489,
+              "0.80": 0.29831892206886945,
+              "0.85": 0.15904299966169827,
+              "0.90": 0.06603475736229085,
+              "0.95": 0.0039603960396039604
+            }
+          },
+          "tricycle": {
+            "AP50": 0.9157992722349158,
+            "AP50-95": 0.6960886857916561,
+            "AP75": 0.7178217821782178,
+            "by_iou": {
+              "0.50": 0.9157992722349158,
+              "0.55": 0.9157992722349158,
+              "0.60": 0.9157992722349158,
+              "0.65": 0.9157992722349158,
+              "0.70": 0.8752475247524752,
+              "0.75": 0.7178217821782178,
+              "0.80": 0.5379537953795379,
+              "0.85": 0.5379537953795379,
+              "0.90": 0.31435643564356436,
+              "0.95": 0.31435643564356436
+            }
+          }
+        },
+        "AP50": 0.6884509754854145,
+        "AP90": 0.13930739418670796,
+        "AP95": 0.05729295202659655
+      },
+      "delta_pp": [
+        0.010448782477887164,
+        0.19274133928952608,
+        0.01036742238267152,
+        0.01638113712711231,
+        0.004743444701070132,
+        -0.003543083182201201,
+        -0.007759448665858315,
+        -0.05318695153515307,
+        -0.02790732739152446,
+        -0.025958119449768446,
+        -0.0013905884970526472
+      ],
+      "actual_changed_rows": 30603,
+      "events": {
+        "0.50": {
+          "summary": {
+            "stable_tp": 4777,
+            "gain": 7,
+            "gain_new_coverage": 7,
+            "identity_changed_higher": 15,
+            "tp_identity_changed": 15,
+            "W0_tp": 4792,
+            "arm_tp": 4799,
+            "W0_coverage": 4816,
+            "arm_coverage": 4823,
+            "coverage_gain": 7,
+            "coverage_loss": 0
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 3,
+                "gain_new_coverage_other": 3,
+                "tp_identity_changed": 4,
+                "tp_identity_changed_other": 4
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "animal": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1,
+                "tp_identity_changed": 7,
+                "tp_identity_changed_other": 7
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 2,
+                "tp_identity_changed_other": 2,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.55": {
+          "summary": {
+            "stable_tp": 4683,
+            "identity_changed_higher": 1,
+            "tp_identity_changed": 1,
+            "loss": 1,
+            "loss_no_remaining_coverage": 1,
+            "gain": 2,
+            "gain_new_coverage": 2,
+            "W0_tp": 4685,
+            "arm_tp": 4686,
+            "W0_coverage": 4705,
+            "arm_coverage": 4706,
+            "coverage_gain": 2,
+            "coverage_loss": 1
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "animal": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.60": {
+          "summary": {
+            "stable_tp": 4488,
+            "gain": 3,
+            "gain_new_coverage": 3,
+            "W0_tp": 4488,
+            "arm_tp": 4491,
+            "W0_coverage": 4503,
+            "arm_coverage": 4506,
+            "coverage_gain": 3,
+            "coverage_loss": 0
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              },
+              "Q4": {}
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "animal": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 2,
+                "gain_new_coverage_other": 2
+              }
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.65": {
+          "summary": {
+            "stable_tp": 4239,
+            "gain": 5,
+            "gain_new_coverage": 5,
+            "loss": 4,
+            "loss_no_remaining_coverage": 4,
+            "W0_tp": 4243,
+            "arm_tp": 4244,
+            "W0_coverage": 4256,
+            "arm_coverage": 4257,
+            "coverage_gain": 5,
+            "coverage_loss": 4
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              },
+              "Q3": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 2,
+                "gain_new_coverage_other": 2,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "animal": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.70": {
+          "summary": {
+            "stable_tp": 3854,
+            "loss": 6,
+            "loss_no_remaining_coverage": 6,
+            "gain": 7,
+            "gain_new_coverage": 7,
+            "identity_changed_lower": 1,
+            "tp_identity_changed": 1,
+            "W0_tp": 3861,
+            "arm_tp": 3862,
+            "W0_coverage": 3875,
+            "arm_coverage": 3876,
+            "coverage_gain": 7,
+            "coverage_loss": 6
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              },
+              "Q3": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 4,
+                "gain_new_coverage_other": 4,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "animal": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.75": {
+          "summary": {
+            "stable_tp": 3303,
+            "gain": 9,
+            "gain_new_coverage": 9,
+            "identity_changed_lower": 1,
+            "tp_identity_changed": 2,
+            "loss": 9,
+            "loss_no_remaining_coverage": 9,
+            "identity_changed_higher": 1,
+            "W0_tp": 3314,
+            "arm_tp": 3314,
+            "W0_coverage": 3327,
+            "arm_coverage": 3327,
+            "coverage_gain": 9,
+            "coverage_loss": 9
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_other": 3,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "animal": {
+              "Q1": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              },
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 5,
+                "gain_new_coverage_other": 5,
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_other": 2
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              },
+              "Q4": {
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              }
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.80": {
+          "summary": {
+            "stable_tp": 2654,
+            "loss": 13,
+            "loss_no_remaining_coverage": 13,
+            "gain": 5,
+            "gain_new_coverage": 5,
+            "identity_changed_higher": 1,
+            "tp_identity_changed": 1,
+            "W0_tp": 2668,
+            "arm_tp": 2660,
+            "W0_coverage": 2681,
+            "arm_coverage": 2673,
+            "coverage_gain": 5,
+            "coverage_loss": 13
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_other": 3,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 2,
+                "gain_new_coverage_other": 2,
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_other": 2
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "animal": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 4,
+                "loss_no_remaining_coverage_other": 4,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1,
+                "tp_identity_changed": 1,
+                "tp_identity_changed_other": 1
+              }
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              },
+              "Q4": {}
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.85": {
+          "summary": {
+            "stable_tp": 1884,
+            "gain": 5,
+            "gain_new_coverage": 5,
+            "loss": 10,
+            "loss_no_remaining_coverage": 10,
+            "W0_tp": 1894,
+            "arm_tp": 1889,
+            "W0_coverage": 1905,
+            "arm_coverage": 1900,
+            "coverage_gain": 5,
+            "coverage_loss": 10
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "animal": {
+              "Q1": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              },
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 3,
+                "loss_no_remaining_coverage_other": 3
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1,
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 2,
+                "loss_no_remaining_coverage_other": 2
+              },
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 2,
+                "gain_new_coverage_other": 2
+              }
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              },
+              "Q4": {}
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.90": {
+          "summary": {
+            "stable_tp": 1122,
+            "gain": 5,
+            "gain_new_coverage": 5,
+            "loss": 4,
+            "loss_no_remaining_coverage": 4,
+            "W0_tp": 1126,
+            "arm_tp": 1127,
+            "W0_coverage": 1135,
+            "arm_coverage": 1136,
+            "coverage_gain": 5,
+            "coverage_loss": 4
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              },
+              "Q4": {}
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "animal": {
+              "Q1": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              },
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1
+              }
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              },
+              "Q4": {
+                "gain_new_coverage": 1,
+                "gain_new_coverage_other": 1,
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        },
+        "0.95": {
+          "summary": {
+            "stable_tp": 375,
+            "loss": 2,
+            "loss_no_remaining_coverage": 2,
+            "W0_tp": 377,
+            "arm_tp": 375,
+            "W0_coverage": 377,
+            "arm_coverage": 375,
+            "coverage_gain": 0,
+            "coverage_loss": 2
+          },
+          "by_class_and_original_score_quartile": {
+            "person": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "boat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "animal": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "seat": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "sign": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "bicycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "car": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "ball": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "light": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "garbage can": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {
+                "loss_no_remaining_coverage": 1,
+                "loss_no_remaining_coverage_other": 1
+              }
+            },
+            "uav": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            },
+            "tricycle": {
+              "Q1": {},
+              "Q2": {},
+              "Q3": {},
+              "Q4": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}
