@@ -54,11 +54,13 @@ def run(rec):
     post=cfg.postprocessor
     assert post.num_top_queries==300 and post.num_classes==12 and post.use_focal_loss and not post.remap_mscoco_category and not post.deploy_mode
     model=model.float().eval().cuda();torch.cuda.reset_peak_memory_stats()
+    visible=(ROOT/'datasets/Test1000/visible').resolve(strict=True)
+    assert len(stems)==len(set(stems)) and all(len(Path(fn).parts)==2 and Path(fn).parts[0]=='visible' and Path(fn).name==Path(fn).parts[1] and Path(fn).suffix.lower() in ('.jpg','.jpeg','.png') for fn in ids)
     edge={};times=[]
     with torch.inference_mode(),NativeCapture(model) as cap:
         for j,(fn,s) in enumerate(zip(ids,stems),1):
-            assert Path(fn).name==fn
-            ip=ROOT/'datasets/Test1000'/fn
+            ip=(ROOT/'datasets/Test1000'/fn).resolve(strict=True)
+            assert ip.parent==visible and ip.stem==s,(s,fn)
             assert ip.stat().st_size==ident['files'][fn]['bytes'] and sha(ip)==ident['files'][fn]['sha256']
             with Image.open(ip) as im:
                 w,h=im.size;assert [w,h]==dims[s]
@@ -95,7 +97,7 @@ def run(rec):
     print('XFinal sidecar',rec,flush=True)
 
 if __name__=='__main__':
-    rec=dict(**gate(),passed=False,images_forwarded=0,images_verified=0,max_xy=0.,max_score=0.,
+    rec=dict(**gate(),deployment_patch=os.environ.get('H3P_GPU_PATCH'),passed=False,images_forwarded=0,images_verified=0,max_xy=0.,max_score=0.,
              label_reads=False,sha_XFinal=sha(XBANK),checkpoint_sha=CK_SHA)
     try:run(rec)
     except Exception as e:

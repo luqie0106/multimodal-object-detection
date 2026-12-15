@@ -46,7 +46,7 @@ gpu_phase(){
   [[ ! -f "$d/export.start" ]] || exit 78
   t=$(date +%s); c=$(usage)
   date -Is >"$d/export.start";code=0
-  /usr/bin/time -v -o "$d/export.time" timeout -k 2 473 "$gp" -Bu "$d/source/h3_realhs/export.py" || code=$?
+  /usr/bin/time -v -o "$d/export.time" timeout -k 2 "${H3P_GPU_TIMEOUT:-473}" "$gp" -Bu "$d/source/h3_realhs/export.py" || code=$?
   receipt "$code" "$(($(date +%s)-t))" "$(($(usage)-c))" >"$d/export.exit"
   return "$code"
 }
