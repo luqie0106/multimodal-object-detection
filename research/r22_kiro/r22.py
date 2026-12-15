@@ -379,15 +379,15 @@ def summarize(curves):
                          slope_005=np.polyfit(x,y,1)[0]*.05)
     return out
 
-def features(d):
+def features(d, kind='B'):
     import torch
     torch.set_num_threads(1)
-    p=A.R20/'D/B-edge.pt'
+    p=A.R20/'D'/f'{kind}-edge.pt'
     edge=torch.load(p,map_location='cpu',weights_only=True)
-    raw=C.load(A.R20/'D/B.json.gz')
+    raw=C.load(A.R20/'D'/f'{kind}.json.gz')
     raw=C.E.unpack(raw.get('rows',raw))
-    out=[];joined=0
-    for j,(s,rows) in enumerate(d.ref.items()):
+    out=[];joined=0;k=0
+    for s,rows in d.ref.items():
         assert len(raw[s])==len(edge[s])
         lookup={}
         for idx,b in enumerate(raw[s]):
@@ -395,7 +395,7 @@ def features(d):
                 key=(b.category,b.confidence,*np.clip(b.xyxy,0.,1.))
                 lookup.setdefault(key,idx)
         for i,b in enumerate(rows):
-            k=j*100+i
+            assert (d.rows[k].stem,d.rows[k].row,d.rows[k].ref)==(s,i,b)
             c=d.rows[k].a
             fam=c[:,3].astype(int);native=c[:,1]/c[:,2]
             f=np.array([max(native[fam==h],default=0.) for h in range(3)])
@@ -409,6 +409,7 @@ def features(d):
                 joined+=1
             out.append([len(c),*(f>0),*f,min(pairs),sum(pairs)/len(pairs),*(w.std(0)/np.tile(d.wh[k],2)),
                         d.rank[k],*x,d.s[k],*np.log(d.wh[k])])
+            k+=1
     X=np.array(out,dtype=float)
     assert np.isfinite(X).all()
     return X,dict(joined=joined,raw_sha=sha(p),columns=X.shape[1])
