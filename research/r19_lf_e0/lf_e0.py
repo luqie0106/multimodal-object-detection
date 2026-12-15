@@ -140,6 +140,10 @@ def prepare():
     return models, pi, dict(export=meta, nms=details, pi_B=pi, hgb=HEAD)
 
 
+class UndefinedAUC(ValueError):
+    pass
+
+
 def auc_draws(p, y, idx, draws):
     # Exact weighted Mann-Whitney; handles equal probabilities and repeated scenes.
     order = np.argsort(p, kind='stable')
@@ -150,7 +154,7 @@ def auc_draws(p, y, idx, draws):
         neg = np.add.reduceat(w*(1-yy), starts, axis=1)
         denom = pos.sum(1)*neg.sum(1)
         if np.any(denom == 0):
-            raise ValueError('AUC inconclusive: no positive/negative pair in a required sample')
+            raise UndefinedAUC('AUC inconclusive: no positive/negative pair in a required sample')
         return (pos*(np.cumsum(neg, axis=1)-.5*neg)).sum(1)/denom
     point = calc(np.ones((1, len(y)), dtype=np.int64))[0]
     samples = np.concatenate([calc(d[:, ids]) for d in np.array_split(draws, 60) if len(d)])
@@ -257,3 +261,121 @@ def h600_only():
                 truth=baseline['truth'], protocol=PROTOCOL, replay_sha=sha(E0/'e0.py'), EC_reference_sha=sha(E0/'P2E2.json'),
                 measurement=result, cpu_s=r.ru_utime+r.ru_stime, wall_s=time.monotonic()-start,
                 peak_kib=r.ru_maxrss, gpu=0, pools=0, new_fits=0)
+
+
+def suppress(member, mask):
+    out = {}
+    off = 0
+    for s, rows in member.items():
+        updated = [replace(r, confidence=.1*r.confidence) if mask[off+i] else r for i, r in enumerate(rows)]
+        out[s] = [r for r in updated if r.confidence >= .001]
+        off += len(rows)
+    assert off == len(mask)
+    return out
+
+
+def compare(a, b, dist):
+    changes = {k: np.subtract(a[k], b[k]).tolist() for k in ('all', 'new', 'shared', 'folds')}
+    cd = {k: a['classes'][k]-v for k, v in b['classes'].items()}
+    dropped = sorted(cd, key=cd.get, reverse=True)[:2]
+    return dict(delta_pp=changes, ci95_pp=np.percentile(dist, [2.5, 97.5], axis=0).T.tolist(),
+                drop=dropped, without_two_pp=float(np.mean([v for k, v in cd.items() if k not in dropped])))
+
+
+def pool(e, name, cuts):
+    rec = e.P.read(E0/f'{name}.json')
+    control = e.old[e.pools[name]]
+    job = control['job']
+    path = e.historical/e.pools[name]/'predictions.json.gz'
+    assert e.C.sha(path) == rec['ref_sha'] == control['prediction_sha256']
+    assert job == rec['job'] and job['family'] == [['ECDet', 2.]] and job['tau'] == .001
+    saved = e.E.unpack(e.P.read(path))
+    folds = [[s for s in e.stems if e.C.STATE['fold'][s] == f] for f in range(5)]
+    points, samples = {}, {}
+    for arm in ('REF', *ARMS):
+        if arm == 'REF':
+            pred = {s: saved[s] for s in e.stems}
+        else:
+            cand = suppress(e.ec, cuts[arm])
+            e.C.STATE['candidates']['ECDet'] = cand
+            pred = {s: saved[s] if cand[s] == e.ec[s] else e.C.predict((s, job))[1] for s in e.stems}
+        pt, samples[arm] = e.pool_scores(pred)
+        pts = [100*e.E.metrics({s: e.gt[s] for s in f}, {s: pred[s] for s in f})['mAP50-95'] for f in folds]
+        classes = e.E.metrics(e.gt, pred)['per_class']
+        points[arm] = dict(**pt, folds=pts, classes={k: 100*v['AP50-95'] for k, v in classes.items()})
+        if arm == 'REF':
+            assert np.allclose(pt['all'], rec['arms']['REF']['pool_pct']['all'], atol=1e-7, rtol=0)
+        print(name, arm, pt['all'][0], flush=True)
+    e.C.STATE['candidates']['ECDet'] = e.ec
+    diff = {a: compare(points[a], points['REF'], samples[a]-samples['REF']) for a in ARMS}
+    rel = compare(points['L5'], points['NATIVE'], samples['L5']-samples['NATIVE'])
+    d = diff['L5']['delta_pp']
+    eligible = (rel['delta_pp']['all'][0] >= .05 and d['all'][0] >= .05 and d['new'][0] >= 0
+                and sum(v > 0 for v in d['folds']) >= 3)
+    oracle = rec['arms']['O5']['pool_delta_pp']['all'][0]
+    return dict(order=rec['order'], reference=rec['ref_sha'], points_pct=points, versus_ref=diff,
+                L5_minus_NATIVE=rel, historical_O5_pp=oracle, capture_ratio=d['all'][0]/oracle, passed=eligible)
+
+
+def evaluate(e, models, pi, folder):
+    # Redirect only the legacy setup manifest. Never write to or rerun a historical job.
+    e.out = folder/'legacy-inputs'
+    e.out.mkdir()
+    shutil.copyfile(E0/'protocol.md', e.out/'protocol.md')
+    e.setup()
+    rep = e.P.read(BASE/'representative.json')
+    assert rep['protocol'] == PROTOCOL and rep['EC_input_sha'] == e.manifest['ecdet_raw_sha']
+    assert rep['FA_input_sha'] == sha(FA_H)
+    fa = load_raw(FA_H)
+    assert set(fa) == set(e.stems)
+    f, _, fd = diagnostics({s: fa[s] for s in e.stems}, e.gt, models, pi, e.draws)
+    del fa
+    ec, cuts, ed = diagnostics(e.ec, e.gt, models, pi, e.draws)
+    assert ec['median'] == e.median and ec['rows'] == rep['n_ec'] and f['rows'] == rep['n_fa']
+    shift = {a: pair(f['auc'][a]-ec['auc'][a], fd[a]-ed[a]) for a in ed}
+    shift['increment'] = pair(f['L5_minus']['NATIVE']['delta']-ec['L5_minus']['NATIVE']['delta'],
+                              fd['L5']-fd['NATIVE']-ed['L5']+ed['NATIVE'])
+    result = dict(FA=f, EC=ec, FA_minus_EC=shift, G0=g0(ec), representative=rep['measurement'],
+                  L5_q='skipped: C-3R close-G1', G1=None, production=False, gpu=0, protocol=PROTOCOL)
+    e.C.write(folder/'rows.json', result)
+    if not result['G0']['frozen']:
+        return dict(**result, verdict='close-G0-single-family')
+    result['pools'] = {}
+    for name in e.pools:
+        result['pools'][name] = pool(e, name, cuts)
+        e.C.write(folder/f'{name}.json', result['pools'][name])
+    result['G1'] = all(z['passed'] for z in result['pools'].values())
+    verdict = ('close-G1' if not result['G1'] else
+               'request-only' if result['representative']['passed'] else 'hold-nonrepresentative')
+    return dict(**result, verdict=verdict)
+
+
+def main():
+    if not __debug__:
+        raise SystemExit('Python checks required')
+    if sys.argv[1:] == ['h600-representation']:
+        print(json.dumps(h600_only(), indent=2, allow_nan=False))
+        return
+    if sys.argv[1:] != ['approved-lf-e0']:
+        raise SystemExit('No action: select an authorized stage.')
+    if not all((BASE/'inputs'/filename).is_file() for filename in ('A.json', 'B.json', 'receipt.json')):
+        raise SystemExit('BLOCKED: F_A raw A/B export unavailable; no fit or replay')
+    e = replay_lib()
+    folder = BASE/'results'
+    folder.mkdir()
+    start = time.monotonic()
+    models, pi, inputs = prepare()
+    e.C.write(folder/'training-inputs.json', inputs)
+    gc.collect()
+    try:
+        result = evaluate(e, models, pi, folder)
+    except UndefinedAUC as err:
+        result = dict(verdict='inconclusive', reason=str(err), gpu=0)
+    r = resource.getrusage(resource.RUSAGE_SELF)
+    result.update(wall_s=time.monotonic()-start, cpu_s=r.ru_utime+r.ru_stime, peak_kib=r.ru_maxrss)
+    e.C.write(folder/'report.json', result)
+    print(result['verdict'])
+
+
+if __name__ == '__main__':
+    main()
