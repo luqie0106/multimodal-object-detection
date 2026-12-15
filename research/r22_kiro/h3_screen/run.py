@@ -14,8 +14,9 @@ SRC=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(SRC/'h1'))
 import transfer as H1
-from r22 import features,sha,read,compact
-from rank import C as T, support
+from r22 import sha,read,compact
+import r15_score as P
+from rank import C as T
 from e05_competition_eval import Box,iou
 from postproc_eval import submit
 from r9_cpu.d2_rt_duplicates_lib import nms
@@ -128,15 +129,28 @@ def replay(st,d,triples,ref,layout):
             joins[s].append(j)
             reasons[s].append(tag)
     D=H1.setup(SimpleNamespace(ref=sh,rows=shrows,stems=d.stems))
-    xx,edge=features(D,'H',raw_path=XH,edge_path=EDGE)
-    assert edge['joined']==sum((r.a[:,3]==2).any() for r in D.rows)
-    xx=np.column_stack([xx,*[np.vstack([support(sh[s],bank[s]) for s in d.stems]) for bank in triples]]).astype('float32')
-    assert xx.shape==(len(D.rows),49) and np.isfinite(xx).all()
-    return D,xx,pp,raw,rcs,joins,reasons,edge,drift
+    # Reuse a score-independent, already finished forward of the identical H1 head.
+    # Exact per-row equality binds the entire H2 shadow output, including native witness order.
+    rec=read(H2DIR/'result.json')
+    bank=H2DIR/'scores.npz'
+    assert rec['phase']=='H2 only' and rec['model_sha']==PIN['H1']
+    assert rec['H']['paths']=={str(p):h for p,h in zip((T.EH,RF,XH),
+             (E0.manifest['ecdet_raw_sha'],PIN['R'],PIN['D']))}
+    edge=rec['edge']
+    assert edge['raw_sha']==PIN['X-edge']
+    assert edge['joined']==sum((rr.a[:,3]==2).any() for rr in D.rows)
+    assert sha(bank)==rec['scores_sha']=='67fed542aa220ef7ee0524a3f39e70f55be4268a9b07d408d1eadd1efa906bd2'
+    with np.load(bank,allow_pickle=False) as fixed:
+        assert np.array_equal(fixed['image'],np.asarray([rr.stem for rr in D.rows]))
+        assert np.array_equal(fixed['box'],np.asarray([rr.ref.xywh for rr in D.rows]))
+        assert np.array_equal(fixed['category'],D.cls) and np.array_equal(fixed['W0'],D.s)
+        assert np.all(D.s>0)
+        u=np.clip(np.square(fixed['R22-R'])/D.s,.001,1.)
+        assert np.max(abs(np.sqrt(D.s*u)-fixed['R22-R']))<=2*np.finfo(float).eps
+    return D,u,pp,raw,rcs,joins,reasons,edge,drift
 
-def prepare(st,d,tr,ref,layout,head,rank_max):
-    D,x,base,raw,rc,join,why,edge,drift=replay(st,d,tr,ref,layout)
-    u=np.clip(head.predict(x),.001,1.)
+def prepare(st,d,tr,ref,layout,rank_max):
+    D,u,base,raw,rc,join,why,edge,drift=replay(st,d,tr,ref,layout)
     assert np.isfinite(u).all()
     score={}
     count=Counter(); classes={n:Counter() for n in H1.CLASSES}
@@ -178,7 +192,7 @@ def fixed_seats(G,prim,ev,size):
 def make_hs(G,L,B,d,dims,before,score,why):
     ev={s:G.read_evidence(G1/'evidence',s,{NAME:before},dims[s])[NAME] for s in d.stems}
     geometry={s:L.apply_rows(before[s],ev[s],dims[s],{'intensity':.33,'groups':'global'})[0] for s in d.stems}
-    maps,basis=B.score_maps(geometry,before,T.E.unpack(read(SCORE)),d.stems)
+    maps,basis=B.score_maps(geometry,before,T.E.unpack(P.read(SCORE)),d.stems)
     assert basis=='REF'
     prim=B.rescore(geometry,maps)
     arms={k:{} for k in ARMS}; counts=Counter(); affected=Counter(); classes={k:Counter() for k in H1.CLASSES}; changes=Counter(); drift=0.
@@ -258,7 +272,7 @@ def run():
            mature_scores_expected=expected,s0_bank=conf['sources'][NAME]['sha256'],
            historical_seat_receipt=expected_block['counts'],images=len(stems),gpu=0))
     log('signed sources ready',layout)
-    s,w,audit=prepare(st,d,(f,r,x),ref,layout,head,rank_max)
+    s,w,audit=prepare(st,d,(f,r,x),ref,layout,rank_max)
     a,hs=make_hs(G,L,B,d,dims,ref,s,w)
     for k,v in hs['counts'].items():assert v==expected_block['counts'][k],(k,v,expected_block['counts'])
     log('primary seat provenance exact',audit,hs['changed_scores'])
@@ -271,17 +285,8 @@ def run():
     compact(OUT/'primary.json',result)
     del a,ref,s,w,res
     gc.collect()
-    if not all(p.is_file() for p in (IRX,IRX_REF)):
-        result['pressure']=dict(status='blocked: signed IRX assets missing')
-    else:
-        assert sha(IRX)==PIN['IRX'] and sha(IRX_REF)==PIN['IRX_REF']
-        irx=T.candidates(IRX,stems)
-        raw=T.E.unpack(read(IRX_REF))
-        s,w,p=prepare(st,d,(irx,r,x),raw,layout,head,rank_max)
-        arms={k:{im:[replace(b,confidence=float(u)) for b,u in zip(raw[im],s[im][j])] for im in stems}
-              for j,k in enumerate(ARMS)}
-        z=summarize(d,arms,60.46407914011248)
-        result['pressure']=dict(status='complete',no_sam_or_hs=True,results=z,coverage=p)
+    result['pressure']=dict(status='not_executed_budget',assets_ready=all(p.is_file() for p in (IRX,IRX_REF)),
+                            reason='After the charged pre-effects attempts only the single H600 primary pass can fit; the IRX shadow has no fixed-score reuse.')
     compact(OUT/'result.json',result)
     log('H3-1 verdict',gate)
 

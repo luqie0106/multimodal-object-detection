@@ -16,7 +16,7 @@ for f in "$d"/attempt-*.start; do
   [[ -s "$f.exit" ]] || exit 78
   cpu=$((cpu + $(awk '/^usage_usec /{print int($2/1000000)+2}' "$f.exit")))
 done
-cap=$((348-cpu)) # Includes conservative seven-second debit for 5.08 core s identity dry check.
+cap=$((354-cpu)) # floor+2 per attempt, 6 s additional debit incl 5.08 core s identity check; total <360.
 ((cap>0))
 start=$(date +%s)
 f="$d/attempt-$start.start"
