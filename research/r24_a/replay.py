@@ -206,6 +206,17 @@ def qb(d,groups,result):
         best[i]=max(candidates,key=lambda t:(t[0],t[1].confidence))[1].xyxy
         native=np.array([v.xyxy for _,v in candidates])
         outside[i]=(q[i]<native.min(0))|(q[i]>native.max(0))
+    # A singleton F proposal is roundtripped through xyxy -> C.box_at in W0.
+    # Remove only exact self identities under the same canonicalization:
+    # amplifying a roundtrip ULP into a unit direction would invent a control.
+    self_id=np.array([overlap[i]>0 and C.box_at(v.ref,np.clip(best[i],0,1)).xywh==v.ref.xywh
+                      for i,v in enumerate(d.rows)])
+    roundtrip=self_id&(best!=b).any(1)
+    result.update(native_roundtrip_nonzero=roundtrip.sum(),
+                  max_self_difference=abs(best[roundtrip]-b[roundtrip]).max(initial=0),
+                  same_F_self=self_id.sum())
+    assert result['max_self_difference']<1e-12
+    best[self_id]=b[self_id]
     f=(best-b)/w
     norm=np.linalg.norm(f,axis=1)
     f_valid=(overlap>0)&(norm>0)
@@ -226,7 +237,7 @@ def qb(d,groups,result):
               mean_norm_d2=(v*v).sum(1).mean(),baseline_mean_sqnorm=(u*u).sum(1).mean(),
               quarter_mean_sqnorm=((u-v/4)**2).sum(1).mean(),native_overlap=eligible.sum(),
               q_outside_any_n=outside[eligible].any(1).sum(),q_outside_edge_n=outside[eligible].sum(0))
-    result.update(common_dose_max_abs=mismatch.max(),degenerate=(~valid).sum(),
+    result.update(min_nonzero_f=norm[f_valid].min(),common_dose_max_abs=mismatch.max(),degenerate=(~valid).sum(),
                   raw_zero=(valid&(r==0)).sum(),moved=move.sum(),no_F=(overlap==0).sum(),
                   no_F_ratio=(overlap==0).mean(),F_direction=f_valid.sum(),
                   outside_common_moved=(move&~common).sum(),outside_common_no_F=(move&(overlap==0)).sum(),
@@ -245,9 +256,13 @@ def qb(d,groups,result):
         drift=actual-b
         disp=drift/w
         assert (drift[~m]==0).all()
-        assert (drift[m]!=0).any(1).all()
+        moved=(drift!=0).any(1)
+        if arm!='Fnative':
+            assert np.array_equal(moved,m)
+        else:
+            assert abs(coords[m&~moved]-b[m&~moved]).max(initial=0)<1e-12
         measures[arm],report=score(d,groups,p)
-        report.update(modified=m.sum(),modified_matched=(m&matched).sum(),
+        report.update(modified=moved.sum(),eligible=m.sum(),modified_matched=(moved&matched).sum(),
                       norm_rms=np.sqrt((disp[m]**2).sum(1).mean()),
                       pixel_rms_per_edge=np.sqrt(((drift[m]*scale[m])**2).mean()),
                       mean_sqnorm_matched=((e[matched]-disp[matched])**2).sum(1).mean())
