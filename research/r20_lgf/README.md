@@ -20,3 +20,5 @@ ssh tx 'cd ~/projects/mmd/runs/research/r20-lgf-20261215a; date -Is; tail -4 que
 ## 资产验收与工程恢复
 
 [D_A 及 B700 互补诊断](evidence/da-accept/README.md) · [R_A 与累计 GPU 成本](evidence/rf-accept/README.md) · [D1 单种子边界中断与 CPU 服务 b 续行](evidence/cpu-recovery/README.md)。
+
+**最终科研结论：[D1 结果及反向审计](RESULT.md)。** 按冻结协议止于 G-A，不启动 D2–D4′。
