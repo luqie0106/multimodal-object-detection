@@ -173,4 +173,94 @@ def run(stage):
     (s0 if stage=='S0' else qb)(d,groups,result)
     R.compact(HERE/(stage+'.json'),result)
     print(result['gate'])
-if __name__=="__main__":run(sys.argv[1])
+
+def qb(d,groups,result):
+    parents=np.load(HERE/'parents.npz')
+    request=np.load(HERE/'requests.npz')
+    assert list(parents['stems'])==list(request['stems'])==d.stems
+    assert np.array_equal(parents['cls'],d.cls) and np.array_equal(parents['confidence'],d.s)
+    assert np.array_equal(parents['boxes'],np.array([r.ref.xywh for r in d.rows]))
+    assert R.read(HERE/'capture.json')['parent_sha']==R.sha(HERE/'parents.npz')
+    raw=request['raw_cxcywh'].astype(float).reshape(-1,4)
+    assert raw.shape==(70000,4)
+    scale=np.tile(d.dim[d.im],(1,2)).astype(float)
+    q=np.c_[raw[:,:2]-raw[:,2:]/2,raw[:,:2]+raw[:,2:]/2]*scale
+    q=np.clip(q,0,scale)/scale
+    b=np.array([r.ref.xyxy for r in d.rows])
+    w=np.tile(d.wh,(1,2))
+    valid=legal(q)
+    offset=(q-b)/w
+    r=np.linalg.norm(offset,axis=1)
+    plus=b+(q-b)/4; minus=b-(q-b)/4
+    move=valid&(r>0)&legal(plus)&legal(minus)
+    F=C.candidates(C.FA['B'],d.stems)
+    overlap=np.zeros(len(b),int)
+    best=b.copy();outside=np.zeros_like(b,dtype=bool)
+    for i,row in enumerate(d.rows):
+        # Stable output order among equal scores = native order after NMS70.
+        same=[v for v in F[row.stem] if v.category==row.ref.category]
+        pairs=[(A.iou(row.ref.xyxy,v.xyxy),v) for v in same]
+        candidates=[(v,j) for v,j in pairs if v>=.50]
+        overlap[i]=len(candidates)
+        if not candidates:continue
+        best[i]=max(candidates,key=lambda t:(t[0],t[1].confidence))[1].xyxy
+        native=np.array([v.xyxy for _,v in candidates])
+        outside[i]=(q[i]<native.min(0))|(q[i]>native.max(0))
+    f=(best-b)/w
+    norm=np.linalg.norm(f,axis=1)
+    f_valid=(overlap>0)&(norm>0)
+    projected=b+w*f*np.divide(r/4,norm,out=np.zeros_like(norm),where=norm>0)[:,None]
+    common=move&f_valid&legal(projected)
+    delta=lambda x:np.linalg.norm((x[common]-b[common])/w[common],axis=1)
+    mismatch=abs(delta(plus)-delta(projected))
+    assert (mismatch<1e-9).all()
+    assert (delta(plus)>0).all() and (delta(projected)>0).all()
+    matched=np.array([a.gt is not None for a in d.rows])
+    truth=np.array([a.gt if a.gt is not None else a.ref.xyxy for a in d.rows])
+    e=(truth-b)/w
+    def diag(mask):
+        use=mask&matched
+        eligible=use&(overlap>0)
+        u=e[use];v=offset[use]
+        return dict(n=mask.sum(),matched=use.sum(),mean_e_dot_d=(u*v).sum(1).mean(),
+              mean_norm_d2=(v*v).sum(1).mean(),baseline_mean_sqnorm=(u*u).sum(1).mean(),
+              quarter_mean_sqnorm=((u-v/4)**2).sum(1).mean(),native_overlap=eligible.sum(),
+              q_outside_any_n=outside[eligible].any(1).sum(),q_outside_edge_n=outside[eligible].sum(0))
+    result.update(common_dose_max_abs=mismatch.max(),degenerate=(~valid).sum(),
+                  raw_zero=(valid&(r==0)).sum(),moved=move.sum(),no_F=(overlap==0).sum(),
+                  no_F_ratio=(overlap==0).mean(),F_direction=f_valid.sum(),
+                  outside_common_moved=(move&~common).sum(),outside_common_no_F=(move&(overlap==0)).sum(),
+                  diagnostics={k:diag(m) for k,m in [('valid',valid),('moved',move),('common',common),
+                                                     ('moved_not_common',move&~common)]})
+    measures={}
+    for arm,m,coords in [('Q',move,plus),('Qminus',move,minus),('Qcommon',common,plus),
+                         ('Fdir',common,projected),('Fnative',f_valid,b+(best-b)/4)]:
+        p={s:bs.copy() for s,bs in d.ref.items()}
+        actual=np.array(b)
+        for i in np.flatnonzero(m):
+            v=d.rows[i]
+            box=C.box_at(v.ref,coords[i])
+            p[v.stem][v.row]=box
+            actual[i]=box.xyxy
+        drift=actual-b
+        disp=drift/w
+        assert (drift[~m]==0).all()
+        assert (drift[m]!=0).any(1).all()
+        measures[arm],report=score(d,groups,p)
+        report.update(modified=m.sum(),modified_matched=(m&matched).sum(),
+                      norm_rms=np.sqrt((disp[m]**2).sum(1).mean()),
+                      pixel_rms_per_edge=np.sqrt(((drift[m]*scale[m])**2).mean()),
+                      mean_sqnorm_matched=((e[matched]-disp[matched])**2).sum(1).mean())
+        result['arms'][arm]=report
+    contrasts={a+'-'+b0:stats(measures[a]-measures[b0],d)
+               for a,b0 in [('Q','Qminus'),('Qcommon','Fdir'),('Q','Fnative'),('Q','Qcommon')]}
+    z=measures['Q']-d.ref_ap
+    gate=dict(mAP=z[0,0]>=.10,ci=np.quantile(z[1:601,0],.0125)>0,ap50=z[0,1]>=-.10,
+              strict=z[0,-1]+z[0,-2]>0,folds=(z[601:606,0]>0).sum()>=4,
+              vs_Fnative=contrasts['Q-Fnative']['point'][0]>=.05,
+              vs_reverse=contrasts['Q-Qminus']['ci95'][0,0]>0,
+              directional=contrasts['Qcommon-Fdir']['ci95'][0,0]>0)
+    result.update(contrasts=contrasts,gate=gate,QH_review=all(gate.values()))
+    np.savez(HERE/'actions.npz',q=q,move=move,common=common,f_valid=f_valid,F=best,projected=projected)
+
+if __name__=='__main__':run(sys.argv[1])
