@@ -66,7 +66,7 @@ def prepare():
             f=im['file_name']
             link(target/f,RGB/f)
         if name=='A':
-            link(DIR/'rfdata/B/train',target)
+            for split in SPLITS:link(DIR/'rfdata'/split/'train',target)  # RF format detection also in validate
             link(DIR/'deimdata/train.json',p)
         if name=='B': link(DIR/'deimdata/val.json',p)
         out[name]=dict(annotation=str(p),sha=sha(p),images=len(sets[name]),scenes=len({scene[s] for s in sets[name]}),
