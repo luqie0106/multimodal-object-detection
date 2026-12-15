@@ -1,0 +1,52 @@
+{
+  "cpu_replay_attempts": [
+    {
+      "name": "anchor-1797338053.start.exit",
+      "exit": 1,
+      "wall_seconds": 133,
+      "cpu_core_seconds": 131.527661,
+      "memory_peak_bytes": 5698506752
+    },
+    {
+      "name": "anchor-1797338355.start.exit",
+      "exit": 0,
+      "wall_seconds": 338,
+      "cpu_core_seconds": 337.65804,
+      "memory_peak_bytes": 5734805504
+    },
+    {
+      "name": "finish-1797339009.start.exit",
+      "exit": 0,
+      "wall_seconds": 24,
+      "cpu_core_seconds": 23.208102,
+      "memory_peak_bytes": 4683988992
+    }
+  ],
+  "cpu_import_checks_core_seconds": 2.29,
+  "cpu_replay_core_seconds_total": 494.683803,
+  "gpu_export_attempts": [
+    {
+      "name": "export.exit",
+      "exit": 1,
+      "wall_seconds": 6,
+      "cpu_core_seconds": 4.341937,
+      "memory_peak_bytes": 5734805504
+    },
+    {
+      "name": "export.exit",
+      "exit": 0,
+      "wall_seconds": 263,
+      "cpu_core_seconds": 269.710533,
+      "memory_peak_bytes": 4674744320
+    }
+  ],
+  "gpu_protection_wall_seconds_total": 269,
+  "peak_cgroup_bytes": 5734805504,
+  "peak_cuda_reserved_bytes": 583008256,
+  "tested_images": 1000,
+  "historical_native_rows": 299773,
+  "cpu_finish_exit_code": 0,
+  "local_zip_sha": "3f18d8a0bca436f10e7c3ffb3a3b3611356eb3ca9076be6bc7f37c9559e28fec",
+  "synced_to_mac": "/Users/hualaiwu/Documents/mmd/runs/production/r22-r-h3-realhs-20261215/delivery/P13-swap3-IRX-real-SAM33-Agree20-HS-R22parallel/results.zip",
+  "performed_by": "native GPT-6.3 Astra XHigh"
+}
