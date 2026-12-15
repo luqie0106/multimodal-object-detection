@@ -1,0 +1,94 @@
+{
+  "recipe": {
+    "schema": "mmd-r28-deimv2-x-v1",
+    "id": "D_A",
+    "repository": "https://github.com/Intellindust-AI-Lab/DEIMv2",
+    "commit": "f005f50ce565e63f6c298feccb51901a98c3d035",
+    "source_root": "runs/ops/r15-research/deimv2/DEIMv2-f005f50ce565e63f6c298feccb51901a98c3d035",
+    "source_archive": "runs/ops/r15-research/deimv2/DEIMv2-f005f50ce565e63f6c298feccb51901a98c3d035.zip",
+    "source_archive_url": "https://codeload.github.com/Intellindust-AI-Lab/DEIMv2/zip/f005f50ce565e63f6c298feccb51901a98c3d035",
+    "source_archive_sha256": "cb9ad7c72b25ab22388c30631ded5a2ffaf54e897bdd421777d3a482923e5a9e",
+    "upstream_config": "configs/deimv2/deimv2_dinov3_x_coco.yml",
+    "initialization": {
+      "path": "weights/pretrained/deimv2/deimv2_dinov3_x_coco.safetensors",
+      "url": "https://huggingface.co/Intellindust/DEIMv2_DINOv3_X_COCO/resolve/b1d81486dce5686b2afcd38a231d086d142c996d/model.safetensors",
+      "revision": "b1d81486dce5686b2afcd38a231d086d142c996d",
+      "sha256": "c15e1860118e6841f8f803219507dbfb630c2aa0164ab723c339b94e554bae7f",
+      "bytes": 205313972
+    },
+    "data_root": "/home/luqie/projects/mmd/runs/research/r20-lgf-20261215a/deimdata",
+    "training_images": 700,
+    "validation_images": 700,
+    "epochs": 100,
+    "save_epochs": [
+      25,
+      50,
+      75,
+      100
+    ],
+    "selection": "continuous e100 EMA",
+    "imgsz": 1024,
+    "batch_size": 2,
+    "accumulate": 8,
+    "workers": 2,
+    "seed": 0,
+    "amp": true,
+    "flat_epoch": 50,
+    "no_aug_epoch": 8,
+    "warmup_epochs": 3,
+    "matcher_change_epoch": 83,
+    "learning_rate_reference_batch": 32,
+    "ema_decay": 0.99995,
+    "ema_warmups": 2000,
+    "minimum_free_mib": 512,
+    "runtime": {
+      "torch": "2.7.1+cu128",
+      "torchvision": "0.22.1+cu128",
+      "transformers": "4.51.3"
+    },
+    "smoke_budget_seconds": 5400,
+    "formal_budget_seconds": 129600,
+    "notes": [
+      "Proposal before CUDA admission; GPU requires explicit user authorization",
+      "X uses DINOv3-S+ with SwiGLU and six decoder layers; all backbone parameters trainable",
+      "Official X58 retimed to100, matcher45/50*92 rounded83; global LR2.5e-4, DINO5e-6",
+      "Fixed1024 RGB, AMP, b2/a8 effective16; no automatic resolution or batch changes",
+      "No validation-driven rollback, no early stopping, no H600-driven hyperparameter revision",
+      "36h GPU workload budget uses epoch-boundary pause, resume requires remaining/new authorization"
+    ],
+    "precision": "BF16 forward, FP32 loss"
+  },
+  "transfer": {
+    "matched_tensors": 972,
+    "skipped": [
+      "decoder.anchors",
+      "decoder.valid_mask",
+      "decoder.denoising_class_embed.weight",
+      "decoder.enc_score_head.weight",
+      "decoder.enc_score_head.bias",
+      "decoder.dec_score_head.0.weight",
+      "decoder.dec_score_head.0.bias",
+      "decoder.dec_score_head.1.weight",
+      "decoder.dec_score_head.1.bias",
+      "decoder.dec_score_head.2.weight",
+      "decoder.dec_score_head.2.bias",
+      "decoder.dec_score_head.3.weight",
+      "decoder.dec_score_head.3.bias",
+      "decoder.dec_score_head.4.weight",
+      "decoder.dec_score_head.4.bias",
+      "decoder.dec_score_head.5.weight",
+      "decoder.dec_score_head.5.bias"
+    ],
+    "restored_aliases": {
+      "decoder.up": "decoder.decoder.up",
+      "decoder.reg_scale": "decoder.decoder.reg_scale"
+    }
+  },
+  "raw_ema_sample_equal": true,
+  "initial_lrs": [
+    5e-06,
+    5e-06,
+    0.00025,
+    0.00025
+  ]
+}
