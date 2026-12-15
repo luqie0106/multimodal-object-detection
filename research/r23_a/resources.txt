@@ -1,0 +1,77 @@
+===X0-1797339929.start
+2026-12-15T21:05:29+08:00
+X0 eaaed56dd1b79fa4fd7e5fc90fe1f365bd5e7ca6 894 1194
+3221225472
+0
+Cpus_allowed_list:	0
+5fc1441c932aaf17e206545f93073802d623962f9e8da9e40babc2997d9256fb  /home/luqie/projects/mmd/runs/research/r23-a-x0-20261215/x0.py
+8b9b2a90983ab7a083628b04ce91ebb1fb19ed4c9831a1efb8b88693b3574f10  /home/luqie/projects/mmd/runs/research/r21-a0-20261215/a0.py
+2026-12-15T21:05:29+08:00
+elapsed 0
+exit 1
+usage_usec 36472
+user_usec 10843
+system_usec 25629
+nice_usec 11000
+core_sched.force_idle_usec 0
+nr_periods 0
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+memory.peak
+9224192
+memory.swap.peak
+0
+memory.events
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.01
+	Maximum resident set size (kbytes): 11848
+	Exit status: 1
+===X0-1797339942.start
+2026-12-15T21:05:42+08:00
+X0 9cef632287a71ad89f4001271f321dcc96d64f83 891 1191
+3221225472
+0
+Cpus_allowed_list:	0
+dd0ae22fb49fbb0c92efa7a12f9f8e5a0322da5c3d17900e6e4e38ba903b9da5  /home/luqie/projects/mmd/runs/research/r23-a-x0-20261215/x0.py
+8b9b2a90983ab7a083628b04ce91ebb1fb19ed4c9831a1efb8b88693b3574f10  /home/luqie/projects/mmd/runs/research/r21-a0-20261215/a0.py
+2026-12-15T21:06:36+08:00
+elapsed 54
+exit 0
+usage_usec 54173565
+user_usec 53610653
+system_usec 562912
+nice_usec 53619000
+core_sched.force_idle_usec 0
+nr_periods 0
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+memory.peak
+802181120
+memory.swap.peak
+0
+memory.events
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:54.18
+	Maximum resident set size (kbytes): 1123264
+	Exit status: 0
+b1200d28c214784692626321841a6d4ef90643836e1019713302e35dad1bd488  x0.json
+  File "/home/luqie/projects/mmd/runs/research/r23-a-x0-20261215/x0.py", line 266
+    g=lookup[int(z.rep[h,j,0]),z.score[h,j],*b]
+                                            ^
+SyntaxError: invalid syntax
