@@ -14,7 +14,7 @@ BASE=ROOT/'runs/research/ecdet_x_migration_20261209'
 PQ=ROOT/'runs/research/ecdet-pq2-20261214a/capture'
 REF=ROOT/'runs/ops/ecdet-closeout-fusion-20261210/results/V38-dual44-control-ECDet2/predictions.json.gz'
 W='3359122db844dfe45df396a72304b51831f56e6c7722b888bd6e5a176f0ece4b'
-REF_SHA='fc88e8a49c6ce3b41ea725a8a433f8d423f84f816babfd763a6b53c12d7986b1'
+REF_SHA='fc88e8a49c6ce3b41ea725a8a453f8d423f84f816babfd763a6b53c12d7986b1'
 RAW_SHA='ce201580dae3ba6c176811f4306c4f6ba2fb4e6d74d5b40ba21dcc9121e19dc0'
 sys.path[:0]=[str(BASE/'source-guarded-04/ecdetseg'),str(BASE/'formal-scripts-07')]
 from engine.core import YAMLConfig
@@ -66,7 +66,9 @@ def run():
     ckpt=BASE/'formal-final-20261209a/final.pth'
     path_cfg=BASE/'config-overlay-03/ecdet/ecdet_x_tx_1024_mmd_formal.yml'
     native_path=PQ/'final_ema_h600_raw_top300.json'
-    assert (_sha256(ckpt),_sha256(native_path),_sha256(REF))==(W,RAW_SHA,REF_SHA)
+    for path,sha in ((ckpt,W),(native_path,RAW_SHA),(REF,REF_SHA)):
+        actual=_sha256(path)
+        assert actual==sha,(path.name,actual,sha)
     historical=json.loads(native_path.read_bytes())
     with gzip.open(REF,'rt') as h:
         ref=json.load(h)
