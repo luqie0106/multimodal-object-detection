@@ -1,5 +1,5 @@
 #!/bin/bash
-# systemd-run --user --unit=... -p Nice=19 -p IOSchedulingClass=idle -p MemoryMax=3G -p MemorySwapMax=0 -p CPUAffinity=0 ... run.sh zero|rank COMMIT
+# systemd-run --user --unit=... -p Nice=19 -p IOSchedulingClass=idle -p MemoryMax=3G -p MemorySwapMax=0 -p CPUAffinity=0 ... tx_run.sh X0 COMMIT
 set -eu
 umask 077
 cd "$HOME/projects/mmd"
@@ -12,7 +12,7 @@ cap=900; entry=x0.py; report=done
 exec >>"$d/$stage.log" 2>&1
 exec 9>"$d/runner.lock"
 flock -n 9
-[[ ! -s "$d/$report" ]] || exit 0
+[[ ! -e "$d/$report" ]] || exit 0
 cgroup="/sys/fs/cgroup$(cut -d: -f3 /proc/self/cgroup)"
 cpu=0;wall=0
 shopt -s nullglob
