@@ -1,0 +1,40 @@
+{
+  "status":"blocked_before_replay_or_inference",
+  "reason":"missing_original_A700_F_A_R_A_D_A_Test1000_candidate_producers",
+  "protocol_commit":"d952da4c0e42a104e7d2b5d8f9c282369da31281",
+  "research_result_commit":"fcb74a77930b04f991522c6c1bc07583f2d3de21",
+  "main_observed_read_only":"f6289452a72cd1396afdca45afb356f7be72dc63",
+  "heads_sha256_verified":"7b2433f9d1297b3821fd021249439abdd44a8cf6f7f8260c46d0272c480b227c",
+  "anchor":{
+    "recipe":"Train1400 P13-swap3-IRX-real-SAM33-Agree20-HS",
+    "historical_user_reported_score":0.617,
+    "hs_zip_sha256_verified":"4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+    "primary_zip_sha256_verified":"21de318e8110e54bc97b775b12bf2357827a253fd5ca2f43e33496eccbc4fb8b",
+    "s0_sha256_verified":"b78ef0b7314f23e3a7fb27761abab3daec6c8271c558c58212a6002faa308b74",
+    "h3_state_sha256_verified":"7cb4ae49fa174635de4603df47afb2a385b84d4d0fa886dba13fe670692eb35c",
+    "h3_historical_anchor_admission_sha256_verified":"b95e6cd126bd242bf7d73dbd0401f7b0bd8f3af137e11ef2b28e0970da58b43f",
+    "inherited_h3_exact_txt_parity":1000,
+    "inherited_h3_coordinate_score_drift":[0.0,0.0],
+    "fresh_replay_performed":false
+  },
+  "required_test1000_producers":[
+    {"source":"F_A A700 ECDet EMA 17500","checkpoint_sha256":"4d6a247891b5fdbb8d9916d27ef0c31b3bbe1e0b75b3602d25ef62cd5f495748","available_research_cohorts":["A","B","H"],"test1000_match_found":false},
+    {"source":"R_A A700 RF-DETR Medium","checkpoint_sha256":"debae63b7ca21c4446818547ad22c0ec1416c63d9d2eefeb9bb5d59d4bdc43e0","available_research_cohorts":["A","B","H"],"test1000_match_found":false},
+    {"source":"D_A A700 DEIMv2-X","checkpoint_sha256":"00659103c74f26b7fcf16f10e2eb4400d18f80350c67ce6c5664a345d13866a6","available_research_cohorts":["A","B","H"],"test1000_match_found":false}
+  ],
+  "inventory":["R20 declared producer cohorts A/B/H","C-3R and R20 native export directories","Exact checkpoint SHA search over compact run metadata, including production provenance","H3 archived real immutable anchor and XFinal Test1000 sidecar"],
+  "frozen_support_columns_missing":24,
+  "no_inference_or_training":true,
+  "no_test_annotations_or_images_opened":true,
+  "no_work_or_codex":true,
+  "new_formal_service_started":false,
+  "cpu_measured_local_tx_provenance_checks_only_core_seconds":1.25,
+  "peak_measured_provenance_process_rss_kib":9144,
+  "formal_cpu_core_seconds":0,
+  "gpu_lock_seconds":0,
+  "formal_service_wall_seconds":0,
+  "production_packages_written":0,
+  "new_zip_sha256":null,
+  "score_update_rows":null,
+  "exit_status":"admission_blocked_no_formal_subprocess"
+}
