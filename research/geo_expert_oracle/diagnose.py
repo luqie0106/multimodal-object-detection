@@ -23,12 +23,17 @@ family = {n:k for k,g in {
 def fam(s):
     return 'YOLO' if s.startswith('F1/') else family[s]
 
-def guard():
+def guard(waiting=False):
     psi = {k:float(Path('/proc/pressure/'+k).read_text().split()[1].split('=')[1])
            for k in ('cpu','memory','io')}
     avail = int(Path('/proc/meminfo').read_text().split('MemAvailable:')[1].split()[0])//1024
     if min(avail-2500, 8-psi['cpu'], 6-psi['io'], .3-psi['memory']) <= 0:
-        raise SystemExit(f'resource pause: {psi} {avail}')
+        if avail<2500 or psi['memory']>5:
+            raise SystemExit(f'memory stop: {psi} {avail}')
+        if not waiting:print('resource pause',psi,avail,time.monotonic()-start)
+        time.sleep(5)
+        return guard(True)
+    if waiting:print('resource resumed',psi,avail,time.monotonic()-start)
     return dict(psi=psi, free_MiB=avail, wall_s=time.monotonic()-start, cpu_s=time.process_time())
 
 def save(path,x):
