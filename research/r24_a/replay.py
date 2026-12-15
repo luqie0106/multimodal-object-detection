@@ -32,7 +32,7 @@ def events(groups,pred,ids):
             x={i:j for i,j in zip(before,a) if j>=0}
             y={i:j for (i,_),j in zip(new,b) if j>=0}
             xg,yg=set(x.values()),set(y.values())
-            counts[c,k]=[len(yg-xg),len(xg-yg),len(x.keys()-ids[s]),
+            counts[c,k]+=[len(yg-xg),len(xg-yg),len(x.keys()-ids[s]),
                          sum(x[i]!=y[i] for i in x.keys()&y.keys()),sum(i>=100 for i in y),
                          len(x.keys()-y.keys()),len(y.keys()-x.keys()),len(yg)]
     return counts
