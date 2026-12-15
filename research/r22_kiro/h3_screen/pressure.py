@@ -10,6 +10,9 @@ import frozen_pressure_inputs as M
 def run():
     assert os.environ.get('CUDA_VISIBLE_DEVICES')==''
     assert M.sha(Path(M.__file__))=='cdf08a9e93ab3342ea5f04f0f772de3e4e6997db5331e9ec3ed9351f7f531a2c'
+    # Checked byte-for-byte against the published Train1400 IRX P13E2 receipt:
+    # docs/evidence/r12-irx-20261213/summary.json. Old snapshot transcribed a627 vs a927.
+    M.PIN['IRX_REF']='21a645b25f94d324d23c1e4cb213c709d511d945eae00b23e01967a927876db2'
     for k,p in [('H1',M.H1DIR/'heads.joblib'),('D',M.XH),('R',M.RF),('X-edge',M.EDGE),('IRX',M.IRX),('IRX_REF',M.IRX_REF)]:
         assert M.sha(p)==M.PIN[k],k
     parent=M.read(M.OUT/'primary.json')
