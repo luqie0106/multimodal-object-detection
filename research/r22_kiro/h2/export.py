@@ -10,6 +10,8 @@ import torch
 from PIL import Image
 from contract import *
 sys.path.insert(0,str(ROOT))
+# Restore the proven R20 D-export interpreter's import overlay (fold.py __main__).
+sys.path.append(str(ROOT/'.r45-envs/rfdetr-lowenc/lib/python3.10/site-packages'))
 from r15_score import read
 from r7_rtdetr import candidate_box
 from e05_competition_eval import CLASSES
@@ -122,7 +124,7 @@ def run(rec):
                 rec.update(probe_seconds=times[-1]-T0,projected_seconds=projection)
                 report('probe.json',rec)
                 print("H2 probe",rec,flush=True)
-                if projection>=294:
+                if projection>=288:
                     raise RuntimeError('Probe estimates exhaust one-pass GPU cap')
     tmp=OUT/'XFinal-H-edge.tmp'; dst=OUT/'XFinal-H-edge.pt'
     torch.save(features,tmp);tmp.replace(dst)

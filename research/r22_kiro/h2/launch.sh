@@ -27,7 +27,7 @@ p="$PWD/.r45-envs/ltdetr/bin/python"
   t=$(date +%s); c=$(usage)
   { date -Is; echo "$H2_SOURCE"; sha256sum "$d"/source/h2/{contract.py,PROTOCOL.md,export.py,score.py,launch.sh}; } > "$d/export.start"
   set +e
-  /usr/bin/time -v -o "$d/export.time" timeout -k 2 296 "$p" -Bu "$d/source/h2/export.py"
+  /usr/bin/time -v -o "$d/export.time" timeout -k 2 290 "$p" -Bu "$d/source/h2/export.py"
   code=$?
   receipt "$code" "$(($(date +%s)-t))" "$(($(usage)-c))" > "$d/export.exit"
   exit "$code"
@@ -38,7 +38,7 @@ p="$PWD/runs/ops/r45-production-20261207/prodenv/bin/python"
 t=$(date +%s); c=$(usage)
 date -Is > "$d/score.start"
 set +e
-( ulimit -t 175; exec /usr/bin/time -v -o "$d/score.time" timeout -k 2 240 taskset -c 0 "$p" -Bu "$d/source/h2/score.py" )
+( ulimit -t 165; exec /usr/bin/time -v -o "$d/score.time" timeout -k 2 240 taskset -c 0 "$p" -Bu "$d/source/h2/score.py" )
 code=$?
 receipt "$code" "$(($(date +%s)-t))" "$(($(usage)-c))" > "$d/score.exit"
 exit "$code"
