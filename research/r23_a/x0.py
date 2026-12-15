@@ -263,7 +263,7 @@ def cloud(z):
                     lookup.setdefault(key,u)
             for h in range(splits[i],splits[i+1]):
                 b=z.b[h,:,j]
-                g=lookup[int(z.rep[h,j,0]),z.score[h,j],*b]
+                g=lookup[(int(z.rep[h,j,0]),z.score[h,j],*b)]
                 nself+=1
                 ids=np.flatnonzero((lab==lab[g]) & (np.arange(len(rows))!=g))
                 u=xy[ids]
