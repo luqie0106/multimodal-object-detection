@@ -1,0 +1,59 @@
+{
+  "approval": "Sentinel_1ac19527b1988191b6b26486ee810ca2",
+  "scope": "one FC26-Legacy competition package; owner submits manually",
+  "design_sha": "b1d6bae1c7920dd179827b4d2c4d1a0df22bcd6d",
+  "id": "FC26-Legacy",
+  "original_anchor_sha": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+  "head_sha": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+  "source_count": 26,
+  "total_wbf_weight": 46.5,
+  "native_scale": [
+    4,
+    46.5
+  ],
+  "historical_repeated_groups": [
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    [
+      16,
+      17,
+      21
+    ],
+    [
+      18,
+      20
+    ]
+  ],
+  "source_pins": {
+    "research/round8/box_api.py": "63d67343b94aad3a66344987b94769348ef9d381ed7ca91d49519f51f1147f27",
+    "research/r44/run.py": "c65c9a19f516740de4d7c2856b13cb799dda8dc5555812060e34d2371ef44333",
+    "research/r45_production/produce.py": "7791aa219410ca3376f980691deb0ec8fd76989f85327f5c60e846d42517002e",
+    "research/r44_production/common.py": "ff7ab501b68a14bc13bc63c82ed0e5bf102875bb503e1e1b0f03a9e9706f8504",
+    "research/r44_production/fusion.py": "9f5d9b0ba0b1bdf2b6e4c9e129459058d404b34868b79b964ef1eafbbbfa887b",
+    "postproc_eval.py": "cdb6f6eef11ee59e5a4c010347c018ad7e7bd2529c7c76c9a3803f559675d702",
+    "r38_r39_credit.py": "d0c24ff909899d9775ebeca9fbf9be78eccb8383faf24cdc6415b416f82fe249",
+    "r32_production.py": "84547be22435bba30e77f63ce42b0b8e0daf2b6983818ed5ec7673a0feb4d4cf"
+  },
+  "prodenv_versions": {
+    "numpy": "1.26.4",
+    "ensemble-boxes": "1.0.11"
+  },
+  "cpu_core_seconds": 1800,
+  "gpu_lock_seconds": 660,
+  "service_wall_seconds": 2400,
+  "memory_gib": 8,
+  "cuda_reserved_gib": 4.6,
+  "disk_bytes": 1610612736
+}
