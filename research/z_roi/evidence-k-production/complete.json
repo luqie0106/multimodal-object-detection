@@ -1,0 +1,94 @@
+{
+  "source": "080aef456c9345d7cab7415a72dd64e00d2b392d",
+  "approval": "Sentinel_6c91bd04d5788191b618df6bdc874f97",
+  "design": "f84c70fd7ecd1d78e6f2a13a15d420e61bdab7cf",
+  "outcome": "COMPLETE",
+  "error": null,
+  "exit_code": 0,
+  "limits": {
+    "cpu_s": 1680.0,
+    "wall_s": 2280.0,
+    "k_gpu_s": 240.0,
+    "sam_gpu_s": 600.0,
+    "gpu_total_s": 840.0,
+    "memory": 8589934592,
+    "reserved": 4939212390,
+    "disk": 2147483648
+  },
+  "stages": {
+    "k_plan": {
+      "exit": 0,
+      "wall_s": 10.175653800950386,
+      "cpu_s": 4.833698
+    },
+    "crop": {
+      "exit": 0,
+      "wall_s": 86.70616596704349,
+      "cpu_s": 96.544071
+    },
+    "fusion": {
+      "exit": 0,
+      "wall_s": 285.33938042097725,
+      "cpu_s": 284.36174700000004
+    },
+    "sam": {
+      "exit": 0,
+      "wall_s": 297.0553006689297,
+      "cpu_s": 297.430999
+    },
+    "emit_and_validate": {
+      "exit": 0,
+      "wall_s": 6.880766034009866,
+      "cpu_s": 6.767074999999977
+    }
+  },
+  "package": {
+    "hedges_in_top100": 5432,
+    "primaries_displaced": 5408,
+    "changed_final_images": 1000,
+    "shared_final_class_geometry_rows": 48796,
+    "shared_final_all_fields_rows": 43248,
+    "exit_code": 0,
+    "images": 1000,
+    "classes": 12,
+    "crc_pass": true,
+    "zip_path": "/home/luqie/projects/mmd/runs/production/k-ecdet1400-realhs-20261216a-receipt-resume/delivery/results.zip",
+    "zip_sha256": "b37f2b7684e6fe6fd86f90c3e4b188138c72bfbcb47f149920f9c25ad4d6834f",
+    "boxes": 100000,
+    "max_rows": 100,
+    "submitted": false
+  },
+  "cpu_core_seconds": 981.014321,
+  "wall_seconds": 994.8080648969626,
+  "attempt_cpu_s": 690.085959,
+  "attempt_wall_s": 686.3387389519485,
+  "first_complete_sha": "743ee3078c1c346d3ba2300d54b873507e3742c57e763602384a70cbd2924322",
+  "first_cpu_s": 275.928362,
+  "first_wall_s": 278.4693489279598,
+  "read_only_diagnostics_budgeted_cpu_s": 15.0,
+  "read_only_diagnostics_budgeted_wall_s": 30.0,
+  "gpu_seconds_per_phase": {
+    "crop": 86.75552228302695,
+    "sam": 297.1095248189522
+  },
+  "gpu_lock_seconds": 383.86504710197914,
+  "memory_peak": 8268312576,
+  "swap_max": 0,
+  "disk_bytes": 33505280,
+  "no_auto_submit": true,
+  "assets": {
+    "anchor.json": "e0841f3973810ab747ff5e7cb4d4d15c96dac698e7b11a5500190f853e1a9619",
+    "anchor_fusion.json": "22299b8aa4aeed71fbfe2edda24afa1a027e6dad0e4e14f12ae4018d3e48fd9c",
+    "inherited_anchor.json": "2bd272722da284ce33b5fcd29309df7d1df389ce3d06e0069a8a19e4fa021600",
+    "windows.json": "d2687e14a086d5ac8a5a14acf2d5b6fbdeea36e34d4c05d65ace5bec32ca7893",
+    "crop_admission.json": "b5a465e023d6e89e160ad652768af9300eaca4997ffd48d61dc681f07daa3ac6",
+    "crop.json": "3a1e5872cd5690e186a5ad10df42a769443749c34aa0e1b076e1f1111502e512",
+    "crops.jsonl.gz": "ad164064ae98e056eb9efb7ddc99a4420628d4f3d778aff88264c51043d5cf35",
+    "fusion.json": "48f0635ff01b04ce8403be411bdce6a6f4bfd4ce586cc91e0cf67a0ebeac436f",
+    "k_production_s0.json.gz": "e2bf6ebef0285d185401c17d461797bc8d79159c6a2a0b2e31060cdccd8b1e58",
+    "sam_admission.json": "ed7a91280988beb579ca8864779aa5a06c46b764eefca8018750a4e7f43bccef",
+    "sam.json": "2bc8710b2fa6a439fc10539b42fee2df564eba88139a7ff7e2b0c7f5a38bbc7b",
+    "package.json": "2e894b5d913b218523f0c32c235ab19522c81f3d0ef98e58b52ab4eb55c3110e",
+    "delivery/results.zip": "b37f2b7684e6fe6fd86f90c3e4b188138c72bfbcb47f149920f9c25ad4d6834f"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "k-ecdet1400-realhs-20261216a-receipt-resume",
+  "source": "080aef456c9345d7cab7415a72dd64e00d2b392d",
+  "design": "f84c70fd7ecd1d78e6f2a13a15d420e61bdab7cf",
+  "approval": "Sentinel_6c91bd04d5788191b618df6bdc874f97",
+  "index": 52,
+  "ahead": {
+    "e-side-realhs-20261216a": "done",
+    "sib0-exemplar-sibling-20261216a": "done",
+    "e-side-realhs-20261216a-receipt-resume": "done",
+    "z-roi-b700-20261216a": "done",
+    "da0-natural-recovery-20261216a": "done",
+    "z-roi-b700-20261216a-resume": "done",
+    "sib1-exemplar-sibling-20261216a": "done",
+    "sib1-exemplar-sibling-20261216a-score-recovery": "done",
+    "z-roi-b700-20261216a-cpu-score": "done",
+    "z-roi-k-mature-20261216a": "done",
+    "box-aff0-20261216a": "done"
+  },
+  "holds": [
+    "ecdet-dense-a700-20261216a",
+    "rf2-full-after-irx-deferred-20261216a"
+  ],
+  "task": {
+    "id": "k-ecdet1400-realhs-20261216a-receipt-resume",
+    "directory": "/home/luqie/projects/mmd/runs/production/k-ecdet1400-realhs-20261216a-receipt-resume/fifo",
+    "cwd": "/home/luqie/projects/mmd",
+    "gpu": false,
+    "authorized": true,
+    "stages": [
+      {
+        "name": "k_ecdet1400_hs",
+        "argv": [
+          "/usr/bin/python3",
+          "-Bu",
+          "/home/luqie/projects/mmd/runs/production/k-ecdet1400-realhs-20261216a-receipt-resume/source/one_shot.py",
+          "dispatch"
+        ],
+        "resume_argv": [
+          "/usr/bin/python3",
+          "-Bu",
+          "/home/luqie/projects/mmd/runs/production/k-ecdet1400-realhs-20261216a-receipt-resume/source/one_shot.py",
+          "dispatch"
+        ]
+      }
+    ],
+    "env": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "no_auto_submit": true
+}
