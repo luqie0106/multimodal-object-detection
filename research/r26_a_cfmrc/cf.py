@@ -83,6 +83,8 @@ class Wrapped(nn.Module):
             elif self.zero:m=self.black.expand_as(m)
             z=torch.stack(ad.backbone(v)).mean(0)
             f=z.transpose(1,2).contiguous().view(len(v),-1,v.shape[2]//16,v.shape[3]//16)
+        if self.training and getattr(self,'observe',None) is not None:
+            self.observe(f,targets)
         b=self.branch(m,f)
         if not self.training:self.rho=b.float().norm()/f.float().norm()
         z=f+b
@@ -102,7 +104,7 @@ def lr(n,total):
 def check_time():
     if cpu()+5>=float(os.environ['REMCPU']):raise TimeoutError('CPU budget')
     if torch.cuda.max_memory_reserved()>6.6*2**30:raise MemoryError('VRAM')
-def run_native(net,criterion,loader,steps,probe=None):
+def run_native(net,criterion,loader,steps,probe=None,record=None):
     ema=BranchEMA(net.branch,decay=.999,warmups=200)
     opt=torch.optim.AdamW(net.branch.parameters(),lr=lr(1,steps),weight_decay=1e-4)
     assert {id(p) for p in net.branch.parameters()}=={id(p) for g in opt.param_groups for p in g['params']}
@@ -143,8 +145,10 @@ def run_native(net,criterion,loader,steps,probe=None):
     try:
         for e in range(30):
             loader.set_epoch(e);guard.reset_epoch()
+            if record:record.begin(e)
             ts=train_one_epoch(True,sched,net,criterion,loader,opt,torch.device('cuda'),e,max_norm=.1,
                    print_freq=200,ema=ema,scaler=scaler)
+            if record:record.end(ts['loss'],ema,opt)
             print('epoch-end',e,ts['loss'],ema.updates,cpu(),flush=True)
     except AdmissionComplete:assert probe is not None and ema.updates==20
     finally:guard.remove()
