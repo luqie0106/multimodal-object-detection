@@ -1,0 +1,49 @@
+{
+  "approval": "Sentinel_77727dd7e17c819188af69170da5c9ee",
+  "scope": "one E-SIDE competition package; engineering does not submit",
+  "design_sha": "4ebf780e054e86017cc1e2968de15ea555b81f1f",
+  "id": "E-SIDE",
+  "original_anchor_sha": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+  "head_sha": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+  "source_count": 26,
+  "total_wbf_weight": 46.5,
+  "first_native": "C4Full",
+  "first_native_nms": 0.9,
+  "second_original": "Best79",
+  "second_candidate": "ECDetFull raw",
+  "second_native_nms": 0.7,
+  "candidate_contract": {
+    "precision": "BF16 autocast forward, FP32 postprocess",
+    "input_size": [
+      1024,
+      1024
+    ],
+    "topk": 300,
+    "nms": false,
+    "coordinates": "clipped-original-normalized-cxcywh",
+    "color": "RGB"
+  },
+  "row_format": [
+    "class",
+    "cx",
+    "cy",
+    "w",
+    "h",
+    "confidence"
+  ],
+  "ecdet_native_sha": "e7e366ae306a447a2053df772b18c6a7264decd4ee097cc22dc0fe83b20e00b4",
+  "ecdet_export_report_sha": "8cee7033f670b7c8ede40c0cafb0fd4b800593f36b6ec0e7caef4817388625b5",
+  "ecdet_checkpoint_sha": "1fbfbf7f325660cd2eba5c94a946661b79fce98f2b2ab000c70d1c239e31f937",
+  "stem_identity_sha": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931",
+  "native_scale": [
+    4,
+    46.5
+  ],
+  "max_per_image": 100,
+  "cpu_core_seconds": 1080,
+  "gpu_lock_seconds": 600,
+  "service_wall_seconds": 1800,
+  "memory_gib": 8,
+  "cuda_reserved_gib": 4.6,
+  "disk_bytes": 1610612736
+}
