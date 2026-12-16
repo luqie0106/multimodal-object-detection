@@ -10,7 +10,8 @@ cg=/sys/fs/cgroup$(awk -F: '$1=="0"{print $3}' /proc/self/cgroup)
     date -Is
     gitsha=$(cat "$here/SOURCE")
     printf 'source %s\n' "$gitsha"
-    cat "$cg"/cpuset.cpus.effective "$cg"/cpu.max "$cg"/memory.max "$cg"/memory.swap.max
+    grep ^Cpus_allowed_list /proc/self/status
+    cat "$cg"/cpu.max "$cg"/memory.max "$cg"/memory.swap.max
     ps -p "$$" -o pid,ni,psr,args
     df -h "$here"
     systemctl --user show "$cf" -p ActiveState -p AllowedCPUs -p MemoryCurrent -p MainPID
@@ -18,7 +19,7 @@ cg=/sys/fs/cgroup$(awk -F: '$1=="0"{print $3}' /proc/self/cgroup)
     cat /proc/pressure/memory /proc/pressure/io
     grep ^MemAvailable /proc/meminfo
 } > "$here/start.txt"
-test "$(cat "$cg"/cpuset.cpus.effective)" = 6
+test "$(awk '$1=="Cpus_allowed_list:"{print $2}' /proc/self/status)" = 6
 test "$(cat "$cg"/cpu.max)" = "100000 100000"
 test "$(cat "$cg"/memory.max)" = 3221225472
 test "$(cat "$cg"/memory.swap.max)" = 0
@@ -68,13 +69,13 @@ if [ "$cfon" = 1 ]; then
     fi
 fi
 if ! memory_guard; then printf 'pressure admission blocked\n' >> "$here/guard.txt"; exit 75; fi
-ulimit -t 1190
+ulimit -t 1185
 .r45-envs/ltdetr/bin/python -B "$here/r27.py" > "$here/run.log" 2>&1 &
 pid=$!
 bad=0; k=0; last=""
 while kill -0 "$pid" 2>/dev/null; do
     use=$(awk '$1=="usage_usec"{print $2}' "$cg/cpu.stat")
-    test "$use" -lt 1190000000 || { echo "cumulative CPU guard" >> "$here/guard.txt"; exit 124; }
+    test "$use" -lt 1185000000 || { echo "cumulative CPU guard" >> "$here/guard.txt"; exit 124; }
     if ! memory_guard; then bad=$((bad+1)); else bad=0; fi
     if [ "$bad" -ge 3 ]; then echo "shared memory/IO pressure guard" >> "$here/guard.txt"; exit 75; fi
     if [ "$cfon" = 1 ] && [ -n "$p" ] && [ -s "$p" ]; then
