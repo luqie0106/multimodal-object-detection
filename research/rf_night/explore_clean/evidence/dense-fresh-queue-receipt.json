@@ -1,0 +1,58 @@
+{
+  "authorization": "Sentinel_64e00f91b3fc8191a8049314b975c135",
+  "old_dense_cancelled": {
+    "spec": {
+      "id": "ecdet-dense-a700-20261216a-idleorder",
+      "authorized": true,
+      "directory": "/home/luqie/projects/mmd/runs/research/ecdet-dense-a700-20261216a-idleorder/fifo",
+      "cwd": "/home/luqie/projects/mmd",
+      "gpu": false,
+      "stages": [
+        {
+          "name": "denseA700",
+          "argv": [
+            "/bin/bash",
+            "/home/luqie/projects/mmd/runs/research/ecdet-dense-a700-20261216a-idleorder/dense_launch.sh"
+          ],
+          "resume_argv": [
+            "/bin/bash",
+            "/home/luqie/projects/mmd/runs/research/ecdet-dense-a700-20261216a-idleorder/dense_launch.sh"
+          ]
+        }
+      ]
+    },
+    "status": "cancelled",
+    "stage": 0,
+    "added": 1797431729.2369523,
+    "finished": 1797432190.407123,
+    "cancel_reason": "owner cancelled for clean restart"
+  },
+  "original_rf_done": "done",
+  "clean_no_checkpoint": true,
+  "queued": {
+    "spec": {
+      "id": "ecdet-dense-a700-20261216a-idleorder-fresh",
+      "authorized": true,
+      "directory": "/home/luqie/projects/mmd/runs/research/ecdet-dense-a700-20261216a-idleorder/fifo-fresh",
+      "cwd": "/home/luqie/projects/mmd",
+      "gpu": false,
+      "stages": [
+        {
+          "name": "denseA700",
+          "argv": [
+            "/bin/bash",
+            "/home/luqie/projects/mmd/runs/research/ecdet-dense-a700-20261216a-idleorder/dense_launch.sh"
+          ],
+          "resume_argv": [
+            "/bin/bash",
+            "/home/luqie/projects/mmd/runs/research/ecdet-dense-a700-20261216a-idleorder/dense_launch.sh"
+          ]
+        }
+      ]
+    },
+    "status": "queued",
+    "stage": 0,
+    "added": 1797432229.9636433,
+    "owner_release": "Sentinel_64e00f91b3fc8191a8049314b975c135"
+  }
+}

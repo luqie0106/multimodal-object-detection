@@ -1,0 +1,33 @@
+{
+  "mmd-rf2-full-exploratory-20261216a.service": {
+    "before": {
+      "ActiveState": "active",
+      "SubState": "running",
+      "InvocationID": "f2eb570472ad4f8bb9b2d4f2debf0bd7",
+      "MainPID": "521340"
+    },
+    "stop_returncode": 0,
+    "stderr": "",
+    "after": {
+      "ActiveState": "failed",
+      "SubState": "failed",
+      "InvocationID": "f2eb570472ad4f8bb9b2d4f2debf0bd7",
+      "MainPID": "0"
+    }
+  },
+  "mmd-ecdet-dense-a700-20261216a-idleorder.service": {
+    "before": {
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "InvocationID": "",
+      "MainPID": "0"
+    },
+    "after": {
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "InvocationID": "",
+      "MainPID": "0"
+    },
+    "stop": "already inactive"
+  }
+}
