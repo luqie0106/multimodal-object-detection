@@ -31,3 +31,5 @@ python3 runs/ops/training-queue/rf2-irx-serial-20261216a/promote_pending.py <候
 ### 后续修订：仅 HSE 可用隔离 CPU 独立执行
 
 [15:51:54 回执](evidence/hse-parallel-detach.txt)覆盖上一段 HSE 排队状态。新的负责人授权允许 A 运行时只并行执行 HSE CPU 单包。真实检查 A 的物理核心及 SMT、近期训练速率、主存、IO、磁盘后，用同一 `control.lock` 原子保留并注销了尚未被认领的 HSE 队列项，避免重复制包。HSE 单次独立服务绑定逻辑 CPU6（SMT 同胞 14 同样与 A 2–5/10–13 隔离），不拿 GPU 锁，不碰 A。FIFO 的 IRX→条件 Full 主线与依赖不动。额度仍未核实，只允许离线，无平台提交。接管与实际出包请分别查独立 HSE unit 和终端回执。
+
+独立 HSE 流程已经终止：agree_manifest SHA mismatch，实际退出 1，约 0.04634 核秒，未开始回放/未产出提交包。保留注销行，不恢复或重跑。不属于 A、IRX 或 Full 的共享资源失败；原依赖继续。
