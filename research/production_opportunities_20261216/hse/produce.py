@@ -105,10 +105,14 @@ def run():
     require(len(rules_sha) == 64, "No verified eligibility hash")
     pin(rules_path, rules_sha, "Competition eligibility")
     rules = simple_read(rules_path)
-    require(rules["project_id"] == 10900305 and rules["rules_verified_for_local_candidate"] is True
-            and rules["submit_quota_verified"] is True and bool(rules["quota_source"])
-            and rules["retains_best_score"] is True and rules["course_rules_pdf_sha256"] == FROZEN["rules_pdf"],
-            "Competition rules, quota or best-score gate not verified")
+    require(rules["project_id"] == 10900305 and rules["rules_checked_for_local_candidate"] is True
+            and rules["known_multihypothesis_conflict"] is False and rules["retains_best_score"] is True
+            and rules["course_rules_pdf_sha256"] == FROZEN["rules_pdf"]
+            and rules["submit_quota_verified"] is False
+            and rules["quota_status"] == "unverified_waived_for_offline_package_only"
+            and rules["offline_quota_waiver_message_id"] == "Sentinel_8f2a8b077c348191b0db7fd928f6ece6"
+            and rules["submission_authorized"] is False,
+            "Competition rules or express offline-only quota waiver not confirmed")
 
     # Only the dispatched service, after the above gates, opens official Test1000-derived assets.
     root = Path.cwd()
