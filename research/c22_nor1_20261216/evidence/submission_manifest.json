@@ -1,0 +1,16 @@
+{
+  "recipe": "C22-noR1",
+  "format": "results.zip; one six-field TXT per RGB image; no nested paths",
+  "images": 1000,
+  "class_id_range": [
+    0,
+    11
+  ],
+  "max_rows_per_image": 100,
+  "prediction_rows": 100000,
+  "archive_sha256": "005416e736e2f46745e46a614335b43eed8bd7210958c34bc9a9b4e9656c4dc4",
+  "original_reference_sha256": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+  "recipe_revision": "38a3f87a07f0734240661a5863128aff57b7e1cc",
+  "implementation_revision": "f59db65c41f584a1c2a3d4bf5bec81f18ddd9a46",
+  "method": "22 actual WBF streams; remove only original slots 7-10. Fixed C4/Best bypass 4/46.5, TransferExpanded + SAM33 + Agree20 + HS; read-only inference and fusion"
+}
