@@ -23,10 +23,16 @@ def config():
     assert m['automatic_submission'] is False and m['submission_limit_checked'] is False
     base=Path(m['production_directory'])
     entry=Path(m['entry_path']);manifest=Path(m['manifest_path']);rules=Path(m['rules_receipt_path'])
-    assert m['argv'] in (['/bin/bash',str(entry)],['/usr/bin/python3','-Bu',str(entry)])
+    python=ROOT/'runs/ops/r45-production-20261207/prodenv/bin/python'
+    assert m['argv']==[str(python),'-Bu',str(entry)] and python.is_file()
     assert base.is_relative_to(ROOT/'runs/production') and entry.is_relative_to(base) and manifest.is_relative_to(base)
     assert base.name=='hse-original-anchor-20261216a' and m['unit']=='mmd-hse-original-anchor-20261216a.service'
     assert rules.is_relative_to(base) and sha(rules)==m['rules_receipt_sha256']
+    receipt=read(rules)
+    assert receipt['project_id']==10900305 and receipt['rules_checked_for_local_candidate'] is True
+    assert receipt['known_multihypothesis_conflict'] is False and receipt['retains_best_score'] is True
+    assert receipt['submit_quota_verified'] is False and receipt['submission_authorized'] is False
+    assert receipt['offline_quota_waiver_message_id']==QUOTA_WAIVER and receipt['original_approval_message_id']==APPROVAL
     assert sha(entry)==m['entry_sha256'] and sha(manifest)==m['manifest_sha256']
     return m
 
