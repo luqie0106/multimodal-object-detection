@@ -70,7 +70,7 @@ def split():
         if not (D/(key+'.json')).exists():write(key+'.json',dict(d,images=im,annotations=anns))
         info[key]=dict(images=len(ids),scenes=len(choose),ann_sha=sha(D/(key+'.json')),gt=len(anns),
              counts=np.bincount([x['category_id'] for x in anns],minlength=12).tolist(),
-             heights=Counter(x['height'] for x in im),steps=30*(len(ids)//2))
+             heights=Counter(str(x['height']) for x in im),steps=30*(len(ids)//2))
         return len(ids)
     n=save('H0',b,bg,bins[0]);assert save('H1',b,bg,bins[1])+n==700
     keys=sorted(set(ag.values()));np.random.default_rng(20261221).shuffle(keys)
