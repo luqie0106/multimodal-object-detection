@@ -107,9 +107,11 @@ def seal_a(wait=False):
     ck=A/'A/last.ckpt'
     assert ck.is_file() and ck.stat().st_size and ck==Path(rec['checkpoint'])
     assert read(A/'A/admission.json')['passed'] is True
+    if wait: assert sha(ck)==rec['sha']
     b=read(A/'A/B.json')
     assert b['images']==700 and 0<b['rows']<=210000
     assert (A/'A/B.json.gz').stat().st_size>0
+    if wait: assert sha(A/'A/B.json.gz')==b['sha']
     return dict(verdict=rep['verdict'],checks=rep['checks'],checkpoint_sha256=rec['sha'],B_candidate_sha256=b['sha'],
                 result_sha256=sha(A/'result.json'),run_sha256=sha(A/'run.jsonl'),
                 terminal=last,gpu_lock_s=gpu,unit_status=live)
@@ -123,7 +125,14 @@ def irx_ok(child):
     assert rec['images']==1000 and len(rec['zip_sha256'])==64 and int(rec['zip_sha256'],16)>0
     z=Path(rec['zip_path']).resolve()
     assert z.is_relative_to(I.resolve()) and z.name=='results.zip' and z.stat().st_size>0
-    assert 'resources' in rec
+    assert rec['crc_pass'] is True and rec['classes']==12 and 0<rec['max_rows']<=100
+    assert rec['gpu_lock_released'] is True and rec['submitted'] is False and rec['no_test_training'] is True
+    resource=rec['resources']
+    assert 0<resource['cpu_core_seconds']<=1440 and 0<=resource['gpu_lock_seconds']<=600
+    assert 0<resource['service_wall_seconds']<=1920 and resource['memory_peak_bytes']<=8*2**30
+    assert resource['disk_bytes']<=int(1.5*2**30)
+    assert rec['A_handoff']==read(I/'source/handoff.json')
+    assert rec['source_sha256']==sha(I/'source/SHA256SUMS')
     assert child.get('complete_sha256') in (None,sha(p))
     return dict(receipt_sha256=sha(p),zip_sha256=rec['zip_sha256'],zip_bytes=z.stat().st_size)
 
@@ -154,6 +163,9 @@ def fifo_stage(key):
             release()
             spec=read(P/'irx.systemd.json')
             assert spec['path']==str(I) and not (I/'complete.json').exists()
+            assert sha(I/'source/run.py')==read(P/'irx.admitted.json')['source_sha256']
+            write(I/'source/handoff.json',dict(run=I.name,recipe='IRX Real-Real x2; single HS',
+                  rules_checked=True,A_result_sha256=a['result_sha256'],A_log_sha256=a['run_sha256']))
             child=child_task(IUNIT,spec['argv'])
             write(P/'irx.child.json',child)
             evidence=irx_ok(child)
