@@ -23,7 +23,7 @@
 
 - CPU **5.6176 核秒**，子进程墙钟 **5.7024 秒**，FIFO 从领取至 done 约 **6.17 秒**；cgroup 峰值 **364,929,024 bytes**，禁 swap，绑一逻辑核、低优先级，盘约 0.3 MB，**零 GPU、未获取 GPU 锁**。systemd 提示显式 CPUAccounting 已废弃，但仍正常返回 CPUUsageNSec；仅使用真实读数。
 - 初次登记碰到原 FIFO 的已取消占位检查并在入队前拦下；仅更正占位识别，成功登记后在尚未领取时更正 systemd 服务参数兼容，未改 [survey.py](survey.py) 或阈值，没有重跑。原终态与数据 SHA 已核对；没有任何图像读取、H600/Test1000 读取、模型下载、拟合、推理、生产变更或 main 修改。
-- [完整汇总](evidence/sib0.result.json) · [登记](evidence/queue.json) · [实际源](evidence/source/ready.json) · [子服务回执](evidence/service.json) · [持久日志](evidence/service.log) · [FIFO 阶段](evidence/fifo/sib0.result.json) · [终态与哈希](evidence/terminal.txt)。无标签请求只留在 TX 独立运行目录，248,455 bytes，SHA256 `9b656b9c4fc61977ca2ee3e8cf1d752d207b6409c5feb06042417c41b562092a`；不把逐图坐标、标签或预测推 Git。
+- [完整汇总](evidence/sib0.result.json) · [登记](evidence/queue.json) · [实际源](evidence/source/ready.json) · [子服务回执](evidence/service.json) · [持久日志](evidence/service-transcript.txt) · [FIFO 阶段](evidence/fifo/sib0.result.json) · [终态与哈希](evidence/terminal.txt)。无标签请求只留在 TX 独立运行目录，248,455 bytes，SHA256 `9b656b9c4fc61977ca2ee3e8cf1d752d207b6409c5feb06042417c41b562092a`；不把逐图坐标、标签或预测推 Git。
 
 ## 并行只读：Depth 合同仍未确认
 
