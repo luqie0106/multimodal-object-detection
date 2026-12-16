@@ -1,0 +1,86 @@
+{
+  "approval": "Sentinel_22e1872d99f88191bbe24a04eab93374",
+  "observed": "2026-12-16T22:53:33.398457+08:00",
+  "state_paused": false,
+  "observed_rows": [
+    {
+      "spec": {
+        "id": "ecdet-dense-a700-20261216a-mosaiclog",
+        "authorized": true,
+        "directory": "/home/luqie/projects/mmd/runs/research/ecdet-dense-a700-20261216a-mosaiclog/fifo",
+        "cwd": "/home/luqie/projects/mmd",
+        "gpu": false,
+        "stages": [
+          {
+            "name": "denseA700",
+            "argv": [
+              "/bin/bash",
+              "/home/luqie/projects/mmd/runs/research/ecdet-dense-a700-20261216a-mosaiclog/dense_launch.sh"
+            ],
+            "resume_argv": [
+              "/bin/bash",
+              "/home/luqie/projects/mmd/runs/research/ecdet-dense-a700-20261216a-mosaiclog/dense_launch.sh"
+            ]
+          }
+        ]
+      },
+      "status": "running",
+      "stage": 0,
+      "added": 1797432569.0061853,
+      "started": 1797432569.9304857,
+      "pid": 523875
+    },
+    {
+      "spec": {
+        "id": "rf2-full-exploratory-20261216c-after-dense",
+        "directory": "/home/luqie/projects/mmd/runs/research/rf2-full-exploratory-20261216c-after-dense/fifo",
+        "cwd": "/home/luqie/projects/mmd",
+        "gpu": false,
+        "authorized": true,
+        "stages": [
+          {
+            "name": "gate",
+            "argv": [
+              "/usr/bin/python3",
+              "-Bu",
+              "/home/luqie/projects/mmd/runs/research/rf2-full-exploratory-20261216c-after-dense/src/full_explore.py",
+              "dispatch"
+            ],
+            "resume_argv": [
+              "/usr/bin/python3",
+              "-Bu",
+              "/home/luqie/projects/mmd/runs/research/rf2-full-exploratory-20261216c-after-dense/src/full_explore.py",
+              "dispatch"
+            ]
+          }
+        ],
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "OMP_NUM_THREADS": "1"
+        }
+      },
+      "status": "queued",
+      "stage": 0,
+      "added": 1797432775.8322272
+    }
+  ],
+  "units": {
+    "ecdet-dense-a700-20261216a-mosaiclog": {
+      "ActiveState": "active",
+      "SubState": "running",
+      "InvocationID": "9f2c519495614f6490bd9f758e5e6d0d",
+      "MainPID": "523880",
+      "ExecMainStartTimestamp": "Wed 2026-12-16 22:49:29 CST"
+    },
+    "rf2-full-exploratory-20261216c-after-dense": {
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "InvocationID": "",
+      "MainPID": "0",
+      "ExecMainStartTimestamp": ""
+    }
+  },
+  "no_resume": true,
+  "production": false
+}
