@@ -69,13 +69,13 @@ if [ "$cfon" = 1 ]; then
     fi
 fi
 if ! memory_guard; then printf 'pressure admission blocked\n' >> "$here/guard.txt"; exit 75; fi
-ulimit -t 1185
-.r45-envs/ltdetr/bin/python -B "$here/r27.py" > "$here/run.log" 2>&1 &
+ulimit -t 1150
+runs/ops/r45-production-20261207/prodenv/bin/python -B "$here/r27.py" > "$here/run.log" 2>&1 &
 pid=$!
 bad=0; k=0; last=""
 while kill -0 "$pid" 2>/dev/null; do
     use=$(awk '$1=="usage_usec"{print $2}' "$cg/cpu.stat")
-    test "$use" -lt 1185000000 || { echo "cumulative CPU guard" >> "$here/guard.txt"; exit 124; }
+    test "$use" -lt 1150000000 || { echo "cumulative CPU guard" >> "$here/guard.txt"; exit 124; }
     if ! memory_guard; then bad=$((bad+1)); else bad=0; fi
     if [ "$bad" -ge 3 ]; then echo "shared memory/IO pressure guard" >> "$here/guard.txt"; exit 75; fi
     if [ "$cfon" = 1 ] && [ -n "$p" ] && [ -s "$p" ]; then
