@@ -1,0 +1,57 @@
+{
+  "verification": "read only; no replay, no SAM, no package",
+  "executed_sha": "68ad52eb4679668f63ffb19e259acc477c48c90b",
+  "failure": {
+    "status": "failed",
+    "exit_code": 1,
+    "error": "RuntimeError('fusion exit 1')",
+    "resources": {
+      "cpu_core_seconds": 309.186546,
+      "gpu_lock_seconds": 0,
+      "service_wall_seconds": 311.2631388719892,
+      "memory_peak_bytes": 5450743808,
+      "disk_bytes": 5742825,
+      "stages": {
+        "anchor": {
+          "exit_code": 0,
+          "wall_seconds": 7.005848761997186
+        },
+        "fusion": {
+          "exit_code": 1,
+          "wall_seconds": 304.2468235990964
+        }
+      }
+    }
+  },
+  "anchor_archive_sha": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+  "anchor_s0_sha": "b78ef0b7314f23e3a7fb27761abab3daec6c8271c558c58212a6002faa308b74",
+  "anchor_receipt_sha": "e0841f3973810ab747ff5e7cb4d4d15c96dac698e7b11a5500190f853e1a9619",
+  "producer_source_manifest_sha": "27e0b75b96547ecf6af8ac9a5c873e626218da6649f0d39e8dc80a2e3007faea",
+  "novel_s0_sha": "08a1ea31e3b75a66e05dfd7a004f9af33ee5fa3a92e3242d651b6f25caa2f996",
+  "fusion_log_sha": "d9b48a06ed707c582f8dca5cef777a0c9e6ab74d4fe07e43e3af528940a7c4bf",
+  "input_donor_report_sha": "8cee7033f670b7c8ede40c0cafb0fd4b800593f36b6ec0e7caef4817388625b5",
+  "input_donor_cache_sha": "e7e366ae306a447a2053df772b18c6a7264decd4ee097cc22dc0fe83b20e00b4",
+  "three_ways_stem_equal": true,
+  "images": 1000,
+  "counts": {
+    "old_rows": 99980,
+    "new_rows": 99990,
+    "changed_images": 1000,
+    "equal_geometry_rows": 94848,
+    "equal_all_fields_rows": 89364
+  },
+  "attribution_counts": "not saved due to JSON int64; not inferred",
+  "official_resources_untouched": true,
+  "failure_sha256": "8f1645c926fd65e5b46580a722bc9fd803757e2c3d74001a17d6e38ca3e1020f",
+  "readonly_inspection": {
+    "cpu_core_seconds": 0.49,
+    "wall_seconds": 0.5,
+    "gpu_seconds": 0,
+    "memory_peak_kib": 98908
+  },
+  "cumulative_remaining_after_inspection": {
+    "cpu_core_seconds": 770.323454,
+    "gpu_lock_seconds": 600,
+    "service_wall_seconds": 1488.2368611280108
+  }
+}
