@@ -1,0 +1,110 @@
+{
+  "frozen": "758d7f133e136d9b3265f34aed2075d79a83a943",
+  "asset_sha": {
+    "/home/luqie/projects/mmd/runs/research/r28-k-local-response-20261216/r28.py": "8d9e67a74c581e70e83e89c7ce1f23b0147f33f8d35eebe8dba33b85b08ec5d3",
+    "/home/luqie/projects/mmd/runs/research/r28-k-local-response-20261216/lib/r27.py": "4668e0998fee6e9c04b05fc0d5329718488edac563f3f027f396d048eeac1098",
+    "/home/luqie/projects/mmd/runs/research/c3r-20261214a/B.json": "3a5e334c61ebf374c2dd00e3213503171b71564f71c5ac66ea538074ce12a34a",
+    "/home/luqie/projects/mmd/runs/research/r29-opportunity-20261216a/AP.npz": "c1c85ffc53322df6622131cb988ab0871b20f0973451a1229b19eb92ae88665a",
+    "/home/luqie/projects/mmd/runs/research/r29-opportunity-20261216a/matches.npz": "9e89bee758310a6a456c7eab2e4eeef7b10027fb0b0ed49c3de34f2c87f30b38"
+  },
+  "threads": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libopenblas",
+      "filepath": "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/lib/python3.10/site-packages/numpy.libs/libopenblas64_p-r0-0cf96a72.3.23.dev.so",
+      "version": "0.3.23.dev",
+      "threading_layer": "pthreads",
+      "architecture": "Cooperlake"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/lib/python3.10/site-packages/scipy.libs/libscipy_openblas-68440149.so",
+      "version": "0.3.28",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libgomp",
+      "filepath": "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/lib/python3.10/site-packages/scikit_learn.libs/libgomp-a34b3233.so.1.0.0",
+      "version": null
+    }
+  ],
+  "W0_mapping_exact": true,
+  "order_exact": true,
+  "images": 700,
+  "scenes": 290,
+  "counts": [
+    2139,
+    48,
+    1165,
+    221,
+    325,
+    209,
+    510,
+    29,
+    470,
+    101,
+    71,
+    8
+  ],
+  "cols": [
+    "person",
+    "boat",
+    "animal",
+    "seat",
+    "sign",
+    "bicycle",
+    "car",
+    "ball",
+    "light",
+    "garbage can",
+    "uav",
+    "tricycle"
+  ],
+  "TPs": {
+    "W0": [
+      4792,
+      4685,
+      4488,
+      4243,
+      3861,
+      3314,
+      2668,
+      1894,
+      1126,
+      377
+    ],
+    "PAIR": [
+      4791,
+      4684,
+      4486,
+      4241,
+      3862,
+      3309,
+      2671,
+      1891,
+      1127,
+      375
+    ],
+    "P": [
+      4790,
+      4686,
+      4488,
+      4240,
+      3861,
+      3312,
+      2681,
+      1893,
+      1127,
+      361
+    ]
+  }
+}
