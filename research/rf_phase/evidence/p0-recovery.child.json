@@ -1,0 +1,42 @@
+{
+  "command": [
+    "systemd-run",
+    "--user",
+    "--wait",
+    "--unit=mmd-rf-phase-p0-recovery-20261216a.service",
+    "--working-directory=/home/luqie/projects/mmd",
+    "--property=Type=exec",
+    "--property=RuntimeMaxSec=1194",
+    "--property=MemoryMax=6G",
+    "--property=MemorySwapMax=0",
+    "--property=Nice=19",
+    "--property=IOSchedulingClass=idle",
+    "--property=CPUQuota=100%",
+    "--property=CPUAffinity=2",
+    "--property=UMask=0077",
+    "--property=TasksMax=40",
+    "--property=KillMode=control-group",
+    "--property=TimeoutStopSec=3",
+    "--property=Restart=no",
+    "--property=StandardOutput=append:/home/luqie/projects/mmd/runs/research/rf-phase-p0-recovery-20261216a/service.log",
+    "--property=StandardError=append:/home/luqie/projects/mmd/runs/research/rf-phase-p0-recovery-20261216a/service.log",
+    "--setenv=CUDA_VISIBLE_DEVICES=",
+    "--setenv=HF_HUB_OFFLINE=1",
+    "--setenv=TRANSFORMERS_OFFLINE=1",
+    "--setenv=PYTHONDONTWRITEBYTECODE=1",
+    "/usr/bin/python3",
+    "/home/luqie/projects/mmd/runs/research/rf-phase-p0-recovery-20261216a/src-v2/recover.py"
+  ],
+  "begun": 1797412413.5741124,
+  "ended": 1797412482.7260442,
+  "exit_code": 0,
+  "unit_status": {
+    "LoadState": "not-found",
+    "ActiveState": "inactive",
+    "SubState": "dead",
+    "InvocationID": "",
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0"
+  }
+}
