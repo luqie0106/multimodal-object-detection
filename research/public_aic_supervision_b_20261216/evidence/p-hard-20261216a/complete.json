@@ -1,0 +1,30 @@
+{
+  "status": "ENGINEERING_STOP",
+  "decision": null,
+  "error": "RuntimeError('admit exited 1; see archived stage log')",
+  "source": "ba26261daa391b08ec837245816d816c83440222",
+  "amendment": "dcb505d4ea1e3a25d77dbf27c163a22cfb0c656a",
+  "stages": [],
+  "caps": {
+    "gpu_lock_seconds": 360,
+    "cpu_core_seconds": 720,
+    "wall_seconds": 600,
+    "memory_bytes": 7516192768,
+    "reserved_bytes": 4294967296,
+    "disk_bytes": 1610612736
+  },
+  "gpu_lock_seconds": 0.0,
+  "gpu_lock_by_stage": {
+    "train": 0.0,
+    "export": 0.0
+  },
+  "cpu_core_seconds": 4.646273,
+  "wall_seconds": 5.418916902970523,
+  "memory_peak_bytes": 1423937536,
+  "disk_bytes": 245760,
+  "swap_bytes": 0,
+  "process_exit_code": 1,
+  "assets": {
+    "inputs.json": "02b088f7551c3d39c94d558d13ca0914b25137ec0ae23fad970a751b29d6b292"
+  }
+}
