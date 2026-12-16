@@ -1,0 +1,17 @@
+{
+  "recipe": "E-SIDE",
+  "format": "results.zip; one six-field TXT per RGB image; no nested paths",
+  "images": 1000,
+  "class_id_range": [
+    0,
+    11
+  ],
+  "max_rows_per_image": 100,
+  "prediction_rows": 100000,
+  "archive_sha256": "1ae945adbc802d142e1773cb800d195c761e6be1e4ef1c95991b5dd1f2c462e9",
+  "original_reference_sha256": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+  "recipe_revision": "4ebf780e054e86017cc1e2968de15ea555b81f1f",
+  "implementation_revision": "68ad52eb4679668f63ffb19e259acc477c48c90b",
+  "receipt_continuation_revision": "d19c07a6a1cd391a2310f9dad4d6f2bacb59584d",
+  "method": "Frozen 26-stream WBF; replace the second native bypass source by existing ECDet Full50 candidates; fixed TransferExpanded + SAM33 + Agree20 + HS"
+}

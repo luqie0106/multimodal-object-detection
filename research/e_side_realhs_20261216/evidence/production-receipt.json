@@ -1,0 +1,87 @@
+{
+  "status": "complete",
+  "exit_code": 0,
+  "anchor_sha256": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+  "anchor_exact": true,
+  "images": 1000,
+  "classes": 12,
+  "crc_pass": true,
+  "max_rows": 100,
+  "zip_sha256": "1ae945adbc802d142e1773cb800d195c761e6be1e4ef1c95991b5dd1f2c462e9",
+  "boxes": 100000,
+  "resources": {
+    "cpu_core_seconds": 498.25734500000004,
+    "gpu_lock_seconds": 182.99711026297882,
+    "service_wall_seconds": 502.2008759060409,
+    "memory_peak_bytes": 5450743808,
+    "disk_bytes": 14098890,
+    "stages": {
+      "anchor": {
+        "exit_code": 0,
+        "wall_seconds": 7.005848761997186
+      },
+      "fusion": {
+        "exit_code": 1,
+        "wall_seconds": 304.2468235990964
+      },
+      "sam": {
+        "exit_code": 0,
+        "wall_seconds": 182.95166851999238
+      },
+      "emit": {
+        "exit_code": 0,
+        "wall_seconds": 7.063824111013673
+      }
+    }
+  },
+  "sam": {
+    "counts": {
+      "images_encoded": 983,
+      "new_unique_prompts": 4946,
+      "rows_anchor": 94865,
+      "rows_new": 5125
+    },
+    "peak_reserved_bytes": 2944401408,
+    "wall_s": 178.3030046490021,
+    "exit_code": 0,
+    "model_commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+    "detector_forward": 0
+  },
+  "no_test_training": true,
+  "no_test_tuning": true,
+  "changed_final_images": 999,
+  "shared_final_class_geometry_rows": 95097,
+  "shared_final_all_fields_rows": 89058,
+  "hedges_in_top100": 5402,
+  "primaries_displaced": 5392,
+  "gpu_lock_released": true,
+  "fusion": {
+    "counts": {
+      "changed_images": 1000,
+      "s0_same_geometry_rows": 94848,
+      "s0_identical_rows": 89364
+    },
+    "images": 1000,
+    "boxes": 99990,
+    "coarse_stage_runtime_seconds": 304.2468235990964,
+    "receipt_recovered": true,
+    "original_failure_sha256": "8f1645c926fd65e5b46580a722bc9fd803757e2c3d74001a17d6e38ca3e1020f",
+    "original_fusion_log_sha256": "d9b48a06ed707c582f8dca5cef777a0c9e6ab74d4fe07e43e3af528940a7c4bf",
+    "exact_proposal_attribution_counts": "unavailable: original aggregate scalar values lost when receipt serialization failed; not inferred or rerun",
+    "original_s0_exact_images": 1000,
+    "pool_weight": 46.5,
+    "design_sha": "4ebf780e054e86017cc1e2968de15ea555b81f1f",
+    "donor_candidate_sha256": "e7e366ae306a447a2053df772b18c6a7264decd4ee097cc22dc0fe83b20e00b4",
+    "donor_checkpoint_sha256": "1fbfbf7f325660cd2eba5c94a946661b79fce98f2b2ab000c70d1c239e31f937",
+    "donor_report_sha256": "8cee7033f670b7c8ede40c0cafb0fd4b800593f36b6ec0e7caef4817388625b5",
+    "same_wbf_pre200_and_c4_bypass": true,
+    "source_count": 26,
+    "native_bypass_coefficients": [
+      0.08602150537634409,
+      0.08602150537634409
+    ]
+  },
+  "receipt_only_continuation": true,
+  "continuation_source_manifest_sha256": "19eac9bb6ec56fc7fab2df3e935a3410933746e30f4f0379f856ace4a044a3b9",
+  "archive_bytes": 2496547
+}
