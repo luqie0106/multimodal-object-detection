@@ -53,7 +53,10 @@ def source():
 def before(s, pos, terminal=False):
     positions = {t["spec"]["id"]:(j,t["status"]) for j,t in enumerate(s["tasks"])}
     assert not s["paused"]
-    assert HOLDS <= s.get("task_holds",{}).keys() and not HOLDS & positions.keys()
+    assert HOLDS <= s.get("task_holds",{}).keys()
+    # Original FIFO retains a cancelled stage-0 marker when moving a task to hold.
+    assert all(t["status"]=="cancelled" and t["stage"]==0 and not t.get("pid")
+               for t in s["tasks"] if t["spec"]["id"] in HOLDS)
     for k in PROD:
         assert k in positions and positions[k][0] < pos
         assert positions[k][1] in (TERMINAL if terminal else TERMINAL|{"running","queued"})
