@@ -1,0 +1,1163 @@
+{
+  "arm": "G",
+  "from_checkpoint": "4d6a247891b5fdbb8d9916d27ef0c31b3bbe1e0b75b3602d25ef62cd5f495748",
+  "seed": 46,
+  "guarded_source": {
+    "/home/luqie/projects/mmd/runs/research/c3r-20261214a/A.json": "69f8802e854f4fb58b7cc062e6b04bbb57aa93d2f27dcb5d9896e55c9f661665",
+    "/home/luqie/projects/mmd/runs/research/c3r-20261214a/A-manifest.txt": "98422525e17fdd0594de57fd44feb60a7c3b7154d25d19e45a5ad3587763f09e",
+    "/home/luqie/projects/mmd/runs/research/c3r-20261214a/split.json": "d17a87e550f0bef689b9fba5b6e3b46882f6c820addfdc6b75f66f314036f2d3",
+    "/home/luqie/projects/mmd/runs/research/c3r-20261214a/cfg/ecdet/ecdet_x_tx_1024_mmd_formal.yml": "463f51b9594cc0219f8716073aa8e43952607d4ef0b70699556942928fd779f0",
+    "/home/luqie/projects/mmd/runs/research/c3r-20261214a/src/quality.py": "e0fe08342f8d003f829467f6de753d593bf4025f4209834af81711a621822f68",
+    "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/source-guarded-04/ecdetseg/engine/edgecrafter/decoder.py": "78e196166407f6cd5086913291d8c7533c420a6eae1252bf038ef6fa1b170eef",
+    "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/source-guarded-04/ecdetseg/engine/edgecrafter/criterion.py": "561e20b547f88937a875cd4553e517b20fbd558a826b7c0bf0edaa42af0d3e26",
+    "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/source-guarded-04/ecdetseg/engine/solver/ec_engine.py": "0ddbdd5032433e79867c3eddcc945177a56ad79f8d4b351bf3be21b9908b60c4",
+    "/home/luqie/projects/mmd/runs/research/ecdet_x_migration_20261209/source-guarded-04/ecdetseg/engine/data/transforms/container.py": "9a083cf5fb54946787b4c7848dfc379e632e4c675d828a09bbc0523e83b359d9"
+  },
+  "epochs": [
+    48,
+    49
+  ],
+  "trainable": {
+    "encoder.0.layers.0.self_attn.in_proj_weight": [
+      768,
+      256
+    ],
+    "encoder.0.layers.0.self_attn.in_proj_bias": [
+      768
+    ],
+    "encoder.0.layers.0.self_attn.out_proj.weight": [
+      256,
+      256
+    ],
+    "encoder.0.layers.0.self_attn.out_proj.bias": [
+      256
+    ],
+    "encoder.0.layers.0.linear1.weight": [
+      2048,
+      256
+    ],
+    "encoder.0.layers.0.linear1.bias": [
+      2048
+    ],
+    "encoder.0.layers.0.linear2.weight": [
+      256,
+      2048
+    ],
+    "encoder.0.layers.0.linear2.bias": [
+      256
+    ],
+    "encoder.0.layers.0.norm1.weight": [
+      256
+    ],
+    "encoder.0.layers.0.norm1.bias": [
+      256
+    ],
+    "encoder.0.layers.0.norm2.weight": [
+      256
+    ],
+    "encoder.0.layers.0.norm2.bias": [
+      256
+    ],
+    "lateral_convs.0.conv.weight": [
+      256,
+      256,
+      1,
+      1
+    ],
+    "lateral_convs.0.norm.weight": [
+      256
+    ],
+    "lateral_convs.0.norm.bias": [
+      256
+    ],
+    "lateral_convs.1.conv.weight": [
+      256,
+      256,
+      1,
+      1
+    ],
+    "lateral_convs.1.norm.weight": [
+      256
+    ],
+    "lateral_convs.1.norm.bias": [
+      256
+    ],
+    "fpn_blocks.0.cv1.conv.weight": [
+      512,
+      256,
+      1,
+      1
+    ],
+    "fpn_blocks.0.cv1.norm.weight": [
+      512
+    ],
+    "fpn_blocks.0.cv1.norm.bias": [
+      512
+    ],
+    "fpn_blocks.0.cv2.0.conv1.conv.weight": [
+      384,
+      256,
+      1,
+      1
+    ],
+    "fpn_blocks.0.cv2.0.conv1.norm.weight": [
+      384
+    ],
+    "fpn_blocks.0.cv2.0.conv1.norm.bias": [
+      384
+    ],
+    "fpn_blocks.0.cv2.0.bottlenecks.0.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "fpn_blocks.0.cv2.0.bottlenecks.0.conv1.norm.weight": [
+      192
+    ],
+    "fpn_blocks.0.cv2.0.bottlenecks.0.conv1.norm.bias": [
+      192
+    ],
+    "fpn_blocks.0.cv2.0.bottlenecks.0.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "fpn_blocks.0.cv2.0.bottlenecks.0.conv2.norm.weight": [
+      192
+    ],
+    "fpn_blocks.0.cv2.0.bottlenecks.0.conv2.norm.bias": [
+      192
+    ],
+    "fpn_blocks.0.cv2.0.bottlenecks.1.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "fpn_blocks.0.cv2.0.bottlenecks.1.conv1.norm.weight": [
+      192
+    ],
+    "fpn_blocks.0.cv2.0.bottlenecks.1.conv1.norm.bias": [
+      192
+    ],
+    "fpn_blocks.0.cv2.0.bottlenecks.1.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "fpn_blocks.0.cv2.0.bottlenecks.1.conv2.norm.weight": [
+      192
+    ],
+    "fpn_blocks.0.cv2.0.bottlenecks.1.conv2.norm.bias": [
+      192
+    ],
+    "fpn_blocks.0.cv2.0.bottlenecks.2.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "fpn_blocks.0.cv2.0.bottlenecks.2.conv1.norm.weight": [
+      192
+    ],
+    "fpn_blocks.0.cv2.0.bottlenecks.2.conv1.norm.bias": [
+      192
+    ],
+    "fpn_blocks.0.cv2.0.bottlenecks.2.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "fpn_blocks.0.cv2.0.bottlenecks.2.conv2.norm.weight": [
+      192
+    ],
+    "fpn_blocks.0.cv2.0.bottlenecks.2.conv2.norm.bias": [
+      192
+    ],
+    "fpn_blocks.0.cv3.0.conv1.conv.weight": [
+      384,
+      192,
+      1,
+      1
+    ],
+    "fpn_blocks.0.cv3.0.conv1.norm.weight": [
+      384
+    ],
+    "fpn_blocks.0.cv3.0.conv1.norm.bias": [
+      384
+    ],
+    "fpn_blocks.0.cv3.0.bottlenecks.0.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "fpn_blocks.0.cv3.0.bottlenecks.0.conv1.norm.weight": [
+      192
+    ],
+    "fpn_blocks.0.cv3.0.bottlenecks.0.conv1.norm.bias": [
+      192
+    ],
+    "fpn_blocks.0.cv3.0.bottlenecks.0.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "fpn_blocks.0.cv3.0.bottlenecks.0.conv2.norm.weight": [
+      192
+    ],
+    "fpn_blocks.0.cv3.0.bottlenecks.0.conv2.norm.bias": [
+      192
+    ],
+    "fpn_blocks.0.cv3.0.bottlenecks.1.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "fpn_blocks.0.cv3.0.bottlenecks.1.conv1.norm.weight": [
+      192
+    ],
+    "fpn_blocks.0.cv3.0.bottlenecks.1.conv1.norm.bias": [
+      192
+    ],
+    "fpn_blocks.0.cv3.0.bottlenecks.1.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "fpn_blocks.0.cv3.0.bottlenecks.1.conv2.norm.weight": [
+      192
+    ],
+    "fpn_blocks.0.cv3.0.bottlenecks.1.conv2.norm.bias": [
+      192
+    ],
+    "fpn_blocks.0.cv3.0.bottlenecks.2.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "fpn_blocks.0.cv3.0.bottlenecks.2.conv1.norm.weight": [
+      192
+    ],
+    "fpn_blocks.0.cv3.0.bottlenecks.2.conv1.norm.bias": [
+      192
+    ],
+    "fpn_blocks.0.cv3.0.bottlenecks.2.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "fpn_blocks.0.cv3.0.bottlenecks.2.conv2.norm.weight": [
+      192
+    ],
+    "fpn_blocks.0.cv3.0.bottlenecks.2.conv2.norm.bias": [
+      192
+    ],
+    "fpn_blocks.0.cv4.conv.weight": [
+      256,
+      896,
+      1,
+      1
+    ],
+    "fpn_blocks.0.cv4.norm.weight": [
+      256
+    ],
+    "fpn_blocks.0.cv4.norm.bias": [
+      256
+    ],
+    "fpn_blocks.1.cv1.conv.weight": [
+      512,
+      256,
+      1,
+      1
+    ],
+    "fpn_blocks.1.cv1.norm.weight": [
+      512
+    ],
+    "fpn_blocks.1.cv1.norm.bias": [
+      512
+    ],
+    "fpn_blocks.1.cv2.0.conv1.conv.weight": [
+      384,
+      256,
+      1,
+      1
+    ],
+    "fpn_blocks.1.cv2.0.conv1.norm.weight": [
+      384
+    ],
+    "fpn_blocks.1.cv2.0.conv1.norm.bias": [
+      384
+    ],
+    "fpn_blocks.1.cv2.0.bottlenecks.0.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "fpn_blocks.1.cv2.0.bottlenecks.0.conv1.norm.weight": [
+      192
+    ],
+    "fpn_blocks.1.cv2.0.bottlenecks.0.conv1.norm.bias": [
+      192
+    ],
+    "fpn_blocks.1.cv2.0.bottlenecks.0.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "fpn_blocks.1.cv2.0.bottlenecks.0.conv2.norm.weight": [
+      192
+    ],
+    "fpn_blocks.1.cv2.0.bottlenecks.0.conv2.norm.bias": [
+      192
+    ],
+    "fpn_blocks.1.cv2.0.bottlenecks.1.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "fpn_blocks.1.cv2.0.bottlenecks.1.conv1.norm.weight": [
+      192
+    ],
+    "fpn_blocks.1.cv2.0.bottlenecks.1.conv1.norm.bias": [
+      192
+    ],
+    "fpn_blocks.1.cv2.0.bottlenecks.1.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "fpn_blocks.1.cv2.0.bottlenecks.1.conv2.norm.weight": [
+      192
+    ],
+    "fpn_blocks.1.cv2.0.bottlenecks.1.conv2.norm.bias": [
+      192
+    ],
+    "fpn_blocks.1.cv2.0.bottlenecks.2.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "fpn_blocks.1.cv2.0.bottlenecks.2.conv1.norm.weight": [
+      192
+    ],
+    "fpn_blocks.1.cv2.0.bottlenecks.2.conv1.norm.bias": [
+      192
+    ],
+    "fpn_blocks.1.cv2.0.bottlenecks.2.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "fpn_blocks.1.cv2.0.bottlenecks.2.conv2.norm.weight": [
+      192
+    ],
+    "fpn_blocks.1.cv2.0.bottlenecks.2.conv2.norm.bias": [
+      192
+    ],
+    "fpn_blocks.1.cv3.0.conv1.conv.weight": [
+      384,
+      192,
+      1,
+      1
+    ],
+    "fpn_blocks.1.cv3.0.conv1.norm.weight": [
+      384
+    ],
+    "fpn_blocks.1.cv3.0.conv1.norm.bias": [
+      384
+    ],
+    "fpn_blocks.1.cv3.0.bottlenecks.0.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "fpn_blocks.1.cv3.0.bottlenecks.0.conv1.norm.weight": [
+      192
+    ],
+    "fpn_blocks.1.cv3.0.bottlenecks.0.conv1.norm.bias": [
+      192
+    ],
+    "fpn_blocks.1.cv3.0.bottlenecks.0.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "fpn_blocks.1.cv3.0.bottlenecks.0.conv2.norm.weight": [
+      192
+    ],
+    "fpn_blocks.1.cv3.0.bottlenecks.0.conv2.norm.bias": [
+      192
+    ],
+    "fpn_blocks.1.cv3.0.bottlenecks.1.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "fpn_blocks.1.cv3.0.bottlenecks.1.conv1.norm.weight": [
+      192
+    ],
+    "fpn_blocks.1.cv3.0.bottlenecks.1.conv1.norm.bias": [
+      192
+    ],
+    "fpn_blocks.1.cv3.0.bottlenecks.1.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "fpn_blocks.1.cv3.0.bottlenecks.1.conv2.norm.weight": [
+      192
+    ],
+    "fpn_blocks.1.cv3.0.bottlenecks.1.conv2.norm.bias": [
+      192
+    ],
+    "fpn_blocks.1.cv3.0.bottlenecks.2.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "fpn_blocks.1.cv3.0.bottlenecks.2.conv1.norm.weight": [
+      192
+    ],
+    "fpn_blocks.1.cv3.0.bottlenecks.2.conv1.norm.bias": [
+      192
+    ],
+    "fpn_blocks.1.cv3.0.bottlenecks.2.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "fpn_blocks.1.cv3.0.bottlenecks.2.conv2.norm.weight": [
+      192
+    ],
+    "fpn_blocks.1.cv3.0.bottlenecks.2.conv2.norm.bias": [
+      192
+    ],
+    "fpn_blocks.1.cv4.conv.weight": [
+      256,
+      896,
+      1,
+      1
+    ],
+    "fpn_blocks.1.cv4.norm.weight": [
+      256
+    ],
+    "fpn_blocks.1.cv4.norm.bias": [
+      256
+    ],
+    "downsample_convs.0.0.cv1.conv.weight": [
+      256,
+      256,
+      1,
+      1
+    ],
+    "downsample_convs.0.0.cv1.norm.weight": [
+      256
+    ],
+    "downsample_convs.0.0.cv1.norm.bias": [
+      256
+    ],
+    "downsample_convs.0.0.cv2.conv.weight": [
+      256,
+      1,
+      3,
+      3
+    ],
+    "downsample_convs.0.0.cv2.norm.weight": [
+      256
+    ],
+    "downsample_convs.0.0.cv2.norm.bias": [
+      256
+    ],
+    "downsample_convs.1.0.cv1.conv.weight": [
+      256,
+      256,
+      1,
+      1
+    ],
+    "downsample_convs.1.0.cv1.norm.weight": [
+      256
+    ],
+    "downsample_convs.1.0.cv1.norm.bias": [
+      256
+    ],
+    "downsample_convs.1.0.cv2.conv.weight": [
+      256,
+      1,
+      3,
+      3
+    ],
+    "downsample_convs.1.0.cv2.norm.weight": [
+      256
+    ],
+    "downsample_convs.1.0.cv2.norm.bias": [
+      256
+    ],
+    "pan_blocks.0.cv1.conv.weight": [
+      512,
+      256,
+      1,
+      1
+    ],
+    "pan_blocks.0.cv1.norm.weight": [
+      512
+    ],
+    "pan_blocks.0.cv1.norm.bias": [
+      512
+    ],
+    "pan_blocks.0.cv2.0.conv1.conv.weight": [
+      384,
+      256,
+      1,
+      1
+    ],
+    "pan_blocks.0.cv2.0.conv1.norm.weight": [
+      384
+    ],
+    "pan_blocks.0.cv2.0.conv1.norm.bias": [
+      384
+    ],
+    "pan_blocks.0.cv2.0.bottlenecks.0.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "pan_blocks.0.cv2.0.bottlenecks.0.conv1.norm.weight": [
+      192
+    ],
+    "pan_blocks.0.cv2.0.bottlenecks.0.conv1.norm.bias": [
+      192
+    ],
+    "pan_blocks.0.cv2.0.bottlenecks.0.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "pan_blocks.0.cv2.0.bottlenecks.0.conv2.norm.weight": [
+      192
+    ],
+    "pan_blocks.0.cv2.0.bottlenecks.0.conv2.norm.bias": [
+      192
+    ],
+    "pan_blocks.0.cv2.0.bottlenecks.1.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "pan_blocks.0.cv2.0.bottlenecks.1.conv1.norm.weight": [
+      192
+    ],
+    "pan_blocks.0.cv2.0.bottlenecks.1.conv1.norm.bias": [
+      192
+    ],
+    "pan_blocks.0.cv2.0.bottlenecks.1.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "pan_blocks.0.cv2.0.bottlenecks.1.conv2.norm.weight": [
+      192
+    ],
+    "pan_blocks.0.cv2.0.bottlenecks.1.conv2.norm.bias": [
+      192
+    ],
+    "pan_blocks.0.cv2.0.bottlenecks.2.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "pan_blocks.0.cv2.0.bottlenecks.2.conv1.norm.weight": [
+      192
+    ],
+    "pan_blocks.0.cv2.0.bottlenecks.2.conv1.norm.bias": [
+      192
+    ],
+    "pan_blocks.0.cv2.0.bottlenecks.2.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "pan_blocks.0.cv2.0.bottlenecks.2.conv2.norm.weight": [
+      192
+    ],
+    "pan_blocks.0.cv2.0.bottlenecks.2.conv2.norm.bias": [
+      192
+    ],
+    "pan_blocks.0.cv3.0.conv1.conv.weight": [
+      384,
+      192,
+      1,
+      1
+    ],
+    "pan_blocks.0.cv3.0.conv1.norm.weight": [
+      384
+    ],
+    "pan_blocks.0.cv3.0.conv1.norm.bias": [
+      384
+    ],
+    "pan_blocks.0.cv3.0.bottlenecks.0.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "pan_blocks.0.cv3.0.bottlenecks.0.conv1.norm.weight": [
+      192
+    ],
+    "pan_blocks.0.cv3.0.bottlenecks.0.conv1.norm.bias": [
+      192
+    ],
+    "pan_blocks.0.cv3.0.bottlenecks.0.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "pan_blocks.0.cv3.0.bottlenecks.0.conv2.norm.weight": [
+      192
+    ],
+    "pan_blocks.0.cv3.0.bottlenecks.0.conv2.norm.bias": [
+      192
+    ],
+    "pan_blocks.0.cv3.0.bottlenecks.1.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "pan_blocks.0.cv3.0.bottlenecks.1.conv1.norm.weight": [
+      192
+    ],
+    "pan_blocks.0.cv3.0.bottlenecks.1.conv1.norm.bias": [
+      192
+    ],
+    "pan_blocks.0.cv3.0.bottlenecks.1.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "pan_blocks.0.cv3.0.bottlenecks.1.conv2.norm.weight": [
+      192
+    ],
+    "pan_blocks.0.cv3.0.bottlenecks.1.conv2.norm.bias": [
+      192
+    ],
+    "pan_blocks.0.cv3.0.bottlenecks.2.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "pan_blocks.0.cv3.0.bottlenecks.2.conv1.norm.weight": [
+      192
+    ],
+    "pan_blocks.0.cv3.0.bottlenecks.2.conv1.norm.bias": [
+      192
+    ],
+    "pan_blocks.0.cv3.0.bottlenecks.2.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "pan_blocks.0.cv3.0.bottlenecks.2.conv2.norm.weight": [
+      192
+    ],
+    "pan_blocks.0.cv3.0.bottlenecks.2.conv2.norm.bias": [
+      192
+    ],
+    "pan_blocks.0.cv4.conv.weight": [
+      256,
+      896,
+      1,
+      1
+    ],
+    "pan_blocks.0.cv4.norm.weight": [
+      256
+    ],
+    "pan_blocks.0.cv4.norm.bias": [
+      256
+    ],
+    "pan_blocks.1.cv1.conv.weight": [
+      512,
+      256,
+      1,
+      1
+    ],
+    "pan_blocks.1.cv1.norm.weight": [
+      512
+    ],
+    "pan_blocks.1.cv1.norm.bias": [
+      512
+    ],
+    "pan_blocks.1.cv2.0.conv1.conv.weight": [
+      384,
+      256,
+      1,
+      1
+    ],
+    "pan_blocks.1.cv2.0.conv1.norm.weight": [
+      384
+    ],
+    "pan_blocks.1.cv2.0.conv1.norm.bias": [
+      384
+    ],
+    "pan_blocks.1.cv2.0.bottlenecks.0.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "pan_blocks.1.cv2.0.bottlenecks.0.conv1.norm.weight": [
+      192
+    ],
+    "pan_blocks.1.cv2.0.bottlenecks.0.conv1.norm.bias": [
+      192
+    ],
+    "pan_blocks.1.cv2.0.bottlenecks.0.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "pan_blocks.1.cv2.0.bottlenecks.0.conv2.norm.weight": [
+      192
+    ],
+    "pan_blocks.1.cv2.0.bottlenecks.0.conv2.norm.bias": [
+      192
+    ],
+    "pan_blocks.1.cv2.0.bottlenecks.1.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "pan_blocks.1.cv2.0.bottlenecks.1.conv1.norm.weight": [
+      192
+    ],
+    "pan_blocks.1.cv2.0.bottlenecks.1.conv1.norm.bias": [
+      192
+    ],
+    "pan_blocks.1.cv2.0.bottlenecks.1.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "pan_blocks.1.cv2.0.bottlenecks.1.conv2.norm.weight": [
+      192
+    ],
+    "pan_blocks.1.cv2.0.bottlenecks.1.conv2.norm.bias": [
+      192
+    ],
+    "pan_blocks.1.cv2.0.bottlenecks.2.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "pan_blocks.1.cv2.0.bottlenecks.2.conv1.norm.weight": [
+      192
+    ],
+    "pan_blocks.1.cv2.0.bottlenecks.2.conv1.norm.bias": [
+      192
+    ],
+    "pan_blocks.1.cv2.0.bottlenecks.2.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "pan_blocks.1.cv2.0.bottlenecks.2.conv2.norm.weight": [
+      192
+    ],
+    "pan_blocks.1.cv2.0.bottlenecks.2.conv2.norm.bias": [
+      192
+    ],
+    "pan_blocks.1.cv3.0.conv1.conv.weight": [
+      384,
+      192,
+      1,
+      1
+    ],
+    "pan_blocks.1.cv3.0.conv1.norm.weight": [
+      384
+    ],
+    "pan_blocks.1.cv3.0.conv1.norm.bias": [
+      384
+    ],
+    "pan_blocks.1.cv3.0.bottlenecks.0.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "pan_blocks.1.cv3.0.bottlenecks.0.conv1.norm.weight": [
+      192
+    ],
+    "pan_blocks.1.cv3.0.bottlenecks.0.conv1.norm.bias": [
+      192
+    ],
+    "pan_blocks.1.cv3.0.bottlenecks.0.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "pan_blocks.1.cv3.0.bottlenecks.0.conv2.norm.weight": [
+      192
+    ],
+    "pan_blocks.1.cv3.0.bottlenecks.0.conv2.norm.bias": [
+      192
+    ],
+    "pan_blocks.1.cv3.0.bottlenecks.1.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "pan_blocks.1.cv3.0.bottlenecks.1.conv1.norm.weight": [
+      192
+    ],
+    "pan_blocks.1.cv3.0.bottlenecks.1.conv1.norm.bias": [
+      192
+    ],
+    "pan_blocks.1.cv3.0.bottlenecks.1.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "pan_blocks.1.cv3.0.bottlenecks.1.conv2.norm.weight": [
+      192
+    ],
+    "pan_blocks.1.cv3.0.bottlenecks.1.conv2.norm.bias": [
+      192
+    ],
+    "pan_blocks.1.cv3.0.bottlenecks.2.conv1.conv.weight": [
+      192,
+      192,
+      3,
+      3
+    ],
+    "pan_blocks.1.cv3.0.bottlenecks.2.conv1.norm.weight": [
+      192
+    ],
+    "pan_blocks.1.cv3.0.bottlenecks.2.conv1.norm.bias": [
+      192
+    ],
+    "pan_blocks.1.cv3.0.bottlenecks.2.conv2.conv.weight": [
+      192,
+      192,
+      1,
+      1
+    ],
+    "pan_blocks.1.cv3.0.bottlenecks.2.conv2.norm.weight": [
+      192
+    ],
+    "pan_blocks.1.cv3.0.bottlenecks.2.conv2.norm.bias": [
+      192
+    ],
+    "pan_blocks.1.cv4.conv.weight": [
+      256,
+      896,
+      1,
+      1
+    ],
+    "pan_blocks.1.cv4.norm.weight": [
+      256
+    ],
+    "pan_blocks.1.cv4.norm.bias": [
+      256
+    ]
+  },
+  "trainable_count": 12592896,
+  "groups": {
+    "decay": [
+      "encoder.0.layers.0.self_attn.in_proj_weight",
+      "encoder.0.layers.0.self_attn.out_proj.weight",
+      "encoder.0.layers.0.linear1.weight",
+      "encoder.0.layers.0.linear2.weight",
+      "lateral_convs.0.conv.weight",
+      "lateral_convs.1.conv.weight",
+      "fpn_blocks.0.cv1.conv.weight",
+      "fpn_blocks.0.cv2.0.conv1.conv.weight",
+      "fpn_blocks.0.cv2.0.bottlenecks.0.conv1.conv.weight",
+      "fpn_blocks.0.cv2.0.bottlenecks.0.conv2.conv.weight",
+      "fpn_blocks.0.cv2.0.bottlenecks.1.conv1.conv.weight",
+      "fpn_blocks.0.cv2.0.bottlenecks.1.conv2.conv.weight",
+      "fpn_blocks.0.cv2.0.bottlenecks.2.conv1.conv.weight",
+      "fpn_blocks.0.cv2.0.bottlenecks.2.conv2.conv.weight",
+      "fpn_blocks.0.cv3.0.conv1.conv.weight",
+      "fpn_blocks.0.cv3.0.bottlenecks.0.conv1.conv.weight",
+      "fpn_blocks.0.cv3.0.bottlenecks.0.conv2.conv.weight",
+      "fpn_blocks.0.cv3.0.bottlenecks.1.conv1.conv.weight",
+      "fpn_blocks.0.cv3.0.bottlenecks.1.conv2.conv.weight",
+      "fpn_blocks.0.cv3.0.bottlenecks.2.conv1.conv.weight",
+      "fpn_blocks.0.cv3.0.bottlenecks.2.conv2.conv.weight",
+      "fpn_blocks.0.cv4.conv.weight",
+      "fpn_blocks.1.cv1.conv.weight",
+      "fpn_blocks.1.cv2.0.conv1.conv.weight",
+      "fpn_blocks.1.cv2.0.bottlenecks.0.conv1.conv.weight",
+      "fpn_blocks.1.cv2.0.bottlenecks.0.conv2.conv.weight",
+      "fpn_blocks.1.cv2.0.bottlenecks.1.conv1.conv.weight",
+      "fpn_blocks.1.cv2.0.bottlenecks.1.conv2.conv.weight",
+      "fpn_blocks.1.cv2.0.bottlenecks.2.conv1.conv.weight",
+      "fpn_blocks.1.cv2.0.bottlenecks.2.conv2.conv.weight",
+      "fpn_blocks.1.cv3.0.conv1.conv.weight",
+      "fpn_blocks.1.cv3.0.bottlenecks.0.conv1.conv.weight",
+      "fpn_blocks.1.cv3.0.bottlenecks.0.conv2.conv.weight",
+      "fpn_blocks.1.cv3.0.bottlenecks.1.conv1.conv.weight",
+      "fpn_blocks.1.cv3.0.bottlenecks.1.conv2.conv.weight",
+      "fpn_blocks.1.cv3.0.bottlenecks.2.conv1.conv.weight",
+      "fpn_blocks.1.cv3.0.bottlenecks.2.conv2.conv.weight",
+      "fpn_blocks.1.cv4.conv.weight",
+      "downsample_convs.0.0.cv1.conv.weight",
+      "downsample_convs.0.0.cv2.conv.weight",
+      "downsample_convs.1.0.cv1.conv.weight",
+      "downsample_convs.1.0.cv2.conv.weight",
+      "pan_blocks.0.cv1.conv.weight",
+      "pan_blocks.0.cv2.0.conv1.conv.weight",
+      "pan_blocks.0.cv2.0.bottlenecks.0.conv1.conv.weight",
+      "pan_blocks.0.cv2.0.bottlenecks.0.conv2.conv.weight",
+      "pan_blocks.0.cv2.0.bottlenecks.1.conv1.conv.weight",
+      "pan_blocks.0.cv2.0.bottlenecks.1.conv2.conv.weight",
+      "pan_blocks.0.cv2.0.bottlenecks.2.conv1.conv.weight",
+      "pan_blocks.0.cv2.0.bottlenecks.2.conv2.conv.weight",
+      "pan_blocks.0.cv3.0.conv1.conv.weight",
+      "pan_blocks.0.cv3.0.bottlenecks.0.conv1.conv.weight",
+      "pan_blocks.0.cv3.0.bottlenecks.0.conv2.conv.weight",
+      "pan_blocks.0.cv3.0.bottlenecks.1.conv1.conv.weight",
+      "pan_blocks.0.cv3.0.bottlenecks.1.conv2.conv.weight",
+      "pan_blocks.0.cv3.0.bottlenecks.2.conv1.conv.weight",
+      "pan_blocks.0.cv3.0.bottlenecks.2.conv2.conv.weight",
+      "pan_blocks.0.cv4.conv.weight",
+      "pan_blocks.1.cv1.conv.weight",
+      "pan_blocks.1.cv2.0.conv1.conv.weight",
+      "pan_blocks.1.cv2.0.bottlenecks.0.conv1.conv.weight",
+      "pan_blocks.1.cv2.0.bottlenecks.0.conv2.conv.weight",
+      "pan_blocks.1.cv2.0.bottlenecks.1.conv1.conv.weight",
+      "pan_blocks.1.cv2.0.bottlenecks.1.conv2.conv.weight",
+      "pan_blocks.1.cv2.0.bottlenecks.2.conv1.conv.weight",
+      "pan_blocks.1.cv2.0.bottlenecks.2.conv2.conv.weight",
+      "pan_blocks.1.cv3.0.conv1.conv.weight",
+      "pan_blocks.1.cv3.0.bottlenecks.0.conv1.conv.weight",
+      "pan_blocks.1.cv3.0.bottlenecks.0.conv2.conv.weight",
+      "pan_blocks.1.cv3.0.bottlenecks.1.conv1.conv.weight",
+      "pan_blocks.1.cv3.0.bottlenecks.1.conv2.conv.weight",
+      "pan_blocks.1.cv3.0.bottlenecks.2.conv1.conv.weight",
+      "pan_blocks.1.cv3.0.bottlenecks.2.conv2.conv.weight",
+      "pan_blocks.1.cv4.conv.weight"
+    ],
+    "no_decay": [
+      "encoder.0.layers.0.self_attn.in_proj_bias",
+      "encoder.0.layers.0.self_attn.out_proj.bias",
+      "encoder.0.layers.0.linear1.bias",
+      "encoder.0.layers.0.linear2.bias",
+      "encoder.0.layers.0.norm1.weight",
+      "encoder.0.layers.0.norm1.bias",
+      "encoder.0.layers.0.norm2.weight",
+      "encoder.0.layers.0.norm2.bias",
+      "lateral_convs.0.norm.weight",
+      "lateral_convs.0.norm.bias",
+      "lateral_convs.1.norm.weight",
+      "lateral_convs.1.norm.bias",
+      "fpn_blocks.0.cv1.norm.weight",
+      "fpn_blocks.0.cv1.norm.bias",
+      "fpn_blocks.0.cv2.0.conv1.norm.weight",
+      "fpn_blocks.0.cv2.0.conv1.norm.bias",
+      "fpn_blocks.0.cv2.0.bottlenecks.0.conv1.norm.weight",
+      "fpn_blocks.0.cv2.0.bottlenecks.0.conv1.norm.bias",
+      "fpn_blocks.0.cv2.0.bottlenecks.0.conv2.norm.weight",
+      "fpn_blocks.0.cv2.0.bottlenecks.0.conv2.norm.bias",
+      "fpn_blocks.0.cv2.0.bottlenecks.1.conv1.norm.weight",
+      "fpn_blocks.0.cv2.0.bottlenecks.1.conv1.norm.bias",
+      "fpn_blocks.0.cv2.0.bottlenecks.1.conv2.norm.weight",
+      "fpn_blocks.0.cv2.0.bottlenecks.1.conv2.norm.bias",
+      "fpn_blocks.0.cv2.0.bottlenecks.2.conv1.norm.weight",
+      "fpn_blocks.0.cv2.0.bottlenecks.2.conv1.norm.bias",
+      "fpn_blocks.0.cv2.0.bottlenecks.2.conv2.norm.weight",
+      "fpn_blocks.0.cv2.0.bottlenecks.2.conv2.norm.bias",
+      "fpn_blocks.0.cv3.0.conv1.norm.weight",
+      "fpn_blocks.0.cv3.0.conv1.norm.bias",
+      "fpn_blocks.0.cv3.0.bottlenecks.0.conv1.norm.weight",
+      "fpn_blocks.0.cv3.0.bottlenecks.0.conv1.norm.bias",
+      "fpn_blocks.0.cv3.0.bottlenecks.0.conv2.norm.weight",
+      "fpn_blocks.0.cv3.0.bottlenecks.0.conv2.norm.bias",
+      "fpn_blocks.0.cv3.0.bottlenecks.1.conv1.norm.weight",
+      "fpn_blocks.0.cv3.0.bottlenecks.1.conv1.norm.bias",
+      "fpn_blocks.0.cv3.0.bottlenecks.1.conv2.norm.weight",
+      "fpn_blocks.0.cv3.0.bottlenecks.1.conv2.norm.bias",
+      "fpn_blocks.0.cv3.0.bottlenecks.2.conv1.norm.weight",
+      "fpn_blocks.0.cv3.0.bottlenecks.2.conv1.norm.bias",
+      "fpn_blocks.0.cv3.0.bottlenecks.2.conv2.norm.weight",
+      "fpn_blocks.0.cv3.0.bottlenecks.2.conv2.norm.bias",
+      "fpn_blocks.0.cv4.norm.weight",
+      "fpn_blocks.0.cv4.norm.bias",
+      "fpn_blocks.1.cv1.norm.weight",
+      "fpn_blocks.1.cv1.norm.bias",
+      "fpn_blocks.1.cv2.0.conv1.norm.weight",
+      "fpn_blocks.1.cv2.0.conv1.norm.bias",
+      "fpn_blocks.1.cv2.0.bottlenecks.0.conv1.norm.weight",
+      "fpn_blocks.1.cv2.0.bottlenecks.0.conv1.norm.bias",
+      "fpn_blocks.1.cv2.0.bottlenecks.0.conv2.norm.weight",
+      "fpn_blocks.1.cv2.0.bottlenecks.0.conv2.norm.bias",
+      "fpn_blocks.1.cv2.0.bottlenecks.1.conv1.norm.weight",
+      "fpn_blocks.1.cv2.0.bottlenecks.1.conv1.norm.bias",
+      "fpn_blocks.1.cv2.0.bottlenecks.1.conv2.norm.weight",
+      "fpn_blocks.1.cv2.0.bottlenecks.1.conv2.norm.bias",
+      "fpn_blocks.1.cv2.0.bottlenecks.2.conv1.norm.weight",
+      "fpn_blocks.1.cv2.0.bottlenecks.2.conv1.norm.bias",
+      "fpn_blocks.1.cv2.0.bottlenecks.2.conv2.norm.weight",
+      "fpn_blocks.1.cv2.0.bottlenecks.2.conv2.norm.bias",
+      "fpn_blocks.1.cv3.0.conv1.norm.weight",
+      "fpn_blocks.1.cv3.0.conv1.norm.bias",
+      "fpn_blocks.1.cv3.0.bottlenecks.0.conv1.norm.weight",
+      "fpn_blocks.1.cv3.0.bottlenecks.0.conv1.norm.bias",
+      "fpn_blocks.1.cv3.0.bottlenecks.0.conv2.norm.weight",
+      "fpn_blocks.1.cv3.0.bottlenecks.0.conv2.norm.bias",
+      "fpn_blocks.1.cv3.0.bottlenecks.1.conv1.norm.weight",
+      "fpn_blocks.1.cv3.0.bottlenecks.1.conv1.norm.bias",
+      "fpn_blocks.1.cv3.0.bottlenecks.1.conv2.norm.weight",
+      "fpn_blocks.1.cv3.0.bottlenecks.1.conv2.norm.bias",
+      "fpn_blocks.1.cv3.0.bottlenecks.2.conv1.norm.weight",
+      "fpn_blocks.1.cv3.0.bottlenecks.2.conv1.norm.bias",
+      "fpn_blocks.1.cv3.0.bottlenecks.2.conv2.norm.weight",
+      "fpn_blocks.1.cv3.0.bottlenecks.2.conv2.norm.bias",
+      "fpn_blocks.1.cv4.norm.weight",
+      "fpn_blocks.1.cv4.norm.bias",
+      "downsample_convs.0.0.cv1.norm.weight",
+      "downsample_convs.0.0.cv1.norm.bias",
+      "downsample_convs.0.0.cv2.norm.weight",
+      "downsample_convs.0.0.cv2.norm.bias",
+      "downsample_convs.1.0.cv1.norm.weight",
+      "downsample_convs.1.0.cv1.norm.bias",
+      "downsample_convs.1.0.cv2.norm.weight",
+      "downsample_convs.1.0.cv2.norm.bias",
+      "pan_blocks.0.cv1.norm.weight",
+      "pan_blocks.0.cv1.norm.bias",
+      "pan_blocks.0.cv2.0.conv1.norm.weight",
+      "pan_blocks.0.cv2.0.conv1.norm.bias",
+      "pan_blocks.0.cv2.0.bottlenecks.0.conv1.norm.weight",
+      "pan_blocks.0.cv2.0.bottlenecks.0.conv1.norm.bias",
+      "pan_blocks.0.cv2.0.bottlenecks.0.conv2.norm.weight",
+      "pan_blocks.0.cv2.0.bottlenecks.0.conv2.norm.bias",
+      "pan_blocks.0.cv2.0.bottlenecks.1.conv1.norm.weight",
+      "pan_blocks.0.cv2.0.bottlenecks.1.conv1.norm.bias",
+      "pan_blocks.0.cv2.0.bottlenecks.1.conv2.norm.weight",
+      "pan_blocks.0.cv2.0.bottlenecks.1.conv2.norm.bias",
+      "pan_blocks.0.cv2.0.bottlenecks.2.conv1.norm.weight",
+      "pan_blocks.0.cv2.0.bottlenecks.2.conv1.norm.bias",
+      "pan_blocks.0.cv2.0.bottlenecks.2.conv2.norm.weight",
+      "pan_blocks.0.cv2.0.bottlenecks.2.conv2.norm.bias",
+      "pan_blocks.0.cv3.0.conv1.norm.weight",
+      "pan_blocks.0.cv3.0.conv1.norm.bias",
+      "pan_blocks.0.cv3.0.bottlenecks.0.conv1.norm.weight",
+      "pan_blocks.0.cv3.0.bottlenecks.0.conv1.norm.bias",
+      "pan_blocks.0.cv3.0.bottlenecks.0.conv2.norm.weight",
+      "pan_blocks.0.cv3.0.bottlenecks.0.conv2.norm.bias",
+      "pan_blocks.0.cv3.0.bottlenecks.1.conv1.norm.weight",
+      "pan_blocks.0.cv3.0.bottlenecks.1.conv1.norm.bias",
+      "pan_blocks.0.cv3.0.bottlenecks.1.conv2.norm.weight",
+      "pan_blocks.0.cv3.0.bottlenecks.1.conv2.norm.bias",
+      "pan_blocks.0.cv3.0.bottlenecks.2.conv1.norm.weight",
+      "pan_blocks.0.cv3.0.bottlenecks.2.conv1.norm.bias",
+      "pan_blocks.0.cv3.0.bottlenecks.2.conv2.norm.weight",
+      "pan_blocks.0.cv3.0.bottlenecks.2.conv2.norm.bias",
+      "pan_blocks.0.cv4.norm.weight",
+      "pan_blocks.0.cv4.norm.bias",
+      "pan_blocks.1.cv1.norm.weight",
+      "pan_blocks.1.cv1.norm.bias",
+      "pan_blocks.1.cv2.0.conv1.norm.weight",
+      "pan_blocks.1.cv2.0.conv1.norm.bias",
+      "pan_blocks.1.cv2.0.bottlenecks.0.conv1.norm.weight",
+      "pan_blocks.1.cv2.0.bottlenecks.0.conv1.norm.bias",
+      "pan_blocks.1.cv2.0.bottlenecks.0.conv2.norm.weight",
+      "pan_blocks.1.cv2.0.bottlenecks.0.conv2.norm.bias",
+      "pan_blocks.1.cv2.0.bottlenecks.1.conv1.norm.weight",
+      "pan_blocks.1.cv2.0.bottlenecks.1.conv1.norm.bias",
+      "pan_blocks.1.cv2.0.bottlenecks.1.conv2.norm.weight",
+      "pan_blocks.1.cv2.0.bottlenecks.1.conv2.norm.bias",
+      "pan_blocks.1.cv2.0.bottlenecks.2.conv1.norm.weight",
+      "pan_blocks.1.cv2.0.bottlenecks.2.conv1.norm.bias",
+      "pan_blocks.1.cv2.0.bottlenecks.2.conv2.norm.weight",
+      "pan_blocks.1.cv2.0.bottlenecks.2.conv2.norm.bias",
+      "pan_blocks.1.cv3.0.conv1.norm.weight",
+      "pan_blocks.1.cv3.0.conv1.norm.bias",
+      "pan_blocks.1.cv3.0.bottlenecks.0.conv1.norm.weight",
+      "pan_blocks.1.cv3.0.bottlenecks.0.conv1.norm.bias",
+      "pan_blocks.1.cv3.0.bottlenecks.0.conv2.norm.weight",
+      "pan_blocks.1.cv3.0.bottlenecks.0.conv2.norm.bias",
+      "pan_blocks.1.cv3.0.bottlenecks.1.conv1.norm.weight",
+      "pan_blocks.1.cv3.0.bottlenecks.1.conv1.norm.bias",
+      "pan_blocks.1.cv3.0.bottlenecks.1.conv2.norm.weight",
+      "pan_blocks.1.cv3.0.bottlenecks.1.conv2.norm.bias",
+      "pan_blocks.1.cv3.0.bottlenecks.2.conv1.norm.weight",
+      "pan_blocks.1.cv3.0.bottlenecks.2.conv1.norm.bias",
+      "pan_blocks.1.cv3.0.bottlenecks.2.conv2.norm.weight",
+      "pan_blocks.1.cv3.0.bottlenecks.2.conv2.norm.bias",
+      "pan_blocks.1.cv4.norm.weight",
+      "pan_blocks.1.cv4.norm.bias"
+    ]
+  },
+  "lr": 1e-05,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "wd": [
+    0.000125,
+    0.0
+  ],
+  "clip": 0.1,
+  "bn": "fixed",
+  "ema": 0.99,
+  "horizontal_flip": "native weak",
+  "disabled": [
+    "Mosaic",
+    "RandomIoUCrop",
+    "RandomPhotometricDistort",
+    "RandomZoomOut",
+    "mixup"
+  ],
+  "bf16_model": true,
+  "fp32_native_criterion": true,
+  "post_geometry_unchanged": true,
+  "batch": 2,
+  "workers": 2,
+  "fields": [
+    "dn",
+    "pre",
+    "FGL",
+    "DDF",
+    "LQE"
+  ]
+}

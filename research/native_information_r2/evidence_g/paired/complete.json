@@ -1,0 +1,44 @@
+{
+  "status": "success",
+  "outcome": "COMPLETE",
+  "academic_decision": "STOP",
+  "error": null,
+  "protocol": "24f54176b443f80ad46859d017946436760762eb",
+  "source": "694c81fa6f01e4764286979c160d41df6b34ddaf",
+  "budget": {
+    "wall_s": 2580,
+    "gpu_train_s": 1080,
+    "gpu_export_s": 360,
+    "cpu_core_s": 2940,
+    "memory_bytes": 10737418240,
+    "vram_reserved_bytes": 6979321856,
+    "disk_bytes": 4294967296
+  },
+  "stages": [
+    "admit",
+    "C-train",
+    "C-export",
+    "C-score",
+    "G-train",
+    "G-export",
+    "G-score"
+  ],
+  "gpu_lock_seconds": 424.9290722460719,
+  "gpu_train_seconds": 327.17334377602674,
+  "gpu_export_seconds": 97.75572847004514,
+  "cpu_core_seconds": 710.345645,
+  "wall_seconds": 487.28428513894323,
+  "memory_peak_bytes": 5593870336,
+  "new_bytes": 1497882624,
+  "process_exit_code": 0,
+  "outcome_artifacts": {
+    "report.json": "7228ea9986c5a58cfe0e50b6b3cfccbc3b5ec014ccbec2fbe12a152c85a1fc13",
+    "inputs.json": "681821879367581e098190def3a346ad36cc15ae329d21b5d1601a74498438c2",
+    "ap_arrays.npz": "02a7f5d0ad9dcd279685239c1902e5586e99e5adeb9395b8febf6cc502db9587",
+    "C/train.json": "322e68dc8462f18a337952469a8bc2fa0444c18666227321995e12ad2cd01a3c",
+    "G/train.json": "44fe6e951be9637b03f4cff06aa8da4f064078e2c334fab3fd333eab7a2daedd",
+    "C/native.json": "082fa8c53a636343809f7b85fb4192054419d9e01a1c6eb13620d600345e7bdc",
+    "G/native.json": "1fe5395bb1f9848ae1aeb22953598a88d329015942dcfc8e26db09a465b31cc2",
+    "C/score.json": "cf345e6174d85c31687cb32dad0a1f2bdd32113228ed9d04b81e1f483fe51d3e"
+  }
+}

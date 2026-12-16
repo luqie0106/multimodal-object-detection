@@ -1,0 +1,62 @@
+{
+  "scope": "B700 reused development; no H600/Test1000, no main",
+  "root": "~/projects/mmd/runs/research/native-g-paired-20261216a",
+  "run_receipt_sha256": "5b5f8ec620f1086a2003c315b6ac1a5095e0682c8735473b713a19154355c9bc",
+  "remote_receipt_assets_sha256": {
+    "report.json": "7228ea9986c5a58cfe0e50b6b3cfccbc3b5ec014ccbec2fbe12a152c85a1fc13",
+    "inputs.json": "681821879367581e098190def3a346ad36cc15ae329d21b5d1601a74498438c2",
+    "ap_arrays.npz": "02a7f5d0ad9dcd279685239c1902e5586e99e5adeb9395b8febf6cc502db9587",
+    "C/train.json": "322e68dc8462f18a337952469a8bc2fa0444c18666227321995e12ad2cd01a3c",
+    "G/train.json": "44fe6e951be9637b03f4cff06aa8da4f064078e2c334fab3fd333eab7a2daedd",
+    "C/native.json": "082fa8c53a636343809f7b85fb4192054419d9e01a1c6eb13620d600345e7bdc",
+    "G/native.json": "1fe5395bb1f9848ae1aeb22953598a88d329015942dcfc8e26db09a465b31cc2",
+    "C/score.json": "cf345e6174d85c31687cb32dad0a1f2bdd32113228ed9d04b81e1f483fe51d3e"
+  },
+  "common_training_order_sha256": "2084e9bb9311f559fa658d0782afcf912bf9d7f3dc073d65aa73411c3000b4fa",
+  "same_executed_sample_payload_sha256": "a02567333392075f56344cd0817b19707242b770ea56690276b75ee72584c7a2",
+  "held_only_on_tianxuan": [
+    "C/epoch48.pth",
+    "G/epoch48.pth",
+    "C/score-internal.pkl",
+    "full_formal_predictions.json.gz",
+    "full_lineage.json.gz",
+    "ledger_G_vs_F0.json.gz",
+    "ledger_G_vs_C.json.gz",
+    "ap_arrays.npz",
+    "train-C.log",
+    "train-G.log"
+  ],
+  "arms": {
+    "C": {
+      "optimizer_steps": 700,
+      "ema_steps": 700,
+      "final_checkpoint": "C/final.pth",
+      "final_sha256": "5e830a678e96aac68f3bb28a74cf5f1d5fe9dbabcc61c85a94759bb12a20bfc8",
+      "bytes": 351494158,
+      "native_candidates": "C/native.json.gz",
+      "native_sha256": "68ce95882e4803589a7921f3e04b26cc9ef0a2fa82ee75afb67002bc60f96ea3",
+      "query_ids": "C/queries.npz",
+      "query_sha256": "e1b02ace0d0bcfd1d79a18e2a6c8da62f513b03e5e265da653c5190414da857e"
+    },
+    "G": {
+      "optimizer_steps": 700,
+      "ema_steps": 700,
+      "final_checkpoint": "G/final.pth",
+      "final_sha256": "08fbf051a277bf5cfbc41d9a16709799684f366bf975a999212c5da893407607",
+      "bytes": 351494158,
+      "native_candidates": "G/native.json.gz",
+      "native_sha256": "452ce5572815886ce87f456c0c876d289194eca5fa0d5af4def294bb5247179e",
+      "query_ids": "G/queries.npz",
+      "query_sha256": "2e69703449d10512da84403931736e3f434c81a432cec9664e2a4d67e1fdd7d0"
+    }
+  },
+  "G_multiple_comparison_sensitivity": {
+    "level": 0.9833333333333333,
+    "ci": [
+      -0.07583344163595486,
+      0.1499480314594027
+    ],
+    "bootstrap_count": 600,
+    "premise": "G pool minus per-draw stronger baseline; descriptive coarse tail estimate; freeze unchanged"
+  }
+}
