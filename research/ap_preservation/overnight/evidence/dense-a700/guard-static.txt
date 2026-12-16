@@ -1,0 +1,60 @@
+runs/research/ecdet-dense-a700-20261216a/dense_train.py
+    92	    old_lock=tf.acquire_gpu_lock
+    93	    old_load=tf.load_solver
+    94	    old_init=tf.initialize_fresh_solver
+    95	    old_fit=tf.formal_fit
+    96	    def lock():
+    97	        import torch
+    98	        global GPU_START
+    99	        ans=old_lock()
+   100	        GPU_START=time.monotonic()
+   101	        signal.alarm(int(GPU_TRAIN))
+   102	        free,total=torch.cuda.mem_get_info()
+   103	        assert free>=RESERVED
+   104	        torch.cuda.set_per_process_memory_fraction(RESERVED/total)
+   105	        return ans
+   106
+   107	    def load(source, config, output, resume):
+runs/research/c3r-20261214a/formal/train_formal.py
+   187	        import torch
+   188
+   189	        if torch.cuda.is_initialized():
+   190	            raise RuntimeError("CUDA initialized before the formal shared GPU lock")
+   191	        gpu_lock_fd, lock_path = acquire_gpu_lock()
+   192	        gpu_before = gpu_snapshot()
+   193	        memory_before = memory_snapshot()
+   194	        if not torch.cuda.is_available() or torch.cuda.get_device_capability(0) != (12, 0):
+   195	            raise RuntimeError("formal training requires the existing RTX 5050 SM120 environment")
+   196	        if args.amp_dtype == "bfloat16" and not torch.cuda.is_bf16_supported():
+   197	            raise RuntimeError("formal BF16 training requires CUDA BF16 support")
+   198	        if args.amp_dtype != "bfloat16":
+runs/research/c3r-20261214a/formal/train_admission.py
+   105	    ).stdout.strip()
+   106	    rows = []
+   107	    for line in output.splitlines():
+   108	        name, util, used, total = [item.strip() for item in line.split(",", 3)]
+   109	        rows.append({"name": name, "utilization_percent": int(util),
+   110	                     "memory_used_mib": int(used), "memory_total_mib": int(total)})
+   111	    apps = subprocess.run(
+   112	        ["nvidia-smi", "--query-compute-apps=pid,process_name,used_gpu_memory",
+   113	         "--format=csv,noheader"],
+   114	        check=True, capture_output=True, text=True, timeout=10,
+   115	    ).stdout.strip()
+   116	    if require_idle:
+   117	        require_gpu_idle_snapshot(rows, apps)
+   118	    elif len(rows) != 1 or rows[0]["name"] != "NVIDIA GeForce RTX 5050 Laptop GPU":
+   119	        raise RuntimeError(f"unexpected GPU inventory: {rows}")
+   120	    return {"gpus": rows, "compute_processes": apps}
+   121
+   122
+   123	def require_gpu_idle_snapshot(rows: list[dict[str, Any]], apps: str) -> None:
+   124	    """Treat a low-memory display utilization sample as idle; reject compute apps/high VRAM."""
+   125	    if len(rows) != 1 or rows[0]["name"] != "NVIDIA GeForce RTX 5050 Laptop GPU":
+   126	        raise RuntimeError(f"unexpected GPU inventory: {rows}")
+   127	    if rows[0]["memory_used_mib"] > 512 or apps:
+   128	        raise RuntimeError(f"GPU is not idle before ECDet admission: {rows}, apps={apps!r}")
+   129
+   130
+   131	def memory_snapshot() -> dict[str, Any]:
+   132	    values = {}
+   133	    for line in Path("/proc/meminfo").read_text().splitlines():

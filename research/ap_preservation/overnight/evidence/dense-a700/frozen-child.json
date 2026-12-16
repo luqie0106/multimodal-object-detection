@@ -1,0 +1,22 @@
+{
+  "status": "failed",
+  "identity": {},
+  "attempts": [
+    {
+      "status": "failed",
+      "stage": "ecdet_x_formal_50_epoch_train",
+      "host": "luqie-TX-linux",
+      "started_utc": "2026-12-16T14:27:57Z",
+      "resume_checkpoint": null,
+      "errors": [
+        {
+          "type": "RuntimeError",
+          "message": "GPU is not idle before ECDet admission: [{'name': 'NVIDIA GeForce RTX 5050 Laptop GPU', 'utilization_percent': 0, 'memory_used_mib': 104, 'memory_total_mib': 8151}], apps='520999, /home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python, 84 MiB'",
+          "traceback": "Traceback (most recent call last):\n  File \"/home/luqie/projects/mmd/runs/research/c3r-20261214a/formal/train_formal.py\", line 192, in main\n    gpu_before = gpu_snapshot()\n  File \"/home/luqie/projects/mmd/runs/research/c3r-20261214a/formal/train_admission.py\", line 117, in gpu_snapshot\n    require_gpu_idle_snapshot(rows, apps)\n  File \"/home/luqie/projects/mmd/runs/research/c3r-20261214a/formal/train_admission.py\", line 128, in require_gpu_idle_snapshot\n    raise RuntimeError(f\"GPU is not idle before ECDet admission: {rows}, apps={apps!r}\")\nRuntimeError: GPU is not idle before ECDet admission: [{'name': 'NVIDIA GeForce RTX 5050 Laptop GPU', 'utilization_percent': 0, 'memory_used_mib': 104, 'memory_total_mib': 8151}], apps='520999, /home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python, 84 MiB'\n"
+        }
+      ],
+      "finished_utc": "2026-12-16T14:27:58Z",
+      "duration_seconds": 1.503429889678955
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "RF_release_safe": true,
+  "frozen_actual_source": "f2b52773b2659043b03e3a9933a5303d39b21532",
+  "launcher": {
+    "launcher_returncode": 0,
+    "utc": "2026-12-16T14:27:58.944973+00:00"
+  },
+  "orchestration_code": 0,
+  "original_service_receipt": {
+    "bytes": 646,
+    "native_terminal_fields": {
+      "exit_code": "exited",
+      "exit_status": "1",
+      "invocation": "8dcafbbbf3284cae96e180960a208d8c",
+      "result": "exit-code",
+      "source": "f2b52773b2659043b03e3a9933a5303d39b21532"
+    },
+    "path": "/home/luqie/projects/mmd/runs/research/ecdet-dense-a700-20261216a/service.receipt",
+    "sha256": "31a7ab2eb34ed75e946a6c4df0aaef5008d5ac80e64c5c79d94b4a67a497db8f"
+  },
+  "preserved_artifacts": {
+    "20-step-admission.json": null,
+    "assets.json": null,
+    "export.json": null,
+    "final-native-ema.pth": null,
+    "input_receipt.json": {
+      "bytes": 91024,
+      "path": "/home/luqie/projects/mmd/runs/research/ecdet-dense-a700-20261216a/input_receipt.json",
+      "sha256": "797c2620335fa4a505f6df1ab99079f0a074c9f81ff458340ea42da70c15d6a5"
+    },
+    "result.json": null,
+    "train/final.pth": null,
+    "train/last.pth": null,
+    "train/run_receipt.json": {
+      "bytes": 1540,
+      "path": "/home/luqie/projects/mmd/runs/research/ecdet-dense-a700-20261216a/train/run_receipt.json",
+      "sha256": "251a0968721b315eeff5fb747348a6d382f06ae4180995805401109487522364"
+    }
+  },
+  "systemd_run_exit": {
+    "bytes": 2,
+    "path": "/home/luqie/projects/mmd/runs/research/ecdet-dense-a700-20261216a/systemd-run.exit",
+    "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "systemd_run_returncode": "1"
+  },
+  "terminal_code_is_not_scientific_verdict": true,
+  "terminal_status": {
+    "ActiveState": "failed",
+    "ControlGroup": "",
+    "ControlPID": "0",
+    "ExecMainCode": "1",
+    "ExecMainStatus": "1",
+    "InvocationID": "8dcafbbbf3284cae96e180960a208d8c",
+    "LoadState": "loaded",
+    "MainPID": "0",
+    "Result": "exit-code",
+    "SubState": "failed"
+  },
+  "unit": "mmd-ecdet-dense-a700-20261216a.service",
+  "utc": "2026-12-16T14:28:00.962399+00:00"
+}
