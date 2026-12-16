@@ -34,7 +34,8 @@ HASH = {
 def emit(name, payload):
     def clean(a):
         if isinstance(a, dict): return {str(k):clean(v) for k,v in a.items()}
-        if isinstance(a,(list,tuple,np.ndarray)): return [clean(x) for x in a]
+        if isinstance(a,np.ndarray): return clean(a.tolist())
+        if isinstance(a,(list,tuple)): return [clean(x) for x in a]
         if isinstance(a,np.generic): return clean(a.item())
         if isinstance(a,float) and not np.isfinite(a): return None
         return a
@@ -182,7 +183,7 @@ def features(d, streams):
     assert all(np.isfinite(v).all() for v in feats.values())
     receipt=dict(asset_sha=HASH, raw=d.info["paths"], checkpoint=CK, images=700, scenes=290, rows=70000,
                  three_families=15254, associated=54288, three_and_associated=int(members[linked].sum()),
-                 apply=len(ids),apply_scenes=len({d.rows[k].stem for k in ids}),matched=int(d.m[ids].sum()),
+                 apply=len(ids),apply_scenes=len({d.groups[d.rows[k].stem] for k in ids}),matched=int(d.m[ids].sum()),
                  repeated_queries=int(len(qids)-len(np.unique(qids))),near_native_max=float(abs(n-nf).max()),
                  columns={k:v.shape[1] for k,v in feats.items()})
     emit("admission.json",receipt)
@@ -428,9 +429,27 @@ def main():
         r=np.full((len(ids),4),np.nan)
         r[m]=(g-np.clip(g,j0[m],j1[m]))/s[ids][m]
         y=np.clip(r/.02,-1,1)
-        oof,meta=oof_fit(d, ids, feats, area, y)
+        oof_path=HERE/"oof.npz"
+        if oof_path.exists():
+            parent=HERE/"parent-admission.json"
+            assert parent.exists() and R.read(parent)["asset_sha"]==HASH and R.read(parent)["raw"]==d.info["paths"]
+            with np.load(oof_path) as frozen:
+                assert tuple(frozen["names"])==NAMES and np.array_equal(frozen["row"],ids)
+                assert np.array_equal(frozen["fold"],d.fo[ids])
+                oof=frozen["pred"]
+                assert oof.shape==(6,len(ids),4) and np.isfinite(oof).all()
+            meta=[]
+            # Read only fold ownership and the deterministic permutation bookkeeping, no fits.
+            for f in range(5):
+                tr=np.flatnonzero((d.fo[ids]!=f)&d.m[ids])
+                te=np.flatnonzero(d.fo[ids]==f)
+                _,si,ss=per_donor(d,ids,tr,area,f)
+                meta.append(dict(train=len(tr),test=len(te),same_scene=ss,singletons=si))
+            logged("reused intact cached OOF; no fit; SHA256 "+R.sha(oof_path))
+        else:
+            oof,meta=oof_fit(d, ids, feats, area, y)
+            np.savez(oof_path, names=NAMES,row=ids,pred=oof,fold=d.fo[ids])
         del feats
-        np.savez(HERE/"oof.npz", names=NAMES,row=ids,pred=oof,fold=d.fo[ids])
         d0=direction(d,ids,oof,r)
         d0["fold_fit_receipt"]=meta
         emit("direction.json",d0)
