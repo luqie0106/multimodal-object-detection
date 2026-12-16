@@ -117,11 +117,12 @@ def verify():
     assert good(cg/'memory.swap.max')==0, 'service swap disabled'
     pi=j(P0/'complete.json')
     assert pi['outcome']=='COMPLETE' and pi['status']=='success' and pi['original_gpu_not_repeated'] is True
-    gp=j(QUEUE/'irx.recovered.gate.json')
     # An actual complete.json is mandatory; a legacy FIFO row marked done is insufficient.
     irx=j(IRX/'complete.json')
     assert irx['status']=='complete' and irx['exit_code']==0 and irx['gpu_lock_released'] is True
-    assert gp['status']=='IRX_VERIFIED' and gp['receipt_sha256']==digest(IRX/'complete.json')
+    dg=digest(IRX/'complete.json')
+    gates=[j(QUEUE/name) for name in ('irx.recovered.gate.json','irx.continuation.gate.json') if (QUEUE/name).is_file()]
+    assert any(x.get('status')=='IRX_VERIFIED' and x.get('receipt_sha256')==dg for x in gates)
     manifest=SRC/'SHA256SUMS'
     for ln in manifest.read_text().splitlines():
         d,n=ln.split()
