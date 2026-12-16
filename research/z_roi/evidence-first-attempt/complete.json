@@ -1,0 +1,40 @@
+{
+  "outcome": "ENGINEERING_STOP",
+  "decision": null,
+  "error": "RuntimeError('forward exited 1, see forward.log')",
+  "resource_limits": {
+    "wall_s": 1800,
+    "gpu_s": 900,
+    "cpu_s": 1440,
+    "memory": 8589934592,
+    "reserved": 4294967296,
+    "disk": 1073741824
+  },
+  "gpu_lock_seconds": 2.534965288010426,
+  "cpu_core_seconds": 5.1922820000000005,
+  "service_wall_seconds": 6.802349730045535,
+  "memory_peak_bytes": 1199529984,
+  "reserved_peak_bytes": null,
+  "new_bytes": 491520,
+  "swap_max": 0,
+  "source": "90b01c68fe4b7152662dda90eebbce880203d9dd",
+  "protocol": "1db42c4fa7ae962f2d603989d48d29d66d682b10",
+  "stages": {
+    "plan": {
+      "exit": 0,
+      "wall_s": 4.263676475966349,
+      "cpu_s": 2.715599
+    },
+    "forward": {
+      "exit": 1,
+      "wall_s": 2.5085847169393674,
+      "cpu_s": 2.452648
+    }
+  },
+  "process_exit_code": 1,
+  "assets": {
+    "identity.json": "df220ab54735662189f7150187472c256555e3d91f21eba9f7c2ed3f40a30125",
+    "windows.json": "6151413003bdd12b29b7d47504985eb985f061c09f4fe856472f9264e9890b29",
+    "stages.json": "b3ebeee012de3090079c73a955078c8c4518421162aa53a4ed06f4443a87176b"
+  }
+}
