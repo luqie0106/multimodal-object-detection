@@ -1,0 +1,36 @@
+W0 scene bootstrap parity 5.684341886080802e-14 cpu 16.71 wall 16.22
+input-only pilot {'images': 32, 'cpu_s': 2.620284307000002, 'project_image_cpu_s': 57.318719215625045, 'expected_all_cpu_s': 730.1475381027501, 'assumption_non_image_s': 510, 'cap_cpu_s': 1200, 'paired_shapes': True, 'total_valid_sites': 165920, 'total_possible_sites': 166656, 'admitted': True} CPU 21.986 wall 22.598
+inputs 140 decoded paired bytes 708917481 CPU 30.437 wall 31.051
+inputs 280 decoded paired bytes 1397459680 CPU 41.196 wall 41.811
+inputs 420 decoded paired bytes 2123960313 CPU 52.454 wall 53.072
+inputs 560 decoded paired bytes 2821968214 CPU 63.206 wall 63.826
+inputs 700 decoded paired bytes 3511085351 CPU 73.829 wall 74.45
+fit G 0 train 83408 test 21160 cpu_arm 1.314 CPU 75.168 wall 75.797
+fit RGB 0 train 83408 test 21160 cpu_arm 1.446 CPU 76.613 wall 77.243
+fit V 0 train 83408 test 21160 cpu_arm 1.572 CPU 78.185 wall 78.815
+fit PERM 0 train 83408 test 21160 cpu_arm 1.636 CPU 79.821 wall 80.451
+fit G 1 train 85672 test 18896 cpu_arm 1.323 CPU 81.153 wall 81.783
+fit RGB 1 train 85672 test 18896 cpu_arm 1.42 CPU 82.572 wall 83.203
+fit V 1 train 85672 test 18896 cpu_arm 1.579 CPU 84.151 wall 84.782
+fit PERM 1 train 85672 test 18896 cpu_arm 1.578 CPU 85.73 wall 86.361
+fit G 2 train 83880 test 20688 cpu_arm 1.285 CPU 87.025 wall 87.656
+fit RGB 2 train 83880 test 20688 cpu_arm 1.366 CPU 88.391 wall 89.022
+fit V 2 train 83880 test 20688 cpu_arm 1.529 CPU 89.92 wall 90.551
+fit PERM 2 train 83880 test 20688 cpu_arm 1.537 CPU 91.456 wall 92.087
+fit G 3 train 82024 test 22544 cpu_arm 1.275 CPU 92.74 wall 93.372
+fit RGB 3 train 82024 test 22544 cpu_arm 1.363 CPU 94.103 wall 94.735
+fit V 3 train 82024 test 22544 cpu_arm 1.524 CPU 95.627 wall 96.259
+fit PERM 3 train 82024 test 22544 cpu_arm 1.523 CPU 97.15 wall 97.781
+fit G 4 train 83288 test 21280 cpu_arm 1.301 CPU 98.461 wall 99.092
+fit RGB 4 train 83288 test 21280 cpu_arm 1.388 CPU 99.848 wall 100.481
+fit V 4 train 83288 test 21280 cpu_arm 1.549 CPU 101.397 wall 102.029
+fit PERM 4 train 83288 test 21280 cpu_arm 1.561 CPU 102.958 wall 103.591
+formal W0 43.301305651336754 0 CPU 104.865 wall 105.497
+formal V 43.334221635342054 318 CPU 106.107 wall 106.74
+formal G 43.2862295366684 363 CPU 107.355 wall 107.988
+formal G_EQ 43.31984417197189 318 CPU 108.605 wall 109.238
+formal RGB 43.29506970102644 316 CPU 109.867 wall 110.501
+formal RGB_EQ 43.293591105440484 318 CPU 111.114 wall 111.748
+formal PERM 43.30379448402846 339 CPU 112.375 wall 113.009
+formal PERM_EQ 43.30508915367138 318 CPU 113.642 wall 114.275
+completion stop CPU 113.842 wall 114.476

@@ -1,0 +1,402 @@
+[
+  {
+    "fold": 0,
+    "arm": "G",
+    "train_rows": 10426,
+    "test_rows": 2645,
+    "columns": 82,
+    "singleton": 0,
+    "same_scene": 0,
+    "elapsed_cpu_s": 1.3141931409999899,
+    "model": {
+      "loss": "squared_error",
+      "max_iter": 40,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1,
+      "random_state": 31,
+      "early_stopping": false
+    }
+  },
+  {
+    "fold": 0,
+    "arm": "RGB",
+    "train_rows": 10426,
+    "test_rows": 2645,
+    "columns": 88,
+    "singleton": 0,
+    "same_scene": 0,
+    "elapsed_cpu_s": 1.445659512000006,
+    "model": {
+      "loss": "squared_error",
+      "max_iter": 40,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1,
+      "random_state": 31,
+      "early_stopping": false
+    }
+  },
+  {
+    "fold": 0,
+    "arm": "V",
+    "train_rows": 10426,
+    "test_rows": 2645,
+    "columns": 96,
+    "singleton": 0,
+    "same_scene": 0,
+    "elapsed_cpu_s": 1.5718432479999933,
+    "model": {
+      "loss": "squared_error",
+      "max_iter": 40,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1,
+      "random_state": 31,
+      "early_stopping": false
+    }
+  },
+  {
+    "fold": 0,
+    "arm": "PERM",
+    "train_rows": 10426,
+    "test_rows": 2645,
+    "columns": 96,
+    "singleton": 0,
+    "same_scene": 508,
+    "elapsed_cpu_s": 1.6358002130000102,
+    "model": {
+      "loss": "squared_error",
+      "max_iter": 40,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1,
+      "random_state": 31,
+      "early_stopping": false
+    }
+  },
+  {
+    "fold": 1,
+    "arm": "G",
+    "train_rows": 10709,
+    "test_rows": 2362,
+    "columns": 82,
+    "singleton": 0,
+    "same_scene": 0,
+    "elapsed_cpu_s": 1.3228747779999992,
+    "model": {
+      "loss": "squared_error",
+      "max_iter": 40,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1,
+      "random_state": 31,
+      "early_stopping": false
+    }
+  },
+  {
+    "fold": 1,
+    "arm": "RGB",
+    "train_rows": 10709,
+    "test_rows": 2362,
+    "columns": 88,
+    "singleton": 0,
+    "same_scene": 0,
+    "elapsed_cpu_s": 1.4197740309999887,
+    "model": {
+      "loss": "squared_error",
+      "max_iter": 40,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1,
+      "random_state": 31,
+      "early_stopping": false
+    }
+  },
+  {
+    "fold": 1,
+    "arm": "V",
+    "train_rows": 10709,
+    "test_rows": 2362,
+    "columns": 96,
+    "singleton": 0,
+    "same_scene": 0,
+    "elapsed_cpu_s": 1.578782110000006,
+    "model": {
+      "loss": "squared_error",
+      "max_iter": 40,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1,
+      "random_state": 31,
+      "early_stopping": false
+    }
+  },
+  {
+    "fold": 1,
+    "arm": "PERM",
+    "train_rows": 10709,
+    "test_rows": 2362,
+    "columns": 96,
+    "singleton": 1,
+    "same_scene": 559,
+    "elapsed_cpu_s": 1.5778171860000043,
+    "model": {
+      "loss": "squared_error",
+      "max_iter": 40,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1,
+      "random_state": 31,
+      "early_stopping": false
+    }
+  },
+  {
+    "fold": 2,
+    "arm": "G",
+    "train_rows": 10485,
+    "test_rows": 2586,
+    "columns": 82,
+    "singleton": 0,
+    "same_scene": 0,
+    "elapsed_cpu_s": 1.284869545999996,
+    "model": {
+      "loss": "squared_error",
+      "max_iter": 40,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1,
+      "random_state": 31,
+      "early_stopping": false
+    }
+  },
+  {
+    "fold": 2,
+    "arm": "RGB",
+    "train_rows": 10485,
+    "test_rows": 2586,
+    "columns": 88,
+    "singleton": 0,
+    "same_scene": 0,
+    "elapsed_cpu_s": 1.3658324480000061,
+    "model": {
+      "loss": "squared_error",
+      "max_iter": 40,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1,
+      "random_state": 31,
+      "early_stopping": false
+    }
+  },
+  {
+    "fold": 2,
+    "arm": "V",
+    "train_rows": 10485,
+    "test_rows": 2586,
+    "columns": 96,
+    "singleton": 0,
+    "same_scene": 0,
+    "elapsed_cpu_s": 1.5288157069999926,
+    "model": {
+      "loss": "squared_error",
+      "max_iter": 40,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1,
+      "random_state": 31,
+      "early_stopping": false
+    }
+  },
+  {
+    "fold": 2,
+    "arm": "PERM",
+    "train_rows": 10485,
+    "test_rows": 2586,
+    "columns": 96,
+    "singleton": 1,
+    "same_scene": 461,
+    "elapsed_cpu_s": 1.5368073380000027,
+    "model": {
+      "loss": "squared_error",
+      "max_iter": 40,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1,
+      "random_state": 31,
+      "early_stopping": false
+    }
+  },
+  {
+    "fold": 3,
+    "arm": "G",
+    "train_rows": 10253,
+    "test_rows": 2818,
+    "columns": 82,
+    "singleton": 0,
+    "same_scene": 0,
+    "elapsed_cpu_s": 1.2748468420000023,
+    "model": {
+      "loss": "squared_error",
+      "max_iter": 40,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1,
+      "random_state": 31,
+      "early_stopping": false
+    }
+  },
+  {
+    "fold": 3,
+    "arm": "RGB",
+    "train_rows": 10253,
+    "test_rows": 2818,
+    "columns": 88,
+    "singleton": 0,
+    "same_scene": 0,
+    "elapsed_cpu_s": 1.3628435030000077,
+    "model": {
+      "loss": "squared_error",
+      "max_iter": 40,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1,
+      "random_state": 31,
+      "early_stopping": false
+    }
+  },
+  {
+    "fold": 3,
+    "arm": "V",
+    "train_rows": 10253,
+    "test_rows": 2818,
+    "columns": 96,
+    "singleton": 0,
+    "same_scene": 0,
+    "elapsed_cpu_s": 1.5238018399999902,
+    "model": {
+      "loss": "squared_error",
+      "max_iter": 40,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1,
+      "random_state": 31,
+      "early_stopping": false
+    }
+  },
+  {
+    "fold": 3,
+    "arm": "PERM",
+    "train_rows": 10253,
+    "test_rows": 2818,
+    "columns": 96,
+    "singleton": 2,
+    "same_scene": 473,
+    "elapsed_cpu_s": 1.5228719810000086,
+    "model": {
+      "loss": "squared_error",
+      "max_iter": 40,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1,
+      "random_state": 31,
+      "early_stopping": false
+    }
+  },
+  {
+    "fold": 4,
+    "arm": "G",
+    "train_rows": 10411,
+    "test_rows": 2660,
+    "columns": 82,
+    "singleton": 0,
+    "same_scene": 0,
+    "elapsed_cpu_s": 1.3009037930000034,
+    "model": {
+      "loss": "squared_error",
+      "max_iter": 40,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1,
+      "random_state": 31,
+      "early_stopping": false
+    }
+  },
+  {
+    "fold": 4,
+    "arm": "RGB",
+    "train_rows": 10411,
+    "test_rows": 2660,
+    "columns": 88,
+    "singleton": 0,
+    "same_scene": 0,
+    "elapsed_cpu_s": 1.3877989429999928,
+    "model": {
+      "loss": "squared_error",
+      "max_iter": 40,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1,
+      "random_state": 31,
+      "early_stopping": false
+    }
+  },
+  {
+    "fold": 4,
+    "arm": "V",
+    "train_rows": 10411,
+    "test_rows": 2660,
+    "columns": 96,
+    "singleton": 0,
+    "same_scene": 0,
+    "elapsed_cpu_s": 1.5488433320000041,
+    "model": {
+      "loss": "squared_error",
+      "max_iter": 40,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1,
+      "random_state": 31,
+      "early_stopping": false
+    }
+  },
+  {
+    "fold": 4,
+    "arm": "PERM",
+    "train_rows": 10411,
+    "test_rows": 2660,
+    "columns": 96,
+    "singleton": 1,
+    "same_scene": 556,
+    "elapsed_cpu_s": 1.5608618250000035,
+    "model": {
+      "loss": "squared_error",
+      "max_iter": 40,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100,
+      "l2_regularization": 1,
+      "random_state": 31,
+      "early_stopping": false
+    }
+  }
+]
