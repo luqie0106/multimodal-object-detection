@@ -1,5 +1,6 @@
 """Common cumulative hard caps; no phase-level budget reset."""
 import os
+import stat
 import time
 from pathlib import Path
 
@@ -15,8 +16,16 @@ def cpu():
     return int(dict(line.split() for line in (group()/'cpu.stat').read_text().splitlines())['usage_usec'])/1e6
 
 def new_bytes(path):
-    return sum(max(p.stat().st_size,p.stat().st_blocks*512)
-               for p in path.rglob('*') if p.is_file() and not p.is_symlink())
+    used=0
+    for p in path.rglob('*'):
+        try:
+            f=p.lstat()
+        except FileNotFoundError:
+            # A checkpoint or receipt was renamed atomically; next poll sees it.
+            continue
+        if stat.S_ISREG(f.st_mode):
+            used+=max(f.st_size,f.st_blocks*512)
+    return used
 
 def forecast(est,deadline,peak,job,needed_cpu,downstream_cpu,downstream_wall,extra_disk):
     left=deadline-time.monotonic()

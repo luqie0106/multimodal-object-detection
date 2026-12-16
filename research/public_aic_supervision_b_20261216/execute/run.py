@@ -94,7 +94,7 @@ def launch(stage,source,arg,deadline=None):
         try:
             while p.poll() is None:
                 check()
-                if deadline and M()>=deadline-1: raise TimeoutError('cumulative GPU cap')
+                if deadline and M()>=deadline-2.5: raise TimeoutError('cumulative GPU cap with process-stop reserve')
                 time.sleep(.20)
         finally:
             stop(p)
@@ -149,6 +149,12 @@ if __name__=='__main__':
                'P-hard/train.json','P-hard/native.json','P-hard/admission.json','P-hard/first-batch-proof.json',
                'P-hard/export-admission.json','full_lineage.json.gz','full_formal_predictions.json.gz')
         assets={x:sha(JOB/x) for x in names if (JOB/x).is_file()}
+        if status=='COMPLETE':
+            try:
+                check()
+            except BaseException as ex:
+                status='ENGINEERING_STOP'
+                message=repr(ex)
         receipt=dict(status=status,decision=decision if status=='COMPLETE' else None,error=message,
                      source=proof.get('source'),amendment=proof.get('amendment'),stages=stages,caps=CAPS,
                      gpu_lock_seconds=sum(gpu.values()),gpu_lock_by_stage=gpu,cpu_core_seconds=cpu()-cpu0,
