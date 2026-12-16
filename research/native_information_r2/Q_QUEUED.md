@@ -1,0 +1,9 @@
+# Q 与 P0 CPU-only 原 FIFO 接管回执｜2026-12-16
+
+北京时间 17:02:57，既有 `mmd` 持久 FIFO 追加两项。现场读取 `state.json`：队列未暂停，`irx-realpair-hs-continuation-20261216a` 正运行；`rf-phase-p0-recovery-20261216a`、`native-q-20261216a` 依顺序均 queued/stage0，无 attempt marker。没有修改已运行任务，RF Full、Dense、AP 保留的 hold 状态未动。无新调度服务。
+
+- 队列回执 `~/projects/mmd/runs/ops/training-queue/rf2-irx-serial-20261216a/post-irx-short-queue-receipt.json`，SHA256 `a09b250c47b58652fc1e655d436f8e18df4547912060c25927c66c60a246938e`；旧 FIFO 控制入口 [6c2b297](https://github.com/luqie0106/multimodal-object-detection/blob/6c2b29728e5c47172a7da0cde00af911abbe2fb8/research/native_information_r2/execute_q/post_irx_fifo.py)，部署 SHA256 `bc92c1fe8071ebfc0253e54c3bd102341f19a10ec0b65cc1135c428b560029f7`。
+- P0 原 2,100 个视图已保存，74.882 GPU 持锁秒、178.797 核秒、125.514 墙秒。原服务评分因输出字典与 B 真实同分顺序不一致，E05 稳定排序审计停止，没有科研裁决。只在 [eadb930](https://github.com/luqie0106/multimodal-object-detection/commit/eadb930d9f3429f9649a50847ae6460c536c244b) 修复为原 B 注释图序；同图类别坐标分数、原席及全部门不变，复用原三路导出并累计旧费用。这不是再跑 P0 或放宽检查。独立 CPU 恢复目录 `~/projects/mmd/runs/research/rf-phase-p0-recovery-20261216a`，入口 SHA256 `349c1894a1328b3f20d7bbd61890af92b64c581bc15ee6b334b2b7850c537e3e`，manifest `a9a276eaf90f9e40b447bdcb3d3097bdb9329f9301d456776eacf91a83c26765`。
+- Q 固定执行 [5c7f9bb](https://github.com/luqie0106/multimodal-object-detection/tree/5c7f9bb298b5e5a95aff8507235d28047e31f2d9/research/native_information_r2/execute_q)，目录 `~/projects/mmd/runs/research/native-q-20261216a`，服务 `mmd-native-q-20261216a.service`，入口 SHA256 `f61d3b3fe8814a691ebc4bd99cd59fdbfdbd018df11f3ebadef6e5b28708bcfe`，manifest `bc4c92c5d03dc2d389f37abe2ab06a4570dd650b6e12b6660a353962f0d65909`。GPU 420 秒、CPU 1080 核秒、服务 1500 秒、内存 6 GiB、reserved 5.5 GiB、盘 1 GiB、零 swap。同时校验 IRX 实际成功完整回执和 P0 正式评分完整回执后才能执行，队列包装器 done 不作成功证据。只在 GPU 前向持原互斥锁，评分单核；无 J/G 计算、训练、H600、Test1000 或生产迁移。
+
+这是一份部署与排队回执，不是原生一致性、首32准入、采样效果或 AP 成果回执。
