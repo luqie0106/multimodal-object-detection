@@ -1,0 +1,21 @@
+{
+  "scope": "Unchanged original 26-member 61.7 IRX-real Train1400 anchor identities only. Candidate defined separately in frozen-plan.json.",
+  "basis_main": "e3a014b8079467ccea3f0af011fb45b1088f845e",
+  "historical_directory": "runs/ops/ecdet-production-20261210",
+  "historical_plan_sha256": "7c3add90d3832cce0aeb18b5456d8a9c9f26d2b3a54f4dc21444d039e5d05f22",
+  "historical_registry_sha256": "245c2e34a11af17f229eab7f375390fc77a1412f384affeb99182a8b77481549",
+  "historical_results_sha256": {
+    "P13+ECDet2": "711f6ba58f020073c02b8f36716a543a2ab7f6dbcb0b4682d78633058123fd71"
+  },
+  "full_directory": "runs/production/full-inference-20261213a",
+  "full_ema_checkpoint_sha256": {
+    "ECDetFull": "1fbfbf7f325660cd2eba5c94a946661b79fce98f2b2ab000c70d1c239e31f937",
+    "RFFull": "f1d0f8c670a4825e13f2067d25211e366d5c93a37361db57e5353635a7f5bb56",
+    "C4Full": "45e7e8e0128b87408b63d54049a6b5d258f9a0ba94fad3a1f2576630eb1a4deb"
+  },
+  "common": "V38 TransferExpanded head 32, historical 20-stream base including R34 Full x4 slot 19, C3/Best/C4 4 each, R45 Final+Best 4+4 (P13) or 2+2 (P2), ECDet x2. WBF .75 floor .001, native C4 NMS .90 and Best .70 each scaled 4/actual total, quality NMS .90 Top100.",
+  "swap": "Replace F4 slot 14 by RF Full x4; replace C4 x4 in WBF (.70) AND native (.90); ECDet Full x2 replaces ECDet x2. Keep R34 Full x4; no other new stream.",
+  "parent_results_sha256": "dad0e85d93a92fe9b8c6504af5b4aa34c2d6907d708cef5ccc377c62a783a630",
+  "parent_directory": "runs/production/full-fusion-20261213a/delivery/P13-swap3",
+  "change": "No change during anchor reproduction. Candidate uses only slots 0-6,11-25 after complete replay."
+}

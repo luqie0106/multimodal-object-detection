@@ -1,0 +1,24 @@
+{
+  "id": "c22-nor1-realhs-20261216a",
+  "directory": "/home/luqie/projects/mmd/runs/production/c22-nor1-realhs-20261216a/fifo",
+  "cwd": "/home/luqie/projects/mmd",
+  "gpu": false,
+  "authorized": true,
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "stages": [
+    {
+      "name": "production",
+      "argv": [
+        "/bin/bash",
+        "/home/luqie/projects/mmd/runs/production/c22-nor1-realhs-20261216a/source/dispatch.sh"
+      ],
+      "resume_argv": [
+        "/bin/bash",
+        "/home/luqie/projects/mmd/runs/production/c22-nor1-realhs-20261216a/source/dispatch.sh"
+      ]
+    }
+  ]
+}

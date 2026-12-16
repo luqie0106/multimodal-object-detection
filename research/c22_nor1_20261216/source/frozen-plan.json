@@ -1,0 +1,62 @@
+{
+  "approval": "Sentinel_e023f70e0fc08191b9757520bf5a5f2f",
+  "id": "C22-noR1",
+  "vector_commit": "38a3f87a07f0734240661a5863128aff57b7e1cc",
+  "source_vector_sha256": "dff016f8c42a0b4f00dad384cff6ec413dc630bd53091fb13629eadd05b9c56b",
+  "original_anchor": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+  "parent_total": 46.5,
+  "native_numerator_best": 4,
+  "native_numerator_c4": 4,
+  "native_denominator": 46.5,
+  "slot_sequence": [
+    "a1024",
+    "f3_b2long_1024",
+    "a1152",
+    "b1152",
+    "b1024_flip",
+    "a1024_flip",
+    "f3_r0_1024",
+    "r1full_1280",
+    "r1full_1280_flip",
+    "r1full_1536",
+    "r1full_tiles_2x2",
+    "f3_b2long_1280",
+    "R",
+    "D",
+    "RFFull",
+    "W",
+    "R6",
+    "R7",
+    "XFinal",
+    "R34",
+    "C3",
+    "Best",
+    "C4Full",
+    "R45Final",
+    "R45Best",
+    "IRX-real"
+  ],
+  "gpu_seconds": 600,
+  "cpu_core_seconds": 1440,
+  "wall_seconds": 1920,
+  "memory_bytes": 8589934592,
+  "cuda_reserved_gib": 4.6,
+  "disk_bytes": 1610612736,
+  "remove_slots": [
+    7,
+    8,
+    9,
+    10
+  ],
+  "production_source": "03b2c3f097597925b7beaa44861ba9bcb1bc8c2c",
+  "full_inputs": {
+    "C4Full": {
+      "report_sha256": "a2902b5d4e31e319cca179a63d659f1efd218e856b81ff9632a6d73e4b9b9339",
+      "candidate_sha256": "f66b193bd9fdee37b2092225caaaec59424925df749eb240cf185ec25facbfde"
+    },
+    "RFFull": {
+      "report_sha256": "8a066860088024a1c28ed662caab43f94b12bce9277b8aae57b654f76c080ea1",
+      "candidate_sha256": "5c52933009e2570ebdccd0d3719ebf8387618f706ed8de8fe2fc5fde00332267"
+    }
+  }
+}
