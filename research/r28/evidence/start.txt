@@ -1,0 +1,29 @@
+2026-12-16T13:02:22+08:00
+source a7d5da49c37e2e840ca9983bfe9b57762e1fa93c
+Cpus_allowed_list:	6
+100000 100000
+3221225472
+0
+    PID  NI PSR COMMAND
+ 475853  19   6 /bin/bash /home/luqie/projects/mmd/runs/research/r28-k-local-response-20261216/run.sh
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       457G  323G  112G  75% /
+ActiveState=active
+MainPID=472647
+MemoryCurrent=3905597440
+AllowedCPUs=0-1
+6,14
+some avg10=0.00 avg60=0.00 avg300=0.00 total=1557250500
+full avg10=0.00 avg60=0.00 avg300=0.00 total=1337705054
+some avg10=0.00 avg60=0.00 avg300=0.00 total=5647570806
+full avg10=0.00 avg60=0.00 avg300=0.00 total=5502632923
+MemAvailable:   10494976 kB
+/proc/475136/task/475136/status 0-1
+/proc/475136/task/475137/status 0-1
+/proc/475136/task/475141/status 0-1
+/proc/475136/task/475142/status 0-1
+/proc/475136/task/475143/status 0-1
+/proc/475136/task/475144/status 0-1
+cf_baseline_log=runs/research/r26-a-cfmrc-20261216/rgb.jsonl cf_median_s=107.295
+{"epoch": 20, "loss": 20.99815957886832, "paired_FA": null, "ref_minus_branch": null, "updates": 3360, "lr_end": 5.728699567662477e-05, "elapsed": 1773.0201893020421, "cgroup_cpu_s": 3777.345012, "reserve_peak": 2682257408, "disk": 113217977}
+{"epoch": 21, "loss": 21.174751321474712, "paired_FA": null, "ref_minus_branch": null, "updates": 3528, "lr_end": 4.7687491221833486e-05, "elapsed": 1881.4259866820648, "cgroup_cpu_s": 3863.163971, "reserve_peak": 2682257408, "disk": 113223537}
