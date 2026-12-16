@@ -1,0 +1,38 @@
+{
+  "original_source": "d5925cd597b7e8707e3a3e33e316927060236a0a",
+  "recovery": {
+    "owner_approval": "Sentinel_078d26cf9aa08191bdc624362a41633d",
+    "source": "002d539c42aed7456c030f13225ca1833c402d66",
+    "runner_sha": "9c482c423e397961ced6885ecaacfe6def25a385b2c05c8120c2ce932b7d4d1c",
+    "original": "d5925cd597b7e8707e3a3e33e316927060236a0a"
+  },
+  "original_native": "2cb3149cd0af873b48c814e419633d65361d5a970785a17ca213c38c62bf40c4",
+  "decision": "STOP_SIB1",
+  "gpu_s": 0,
+  "output": "",
+  "stderr": "Running as unit: mmd-sib1-exemplar-sibling-20261216a-score-recovery.service; invocation ID: be2b6e1fa23244eda622d1614da9697b\n",
+  "unit": {
+    "SubState": "exited",
+    "InvocationID": "be2b6e1fa23244eda622d1614da9697b",
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStartTimestampMonotonic": "877865807079",
+    "ExecMainExitTimestampMonotonic": "877904292843",
+    "ExecMainStatus": "0",
+    "MemoryPeak": "922341376",
+    "CPUUsageNSec": "38361952000",
+    "MemorySwapMax": "0"
+  },
+  "score_sha": "52fbc78575ce873f9989284069a8cebb2699594551bc6c8319220ee876940de3",
+  "total_cpu_s": 376.886366,
+  "total_wall_s": 403.01760029792786,
+  "cumulative_new_disk_bytes": 5581258,
+  "original_gpu_s": 355.30907673796173,
+  "no_new_gpu_forward": true,
+  "terminal_verified": true,
+  "wrapper_s": 39.337420571013354,
+  "holds_after": [
+    "ecdet-dense-a700-20261216a",
+    "rf2-full-after-irx-deferred-20261216a"
+  ]
+}

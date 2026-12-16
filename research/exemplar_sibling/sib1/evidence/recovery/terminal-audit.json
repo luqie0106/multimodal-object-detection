@@ -1,0 +1,63 @@
+{
+  "tasks": {
+    "e-side-realhs-20261216a-receipt-resume": {
+      "status": "done",
+      "added_cst": "2026-12-16T19:51:54.214345+08:00",
+      "gpu_dispatcher_flag": false
+    },
+    "da0-natural-recovery-20261216a": {
+      "status": "done",
+      "added_cst": "2026-12-16T19:58:00.145190+08:00",
+      "gpu_dispatcher_flag": false
+    },
+    "z-roi-b700-20261216a-resume": {
+      "status": "done",
+      "added_cst": "2026-12-16T19:59:41.422534+08:00",
+      "gpu_dispatcher_flag": false
+    },
+    "sib1-exemplar-sibling-20261216a": {
+      "status": "done",
+      "added_cst": "2026-12-16T20:00:00.062855+08:00",
+      "gpu_dispatcher_flag": false
+    },
+    "sib1-exemplar-sibling-20261216a-score-recovery": {
+      "status": "done",
+      "added_cst": "2026-12-16T20:17:24.337275+08:00",
+      "gpu_dispatcher_flag": false
+    }
+  },
+  "holds": [
+    "ecdet-dense-a700-20261216a",
+    "rf2-full-after-irx-deferred-20261216a"
+  ],
+  "started_cst": [
+    "2026-12-16T20:01:40.847763+08:00",
+    "2026-12-16T20:17:24.707114+08:00"
+  ],
+  "finished_cst": [
+    "2026-12-16T20:07:44.528463+08:00",
+    "2026-12-16T20:18:04.070277+08:00"
+  ],
+  "fifo_cumulative_wall_s": 403.0438640117645,
+  "original_native_sha": "2cb3149cd0af873b48c814e419633d65361d5a970785a17ca213c38c62bf40c4",
+  "original_native_seal_sha": "bcc3293187b50a2ffaeda33f082c851dd7ea058dc37885d2cb02cab13fb7a5c0",
+  "original_requests_sha": "9b656b9c4fc61977ca2ee3e8cf1d752d207b6409c5feb06042417c41b562092a",
+  "original_scoring_report_absent": true,
+  "native_count": {
+    "N": 1366,
+    "E": 1366
+  },
+  "images": 700,
+  "encoded": 682,
+  "peak_reserved_bytes": 5641338880,
+  "score_sha": "52fbc78575ce873f9989284069a8cebb2699594551bc6c8319220ee876940de3",
+  "ap_arrays_sha": "52f57d5319355d5757c87774d9e0de8c045d53e9216886f340a8d170a40525f4",
+  "ap_arrays_bytes": 3365353,
+  "fixed_score_sha": "691832a72004e8d6757a5fb40a1d49b804914337793e63f14c34d82379720f2f",
+  "original_score_sha": "5e36cb5fc9258fed2ce0a60982d604e67177a3434c9ae6e88c6e6b2972f043d6",
+  "only_score_key_changed": true,
+  "common_unchanged": true,
+  "no_recovery_gpu": true,
+  "academic_decision": "STOP_SIB1",
+  "score_actual_exit": "0"
+}
