@@ -33,3 +33,7 @@ python3 runs/ops/training-queue/rf2-irx-serial-20261216a/promote_pending.py <候
 [15:51:54 回执](evidence/hse-parallel-detach.txt)覆盖上一段 HSE 排队状态。新的负责人授权允许 A 运行时只并行执行 HSE CPU 单包。真实检查 A 的物理核心及 SMT、近期训练速率、主存、IO、磁盘后，用同一 `control.lock` 原子保留并注销了尚未被认领的 HSE 队列项，避免重复制包。HSE 单次独立服务绑定逻辑 CPU6（SMT 同胞 14 同样与 A 2–5/10–13 隔离），不拿 GPU 锁，不碰 A。FIFO 的 IRX→条件 Full 主线与依赖不动。额度仍未核实，只允许离线，无平台提交。接管与实际出包请分别查独立 HSE unit 和终端回执。
 
 独立 HSE 流程已经终止：agree_manifest SHA mismatch，实际退出 1，约 0.04634 核秒，未开始回放/未产出提交包。保留注销行，不恢复或重跑。不属于 A、IRX 或 Full 的共享资源失败；原依赖继续。
+
+### RF-PHASE P0 单次入队
+
+[15:54:39 实际队列回执](evidence/p0-fifo-takeover.txt)。经核验五个部署文件与冻结 SHA，将 P0 一次事务插在生产处理之后、尚未被认领的 Full 之前。旧 HSE 注销行只作历史，P0 仍确认前序任务及其当前资源已释放；P0 独立学术 STOP 不改变 Full 的旧 A/IRX 门。P0 不在此处启动，独立 unit 将使用 6 GiB/无 swap/22 分钟墙钟；累积 CPU 18 核分，GPU 锁 3 分，reserved 3.5 GiB 与新盘 0.65 GiB 为原授权硬限。无 H600/Test1000、新训练或生产权限。

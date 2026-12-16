@@ -1,0 +1,11 @@
+2026-12-16 15:54:39 UTC+08:00 original FIFO active / paused:false
+irx-realpair-hs-deferred-20261216a running waiting wrapper PID 487097
+hse-original-anchor-deferred-20261216a cancelled (superseded by separately approved independent CPU work), audit row retained
+rf-phase-p0-20261216a queued stage0 (position after-production-before-pending-Full); no attempt.marker, no service started
+rf2-full-after-irx-deferred-20261216a queued stage0; original checked A + IRX dependencies unchanged
+A original PID 486690 / InvocationID c4ad4c4462b8462b8f257be12c44f572 remains active
+P0 freeze approval Sentinel_6b32873ea7208191974ab9ec1bf9881d, source f9c91003ae4c12e7b38cea7d9a2d1cc7e722fd41
+P0 run.py sha256 b8c6079c6636572c3d11a28d6d0c49d5e1944525a07b67a2ed91326c14058d59
+P0 source SHA256SUMS sha256 d1cf4d02409abbb31b1cb6d795ed0b2c2a9b6db43fbf0d41b8554414f262f056; verified independently
+P0 dedicated unit mmd-rf-phase-p0-20261216a.service only after production, A and IRX not live; cgroup 6GiB/no swap/1320s, affinity 2-3
+No GPU stage now, no H600/Test1000 read, no training or production authorized by P0.
