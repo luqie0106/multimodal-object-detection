@@ -204,6 +204,8 @@ def phase_scores():
                                              for a,b in zip(P[x],g) if a.xyxy!=b.xyxy])
     save('pairs',pair_table)
     save('flow',flow)
+    # E05 stable global ties must follow the frozen canonical B annotation order.
+    pred={arm:{stem:rows[stem] for stem in names} for arm,rows in pred.items()}
     keys=['P','G0','G8','G16','D0','D8','D16']
     led={}; arrays={}; full={}
     for k in keys+['Z0','Z8','Z16']:
