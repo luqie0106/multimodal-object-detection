@@ -27,3 +27,7 @@ python3 runs/ops/training-queue/rf2-irx-serial-20261216a/promote_pending.py <候
 ### 追加 HSE（仅本地制包）
 
 [15:48:48 实际入队回执](evidence/hse-fifo-takeover.txt)。负责人对尚未核实的提交额度只豁免**离线生成、不提交**，未登记为已经查到额度。源码、冻结清单、课程规则及榜单保留历史最优的证据已核对。HSE 在 IRX 包装器已认领、Full 尚未开始时，用原 `control.lock` 原子插入二者之间；没移动其它任务。不要求 IRX 成功才准 HSE，但 IRX/A 必须终端、锁与实际资源已释放。HSE 的本地工程失败写独立回执，不自动取消原本可过门的 Full。HSE 本身仍零 GPU、120 核秒、240 秒墙钟、2 GiB/no swap、0.30 GiB 新盘、单核单线程。服务名 `mmd-hse-original-anchor-20261216a.service`；独立结果 `runs/production/hse-original-anchor-20261216a/` 与 FIFO `hse.gate.json`。截至回执未开始制包。
+
+### 后续修订：仅 HSE 可用隔离 CPU 独立执行
+
+[15:51:54 回执](evidence/hse-parallel-detach.txt)覆盖上一段 HSE 排队状态。新的负责人授权允许 A 运行时只并行执行 HSE CPU 单包。真实检查 A 的物理核心及 SMT、近期训练速率、主存、IO、磁盘后，用同一 `control.lock` 原子保留并注销了尚未被认领的 HSE 队列项，避免重复制包。HSE 单次独立服务绑定逻辑 CPU6（SMT 同胞 14 同样与 A 2–5/10–13 隔离），不拿 GPU 锁，不碰 A。FIFO 的 IRX→条件 Full 主线与依赖不动。额度仍未核实，只允许离线，无平台提交。接管与实际出包请分别查独立 HSE unit 和终端回执。
