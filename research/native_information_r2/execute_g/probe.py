@@ -192,7 +192,7 @@ def run():
     aug=native.dataset._transforms
     stopped={'Mosaic','RandomPhotometricDistort','RandomZoomOut','RandomIoUCrop'}
     assert aug.policy=='stop_epoch' and set(aug.strong_augmentation)==stopped
-    assert native.epoch==aug.cur_epoch==EPOCH and aug.stop_epoch<=EPOCH and aug.mosaic_epoch<=EPOCH
+    assert native.epoch==native.dataset.epoch==EPOCH and aug.stop_epoch<=EPOCH and aug.mosaic_epoch<=EPOCH
     assert native.collate_fn.mixup_prob==0 and native.collate_fn.epoch==EPOCH
     a=read(A); manifest=(FA/'A-manifest.txt').read_text().splitlines()
     assert len(a['annotations'])==5093 and len(manifest)==len(a['images'])==700
@@ -200,13 +200,22 @@ def run():
     expected=[f['id'] for f in a['images'][:2*N]]
     ids={k:i for i,k in enumerate(native.dataset.ids)}
     assert set(ids)=={f['id'] for f in a['images']}
-    subset=torch.utils.data.Subset(native.dataset,[ids[j] for j in expected])
+    class VerifiedSubset(torch.utils.data.Dataset):
+        def __len__(self): return len(expected)
+        def __getitem__(self,i):
+            sample=native.dataset[ids[expected[i]]]
+            # CocoDetection propagates its epoch lazily at each actual image read.
+            # Inspect inside the worker *after* its original __getitem__.
+            assert native.dataset.epoch==aug.cur_epoch==EPOCH
+            assert aug.policy=='stop_epoch' and aug.cur_epoch>=max(aug.stop_epoch,aug.mosaic_epoch)
+            return sample
+    subset=VerifiedSubset()
     fixed=torch.utils.data.DataLoader(subset,batch_size=2,drop_last=True,shuffle=False,num_workers=2,
                                      collate_fn=native.collate_fn,generator=torch.Generator().manual_seed(SEED))
     seen=[];batches=[]
     write(JOB/'inputs.json',dict(sources=actual,weights=W,batch_size=2,batches=N,workers=2,eval_epoch_marker=EPOCH,
           data_order='first 40 rows of authoritative A.json/A-manifest', expected_ids=expected,
-          disabled_ops=sorted(stopped)+['mixup'],kept_weak_flip=True,native_fp32_criterion=True,native_dn=True,
+          disabled_ops=sorted(stopped)+['mixup'],verified_lazy_transform_epoch_after_each_getitem=True,kept_weak_flip=True,native_fp32_criterion=True,native_dn=True,
           read_split='A700 only',updates=0,old_decoder_requires_grad=False,
           denominator='whole flattened post-projector memory M including invalid/unselected rows'))
     for i,(sample,targets) in enumerate(fixed):

@@ -19,6 +19,8 @@ PROTOCOL='24f54176b443f80ad46859d017946436760762eb'
 BUDGET=dict(wall_s=420, gpu_lock_s=180, cpu_core_s=360, memory_bytes=9<<30,
             vram_reserved_bytes=int(6.5*(1<<30)), disk_bytes=int(.1*(1<<30)))
 M=time.monotonic
+ORIG=ROOT/'runs/research/native-g-veto-20261216a'
+ORIG_SHA='27b14f121efa0ce5806dd261c61a4595b989c0bfc649599617f23a1fe695be7c'
 
 
 def digest(p):
@@ -60,9 +62,9 @@ def used_disk():
 
 
 def budgets():
-    assert M()-start<BUDGET['wall_s']-1,'wallclock protection'
-    assert core_usage()-cpu0<BUDGET['cpu_core_s']-1,'CPU budget'
-    assert used_disk()<BUDGET['disk_bytes'],'disk budget'
+    assert M()-start+prior['wall_seconds']<BUDGET['wall_s']-1,'wallclock protection'
+    assert core_usage()-cpu0+prior['cpu_core_seconds']<BUDGET['cpu_core_s']-1,'CPU budget'
+    assert used_disk()+prior['new_bytes']<BUDGET['disk_bytes'],'disk budget'
 
 
 def kill_group(proc):
@@ -127,6 +129,11 @@ if __name__=='__main__':
     guard=os.open(JOB/'attempt.marker',os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600)
     os.close(guard)
     start=M()
+    expected=ORIG/'complete.json'
+    assert digest(expected)==ORIG_SHA and not (ORIG/'batch-statistics.jsonl').exists() and not (ORIG/'report.json').exists()
+    assert 'native.epoch==aug.cur_epoch==EPOCH' in (ORIG/'probe.log').read_text()
+    prior=j(expected)
+    assert prior['outcome']=='ENGINEERING_STOP' and prior['protocol']==PROTOCOL and prior['academic_decision'] is None
     line=next(x for x in Path('/proc/self/cgroup').read_text().splitlines() if x.startswith('0::'))
     cg=Path('/sys/fs/cgroup')/line[3:].lstrip('/')
     cpu0=core_usage()
@@ -146,14 +153,14 @@ if __name__=='__main__':
             gpu_start=M()
             event('gpu_lock')
             try:
-                launch('probe',[ENGINE,SRC/'probe.py'],gpu=True,deadline=gpu_start+BUDGET['gpu_lock_s'])
+                launch('probe',[ENGINE,SRC/'probe.py'],gpu=True,deadline=gpu_start+BUDGET['gpu_lock_s']-prior['gpu_lock_seconds'])
             finally:
                 fcntl.flock(lock_fd,fcntl.LOCK_UN)
                 gpu_secs=M()-gpu_start
                 event('gpu_released',seconds=gpu_secs)
         finally:
             os.close(lock_fd)
-        assert gpu_secs<=BUDGET['gpu_lock_s']
+        assert gpu_secs+prior['gpu_lock_seconds']<=BUDGET['gpu_lock_s']
         assert j(JOB/'report.json')['peak_reserved_bytes']<=BUDGET['vram_reserved_bytes']
         budgets()
         decision=j(JOB/'report.json')['decision']
@@ -165,8 +172,12 @@ if __name__=='__main__':
         event('failure',error=error)
     finally:
         result=dict(status=status,outcome=outcome,academic_decision=decision,error=error,protocol=PROTOCOL,
-                    budget=BUDGET,gpu_lock_seconds=gpu_secs,cpu_core_seconds=core_usage()-cpu0,wall_seconds=M()-start,
-                    memory_peak_bytes=good(cg/'memory.peak'),new_bytes=used_disk(),
+                    budget=BUDGET,prior_sha256=ORIG_SHA,
+                    prior={k:prior[k] for k in ('gpu_lock_seconds','cpu_core_seconds','wall_seconds','memory_peak_bytes','new_bytes')},
+                    gpu_lock_seconds=gpu_secs+prior['gpu_lock_seconds'],
+                    cpu_core_seconds=core_usage()-cpu0+prior['cpu_core_seconds'],
+                    wall_seconds=M()-start+prior['wall_seconds'],
+                    memory_peak_bytes=max(good(cg/'memory.peak'),prior['memory_peak_bytes']),new_bytes=used_disk()+prior['new_bytes'],
                     outcome_artifacts={n:digest(JOB/n) for n in ('report.json','inputs.json','batch-statistics.jsonl')
                                        if (JOB/n).exists()})
         write(JOB/'complete.json',result)

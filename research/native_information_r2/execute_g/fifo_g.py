@@ -7,8 +7,8 @@ Q=ROOT/'runs/ops/training-queue'
 L=ROOT/'runs/research/ecdet_long_20261211/deploy-084103b/research/serial_queue/queue.py'
 SRC=Path(__file__).resolve().parent
 JOB=SRC.parent
-ID='native-g-veto-20261216a'
-UNIT='mmd-native-g-veto-20261216a.service'
+ID='native-g-veto-resume-20261216a'
+UNIT='mmd-native-g-veto-resume-20261216a.service'
 assert JOB==ROOT/'runs/research'/ID
 APPROVAL='Sentinel_f637f015cfbc8191b269aa30d7e2a46e'
 
@@ -77,7 +77,7 @@ def execute():
         assert not running()
         idle_gpu()
         cmd=['systemd-run','--user','--wait','--unit='+UNIT,'--working-directory='+str(ROOT),
-             '--property=Type=exec','--property=RuntimeMaxSec=420','--property=MemoryMax=9G',
+             '--property=Type=exec','--property=RuntimeMaxSec=416','--property=MemoryMax=9G',
              '--property=MemorySwapMax=0','--property=Nice=19','--property=IOSchedulingClass=idle',
              '--property=CPUQuota=200%','--property=CPUAffinity=2-3','--property=UMask=0077',
              '--property=TasksMax=40','--property=KillMode=control-group','--property=TimeoutStopSec=3','--property=Restart=no',
