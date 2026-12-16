@@ -1,0 +1,156 @@
+{
+  "source_sha": "8d20a605dbbf864e244a1a2dbf08046a524cf41fad18cbda61325e5466c4f545",
+  "scope": "read-only post-hoc set joins over already sealed B700 GT match IDs and boolean witnesses only; no labels, IoU, AP or model call",
+  "thresholds": {
+    "0.75": {
+      "reference_tp": 3314,
+      "K_tp": 3352,
+      "gains": 79,
+      "losses": 41,
+      "loss_rate": 0.012371756185878094,
+      "K_new_pre_vs_F": 219,
+      "F_pre_lost_by_K": 81,
+      "K_new_pre_and_K_final_gain": 54,
+      "K_new_pre_no_K_final": 73,
+      "K_formal_gain_with_F_pre_support": 19,
+      "K_gain_without_K_pre_support": 6,
+      "K_final_loss_retaining_K_pre_support": 19,
+      "stages_F_only_vs_K_only": {
+        "raw": [
+          0,
+          286
+        ],
+        "after_edge": [
+          0,
+          277
+        ],
+        "pre": [
+          81,
+          219
+        ],
+        "wbf": [
+          32,
+          105
+        ],
+        "top100": [
+          41,
+          79
+        ],
+        "match": [
+          41,
+          79
+        ]
+      },
+      "guaranteed_native_independent_final_grants_lower": 42,
+      "possible_native_independent_final_grants_upper": 49,
+      "guaranteed_with_wholly_qualifying_crop_member_lower": 30,
+      "K_formal_gain_cluster_has_any_K_crop_member": 79,
+      "native_single": {
+        "K_tp": 3218,
+        "F_tp": 3117,
+        "K_gain": 192,
+        "K_loss": 91
+      }
+    },
+    "0.9": {
+      "reference_tp": 1126,
+      "K_tp": 1150,
+      "gains": 43,
+      "losses": 19,
+      "loss_rate": 0.016873889875666074,
+      "K_new_pre_vs_F": 92,
+      "F_pre_lost_by_K": 60,
+      "K_new_pre_and_K_final_gain": 22,
+      "K_new_pre_no_K_final": 44,
+      "K_formal_gain_with_F_pre_support": 8,
+      "K_gain_without_K_pre_support": 14,
+      "K_final_loss_retaining_K_pre_support": 1,
+      "stages_F_only_vs_K_only": {
+        "raw": [
+          0,
+          193
+        ],
+        "after_edge": [
+          0,
+          185
+        ],
+        "pre": [
+          60,
+          92
+        ],
+        "wbf": [
+          19,
+          46
+        ],
+        "top100": [
+          19,
+          43
+        ],
+        "match": [
+          19,
+          43
+        ]
+      },
+      "guaranteed_native_independent_final_grants_lower": 16,
+      "possible_native_independent_final_grants_upper": 19,
+      "guaranteed_with_wholly_qualifying_crop_member_lower": 14,
+      "K_formal_gain_cluster_has_any_K_crop_member": 41,
+      "native_single": {
+        "K_tp": 1088,
+        "F_tp": 1058,
+        "K_gain": 91,
+        "K_loss": 61
+      }
+    },
+    "0.95": {
+      "reference_tp": 377,
+      "K_tp": 382,
+      "gains": 9,
+      "losses": 4,
+      "loss_rate": 0.010610079575596816,
+      "K_new_pre_vs_F": 26,
+      "F_pre_lost_by_K": 26,
+      "K_new_pre_and_K_final_gain": 6,
+      "K_new_pre_no_K_final": 16,
+      "K_formal_gain_with_F_pre_support": 1,
+      "K_gain_without_K_pre_support": 2,
+      "K_final_loss_retaining_K_pre_support": 1,
+      "stages_F_only_vs_K_only": {
+        "raw": [
+          0,
+          84
+        ],
+        "after_edge": [
+          0,
+          75
+        ],
+        "pre": [
+          26,
+          26
+        ],
+        "wbf": [
+          4,
+          9
+        ],
+        "top100": [
+          4,
+          9
+        ],
+        "match": [
+          4,
+          9
+        ]
+      },
+      "guaranteed_native_independent_final_grants_lower": 5,
+      "possible_native_independent_final_grants_upper": 6,
+      "guaranteed_with_wholly_qualifying_crop_member_lower": 4,
+      "K_formal_gain_cluster_has_any_K_crop_member": 9,
+      "native_single": {
+        "K_tp": 352,
+        "F_tp": 352,
+        "K_gain": 26,
+        "K_loss": 26
+      }
+    }
+  }
+}
