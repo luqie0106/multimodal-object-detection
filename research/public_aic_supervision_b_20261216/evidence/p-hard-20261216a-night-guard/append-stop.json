@@ -1,0 +1,41 @@
+{
+  "task_id": "p-hard-20261216a-night-guard",
+  "status": "BLOCKED_BEFORE_FIFO_APPEND",
+  "inserted": false,
+  "child_systemd_created": false,
+  "new_cpu_formal_stages": [],
+  "new_gpu_lock_seconds": 0,
+  "new_parameter_updates": 0,
+  "new_AP_result": null,
+  "append_process_exit_code": 1,
+  "assertion": "long trains must be registered after this task",
+  "occurrences": [
+    {
+      "id": "rf2-full-after-irx-deferred-20261216a",
+      "state": "cancelled",
+      "authorized": false,
+      "runnable": false,
+      "actual_status": "held",
+      "start": null,
+      "pid": null,
+      "record_sha256": "bbdec49c3662a15734bc37472054d72f29d1ac26e12c28eeaabf5b1c9303b60a",
+      "record_sha256_verified": true
+    },
+    {
+      "id": "ecdet-dense-a700-20261216a",
+      "state": "cancelled",
+      "authorized": false,
+      "runnable": false,
+      "actual_status": "held",
+      "start": null,
+      "pid": null,
+      "record_sha256": "2ec5b5d8a075048c94d2366820c5ae17d7fde5793927bfecc2fb3d2ea7ff6d5a",
+      "record_sha256_verified": true
+    }
+  ],
+  "staged_ready_sha256": "f9d5fcacb60a65b245257360dae8e80c9fc2875e99bb244c46c431e9892517fa",
+  "guard_tests_sha256": "85268995bc08543a683f1318e1fcf0140badf92f1790c16de02e4c370b7e55f8",
+  "allocated_disk_bytes": 151552,
+  "test_wall_seconds_TX": 0.001,
+  "second_append_attempts": 0
+}

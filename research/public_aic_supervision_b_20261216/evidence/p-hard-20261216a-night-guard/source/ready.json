@@ -1,0 +1,41 @@
+{
+  "owner_approval": "Sentinel_d343d9fcfd84819186fa73147e004ff1",
+  "state": "PREPARED_NOT_QUEUED",
+  "source": "fe04cfbc256de2b1546ef644213c0dbbbe3b2147",
+  "amendment": "bdbee9170a638f7266a031392b5f0428fbf59fc5",
+  "budget": {
+    "gpu_lock_seconds": 360,
+    "cpu_core_seconds": 720,
+    "wall_seconds": 600,
+    "memory_bytes": 7516192768,
+    "reserved_bytes": 4294967296,
+    "disk_bytes": 1610612736
+  },
+  "prior_attempt_receipts": [
+    "5fb5faad3ac9dca80272fb12a2e52e8da851b1ad25dec9dda519cd62ae65bdcf",
+    "6368fca75856e29b530384ffb5fbfdf5081c0b203dbcabf6402a58f9975327b2"
+  ],
+  "prior_charged": {
+    "gpu_lock_seconds": 0.0,
+    "cpu_core_seconds": 29.735,
+    "wall_seconds": 33.087,
+    "disk_bytes": 1044480,
+    "memory_peak_bytes": 1423937536
+  },
+  "guard_stop_sha": "f2a71578e65640589f32c6446840042ed7bbe7d285e3855047653e1074759929",
+  "files": {
+    "budget.py": "c4980413d92caadb0b565c4b1728a7ea5fdfa4851a8dbca2235b884767296d27",
+    "export.py": "759f323655e79895ef66050fbcf332f85afd2842555aeac6d8bf2fd3071bdf48",
+    "queue_ph.py": "d6a3bb103ace35f7642bc936f67f52bec4ca84765cd2864c4872da7d21d41c26",
+    "run.py": "b4f2a390390d304aa9a57179fc153de577f7501d057531c45a0956f81f857a73",
+    "score.py": "249439819094fc14d63285b9b3bcfc5ffb36deaba86e529c18afd5ade2c401df",
+    "seam.py": "0e28356c05407e1ec7b4d7d751216e261b2c4b6dc428c919bfee27ae67490673",
+    "train.py": "3876f63690181396a254390df5d87159a650f8c4105e53139f12c2fe35fcb8af",
+    "P_HARD_PROTOCOL.md": "cc05543c0dcd68bfb773b7c1a6d5d2225ed43f04899b1c05e4cc02415223b9a9",
+    "P_HARD_AMENDMENT.md": "90ef5123c1955956d20944ab155971eaa09f93e8fc48ce2a11077043cc08cfd5",
+    "P_HARD_UNIFIED_AMENDMENT.md": "b676e1aa88f56774979bf10023775d69ec78a6b28fd7e15b5a5b79324b7a54cc",
+    "diagnosis.json": "229b37af348988840d9addb551dbfaae8116352e29e028f0161d1249dcc0716f",
+    "test_queue_guard.py": "0f131fdc1249b3cdbfd3274dc288835eb0615bdbe6ad1d95ac0a9b79fe3655ca",
+    "P_HARD_NIGHT_GUARD.md": "fb750268117570ab099db305dd67cf31e89cee1b6ac6a8da004ad10098740608"
+  }
+}
