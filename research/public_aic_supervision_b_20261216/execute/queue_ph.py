@@ -47,13 +47,14 @@ def idle():
     cmd=['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader']
     assert not subprocess.check_output(cmd,text=True,timeout=5).strip(), 'another CUDA job is active'
 
-def safety(state,self_running=False):
+def safety(state,self_running=False,release=None):
+    if release is None: release=read(JOB/'release.json')
     assert not state['paused']
     rows={t['spec']['id']:t for t in state['tasks']}
     assert K in rows and rows[K]['status']=='done'
     k=rows[K]
     item=Path(k['spec']['directory'])/(k['spec']['stages'][-1]['name']+'.result.json')
-    assert read(item)['exit_code']==0 and sha(item)==read(JOB/'release.json')['k_fifo_receipt_sha']
+    assert read(item)['exit_code']==0 and sha(item)==release['k_fifo_receipt_sha']
     # A night hold release / production insertion wins even if it arrived one tick
     # after P-hard was appended. Never write, reorder, or restore the hold map.
     assert all(t['status'] in TERMINAL for i,t in rows.items() if i!=ID)
@@ -62,7 +63,7 @@ def safety(state,self_running=False):
         assert rows[ID]['status']=='running'
     else:
         assert ID not in rows
-    assert time.time()+600<=read(JOB/'release.json')['safe_until_epoch_s']
+    assert time.time()+600<=release['safe_until_epoch_s']
 
 def append(k_fifo_receipt_sha,safe_until_epoch_s):
     ready()
@@ -70,8 +71,8 @@ def append(k_fifo_receipt_sha,safe_until_epoch_s):
     assert sys.executable=='/usr/bin/python3'
     assert not (JOB/'invoked').exists() and not (JOB/'release.json').exists()
     assert len(k_fifo_receipt_sha)==64 and int(k_fifo_receipt_sha,16)>0
-    archive(JOB/'release.json',dict(k_fifo_receipt_sha=k_fifo_receipt_sha,
-                                  safe_until_epoch_s=float(safe_until_epoch_s),released_at=time.time()))
+    release=dict(k_fifo_receipt_sha=k_fifo_receipt_sha,
+                 safe_until_epoch_s=float(safe_until_epoch_s),released_at=time.time())
     spec0=importlib.util.spec_from_file_location('original_fifo',L)
     mod=importlib.util.module_from_spec(spec0)
     spec0.loader.exec_module(mod)
@@ -83,7 +84,8 @@ def append(k_fifo_receipt_sha,safe_until_epoch_s):
     mod.validate(spec)
     row=dict(spec=spec,status='queued',added=time.time(),stage=0)
     with mod.state(QUEUE) as state:
-        safety(state)
+        safety(state,release=release)
+        archive(JOB/'release.json',release)
         flags=sorted(state.get('task_holds',{}))
         state['tasks'].append(row)
     archive(JOB/'queue.json',dict(approval=AUTH,inherited_holds=flags,row=row))
