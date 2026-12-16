@@ -143,7 +143,7 @@ def main():
            donor_candidate_sha256=p['ecdet_native_sha'],donor_checkpoint_sha256=p['ecdet_checkpoint_sha'],
            donor_report_sha256=p['ecdet_export_report_sha'],native_bypass_coefficients=[4/46.5,4/46.5],
            original_native="Best79",treatment_native="ECDetFull",donor_class_nms=.7,donor_pre_top100=False,
-           head=head,counts=dict(counts),images=len(bank),boxes=sum(map(len,bank.values())),
+           head=head,counts={k:int(v) for k,v in counts.items()},images=len(bank),boxes=sum(map(len,bank.values())),
            prediction_sha256=P.sha(cache),elapsed_seconds=time.monotonic()-start,
            peak_rss_mib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024))
 
