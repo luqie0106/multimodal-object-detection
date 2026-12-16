@@ -1,0 +1,138 @@
+{
+ "counts": {
+  "gain/cut_only": 127,
+  "damage/no_origin_in_seats": 132,
+  "gain/unknown": 15,
+  "damage/geometry_in_seat": 347,
+  "gain/geometry_in_seat": 167,
+  "gain/realized_same": 148,
+  "damage/partial_lineage": 44,
+  "damage/covered_unmatched": 4,
+  "gain/cut_and_geometry": 1
+ },
+ "by_iou": {
+  "0.5": {
+   "gain/cut_only": 13,
+   "damage/no_origin_in_seats": 26,
+   "gain/realized_same": 5,
+   "gain/geometry_in_seat": 3,
+   "gain/unknown": 3,
+   "damage/geometry_in_seat": 7,
+   "damage/partial_lineage": 1,
+   "damage/covered_unmatched": 1
+  },
+  "0.55": {
+   "gain/cut_only": 15,
+   "damage/no_origin_in_seats": 24,
+   "damage/geometry_in_seat": 13,
+   "gain/realized_same": 5,
+   "gain/unknown": 3,
+   "gain/geometry_in_seat": 1,
+   "damage/partial_lineage": 1
+  },
+  "0.6": {
+   "gain/cut_only": 16,
+   "damage/no_origin_in_seats": 16,
+   "gain/geometry_in_seat": 3,
+   "gain/realized_same": 4,
+   "gain/unknown": 3,
+   "damage/geometry_in_seat": 14,
+   "damage/covered_unmatched": 1
+  },
+  "0.65": {
+   "gain/cut_only": 21,
+   "damage/no_origin_in_seats": 17,
+   "gain/unknown": 3,
+   "gain/realized_same": 14,
+   "damage/geometry_in_seat": 27,
+   "gain/geometry_in_seat": 4,
+   "damage/partial_lineage": 3,
+   "damage/covered_unmatched": 2
+  },
+  "0.7": {
+   "gain/cut_only": 27,
+   "damage/no_origin_in_seats": 20,
+   "gain/realized_same": 20,
+   "gain/geometry_in_seat": 10,
+   "damage/geometry_in_seat": 39,
+   "gain/unknown": 1,
+   "damage/partial_lineage": 5
+  },
+  "0.75": {
+   "gain/cut_only": 19,
+   "gain/realized_same": 34,
+   "damage/geometry_in_seat": 49,
+   "damage/no_origin_in_seats": 15,
+   "damage/partial_lineage": 10,
+   "gain/unknown": 1,
+   "gain/geometry_in_seat": 22
+  },
+  "0.8": {
+   "gain/cut_only": 10,
+   "gain/geometry_in_seat": 37,
+   "gain/realized_same": 25,
+   "damage/geometry_in_seat": 52,
+   "damage/no_origin_in_seats": 10,
+   "gain/unknown": 1,
+   "damage/partial_lineage": 11
+  },
+  "0.85": {
+   "gain/cut_only": 5,
+   "gain/realized_same": 26,
+   "damage/geometry_in_seat": 58,
+   "gain/geometry_in_seat": 42,
+   "damage/no_origin_in_seats": 4,
+   "damage/partial_lineage": 6,
+   "gain/cut_and_geometry": 1
+  },
+  "0.9": {
+   "damage/geometry_in_seat": 59,
+   "gain/realized_same": 9,
+   "gain/geometry_in_seat": 25,
+   "gain/cut_only": 1,
+   "damage/partial_lineage": 6
+  },
+  "0.95": {
+   "gain/realized_same": 6,
+   "gain/geometry_in_seat": 20,
+   "damage/geometry_in_seat": 29,
+   "damage/partial_lineage": 1
+  }
+ },
+ "checks": {
+  "RF01_equal_images": 386,
+  "order_only": 18,
+  "tail_exact": 50,
+  "cut_lower_score": 128,
+  "different_set_rows": 3,
+  "tail_uncertain": 3
+ },
+ "assets": {
+  "runs/research/c3r-20261214a/B.json": "3a5e334c61ebf374c2dd00e3213503171b71564f71c5ac66ea538074ce12a34a",
+  "runs/research/rf2-a-to-f-20261216a/predictions.json.gz": "74f020e0208e88e9187375166be5d286ef26bef9d3adef0d8c02ebef7dd30042",
+  "runs/research/rf2-a-to-f-20261216a/cluster_origins.json.gz": "a2af5d6bf7a6c33f9f7f796e3afc8880aef3aebb11e1b8b78de98a554a3258d4",
+  "runs/research/rf2-a-to-f-20261216a/winning_gt.json.gz": "db805e0c0d8004c59159350e74db9555d56d172a4fc3a59eb9c93f4e30810f46",
+  "runs/research/rf2-a-to-f-20261216a/base.json": "2ea4b137e98f3bacb31831c8dc7b724eb4994cab6725de35d21ac9c66344547c",
+  "runs/research/r19-lf-e0-20261215a/inputs/B.json": "75abddeb667e48ec0f2065b59aae091b17f530c2e5cbe535092d7d3c433f0ddc",
+  "runs/research/r20-lgf-20261215a/R/B.json.gz": "a302bed6aabf1ddbc8f37e049430acd7bcfe398435ab6129f07fc2177f4c84c7",
+  "runs/research/r20-lgf-20261215a/D/B.json.gz": "51e15e9dd2259de5e5b1b3ad8bacc86d9e7fd43e44a0dd38436a89a252db9cb0",
+  "runs/research/rf2-a-to-f-20261216a/A/B.json.gz": "e14f04135ac548de558c494e4b9dbda4af247319680f76cf7b5b0abdb8f82c47"
+ },
+ "pair_code": "cb78a85c3c9f4eebb80cc63fd0988811d5cf66459f26308785f6f73c72e015fb",
+ "resources": {
+  "seconds": 9.60363645805046,
+  "cpu_seconds": 9.592646,
+  "peak_rss_native": 1067794432,
+  "platform": "darwin",
+  "python": "3.10.20 (main, Jun 11 2026, 15:14:28) [Clang 20.1.8 ]",
+  "versions": {
+   "numpy": "1.26.4",
+   "ensemble-boxes": "1.0.11",
+   "numba": "0.67.0",
+   "scipy": "1.13.1"
+  },
+  "processes": 1,
+  "threads": 1,
+  "gpu": 0
+ }
+}

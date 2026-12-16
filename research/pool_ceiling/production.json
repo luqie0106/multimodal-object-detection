@@ -1,0 +1,577 @@
+{
+ "anchor": {
+  "recipe": "P13-swap3-IRX-real-SAM33-Agree20-HS",
+  "sha256": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+  "displayed_score": 0.617,
+  "reference_displayed_score": 0.616
+ },
+ "streams": [
+  {
+   "slot": 0,
+   "model": "A YOLO11s Best",
+   "modality": "RGB-IR-Depth",
+   "checkpoint_sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+   "train": 1400,
+   "view": "a1024",
+   "weight": 0.1590909090909091,
+   "proxy_index": 0,
+   "proxy": {
+    "path": "runs/val/bt1ab-candidate-eval/candidates.json.gz",
+    "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+    "bytes": 12087800,
+    "name": "F1/a1024",
+    "selector": "members.a1024.predictions",
+    "weight": 0.1590909090909091
+   },
+   "correspondence": "historical counterpart",
+   "extra_role": null
+  },
+  {
+   "slot": 1,
+   "model": "B2LongFull YOLO11s Train2000 Final150",
+   "modality": "RGB",
+   "checkpoint_sha256": "038c6d592f31920e301ffa460d34199ee35cd8fc9487e79f3a3419129bd7ac47",
+   "train": 2000,
+   "view": "f3_b2long_1024",
+   "weight": 0.3181818181818182,
+   "proxy_index": 1,
+   "proxy": {
+    "path": "runs/val/mmd-r3-r0r1-b2long-150ep-score/b2long_1024_candidates.json.gz",
+    "sha256": "d39513bb3016fc0dfb33fdf6dab395c5d23f3977ec6559a646d0a702f27a7ad7",
+    "bytes": 1650855,
+    "name": "F1/b2long_1024",
+    "selector": "",
+    "weight": 0.3181818181818182
+   },
+   "correspondence": "older Train1400",
+   "extra_role": null
+  },
+  {
+   "slot": 2,
+   "model": "A YOLO11s Best",
+   "modality": "RGB-IR-Depth",
+   "checkpoint_sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+   "train": 1400,
+   "view": "a1152",
+   "weight": 0.1590909090909091,
+   "proxy_index": 2,
+   "proxy": {
+    "path": "runs/val/bt1ab-candidate-eval/candidates.json.gz",
+    "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+    "bytes": 12087800,
+    "name": "F1/a1152",
+    "selector": "members.a1152.predictions",
+    "weight": 0.1590909090909091
+   },
+   "correspondence": "historical counterpart",
+   "extra_role": null
+  },
+  {
+   "slot": 3,
+   "model": "B YOLO11s Best",
+   "modality": "RGB",
+   "checkpoint_sha256": "537cb7cd3f2e786ef1eceaa06fe2a1076c13911f0f428c9db006a72f5e50369d",
+   "train": 1400,
+   "view": "b1152",
+   "weight": 0.3181818181818182,
+   "proxy_index": 3,
+   "proxy": {
+    "path": "runs/val/bt1ab-candidate-eval/candidates.json.gz",
+    "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+    "bytes": 12087800,
+    "name": "F1/b1152",
+    "selector": "members.b1152.predictions",
+    "weight": 0.3181818181818182
+   },
+   "correspondence": "historical counterpart",
+   "extra_role": null
+  },
+  {
+   "slot": 4,
+   "model": "B YOLO11s Best",
+   "modality": "RGB",
+   "checkpoint_sha256": "537cb7cd3f2e786ef1eceaa06fe2a1076c13911f0f428c9db006a72f5e50369d",
+   "train": 1400,
+   "view": "b1024_flip",
+   "weight": 0.3181818181818182,
+   "proxy_index": 4,
+   "proxy": {
+    "path": "runs/val/bt1ab-candidate-eval/candidates.json.gz",
+    "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+    "bytes": 12087800,
+    "name": "F1/b1024_flip",
+    "selector": "members.b1024_flip.predictions",
+    "weight": 0.3181818181818182
+   },
+   "correspondence": "historical counterpart",
+   "extra_role": null
+  },
+  {
+   "slot": 5,
+   "model": "A YOLO11s Best",
+   "modality": "RGB-IR-Depth",
+   "checkpoint_sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+   "train": 1400,
+   "view": "a1024_flip",
+   "weight": 0.1590909090909091,
+   "proxy_index": 5,
+   "proxy": {
+    "path": "runs/val/bt1-followups/tta/a1024_flip.json.gz",
+    "sha256": "b6e65a87d07f1f5c0e08e027d5fc9f6de0576dab3ca0df79b8923cbefb7952e4",
+    "bytes": 2240711,
+    "name": "F1/a1024_flip",
+    "selector": "predictions",
+    "weight": 0.1590909090909091
+   },
+   "correspondence": "historical counterpart",
+   "extra_role": null
+  },
+  {
+   "slot": 6,
+   "model": "R0Full YOLO11s Train2000 Final150",
+   "modality": "RGB",
+   "checkpoint_sha256": "775015f38a0a03a37be7afc7c6922bf7c7cfd83fb15de4823dc1773c383b387b",
+   "train": 2000,
+   "view": "f3_r0_1024",
+   "weight": 0.3181818181818182,
+   "proxy_index": 6,
+   "proxy": {
+    "path": "runs/val/mmd-r3-r0r1-b2long-150ep-score/r0_1024_candidates.json.gz",
+    "sha256": "1b9cd14c614a30ba8d33c3cd0b51c1d90c82045c8cee80ba0ea1b37e662ff491",
+    "bytes": 1435163,
+    "name": "F1/r0_1024",
+    "selector": "",
+    "weight": 0.3181818181818182
+   },
+   "correspondence": "older Train1400",
+   "extra_role": null
+  },
+  {
+   "slot": 7,
+   "model": "R1Full YOLO11s Train2000 Final150",
+   "modality": "RGB",
+   "checkpoint_sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+   "train": 2000,
+   "view": "r1full_1280",
+   "weight": 0.6363636363636364,
+   "proxy_index": 7,
+   "proxy": {
+    "path": "runs/val/mmd-r3-r0r1-b2long-150ep-score/r1_1280_candidates.json.gz",
+    "sha256": "b551ce91d7c92f9830802db81d195c7b9183e562c0568ee5ba88ce96f04dcbcb",
+    "bytes": 1241374,
+    "name": "F1/r1_1280",
+    "selector": "",
+    "weight": 0.6363636363636364
+   },
+   "correspondence": "older Train1400",
+   "extra_role": null
+  },
+  {
+   "slot": 8,
+   "model": "R1Full YOLO11s Train2000 Final150",
+   "modality": "RGB",
+   "checkpoint_sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+   "train": 2000,
+   "view": "r1full_1280_flip",
+   "weight": 0.3181818181818182,
+   "proxy_index": 8,
+   "proxy": {
+    "path": "runs/val/mmd-r4b-p0/candidates/r1_1280_flip.json.gz",
+    "sha256": "224384cc4b51c7ff2f413d284994a05faeb59a43ad0c9e9aa8a7306b56f672b0",
+    "bytes": 1230266,
+    "name": "F1/r1_1280_flip",
+    "selector": "",
+    "weight": 0.3181818181818182
+   },
+   "correspondence": "older Train1400",
+   "extra_role": null
+  },
+  {
+   "slot": 9,
+   "model": "R1Full YOLO11s Train2000 Final150",
+   "modality": "RGB",
+   "checkpoint_sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+   "train": 2000,
+   "view": "r1full_1536",
+   "weight": 0.3181818181818182,
+   "proxy_index": 9,
+   "proxy": {
+    "path": "runs/val/mmd-r4b-p0/candidates/r1_1536.json.gz",
+    "sha256": "c73d42a3e4b6bbe77bcaf4918b91a6d5f398e02d7336bb35aadfd36334c5064d",
+    "bytes": 1644144,
+    "name": "F1/r1_1536",
+    "selector": "",
+    "weight": 0.3181818181818182
+   },
+   "correspondence": "older Train1400",
+   "extra_role": null
+  },
+  {
+   "slot": 10,
+   "model": "R1Full YOLO11s Train2000 Final150",
+   "modality": "RGB",
+   "checkpoint_sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+   "train": 2000,
+   "view": "r1full_tiles_2x2",
+   "weight": 0.1590909090909091,
+   "proxy_index": 10,
+   "proxy": {
+    "path": "runs/val/mmd-r4b-p0/candidates/r1_tiles_2x2.json.gz",
+    "sha256": "a515a73c0d4abebcc9bee5960cb46b866b5e724fc963a9ae53f481acea1ddee8",
+    "bytes": 1768493,
+    "name": "F1/r1_tiles_2x2",
+    "selector": "",
+    "weight": 0.1590909090909091
+   },
+   "correspondence": "older Train1400",
+   "extra_role": null
+  },
+  {
+   "slot": 11,
+   "model": "B2LongFull YOLO11s Train2000 Final150",
+   "modality": "RGB",
+   "checkpoint_sha256": "038c6d592f31920e301ffa460d34199ee35cd8fc9487e79f3a3419129bd7ac47",
+   "train": 2000,
+   "view": "f3_b2long_1280",
+   "weight": 0.3181818181818182,
+   "proxy_index": 11,
+   "proxy": {
+    "path": "runs/val/mmd-r4b-p0/candidates/b2long_1280.json.gz",
+    "sha256": "fca713567273d5110f7deb54b0f6e1b091f8f6b5c8e6ab6c71ef120e17c55487",
+    "bytes": 1411273,
+    "name": "F1/b2long_1280",
+    "selector": "",
+    "weight": 0.3181818181818182
+   },
+   "correspondence": "older Train1400",
+   "extra_role": null
+  },
+  {
+   "slot": 12,
+   "model": "R RT-DETR Train2000",
+   "modality": "RGB",
+   "checkpoint_sha256": "73dd9f4c594913e9aa32e34872f71ed212303b376c4ec31db014ae5d649045c1",
+   "train": 2000,
+   "view": "1024",
+   "weight": 2,
+   "proxy_index": 12,
+   "proxy": {
+    "path": "runs/val/mmd-r7-rtdetr-jobs/job-20261126-101940/candidate-export/candidates.json.gz",
+    "sha256": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725",
+    "bytes": 8209541,
+    "name": "RT1400-1024",
+    "weight": 2,
+    "nms": 0.7
+   },
+   "correspondence": "older Train1400",
+   "extra_role": null
+  },
+  {
+   "slot": 13,
+   "model": "D DEIM-L Final100 EMA",
+   "modality": "RGB",
+   "checkpoint_sha256": "7b4be3a3e29f2fef492c1d01bdfe7aaa11808d0d1c011180712f15905ca4874c",
+   "train": 1400,
+   "view": "native",
+   "weight": 2,
+   "proxy_index": 13,
+   "proxy": {
+    "path": "runs/val/mmd-r12-jobs/job-20261127-221714/deim-candidates/native/candidates.json.gz",
+    "sha256": "f2470b0253c23c6d63f5bbc9f050ed83b372e5451529274824f51dd1cbf17c98",
+    "bytes": 5176942,
+    "name": "DEIM-Native-Final",
+    "weight": 2,
+    "nms": 0.7
+   },
+   "correspondence": "historical counterpart",
+   "extra_role": null
+  },
+  {
+   "slot": 14,
+   "model": "RF Full50",
+   "modality": "RGB",
+   "checkpoint_sha256": "f1d0f8c670a4825e13f2067d25211e366d5c93a37361db57e5353635a7f5bb56",
+   "train": 2000,
+   "view": "native",
+   "weight": 4,
+   "proxy_index": 14,
+   "proxy": {
+    "path": "runs/val/mmd-r12-rf-native/job-20261128-210723/result/candidates.json.gz",
+    "sha256": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895",
+    "bytes": 3838107,
+    "name": "RF-native-Final",
+    "weight": 4,
+    "nms": 0.7
+   },
+   "correspondence": "older Train1400",
+   "extra_role": null
+  },
+  {
+   "slot": 15,
+   "model": "W DEIMv2-L Best87 EMA, complete four-window A",
+   "modality": "RGB",
+   "checkpoint_sha256": "9c07f225367b47120a10c93e588d62f496ebe439d42cd519a017e26293c71eb3",
+   "train": 1400,
+   "view": "full + four windows A",
+   "weight": 4,
+   "proxy_index": 15,
+   "proxy": {
+    "name": "FullLocal-A",
+    "path": "runs/research/mmd-r29-astra/supplement/pretop/FullLocal-A.json.gz",
+    "sha256": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798",
+    "weight": 4
+   },
+   "correspondence": "historical counterpart",
+   "extra_role": null
+  },
+  {
+   "slot": 16,
+   "model": "R6 D-FINE-L RGBIR Best",
+   "modality": "RGB-IR",
+   "checkpoint_sha256": "48e2484819d3a431c47a401d34705f3e6ead46979191cfeb13491aae44738b39",
+   "train": 1400,
+   "view": "640",
+   "weight": 0.5,
+   "proxy_index": 16,
+   "proxy": {
+    "name": "R6",
+    "path": "runs/research/mmd-r31-astra/input/round6/route2-dfine-rgbir-s0-bestAP.json.gz",
+    "sha256": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9",
+    "weight": 0.5,
+    "nms": 0.7
+   },
+   "correspondence": "historical counterpart",
+   "extra_role": "credit"
+  },
+  {
+   "slot": 17,
+   "model": "R7 DEIMv2-L RGBIR 1024 Final100 EMA",
+   "modality": "RGB-IR",
+   "checkpoint_sha256": "0bacecc1eac8cc2c72ac5b018192ba633d7e344b59dcbce8bb478a5725ff02a6",
+   "train": 1400,
+   "view": "1024",
+   "weight": 0.5,
+   "proxy_index": 17,
+   "proxy": {
+    "name": "R7",
+    "path": "runs/research/mmd-r31-astra/input/round7/route2-deimv2l-rgbir-1024-final.json.gz",
+    "sha256": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d",
+    "weight": 0.5,
+    "nms": 0.7
+   },
+   "correspondence": "historical counterpart",
+   "extra_role": "credit"
+  },
+  {
+   "slot": 18,
+   "model": "XFinal R28 DEIMv2-X Train1400 Final100 EMA",
+   "modality": "RGB",
+   "checkpoint_sha256": "592ccd9ca0c2e9bb4d7418f5854584cef18e0416050490514aad0b9271c136ff",
+   "train": 1400,
+   "view": "1024",
+   "weight": 4,
+   "proxy_index": 18,
+   "proxy": {
+    "name": "XFinal",
+    "path": "runs/ops/r28-jobs/mmd-r28-x-1024-cpu3/managed/final/candidates.json.gz",
+    "sha256": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3",
+    "weight": 4,
+    "nms": 0.7
+   },
+   "correspondence": "historical counterpart",
+   "extra_role": null
+  },
+  {
+   "slot": 19,
+   "model": "R34 R34 DEIMv2-X Train2000 Final100 EMA",
+   "modality": "RGB",
+   "checkpoint_sha256": "a99c83920c6cf4722b99980f7050fa2f91438b7677e65ede770900d55bf8b57d",
+   "train": 2000,
+   "view": "1024",
+   "weight": 4,
+   "proxy_index": null,
+   "proxy": null,
+   "correspondence": "absent",
+   "extra_role": null
+  },
+  {
+   "slot": 20,
+   "model": "C3 R38 DEIMv2-X Train1400 Final100 EMA",
+   "modality": "RGB",
+   "checkpoint_sha256": "cb8e887c7579c86ac440701591efd98abe182de867f286fae692eb06d43841be",
+   "train": 1400,
+   "view": "1024",
+   "weight": 4,
+   "proxy_index": 19,
+   "proxy": {
+    "name": "C3",
+    "path": "runs/ops/r38-c3/endpoint/candidates.json.gz",
+    "sha256": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc",
+    "nms": 0.7,
+    "weight": 4
+   },
+   "correspondence": "historical counterpart",
+   "extra_role": null
+  },
+  {
+   "slot": 21,
+   "model": "Best Round8 DEIMv2-L RGBIR 1280 Best79 EMA",
+   "modality": "RGB-IR",
+   "checkpoint_sha256": "0f271d57ebcec623ee73eb173cfd2bece4e149db4068676477512fe12d58d5f7",
+   "train": 1400,
+   "view": "1280",
+   "weight": 4,
+   "proxy_index": 20,
+   "proxy": {
+    "name": "Best",
+    "path": "cache\\route2-round8\\route2-deimv2l-rgbir-1280-best.json.gz",
+    "sha256": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3",
+    "h600_training_overlap": false,
+    "identity": "Round8/7 admitted sidecar; Train1400, historical checkpoint selection disclosed",
+    "nms": 0.7,
+    "weight": 4
+   },
+   "correspondence": "historical counterpart",
+   "extra_role": "supplement70"
+  },
+  {
+   "slot": 22,
+   "model": "C4 DEIM-D-FINE-X Full120",
+   "modality": "RGB",
+   "checkpoint_sha256": "45e7e8e0128b87408b63d54049a6b5d258f9a0ba94fad3a1f2576630eb1a4deb",
+   "train": 2000,
+   "view": "1024",
+   "weight": 4,
+   "proxy_index": 21,
+   "proxy": {
+    "name": "C4",
+    "path": "runs/incoming/r43-c4/endpoint/candidates.json.gz",
+    "sha256": "875e5e7a9f569e150c9606fedb6a87e922781157d28b7b8150b2d7eb4d183e08",
+    "nms": 0.7,
+    "weight": 4
+   },
+   "correspondence": "older Train1400",
+   "extra_role": "supplement90"
+  },
+  {
+   "slot": 23,
+   "model": "LT-DETR Final6300",
+   "modality": "RGB",
+   "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+   "train": 1400,
+   "view": "1024",
+   "weight": 4.0,
+   "proxy_index": 22,
+   "proxy": {
+    "name": "R45Final",
+    "weight": 4,
+    "sha256": "9fd910aacd82eb5bdece50c0e125d169c142019c02a04d016e3725fc9441ffef",
+    "path": "runs/ops/r45-joint-production-20261207/attempt-02/results/prepared/R45Final-nms70.json.gz"
+   },
+   "correspondence": "historical counterpart",
+   "extra_role": null
+  },
+  {
+   "slot": 24,
+   "model": "LT-DETR Best5244",
+   "modality": "RGB",
+   "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+   "train": 1400,
+   "view": "1024",
+   "weight": 4.0,
+   "proxy_index": 23,
+   "proxy": {
+    "name": "R45Best",
+    "weight": 4,
+    "sha256": "609e83a089706268d69fea6816f8677b96961c578b189acc68b0e292187e205f",
+    "path": "runs/ops/r45-joint-production-20261207/attempt-02/results/prepared/R45Best-nms70.json.gz"
+   },
+   "correspondence": "historical counterpart",
+   "extra_role": null
+  },
+  {
+   "slot": 25,
+   "model": "ECDet-X IRX Real Final50 EMA",
+   "modality": "RGB-IR",
+   "checkpoint_sha256": "1eb8c4543b8855915ea87bd4a901809acdcffc7fb95d0d6aa43d67ccb6ebb826",
+   "train": 1400,
+   "view": "1024",
+   "weight": 2,
+   "proxy_index": 24,
+   "proxy": {
+    "name": "ECDet",
+    "weight": 2,
+    "nms": 0.7,
+    "selector": "rows",
+    "path": "runs/research/ecdet_x_migration_20261209/formal-final-20261209a/final_export/final_ema_h600_raw_top300.json",
+    "sha256": "ce201580dae3ba6c176811f4306c4f6ba2fb4e6d74d5b40ba21dcc9121e19dc0"
+   },
+   "correspondence": "RGB ECDet in P13E2",
+   "extra_role": null
+  }
+ ],
+ "head": {
+  "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+  "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+  "n_features": 32,
+  "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+ },
+ "IRX_H600_separate": {
+  "path": "runs/research/irx-r12-20261213a/train/final_export/final_ema_h600_raw_top300.json",
+  "sha256": "537443f994342e54f44e391e373c24bfd90bcdfe6d3e97ae30b917d902202fec",
+  "evidence": "SSH sha256sum only, never spliced into HG1",
+  "fixed_S0": {
+   "recipe": {
+    "id": "V38-dual44-control-ECDet2",
+    "version": "V38",
+    "r45": [
+     [
+      "R45Final",
+      4.0
+     ],
+     [
+      "R45Best",
+      4.0
+     ]
+    ],
+    "tau": 0.001,
+    "family": [
+     [
+      "ECDet",
+      2.0
+     ]
+    ],
+    "replace_c3": false,
+    "kind": "ecdet-add",
+    "baseline": "V38-dual44-control"
+   },
+   "slot": "ECDet weight 2 := IRX real",
+   "reference_pct": {
+    "mAP50-95": 60.36018883734949,
+    "AP50": 85.15403922741798,
+    "AP75": 65.51791123001581,
+    "AP90": 28.56042304897765,
+    "AP95": 9.820489933421014,
+    "light": 57.26566474535485
+   },
+   "irx_pct": {
+    "mAP50-95": 60.46407914011248,
+    "AP50": 85.17715780634532,
+    "AP75": 66.15722911060031,
+    "AP90": 28.549313485992695,
+    "AP95": 9.871612743415115,
+    "light": 57.105238394756064
+   },
+   "delta_pp": {
+    "mAP50-95": 0.10389030276299138,
+    "AP50": 0.023118578927338262,
+    "AP75": 0.6393178805844997,
+    "AP90": -0.0111095629849558,
+    "AP95": 0.05112280999410146,
+    "light": -0.16042635059878307
+   },
+   "sha256": "21a645b25f94d324d23c1e4cb213c709d511d945eae00b23e01967a927876db2",
+   "seconds": 37.93038489099126
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+  "host": "Mac",
+  "gpu": 0,
+  "detector_forwards": 0,
+  "sam_forwards": 0,
+  "head_forwards": 0,
+  "training": false,
+  "remote": "tx read only over SSH",
+  "cpu_budget_estimate_minutes": [
+    4,
+    8
+  ],
+  "peak_rss_bytes": 3504685056,
+  "stages": [
+    {
+      "phase": "pilot19",
+      "exit": 0,
+      "ref": "pilot_local.json",
+      "cpu": 4.695876999999999
+    },
+    {
+      "phase": "B700",
+      "exit": 0,
+      "ref": "dev_resources.json",
+      "cpu": 10.806004999999999
+    },
+    {
+      "phase": "H600-A",
+      "exit": 1,
+      "cpu": 17.65,
+      "wall": 17.96,
+      "reason": "NameError dr before first image in ledger header. Removed the misplaced lines. No completed trace."
+    },
+    {
+      "phase": "H600-B",
+      "exit": 1,
+      "cpu": 30.94,
+      "wall": 31.52,
+      "reason": "Exact alignment assumption failed at zero-based image 66, eligible rank 100. Used saved membership for downstream, left this image coupled for NMS. Partial in-memory prefix was not a reusable scored bank."
+    },
+    {
+      "phase": "H600-C",
+      "exit": 0,
+      "cpu": 157.24,
+      "wall": 158.57,
+      "ref": "resources.json",
+      "note": "process time from /usr/bin/time -p including shutdown, pilot_all is included"
+    },
+    {
+      "phase": "RF2 lineage initial",
+      "exit": 0,
+      "cpu": 10.134126,
+      "wall": 10.324825,
+      "note": "32 of 53 tail images identical in order. 65 unknown before checking unordered equality."
+    },
+    {
+      "phase": "RF2 lineage final",
+      "exit": 0,
+      "cpu": 9.592646,
+      "ref": "rf_flow.json",
+      "note": "50 of 53 images identical by multiset. 15 unresolved events."
+    }
+  ],
+  "timed_cpu_s": 241.05865400000002,
+  "scope": "Timed audit runs incl. failed attempts, excludes file transfer, standalone tail and single-image inspection, source inspection, report preparation and small summary checks. No continuous host accounting.",
+  "exit": 0
+}
