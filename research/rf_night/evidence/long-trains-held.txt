@@ -1,0 +1,8 @@
+2026-12-16T16:23:05+08:00 under original TX FIFO control.lock.
+Owner authorization Sentinel_e370b046b054819190bfbfef18fabd51, release only upon explicit owner 今日收工.
+Held outside runnable tasks but inside the same disk state.json task_holds:
+- rf2-full-after-irx-deferred-20261216a original queued object SHA256 bbdec49c3662a15734bc37472054d72f29d1ac26e12c28eeaabf5b1c9303b60a, index 21, immediately after rf-phase-p0-20261216a and before ap-preservation-a-20261216a.
+- ecdet-dense-a700-20261216a original queued object SHA256 2ec5b5d8a075048c94d2366820c5ae17d7fde5793927bfecc2fb3d2ea7ff6d5a, index 23, immediately after ap-preservation-a-20261216a.
+Exact original objects include status/argv/authorization/gates. Actual disk post-write hashes verified via original state writer.
+Runnable queue unpaused: IRX wrapper running PID487097; RF-PHASE P0 queued. No other stage or running service changed. No release authorized or executed.
+Independent coordination receipt: runs/ops/training-queue/rf2-irx-serial-20261216a/long-trains-held.json.

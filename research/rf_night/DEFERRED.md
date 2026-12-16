@@ -37,3 +37,7 @@ python3 runs/ops/training-queue/rf2-irx-serial-20261216a/promote_pending.py <候
 ### RF-PHASE P0 单次入队
 
 [15:54:39 实际队列回执](evidence/p0-fifo-takeover.txt)。经核验五个部署文件与冻结 SHA，将 P0 一次事务插在生产处理之后、尚未被认领的 Full 之前。旧 HSE 注销行只作历史，P0 仍确认前序任务及其当前资源已释放；P0 独立学术 STOP 不改变 Full 的旧 A/IRX 门。P0 不在此处启动，独立 unit 将使用 6 GiB/无 swap/22 分钟墙钟；累积 CPU 18 核分，GPU 锁 3 分，reserved 3.5 GiB 与新盘 0.65 GiB 为原授权硬限。无 H600/Test1000、新训练或生产权限。
+
+### 16:23 只暂停两个尚未开始的长训
+
+[持久回执](evidence/long-trains-held.txt)。原队列没有可跳过的任务级 hold。通过旧 `control.lock` 将 Full 和 ECDet dense A700 的原待执行对象完整留存于同一 `state.json` 的 `task_holds`，并保存原序位及邻居、逐项 SHA。原 worker 不重启、不改代码、不全局暂停；正在等待的 IRX 和后续 P0 可以正常越过该暂存区。没有改 A 或独立 AP A。待负责人明确说「今日收工」才还原指定作业；不改 RF Full 的 A/IRX 门，A 未过则 Full 原样跳过。
