@@ -11,7 +11,9 @@ import time
 ROOT=Path.cwd().resolve()
 SRC=Path(__file__).resolve().parent
 JOB=SRC.parent
-ID='p-hard-20261216a'
+ID='p-hard-20261216a-pickle-resume'
+FIRST_ID='p-hard-20261216a'
+FIRST_SHA='5fb5faad3ac9dca80272fb12a2e52e8da851b1ad25dec9dda519cd62ae65bdcf'
 UNIT='mmd-'+ID+'.service'
 QUEUE=ROOT/'runs/ops/training-queue'
 L=ROOT/'runs/research/ecdet_long_20261211/deploy-084103b/research/serial_queue/queue.py'
@@ -19,7 +21,7 @@ K='k-ecdet1400-realhs-20261216a-receipt-resume'
 RF='rf2-full-after-irx-deferred-20261216a'
 DENSE='ecdet-dense-a700-20261216a'
 TERMINAL={'done','cancelled','skipped'}
-AUTH='Sentinel_d3f291529c9c8191b1172e2fcd8523f4'
+AUTH='Sentinel_27fe3a365d448191950c251ff1cc9b39'
 
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def read(p): return json.loads(p.read_text())
@@ -33,6 +35,8 @@ def ready():
     assert JOB==ROOT/'runs/research'/ID
     data=read(SRC/'ready.json')
     assert data['owner_approval']==AUTH and data['state']=='PREPARED_NOT_QUEUED'
+    assert data['first_attempt_receipt_sha']==FIRST_SHA
+    assert sha(ROOT/'runs/research'/FIRST_ID/'complete.json')==FIRST_SHA
     assert data['amendment']=='dcb505d4ea1e3a25d77dbf27c163a22cfb0c656a'
     assert all(sha(SRC/n)==v for n,v in data['files'].items())
     return data
@@ -52,6 +56,7 @@ def safety(state,self_running=False,release=None):
     assert not state['paused']
     rows={t['spec']['id']:t for t in state['tasks']}
     assert K in rows and rows[K]['status']=='done'
+    assert FIRST_ID in rows and rows[FIRST_ID]['status']=='done'
     k=rows[K]
     item=Path(k['spec']['directory'])/(k['spec']['stages'][-1]['name']+'.result.json')
     assert read(item)['exit_code']==0 and sha(item)==release['k_fifo_receipt_sha']
@@ -111,7 +116,7 @@ def execute():
         idle()
         safety(read(QUEUE/'state.json'),self_running=True)
         log=JOB/'service.log'
-        props={'Type':'exec','RuntimeMaxSec':'598s','TimeoutStopSec':'2s','MemoryMax':'7G',
+        props={'Type':'exec','RuntimeMaxSec':'592s','TimeoutStopSec':'2s','MemoryMax':'7G',
                'MemorySwapMax':'0','Nice':'19','IOSchedulingClass':'idle','CPUQuota':'200%',
                'CPUAccounting':'yes','MemoryAccounting':'yes','CPUAffinity':affinity(),
                'UMask':'0077','TasksMax':'40','KillMode':'control-group','Restart':'no',

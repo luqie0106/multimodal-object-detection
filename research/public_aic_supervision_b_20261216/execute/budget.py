@@ -6,6 +6,12 @@ from pathlib import Path
 
 CAPS=dict(gpu_lock_seconds=360, cpu_core_seconds=720, wall_seconds=600,
           memory_bytes=7<<30, reserved_bytes=4<<30, disk_bytes=int(1.5*(1<<30)))
+PAST=dict(gpu_lock_seconds=0.,cpu_core_seconds=4.674,wall_seconds=5.457,disk_bytes=245760,
+          memory_peak_bytes=1423937536)
+FIRST_ID='p-hard-20261216a'
+FIRST_SHA='5fb5faad3ac9dca80272fb12a2e52e8da851b1ad25dec9dda519cd62ae65bdcf'
+FIRST_SERVICE_SHA='b86b3b89d3a5229f6a009faff8ff4898ff01e82d757bdefc567ac4da1d37b7d6'
+FIRST_CAUSE="ModuleNotFoundError: No module named 'numpy._core.numeric'"
 
 def group():
     return Path('/sys/fs/cgroup')/next(
@@ -31,7 +37,7 @@ def forecast(est,deadline,peak,job,needed_cpu,downstream_cpu,downstream_wall,ext
     left=deadline-time.monotonic()
     cpu_left=CAPS['cpu_core_seconds']-(cpu()-float(os.environ['PH_CPU_ZERO']))
     all_left=float(os.environ['PH_WALL_DEADLINE'])-time.monotonic()
-    disk=new_bytes(job)
+    disk=new_bytes(job)+PAST['disk_bytes']
     return dict(passed=(est<left and needed_cpu+downstream_cpu<cpu_left and
                         est+downstream_wall<all_left and peak<=CAPS['reserved_bytes'] and
                         disk+extra_disk<CAPS['disk_bytes']),

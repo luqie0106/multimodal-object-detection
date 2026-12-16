@@ -9,7 +9,7 @@ import signal
 import subprocess
 import sys
 import time
-from budget import CAPS, cpu, group, new_bytes
+from budget import CAPS, PAST, FIRST_ID, FIRST_SHA, FIRST_SERVICE_SHA, FIRST_CAUSE, cpu, group, new_bytes
 
 M=time.monotonic
 ROOT=Path.cwd().resolve()
@@ -42,13 +42,21 @@ def event(name,**kw):
 def good(file): return int((group()/file).read_text())
 
 def check():
-    assert M()-start<CAPS['wall_seconds']-3,'wall budget'
-    assert cpu()-cpu0<CAPS['cpu_core_seconds']-3,'CPU budget'
-    assert new_bytes(JOB)<CAPS['disk_bytes'],'disk budget'
+    assert M()-start+PAST['wall_seconds']<CAPS['wall_seconds']-3,'cumulative wall budget'
+    assert cpu()-cpu0+PAST['cpu_core_seconds']<CAPS['cpu_core_seconds']-3,'cumulative CPU budget'
+    assert new_bytes(JOB)+PAST['disk_bytes']<CAPS['disk_bytes'],'cumulative disk budget'
 
 def verify():
     proof=read(SRC/'ready.json')
-    assert proof['owner_approval']=='Sentinel_d3f291529c9c8191b1172e2fcd8523f4'
+    assert proof['owner_approval']=='Sentinel_27fe3a365d448191950c251ff1cc9b39'
+    assert proof['first_attempt_receipt_sha']==FIRST_SHA and proof['first_attempt_charged']==PAST
+    old=ROOT/'runs/research'/FIRST_ID
+    assert sha(old/'service.json')==FIRST_SERVICE_SHA and sha(old/'complete.json')==FIRST_SHA
+    f=read(old/'complete.json')
+    assert f['status']=='ENGINEERING_STOP' and f['decision'] is None and f['gpu_lock_seconds']==0.
+    assert FIRST_CAUSE in (old/'admit.log').read_text()
+    assert f['disk_bytes']==PAST['disk_bytes'] and f['memory_peak_bytes']==PAST['memory_peak_bytes']
+    assert f['cpu_core_seconds']<=PAST['cpu_core_seconds'] and f['wall_seconds']<=PAST['wall_seconds']
     assert proof['amendment']=='dcb505d4ea1e3a25d77dbf27c163a22cfb0c656a' and proof['budget']==CAPS
     assert {g for g in proof['files']}=={'budget.py','run.py','seam.py','train.py','export.py','score.py','queue_ph.py',
                                         'P_HARD_PROTOCOL.md','P_HARD_AMENDMENT.md'}
@@ -61,7 +69,7 @@ def verify():
     assert len(cores)==2
     assert PY.is_file() and SCORE_PY.is_file() and LOCK.is_file()
     event('admitted_service',source=proof['source'],amendment=proof['amendment'],
-          caps=CAPS,cpus=cpus,memory_max=good('memory.max'),swap_max=good('memory.swap.max'))
+          caps=CAPS,charged_first_attempt=PAST,cpus=cpus,memory_max=good('memory.max'),swap_max=good('memory.swap.max'))
     return proof
 
 def stop(proc):
@@ -80,7 +88,8 @@ def launch(stage,source,arg,deadline=None):
                               'NUMEXPR_NUM_THREADS','NUMBA_NUM_THREADS')})
     env.update(CUDA_VISIBLE_DEVICES='0' if deadline else '',
                PYTHONUNBUFFERED='1',PYTHONDONTWRITEBYTECODE='1',NUMBA_CACHE_DIR=str(JOB/'cache'),
-               PH_CPU_ZERO=str(cpu0),PH_WALL_DEADLINE=str(start+CAPS['wall_seconds']))
+               PH_CPU_ZERO=str(cpu0-PAST['cpu_core_seconds']),
+               PH_WALL_DEADLINE=str(start+CAPS['wall_seconds']-PAST['wall_seconds']))
     argv=[str(PY if deadline else SCORE_PY),str(SRC/source),arg]
     if deadline:
         env['NG_STAGE_DEADLINE']=str(deadline)
@@ -105,7 +114,7 @@ def lock_run(stage):
     with LOCK.open('r+b') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         t=M()
-        total_left=CAPS['gpu_lock_seconds']-sum(gpu.values())
+        total_left=CAPS['gpu_lock_seconds']-PAST['gpu_lock_seconds']-sum(gpu.values())
         deadline=t+total_left-(60 if stage=='train' else 0)
         event('gpu_lock',stage=stage,seconds_remaining=total_left)
         try:
@@ -115,7 +124,7 @@ def lock_run(stage):
             fcntl.flock(lock,fcntl.LOCK_UN)
             gpu[stage]+=M()-t
             event('gpu_release',stage=stage,seconds=gpu[stage])
-        assert sum(gpu.values())<=CAPS['gpu_lock_seconds']
+        assert sum(gpu.values())+PAST['gpu_lock_seconds']<=CAPS['gpu_lock_seconds']
 
 if __name__=='__main__':
     assert len(sys.argv)==1
@@ -155,11 +164,13 @@ if __name__=='__main__':
             except BaseException as ex:
                 status='ENGINEERING_STOP'
                 message=repr(ex)
+        retry=dict(gpu_lock_seconds=sum(gpu.values()),cpu_core_seconds=cpu()-cpu0,
+                   wall_seconds=M()-start,disk_bytes=new_bytes(JOB),memory_peak_bytes=good('memory.peak'))
+        combined={k:(max(retry[k],PAST[k]) if k=='memory_peak_bytes' else retry[k]+PAST[k]) for k in retry}
         receipt=dict(status=status,decision=decision if status=='COMPLETE' else None,error=message,
                      source=proof.get('source'),amendment=proof.get('amendment'),stages=stages,caps=CAPS,
-                     gpu_lock_seconds=sum(gpu.values()),gpu_lock_by_stage=gpu,cpu_core_seconds=cpu()-cpu0,
-                     wall_seconds=M()-start,memory_peak_bytes=good('memory.peak'),
-                     disk_bytes=new_bytes(JOB),swap_bytes=good('memory.swap.current'),
+                     **combined,first_attempt_sha=FIRST_SHA,first_attempt_charged=PAST,resume_only=retry,
+                     gpu_lock_by_stage=gpu,swap_bytes=good('memory.swap.current'),
                      process_exit_code=int(status!='COMPLETE'),assets=assets)
         write(JOB/'complete.json',receipt)
         event('terminal',**receipt)

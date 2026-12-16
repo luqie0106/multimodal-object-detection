@@ -3,6 +3,7 @@ from pathlib import Path
 import time
 import collections
 import gzip
+import hashlib
 import importlib.metadata as md
 import json
 import os
@@ -119,6 +120,26 @@ def scorer_environment():
     assert all(c.sha(p)==h for p,h in pins.items())
 
 
+class SealedCUnpickler(pickle.Unpickler):
+    def find_class(self,module,name):
+        if (module,name)==('numpy._core.numeric','_frombuffer'):
+            from numpy.core.numeric import _frombuffer
+            return _frombuffer
+        if module=='numpy._core' or module.startswith('numpy._core.'):
+            raise pickle.UnpicklingError(f'Unapproved pickle global: {module}.{name}')
+        return super().find_class(module,name)
+
+
+def read_sealed_c():
+    # A dedicated handle for the exact trusted historical C asset only.
+    with (CBASE/'score-internal.pkl').open('rb') as f:
+        h=hashlib.sha256()
+        for b in iter(lambda:f.read(1<<20),b''): h.update(b)
+        assert h.hexdigest()==CREF['score-internal.pkl']
+        f.seek(0)
+        return SealedCUnpickler(f).load()
+
+
 def compare_old_pools():
     names,gt,_=c.annotation('B')
     assert names==[Path(im['file_name']).stem for im in c.read(c.B)['images']]
@@ -129,7 +150,7 @@ def compare_old_pools():
     assert cd['stems']==names
     ca=dict(zip(names,cd['raw']))
     with (OLD/'base.pkl').open('rb') as f: bank,oldp,memo=pickle.load(f)
-    with (CBASE/'score-internal.pkl').open('rb') as f: old=pickle.load(f)
+    old=read_sealed_c()
     historical=c.read(CBASE/'score.json')['metrics']
     view=SimpleNamespace(c=SimpleNamespace(trace=lambda per,ww:c.trace(per,ww,verify=False)),top_predictions=top_predictions)
     for arm,raw in (('F0',a0),('C',ca)):
@@ -250,7 +271,7 @@ def run_score(last):
     assert proof['historical_C_receipts']==CREF
     assert c.sha(CBASE/'score-internal.pkl')==CREF['score-internal.pkl']
     assert c.sha(CBASE/'score.json')==CREF['score.json']
-    with (CBASE/'score-internal.pkl').open('rb') as fp: result=pickle.load(fp)
+    result=read_sealed_c()
     assert set(result)=={'F0','C'}
     historical=c.read(CBASE/'score.json')['metrics']
     for a in ('F0','C'):
