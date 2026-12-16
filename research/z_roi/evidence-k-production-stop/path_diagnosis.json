@@ -1,0 +1,13 @@
+{
+ "scan": "frozen-manifest-only path resolution/stat checks and first-image byte identity; no inference or report scoring",
+ "official_visible_ids": 1000,
+ "bare_filename_ids": 0,
+ "symlinks": 0,
+ "resolved_under_test_root": 1000,
+ "resolved_under_test_root_visible": 1000,
+ "size_matches_manifest": 1000,
+ "first_image_sha_expected": "dee22751524ce4ed1cbf2330aa6d2095bff6f20d2096a13b769913388bfd4ed8",
+ "first_image_sha_actual": "dee22751524ce4ed1cbf2330aa6d2095bff6f20d2096a13b769913388bfd4ed8",
+ "failing_operand": "name == Path(name).name",
+ "remaining_verification": "all bytes must still match the immutable manifest before any model forward"
+}

@@ -1,0 +1,48 @@
+{
+  "source": "e36bc624a5b67acdd0817b1373b2e894c94f7ef7",
+  "approval": "Sentinel_eac39cf044008191b09039eaf24f9c75",
+  "design": "f84c70fd7ecd1d78e6f2a13a15d420e61bdab7cf",
+  "outcome": "ENGINEERING_STOP",
+  "error": "AssertionError('k_plan exited 1')",
+  "exit_code": 1,
+  "limits": {
+    "cpu_s": 1680.0,
+    "wall_s": 2280.0,
+    "k_gpu_s": 240.0,
+    "sam_gpu_s": 600.0,
+    "gpu_total_s": 840.0,
+    "memory": 8589934592,
+    "reserved": 4939212390,
+    "disk": 2147483648
+  },
+  "stages": {
+    "anchor_txt": {
+      "exit": 0,
+      "wall_s": 6.313659943989478,
+      "cpu_s": 5.850629
+    },
+    "anchor_s0": {
+      "exit": 0,
+      "wall_s": 269.34286086901557,
+      "cpu_s": 268.580619
+    },
+    "k_plan": {
+      "exit": 1,
+      "wall_s": 2.807177774957381,
+      "cpu_s": 1.4938920000000167
+    }
+  },
+  "package": null,
+  "cpu_core_seconds": 275.928362,
+  "wall_seconds": 278.4693489279598,
+  "gpu_seconds_per_phase": {},
+  "gpu_lock_seconds": 0,
+  "memory_peak": 5655011328,
+  "swap_max": 0,
+  "disk_bytes": 1187840,
+  "no_auto_submit": true,
+  "assets": {
+    "anchor.json": "e0841f3973810ab747ff5e7cb4d4d15c96dac698e7b11a5500190f853e1a9619",
+    "anchor_fusion.json": "22299b8aa4aeed71fbfe2edda24afa1a027e6dad0e4e14f12ae4018d3e48fd9c"
+  }
+}
