@@ -1,0 +1,24 @@
+ActiveState=active
+SubState=running
+InvocationID=c4ad4c4462b8462b8f257be12c44f572
+RuntimeMaxUSec=7h 20min
+CPUQuotaPerSecUSec=4s
+MemoryMax=9663676416
+MemorySwapMax=0
+CPUAffinity=2-5
+Linger=yes
+{"event": "takeover", "stage": "A", "utc": "2026-12-16T07:25:21Z", "wall_s": 0.005, "cpu_s": 0.0, "mem_bytes": 9023488, "unit": "mmd-rf2-a-to-f-20261216a.service", "source": "af2e77b3fa1276154eba1d060e4e665cf70e7624", "linger": true, "shared_lock": "/home/luqie/projects/mmd/runs/ops/mmd-next-stage-20261209.gpu.lock"}
+{"event": "stage_start", "stage": "A", "utc": "2026-12-16T07:25:21Z", "wall_s": 0.005, "cpu_s": 0.0, "mem_bytes": 9023488, "name": "base", "argv": ["taskset", "-c", "2", "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/bin/python", "-Bu", "/home/luqie/projects/mmd/runs/research/rf2-a-to-f-20261216a/src/score_b.py", "base"], "cpus": [2, 3, 4, 5]}
+{"event": "stage_exit", "stage": "A", "utc": "2026-12-16T07:25:42Z", "wall_s": 21.021, "cpu_s": 20.176, "mem_bytes": 147705856, "name": "base", "exit_code": 0, "elapsed_s": 21.016, "disk_bytes": 51257916}
+{"event": "gpu_lock", "stage": "A", "utc": "2026-12-16T07:25:42Z", "wall_s": 21.069, "cpu_s": 20.213, "mem_bytes": 147881984, "phase": "A"}
+{"event": "stage_start", "stage": "A", "utc": "2026-12-16T07:25:42Z", "wall_s": 21.069, "cpu_s": 20.213, "mem_bytes": 147881984, "name": "A-train", "argv": ["/home/luqie/projects/mmd/.r45-envs/rfdetr-lowenc/bin/python", "-Bu", "/home/luqie/projects/mmd/runs/research/rf2-a-to-f-20261216a/src/train.py", "A"], "cpus": [2, 3, 4, 5]}
+B700 baseline verified 43.301305651336754 35.0284795142567
+{
+  "max_epochs": 100,
+  "total_boundaries": 4400,
+  "stop": 50,
+  "stop_boundary": 2200,
+  "micro_epoch": 352,
+  "warmup": 88
+}
+5ef8270b736b522c7a3339c9322df2ad86ab8bb8124deb547dc3faa6113c2e8a  runs/research/rf2-a-to-f-20261216a/src/SHA256SUMS
