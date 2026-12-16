@@ -1,0 +1,36 @@
+2026-12-16T22:36:15+08:00
+FIFO order [('rf2-full-exploratory-20261216a', 'running', 0, 521337, 1797431337.1145756), ('ecdet-dense-a700-20261216a-idleorder', 'queued', 0, None, 1797431729.2369523)]
+paused False
+LoadState=loaded
+ActiveState=active
+InvocationID=f2eb570472ad4f8bb9b2d4f2debf0bd7
+MainPID=521340
+LoadState=not-found
+ActiveState=inactive
+MainPID=0
+Dense claimed marker absent
+30f5a3781bea55df83ba5ad7ba6912e945a648d5
+fd1ef67f8775ad10ccb2c6495f904acd7c6bc482cae1bd97f9900b944bdfe492  frozen.sha256
+971c050c193b88dad09492654710922e316ee4c1501ee6bae8aa7e881415dc6c  dense_idle_order.py
+ee9bb9e4a995c33d7087cec318bcd98b1778cea58a8bc508a6c7f9a2432f1999  predeployment-tests.txt
+test_controlled_data_loader_is_not_authorized_cuda_child (__main__.TestAdmission.test_controlled_data_loader_is_not_authorized_cuda_child) ... ok
+test_external_same_uid_diff_cgroup_and_mixed_rows (__main__.TestAdmission.test_external_same_uid_diff_cgroup_and_mixed_rows) ... ok
+test_linux_fd_attestation_scratch (__main__.TestAdmission.test_linux_fd_attestation_scratch) ... ok
+test_original_lock_conflict_does_not_snapshot_or_touch_cuda (__main__.TestAdmission.test_original_lock_conflict_does_not_snapshot_or_touch_cuda) ... ok
+test_own_low_context (__main__.TestAdmission.test_own_low_context) ... ok
+test_self_above_original_total_memory_threshold (__main__.TestAdmission.test_self_above_original_total_memory_threshold) ... ok
+test_self_not_blanket_cgroup_trust (__main__.TestAdmission.test_self_not_blanket_cgroup_trust) ... ok
+test_self_outside_authorized_process_tree (__main__.TestAdmission.test_self_outside_authorized_process_tree) ... ok
+test_self_stale_invocation_or_unknown_pid (__main__.TestAdmission.test_self_stale_invocation_or_unknown_pid) ... ok
+test_success_order_without_extra_context (__main__.TestAdmission.test_success_order_without_extra_context) ... ok
+test_unit_change_during_self_proof_rejected (__main__.TestAdmission.test_unit_change_during_self_proof_rejected) ... ok
+test_unknown_telemetry_fails (__main__.TestAdmission.test_unknown_telemetry_fails) ... ok
+test_unrelated_executable_not_our_pid (__main__.TestAdmission.test_unrelated_executable_not_our_pid) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.009s
+
+OK
+real 0.08
+user 0.04
+sys 0.02
