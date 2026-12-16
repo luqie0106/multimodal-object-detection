@@ -1,0 +1,77 @@
+{
+  "status": "complete",
+  "exit_code": 0,
+  "anchor_sha256": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+  "anchor_exact": true,
+  "images": 1000,
+  "classes": 12,
+  "crc_pass": true,
+  "max_rows": 100,
+  "zip_sha256": "c4af48fb3d09859d43c62e7bafc08d830f27231c1a699cfddfc4422689627b11",
+  "boxes": 100000,
+  "resources": {
+    "cpu_core_seconds": 777.725032,
+    "gpu_lock_seconds": 366.8857372140046,
+    "service_wall_seconds": 788.3103618660243,
+    "memory_peak_bytes": 6223949824,
+    "disk_bytes": 15163127,
+    "stages": {
+      "anchor": {
+        "exit_code": 0,
+        "wall_seconds": 6.00527615507599
+      },
+      "fusion": {
+        "exit_code": 0,
+        "wall_seconds": 408.34293935005553
+      },
+      "sam": {
+        "exit_code": 0,
+        "wall_seconds": 366.8369992689695
+      },
+      "emit": {
+        "exit_code": 0,
+        "wall_seconds": 7.061206192011014
+      }
+    }
+  },
+  "sam": {
+    "counts": {
+      "images_encoded": 1000,
+      "new_unique_prompts": 82766,
+      "rows_new": 82821,
+      "rows_anchor": 17173
+    },
+    "peak_reserved_bytes": 3923771392,
+    "wall_s": 360.4473391909851,
+    "exit_code": 0,
+    "model_commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+    "detector_forward": 0
+  },
+  "no_test_training": true,
+  "no_test_tuning": true,
+  "changed_final_images": 1000,
+  "shared_final_class_geometry_rows": 20420,
+  "shared_final_all_fields_rows": 6428,
+  "hedges_in_top100": 5429,
+  "primaries_displaced": 5423,
+  "gpu_lock_released": true,
+  "fusion": {
+    "counts": {
+      "changed_images": 1000,
+      "s0_same_geometry_rows": 16967
+    },
+    "images": 1000,
+    "boxes": 99994,
+    "elapsed_seconds": 396.7346435630461,
+    "peak_rss_mib": 5207.3515625,
+    "original_s0_exact_images": 1000,
+    "pool_weight": 46.5,
+    "vector_commit": "1441253da3abc4a8ed2e421cefb424566b64f489",
+    "vector_sha256": "58ca1badf4dfd696965fd7bf17a02336d0815ffc3ce2ec85ac48cff262caa107",
+    "native_bypass_coefficients": [
+      0.08602150537634409,
+      0.08602150537634409
+    ]
+  },
+  "archive_bytes": 2504364
+}

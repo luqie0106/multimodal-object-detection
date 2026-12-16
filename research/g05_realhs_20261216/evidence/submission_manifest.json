@@ -1,0 +1,16 @@
+{
+  "recipe": "G05",
+  "format": "results.zip; one six-field TXT per RGB image; no nested paths",
+  "images": 1000,
+  "class_id_range": [
+    0,
+    11
+  ],
+  "max_rows_per_image": 100,
+  "prediction_rows": 100000,
+  "archive_sha256": "c4af48fb3d09859d43c62e7bafc08d830f27231c1a699cfddfc4422689627b11",
+  "original_reference_sha256": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+  "recipe_revision": "1441253da3abc4a8ed2e421cefb424566b64f489",
+  "implementation_revision": "959e7fc1f2c19b3ff03061eade65ed1f86141758",
+  "method": "Frozen 26-stream WBF; fixed TransferExpanded + SAM33 + Agree20 + HS; read-only inference and fusion"
+}
