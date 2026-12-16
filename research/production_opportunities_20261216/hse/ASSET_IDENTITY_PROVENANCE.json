@@ -1,0 +1,88 @@
+{
+  "status": "BLOCKED_ASSET_IDENTITY",
+  "owner_scope": "Sentinel_36afac76868481918640170a3b2ebc39",
+  "production_restarted": false,
+  "prediction_rows_replayed_or_compared": false,
+  "production_assets_changed": false,
+  "rules_changed": false,
+  "expected_digest_changed": false,
+  "diagnosis": "61-character mistyped expected manifest digest in HSE runner, not drift or JSON serialization change. ",
+  "expected_literal": "6f809ca7770395e462bc8d4d8e82f40a42c5a6b60e6d23d31b077d984346f",
+  "expected_literal_characters": 61,
+  "missing_at_after": "After ...b60e6 the literal omits ae6",
+  "actual": {
+    "paths": [
+      {
+        "path": "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/delivery/P13-swap3-IRX-real-SAM33-Agree20/manifest.json",
+        "size_bytes": 1157,
+        "mtime_ns": 1797213786591597300,
+        "mtime_local": "2026-12-14T10:03:06+0800"
+      },
+      {
+        "path": "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/delivery/P13-swap3-IRX-real-SAM33-Agree20/results.zip",
+        "size_bytes": 2503081,
+        "mtime_ns": 1797213786023998700,
+        "mtime_local": "2026-12-14T10:03:06+0800"
+      },
+      {
+        "path": "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/delivery/P13-swap3-IRX-real-SAM33-Agree20-HS/results.zip",
+        "size_bytes": 2497574,
+        "mtime_ns": 1797213796358933500,
+        "mtime_local": "2026-12-14T10:03:16+0800"
+      },
+      {
+        "path": "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/fusion/P13-swap3-IRX-real/manifest.json",
+        "size_bytes": 4507,
+        "mtime_ns": 1797213199703937300,
+        "mtime_local": "2026-12-14T09:53:19+0800"
+      },
+      {
+        "path": "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/fusion/P13-swap3-IRX-real/fused_predictions.json.gz",
+        "size_bytes": 4585664,
+        "mtime_ns": 1797213199696157000,
+        "mtime_local": "2026-12-14T09:53:19+0800"
+      },
+      {
+        "path": "/home/luqie/projects/mmd/runs/production/irx-fixed-20261214b/geometry-cache/P13-swap3-IRX-real",
+        "size_bytes": 4096,
+        "mtime_ns": 1797213371017653500,
+        "mtime_local": "2026-12-14T09:56:11+0800"
+      },
+      {
+        "path": "/home/luqie/projects/mmd/runs/production/kiro-hg1-20261213a/ecdet-member.json.gz",
+        "size_bytes": 3040410,
+        "mtime_ns": 1797156141487102000,
+        "mtime_local": "2026-12-13T18:02:21+0800"
+      }
+    ],
+    "agree_sha256": "6f809ca7770395e462bc8d4d8e82f40a42c5a6b60e6ae6d23d31b077d984346f",
+    "agree_canonical_json_sha256": "8ede33503a800a689d116d83cfc6712f9b9af8adaea7e8cd39bda8729eb5ea29",
+    "affinity": [
+      6
+    ],
+    "nice": 19,
+    "inspection_cpu_s": 0.019692587,
+    "raw_prediction_content_opened": false
+  },
+  "historical_archive": {
+    "commit": "f6289452a72cd1396afdca45afb356f7be72dc63",
+    "complete": "docs/evidence/r12-irx-20261213/production/complete.json",
+    "witness": "docs/evidence/r12-irx-20261213/production/P13-swap3-IRX-real-HS.json",
+    "manifest_digest_field": "arms.real.hs.parent_manifests.agree",
+    "agree_canonical_json_field": "arms.real.agree",
+    "agree_canonical_json_sha256": "8ede33503a800a689d116d83cfc6712f9b9af8adaea7e8cd39bda8729eb5ea29",
+    "canonicalization": "sort JSON keys, compact separators, UTF-8",
+    "exact_original_manifest_present": true,
+    "original_Agree20_without_HS_sha256": "21de318e8110e54bc97b775b12bf2357827a253fd5ca2f43e33496eccbc4fb8b",
+    "original_HS_zip_sha256": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+    "online": "docs/evidence/r12-irx-20261213/production/online.json",
+    "owner_reported_HS_displayed_score": 0.617
+  },
+  "limits": {
+    "cpu_core_sec": 60,
+    "GPU": 0,
+    "wall_sec": 180
+  },
+  "scope_note": "After the first stopped run, only manifest bytes plus file metadata inspected. Neither ZIP, candidate gzip nor SAM cache contents were opened in provenance investigation. Historical archive and first-run SHA verification establish the named ZIPs and frozen-bank byte identities, but no HS replay, per-row audit, cache digest re-run or HSE candidate comparison completed.",
+  "minimal_repair_if_explicitly_approved": "Correct only missing ae6 to exact already-pinned official historical file hash, validate literal lengths before dispatch; preserve current failed receipt, do one HS replay then approved HSE only, debit original budget. No repair applied or restart requested."
+}
