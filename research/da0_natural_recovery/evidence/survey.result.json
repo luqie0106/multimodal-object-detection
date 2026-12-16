@@ -1,0 +1,130 @@
+{
+  "source": "d5f2980bd909b1b02daa20a0de8eb83198b3e183",
+  "input_sha256": {
+    "A": "69f8802e854f4fb58b7cc062e6b04bbb57aa93d2f27dcb5d9896e55c9f661665",
+    "B": "3a5e334c61ebf374c2dd00e3213503171b71564f71c5ac66ea538074ce12a34a",
+    "F0": "75abddeb667e48ec0f2065b59aae091b17f530c2e5cbe535092d7d3c433f0ddc",
+    "R": "a302bed6aabf1ddbc8f37e049430acd7bcfe398435ab6129f07fc2177f4c84c7",
+    "D": "51e15e9dd2259de5e5b1b3ad8bacc86d9e7fd43e44a0dd38436a89a252db9cb0",
+    "scenes": "2f81b0167c74afae5fb2ae193dafdd32b49ffa26d9dcd754158fdb5207e9deb2"
+  },
+  "gpu_s": 0,
+  "common_classes": [
+    "person",
+    "animal",
+    "seat",
+    "sign",
+    "bicycle",
+    "car",
+    "light",
+    "garbage can"
+  ],
+  "B_raw_denominators": {
+    "strict_gap": 3425,
+    "has90": 1672,
+    "no50": 199
+  },
+  "B": {
+    "counts": {
+      "images": 576,
+      "GT_evaluated": 3425,
+      "photo_opportunity": 16,
+      "supported": 4,
+      "support_touches_border_grid": 1
+    },
+    "scene_count": 3,
+    "classes": {
+      "0": {
+        "instances": 3,
+        "scenes": 2,
+        "signs": {
+          "high": 3
+        }
+      },
+      "1": {
+        "instances": 0,
+        "scenes": 0,
+        "signs": {}
+      },
+      "2": {
+        "instances": 0,
+        "scenes": 0,
+        "signs": {}
+      },
+      "3": {
+        "instances": 0,
+        "scenes": 0,
+        "signs": {}
+      },
+      "4": {
+        "instances": 0,
+        "scenes": 0,
+        "signs": {}
+      },
+      "5": {
+        "instances": 0,
+        "scenes": 0,
+        "signs": {}
+      },
+      "6": {
+        "instances": 0,
+        "scenes": 0,
+        "signs": {}
+      },
+      "7": {
+        "instances": 0,
+        "scenes": 0,
+        "signs": {}
+      },
+      "8": {
+        "instances": 0,
+        "scenes": 0,
+        "signs": {}
+      },
+      "9": {
+        "instances": 0,
+        "scenes": 0,
+        "signs": {}
+      },
+      "10": {
+        "instances": 1,
+        "scenes": 1,
+        "signs": {
+          "high": 1
+        }
+      },
+      "11": {
+        "instances": 0,
+        "scenes": 0,
+        "signs": {}
+      }
+    },
+    "sizes": {
+      "640x360": {
+        "GT_evaluated": 196,
+        "supported": 1
+      },
+      "1920x1080": {
+        "GT_evaluated": 3229,
+        "supported": 3
+      }
+    },
+    "pilot": {
+      "(640, 360, '.jpg')": {
+        "pairs": 16,
+        "cpu_s": 0.048130013000000194,
+        "wall_s": 0.07427523459773511
+      },
+      "(1920, 1080, '.png')": {
+        "pairs": 16,
+        "cpu_s": 0.8407315949999998,
+        "wall_s": 0.8588237221119925
+      }
+    }
+  },
+  "B_passing_common_classes": [],
+  "decision": "STOP_B_SUPPORT",
+  "cpu_process_s": 28.7476217,
+  "wall_process_s": 29.291097916080616,
+  "exit_code": 0
+}

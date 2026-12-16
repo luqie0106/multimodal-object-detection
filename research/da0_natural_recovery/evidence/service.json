@@ -1,0 +1,52 @@
+{
+  "approval": "Sentinel_679796507cb08191856fd0e54fae4220",
+  "decision": "STOP_B_SUPPORT",
+  "max_gpu_s": 0,
+  "max_cpu_s": 180,
+  "max_wall_s": 300,
+  "max_ram": 2147483648,
+  "max_disk": 52428800,
+  "source": "d5f2980bd909b1b02daa20a0de8eb83198b3e183",
+  "terminal_production_ahead": {
+    "c22-nor1-realhs-20261216a": "done",
+    "e-side-realhs-20261216a": "done",
+    "e-side-realhs-20261216a-receipt-resume": "done",
+    "sib0-exemplar-sibling-20261216a": "done",
+    "z-roi-b700-20261216a": "done"
+  },
+  "required_holds_untouched": [
+    "ecdet-dense-a700-20261216a",
+    "rf2-full-after-irx-deferred-20261216a"
+  ],
+  "called_unit": "mmd-da0-natural-recovery-20261216a.service",
+  "stdout": "",
+  "stderr": "D-Bus property CPUAccounting is deprecated, ignoring assignment: CPUAccounting=yes\nRunning as unit: mmd-da0-natural-recovery-20261216a.service; invocation ID: e7086bd177954f219684179b90e24aa7\n",
+  "start_exit_code": 0,
+  "exit_code": 0,
+  "systemd": {
+    "ActiveState": "active",
+    "SubState": "exited",
+    "InvocationID": "e7086bd177954f219684179b90e24aa7",
+    "RuntimeMaxUSec": "4min 50s",
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStartTimestampMonotonic": "876702081766",
+    "ExecMainExitTimestampMonotonic": "876731412670",
+    "ExecMainStatus": "0",
+    "MemoryPeak": "2147483648",
+    "CPUUsageNSec": "28781537000",
+    "MemorySwapMax": "0",
+    "CPUAffinity": "0",
+    "StandardOutput": "append"
+  },
+  "cpu_s": 28.781537,
+  "wall_s": 29.330904,
+  "disk_bytes_before_final_receipt": 22937,
+  "selected_cpu": 0,
+  "gpu_s": 0,
+  "result_sha256": "17ddbfcf0fd9258a641a906947ffcc522dd48ce1a735c90f634e56c3e94ed399",
+  "new_forward": false,
+  "child_terminal_verified": true,
+  "second_run_authorized": false,
+  "wrapper_elapsed_s": 29.463541588978842
+}
