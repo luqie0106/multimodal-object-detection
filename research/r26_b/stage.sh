@@ -2,8 +2,8 @@
 # Direct launch: bash stage.sh launch S1 <git-sha>; S2 additionally takes accepted S1 run path.
 set -euo pipefail
 umask 077
-cd "$HOME/projects/mmd"
 d=$(dirname "$(realpath "$0")")
+cd "$HOME/projects/mmd"
 stage=$2
 case "$stage" in
  S1) mem=3221225472;;
@@ -15,7 +15,7 @@ if [[ "$1" == launch ]];then
     u=mmd-$(basename "$d")
     exec systemd-run --user --unit="$u" --remain-after-exit --service-type=exec \
        -p MemoryMax="$mem" -p MemorySwapMax=0 -p CPUQuota=100% -p AllowedCPUs=0 \
-       -p Nice=19 -p IOSchedulingClass=idle -p RuntimeMaxSec=432 -p LimitCPU=358 \
+       -p Nice=19 -p IOSchedulingClass=idle -p RuntimeMaxSec=430 -p LimitCPU=358 \
        -p Restart=no -p TimeoutStopSec=1 -p CPUAccounting=yes -p MemoryAccounting=yes \
        --setenv=CUDA_VISIBLE_DEVICES= /bin/bash "$d/stage.sh" execute "$stage" "$3" "${4:-}"
 fi
