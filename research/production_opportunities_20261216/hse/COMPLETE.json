@@ -1,0 +1,130 @@
+{
+  "status": "complete",
+  "exit_code": 0,
+  "submitted": false,
+  "crc_pass": true,
+  "images": 1000,
+  "max_rows": 100,
+  "zip_path": "/home/luqie/projects/mmd/runs/production/hse-original-anchor-20261216a/retry1/delivery/P13-swap3-IRX-real-SAM33-Agree20-HSE/results.zip",
+  "zip_sha256": "af9ba2f4444224196afd75b466bc4033756f9359bdcd67d8d9fa58d8cf3a269e",
+  "hs_txt_byte_exact": 1000,
+  "retained_primary_txt_byte_exact": true,
+  "identity_sha256": {
+    "hs": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+    "ref": "21de318e8110e54bc97b775b12bf2357827a253fd5ca2f43e33496eccbc4fb8b",
+    "s0": "b78ef0b7314f23e3a7fb27761abab3daec6c8271c558c58212a6002faa308b74",
+    "fusion_manifest": "a452f090f0eb40d28e74f98ab22eeb7cc9491cae699e7a22e4b20e771e831c69",
+    "agree_manifest": "6f809ca7770395e462bc8d4d8e82f40a42c5a6b60e6ae6d23d31b077d984346f",
+    "cache": "a82f46e53cfb321fb2b2acbe3e79b8b5f3ea85f2896b9ff4a70a1e57e9bf8413",
+    "member": "e5dd5f7747ceb475283a87e56779a329197c0cbc9094a01e70cdb36c13699025",
+    "member_checkpoint": "1fbfbf7f325660cd2eba5c94a946661b79fce98f2b2ab000c70d1c239e31f937",
+    "member_native_top300": "e7e366ae306a447a2053df772b18c6a7264decd4ee097cc22dc0fe83b20e00b4",
+    "member_export": "65fe90f4d86f53f38b14126f71d2909528ddea6b77c97ba281da8339d10b7d5e",
+    "member_adapter": "3f9b4b2bdaecb624041c4bdaae47bd84720e56397d80d6cc49cf31f17c9fa3a7",
+    "irx_checkpoint": "1eb8c4543b8855915ea87bd4a901809acdcffc7fb95d0d6aa43d67ccb6ebb826",
+    "hedge": "775c64197222b8f89f104a9245fe2b113b8b663e0d0bf2498b8839ae927ee6b1",
+    "protocol": "a80d70130cd7cfa399927840607e2db9e7a48c54b40d3aa1ee114c8091a5d104",
+    "rule": "07728110597f482daae015675b1d4b11e720c3476010dd3c877feb5a64c494da",
+    "identity": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931",
+    "rules_pdf": "d55bef9b7906fdd002cdfcd3dcfe71cceb7388f83f22d9fea1e30538d4cc84f2"
+  },
+  "eligibility_sha256": "b550b39b276f3fa2ccca6e2741626d6ece2e9588467cf2a632357b5a0c40c1aa",
+  "hg1_content_commit": "cda16af1a8ad5303604d8e600bb62c87a5d12373",
+  "real_anchor_code_commit": "dc87f9b27e36f4efa2faca2d095a496156323ae4",
+  "source_sha256": "0bfb9ace67434cf88fc1a54fce12c6965fcbf1b17c7682f05f6928405df20ade",
+  "qa": {
+    "images": 1000,
+    "boxes": 100000,
+    "classes_allowed": 12,
+    "max_boxes_contract": 100,
+    "txt_sha256": "a1ad32168e86110528507c70263bcd7e08bc2e64a231d09eeea5a692bade7f6a"
+  },
+  "counts": {
+    "primaries": 99980,
+    "hedges_built": 134634,
+    "hedges_in_top100": 10607,
+    "primaries_displaced": 10587
+  },
+  "hs_counts": {
+    "primaries": 99980,
+    "hedges_built": 94522,
+    "hedges_in_top100": 5426,
+    "primaries_displaced": 5406
+  },
+  "delta_vs_hs": {
+    "primaries": 0,
+    "hedges_built": 40112,
+    "hedges_in_top100": 5181,
+    "primaries_displaced": 5181
+  },
+  "source_ledger": {
+    "SAM": {
+      "built": 94522,
+      "in_top100": 5328
+    },
+    "ECDetFull": {
+      "built": 40112,
+      "in_top100": 5279
+    }
+  },
+  "sam_hs_seats_displaced": 98,
+  "sam_forwards": 0,
+  "detector_forwards": 0,
+  "labels_read": false,
+  "scientific_verdict": "unchanged STOP; frozen one-shot engineering exception only",
+  "resources": {
+    "cpu_core_seconds": 16.801802,
+    "service_wall_seconds": 17.126619375078008,
+    "gpu_lock_seconds": 0,
+    "memory_peak_bytes": 297283584,
+    "disk_bytes": 4927488
+  },
+  "verified_status": {
+    "loaded_invocation": "cdbb72547a4a410ea81592aea43c7feb",
+    "unit": "mmd-hse-original-anchor-20261216a.service",
+    "observed_terminal_at": "2026-12-16T15:56:12+08:00",
+    "active_state": "inactive",
+    "substate": "dead",
+    "result": "success",
+    "exit_code": 0
+  },
+  "corrected_source_commit": "c7b6e351e5588fcbf05e9e272213c29141932955",
+  "retry_approval": "Sentinel_3d5613aad56c8191a564ac1a03e5842d",
+  "correction": {
+    "authoritative_archive": "f6289452a72cd1396afdca45afb356f7be72dc63",
+    "metadata_field": "arms.real.hs.parent_manifests.agree",
+    "adds_only": "ae6",
+    "sha256_hex_validation": "all embedded required hashes passed 64-character hexadecimal validation"
+  },
+  "first_failed_attempt": {
+    "receipt_commit": "632b11347daf0bc995dc542965accd6a4e8920ff",
+    "why": "61-character typo in expected manifest SHA, no HS replay or HSE emitted",
+    "cpu_core_seconds": 0.04634,
+    "memory_peak_bytes": 23932928
+  },
+  "provenance_audit": {
+    "receipt_commit": "ee529a8d827fce166e69e27c9b232e59f511cb7e",
+    "cpu_core_seconds": 0.019692587,
+    "artifact": "ASSET_IDENTITY_PROVENANCE.json"
+  },
+  "recorded_cumulative_cpu_core_seconds": 16.867834587,
+  "isolated_host_resources": {
+    "cpu": 6,
+    "sibling": 14,
+    "RF_affinity": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "GPU_visible": false,
+    "mem_available_kib_at_start": 9508680,
+    "io_full_stall_usec_in_precheck_second": 439,
+    "RF_progress_before": "epoch 17, 330/352 @ 3.57–3.58 batches/sec",
+    "RF_progress_after": "epoch 18, 70/352 @ 3.73–3.77 batches/sec",
+    "scope": "No slowdown observed in these snapshots; not a controlled benchmark."
+  },
+  "output_location": "TX only; no cloud or GitHub ZIP/predictions copied",
+  "quota_verified": false,
+  "full_path_of_runner_receipt": "/home/luqie/projects/mmd/runs/production/hse-original-anchor-20261216a/retry1/complete.json"
+}
