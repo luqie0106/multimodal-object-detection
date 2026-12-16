@@ -1,0 +1,64 @@
+{
+  "outcome": "ENGINEERING_STOP",
+  "decision": null,
+  "error": "RuntimeError('score exited 1, see score.log')",
+  "resource_limits": {
+    "wall_s": 1800,
+    "gpu_s": 900,
+    "cpu_s": 1440,
+    "memory": 8589934592,
+    "reserved": 4294967296,
+    "disk": 1073741824
+  },
+  "remaining_limits_at_start": {
+    "wall_s": 1793.151,
+    "gpu_s": 897.4650347119896,
+    "cpu_s": 1434.771,
+    "memory": 8589934592,
+    "reserved": 4294967296,
+    "disk": 1073250304
+  },
+  "gpu_lock_seconds": 113.61504842399154,
+  "cpu_core_seconds": 133.19227899999998,
+  "service_wall_seconds": 118.35984944400843,
+  "cumulative": {
+    "gpu_lock_seconds": 116.15001371200196,
+    "cpu_core_seconds": 138.421279,
+    "service_wall_seconds": 125.20887359895278,
+    "new_bytes": 26398720
+  },
+  "memory_peak_bytes": 2518884352,
+  "reserved_peak_bytes": 471859200,
+  "new_bytes": 25907200,
+  "swap_max": 0,
+  "source": "4d1289e566f87723c275d7bc8b5ede38ba47f2e3",
+  "protocol": "1db42c4fa7ae962f2d603989d48d29d66d682b10",
+  "stages": {
+    "reuse_sealed": {
+      "exit": 0,
+      "wall_s": 0.4652227549813688,
+      "cpu_s": 0.465927
+    },
+    "forward": {
+      "exit": 0,
+      "wall_s": 113.59018414700404,
+      "cpu_s": 128.780421
+    },
+    "score": {
+      "exit": 1,
+      "wall_s": 4.26311777101364,
+      "cpu_s": 3.9125490000000127
+    }
+  },
+  "process_exit_code": 1,
+  "assets": {
+    "resume.json": "b004c5c8c00d5df9b2725b4f58e42fcf0545e48085a60278e704f92abfa35227",
+    "identity.json": "df220ab54735662189f7150187472c256555e3d91f21eba9f7c2ed3f40a30125",
+    "windows.json": "6151413003bdd12b29b7d47504985eb985f061c09f4fe856472f9264e9890b29",
+    "parity.json": "551eb697815a1e8c6fe3f7c875ef424b497e81a3bb4372054795b2f41c8c14ce",
+    "admission.json": "2b2e823a8cd1db9eb1bd424858eb62fdcf3adcfd289fe47c92f40f8c6df276a1",
+    "forward.json": "6281cbc66815f5a173aa28b166ac6b409ec5dcb1d54039f2702110b0f9a4b022",
+    "crops.jsonl.gz": "254a259369458fa3fcf39ba25d95e88c82db7813c474ed398d91f7dc01be6033",
+    "stages.json": "364efe459cc118e4a650d836b5ec643fc467bed6c00b7a0a5c0cd8f20b86407e"
+  }
+}

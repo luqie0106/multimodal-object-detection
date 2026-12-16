@@ -1,0 +1,45 @@
+{
+  "id": "z-roi-b700-20261216a-resume",
+  "source": "4d1289e566f87723c275d7bc8b5ede38ba47f2e3",
+  "approval": "Sentinel_0ff176e216e48191a999ff9c6912fedc",
+  "ahead": {
+    "e-side-realhs-20261216a": "done",
+    "sib0-exemplar-sibling-20261216a": "done",
+    "e-side-realhs-20261216a-receipt-resume": "done",
+    "z-roi-b700-20261216a": "done"
+  },
+  "holds": [
+    "ecdet-dense-a700-20261216a",
+    "rf2-full-after-irx-deferred-20261216a"
+  ],
+  "spec": {
+    "id": "z-roi-b700-20261216a-resume",
+    "directory": "/home/luqie/projects/mmd/runs/research/z-roi-b700-20261216a-resume/fifo",
+    "cwd": "/home/luqie/projects/mmd",
+    "gpu": false,
+    "authorized": true,
+    "stages": [
+      {
+        "name": "z_roi_b700",
+        "argv": [
+          "/usr/bin/python3",
+          "-Bu",
+          "/home/luqie/projects/mmd/runs/research/z-roi-b700-20261216a-resume/source/fifo.py",
+          "execute"
+        ],
+        "resume_argv": [
+          "/usr/bin/python3",
+          "-Bu",
+          "/home/luqie/projects/mmd/runs/research/z-roi-b700-20261216a-resume/source/fifo.py",
+          "execute"
+        ]
+      }
+    ],
+    "env": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  }
+}

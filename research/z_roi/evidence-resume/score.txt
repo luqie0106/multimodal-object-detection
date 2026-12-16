@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/luqie/projects/mmd/runs/research/z-roi-b700-20261216a-resume/source/score.py", line 306, in <module>
+    {'plan':plan,'score':run}[sys.argv[1]]()
+  File "/home/luqie/projects/mmd/runs/research/z-roi-b700-20261216a-resume/source/score.py", line 222, in run
+    assert nms==ref.only(bank['F'][n]) and pool==oldp[n]
+AssertionError
