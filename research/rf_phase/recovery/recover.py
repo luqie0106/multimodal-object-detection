@@ -62,12 +62,14 @@ if __name__=='__main__':
     used=j(old)
     status='error'; decision=None; proc=None; err=None
     try:
-        assert len(sys.argv)==1 and (JOB/'src/SOURCE').is_file()
+        assert len(sys.argv)==1 and (SRC/'SOURCE').is_file()
         assert int((cg/'memory.max').read_text())<=BUDGET['mem'] and int((cg/'memory.swap.max').read_text())==0
         assert len(os.sched_getaffinity(0))==1
-        gate=j(QUEUE/'irx.recovered.gate.json')
-        shipped=j(IRX/'complete.json')
-        assert gate['status']=='IRX_VERIFIED' and gate['receipt_sha256']==digest(IRX/'complete.json')
+        actual=IRX/'complete.json'
+        shipped=j(actual)
+        d=digest(actual)
+        gates=[j(QUEUE/name) for name in ('irx.recovered.gate.json','irx.continuation.gate.json') if (QUEUE/name).is_file()]
+        assert any(x.get('status')=='IRX_VERIFIED' and x.get('receipt_sha256')==d for x in gates)
         assert shipped['status']=='complete' and shipped['exit_code']==0 and shipped['gpu_lock_released'] is True
         fd=os.open(LOCK,os.O_RDONLY)
         try:
