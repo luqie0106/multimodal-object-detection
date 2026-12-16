@@ -1,0 +1,40 @@
+{
+  "approval": "Sentinel_27fe3a365d448191950c251ff1cc9b39",
+  "inherited_holds": [
+    "ecdet-dense-a700-20261216a",
+    "rf2-full-after-irx-deferred-20261216a"
+  ],
+  "row": {
+    "spec": {
+      "id": "p-hard-20261216a-pickle-resume",
+      "directory": "/home/luqie/projects/mmd/runs/research/p-hard-20261216a-pickle-resume/fifo",
+      "cwd": "/home/luqie/projects/mmd",
+      "gpu": false,
+      "authorized": true,
+      "stages": [
+        {
+          "name": "p_hard",
+          "argv": [
+            "/usr/bin/python3",
+            "-Bu",
+            "/home/luqie/projects/mmd/runs/research/p-hard-20261216a-pickle-resume/source/queue_ph.py",
+            "execute"
+          ],
+          "resume_argv": [
+            "/usr/bin/python3",
+            "-Bu",
+            "/home/luqie/projects/mmd/runs/research/p-hard-20261216a-pickle-resume/source/queue_ph.py",
+            "execute"
+          ]
+        }
+      ],
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    },
+    "status": "queued",
+    "added": 1797427586.784223,
+    "stage": 0
+  }
+}

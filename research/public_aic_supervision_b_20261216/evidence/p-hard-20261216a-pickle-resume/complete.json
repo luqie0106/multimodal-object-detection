@@ -1,0 +1,45 @@
+{
+  "status": "ENGINEERING_STOP",
+  "decision": null,
+  "error": "RuntimeError('admit exited 1; see archived stage log')",
+  "source": "b5b13086abfdebf4786214170e58f6e9a0682d5d",
+  "amendment": "dcb505d4ea1e3a25d77dbf27c163a22cfb0c656a",
+  "stages": [],
+  "caps": {
+    "gpu_lock_seconds": 360,
+    "cpu_core_seconds": 720,
+    "wall_seconds": 600,
+    "memory_bytes": 7516192768,
+    "reserved_bytes": 4294967296,
+    "disk_bytes": 1610612736
+  },
+  "gpu_lock_seconds": 0.0,
+  "cpu_core_seconds": 19.606729,
+  "wall_seconds": 20.500647538055667,
+  "disk_bytes": 454656,
+  "memory_peak_bytes": 1423937536,
+  "first_attempt_sha": "5fb5faad3ac9dca80272fb12a2e52e8da851b1ad25dec9dda519cd62ae65bdcf",
+  "first_attempt_charged": {
+    "gpu_lock_seconds": 0.0,
+    "cpu_core_seconds": 4.674,
+    "wall_seconds": 5.457,
+    "disk_bytes": 245760,
+    "memory_peak_bytes": 1423937536
+  },
+  "resume_only": {
+    "gpu_lock_seconds": 0.0,
+    "cpu_core_seconds": 14.932729,
+    "wall_seconds": 15.043647538055666,
+    "disk_bytes": 208896,
+    "memory_peak_bytes": 958681088
+  },
+  "gpu_lock_by_stage": {
+    "train": 0.0,
+    "export": 0.0
+  },
+  "swap_bytes": 0,
+  "process_exit_code": 1,
+  "assets": {
+    "inputs.json": "02b088f7551c3d39c94d558d13ca0914b25137ec0ae23fad970a751b29d6b292"
+  }
+}

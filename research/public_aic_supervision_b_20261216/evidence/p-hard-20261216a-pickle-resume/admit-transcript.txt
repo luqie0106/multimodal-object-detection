@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/luqie/projects/mmd/runs/research/p-hard-20261216a-pickle-resume/source/score.py", line 435, in <module>
+    if sys.argv[1]=='admit': admit()
+  File "/home/luqie/projects/mmd/runs/research/p-hard-20261216a-pickle-resume/source/score.py", line 98, in admit
+    compare_old_pools()
+  File "/home/luqie/projects/mmd/runs/research/p-hard-20261216a-pickle-resume/source/score.py", line 163, in compare_old_pools
+    assert pred==old[arm]['preds']['pool'][stem], (arm,'WBF coords/scores/class/tie',stem)
+AssertionError: ('C', 'WBF coords/scores/class/tie', '003299')
