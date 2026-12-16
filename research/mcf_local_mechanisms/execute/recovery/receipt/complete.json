@@ -1,0 +1,48 @@
+{
+  "status": "COMPLETE",
+  "reason": null,
+  "verdict": "STOP",
+  "first_attempt_sha": "124d9899a9571796e00b4454e534816ea89183a031e04c06a7a8f10435f90918",
+  "source": "1c60684d6f3216803c219ddf05e468fd3577fd09",
+  "recovery_cpu_core_s": 84.843483,
+  "recovery_wall_s": 85.09620597795583,
+  "recovery_gpu_s": 0,
+  "total_cpu_measured": 776.305625,
+  "total_wall_measured": 1015.3051753129112,
+  "total_cpu_charged": 836.305625,
+  "total_wall_charged": 1135.3051753129112,
+  "total_gpu_lock_s": 898.8622028159443,
+  "ram_peak": 7516192768,
+  "swap_peak": 0,
+  "disk_bytes": 40792064,
+  "stages": [
+    {
+      "step": "anchor",
+      "start": 0.028300693025812507,
+      "cpu_start": 0.032502,
+      "rc": 0,
+      "elapsed": 18.12187955994159,
+      "cpu": 17.921518
+    },
+    {
+      "step": "score",
+      "start": 18.123096026014537,
+      "cpu_start": 17.922372,
+      "rc": 0,
+      "elapsed": 85.08608268992975,
+      "cpu": 84.833842
+    }
+  ],
+  "sealed": {
+    "D": {
+      "checkpoint": "3f3a2777a028603518e1fd840a82843b576db7a2473b1266c6ece1b4e7df4e94",
+      "rows": "ce13fff5b190a1980d623e53342efefc4e34ff00c4574701ca9276c6494e4bf8",
+      "count": 209946
+    },
+    "V": {
+      "checkpoint": "40c67844ceedcfdebb4013f7d94c76731a79e1a950e904dd3bc6769c87eefbad",
+      "rows": "ba5d95fab6152bc2b9a84ccc945142952c7821608ff096ede1a133c7e9a57da1",
+      "count": 209975
+    }
+  }
+}
