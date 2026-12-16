@@ -3,14 +3,14 @@
 set -euo pipefail
 umask 077
 cd "$HOME/projects/mmd"
-d="$PWD/runs/research/ecdet-dense-a700-20261216a-idleorder"
-unit=mmd-ecdet-dense-a700-20261216a-idleorder
+d="$PWD/runs/research/ecdet-dense-a700-20261216a-mosaiclog"
+unit=mmd-ecdet-dense-a700-20261216a-mosaiclog
 if mkdir "$d/claimed" 2>/dev/null; then
   (cd "$d"; sha256sum -c frozen.sha256)
   set +e
   systemd-run --user --wait --unit="$unit" --service-type=exec \
      --property="WorkingDirectory=$PWD" --property=Restart=no \
-     --property=RuntimeMaxSec=12210s --property=TimeoutStopSec=5s --property=KillMode=control-group \
+     --property=RuntimeMaxSec=12185s --property=TimeoutStopSec=5s --property=KillMode=control-group \
      --property=CPUQuota=400% --property=MemoryMax=10737418240 --property=MemorySwapMax=0 \
      --property=MemoryAccounting=yes --property=Nice=10 --property=UMask=0077 \
      --property="StandardOutput=append:$d/run.log" --property="StandardError=append:$d/run.log" \

@@ -26,21 +26,21 @@ CFG=C3/'cfg/ecdet/ecdet_x_tx_1024_mmd_formal.yml'
 B=C3/'B.json'
 A=C3/'A.json'
 SPLIT=C3/'split.json'
-# Single continuation; reserve excess from first failure, diagnostics and control.
-PRIOR_GPU_LOCK_UPPER_S=1.911882
-PRIOR_CPU_S=1.565923
-PRIOR_QUEUE_WALL_S=4.066285
-PRIOR_BYTES=208896
-CONTROL_CPU_S=20.
-CONTROL_WALL_S=65.
-CONTROL_BYTES=1048576
+# Charge both preceding failures and reserve diagnostic/control overhead.
+PRIOR_GPU_LOCK_UPPER_S=10.419539
+PRIOR_CPU_S=9.499818
+PRIOR_QUEUE_WALL_S=12.671540
+PRIOR_BYTES=745472
+CONTROL_CPU_S=30.
+CONTROL_WALL_S=80.
+CONTROL_BYTES=2097152
 CPU_LIMIT=18000.-PRIOR_CPU_S-CONTROL_CPU_S
-GPU_TRAIN=9593.
+GPU_TRAIN=9584.
 GPU_EXPORT=300.
 RESERVED=int(6.6*2**30)
 DISK=8*2**30-PRIOR_BYTES-CONTROL_BYTES
 WALL=int(12300-PRIOR_QUEUE_WALL_S-CONTROL_WALL_S)
-UNIT='mmd-ecdet-dense-a700-20261216a-idleorder.service'
+UNIT='mmd-ecdet-dense-a700-20261216a-mosaiclog.service'
 LOCK=ROOT/'runs/ops/mmd-next-stage-20261209.gpu.lock'
 CFG_FILES=('dataset/coco.yml','ecdet/ecdet.yml','ecdet/ecdet_x_tx_1024_mmd.yml','ecdet/ecdet_x_tx_1024_mmd_formal.yml')
 MOTHER_SHA='4d6a247891b5fdbb8d9916d27ef0c31b3bbe1e0b75b3602d25ef62cd5f495748'
@@ -250,6 +250,21 @@ def main():
               '--config',str(CFG),'--pretrained-checkpoint',str(EC/'ecdet_x_o3652coco.pth'),'--output-dir',str(OUT/'train')]
     return tf.main()
 
+def log_source_ids(targets):
+    # Native COCO exposes [id]; Mosaic cats per-image IDs in quadrant order.
+    # Pure first-20 telemetry: preserve target order, duplicates and all IDs.
+    rows=[]
+    for t in targets:
+        value=t['image_id'].detach().cpu()
+        ids=value.tolist()
+        if value.ndim==0:
+            ids=[ids]
+        if value.ndim not in (0,1) or not isinstance(ids,list) or not ids or any(
+                type(i) is not int or i<0 for i in ids):
+            raise TypeError('Unrecognized native image_id shape or type in Dense telemetry')
+        rows.append(ids)
+    return rows
+
 def install(solver,aux,torch,base,old,names):
     feat=None
     step=0
@@ -280,7 +295,7 @@ def install(solver,aux,torch,base,old,names):
         assert 'loss_dense_aux' not in losses
         if step < 20:
             ctr.update(counts)
-            label_batches.append([int(t['image_id'].item()) for t in args[1]])
+            label_batches.append(log_source_ids(args[1]))
             if step==0:
                 # Same quantities at the actual three-tensor fanout before
                 # their gradients are combined and jointly clipped.
@@ -332,7 +347,10 @@ def install(solver,aux,torch,base,old,names):
             good=projected<=GPU_TRAIN and projected_cpu<core_limit_s
             write('20-step-admission.json',dict(pass_runtime=good,cpu_s=core,wall_s=wall,steps=20,
                 ema_steps=int(solver.ema.updates),lr_hash_expected=old['config_sha256'],covered=ctr,
-                **delta,changes=histories,labels=label_batches,weights_initial_sha=base['model_state_sha256'],
+                **delta,changes=histories,labels=label_batches,
+                label_schema='iteration,target,ordered_native_image_id',
+                label_source_count_histogram=dict(Counter(len(t) for b in label_batches for t in b)),
+                weights_initial_sha=base['model_state_sha256'],
                 batch_end_times=phase_t,expected_GPU_train_s=projected,expected_CPU_s=projected_cpu,
                 reserved=reserved,allocated=torch.cuda.max_memory_allocated(),
                 loader_generator=type(solver.train_dataloader.generator).__name__))
