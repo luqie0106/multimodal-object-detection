@@ -1,0 +1,43 @@
+{
+  "status": "success",
+  "outcome": "COMPLETE",
+  "academic_decision": "STOP",
+  "error": null,
+  "protocol": "914d3e5ee551bfcd5e7ef056dd4027afaf524a26",
+  "source": "096b77ee3da6cfefc2c4773a5a14fd1667d79e02",
+  "budget": {
+    "wall_s": 1800,
+    "gpu_s": 1080,
+    "cpu_core_s": 1800,
+    "memory_bytes": 8589934592,
+    "vram_reserved_bytes": 5368709120,
+    "disk_bytes": 1610612736
+  },
+  "stages": [
+    "admit",
+    "T-train",
+    "M-train",
+    "T-export",
+    "M-export",
+    "M-score",
+    "T-score"
+  ],
+  "gpu_lock_seconds": 477.0822654363001,
+  "gpu_train_seconds": 341.2934288411634,
+  "gpu_export_seconds": 135.78883659513667,
+  "cpu_core_seconds": 969.564692,
+  "wall_seconds": 541.0243273749948,
+  "memory_peak_bytes": 8589934592,
+  "new_bytes": 92389376,
+  "process_exit_code": 0,
+  "outcome_artifacts": {
+    "report.json": "f48ed641449ce9eeee8ca89068e54b1a0fa0512eb71a175fa89689254bc4d959",
+    "inputs.json": "681821879367581e098190def3a346ad36cc15ae329d21b5d1601a74498438c2",
+    "ap_arrays.npz": "57c5f24c60db8f2aa4ff5d971de922050b1a6a1a318b3870180cb9470613619b",
+    "M/train.json": "7fd32dcff0c61f7fd7d2a404f5be72c95426d66bf48e54e3ae491f942554f64d",
+    "T/train.json": "339163fa63be09b9823acd0b35213a76d0f627d3c1781326891ff625e83e9a94",
+    "M/native.json": "57ebcdceb503ae8e433e839dbe5f100fe5bfde68a99b81b973a813cd44433030",
+    "T/native.json": "94c0c871fb9d9b0ffa400cfa985037e8dfba3c000269a2e469c43734906f9318",
+    "M/score.json": "ffa725b105acdf001bb08a66ade62e36bb4db9be73078d29b305f4cf0f057239"
+  }
+}
