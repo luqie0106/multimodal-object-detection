@@ -1,0 +1,34 @@
+2026-12-16T13:56:44+08:00
+source cd8c78392d9c56bc57e1a4474380fc5e9b30279a prior_core_sec_ceil=0 process_guard_s=1185
+r32.py: OK
+run.sh: OK
+PROTOCOL.md: OK
+dispatch.sh: OK
+idle
+Cpus_allowed_list:	6
+100000 100000
+3221225472
+0
+    PID  NI PSR COMMAND
+ 481502  19   6 /bin/bash /home/luqie/projects/mmd/runs/research/r32-lattice-20261216a/run.sh
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       457G  323G  112G  75% /
+ActiveState=active
+MainPID=472647
+MemoryCurrent=4192673792
+AllowedCPUs=0-1
+6,14
+some avg10=0.00 avg60=0.00 avg300=0.00 total=1557636683
+full avg10=0.00 avg60=0.00 avg300=0.00 total=1338090456
+some avg10=0.00 avg60=0.08 avg300=0.03 total=5652734267
+full avg10=0.00 avg60=0.08 avg300=0.03 total=5507612290
+MemAvailable:   10396948 kB
+/proc/476856/task/476856/status 0-1
+/proc/476856/task/476857/status 0-1
+/proc/476856/task/476861/status 0-1
+/proc/476856/task/476862/status 0-1
+/proc/476856/task/476863/status 0-1
+/proc/476856/task/476864/status 0-1
+cf_baseline_log=runs/research/r26-a-cfmrc-20261216/real2.jsonl cf_median_s=106.923
+{"epoch": 24, "loss": 20.38532459168207, "paired_FA": null, "ref_minus_branch": null, "updates": 4032, "lr_end": 2.3284100086087665e-05, "elapsed": 2169.121082668891, "cgroup_cpu_s": 6268.690964, "reserve_peak": 2684354560, "disk": 152132254}
+{"epoch": 25, "loss": 20.612357985405694, "paired_FA": null, "ref_minus_branch": null, "updates": 4200, "lr_end": 1.6950647152954962e-05, "elapsed": 2277.5592438929016, "cgroup_cpu_s": 6354.725459, "reserve_peak": 2684354560, "disk": 152137814}
