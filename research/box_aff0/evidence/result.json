@@ -1,0 +1,321 @@
+{
+  "approval": "Sentinel_2c6d4a10838081919e7b55c8bd753bd8",
+  "classes_with_min_support": [
+    "person",
+    "animal",
+    "sign"
+  ],
+  "counts": {
+    "full_box_incompatible_graphs": 1227,
+    "graphs": 1228,
+    "projection_feasible_graphs": 602,
+    "supported": 477,
+    "targets_seen": 5093
+  },
+  "coverage_gate": {
+    "enough_classes": false,
+    "enough_gt": false,
+    "enough_middle": false,
+    "enough_scenes": true
+  },
+  "cpu_seconds": 29.549892590000002,
+  "decision": "STOP_SUPPORT",
+  "exclusions": {
+    "resize_short_side_lt24": 1268,
+    "ring_or_box_overlaps_other_gt": 1778,
+    "ring_outside_image": 463,
+    "source_box_truncated": 164,
+    "source_short_side_lt16": 192
+  },
+  "experiment": "BOX-AFF0 v1",
+  "gpu_seconds": 0,
+  "graph_failures": {
+    "connected_min": 116,
+    "projection_feasible": 626,
+    "reflection_difference": 130,
+    "unconnected_min": 88
+  },
+  "graph_totals": {
+    "cells_connected": 293670,
+    "cells_unconnected": 413658,
+    "crossing_edges": 157851,
+    "mirror_diff_cells": 193592,
+    "selected_edges": 1171488
+  },
+  "image_name_and_file_sha256_digest": "0250a2232a5af5afc02afa4b48f5c8249a565b324befc2faa21076ecca5cc184",
+  "images_checked": 700,
+  "input_identity_sha256": {
+    "runs/research/c3r-20261214a/A-manifest.txt": "98422525e17fdd0594de57fd44feb60a7c3b7154d25d19e45a5ad3587763f09e",
+    "runs/research/c3r-20261214a/A.json": "69f8802e854f4fb58b7cc062e6b04bbb57aa93d2f27dcb5d9896e55c9f661665",
+    "runs/research/c3r-20261214a/cfg/ecdet/ecdet_x_tx_1024_mmd.yml": "7ee8a1a0d69b3f6b7de9334e14a05fc7ffff344323282b001ad6225bd50db538",
+    "runs/research/c3r-20261214a/cfg/ecdet/ecdet_x_tx_1024_mmd_formal.yml": "463f51b9594cc0219f8716073aa8e43952607d4ef0b70699556942928fd779f0",
+    "runs/val/mmd-r4a-scene-reviewed.json": "2f81b0167c74afae5fb2ae193dafdd32b49ffa26d9dcd754158fdb5207e9deb2"
+  },
+  "interpretation": "Topology non-triviality and feasibility only; unknown correctness of latent foreground and no expected or actual AP result",
+  "preflight": {
+    "classed_gates_unchanged": true,
+    "images": 32,
+    "passed": true,
+    "pilot_by_stratum": {
+      "short_gt360/gt_gt8": 8,
+      "short_gt360/gt_le8": 16,
+      "short_le360/gt_le8": 8
+    },
+    "pilot_cpu_s": {
+      "short_gt360/gt_gt8": 0.3549737629999999,
+      "short_gt360/gt_le8": 0.6914007259999999,
+      "short_le360/gt_le8": 0.06195539000000011
+    },
+    "pilot_wall_s": {
+      "short_gt360/gt_gt8": 0.41194964200258255,
+      "short_gt360/gt_le8": 0.7866164719453081,
+      "short_le360/gt_le8": 0.06540870014578104
+    },
+    "projected_cpu_s": 42.626004668149996,
+    "projected_wall_s": 51.61538056393037,
+    "stratum_sizes": {
+      "short_gt360/gt_gt8": 215,
+      "short_gt360/gt_le8": 438,
+      "short_le360/gt_le8": 47
+    }
+  },
+  "scope": "Only official A700 RGB, rectangles and A scene map; no masks, fitting, training or scoring",
+  "source": "02cbabbac7e279881007b1841ac41ecddf1f97b8",
+  "strata_counts": {
+    "short_gt360/gt_gt8": 215,
+    "short_gt360/gt_le8": 438,
+    "short_le360/gt_le8": 47
+  },
+  "strata_details": {
+    "all": {
+      "fail_connected_min": 116,
+      "fail_projection_feasible": 626,
+      "fail_reflection_difference": 130,
+      "fail_unconnected_min": 88,
+      "graphs": 1228,
+      "resize_short_side_lt24": 1268,
+      "ring_or_box_overlaps_other_gt": 1778,
+      "ring_outside_image": 463,
+      "seen": 5093,
+      "source_box_truncated": 164,
+      "source_short_side_lt16": 192,
+      "supported": 477
+    },
+    "animal": {
+      "fail_connected_min": 47,
+      "fail_projection_feasible": 121,
+      "fail_reflection_difference": 33,
+      "fail_unconnected_min": 29,
+      "graphs": 411,
+      "resize_short_side_lt24": 147,
+      "ring_or_box_overlaps_other_gt": 410,
+      "ring_outside_image": 64,
+      "seen": 1063,
+      "source_box_truncated": 23,
+      "source_short_side_lt16": 8,
+      "supported": 242
+    },
+    "ball": {
+      "fail_projection_feasible": 1,
+      "fail_reflection_difference": 1,
+      "graphs": 3,
+      "resize_short_side_lt24": 21,
+      "ring_or_box_overlaps_other_gt": 9,
+      "ring_outside_image": 1,
+      "seen": 35,
+      "source_short_side_lt16": 1,
+      "supported": 2
+    },
+    "bicycle": {
+      "fail_connected_min": 4,
+      "fail_projection_feasible": 9,
+      "fail_reflection_difference": 2,
+      "fail_unconnected_min": 3,
+      "graphs": 24,
+      "resize_short_side_lt24": 112,
+      "ring_or_box_overlaps_other_gt": 91,
+      "ring_outside_image": 13,
+      "seen": 254,
+      "source_box_truncated": 12,
+      "source_short_side_lt16": 2,
+      "supported": 11
+    },
+    "boat": {
+      "fail_connected_min": 2,
+      "fail_reflection_difference": 1,
+      "graphs": 5,
+      "resize_short_side_lt24": 5,
+      "ring_or_box_overlaps_other_gt": 19,
+      "ring_outside_image": 8,
+      "seen": 47,
+      "source_box_truncated": 2,
+      "source_short_side_lt16": 8,
+      "supported": 3
+    },
+    "car": {
+      "fail_connected_min": 3,
+      "fail_projection_feasible": 52,
+      "fail_reflection_difference": 1,
+      "fail_unconnected_min": 3,
+      "graphs": 69,
+      "resize_short_side_lt24": 25,
+      "ring_or_box_overlaps_other_gt": 469,
+      "ring_outside_image": 40,
+      "seen": 622,
+      "source_box_truncated": 12,
+      "source_short_side_lt16": 7,
+      "supported": 14
+    },
+    "garbage can": {
+      "fail_connected_min": 13,
+      "fail_projection_feasible": 12,
+      "fail_reflection_difference": 12,
+      "fail_unconnected_min": 3,
+      "graphs": 42,
+      "resize_short_side_lt24": 20,
+      "ring_or_box_overlaps_other_gt": 28,
+      "ring_outside_image": 11,
+      "seen": 107,
+      "source_box_truncated": 3,
+      "source_short_side_lt16": 3,
+      "supported": 15
+    },
+    "light": {
+      "fail_connected_min": 1,
+      "fail_projection_feasible": 288,
+      "fail_reflection_difference": 30,
+      "fail_unconnected_min": 22,
+      "graphs": 318,
+      "resize_short_side_lt24": 23,
+      "ring_or_box_overlaps_other_gt": 81,
+      "ring_outside_image": 109,
+      "seen": 573,
+      "source_box_truncated": 37,
+      "source_short_side_lt16": 5,
+      "supported": 28
+    },
+    "person": {
+      "fail_connected_min": 5,
+      "fail_projection_feasible": 59,
+      "fail_reflection_difference": 5,
+      "fail_unconnected_min": 9,
+      "graphs": 160,
+      "resize_short_side_lt24": 838,
+      "ring_or_box_overlaps_other_gt": 516,
+      "ring_outside_image": 145,
+      "seen": 1818,
+      "source_box_truncated": 44,
+      "source_short_side_lt16": 115,
+      "supported": 96
+    },
+    "seat": {
+      "fail_connected_min": 10,
+      "fail_projection_feasible": 10,
+      "fail_reflection_difference": 7,
+      "fail_unconnected_min": 1,
+      "graphs": 46,
+      "resize_short_side_lt24": 18,
+      "ring_or_box_overlaps_other_gt": 94,
+      "ring_outside_image": 55,
+      "seen": 239,
+      "source_box_truncated": 25,
+      "source_short_side_lt16": 1,
+      "supported": 26
+    },
+    "short_src/8to16": {
+      "seen": 195,
+      "source_box_truncated": 3,
+      "source_short_side_lt16": 192
+    },
+    "short_src/ge16": {
+      "fail_connected_min": 116,
+      "fail_projection_feasible": 626,
+      "fail_reflection_difference": 130,
+      "fail_unconnected_min": 88,
+      "graphs": 1228,
+      "resize_short_side_lt24": 1268,
+      "ring_or_box_overlaps_other_gt": 1778,
+      "ring_outside_image": 463,
+      "seen": 4898,
+      "source_box_truncated": 161,
+      "supported": 477
+    },
+    "sign": {
+      "fail_connected_min": 30,
+      "fail_projection_feasible": 48,
+      "fail_reflection_difference": 35,
+      "fail_unconnected_min": 9,
+      "graphs": 118,
+      "resize_short_side_lt24": 59,
+      "ring_or_box_overlaps_other_gt": 56,
+      "ring_outside_image": 16,
+      "seen": 266,
+      "source_box_truncated": 6,
+      "source_short_side_lt16": 11,
+      "supported": 35
+    },
+    "size/large": {
+      "fail_connected_min": 94,
+      "fail_projection_feasible": 290,
+      "fail_reflection_difference": 97,
+      "fail_unconnected_min": 22,
+      "graphs": 676,
+      "resize_short_side_lt24": 8,
+      "ring_or_box_overlaps_other_gt": 894,
+      "ring_outside_image": 353,
+      "seen": 2046,
+      "source_box_truncated": 115,
+      "supported": 285
+    },
+    "size/middle": {
+      "fail_connected_min": 22,
+      "fail_projection_feasible": 318,
+      "fail_reflection_difference": 31,
+      "fail_unconnected_min": 58,
+      "graphs": 529,
+      "resize_short_side_lt24": 936,
+      "ring_or_box_overlaps_other_gt": 884,
+      "ring_outside_image": 110,
+      "seen": 2506,
+      "source_box_truncated": 41,
+      "source_short_side_lt16": 6,
+      "supported": 187
+    },
+    "size/small": {
+      "fail_projection_feasible": 18,
+      "fail_reflection_difference": 2,
+      "fail_unconnected_min": 8,
+      "graphs": 23,
+      "resize_short_side_lt24": 324,
+      "seen": 541,
+      "source_box_truncated": 8,
+      "source_short_side_lt16": 186,
+      "supported": 5
+    },
+    "tricycle": {
+      "graphs": 2,
+      "ring_or_box_overlaps_other_gt": 4,
+      "ring_outside_image": 1,
+      "seen": 7,
+      "supported": 2
+    },
+    "uav": {
+      "fail_connected_min": 1,
+      "fail_projection_feasible": 26,
+      "fail_reflection_difference": 3,
+      "fail_unconnected_min": 9,
+      "graphs": 30,
+      "ring_or_box_overlaps_other_gt": 1,
+      "seen": 62,
+      "source_short_side_lt16": 31,
+      "supported": 3
+    }
+  },
+  "supported_scenes": 185,
+  "supported_size_bins": {
+    "large": 285,
+    "middle": 187,
+    "small": 5
+  },
+  "wall_seconds": 33.46667799097486
+}
