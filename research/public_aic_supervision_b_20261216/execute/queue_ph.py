@@ -1,4 +1,5 @@
 """Existing FIFO only: enqueue after root releases a complete safe window."""
+import fcntl
 import hashlib
 import importlib.util
 import json
@@ -11,7 +12,11 @@ import time
 ROOT=Path.cwd().resolve()
 SRC=Path(__file__).resolve().parent
 JOB=SRC.parent
-ID='p-hard-20261216a-unified-resume'
+ID='p-hard-20261216a-night-guard'
+GUARD_STOP_ID='p-hard-20261216a-unified-resume'
+GUARD_STOP_SHA='f2a71578e65640589f32c6446840042ed7bbe7d285e3855047653e1074759929'
+HIF='hif-depth-20261216a'
+GPU_LOCK=ROOT/'runs/ops/mmd-next-stage-20261209.gpu.lock'
 PREV_ID='p-hard-20261216a-pickle-resume'
 PREV_SHA='6368fca75856e29b530384ffb5fbfdf5081c0b203dbcabf6402a58f9975327b2'
 PROD={'fc26-legacy-realhs-20261216a','c4-age-realhs-20261216a'}
@@ -24,7 +29,7 @@ K='k-ecdet1400-realhs-20261216a-receipt-resume'
 RF='rf2-full-after-irx-deferred-20261216a'
 DENSE='ecdet-dense-a700-20261216a'
 TERMINAL={'done','cancelled','skipped'}
-AUTH='Sentinel_877be9ea2f28819188a9539d853c20e3'
+AUTH='Sentinel_d343d9fcfd84819186fa73147e004ff1'
 
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def read(p): return json.loads(p.read_text())
@@ -39,6 +44,8 @@ def ready():
     data=read(SRC/'ready.json')
     assert data['owner_approval']==AUTH and data['state']=='PREPARED_NOT_QUEUED'
     assert data['prior_attempt_receipts']==[FIRST_SHA,PREV_SHA]
+    assert data['guard_stop_sha']==GUARD_STOP_SHA
+    assert sha(ROOT/'runs/research'/GUARD_STOP_ID/'service.json')==GUARD_STOP_SHA
     assert sha(ROOT/'runs/research'/FIRST_ID/'complete.json')==FIRST_SHA
     assert sha(ROOT/'runs/research'/PREV_ID/'complete.json')==PREV_SHA
     assert data['amendment']=='bdbee9170a638f7266a031392b5f0428fbf59fc5'
@@ -55,27 +62,50 @@ def idle():
     cmd=['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader']
     assert not subprocess.check_output(cmd,text=True,timeout=5).strip(), 'another CUDA job is active'
 
+def ordered_guard(tasks, *, ident=ID, expected_pid=None, expected_spec=None):
+    ids=[t['spec']['id'] for t in tasks]
+    assert len(set(ids))==len(ids), 'duplicate task identity'
+    if expected_pid is None:
+        assert ident not in ids, 'target is already in FIFO'
+        assert all(t['status'] in TERMINAL for t in tasks), 'an earlier task is not terminal'
+        return
+    assert ident in ids, 'target is missing from active FIFO'
+    i=ids.index(ident)
+    own=tasks[i]
+    assert own['status']=='running' and own.get('pid')==expected_pid, 'current task state/PID mismatch'
+    if expected_spec is not None:
+        assert own['spec']==expected_spec, 'current task launch identity mismatch'
+    assert all(t['status'] in TERMINAL for t in tasks[:i]), 'an earlier task is not terminal'
+    assert sum(t['status']=='running' for t in tasks)==1, 'another FIFO task is running'
+    assert all(t['status'] in TERMINAL|{'queued'} for t in tasks[i+1:]), 'a successor state is unsafe'
+    if DENSE in ids: assert i<ids.index(DENSE), 'Dense must follow P-hard'
+    if RF in ids:
+        assert DENSE in ids and i<ids.index(DENSE)<ids.index(RF), 'RF must follow Dense and P-hard'
+
+
+def gpu_lock_free(path=GPU_LOCK):
+    # Probe the same existing lock as run.lock_run; never replace/create it or
+    # hold it while waiting for the child. The child reacquires before GPU work.
+    with path.open('r+b') as f:
+        try: fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError as e: raise RuntimeError('shared GPU lock is held') from e
+
+
 def safety(state,self_running=False,release=None):
     if release is None: release=read(JOB/'release.json')
-    assert not state['paused']
+    assert not state['paused'], 'original FIFO paused'
     rows={t['spec']['id']:t for t in state['tasks']}
-    assert K in rows and rows[K]['status']=='done'
-    assert all(i in rows and rows[i]['status']=='done' for i in (FIRST_ID,PREV_ID))
-    assert PROD<=set(rows)
+    assert all(i in rows and rows[i]['status']=='done' for i in ({K,FIRST_ID,PREV_ID,GUARD_STOP_ID,HIF}|PROD)), 'approved predecessor terminal records missing'
     k=rows[K]
     item=Path(k['spec']['directory'])/(k['spec']['stages'][-1]['name']+'.result.json')
-    assert read(item)['exit_code']==0 and sha(item)==release['k_fifo_receipt_sha']
-    # A night hold release / production insertion wins even if it arrived one tick
-    # after P-hard was appended. Never write, reorder, or restore the hold map.
-    assert all(i not in rows or rows[i]['status'] in TERMINAL for i in (RF,DENSE))
+    assert read(item)['exit_code']==0 and sha(item)==release['k_fifo_receipt_sha'], 'K receipt mismatch'
     if self_running:
-        assert rows[ID]['status']=='running'
-        assert all(t['status'] in TERMINAL for i,t in rows.items() if i!=ID)
+        expected=read(JOB/'queue.json')['row']['spec']
+        ordered_guard(state['tasks'],expected_pid=os.getpid(),expected_spec=expected)
     else:
-        assert ID not in rows
-        assert all(t['status'] in TERMINAL or (i in PROD and t['status'] in ('queued','running'))
-                   for i,t in rows.items())
-    assert time.time()+600<=release['safe_until_epoch_s']
+        ordered_guard(state['tasks'])
+        assert DENSE not in rows and RF not in rows, 'long trains must be registered after this task'
+    assert time.time()+600<=release['safe_until_epoch_s'], 'night authorization window expired'
 
 def append(k_fifo_receipt_sha,safe_until_epoch_s):
     ready()
@@ -98,8 +128,8 @@ def append(k_fifo_receipt_sha,safe_until_epoch_s):
         safety(state,release=release)
         archive(JOB/'release.json',release)
         flags=sorted(state.get('task_holds',{}))
+        archive(JOB/'queue.json',dict(approval=AUTH,inherited_holds=flags,row=row))
         state['tasks'].append(row)
-    archive(JOB/'queue.json',dict(approval=AUTH,inherited_holds=flags,row=row))
 
 def affinity():
     found={}
@@ -121,6 +151,7 @@ def execute():
         proof=ready()
         idle()
         safety(read(QUEUE/'state.json'),self_running=True)
+        gpu_lock_free()
         log=JOB/'service.log'
         props={'Type':'exec','RuntimeMaxSec':'564s','TimeoutStopSec':'2s','MemoryMax':'7G',
                'MemorySwapMax':'0','Nice':'19','IOSchedulingClass':'idle','CPUQuota':'200%',
@@ -140,6 +171,8 @@ def execute():
         receipt.update(status=result['status'],decision=result['decision'],receipt_sha=sha(JOB/'complete.json'))
     except Exception as e:
         receipt['error']=repr(e)
+        import traceback
+        receipt['traceback']=traceback.format_exc()
     finally:
         if launched and UNIT in active():
             subprocess.run(['systemctl','--user','stop',UNIT],timeout=5,check=False)

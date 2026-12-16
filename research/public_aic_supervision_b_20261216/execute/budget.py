@@ -8,8 +8,13 @@ CAPS=dict(gpu_lock_seconds=360, cpu_core_seconds=720, wall_seconds=600,
           memory_bytes=7<<30, reserved_bytes=4<<30, disk_bytes=int(1.5*(1<<30)))
 # First two systemd outer clocks plus the single-image mechanism diagnosis.
 # Disk charges both earlier cgroups and a conservative 64 KiB diagnostic allowance.
-PAST=dict(gpu_lock_seconds=0.,cpu_core_seconds=29.675,wall_seconds=33.027,
-          disk_bytes=520192,memory_peak_bytes=1423937536)
+# Charge the pre-service guard attempt conservatively: 0.06 s each core/wall,
+# and 512 KiB for its deployed source and receipts (no training cgroup existed).
+PAST=dict(gpu_lock_seconds=0.,cpu_core_seconds=29.735,wall_seconds=33.087,
+          disk_bytes=1044480,memory_peak_bytes=1423937536)
+GUARD_STOP_ID='p-hard-20261216a-unified-resume'
+GUARD_STOP_SHA='f2a71578e65640589f32c6446840042ed7bbe7d285e3855047653e1074759929'
+
 RESUME_ID='p-hard-20261216a-pickle-resume'
 RESUME_SHA='6368fca75856e29b530384ffb5fbfdf5081c0b203dbcabf6402a58f9975327b2'
 RESUME_SERVICE_SHA='8da2734466131700b0a02e19298e1ccbe28ccafbce6e90d071d46dc577ecc27f'

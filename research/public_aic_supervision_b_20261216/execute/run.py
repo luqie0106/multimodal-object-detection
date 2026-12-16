@@ -10,7 +10,8 @@ import subprocess
 import sys
 import time
 from budget import (CAPS, PAST, FIRST_ID, FIRST_SHA, FIRST_SERVICE_SHA, FIRST_CAUSE, RESUME_ID,
-                    RESUME_SHA, RESUME_SERVICE_SHA, DIAG_SHA, UNIFIED_AMENDMENT, cpu, group, new_bytes)
+                    RESUME_SHA, RESUME_SERVICE_SHA, DIAG_SHA, UNIFIED_AMENDMENT, GUARD_STOP_ID, GUARD_STOP_SHA,
+                    cpu, group, new_bytes)
 
 M=time.monotonic
 ROOT=Path.cwd().resolve()
@@ -49,7 +50,12 @@ def check():
 
 def verify():
     proof=read(SRC/'ready.json')
-    assert proof['owner_approval']=='Sentinel_877be9ea2f28819188a9539d853c20e3'
+    assert proof['owner_approval']=='Sentinel_d343d9fcfd84819186fa73147e004ff1'
+    assert proof['guard_stop_sha']==GUARD_STOP_SHA
+    prior_guard=ROOT/'runs/research'/GUARD_STOP_ID
+    assert sha(prior_guard/'service.json')==GUARD_STOP_SHA
+    assert not (prior_guard/'complete.json').exists()
+    assert new_bytes(prior_guard)<=524288
     assert proof['prior_attempt_receipts']==[FIRST_SHA,RESUME_SHA] and proof['prior_charged']==PAST
     for ident,done,outer in ((FIRST_ID,FIRST_SHA,FIRST_SERVICE_SHA),(RESUME_ID,RESUME_SHA,RESUME_SERVICE_SHA)):
         old=ROOT/'runs/research'/ident
@@ -61,7 +67,8 @@ def verify():
     assert sha(SRC/'diagnosis.json')==DIAG_SHA
     assert proof['amendment']==UNIFIED_AMENDMENT and proof['budget']==CAPS
     assert {g for g in proof['files']}=={'budget.py','run.py','seam.py','train.py','export.py','score.py','queue_ph.py',
-                                        'P_HARD_PROTOCOL.md','P_HARD_AMENDMENT.md','P_HARD_UNIFIED_AMENDMENT.md','diagnosis.json'}
+                                        'P_HARD_PROTOCOL.md','P_HARD_AMENDMENT.md','P_HARD_UNIFIED_AMENDMENT.md','diagnosis.json',
+                                        'test_queue_guard.py','P_HARD_NIGHT_GUARD.md'}
     assert all(sha(SRC/f)==h for f,h in proof['files'].items())
     assert good('memory.max')==CAPS['memory_bytes'] and good('memory.swap.max')==0
     cpus=sorted(os.sched_getaffinity(0))
@@ -178,7 +185,8 @@ if __name__=='__main__':
         combined={k:(max(retry[k],PAST[k]) if k=='memory_peak_bytes' else retry[k]+PAST[k]) for k in retry}
         receipt=dict(status=status,decision=decision if status=='COMPLETE' else None,error=message,
                      source=proof.get('source'),amendment=proof.get('amendment'),stages=stages,caps=CAPS,
-                     **combined,prior_attempt_receipts=[FIRST_SHA,RESUME_SHA],prior_charged=PAST,resume_only=retry,
+                     **combined,prior_attempt_receipts=[FIRST_SHA,RESUME_SHA],prior_guard_stop_receipt=GUARD_STOP_SHA,
+                     prior_charged=PAST,resume_only=retry,
                      gpu_lock_by_stage=gpu,swap_bytes=good('memory.swap.current'),
                      process_exit_code=int(status!='COMPLETE'),assets=assets)
         write(JOB/'complete.json',receipt)
