@@ -1,0 +1,97 @@
+{
+  "source": "571d5f7d0b8928ef22479c2d97f375b13bdd8353",
+  "approval": "Sentinel_1ac19527b1988191b6b26486ee810ca2",
+  "design": "b1d6bae",
+  "outcome": "COMPLETE",
+  "error": null,
+  "exit_code": 0,
+  "limits": {
+    "cpu_s": 1920.0,
+    "wall_s": 2640.0,
+    "det_gpu_s": 240.0,
+    "sam_gpu_s": 600.0,
+    "gpu_total_s": 840.0,
+    "memory": 8589934592,
+    "reserved": 4939212390,
+    "disk": 1610612736
+  },
+  "stages": {
+    "age_preflight": {
+      "exit": 0,
+      "wall_s": 5.962390216067433,
+      "cpu_s": 3.0411629999999996
+    },
+    "anchor_txt": {
+      "exit": 0,
+      "wall_s": 6.31350035907235,
+      "cpu_s": 5.899531
+    },
+    "anchor_s0": {
+      "exit": 0,
+      "wall_s": 270.4276840619277,
+      "cpu_s": 270.333348
+    },
+    "age_export": {
+      "exit": 0,
+      "wall_s": 171.57456457300577,
+      "cpu_s": 176.940444
+    },
+    "fusion": {
+      "exit": 0,
+      "wall_s": 280.6777197699994,
+      "cpu_s": 280.558885
+    },
+    "sam": {
+      "exit": 0,
+      "wall_s": 312.62882337300107,
+      "cpu_s": 312.93161499999997
+    },
+    "emit_and_validate": {
+      "exit": 0,
+      "wall_s": 6.875009926967323,
+      "cpu_s": 6.773537000000033
+    }
+  },
+  "package": {
+    "hedges_in_top100": 5414,
+    "primaries_displaced": 5395,
+    "changed_final_images": 1000,
+    "shared_final_class_geometry_rows": 41553,
+    "shared_final_all_fields_rows": 34358,
+    "exit_code": 0,
+    "images": 1000,
+    "classes": 12,
+    "crc_pass": true,
+    "zip_path": "/home/luqie/projects/mmd/runs/production/c4-age-realhs-20261216a/delivery/results.zip",
+    "zip_sha256": "079fa4de5d3c517c8f43b039af0e5d781a5397d5691fe5ac43a1e1d91d6932b5",
+    "boxes": 100000,
+    "max_rows": 100,
+    "submitted": false
+  },
+  "cpu_core_seconds": 1056.61599,
+  "wall_seconds": 1054.6218025729759,
+  "gpu_seconds_per_phase": {
+    "age_export": 171.62175980594475,
+    "sam": 312.6755350899184
+  },
+  "gpu_lock_seconds": 484.29729489586316,
+  "memory_peak": 8589934592,
+  "swap_max": 0,
+  "disk_bytes": 27197440,
+  "no_auto_submit": true,
+  "assets": {
+    "anchor.json": "e0841f3973810ab747ff5e7cb4d4d15c96dac698e7b11a5500190f853e1a9619",
+    "anchor_fusion.json": "0ff4c95e4ceef6f0ff84f99e68d17f62f1c3035e1641ffe0a0cad7da836f8910",
+    "age_preflight.json": "7eb7969b2fbe06cd8e05005a94f0abcaf9b552e913d671b79bfbe5be6ac2befa",
+    "age_weights.json": "b4a7f5cb164162515529f060677c067acf3375f6768035b92a087fe03b92a72c",
+    "age_export_admission.json": "6911c66916f2b6d58e40aa7f37a5d01fdbe4c00b6a1fc08f03e624148877a677",
+    "age_export.json": "00f263731b717ccd5468d3f3e748424c17c5c0b4b2298733a838e5d0ab3b7512",
+    "candidates.json.gz": "2fc615c2082a9fe31a2e2ac2569ec70e5c8a166d6e9012267515f3a0602f7e4e",
+    "fusion.json": "8f45b0fca591a274fb84f74612c1c903e71a29982ebf1827649c30aa1c1c6135",
+    "age_production_s0.json.gz": "957594abbf52761632d60f2cdd67a35df9bdf9f2891af115d22c7c10dbdfbab9",
+    "sam_admission.json": "d9fab1903eb39318b259e4b11c99950aac4c0a83289d782ce212b390b334226e",
+    "sam.json": "cdb36cf8ab5744e1b1fc73613eb6fd4bae2992711413354a735beee0a7a3f86c",
+    "package.json": "d456fd742cf5eb1c9d67cf76fed354c23f183249de887266843adbb197c850ba",
+    "delivery/results.zip": "079fa4de5d3c517c8f43b039af0e5d781a5397d5691fe5ac43a1e1d91d6932b5"
+  }
+}

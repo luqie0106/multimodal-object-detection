@@ -1,0 +1,11 @@
+{
+  "tensors": 1441,
+  "sha256": "e18b92db0ed52449755cabb4d94f3daaba574163ad0f5eb3253a1a2d3428e563",
+  "checkpoint_sha256": [
+    "ce9127da2f044c1d6c0602391f1267d1abe604c5b0be99f141c9cb838175d12c",
+    "4279eb974e510d806a704ef55af8593a88a037a8d2402db9624007ce995e7fda"
+  ],
+  "beta": 1.8735581066304299,
+  "formula": "(1+beta)*E120-beta*E100 in FP64, cast original dtype; endpoint spatial/integer constants and BN variance check",
+  "dtype": "FP32 inference; no autocast or TF32; BN unchanged except frozen combine"
+}
