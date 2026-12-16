@@ -1,0 +1,382 @@
+{
+ "total": 46.5,
+ "astra_groups": {
+  "RGB-X": {
+   "weight": 12.0,
+   "share": 0.25806451612903225
+  },
+  "LT": {
+   "weight": 8.0,
+   "share": 0.17204301075268819
+  },
+  "Route2": {
+   "weight": 5.0,
+   "share": 0.10752688172043011
+  },
+  "RF": {
+   "weight": 4.0,
+   "share": 0.08602150537634409
+  },
+  "W": {
+   "weight": 4.0,
+   "share": 0.08602150537634409
+  },
+  "C4": {
+   "weight": 4.0,
+   "share": 0.08602150537634409
+  },
+  "YOLO": {
+   "weight": 3.5000000000000004,
+   "share": 0.07526881720430109
+  },
+  "RT": {
+   "weight": 2.0,
+   "share": 0.043010752688172046
+  },
+  "D": {
+   "weight": 2.0,
+   "share": 0.043010752688172046
+  },
+  "IRX": {
+   "weight": 2.0,
+   "share": 0.043010752688172046
+  }
+ },
+ "architecture": {
+  "DEIMv2(DINOv3)": {
+   "weight": 20.5,
+   "share": 0.44086021505376344
+  },
+  "LT-DETR(DINOv3 ConvNeXt)": {
+   "weight": 8.0,
+   "share": 0.17204301075268819
+  },
+  "RF-DETR(DINOv2)": {
+   "weight": 4.0,
+   "share": 0.08602150537634409
+  },
+  "DEIM-D-FINE(HGNetv2)": {
+   "weight": 4.0,
+   "share": 0.08602150537634409
+  },
+  "YOLO": {
+   "weight": 3.5000000000000004,
+   "share": 0.07526881720430109
+  },
+  "DEIM-D-FINE": {
+   "weight": 2.5,
+   "share": 0.053763440860215055
+  },
+  "RT-DETR": {
+   "weight": 2.0,
+   "share": 0.043010752688172046
+  },
+  "ECDet(ECViT)": {
+   "weight": 2.0,
+   "share": 0.043010752688172046
+  }
+ },
+ "trajectories": {
+  "n": 18,
+  "weights": {
+   "A": 0.4772727272727273,
+   "B": 0.6363636363636364,
+   "B2Long": 0.6363636363636364,
+   "R0": 0.3181818181818182,
+   "R1": 1.4318181818181819,
+   "RT": 2.0,
+   "D": 2.0,
+   "RF": 4.0,
+   "W": 4.0,
+   "R6": 0.5,
+   "R7": 0.5,
+   "XFinal": 4.0,
+   "R34": 4.0,
+   "C3": 4.0,
+   "Best79": 4.0,
+   "C4": 4.0,
+   "LT": 8.0,
+   "IRX": 2.0
+  },
+  "max": "LT",
+  "max_share": 0.17204301075268819,
+  "multi_snapshot_trajectories": {
+   "A": 3,
+   "B": 2,
+   "B2Long": 2,
+   "R1": 4,
+   "LT": 2
+  }
+ },
+ "h600_exposure": {
+  "full_share": 0.35239491691104596,
+  "h600_selected_snapshot_share": 0.2927663734115347,
+  "exposed_share": 0.6451612903225806,
+  "clean_share": 0.3548387096774194,
+  "clean_slots": [
+   "old DEIM-L Native Final100",
+   "R7 DEIMv2-L 1024 RGBIR Final100",
+   "XFinal DEIMv2-X",
+   "C3 DEIMv2-X new trajectory",
+   "LT R45 Final",
+   "IRX Real Train1400 Final50"
+  ]
+ },
+ "round26_correction": {
+  "round26_full_share": 0.3010752688172043,
+  "verified_full_share": 0.35239491691104596,
+  "expected_online_if_rest_full": {
+   "low": 0.15060583327650096,
+   "mid": 0.3012116665530019,
+   "high": 0.4518174998295028
+  }
+ },
+ "lt_dual44_minus_dual22": {
+  "h600_no_ecdet": {
+   "V35": -0.125,
+   "V36": -0.1529999999999987,
+   "V37": -0.16600000000000392,
+   "V38": -0.05999999999999517
+  },
+  "h600_with_ecdet2_V38": -0.0020000000000024443,
+  "online": {
+   "P13 vs P2 (base)": 0.0,
+   "P13-swap3 vs P2-swap3": 0.10000000000000142
+  }
+ },
+ "online_static_weight_variants": [
+  {
+   "origin": "P2-add3 mid 2:4:4 (60.6)",
+   "variant": "light 1:2:2",
+   "delta": -0.1
+  },
+  {
+   "origin": "P2-add3 mid 2:4:4 (60.6)",
+   "variant": "heavy 3:6:6",
+   "delta": -0.2
+  },
+  {
+   "origin": "P13-swap3 (60.6)",
+   "variant": "P2-swap3 (LT 2+2)",
+   "delta": -0.1
+  },
+  {
+   "origin": "P13 (60.4)",
+   "variant": "P2 (LT 2+2)",
+   "delta": 0.0
+  },
+  {
+   "origin": "SAM33 (61.0)",
+   "variant": "SAM25/50/66",
+   "delta": [
+    -0.1,
+    0.0,
+    -0.2
+   ]
+  }
+ ],
+ "G05": {
+  "group_weights": {
+   "RGB-X": {
+    "old": 12.0,
+    "new": 7.803517551974656
+   },
+   "LT": {
+    "old": 8.0,
+    "new": 6.371545400396806
+   },
+   "Route2": {
+    "old": 5.0,
+    "new": 5.037148920105853
+   },
+   "RF": {
+    "old": 4.0,
+    "new": 4.505362959258537
+   },
+   "W": {
+    "old": 4.0,
+    "new": 4.505362959258537
+   },
+   "C4": {
+    "old": 4.0,
+    "new": 4.505362959258537
+   },
+   "YOLO": {
+    "old": 3.5000000000000004,
+    "new": 4.214381149151853
+   },
+   "RT": {
+    "old": 2.0,
+    "new": 3.185772700198403
+   },
+   "D": {
+    "old": 2.0,
+    "new": 3.185772700198403
+   },
+   "IRX": {
+    "old": 2.0,
+    "new": 3.185772700198403
+   }
+  },
+  "slot_weights": [
+   {
+    "slot": 0,
+    "name": "A YOLO11s RGBDT Best 1024",
+    "old": 0.1590909090909091,
+    "new": 0.19156277950690237
+   },
+   {
+    "slot": 1,
+    "name": "B2Long Full 1024",
+    "old": 0.3181818181818182,
+    "new": 0.38312555901380474
+   },
+   {
+    "slot": 2,
+    "name": "A YOLO11s Best 1152",
+    "old": 0.1590909090909091,
+    "new": 0.19156277950690237
+   },
+   {
+    "slot": 3,
+    "name": "B YOLO11s Best 1152",
+    "old": 0.3181818181818182,
+    "new": 0.38312555901380474
+   },
+   {
+    "slot": 4,
+    "name": "B YOLO11s Best 1024 flip",
+    "old": 0.3181818181818182,
+    "new": 0.38312555901380474
+   },
+   {
+    "slot": 5,
+    "name": "A YOLO11s Best 1024 flip",
+    "old": 0.1590909090909091,
+    "new": 0.19156277950690237
+   },
+   {
+    "slot": 6,
+    "name": "R0 Full 1024",
+    "old": 0.3181818181818182,
+    "new": 0.38312555901380474
+   },
+   {
+    "slot": 7,
+    "name": "R1 Full 1280",
+    "old": 0.6363636363636364,
+    "new": 0.7662511180276095
+   },
+   {
+    "slot": 8,
+    "name": "R1 Full 1280 flip",
+    "old": 0.3181818181818182,
+    "new": 0.38312555901380474
+   },
+   {
+    "slot": 9,
+    "name": "R1 Full 1536",
+    "old": 0.3181818181818182,
+    "new": 0.38312555901380474
+   },
+   {
+    "slot": 10,
+    "name": "R1 Full tiles 2x2",
+    "old": 0.1590909090909091,
+    "new": 0.19156277950690237
+   },
+   {
+    "slot": 11,
+    "name": "B2Long Full 1280",
+    "old": 0.3181818181818182,
+    "new": 0.38312555901380474
+   },
+   {
+    "slot": 12,
+    "name": "RT-DETR Full 1024",
+    "old": 2.0,
+    "new": 3.185772700198403
+   },
+   {
+    "slot": 13,
+    "name": "old DEIM-L Native Final100",
+    "old": 2.0,
+    "new": 3.185772700198403
+   },
+   {
+    "slot": 14,
+    "name": "RF Medium Full50",
+    "old": 4.0,
+    "new": 4.505362959258537
+   },
+   {
+    "slot": 15,
+    "name": "W DEIMv2-L Best87 full+4 windows",
+    "old": 4.0,
+    "new": 4.505362959258537
+   },
+   {
+    "slot": 16,
+    "name": "R6 D-FINE-L 640 RGBIR Best",
+    "old": 0.5,
+    "new": 0.5037148920105853
+   },
+   {
+    "slot": 17,
+    "name": "R7 DEIMv2-L 1024 RGBIR Final100",
+    "old": 0.5,
+    "new": 0.5037148920105853
+   },
+   {
+    "slot": 18,
+    "name": "XFinal DEIMv2-X",
+    "old": 4.0,
+    "new": 2.601172517324885
+   },
+   {
+    "slot": 19,
+    "name": "R34 DEIMv2-X Full",
+    "old": 4.0,
+    "new": 2.601172517324885
+   },
+   {
+    "slot": 20,
+    "name": "C3 DEIMv2-X new trajectory",
+    "old": 4.0,
+    "new": 2.601172517324885
+   },
+   {
+    "slot": 21,
+    "name": "Round8 RGBIR 1280 Best79",
+    "old": 4.0,
+    "new": 4.029719136084682
+   },
+   {
+    "slot": 22,
+    "name": "C4 Full120",
+    "old": 4.0,
+    "new": 4.505362959258537
+   },
+   {
+    "slot": 23,
+    "name": "LT R45 Final",
+    "old": 4.0,
+    "new": 3.185772700198403
+   },
+   {
+    "slot": 24,
+    "name": "LT R45 Best",
+    "old": 4.0,
+    "new": 3.185772700198403
+   },
+   {
+    "slot": 25,
+    "name": "IRX Real Train1400 Final50",
+    "old": 2.0,
+    "new": 3.185772700198403
+   }
+  ],
+  "total_new": 46.49999999999999,
+  "l1_moved_share": 0.1252674633898609
+ }
+}
