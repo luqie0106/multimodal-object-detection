@@ -14,6 +14,7 @@ import sys
 import time
 
 from dense_head import create, auxiliary
+from dense_idle_order import OrderedGPU, prove_lock, prove_self
 
 ROOT=Path.cwd()
 RUN=ROOT/'runs/research'
@@ -25,12 +26,22 @@ CFG=C3/'cfg/ecdet/ecdet_x_tx_1024_mmd_formal.yml'
 B=C3/'B.json'
 A=C3/'A.json'
 SPLIT=C3/'split.json'
-CPU_LIMIT=18000.
-GPU_TRAIN=9600.
+# Single continuation; reserve excess from first failure, diagnostics and control.
+PRIOR_GPU_LOCK_UPPER_S=1.911882
+PRIOR_CPU_S=1.565923
+PRIOR_QUEUE_WALL_S=4.066285
+PRIOR_BYTES=208896
+CONTROL_CPU_S=20.
+CONTROL_WALL_S=65.
+CONTROL_BYTES=1048576
+CPU_LIMIT=18000.-PRIOR_CPU_S-CONTROL_CPU_S
+GPU_TRAIN=9593.
 GPU_EXPORT=300.
 RESERVED=int(6.6*2**30)
-DISK=8*2**30
-WALL=12300
+DISK=8*2**30-PRIOR_BYTES-CONTROL_BYTES
+WALL=int(12300-PRIOR_QUEUE_WALL_S-CONTROL_WALL_S)
+UNIT='mmd-ecdet-dense-a700-20261216a-idleorder.service'
+LOCK=ROOT/'runs/ops/mmd-next-stage-20261209.gpu.lock'
 CFG_FILES=('dataset/coco.yml','ecdet/ecdet.yml','ecdet/ecdet_x_tx_1024_mmd.yml','ecdet/ecdet_x_tx_1024_mmd_formal.yml')
 MOTHER_SHA='4d6a247891b5fdbb8d9916d27ef0c31b3bbe1e0b75b3602d25ef62cd5f495748'
 sys.path[:0]=[str(C3/'formal'),str(ROOT)]
@@ -88,21 +99,34 @@ def main():
     assert (HOME/'memory.max').read_text().strip()==str(10*2**30)
     assert (HOME/'memory.swap.max').read_text().strip()=='0'
     old,names=validate_recipe()
+    write('recovery-accounting.json',dict(prior_cpu_s=PRIOR_CPU_S,
+        prior_service_s=PRIOR_GPU_LOCK_UPPER_S,prior_queue_wall_s=PRIOR_QUEUE_WALL_S,
+        prior_lock_s_upper=PRIOR_GPU_LOCK_UPPER_S,prior_bytes=PRIOR_BYTES,
+        control_cpu_s=CONTROL_CPU_S,control_wall_s=CONTROL_WALL_S,control_bytes=CONTROL_BYTES,
+        headroom_train_s=GPU_TRAIN,headroom_export_s=GPU_EXPORT,
+        headroom_cpu_s=CPU_LIMIT,headroom_wall_s=WALL,headroom_disk_bytes=DISK))
     signal.signal(signal.SIGALRM,interrupted)
-    old_lock=tf.acquire_gpu_lock
+    from train_admission import require_gpu_idle_snapshot
     old_load=tf.load_solver
     old_init=tf.initialize_fresh_solver
     old_fit=tf.formal_fit
-    def lock():
-        import torch
+
+    def mark_acquired():
         global GPU_START
-        ans=old_lock()
         GPU_START=time.monotonic()
         signal.alarm(int(GPU_TRAIN))
+
+    def cuda_limit():
+        import torch
         free,total=torch.cuda.mem_get_info()
         assert free>=RESERVED
         torch.cuda.set_per_process_memory_fraction(RESERVED/total)
-        return ans
+        return dict(free_bytes=free,total_bytes=total,max_reserved_bytes=RESERVED)
+
+    gate=OrderedGPU(native_lock=tf.acquire_gpu_lock,native_snapshot=tf.gpu_snapshot,
+        native_guard=require_gpu_idle_snapshot,prove_owner=lambda exe:prove_self(UNIT,exe),
+        prove_fd=lambda fd,path:prove_lock(fd,path,LOCK),mark_acquired=mark_acquired,
+        cuda_limit=cuda_limit,emit=lambda x:write('cuda-idle-order.json',x))
 
     def load(source, config, output, resume):
         assert resume is None and source==SRC and config==CFG
@@ -215,7 +239,8 @@ def main():
         signal.alarm(0)
         return receipt
     box={}
-    tf.acquire_gpu_lock=lock
+    tf.acquire_gpu_lock=gate.acquire
+    tf.gpu_snapshot=gate.snapshot
     tf.load_solver=load
     tf.data_contract=contract
     tf.initialize_fresh_solver=init
