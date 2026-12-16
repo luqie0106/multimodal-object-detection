@@ -1,0 +1,367 @@
+{
+  "canonical": {
+    "one_image": {
+      "stem": "003299",
+      "source_sha256": "68ce95882e4803589a7921f3e04b26cc9ef0a2fa82ee75afb67002bc60f96ea3",
+      "C_pickle_sha256": "afea66fffac1cfd895739bc95b56f0cd5715d889ea595991925dcdede8c6f73d",
+      "canonical_index0": 0,
+      "image_id": 1362,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "runtime": {
+        "python": "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/bin/python",
+        "numpy": "1.26.4",
+        "ensemble_boxes": "1.0.11",
+        "wbf": {
+          "path": "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/lib/python3.10/site-packages/ensemble_boxes/ensemble_boxes_wbf.py",
+          "sha256": "967bc5d3b464aebba1624e60379035f48cd4eaab70681f3e8f02088837cfde47"
+        },
+        "trace": {
+          "path": "/home/luqie/projects/mmd/runs/research/rf2-a-to-f-20261216a/src/clusters.py",
+          "sha256": "8bdc5434914083740df6e766058772a17040cb89521f6e5103d5ab2c24e3005f"
+        },
+        "s_pool": {
+          "path": "/home/luqie/projects/mmd/runs/research/rf2-a-to-f-20261216a/src/s_pair.py",
+          "sha256": "cb78a85c3c9f4eebb80cc63fd0988811d5cf66459f26308785f6f73c72e015fb"
+        }
+      },
+      "scope": "exactly one B700 stem / no E05 AP / no GPU",
+      "old_C_cache_arrays": {
+        "single": {
+          "dtype": "float64",
+          "shape": [
+            2,
+            896,
+            11
+          ],
+          "order": "C",
+          "sha256": "ee81f40e754bbfce9e6ef495dc55d84ae5a22a1fb2379920811cc3ce70dcac07"
+        },
+        "pool": {
+          "dtype": "float64",
+          "shape": [
+            2,
+            896,
+            11
+          ],
+          "order": "C",
+          "sha256": "b63817fe1fbb0e164e2cac82ae8df450caa1557c111b91c753e8437e49b719ae"
+        }
+      },
+      "input_lengths": [
+        300,
+        300,
+        219,
+        260,
+        230
+      ],
+      "native_single_exact": true,
+      "predicted_counts": [
+        100,
+        100
+      ],
+      "pool_exact": false,
+      "categories_equal": true,
+      "lineage_equal": true,
+      "lineage_sets_equal": true,
+      "order_diff_pairs": [],
+      "different_rows": 38,
+      "first_difference": {
+        "rank0": 2,
+        "rank1": 3,
+        "actual": [
+          1,
+          0.35122810304164886,
+          0.019424292324401904,
+          0.10663226246833801,
+          0.03847022527770605,
+          0.6934292793273926
+        ],
+        "expected": [
+          1,
+          0.35122811794281006,
+          0.019424294187047053,
+          0.1066322922706604,
+          0.03847022900299635,
+          0.6934292793273926
+        ],
+        "diff": [
+          {
+            "field": "x_center",
+            "actual": 0.35122810304164886,
+            "expected": 0.35122811794281006,
+            "difference": -1.4901161193847656e-08,
+            "actual_hex": "0x1.67a8570000000p-2",
+            "expected_hex": "0x1.67a8580000000p-2",
+            "delta_in_expected_f64_ulp": -268435456.0
+          },
+          {
+            "field": "y_center",
+            "actual": 0.019424292324401904,
+            "expected": 0.019424294187047053,
+            "difference": -1.862645149230957e-09,
+            "actual_hex": "0x1.3e3f631200000p-6",
+            "expected_hex": "0x1.3e3f651200000p-6",
+            "delta_in_expected_f64_ulp": -536870912.0
+          },
+          {
+            "field": "width",
+            "actual": 0.10663226246833801,
+            "expected": 0.1066322922706604,
+            "difference": -2.9802322387695312e-08,
+            "actual_hex": "0x1.b4c4080000000p-4",
+            "expected_hex": "0x1.b4c4100000000p-4",
+            "delta_in_expected_f64_ulp": -2147483648.0
+          },
+          {
+            "field": "height",
+            "actual": 0.03847022527770605,
+            "expected": 0.03847022900299635,
+            "difference": -3.725290298461914e-09,
+            "actual_hex": "0x1.3b25e8ee00000p-5",
+            "expected_hex": "0x1.3b25eaee00000p-5",
+            "delta_in_expected_f64_ulp": -536870912.0
+          }
+        ],
+        "identity_equal": true,
+        "actual_lineage": [
+          [
+            "C",
+            2
+          ],
+          [
+            "D",
+            2
+          ],
+          [
+            "R0",
+            2
+          ]
+        ],
+        "expected_lineage": [
+          [
+            "C",
+            2
+          ],
+          [
+            "D",
+            2
+          ],
+          [
+            "R0",
+            2
+          ]
+        ]
+      },
+      "difference_field_counts": {
+        "x_center": 31,
+        "y_center": 26,
+        "width": 27,
+        "height": 23
+      },
+      "maximum_absolute_difference": 5.960464477539063e-08
+    },
+    "first_group_numeric_isolation": {
+      "numpy": "1.26.4",
+      "exe": "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/bin/python",
+      "numerator_fp32": [
+        2.0658087730407715,
+        0.001311827334575355,
+        2.8052282333374023,
+        0.2680756449699402
+      ],
+      "denominator_float64": 6.934292554855347,
+      "denominator_float32": 6.934292793273926,
+      "natural_divide_dtype": "float32",
+      "float32_divide_then_round": [
+        0.35122810304164886,
+        0.019424292324401904,
+        0.10663226246833801,
+        0.03847022527770605
+      ],
+      "float64_divide_then_round": [
+        0.35122811794281006,
+        0.019424294187047053,
+        0.1066322922706604,
+        0.03847022900299635
+      ],
+      "results": [
+        {
+          "wbf_package": "1.0.11",
+          "file_sha256": "967bc5d3b464aebba1624e60379035f48cd4eaab70681f3e8f02088837cfde47",
+          "corners": [
+            0.29791197180747986,
+            0.0001891796855488792,
+            0.40454423427581787,
+            0.03865940496325493
+          ],
+          "box": [
+            0.35122810304164886,
+            0.019424292324401904,
+            0.10663226246833801,
+            0.03847022527770605
+          ],
+          "weighted_box_dtype": "float32"
+        },
+        {
+          "wbf_package": "1.0.9",
+          "file_sha256": "6189c54cf9582d1f7afadcb1ceb751c39e86e8e2ae7a35b7f0f44db1c2fe4efb",
+          "corners": [
+            0.29791197180747986,
+            0.0001891796855488792,
+            0.40454423427581787,
+            0.03865940496325493
+          ],
+          "box": [
+            0.35122810304164886,
+            0.019424292324401904,
+            0.10663226246833801,
+            0.03847022527770605
+          ],
+          "weighted_box_dtype": "float32"
+        }
+      ]
+    },
+    "one_image_resource": "cpu_user=4.48 sys=0.46 wall=5.86 memory_kib=820536",
+    "first_group_resource": "cpu_user=0.12 sys=0.03 wall=0.34 memory_kib=94120"
+  },
+  "historical": {
+    "one_image": {
+      "stem": "003299",
+      "source_sha256": "68ce95882e4803589a7921f3e04b26cc9ef0a2fa82ee75afb67002bc60f96ea3",
+      "C_pickle_sha256": "afea66fffac1cfd895739bc95b56f0cd5715d889ea595991925dcdede8c6f73d",
+      "canonical_index0": 0,
+      "image_id": 1362,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "runtime": {
+        "python": "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python",
+        "numpy": "2.2.6",
+        "ensemble_boxes": "1.0.9",
+        "wbf": {
+          "path": "/home/luqie/projects/mmd/.r45-envs/ltdetr/lib/python3.10/site-packages/ensemble_boxes/ensemble_boxes_wbf.py",
+          "sha256": "6189c54cf9582d1f7afadcb1ceb751c39e86e8e2ae7a35b7f0f44db1c2fe4efb"
+        },
+        "trace": {
+          "path": "/home/luqie/projects/mmd/runs/research/rf2-a-to-f-20261216a/src/clusters.py",
+          "sha256": "8bdc5434914083740df6e766058772a17040cb89521f6e5103d5ab2c24e3005f"
+        },
+        "s_pool": {
+          "path": "/home/luqie/projects/mmd/runs/research/rf2-a-to-f-20261216a/src/s_pair.py",
+          "sha256": "cb78a85c3c9f4eebb80cc63fd0988811d5cf66459f26308785f6f73c72e015fb"
+        }
+      },
+      "scope": "exactly one B700 stem / no E05 AP / no GPU",
+      "old_C_cache_arrays": {
+        "single": {
+          "dtype": "float64",
+          "shape": [
+            2,
+            896,
+            11
+          ],
+          "order": "C",
+          "sha256": "ee81f40e754bbfce9e6ef495dc55d84ae5a22a1fb2379920811cc3ce70dcac07"
+        },
+        "pool": {
+          "dtype": "float64",
+          "shape": [
+            2,
+            896,
+            11
+          ],
+          "order": "C",
+          "sha256": "b63817fe1fbb0e164e2cac82ae8df450caa1557c111b91c753e8437e49b719ae"
+        }
+      },
+      "input_lengths": [
+        300,
+        300,
+        219,
+        260,
+        230
+      ],
+      "native_single_exact": true,
+      "predicted_counts": [
+        100,
+        100
+      ],
+      "pool_exact": true,
+      "categories_equal": true,
+      "lineage_equal": true,
+      "lineage_sets_equal": true,
+      "order_diff_pairs": [],
+      "different_rows": 0,
+      "first_difference": null,
+      "difference_field_counts": {},
+      "maximum_absolute_difference": 0.0
+    },
+    "first_group_numeric_isolation": {
+      "numpy": "2.2.6",
+      "exe": "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python",
+      "numerator_fp32": [
+        2.0658087730407715,
+        0.001311827334575355,
+        2.8052282333374023,
+        0.2680756449699402
+      ],
+      "denominator_float64": 6.934292554855347,
+      "denominator_float32": 6.934292793273926,
+      "natural_divide_dtype": "float64",
+      "float32_divide_then_round": [
+        0.35122810304164886,
+        0.019424292324401904,
+        0.10663226246833801,
+        0.03847022527770605
+      ],
+      "float64_divide_then_round": [
+        0.35122811794281006,
+        0.019424294187047053,
+        0.1066322922706604,
+        0.03847022900299635
+      ],
+      "results": [
+        {
+          "wbf_package": "1.0.11",
+          "file_sha256": "967bc5d3b464aebba1624e60379035f48cd4eaab70681f3e8f02088837cfde47",
+          "corners": [
+            0.29791197180747986,
+            0.0001891796855488792,
+            0.40454426407814026,
+            0.03865940868854523
+          ],
+          "box": [
+            0.35122811794281006,
+            0.019424294187047053,
+            0.1066322922706604,
+            0.03847022900299635
+          ],
+          "weighted_box_dtype": "float32"
+        },
+        {
+          "wbf_package": "1.0.9",
+          "file_sha256": "6189c54cf9582d1f7afadcb1ceb751c39e86e8e2ae7a35b7f0f44db1c2fe4efb",
+          "corners": [
+            0.29791197180747986,
+            0.0001891796855488792,
+            0.40454426407814026,
+            0.03865940868854523
+          ],
+          "box": [
+            0.35122811794281006,
+            0.019424294187047053,
+            0.1066322922706604,
+            0.03847022900299635
+          ],
+          "weighted_box_dtype": "float32"
+        }
+      ]
+    },
+    "one_image_resource": "cpu_user=4.37 sys=0.44 wall=5.33 memory_kib=820944",
+    "first_group_resource": "cpu_user=0.12 sys=0.02 wall=0.96 memory_kib=89512"
+  }
+}
