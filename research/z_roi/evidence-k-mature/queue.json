@@ -1,0 +1,50 @@
+{
+  "id": "z-roi-k-mature-20261216a",
+  "source": "d4b6d7f713f9d8bda6ff34c0f74bf0db455327a3",
+  "approval": "Sentinel_959371660c20819185e88b683ef38b20",
+  "holds": [
+    "ecdet-dense-a700-20261216a",
+    "rf2-full-after-irx-deferred-20261216a"
+  ],
+  "ahead": {
+    "e-side-realhs-20261216a": "done",
+    "sib0-exemplar-sibling-20261216a": "done",
+    "e-side-realhs-20261216a-receipt-resume": "done",
+    "z-roi-b700-20261216a": "done",
+    "da0-natural-recovery-20261216a": "done",
+    "z-roi-b700-20261216a-resume": "done",
+    "sib1-exemplar-sibling-20261216a": "done",
+    "sib1-exemplar-sibling-20261216a-score-recovery": "done",
+    "z-roi-b700-20261216a-cpu-score": "done"
+  },
+  "spec": {
+    "id": "z-roi-k-mature-20261216a",
+    "directory": "/home/luqie/projects/mmd/runs/research/z-roi-k-mature-20261216a/fifo",
+    "cwd": "/home/luqie/projects/mmd",
+    "gpu": false,
+    "authorized": true,
+    "stages": [
+      {
+        "name": "k_mature_locked",
+        "argv": [
+          "/usr/bin/python3",
+          "-Bu",
+          "/home/luqie/projects/mmd/runs/research/z-roi-k-mature-20261216a/source/one_shot.py",
+          "dispatch"
+        ],
+        "resume_argv": [
+          "/usr/bin/python3",
+          "-Bu",
+          "/home/luqie/projects/mmd/runs/research/z-roi-k-mature-20261216a/source/one_shot.py",
+          "dispatch"
+        ]
+      }
+    ],
+    "env": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  }
+}
