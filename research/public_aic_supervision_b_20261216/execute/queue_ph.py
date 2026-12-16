@@ -11,7 +11,10 @@ import time
 ROOT=Path.cwd().resolve()
 SRC=Path(__file__).resolve().parent
 JOB=SRC.parent
-ID='p-hard-20261216a-pickle-resume'
+ID='p-hard-20261216a-unified-resume'
+PREV_ID='p-hard-20261216a-pickle-resume'
+PREV_SHA='6368fca75856e29b530384ffb5fbfdf5081c0b203dbcabf6402a58f9975327b2'
+PROD={'fc26-legacy-realhs-20261216a','c4-age-realhs-20261216a'}
 FIRST_ID='p-hard-20261216a'
 FIRST_SHA='5fb5faad3ac9dca80272fb12a2e52e8da851b1ad25dec9dda519cd62ae65bdcf'
 UNIT='mmd-'+ID+'.service'
@@ -21,7 +24,7 @@ K='k-ecdet1400-realhs-20261216a-receipt-resume'
 RF='rf2-full-after-irx-deferred-20261216a'
 DENSE='ecdet-dense-a700-20261216a'
 TERMINAL={'done','cancelled','skipped'}
-AUTH='Sentinel_27fe3a365d448191950c251ff1cc9b39'
+AUTH='Sentinel_877be9ea2f28819188a9539d853c20e3'
 
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def read(p): return json.loads(p.read_text())
@@ -35,9 +38,10 @@ def ready():
     assert JOB==ROOT/'runs/research'/ID
     data=read(SRC/'ready.json')
     assert data['owner_approval']==AUTH and data['state']=='PREPARED_NOT_QUEUED'
-    assert data['first_attempt_receipt_sha']==FIRST_SHA
+    assert data['prior_attempt_receipts']==[FIRST_SHA,PREV_SHA]
     assert sha(ROOT/'runs/research'/FIRST_ID/'complete.json')==FIRST_SHA
-    assert data['amendment']=='dcb505d4ea1e3a25d77dbf27c163a22cfb0c656a'
+    assert sha(ROOT/'runs/research'/PREV_ID/'complete.json')==PREV_SHA
+    assert data['amendment']=='bdbee9170a638f7266a031392b5f0428fbf59fc5'
     assert all(sha(SRC/n)==v for n,v in data['files'].items())
     return data
 
@@ -56,23 +60,25 @@ def safety(state,self_running=False,release=None):
     assert not state['paused']
     rows={t['spec']['id']:t for t in state['tasks']}
     assert K in rows and rows[K]['status']=='done'
-    assert FIRST_ID in rows and rows[FIRST_ID]['status']=='done'
+    assert all(i in rows and rows[i]['status']=='done' for i in (FIRST_ID,PREV_ID))
+    assert PROD<=set(rows)
     k=rows[K]
     item=Path(k['spec']['directory'])/(k['spec']['stages'][-1]['name']+'.result.json')
     assert read(item)['exit_code']==0 and sha(item)==release['k_fifo_receipt_sha']
     # A night hold release / production insertion wins even if it arrived one tick
     # after P-hard was appended. Never write, reorder, or restore the hold map.
-    assert all(t['status'] in TERMINAL for i,t in rows.items() if i!=ID)
     assert all(i not in rows or rows[i]['status'] in TERMINAL for i in (RF,DENSE))
     if self_running:
         assert rows[ID]['status']=='running'
+        assert all(t['status'] in TERMINAL for i,t in rows.items() if i!=ID)
     else:
         assert ID not in rows
+        assert all(t['status'] in TERMINAL or (i in PROD and t['status'] in ('queued','running'))
+                   for i,t in rows.items())
     assert time.time()+600<=release['safe_until_epoch_s']
 
 def append(k_fifo_receipt_sha,safe_until_epoch_s):
     ready()
-    idle()
     assert sys.executable=='/usr/bin/python3'
     assert not (JOB/'invoked').exists() and not (JOB/'release.json').exists()
     assert len(k_fifo_receipt_sha)==64 and int(k_fifo_receipt_sha,16)>0
@@ -116,7 +122,7 @@ def execute():
         idle()
         safety(read(QUEUE/'state.json'),self_running=True)
         log=JOB/'service.log'
-        props={'Type':'exec','RuntimeMaxSec':'592s','TimeoutStopSec':'2s','MemoryMax':'7G',
+        props={'Type':'exec','RuntimeMaxSec':'564s','TimeoutStopSec':'2s','MemoryMax':'7G',
                'MemorySwapMax':'0','Nice':'19','IOSchedulingClass':'idle','CPUQuota':'200%',
                'CPUAccounting':'yes','MemoryAccounting':'yes','CPUAffinity':affinity(),
                'UMask':'0077','TasksMax':'40','KillMode':'control-group','Restart':'no',

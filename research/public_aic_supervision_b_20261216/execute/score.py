@@ -62,8 +62,7 @@ def save(key,data):
         json.dump(data,f,allow_nan=False,ensure_ascii=False,separators=(',',':'))
 
 
-def admit():
-    scorer_environment()
+def admit_inputs():
     assert c.sha(c.A)==ASHA and c.sha(c.B)==BSHA
     aa,bb=c.read(c.A),c.read(c.B)
     ga=c.read(c.SCENES)['scene_groups']
@@ -95,18 +94,17 @@ def admit():
                          F0_grid_archive_sha=NG_F0_GRID,F0_rows_archive_sha=NG_F0_ROWS,scenes_sha256=c.sha(c.SCENES),canonical_B_sha256=BSHA,
                          historical_C_receipts=CREF,
                          base_pickle_sha256=c.sha(OLD/'base.pkl'), metadata_sha256=c.sha(JOB/'B-images.json')))
-    compare_old_pools()
-    print('F0_C_SCORER_IDENTITY_VERIFIED',flush=True)
 
 
-def scorer_environment():
-    prodenv=ROOT/'runs/ops/r45-production-20261207/prodenv'
-    assert Path(sys.executable)==prodenv/'bin/python'
-    assert np.__version__==md.version('numpy')=='1.26.4'
-    assert md.version('ensemble-boxes')=='1.0.11'
-    assert Path(np.__file__).is_relative_to(prodenv)
-    assert Path(c.W.__file__).is_relative_to(prodenv)
-    assert c.sha(Path(c.W.__file__))=='967bc5d3b464aebba1624e60379035f48cd4eaab70681f3e8f02088837cfde47'
+def scorer_environment(historical=False):
+    exe=(ROOT/'.r45-envs/ltdetr/bin/python' if historical
+         else ROOT/'runs/ops/r45-production-20261207/prodenv/bin/python')
+    npver,wbfver,sha=(('2.2.6','1.0.9','6189c54cf9582d1f7afadcb1ceb751c39e86e8e2ae7a35b7f0f44db1c2fe4efb') if historical
+                        else ('1.26.4','1.0.11','967bc5d3b464aebba1624e60379035f48cd4eaab70681f3e8f02088837cfde47'))
+    assert Path(sys.executable)==exe
+    assert np.__version__==md.version('numpy')==npver
+    assert md.version('ensemble-boxes')==wbfver
+    assert c.sha(Path(c.W.__file__))==sha
     assert c.sha(ROOT/'e05_competition_eval.py')=='22e1ed8895aa9081875fd4385369caa3cf64fad89a6a3bbbd102f1f57ce728a2'
     assert (c.B==FA/'B.json') and Path(c.__file__)==OLD/'src/clusters.py'
     pins={
@@ -118,6 +116,8 @@ def scorer_environment():
         ROOT/'runs/ops/spatial-edge-20261207/inputs/source/dfine_bootstrap.py':'bd1ea3ae1b662d2c3c9cd127f511a9ace10d5cc6ac4d77a938825659c77eb581',
     }
     assert all(c.sha(p)==h for p,h in pins.items())
+    return dict(executable=str(exe),numpy=npver,ensemble_boxes=wbfver,wbf_sha256=sha,
+                e05_sha256='22e1ed8895aa9081875fd4385369caa3cf64fad89a6a3bbbd102f1f57ce728a2')
 
 
 class SealedCUnpickler(pickle.Unpickler):
@@ -137,41 +137,194 @@ def read_sealed_c():
         for b in iter(lambda:f.read(1<<20),b''): h.update(b)
         assert h.hexdigest()==CREF['score-internal.pkl']
         f.seek(0)
-        return SealedCUnpickler(f).load()
+        return (pickle.load(f) if np.__version__=='2.2.6' else SealedCUnpickler(f).load())
 
 
-def compare_old_pools():
+def read_inputs():
+    proof=c.read(JOB/'inputs.json')
+    assert proof['scenes_sha256']==c.sha(c.SCENES)
+    assert proof['historical_C_receipts']==CREF and c.sha(c.B)==BSHA
+    assert proof['base_pickle_sha256']==c.sha(OLD/'base.pkl')
+    for k,(p,d) in PRIOR.items():
+        assert proof['reference_candidates'][k]==d and c.sha(p)==d
     names,gt,_=c.annotation('B')
     assert names==[Path(im['file_name']).stem for im in c.read(c.B)['images']]
-    assert list(gt)==names
-    a0=c.read(PRIOR['F0'][0])['rows']
-    with gzip.open(CBASE/'native.json.gz','rt') as f:
-        cd=json.load(f)
-    assert cd['stems']==names
-    ca=dict(zip(names,cd['raw']))
-    with (OLD/'base.pkl').open('rb') as f: bank,oldp,memo=pickle.load(f)
+    assert len(names)==len(set(names))==700 and list(gt)==names
+    with (OLD/'base.pkl').open('rb') as f:
+        bank,oldp,memo=pickle.load(f)
+    assert set(oldp)==set(memo)==set(names)
+    assert all(set(bank[a])==set(names) for a in ('F','R0','D'))
+    return names,gt,bank,oldp,memo
+
+
+def raw_data(arm,names):
+    if arm=='F0':
+        assert c.sha(NP_F0)==NG_F0_GRID and c.sha(RR_Q/'native.json.gz')==NG_F0_ROWS
+        with gzip.open(RR_Q/'native.json.gz','rt') as h: d=json.load(h)
+        assert d['stems']==names and d['arms'][0]=='F0'
+        flat=[p[0] for p in d['flat']]
+        raw=c.read(PRIOR['F0'][0])['rows']
+        assert set(raw)==set(names)
+        return [raw[n] for n in names],flat,read_grid(NP_F0)
+    if arm=='C':
+        rr=CBASE
+        assert c.sha(rr/'native.json.gz')==CREF['native.json.gz'] and c.sha(rr/'queries.npz')==CREF['queries.npz']
+        receipt=c.read(rr/'native.json')
+        assert receipt['exported_sha']==CREF['native.json.gz'] and receipt['query_sha']==CREF['queries.npz']
+        assert receipt['checkpoint_sha']==c.read(rr/'train.json')['final_checkpoint_sha']
+        assert receipt['images']==700 and receipt['parity_first_8']
+    else:
+        assert arm=='P-hard'
+        rr=JOB/arm
+        meta=c.read(rr/'native.json')
+        assert meta['images']==700 and meta['parity_first_8'] and c.read(rr/'export-admission.json')['passed']
+        assert meta['exported_sha']==c.sha(rr/'native.json.gz') and meta['query_sha']==c.sha(rr/'queries.npz')
+        assert meta['checkpoint_sha']==c.read(rr/'train.json')['final_checkpoint_sha']
+    with gzip.open(rr/'native.json.gz','rt') as h: d=json.load(h)
+    assert d['stems']==names
+    return d['raw'],d['flat'],read_grid(rr/'queries.npz')
+
+
+def read_grid(asset):
+    with np.load(asset,allow_pickle=False) as z:
+        g=z['grid']
+    assert g.shape==(700,300)
+    return g
+
+
+def replay(arm,names,gt,bank):
+    rows,flat,grid=raw_data(arm,names)
+    assert len(rows)==len(flat)==len(grid)==700
+    v=SimpleNamespace(c=SimpleNamespace(trace=lambda per,ww:c.trace(per,ww,verify=False)),top_predictions=top_predictions)
+    raw={};pre={};single={};pool={};sig={};gtgrid={};s_source={}
+    for n,name in enumerate(names):
+        assert len(set(grid[n]))==300
+        a=tagged(rows[n],arm)
+        raw[name]=only(a)
+        assert len(a)==len(flat[n]) and len(set(flat[n]))==len(flat[n])
+        assert all(0<=i<3600 and b.category==i%12 for b,i in zip(raw[name],flat[n]))
+        p=nms(a)
+        pre[name]=only(p)
+        ids={id(b):flat[n][tid[0][1]] for b,tid in p}
+        single[name]=top_predictions(pre[name])
+        s_source[name]=[int(grid[n,ids[id(b)]//12]) for b in single[name]]
+        gtgrid[name]=grid[n].tolist()
+        pp,m,_=s.pool(v,(p,bank['R0'][name],bank['D'][name]))
+        pool[name]=pp;sig[name]=[s.sig(z) for z in m]
+    return dict(preds={'single':single,'pool':pool},origins=sig,raw=raw,pre=pre,grid=gtgrid,single_grid=s_source)
+
+
+def historical():
+    t0=time.monotonic()
+    env=scorer_environment(True)
+    admit_inputs()
+    names,gt,bank,_,_=read_inputs()
     old=read_sealed_c()
-    historical=c.read(CBASE/'score.json')['metrics']
-    view=SimpleNamespace(c=SimpleNamespace(trace=lambda per,ww:c.trace(per,ww,verify=False)),top_predictions=top_predictions)
-    for arm,raw in (('F0',a0),('C',ca)):
-        pp={}; ss={}
-        for stem in names:
-            stream=nms(tagged(raw[stem],arm))
-            ss[stem]=top_predictions(only(stream))
-            assert ss[stem]==old[arm]['preds']['single'][stem], (arm,'native rows',stem)
-            pred,traced,_=s.pool(view,(stream,bank['R0'][stem],bank['D'][stem]))
-            assert pred==old[arm]['preds']['pool'][stem], (arm,'WBF coords/scores/class/tie',stem)
+    reports=c.read(CBASE/'score.json')['metrics']
+    obj=replay('C',names,gt,bank)
+    assert old['C']['metrics']==reports['C']
+    for n in names:
+        for role in ('single','pool'):
+            assert obj['preds'][role][n]==old['C']['preds'][role][n],('C historical',role,n)
+        assert obj['origins'][n]==old['C']['origins'][n],('C historical lineage',n)
+        assert obj['grid'][n]==old['C']['grid'][n] and obj['single_grid'][n]==old['C']['single_grid'][n]
+    for role in ('single','pool'):
+        assert c.E.metrics(gt,obj['preds'][role])==reports['C'][role],role
+    c.write(JOB/'historical-C-proof.json',dict(passed=True,images=len(names),rows_exact=True,origins_exact=True,
+            metrics_exact=True,environment=env,cache_identity=CREF,metrics=reports['C'],wall_seconds=time.monotonic()-t0))
+    print('HISTORICAL_C_700_EXACT',flush=True)
+
+
+def paired_setup(names,gt):
+    _,grp,draws,masks=c.partition(names,gt,'B')
+    assert len(set(grp.values()))==290 and len(draws)==600
+    w=np.vstack([np.ones(len(names),dtype=int),draws,*[masks['fold'+str(i)] for i in range(5)],
+                *[np.array([int(grp[s]!=g) for s in names]) for g in sorted(set(grp.values()))]])
+    h=hashlib.sha256()
+    h.update(json.dumps(names,ensure_ascii=True,separators=(',',':')).encode('ascii'))
+    h.update(w.astype('<i8').tobytes(order='C'))
+    assert w.shape==(896,700)
+    return grp,w,h.hexdigest()
+
+
+def attach_score(arm,obj,names,gt,weights):
+    preds=obj['preds']
+    led={role:ledger.eval_exact(gt,p) for role,p in preds.items()}
+    stats={role:led[role]['metrics'] for role in led}
+    arr={};kt={}
+    for role,p in preds.items():
+        arr[role],kt[role]=exact_arrays(p,gt,names,weights)
+        assert abs(arr[role][0,0,0]-100*stats[role]['mAP50-95'])<1e-7
+        print('CANONICAL_FORMAL',arm,role,100*stats[role]['mAP50-95'],flush=True)
+    coverage={};capacity={}
+    for tag,pp in [('raw',obj.pop('raw')),('pre',obj.pop('pre')),('single',preds['single']),('pool',preds['pool'])]:
+        coverage[tag],capacity[tag]=threshold_coverage(pp,gt,names)
+    obj.update(led=led,metrics=stats,score=arr,by_class=kt,rawpre=coverage,capacities=capacity)
+    return obj
+
+
+def drift(new,old,names):
+    total=collections.Counter(); fields=collections.Counter(); mx=0.
+    for stem in names:
+        a,b=new['preds']['pool'][stem],old['preds']['pool'][stem]
+        an,bn=new['origins'][stem],old['origins'][stem]
+        total['prediction_changed_images']+=int(a!=b)
+        total['lineage_order_changed_images']+=int(an!=bn)
+        total['lineage_set_changed_images']+=int(set(an)!=set(bn))
+        total['seat_count_changed_images']+=int(len(a)!=len(b))
+        total['changed_rows_same_rank']+=abs(len(a)-len(b))
+        total['compared_existing_rows_same_rank']+=min(len(a),len(b))
+        for j,(x,y) in enumerate(zip(a,b)):
+            total['changed_rows_same_rank']+=int(x!=y)
+            if an[j]!=bn[j]: continue
+            for k,xv,yv in zip(('x','y','width','height'),x.xywh,y.xywh):
+                fields[k]+=int(xv!=yv); mx=max(mx,abs(xv-yv))
+            fields['class']+=int(x.category!=y.category)
+            fields['score']+=int(x.confidence!=y.confidence)
+    return dict(counts=dict(total),same_lineage_same_rank_field_counts=dict(fields),
+                max_same_lineage_same_rank_coordinate_delta=mx)
+
+
+def rebuild():
+    t0=time.monotonic()
+    env=scorer_environment()
+    hproof=JOB/'historical-C-proof.json'
+    hh=c.read(hproof)
+    assert hh['passed'] and hh['images']==700 and hh['rows_exact'] and hh['origins_exact'] and hh['metrics_exact']
+    assert hh['cache_identity']==CREF and hh['environment']['numpy']=='2.2.6'
+    names,gt,bank,oldp,memo=read_inputs()
+    _,weights,wsha=paired_setup(names,gt)
+    old=read_sealed_c()
+    history=c.read(CBASE/'score.json')['metrics']
+    assert hh['metrics']==history['C']
+    result={}
+    for arm in ('F0','C'):
+        rr=replay(arm,names,gt,bank)
+        for n in names:
+            assert rr['preds']['single'][n]==old[arm]['preds']['single'][n],(arm,'single',n)
             if arm=='F0':
-                assert pred==oldp[stem]
-            else:
-                assert [s.sig(z) for z in traced]==old[arm]['origins'][stem]
-            pp[stem]=pred
-        assert c.E.metrics(gt,ss)==historical[arm]['single']
-        assert c.E.metrics(gt,pp)==historical[arm]['pool']
-    c.write(JOB/'reference-admission.json',dict(passed=True,images=len(names),numpy=np.__version__,
-                                   ensemble_boxes=md.version('ensemble-boxes'),
-                                   stem_order='canonical B annotation order; within-stem canonical stable row/class ties',
-                                   formal_mAP={k:{r:x['mAP50-95'] for r,x in v.items()} for k,v in historical.items()}))
+                assert rr['preds']['pool'][n]==oldp[n]==old[arm]['preds']['pool'][n],('F0 pool',n)
+                # RF2 uses native family tag F while replay uses F0; only the name differs.
+                want=[tuple(sorted(('F0' if fam=='F' else fam,i) for fam,i in s.sig(row))) for row in memo[n]]
+                assert rr['origins'][n]==want,('F0 lineage',n)
+        result[arm]=attach_score(arm,rr,names,gt,weights)
+    assert result['F0']['metrics']==history['F0']
+    assert result['C']['metrics']['single']==history['C']['single']
+    delta={role:{k:100*(v-history['C'][role]['by_iou'][k]) for k,v in result['C']['metrics'][role]['by_iou'].items()}
+           for role in ('single','pool')}
+    g={role:100*(result['C']['metrics'][role]['mAP50-95']-history['C'][role]['mAP50-95'])
+       for role in ('single','pool')}
+    artifact=JOB/'unified-reference.pkl'
+    with artifact.open('xb') as f:
+        pickle.dump(dict(result=result,paired_schedule_sha256=wsha,environment=env),f,protocol=5)
+    c.write(JOB/'reference-admission.json',dict(passed=True,images=len(names),canonical_environment=env,
+            paired_schedule_sha256=wsha,unified_reference_sha256=c.sha(artifact),
+            historical_C_proof_sha256=c.sha(hproof),historical_F0_replay_exact=True,
+            historical_metrics=history,unified_metrics={k:v['metrics'] for k,v in result.items()},
+            canonical_minus_historical_C_mAP_pp=g,canonical_minus_historical_C_AP_by_iou_pp=delta,
+            canonical_minus_historical_C_selection=drift(result['C'],old['C'],names),
+            wall_seconds=time.monotonic()-t0))
+    print('BOTH_HISTORICAL_ANCHORS_PASS_CANONICAL_REFERENCES_SEALED',flush=True)
 
 
 def exact_arrays(pred,gt,names,weights):
@@ -255,75 +408,20 @@ def fp_summary(pred,gt,official):
 
 def run_score(last):
     t0=time.monotonic()
-    scorer_environment()
-    assert c.read(JOB/'reference-admission.json')['passed']
-    names,gt,dims=c.annotation('B')
-    _,grp,draws,masks=c.partition(names,gt,'B')
-    assert len(set(grp.values()))==290 and len(draws)==600
-    weights=np.vstack([np.ones(len(names),dtype=int),draws,*[masks['fold'+str(i)] for i in range(5)],
-                       *[np.array([int(grp[s]!=g) for s in names]) for g in sorted(set(grp.values()))]])
-    proof=c.read(JOB/'inputs.json')
-    assert proof['scenes_sha256']==c.sha(c.SCENES)
-    with (OLD/'base.pkl').open('rb') as fp: bank,oldp,memo=pickle.load(fp)
-    assert proof['base_pickle_sha256']==c.sha(OLD/'base.pkl')
-    view=SimpleNamespace(c=SimpleNamespace(trace=lambda per,ww:c.trace(per,ww,verify=False)),top_predictions=top_predictions)
-    arms=('P-hard',)
-    assert proof['historical_C_receipts']==CREF
-    assert c.sha(CBASE/'score-internal.pkl')==CREF['score-internal.pkl']
-    assert c.sha(CBASE/'score.json')==CREF['score.json']
-    result=read_sealed_c()
+    env=scorer_environment()
+    path=JOB/'unified-reference.pkl'
+    report=c.read(JOB/'reference-admission.json')
+    assert report['passed'] and report['canonical_environment']==env and c.sha(path)==report['unified_reference_sha256']
+    assert c.sha(JOB/'historical-C-proof.json')==report['historical_C_proof_sha256']
+    names,gt,bank,_,_=read_inputs()
+    grp,weights,wsha=paired_setup(names,gt)
+    assert wsha==report['paired_schedule_sha256']
+    with path.open('rb') as f: reference=pickle.load(f)
+    assert reference['paired_schedule_sha256']==wsha and reference['environment']==env
+    result=reference['result']
     assert set(result)=={'F0','C'}
-    historical=c.read(CBASE/'score.json')['metrics']
-    for a in ('F0','C'):
-        assert result[a]['metrics']==historical[a]
-        for role in ('single','pool'):
-            predictions=result[a]['preds'][role]
-            assert list(predictions)==names
-            exact=historical[a][role]
-            assert abs(result[a]['score'][role][0,0,0]-100*exact['mAP50-95'])<1e-7
-    for arm in arms:
-        run=JOB/arm
-        meta=c.read(run/'native.json')
-        assert meta['images']==700 and meta['parity_first_8'] and c.read(run/'export-admission.json')['passed']
-        assert meta['exported_sha']==c.sha(run/'native.json.gz') and meta['query_sha']==c.sha(run/'queries.npz')
-        assert meta['checkpoint_sha']==c.read(run/'train.json')['final_checkpoint_sha']
-        with gzip.open(run/'native.json.gz','rt') as h:
-            d=json.load(h)
-        assert d['stems']==names
-        flats={n:d['flat'][i] for i,n in enumerate(names)}
-        query=np.load(run/'queries.npz',allow_pickle=False)
-        grid=query['grid']
-        assert grid.shape==(700,300)
-        raw={};pre={};single={};pool={};sig={};gtgrid={};s_source={}
-        for n,name in enumerate(names):
-            assert len(set(grid[n]))==300
-            a=tagged(d['raw'][n],arm)
-            raw[name]=only(a)
-            assert len(raw[name])==len(flats[name])
-            p=nms(a)
-            pre[name]=only(p)
-            ids={id(b):flats[name][tid[0][1]] for b,tid in p}
-            single[name]=top_predictions(pre[name])
-            s_source[name]=[int(grid[n,ids[id(b)]//12]) for b in single[name]]
-            gtgrid[name]=grid[n].tolist()
-            pp,m,_=s.pool(view,(p,bank['R0'][name],bank['D'][name]))
-            pool[name]=pp;sig[name]=[s.sig(z) for z in m]
-        preds={'single':single,'pool':pool}
-        led={role:ledger.eval_exact(gt,p) for role,p in preds.items()}
-        stats={role:led[role]['metrics'] for role in led}
-        arr={};kt={}
-        for role,p in preds.items():
-            arr[role],kt[role]=exact_arrays(p,gt,names,weights)
-            assert abs(arr[role][0,0,0]-100*stats[role]['mAP50-95'])<1e-7
-            print('FORMAL',last,arm,role,100*stats[role]['mAP50-95'],flush=True)
-        coverage={};capacity={}
-        for tag,pp in [('raw',raw),('pre',pre),('single',single),('pool',pool)]:
-            coverage[tag],capacity[tag]=threshold_coverage(pp,gt,names)
-        result[arm]=dict(preds=preds,origins=sig,led=led,metrics=stats,score=arr,by_class=kt,rawpre=coverage,
-                         capacities=capacity,grid=gtgrid,single_grid=s_source)
-        del d,raw,pre
-    assert abs(result['F0']['score']['single'][0,0,0]-42.0728)<.000055
-    assert abs(result['F0']['score']['pool'][0,0,0]-43.30130565)<1e-7
+    assert {k:v['metrics'] for k,v in result.items()}==report['unified_metrics']
+    result[last]=attach_score(last,replay(last,names,gt,bank),names,gt,weights)
     ct=c.read(CBASE/'train.json')
     gg=c.read(JOB/'P-hard'/'train.json')
     assert ct['order']==gg['order'] and ct['sample_payload_sha256']==gg['sample_payload_sha256'] and ct['arm']=='C' and gg['arm']=='P-hard'
@@ -423,7 +521,8 @@ def run_score(last):
                                       for j in ('single','pool')}} for a,r0 in result.items()})
     c.write(JOB/'report.json',dict(decision=decision,checks=checks,metrics=stats,deltas=deltas,common_length_delta_pp=short,
           strict_evidence=ev,risk_report_not_gates=risk,false_positive=false_positive,
-          paired_augmented_training_identity=True,acceptance='B700 reused development only',
+          paired_schedule_sha256=wsha,reference_report_sha256=c.sha(JOB/'reference-admission.json'),
+          canonical_environment=env,paired_augmented_training_identity=True,acceptance='B700 reused development only',
           capacities={a:{k:{str(t):v for t,v in z['capacities'][k].items()} for k in z['capacities']} for a,z in result.items()},
           coverage={a:{k:{str(t):len(v) for t,v in z['rawpre'][k].items()} for k in z['rawpre']} for a,z in result.items()},
           score_seconds=time.monotonic()-t0))
@@ -431,6 +530,7 @@ def run_score(last):
 
 
 if __name__=='__main__':
-    assert len(sys.argv)==2 and sys.argv[1] in ('admit','P-hard')
-    if sys.argv[1]=='admit': admit()
+    assert len(sys.argv)==2 and sys.argv[1] in ('historical','rebuild','P-hard')
+    if sys.argv[1]=='historical': historical()
+    elif sys.argv[1]=='rebuild': rebuild()
     else: run_score(sys.argv[1])

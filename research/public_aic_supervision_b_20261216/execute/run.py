@@ -9,7 +9,8 @@ import signal
 import subprocess
 import sys
 import time
-from budget import CAPS, PAST, FIRST_ID, FIRST_SHA, FIRST_SERVICE_SHA, FIRST_CAUSE, cpu, group, new_bytes
+from budget import (CAPS, PAST, FIRST_ID, FIRST_SHA, FIRST_SERVICE_SHA, FIRST_CAUSE, RESUME_ID,
+                    RESUME_SHA, RESUME_SERVICE_SHA, DIAG_SHA, UNIFIED_AMENDMENT, cpu, group, new_bytes)
 
 M=time.monotonic
 ROOT=Path.cwd().resolve()
@@ -48,18 +49,19 @@ def check():
 
 def verify():
     proof=read(SRC/'ready.json')
-    assert proof['owner_approval']=='Sentinel_27fe3a365d448191950c251ff1cc9b39'
-    assert proof['first_attempt_receipt_sha']==FIRST_SHA and proof['first_attempt_charged']==PAST
-    old=ROOT/'runs/research'/FIRST_ID
-    assert sha(old/'service.json')==FIRST_SERVICE_SHA and sha(old/'complete.json')==FIRST_SHA
-    f=read(old/'complete.json')
-    assert f['status']=='ENGINEERING_STOP' and f['decision'] is None and f['gpu_lock_seconds']==0.
-    assert FIRST_CAUSE in (old/'admit.log').read_text()
-    assert f['disk_bytes']==PAST['disk_bytes'] and f['memory_peak_bytes']==PAST['memory_peak_bytes']
-    assert f['cpu_core_seconds']<=PAST['cpu_core_seconds'] and f['wall_seconds']<=PAST['wall_seconds']
-    assert proof['amendment']=='dcb505d4ea1e3a25d77dbf27c163a22cfb0c656a' and proof['budget']==CAPS
+    assert proof['owner_approval']=='Sentinel_877be9ea2f28819188a9539d853c20e3'
+    assert proof['prior_attempt_receipts']==[FIRST_SHA,RESUME_SHA] and proof['prior_charged']==PAST
+    for ident,done,outer in ((FIRST_ID,FIRST_SHA,FIRST_SERVICE_SHA),(RESUME_ID,RESUME_SHA,RESUME_SERVICE_SHA)):
+        old=ROOT/'runs/research'/ident
+        assert sha(old/'service.json')==outer and sha(old/'complete.json')==done
+        f=read(old/'complete.json')
+        assert f['status']=='ENGINEERING_STOP' and f['decision'] is None and f['gpu_lock_seconds']==0.
+    assert FIRST_CAUSE in (ROOT/'runs/research'/FIRST_ID/'admit.log').read_text()
+    assert "('C', 'WBF coords/scores/class/tie', '003299')" in (ROOT/'runs/research'/RESUME_ID/'admit.log').read_text()
+    assert sha(SRC/'diagnosis.json')==DIAG_SHA
+    assert proof['amendment']==UNIFIED_AMENDMENT and proof['budget']==CAPS
     assert {g for g in proof['files']}=={'budget.py','run.py','seam.py','train.py','export.py','score.py','queue_ph.py',
-                                        'P_HARD_PROTOCOL.md','P_HARD_AMENDMENT.md'}
+                                        'P_HARD_PROTOCOL.md','P_HARD_AMENDMENT.md','P_HARD_UNIFIED_AMENDMENT.md','diagnosis.json'}
     assert all(sha(SRC/f)==h for f,h in proof['files'].items())
     assert good('memory.max')==CAPS['memory_bytes'] and good('memory.swap.max')==0
     cpus=sorted(os.sched_getaffinity(0))
@@ -69,7 +71,7 @@ def verify():
     assert len(cores)==2
     assert PY.is_file() and SCORE_PY.is_file() and LOCK.is_file()
     event('admitted_service',source=proof['source'],amendment=proof['amendment'],
-          caps=CAPS,charged_first_attempt=PAST,cpus=cpus,memory_max=good('memory.max'),swap_max=good('memory.swap.max'))
+          caps=CAPS,charged_before_this_run=PAST,cpus=cpus,memory_max=good('memory.max'),swap_max=good('memory.swap.max'))
     return proof
 
 def stop(proc):
@@ -90,7 +92,7 @@ def launch(stage,source,arg,deadline=None):
                PYTHONUNBUFFERED='1',PYTHONDONTWRITEBYTECODE='1',NUMBA_CACHE_DIR=str(JOB/'cache'),
                PH_CPU_ZERO=str(cpu0-PAST['cpu_core_seconds']),
                PH_WALL_DEADLINE=str(start+CAPS['wall_seconds']-PAST['wall_seconds']))
-    argv=[str(PY if deadline else SCORE_PY),str(SRC/source),arg]
+    argv=[str(PY if deadline or stage=='historical-C' else SCORE_PY),str(SRC/source),arg]
     if deadline:
         env['NG_STAGE_DEADLINE']=str(deadline)
     else:
@@ -137,7 +139,14 @@ if __name__=='__main__':
     signal.signal(signal.SIGTERM,terminate)
     try:
         proof=verify()
-        launch('admit','score.py','admit');stages.append('admit')
+        launch('historical-C','score.py','historical');stages.append('historical-C')
+        launch('unified-references','score.py','rebuild');stages.append('unified-references')
+        assert read(JOB/'historical-C-proof.json')['passed'] and read(JOB/'reference-admission.json')['passed']
+        now=M()
+        assert CAPS['wall_seconds']-(now-start)-PAST['wall_seconds']>=330, 'whole-run wall preflight'
+        assert CAPS['cpu_core_seconds']-(cpu()-cpu0)-PAST['cpu_core_seconds']>=445, 'whole-run CPU preflight'
+        event('passed_both_reference_admissions',historical_C_sha256=sha(JOB/'historical-C-proof.json'),
+              canonical_references_sha256=sha(JOB/'reference-admission.json'),extra_gpu_work=0)
         lock_run('train');stages.append('train')
         train=read(JOB/ARM/'train.json')
         assert train['updates']==train['ema_updates']==700
@@ -154,7 +163,7 @@ if __name__=='__main__':
         message=repr(ex)
         event('failure',error=message)
     finally:
-        names=('inputs.json','reference-admission.json','report.json','ap_arrays.npz','ledger_phard_vs_C.json.gz','ledger_phard_vs_F0.json.gz',
+        names=('inputs.json','historical-C-proof.json','reference-admission.json','unified-reference.pkl','report.json','ap_arrays.npz','ledger_phard_vs_C.json.gz','ledger_phard_vs_F0.json.gz',
                'P-hard/train.json','P-hard/native.json','P-hard/admission.json','P-hard/first-batch-proof.json',
                'P-hard/export-admission.json','full_lineage.json.gz','full_formal_predictions.json.gz')
         assets={x:sha(JOB/x) for x in names if (JOB/x).is_file()}
@@ -169,7 +178,7 @@ if __name__=='__main__':
         combined={k:(max(retry[k],PAST[k]) if k=='memory_peak_bytes' else retry[k]+PAST[k]) for k in retry}
         receipt=dict(status=status,decision=decision if status=='COMPLETE' else None,error=message,
                      source=proof.get('source'),amendment=proof.get('amendment'),stages=stages,caps=CAPS,
-                     **combined,first_attempt_sha=FIRST_SHA,first_attempt_charged=PAST,resume_only=retry,
+                     **combined,prior_attempt_receipts=[FIRST_SHA,RESUME_SHA],prior_charged=PAST,resume_only=retry,
                      gpu_lock_by_stage=gpu,swap_bytes=good('memory.swap.current'),
                      process_exit_code=int(status!='COMPLETE'),assets=assets)
         write(JOB/'complete.json',receipt)
