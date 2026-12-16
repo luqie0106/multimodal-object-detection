@@ -5,7 +5,7 @@ import signal
 import subprocess as sp
 import time
 from pathlib import Path
-from common import ROOT, SRC, JOB, BUDGET, read, write, sha
+from common import ROOT, SRC, JOB, FIRST, FIRST_RECEIPT, BUDGET, checked, identity, read, write, sha
 
 M=time.monotonic
 ENGINE=ROOT/'.r45-envs/ltdetr/bin/python'
@@ -33,10 +33,14 @@ stages=[]; gpu=0.; outcome='ENGINEERING_STOP'; err=None
 def stop_signal(signum,frame): raise InterruptedError(signum)
 signal.signal(signal.SIGTERM,stop_signal)
 
+first = read(FIRST/'complete.json')
+first_wall=first['wall_seconds']; first_cpu=first['cpu_core_seconds']; first_gpu=first['gpu_lock_seconds']
+first_disk=first['disk_bytes']
+
 def enforce(deadline):
-    assert M() < min(start+BUDGET['wall_s'],deadline)-1,'wall/GPU hard cap'
-    assert usage()-initial < BUDGET['cpu_core_s']-2,'CPU hard cap'
-    assert disk() < BUDGET['disk'],'disk hard cap'
+    assert M() < min(start+BUDGET['wall_s']-first_wall,deadline)-1,'wall/GPU hard cap'
+    assert usage()-initial+first_cpu < BUDGET['cpu_core_s']-2,'CPU hard cap'
+    assert disk()+first_disk < BUDGET['disk'],'disk hard cap'
 
 def stage(name, gpu_deadline=None):
     deadline=gpu_deadline or float('inf')
@@ -66,21 +70,29 @@ def stage(name, gpu_deadline=None):
 
 try:
     ready=read(SRC/'READY.json')
-    assert ready['approval']=='Sentinel_1b77749671f88191bd534541b175e9f9'
+    assert ready['approval']=='Sentinel_27fe3a365d448191950c251ff1cc9b39'
     assert len(ready['commit'])==40
-    assert set(ready['hashes'])=={'PROTOCOL.md','assemble.py','common.py','export.py','run.py','score.py','fifo.py'}
+    assert set(ready['hashes'])=={'PROTOCOL.md','IMPORT_RESUME.md','common.py','export.py','run.py','score.py','fifo.py'}
     assert all(sha(SRC/n)==d for n,d in ready['hashes'].items())
     assert len(cores)==2 and readint('memory.max')<=BUDGET['ram'] and readint('memory.swap.max')==0
     assert (cg/'cpu.max').read_text().split()[0]!='max'
-    stage('assemble')
+    checked(FIRST/'complete.json', FIRST_RECEIPT)
+    assert first['status']=='ENGINEERING_STOP' and first['source']=='eca9dda9bcb9a0c3308dd31a36d0d05db19a3c70'
+    assert [(s['stage'],s['exit_code']) for s in first['stages']]==[('assemble',0),('export',1)]
+    assert not any((FIRST/a/'export.json').exists() for a in ('C350','MID'))
+    checked(FIRST/'identities.json',first['artifacts']['identities.json'])
+    ids=read(FIRST/'identities.json')
+    stat=checked(FIRST/'midpoint-encoder.pt', ids['midpoint_sha'])
+    stages.append(dict(stage='reuse-sealed-assembly', exit_code=0, identities_sha=first['artifacts']['identities.json'],
+                       midpoint_sha=ids['midpoint_sha'], first_receipt_sha=FIRST_RECEIPT))
     with LOCK.open('rb') as f:
         fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
         t=M()
-        try: stage('export',t+BUDGET['gpu_s'])
+        try: stage('export',t+BUDGET['gpu_s']-first_gpu)
         finally:
             gpu=M()-t
             fcntl.flock(f,fcntl.LOCK_UN)
-    assert gpu<=BUDGET['gpu_s']
+    assert gpu+first_gpu<=BUDGET['gpu_s'] and identity(FIRST/'midpoint-encoder.pt')==stat
     stage('score')
     enforce(float('inf'))
     assert read(JOB/'report.json')['decision'] in ('STOP','REVIEW_ONLY')
@@ -94,6 +106,9 @@ finally:
     proof=dict(status=outcome, error=err, approved=BUDGET, cpu_core_seconds=usage()-initial, gpu_lock_seconds=gpu,
                wall_seconds=M()-start, memory_peak_bytes=readint('memory.peak'),
                swap_max=readint('memory.swap.max'), disk_bytes=disk(), stages=stages, source=read(SRC/'READY.json').get('commit'),
-               artifacts={n:sha(JOB/n) for n in names if (JOB/n).is_file()})
+               artifacts={n:sha(JOB/n) for n in names if (JOB/n).is_file()}, first_receipt_sha=FIRST_RECEIPT,
+               cumulative=dict(cpu_core_seconds=first_cpu+usage()-initial, gpu_lock_seconds=first_gpu+gpu,
+                               wall_seconds=first_wall+M()-start, memory_peak_bytes=max(first['memory_peak_bytes'],readint('memory.peak')),
+                               disk_bytes=first_disk+disk()))
     write(JOB/'complete.json',proof)
 raise SystemExit(int(outcome!='COMPLETE'))

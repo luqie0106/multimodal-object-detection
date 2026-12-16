@@ -6,7 +6,9 @@ import json
 
 ROOT = Path.cwd().resolve()
 SRC = Path(__file__).resolve().parent
-JOB = ROOT / 'runs/research/c-near-20261216a'
+FIRST = ROOT / 'runs/research/c-near-20261216a'
+FIRST_RECEIPT = '5824aacaa0e45eca8133680c2f363ace5c104d06644b6e950f240ff7a1932ee5'
+JOB = ROOT / 'runs/research/c-near-20261216a-import-resume'
 OLD = ROOT / 'runs/research/native-g-paired-20261216a'
 F0 = '4d6a247891b5fdbb8d9916d27ef0c31b3bbe1e0b75b3602d25ef62cd5f495748'
 ASHA = '69f8802e854f4fb58b7cc062e6b04bbb57aa93d2f27dcb5d9896e55c9f661665'

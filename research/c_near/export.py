@@ -6,7 +6,7 @@ import time
 from pathlib import Path
 import numpy as np
 import torch
-from common import OLD, JOB, PARENTS, ASSETS, BUDGET, checked, identity, sha, read, write, import_old
+from common import OLD, FIRST, JOB, PARENTS, ASSETS, BUDGET, checked, identity, sha, read, write, import_old
 
 now = time.monotonic
 limit = float(os.environ['CNEAR_GPU_DEADLINE'])
@@ -16,14 +16,14 @@ torch.set_num_interop_threads(1)
 assert torch.cuda.device_count() == 1 and '5050' in torch.cuda.get_device_name(0)
 torch.cuda.set_per_process_memory_fraction(BUDGET['reserved']/torch.cuda.get_device_properties(0).total_memory)
 api = import_old('export')
-from engine.edgecrafter import decoder as ops
 import quality
+from engine.edgecrafter import decoder as ops
 for path,dig in ((api.UP/'engine/edgecrafter/decoder.py',api.DEC),(api.UP/'engine/edgecrafter/utils.py',api.UTIL),
                  (api.FA/'src/quality.py',api.READER),
                  (api.FA/'cfg/ecdet/ecdet_x_tx_1024_mmd_formal.yml',api.CFG)):
     checked(path,dig)
 assert Path(ops.__file__).resolve() == (api.UP/'engine/edgecrafter/decoder.py').resolve()
-proof = read(JOB/'identities.json')
+proof = read(FIRST/'identities.json')
 cfg = quality.cfg()
 model = cfg.model.requires_grad_(False).eval().cuda()
 post = cfg.postprocessor.eval().cuda()
@@ -94,7 +94,7 @@ with torch.inference_mode():
         stems,rows,flat,grid,prefix = [],[],[],[],[]
         if arm == 'MID':
             model_load('C700')
-            delta = JOB/'midpoint-encoder.pt'
+            delta = FIRST/'midpoint-encoder.pt'
             checked(delta, proof['midpoint_sha'])
             state = model.state_dict()
             update = torch.load(delta,map_location='cpu',weights_only=True)

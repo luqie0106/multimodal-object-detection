@@ -10,7 +10,7 @@ ID=JOB.name
 UNIT='mmd-'+ID+'.service'
 STATE=ROOT/'runs/ops/training-queue/state.json'
 TERMINAL={'done','cancelled','skipped'}
-APPROVAL='Sentinel_1b77749671f88191bd534541b175e9f9'
+APPROVAL='Sentinel_27fe3a365d448191950c251ff1cc9b39'
 SCRIPT=[sys.executable,'-Bu',str(SRC/'fifo.py'),'execute']
 assert SRC==JOB/'source'
 
@@ -41,7 +41,7 @@ def dispatch():
         assert not sp.check_output(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader'],
                                    text=True,timeout=5).strip(), 'GPU already active'
         cmd=['systemd-run','--user','--wait','--unit='+UNIT,'--working-directory='+str(ROOT),
-             '--property=Type=exec','--property=RuntimeMaxSec=478','--property=MemoryMax=6G','--property=MemorySwapMax=0',
+             '--property=Type=exec','--property=RuntimeMaxSec=473','--property=MemoryMax=6G','--property=MemorySwapMax=0',
              '--property=Nice=19','--property=IOSchedulingClass=idle','--property=CPUQuota=200%','--property=CPUAffinity=2-3',
              '--property=UMask=0077','--property=TasksMax=40','--property=KillMode=control-group',
              '--property=TimeoutStopSec=2','--property=Restart=no','--property=OOMPolicy=stop',
