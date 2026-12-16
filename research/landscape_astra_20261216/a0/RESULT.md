@@ -24,7 +24,7 @@
 
 | 轮次 | 结论 | systemd 服务墙钟 / CPU | 内存 / swap |
 |---|---|---:|---:|
-| [第一轮](evidence/landscape-a0-20261216a/service.json)，[日志](evidence/landscape-a0-20261216a/service.log) | 工程停；添加的八位数字正则不符合真实分组，未计算系数 | 0.120 / 0.088 秒 | 28.7 MiB / 0 |
+| [第一轮](evidence/landscape-a0-20261216a/service.json)，[日志](evidence/landscape-a0-20261216a/service-transcript.txt) | 工程停；添加的八位数字正则不符合真实分组，未计算系数 | 0.120 / 0.088 秒 | 28.7 MiB / 0 |
 | [唯一 parser 恢复](evidence/landscape-a0-20261216a-parser/service.json)，[结果](evidence/landscape-a0-20261216a-parser/a0.result.json) | 退出 0，PASS A0 only | 0.090 / 0.085 秒 | 15.2 MiB / 0 |
 | **两次正式服务相加** | 首次失败保留 | **0.210 / 0.173 秒** | 峰值约 28.7 MiB / 0 |
 
