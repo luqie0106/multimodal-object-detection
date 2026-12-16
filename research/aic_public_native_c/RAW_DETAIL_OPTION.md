@@ -1,0 +1,19 @@
+# 原图水平双相细节支路｜只读机会备忘
+
+**保留为候补，不替代 K、已获准短训或夜训，不申请自动入队。** 没有发现完全同构的已执行项目实验，也没有本项目收益证据。此处不改监督、WBF 或候选席位，不取裁片、不改母体张量形状，也无需外部权重。未前向、训练或读取真实图像／H600／Test1000。
+
+## 新证据来自哪里
+
+合法 Train2000 既有汇总中，[1851/2000 张原图为 1920×1080，149 张为 640×360](https://github.com/luqie0106/multimodal-object-detection/blob/f6289452a72cd1396afdca45afb356f7be72dc63/docs/MMD_Depth_geometry_preflight.md#L9-L15)，故任一无重复 700 图子集至少 551 张来自前一组（A700/B700 整数仍以封存清单核对，不猜精确分布）。[原生 ECDet](https://github.com/luqie0106/multimodal-object-detection/blob/1db42c4fa7ae962f2d603989d48d29d66d682b10/research/z_roi/PROTOCOL.md#L21-L25)对前者全图横向保留 53.3% 采样点、纵向 94.8%。考虑向冻结母体输送**缩小前可见、而旧 1024 图未必可重建**的横向细节。它不是额外的光学观测；压掉的内容可能主要是纹理/压缩噪声。640×360 放大不创造信息，用同一预定规则在两臂退出支路。
+
+- [ReDHF, 2026，表 3](https://arxiv.org/html/2611.07994#S4.T3)在同基准中把原始浅层特征直接注入后 AP 32.1→31.1；语义增强后做同用途 AP 32.7。它支持“有细节不等于有可用细节”，不支持本设计必涨分；该论文的浅监督／多尺度解码均不迁移，作者声称代码在附录，未在此独立取得许可或复现。
+- [FSDC-DETR, ECCV 2026](https://arxiv.org/abs/2607.05176)和 [SPD-Conv](https://arxiv.org/abs/2208.03641)支持在下采样前把细节从空间转到通道。仅使用简单像素重排数学，不复制 [AGPL 的 FSDC-DETR 实现](https://github.com/nevereverinsomnia/FSDC-DETR/blob/main/LICENSE)。原图侧路不是对下采样后的图做小波增强。[R44](https://github.com/luqie0106/multimodal-object-detection/blob/f6289452a72cd1396afdca45afb356f7be72dc63/docs/MMD_R44_external_fusion.md#L11-L19)已提出一般高频旁路，贡献不在于“首提高频”，而在于把信息来源做成可反证的冻结比较。
+- [V-STRIP](https://github.com/luqie0106/multimodal-object-detection/blob/bb1ed5ce6a774d6db14b94aa868aea87c9c5df4f/research/practical_ap/V_STRIP_RESULT.md)在原图现候选边附近读 RGB/IR，但只能验证预设动作，等数 +.014 pp 且区间跨零。[J](https://github.com/luqie0106/multimodal-object-detection/blob/24f54176b443f80ad46859d017946436760762eb/research/native_information_r2/PROTOCOL.md#L34-L57)用 RGB/IR/Depth 引导旧 P3 四邻插值，不把新原图细节作为新的 value/内容送入候选生成。[P0](https://github.com/luqie0106/multimodal-object-detection/blob/2499c4c/research/rf_phase/PROTOCOL.md#L5-L16)是在完成 resize 后平移相同像素，不恢复早先失掉的样本。Air 的 P2 Haar 及 [DC-R](https://github.com/luqie0106/multimodal-object-detection/blob/9423ebcf20ff2d55f6b2872e93fca25d6a9c9001/research/mcf_local_mechanisms/PROPOSAL.md)改变模型内现有输入的响应，不能替代原图 vs 弃去细节的对照。
+
+## 唯一备选验证（还需单独审批）
+
+1. 定义原先无改动的 Pillow RGB resize 得到 1024² 的 B。在同一原始坐标转 1024×2048（高×宽）的高频供给 Ｈ：由原生像素直接生成；低带对照 Ｌ：从母体已经接收的 B 双线性放大生成。两者再用相同亮度线性组合、1024 对相邻采样差（同第 j 格采样点横坐标 j+¼/j+¾，中心 j+½，竖直位置完全相同），用 8×8 像素重排得到 64×128²，再共同过 `64→16→256` 的两个 1×1 卷积，中间 SiLU、最终层零初始无偏置。两臂使用各自仅由 A700 固定累计 RMS 决定的单比例，防止振幅捷径；冻结截幅和零值保护。宽≤1024 时同时置零，照常进入全域评价。训练翻转在原像素处同步做，不在两路各抽 RNG；保留原 Pillow 插值和 antialias 属性，原路输出不经折返。 
+2. 支路只一次加到 [原 HybridEncoder 的 P3 投影输入](https://github.com/Intellindust-AI-Lab/EdgeCrafter/blob/d8752b75c9beaecfcdd0e5cd207bae3b6946ae23/ecdetseg/engine/edgecrafter/hybrid_encoder.py#L414-L454)，不加 P2 网格，不新增 query、注意力、参数调整策略或新损失。使用本地固定 A700 F₀ EMA，两臂相同适配器参数/初始化、锁死并逐张量验父体、同 A700 图序/弱翻转、相同 BF16/FP32 合同。冻结端点各 700 步；复用合法 F₀ 与 R/D 基准旧候选，不重训原线。L/H 两臂从同 F₀ 独立开始；不依据 L 结果改 H。
+3. **否决准入**（包含在后述硬限，先不读 B700 标签）：仅核封存 700 图尺寸和 A700 合法小目标支持；如果支持图与样本身份不足或在 20 个配对 batch 抽检中，先降后升的 L 与直接 H 差值仅在解码/量化误差量级，停止。工程必须展示合成原图对具有相同 B 张量但 H 描述不同，验证半像素坐标、shared flip、自然边、无一路被回落为 B；步 0 原路 logits/框/旧 Top300 同一，残差梯度真实且两个臂参数在首 20 步实际变化，低分辨率切换完全无动作。合成碰撞只证明非确定可还原，不证明自然场景 AP。
+4. **正式 B700 反证**：单模与 E05 固定三族池全链重新聚簇，固定阈值、席位与原来源票重。建议只在 H 对 max(F₀,L) 的真实池 mAP50–95 ≥+.15pp、95% 场景配对下界>0、五折至少4折正时再考虑上报成熟确认；同时观察固定 .75/.90/.95 中旧三族与 L 没有而 H **实际成交**的新匹配，跨至少5场景且净救回为正，核对重复/背景误检及高 IoU 损伤。详细报告 12 类 AP，不用单项 AP90/95 当作 mAP 的替代。B700 是开发反证，即使通过也须另行批准独立成熟确认，不自动生产或再扫尺度。
+5. **成本量级而非准入实测**：真实 [G 两臂各700步](https://github.com/luqie0106/multimodal-object-detection/blob/c4a22ab4846fd0f752a6faa859135b110ecdab92/research/native_information_r2/G_PAIRED_RESULT.md)耗锁 425s、CPU 11.84核分、墙钟8:07、reserved 2.162GiB；这里无训练整编码器但需同级反传，额外原图亮度和宽采样。P3 重排不添空间 token，残差低维投影每图约84M multiply-accumulate；原图双分支逐批不全量缓存。约 GPU12分、CPU22核分、墙钟18分、RAM7GiB、reserved4GiB、盘2GiB；若送审建议硬限15/27/22（约20%余量）、RAM8.5GiB、reserved5GiB、盘2.5GiB。首20步按实测外推含导出/区间/失败开销，超限停不缩臂。不能保证 frozen P3 对真实高频可用；不足以优先于现有用户批准的投入。
