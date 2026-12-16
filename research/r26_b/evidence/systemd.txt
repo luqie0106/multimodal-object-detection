@@ -1,0 +1,124 @@
+Id=mmd-mmd.service
+ActiveState=failed
+SubState=failed
+InvocationID=b323ae6652a24182b6471456591ab4dc
+RuntimeMaxUSec=7min 12s
+Result=exit-code
+ExecMainStartTimestamp=Wed 2026-12-16 10:37:40 CST
+ExecMainExitTimestamp=Wed 2026-12-16 10:37:40 CST
+ExecMainStatus=127
+MemoryPeak=1835008
+CPUUsageNSec=4871000
+CPUQuotaPerSecUSec=1s
+AllowedCPUs=0
+MemoryMax=3221225472
+MemorySwapMax=0
+Nice=19
+IOSchedulingClass=3
+Id=mmd-r26-b-s1-20261216-1038b.service
+ActiveState=failed
+SubState=failed
+InvocationID=1f921e47840543698dd038eb464012a7
+RuntimeMaxUSec=7min 10s
+Result=exit-code
+ExecMainStartTimestamp=Wed 2026-12-16 10:38:35 CST
+ExecMainExitTimestamp=Wed 2026-12-16 10:38:35 CST
+ExecMainStatus=1
+MemoryPeak=4845568
+CPUUsageNSec=42733000
+CPUQuotaPerSecUSec=1s
+AllowedCPUs=0
+MemoryMax=3221225472
+MemorySwapMax=0
+Nice=19
+IOSchedulingClass=3
+Id=mmd-r26-b-s1-20261216-1039c.service
+ActiveState=active
+SubState=exited
+InvocationID=34ec89bf66d34ff58243549a269aa47c
+RuntimeMaxUSec=7min 8s
+Result=success
+ExecMainStartTimestamp=Wed 2026-12-16 10:39:15 CST
+ExecMainExitTimestamp=Wed 2026-12-16 10:39:24 CST
+ExecMainStatus=0
+MemoryPeak=348684288
+CPUUsageNSec=9247561000
+CPUQuotaPerSecUSec=1s
+AllowedCPUs=0
+MemoryMax=3221225472
+MemorySwapMax=0
+Nice=19
+IOSchedulingClass=3
+Id=mmd-r26-b-s2-20261216-1040a.service
+ActiveState=active
+SubState=exited
+InvocationID=59d0bce9f9fe4f7dbd87cf0dfd0a3a49
+RuntimeMaxUSec=7min 8s
+Result=success
+ExecMainStartTimestamp=Wed 2026-12-16 10:39:45 CST
+ExecMainExitTimestamp=Wed 2026-12-16 10:40:43 CST
+ExecMainStatus=0
+MemoryPeak=498765824
+CPUUsageNSec=58191132000
+CPUQuotaPerSecUSec=1s
+AllowedCPUs=0
+MemoryMax=3865470566
+MemorySwapMax=0
+Nice=19
+IOSchedulingClass=3
+Dec 16 10:37:40 luqie-TX-linux bash[470509]: /bin/bash: /home/luqie/projects/mmd/stage.sh: No such file or directory
+cat: /sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-r26-b-s1-20261216-1038b.service/cpuset.cpus.effective: No such file or directory
+2026-12-16T10:38:35+08:00
+exit 1
+elapsed_ns 12791502
+usage_usec 31590
+user_usec 8884
+system_usec 22705
+nice_usec 8000
+core_sched.force_idle_usec 0
+nr_periods 0
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+memory.peak
+4579328
+memory.swap.peak
+0
+memory.events
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+bytes_used
+28580	/home/luqie/projects/mmd/runs/research/r26-b-s1-20261216-1038b
+27933	/home/luqie/projects/mmd/runs/research/r26-b-s1-20261216-1037a
+28649	/home/luqie/projects/mmd/runs/research/r26-b-s1-20261216-1038b
+7386944	/home/luqie/projects/mmd/runs/research/r26-b-s1-20261216-1039c
+16873062	/home/luqie/projects/mmd/runs/research/r26-b-s2-20261216-1040a
+pid 470697's current affinity list: 0-15
+pid 470697's new affinity list: 0
+held-out 0 [[57400, 12600, 40, 0.845630736], [57400, 12600, 40, 3.87818931], [7656, 12600, 40, 0.1559907150000006], [57400, 12600, 80, 4.082373824], [57400, 12600, 80, 0.5309501389999998]] cpu 10.14 wall 9.7
+projected remaining sec 25 heads and scoring 130.57 cpu 10.14 wall 9.7
+held-out 1 [[56600, 13400, 40, 0.8288879429999998], [56600, 13400, 40, 3.7741771330000002], [7620, 13400, 40, 0.1579830359999992], [56600, 13400, 80, 4.021399469999999], [56600, 13400, 80, 0.5299439990000003]] cpu 19.46 wall 19.02
+held-out 2 [[55100, 14900, 40, 0.8089264629999988], [55100, 14900, 40, 3.6894554220000018], [7803, 14900, 40, 0.16099215999999927], [55100, 14900, 80, 3.9045807880000005], [55100, 14900, 80, 0.5176674989999981]] cpu 28.55 wall 28.11
+held-out 3 [[53600, 16400, 40, 0.7989327619999997], [53600, 16400, 40, 3.604958946], [7860, 16400, 40, 0.16599321099999997], [53600, 16400, 80, 3.826302206000001], [53600, 16400, 80, 0.5099580709999998]] cpu 37.46 wall 37.02
+held-out 4 [[57300, 12700, 40, 0.8409380530000021], [57300, 12700, 40, 3.7929534169999997], [7581, 12700, 40, 0.154000056000001], [57300, 12700, 80, 4.040115189000005], [57300, 12700, 80, 0.5409113559999952]] cpu 46.83 wall 46.39
+OOF frozen d7e8540629efccb0f2ddc06d92d38c9004b8130252f22f58a1362c7659a18058 cpu 46.84 wall 46.4
+checked m 44.29898699154461 7.105427357601002e-14 cpu 49.16 wall 48.73
+projected remaining sec first complete AP draw batch 97.63 cpu 49.18 wall 48.74
+checked n 44.275308480338815 8.526512829121202e-14 cpu 49.98 wall 49.54
+checked d 44.21749570912362 9.947598300641403e-14 cpu 50.87 wall 50.44
+checked v 44.253834208632576 1.2789769243681803e-13 cpu 51.76 wall 51.32
+checked P 44.13746505888288 1.1368683772161603e-13 cpu 52.57 wall 52.14
+comparison m M 0.013105116878953525 cpu 54.87 wall 54.43
+comparison n N -0.0751308386192325 cpu 55.45 wall 55.01
+comparison d D -0.039117266061608126 cpu 56.03 wall 55.59
+comparison v R -0.2961989293411923 cpu 56.59 wall 56.16
+comparison R P 0.179829779591497 cpu 57.17 wall 56.73
+comparison M P -0.17462704954067648 cpu 57.75 wall 57.31
+complete S2 cpu 57.84 wall 57.41
+Wed Dec 16 10:40:56 CST 2026
