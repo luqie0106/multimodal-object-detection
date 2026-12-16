@@ -24,4 +24,4 @@
 
 - 天选资产目录：`~/projects/mmd/runs/research/z-roi-b700-20261216a`。
 - 只读身份 [complete.json](evidence-first-attempt/complete.json) 内含资产 SHA；窗口 `windows.json` SHA256 `6151413003bdd12b29b7d47504985eb985f061c09f4fe856472f9264e9890b29`；目录内保留原始文件，不提交具体窗口或预测到 Git。
-- [服务回执](evidence-first-attempt/service.json)、[阶段回执](evidence-first-attempt/stages.json)、[失败栈](evidence-first-attempt/forward.log)、[队列回执](evidence-first-attempt/queue.json)。
+- [服务回执](evidence-first-attempt/service.json)、[阶段回执](evidence-first-attempt/stages.json)、[失败栈](evidence-first-attempt/forward.txt)、[队列回执](evidence-first-attempt/queue.json)。

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/luqie/projects/mmd/runs/research/z-roi-b700-20261216a/source/forward.py", line 186, in <module>
+    if __name__=='__main__': run()
+  File "/home/luqie/projects/mmd/runs/research/z-roi-b700-20261216a/source/forward.py", line 76, in run
+    assert cfgops[0]['size']==[1024,1024] and cfgops[1].get('scale',True) and cfgops[1].get('dtype','float32')=='float32'
+AssertionError
