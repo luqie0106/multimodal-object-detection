@@ -67,22 +67,36 @@ def split():
         im=[x for x in d['images'] if group[x['id']] in choose]
         ids={x['id'] for x in im}
         anns=[x for x in d['annotations'] if x['image_id'] in ids]
-        write(key+'.json',dict(d,images=im,annotations=anns))
+        if not (D/(key+'.json')).exists():write(key+'.json',dict(d,images=im,annotations=anns))
         info[key]=dict(images=len(ids),scenes=len(choose),ann_sha=sha(D/(key+'.json')),gt=len(anns),
              counts=np.bincount([x['category_id'] for x in anns],minlength=12).tolist(),
              heights=Counter(x['height'] for x in im),steps=30*(len(ids)//2))
         return len(ids)
     n=save('H0',b,bg,bins[0]);assert save('H1',b,bg,bins[1])+n==700
     keys=sorted(set(ag.values()));np.random.default_rng(20261221).shuffle(keys)
-    sizes=Counter(ag.values());j=1+int(np.argmin(abs(np.cumsum([sizes[g] for g in keys])-n)))
-    m=save('A350',a,ag,set(keys[:j]))
-    info.update(diff=abs(n-m),step_total=3*info['H0']['steps']+info['A350']['steps'])
-    write('freeze.json',info);assert abs(m-n)<=6
+    # Authorized change after G0-8. Maximal bit mask = earliest inclusion
+    # in the original random order. Inputs: H0 length, ordered A scene sizes.
+    sizes=Counter(ag.values());dp={0:0}
+    for i,g in enumerate(keys):
+        bit=1<<(len(keys)-1-i)
+        for k,mask in list(dp.items()):
+            u=k+sizes[g]
+            dp[u]=max(dp.get(u,-1),mask|bit)
+    best=min(dp,key=lambda k:(abs(k-n),-dp[k]))
+    chosen={g for i,g in enumerate(keys) if (1<<(len(keys)-1-i))&dp[best]}
+    m=save('A350dp',a,ag,chosen)
+    prior=read(D/'freeze.json')
+    assert info['H0']==prior['H0'] and info['H1']==prior['H1']
+    assert chosen.isdisjoint(bg.values()) and m==best
+    info.update(diff=abs(m-n),step_total=3*info['H0']['steps']+info['A350dp']['steps'],
+        rule='nearest total, tie: lexicographically earliest inclusions in original seed 20261221 permutation')
+    write('freeze-dp.json',info);assert abs(m-n)<=6
     return info
 def prepare():
     info=split()
     import torch
     from torchvision.utils import save_image
+    from engine.core import YAMLConfig
     from irx_data import IMAGENET_MEAN,IMAGENET_STD
     random.seed(20261216);torch.manual_seed(20261216)
     loader=cfg('H0',True);ds=loader.dataset;loader.set_epoch(0)

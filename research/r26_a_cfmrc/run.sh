@@ -37,7 +37,7 @@ py="$PWD/.r45-envs/ltdetr/bin/python"
 { date -Is;echo "source $SRC";echo "cpu $cpu wall $wall gpu $gpu";sha256sum "$d"/*.py "$d/run.sh";cat "$cg/memory.max" "$cg/memory.swap.max" "$cg/cpu.max";grep Cpus_allowed_list /proc/self/status;ionice -p $$; } >"$rec"
 [[ $(cat "$cg/memory.max") == 7516192768 && $(cat "$cg/memory.swap.max") == 0 ]]
 case "$mode" in
- prepare) [[ ! -f "$d/data.json" ]];cmd=("$py" -Bu "$d/prepare.py");;
+ prepare) [[ ! -f "$d/data.json" ]];cmd=(taskset -c 0 "$py" -Bu "$d/prepare.py");;
  g0|stage1)
   [[ -s "$d/data.json" && -s "$d/pairs-reviewed.txt" ]]
   exec 9<>"$PWD/runs/ops/mmd-next-stage-20261209.gpu.lock";flock -n 9
@@ -47,7 +47,7 @@ case "$mode" in
   nvidia-smi --query-gpu=name,memory.used,utilization.gpu --format=csv
   export CUDA_VISIBLE_DEVICES=0
   if ((wall>gpu));then wall=$gpu;fi
-  cmd=("$py" -Bu "$d/cf.py" "$mode")
+  cmd=(taskset -c 0-1 "$py" -Bu "$d/cf.py" "$mode")
   ;;
  *) exit 2;;
 esac
