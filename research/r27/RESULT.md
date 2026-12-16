@@ -53,4 +53,4 @@ B700 共 700 图、290 场景、5,296 GT、70,000 固定席。R20 的三族齐�
 |c|22.939|25|exit 1，W0/身份通过、完成 30 次四边岭拟合后在 JSON 标量序列化退出；OOF 保留|
 |d|36.260|37|exit 0，核对并复用原 OOF，修复回执串行化，完整 D0/D1/D2；无重复训练|
 
-紧凑证据： [最终日志](evidence/run.log)、[终点回执](evidence/receipt.txt)、[原训练并行记录](evidence/cf-after.txt)、[资产 SHA 与大小](evidence/assets.txt)。逐行 `oof.npz`、`actions.npz`、`matches.npz` 只留在天选 `~/projects/mmd/runs/research/r27-signed-residual-20261216d/`。无 H600 或 Test1000 读取，无生产改动，未推 main。
+紧凑证据： [阶段完成记录](evidence/phases.txt)、[终点回执](evidence/receipt.txt)、[原训练并行记录](evidence/cf-after.txt)、[资产 SHA 与大小](evidence/assets.txt)。逐行 `oof.npz`、`actions.npz`、`matches.npz` 只留在天选 `~/projects/mmd/runs/research/r27-signed-residual-20261216d/`。无 H600 或 Test1000 读取，无生产改动，未推 main。
