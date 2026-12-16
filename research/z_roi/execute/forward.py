@@ -73,7 +73,7 @@ def run():
     data=cfg.yaml_cfg['val_dataloader']['dataset']
     assert Path(data['img_folder']).resolve()==RGB.resolve()
     cfgops=data['transforms']['ops'];assert [x['type'] for x in cfgops]==OPS
-    assert cfgops[0]['size']==[1024,1024] and cfgops[1].get('scale',True) and cfgops[1].get('dtype','float32')=='float32'
+    assert tuple(cfgops[0]['size'])==(1024,1024) and cfgops[1].get('scale',True) and cfgops[1].get('dtype','float32')=='float32'
     assert tuple(cfgops[2]['mean'])==MEAN and tuple(cfgops[2]['std'])==STD
     data['ann_file']=str(Q/'B-images.json')
     ds=cfg.val_dataloader.dataset

@@ -18,9 +18,16 @@ B=FA/'B.json'
 PRIOR=RR/'r19-lf-e0-20261215a/inputs'
 PROTOCOL='1db42c4fa7ae962f2d603989d48d29d66d682b10'
 ENGINE=ROOT/'.r45-envs/ltdetr/bin/python'
-ID='z-roi-b700-20261216a'
-APPROVAL='Sentinel_1b77749671f88191bd534541b175e9f9'
-BUDGET=dict(wall_s=1800,gpu_s=900,cpu_s=1440,memory=8<<30,reserved=4<<30,disk=1<<30)
+ORIGINAL_ID='z-roi-b700-20261216a'
+ID=ORIGINAL_ID+'-resume'
+FIRST=RR/ORIGINAL_ID
+APPROVAL='Sentinel_0ff176e216e48191a999ff9c6912fedc'
+FIRST_COMPLETE_SHA='e03eb30d1e5d4d23df148f5b0427ea63f16669f29e307a9b61315d33f5feb83e'
+ORIGINAL_BUDGET=dict(wall_s=1800,gpu_s=900,cpu_s=1440,memory=8<<30,reserved=4<<30,disk=1<<30)
+# Charge the slightly larger systemd CPU/wall readings, not merely the in-process subtotal.
+# Original GPU hold is the real measured value; disk is charged for both independent directories.
+OFFSET=dict(wall_s=6.849,gpu_s=2.534965288010426,cpu_s=5.229,disk=491520)
+BUDGET={k:v-OFFSET.get(k,0) for k,v in ORIGINAL_BUDGET.items()}
 ARMS=('F0','K','Z')
 CK=FA/'fa/final.pth'
 HASHES={

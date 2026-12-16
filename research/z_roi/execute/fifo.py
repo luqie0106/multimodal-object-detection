@@ -5,13 +5,13 @@ import subprocess
 import sys
 import time
 
-from common import ROOT,SRC,JOB,APPROVAL,ID,PROTOCOL,read,write,sha
+from common import ROOT,SRC,JOB,APPROVAL,ID,ORIGINAL_ID,PROTOCOL,read,write,sha
 
 SCRIPT=ROOT/'runs/research/ecdet_long_20261211/deploy-084103b/research/serial_queue/queue.py'
 QUEUE=ROOT/'runs/ops/training-queue'
 UNIT='mmd-'+ID+'.service'
 PROD_PREFIX='e-side-realhs-20261216'
-PRIOR=('e-side-realhs-20261216a','sib0-exemplar-sibling-20261216a')
+PRIOR=('e-side-realhs-20261216a','sib0-exemplar-sibling-20261216a',ORIGINAL_ID)
 HOLDS={'ecdet-dense-a700-20261216a','rf2-full-after-irx-deferred-20261216a'}
 TERMINAL={'done','skipped','cancelled'}
 
@@ -75,7 +75,7 @@ def execute():
                        for t in occupied.splitlines() if t.strip()), 'untracked workspace incumbent'
         cores=sorted(os.sched_getaffinity(0))[:2]
         log=JOB/'service.log'
-        prop=['Type=exec','RuntimeMaxSec=1795s','TimeoutStopSec=2s','CPUAccounting=yes',
+        prop=['Type=exec','RuntimeMaxSec=1788s','TimeoutStopSec=2s','CPUAccounting=yes',
               'MemoryAccounting=yes','MemoryMax=8G','MemorySwapMax=0','Nice=19','IOSchedulingClass=idle',
               'CPUQuota=200%','CPUAffinity='+','.join(map(str,cores)),'UMask=0077','TasksMax=18',
               'KillMode=control-group','LimitFSIZE=1000M','Restart=no',
