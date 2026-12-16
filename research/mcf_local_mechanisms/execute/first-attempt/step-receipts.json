@@ -1,0 +1,46 @@
+[
+  {
+    "stage": "D",
+    "start": 0.02511111495550722,
+    "cores_begin": 0.042483,
+    "command": [
+      "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python",
+      "-Bu",
+      "/home/luqie/projects/mmd/runs/research/mcf-dcr-20261216a/source/train.py",
+      "D"
+    ],
+    "rc": 0,
+    "end": 449.7284462120151,
+    "cores_end": 330.565541
+  },
+  {
+    "stage": "V",
+    "start": 449.72881899005733,
+    "cores_begin": 330.565541,
+    "command": [
+      "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python",
+      "-Bu",
+      "/home/luqie/projects/mmd/runs/research/mcf-dcr-20261216a/source/train.py",
+      "V"
+    ],
+    "rc": 0,
+    "end": 898.8620880610542,
+    "cores_end": 660.714558
+  },
+  {
+    "stage": "score",
+    "start": 898.8625754320528,
+    "cores_begin": 660.71487,
+    "command": [
+      "taskset",
+      "-c",
+      "2",
+      "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python",
+      "-Bu",
+      "/home/luqie/projects/mmd/runs/research/mcf-dcr-20261216a/source/score.py"
+    ],
+    "rc": 1,
+    "end": 930.2084833560511,
+    "cores_end": 691.462142
+  }
+]

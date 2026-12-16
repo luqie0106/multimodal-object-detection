@@ -1,0 +1,61 @@
+{
+  "status": "ENGINEERING_STOP",
+  "failed_stage": "score",
+  "error": "AssertionError('score exit 1')",
+  "source": "bc0ddf0091c898673482bb46d606af4332a717fb",
+  "protocol": "9423ebcf20ff2d55f6b2872e93fca25d6a9c9001",
+  "time": "2026-12-16T21:00:06.279098+08:00",
+  "wall_s": 930.2089693349553,
+  "gpu_lock_s": 898.8622028159443,
+  "cpu_core_s": 691.462142,
+  "memory_peak": 7516192768,
+  "swap_peak": 0,
+  "disk_bytes": 13271040,
+  "stages": [
+    {
+      "stage": "D",
+      "start": 0.02511111495550722,
+      "cores_begin": 0.042483,
+      "command": [
+        "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/mcf-dcr-20261216a/source/train.py",
+        "D"
+      ],
+      "rc": 0,
+      "end": 449.7284462120151,
+      "cores_end": 330.565541
+    },
+    {
+      "stage": "V",
+      "start": 449.72881899005733,
+      "cores_begin": 330.565541,
+      "command": [
+        "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/mcf-dcr-20261216a/source/train.py",
+        "V"
+      ],
+      "rc": 0,
+      "end": 898.8620880610542,
+      "cores_end": 660.714558
+    },
+    {
+      "stage": "score",
+      "start": 898.8625754320528,
+      "cores_begin": 660.71487,
+      "command": [
+        "taskset",
+        "-c",
+        "2",
+        "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/mcf-dcr-20261216a/source/score.py"
+      ],
+      "rc": 1,
+      "end": 930.2084833560511,
+      "cores_end": 691.462142
+    }
+  ],
+  "verdict": null
+}
