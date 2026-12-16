@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/luqie/projects/mmd/runs/research/sib1-exemplar-sibling-20261216a/source/score.py", line 265, in <module>
+    main()
+  File "/home/luqie/projects/mmd/runs/research/sib1-exemplar-sibling-20261216a/source/score.py", line 89, in main
+    assert seal['native_sha']==sha(JOB/'native.json') and seal['no_annotations'] and seal['requests_sha']==REQSHA
+KeyError: 'requests_sha'

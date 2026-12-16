@@ -1,0 +1,40 @@
+{
+  "decision": "ENGINEERING_STOP",
+  "source": "d5925cd597b7e8707e3a3e33e316927060236a0a",
+  "approval": "Sentinel_9223e9f757248191ba33c965980e629e",
+  "protocol": "65a7c73a01b8c8dbf6c61d287537bff5628e3e82",
+  "output": "",
+  "stderr": "Running as unit: mmd-sib1-exemplar-sibling-20261216a.service; invocation ID: 83213edcbc794b008724bb7c88df85dd\n",
+  "start_exit_code": 0,
+  "unit": {
+    "ActiveState": "failed",
+    "SubState": "failed",
+    "InvocationID": "83213edcbc794b008724bb7c88df85dd",
+    "MainPID": "0",
+    "Result": "exit-code",
+    "ExecMainStartTimestampMonotonic": "876921948883",
+    "ExecMainExitTimestampMonotonic": "877284719648",
+    "ExecMainStatus": "1",
+    "MemoryPeak": "9461796864",
+    "CPUUsageNSec": "338524414000",
+    "MemorySwapMax": "0"
+  },
+  "exit_code": 1,
+  "complete_sha": "83a5a377805934a1657e717ca41e0ac3d7d7b1eea38f2fd57ee53eaa6358bf4c",
+  "complete": {
+    "source": "d5925cd597b7e8707e3a3e33e316927060236a0a",
+    "protocol": "65a7c73a01b8c8dbf6c61d287537bff5628e3e82",
+    "approval": "Sentinel_9223e9f757248191ba33c965980e629e",
+    "decision": "ENGINEERING_STOP",
+    "gpu_s": 355.30907673796173,
+    "error": "AssertionError(('score', 1))",
+    "wall_s": 362.64855960197747,
+    "disk_bytes": 2110708
+  },
+  "error": "AssertionError()",
+  "retry": false,
+  "holds_after": [
+    "ecdet-dense-a700-20261216a",
+    "rf2-full-after-irx-deferred-20261216a"
+  ]
+}
