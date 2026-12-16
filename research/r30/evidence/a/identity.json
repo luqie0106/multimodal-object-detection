@@ -1,0 +1,399 @@
+{
+  "frozen": "45b2b5091250a868a8512ea52bdd660551c6699a",
+  "assets": {
+    "/home/luqie/projects/mmd/runs/research/r28-k-local-response-20261216/r28.py": "8d9e67a74c581e70e83e89c7ce1f23b0147f33f8d35eebe8dba33b85b08ec5d3",
+    "/home/luqie/projects/mmd/runs/research/r28-k-local-response-20261216/lib/r27.py": "4668e0998fee6e9c04b05fc0d5329718488edac563f3f027f396d048eeac1098",
+    "/home/luqie/projects/mmd/runs/research/r28-k-local-response-20261216/local_table.npz": "a389c9bc8246b816f44646461fc390e23b154f23bad49b73f0b6405f62ba1e65",
+    "/home/luqie/projects/mmd/runs/research/r29-opportunity-20261216a/AP.npz": "c1c85ffc53322df6622131cb988ab0871b20f0973451a1229b19eb92ae88665a",
+    "/home/luqie/projects/mmd/runs/research/r29-opportunity-20261216a/bounds.npz": "c0bd4d9b3c188b0257839d31d662a7083a3e61b31b16577dce33e2041c3ee3e9",
+    "/home/luqie/projects/mmd/runs/research/r29-opportunity-20261216a/decisions.npz": "1c9bd2d3cff6963a520dd54b0c9ebe0254cad542ac9e2e9ca48af6bec0e0f696",
+    "/home/luqie/projects/mmd/runs/research/r29-opportunity-20261216a/matches.npz": "9e89bee758310a6a456c7eab2e4eeef7b10027fb0b0ed49c3de34f2c87f30b38",
+    "/home/luqie/projects/mmd/runs/research/r29-opportunity-20261216a/oof.npz": "0339c25739305389e53c2169bfd0d0f61f6b13352aac75e52707ca6cfd98ba7b",
+    "/home/luqie/projects/mmd/runs/research/r29-opportunity-20261216a/opportunity.npz": "312abc71c16f8aac220876d6c512a9f98136eabe3aee9acbf2a2695477d739d9"
+  },
+  "class_order": [
+    "person",
+    "boat",
+    "animal",
+    "seat",
+    "sign",
+    "bicycle",
+    "car",
+    "ball",
+    "light",
+    "garbage can",
+    "uav",
+    "tricycle"
+  ],
+  "max_error_full_fold_bootstrap_pp": {
+    "W0": 0.0,
+    "C": 0.0,
+    "P": 0.0,
+    "X": 0.0,
+    "PAIR": 0.0
+  },
+  "all_GT_assignments_exact": true,
+  "original_local_action_threshold_bits_exact": true,
+  "counts_intervals_rows_levels": {
+    "W0": [
+      [
+        2235,
+        2235,
+        2196
+      ],
+      [
+        46,
+        46,
+        45
+      ],
+      [
+        1260,
+        1258,
+        1237
+      ],
+      [
+        200,
+        200,
+        195
+      ],
+      [
+        282,
+        282,
+        279
+      ],
+      [
+        192,
+        192,
+        191
+      ],
+      [
+        558,
+        558,
+        542
+      ],
+      [
+        27,
+        27,
+        28
+      ],
+      [
+        441,
+        441,
+        440
+      ],
+      [
+        99,
+        99,
+        99
+      ],
+      [
+        77,
+        77,
+        78
+      ],
+      [
+        9,
+        9,
+        10
+      ]
+    ],
+    "C": [
+      [
+        2235,
+        2235,
+        2196
+      ],
+      [
+        46,
+        46,
+        45
+      ],
+      [
+        1260,
+        1258,
+        1237
+      ],
+      [
+        199,
+        199,
+        194
+      ],
+      [
+        282,
+        282,
+        279
+      ],
+      [
+        192,
+        192,
+        191
+      ],
+      [
+        558,
+        558,
+        542
+      ],
+      [
+        27,
+        27,
+        28
+      ],
+      [
+        441,
+        441,
+        440
+      ],
+      [
+        99,
+        99,
+        99
+      ],
+      [
+        77,
+        77,
+        78
+      ],
+      [
+        9,
+        9,
+        10
+      ]
+    ],
+    "P": [
+      [
+        2235,
+        2235,
+        2195
+      ],
+      [
+        47,
+        47,
+        47
+      ],
+      [
+        1260,
+        1258,
+        1237
+      ],
+      [
+        199,
+        199,
+        196
+      ],
+      [
+        281,
+        281,
+        275
+      ],
+      [
+        193,
+        193,
+        192
+      ],
+      [
+        557,
+        557,
+        546
+      ],
+      [
+        27,
+        27,
+        28
+      ],
+      [
+        441,
+        441,
+        440
+      ],
+      [
+        99,
+        99,
+        99
+      ],
+      [
+        77,
+        77,
+        78
+      ],
+      [
+        9,
+        9,
+        10
+      ]
+    ],
+    "X": [
+      [
+        2235,
+        2235,
+        2196
+      ],
+      [
+        46,
+        46,
+        45
+      ],
+      [
+        1260,
+        1258,
+        1237
+      ],
+      [
+        200,
+        200,
+        195
+      ],
+      [
+        282,
+        282,
+        279
+      ],
+      [
+        193,
+        193,
+        192
+      ],
+      [
+        558,
+        558,
+        542
+      ],
+      [
+        27,
+        27,
+        28
+      ],
+      [
+        441,
+        441,
+        440
+      ],
+      [
+        99,
+        99,
+        99
+      ],
+      [
+        77,
+        77,
+        78
+      ],
+      [
+        9,
+        9,
+        10
+      ]
+    ],
+    "PAIR": [
+      [
+        2235,
+        2235,
+        2196
+      ],
+      [
+        46,
+        46,
+        45
+      ],
+      [
+        1260,
+        1258,
+        1237
+      ],
+      [
+        200,
+        200,
+        196
+      ],
+      [
+        282,
+        282,
+        279
+      ],
+      [
+        193,
+        193,
+        192
+      ],
+      [
+        557,
+        557,
+        541
+      ],
+      [
+        27,
+        27,
+        28
+      ],
+      [
+        441,
+        441,
+        440
+      ],
+      [
+        99,
+        99,
+        99
+      ],
+      [
+        77,
+        77,
+        78
+      ],
+      [
+        9,
+        9,
+        10
+      ]
+    ]
+  },
+  "comparison_volume_per_draw": {
+    "W0": 7133755,
+    "C": 7133361,
+    "P": 7132330,
+    "X": 7134139,
+    "PAIR": 7133240
+  },
+  "raw": {
+    "/home/luqie/projects/mmd/runs/research/r19-lf-e0-20261215a/inputs/B.json": "75abddeb667e48ec0f2065b59aae091b17f530c2e5cbe535092d7d3c433f0ddc",
+    "/home/luqie/projects/mmd/runs/research/r20-lgf-20261215a/R/B.json.gz": "a302bed6aabf1ddbc8f37e049430acd7bcfe398435ab6129f07fc2177f4c84c7",
+    "/home/luqie/projects/mmd/runs/research/r20-lgf-20261215a/D/B.json.gz": "51e15e9dd2259de5e5b1b3ad8bacc86d9e7fd43e44a0dd38436a89a252db9cb0"
+  },
+  "libraries": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libopenblas",
+      "filepath": "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/lib/python3.10/site-packages/numpy.libs/libopenblas64_p-r0-0cf96a72.3.23.dev.so",
+      "version": "0.3.23.dev",
+      "threading_layer": "pthreads",
+      "architecture": "Cooperlake"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/lib/python3.10/site-packages/scipy.libs/libscipy_openblas-68440149.so",
+      "version": "0.3.28",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libgomp",
+      "filepath": "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/lib/python3.10/site-packages/scikit_learn.libs/libgomp-a34b3233.so.1.0.0",
+      "version": null
+    }
+  ],
+  "code": {
+    "r28": "8d9e67a74c581e70e83e89c7ce1f23b0147f33f8d35eebe8dba33b85b08ec5d3",
+    "r27": "4668e0998fee6e9c04b05fc0d5329718488edac563f3f027f396d048eeac1098",
+    "r22": "504c311eebdf382b5457b1387f3d33f57c569bb4062c7eee6789a03e2cd996db",
+    "a0": "8b9b2a90983ab7a083628b04ce91ebb1fb19ed4c9831a1efb8b88693b3574f10",
+    "clusters": "8bdc5434914083740df6e766058772a17040cb89521f6e5103d5ab2c24e3005f",
+    "e05_competition_eval": "22e1ed8895aa9081875fd4385369caa3cf64fad89a6a3bbbd102f1f57ce728a2"
+  }
+}
