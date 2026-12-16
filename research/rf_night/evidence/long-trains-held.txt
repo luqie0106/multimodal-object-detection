@@ -6,3 +6,5 @@ Held outside runnable tasks but inside the same disk state.json task_holds:
 Exact original objects include status/argv/authorization/gates. Actual disk post-write hashes verified via original state writer.
 Runnable queue unpaused: IRX wrapper running PID487097; RF-PHASE P0 queued. No other stage or running service changed. No release authorized or executed.
 Independent coordination receipt: runs/ops/training-queue/rf2-irx-serial-20261216a/long-trains-held.json.
+2026-12-16T16:25:00+08:00 follow-up using the actual legacy queue.py status round-trip: both exact original record SHA unchanged. Their non-runnable ID/directory reservation stubs (legacy display status cancelled, actual_status held, authorized false, no command) block duplicate native add but the old worker skips them. Explicit backup outside stages: runs/ops/training-queue/rf2-irx-serial-20261216a/long-training-original-rows.json.
+Runnable -> IRX waiting PID487097, then P0 queued; A original active PID486690, same InvocationID c4ad4c4462b8462b8f257be12c44f572. No Full invocation marker.

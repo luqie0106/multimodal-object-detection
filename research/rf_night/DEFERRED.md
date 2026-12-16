@@ -41,3 +41,5 @@ python3 runs/ops/training-queue/rf2-irx-serial-20261216a/promote_pending.py <候
 ### 16:23 只暂停两个尚未开始的长训
 
 [持久回执](evidence/long-trains-held.txt)。原队列没有可跳过的任务级 hold。通过旧 `control.lock` 将 Full 和 ECDet dense A700 的原待执行对象完整留存于同一 `state.json` 的 `task_holds`，并保存原序位及邻居、逐项 SHA。原 worker 不重启、不改代码、不全局暂停；正在等待的 IRX 和后续 P0 可以正常越过该暂存区。没有改 A 或独立 AP A。待负责人明确说「今日收工」才还原指定作业；不改 RF Full 的 A/IRX 门，A 未过则 Full 原样跳过。
+
+为防旧 add 在暂存期间按同 ID/目录重复提交，保留了无命令、无执行授权、worker 会跳过的占位。旧工具显示占位行 cancelled，真实任务并未撤销，状态见 `task_holds`。16:25 的实际原工具 round-trip 后两条哈希不变，另保存独立回滚记录 `long-training-original-rows.json`。
