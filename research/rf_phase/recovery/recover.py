@@ -1,12 +1,14 @@
 """CPU-only completion of the original P0 contract with canonical B image order."""
 from pathlib import Path
-import datetime, hashlib, os, signal, subprocess, sys, time, json
+import datetime, fcntl, hashlib, os, signal, subprocess, sys, time, json
 
 ROOT=Path.cwd().resolve()
 SRC=Path(__file__).resolve().parent
 JOB=SRC.parent
 ORIG=ROOT/'runs/research/rf-phase-p0-20261216a'
 IRX=ROOT/'runs/production/irx-realpair-hs-20261216a'
+QUEUE=ROOT/'runs/ops/training-queue/rf2-irx-serial-20261216a'
+LOCK=ROOT/'runs/ops/mmd-next-stage-20261209.gpu.lock'
 GRADER=ROOT/'runs/ops/r45-production-20261207/prodenv/bin/python'
 AUTH='2499c4cd98b78800b05a6ab61414ee1ab71a53dc'
 BUDGET=dict(cpu=1080,wall=1320,gpu=180,mem=6<<30,disk=int(.65*(1<<30)))
@@ -63,7 +65,16 @@ if __name__=='__main__':
         assert len(sys.argv)==1 and (JOB/'src/SOURCE').is_file()
         assert int((cg/'memory.max').read_text())<=BUDGET['mem'] and int((cg/'memory.swap.max').read_text())==0
         assert len(os.sched_getaffinity(0))==1
-        # FIFO validates the earlier actual IRX success and resource release before this child exists.
+        gate=j(QUEUE/'irx.recovered.gate.json')
+        shipped=j(IRX/'complete.json')
+        assert gate['status']=='IRX_VERIFIED' and gate['receipt_sha256']==digest(IRX/'complete.json')
+        assert shipped['status']=='complete' and shipped['exit_code']==0 and shipped['gpu_lock_released'] is True
+        fd=os.open(LOCK,os.O_RDONLY)
+        try:
+            fcntl.flock(fd,fcntl.LOCK_SH|fcntl.LOCK_NB)
+            fcntl.flock(fd,fcntl.LOCK_UN)
+        finally:
+            os.close(fd)
         assert used['outcome']=='ENGINEERING_STOP' and used['protocol']==AUTH and used['gpu_lock_seconds']<=BUDGET['gpu']
         log=(ORIG/'scoring.log').read_text()
         assert 'AssertionError: (0, 0.5' in log and 'SCORE P 43.301305651336754' in log, 'recovery scope restricted to original canonical stem-order fault'
