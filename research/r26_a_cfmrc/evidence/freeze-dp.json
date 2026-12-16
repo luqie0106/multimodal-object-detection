@@ -1,0 +1,99 @@
+{
+  "source": "b5076d83c6588643d0a8f3fa66c84c4c1ed75d78",
+  "parent": "/home/luqie/projects/mmd/runs/research/c3r-20261214a/fa/final.pth",
+  "class_order": [
+    "person",
+    "boat",
+    "animal",
+    "seat",
+    "sign",
+    "bicycle",
+    "car",
+    "ball",
+    "light",
+    "garbage can",
+    "uav",
+    "tricycle"
+  ],
+  "parent_sha": "4d6a247891b5fdbb8d9916d27ef0c31b3bbe1e0b75b3602d25ef62cd5f495748",
+  "split_source_sha": "d17a87e550f0bef689b9fba5b6e3b46882f6c820addfdc6b75f66f314036f2d3",
+  "IRX_sha": "fde20f5455365c4a7f9828de0396d2b6b7a58f4075f29713ad83606ca4783b8e",
+  "H0": {
+    "images": 337,
+    "scenes": 145,
+    "ann_sha": "b9af1ecb9c482a621486b126b008351f389f6a7b01d2217f028a369ef9f251d2",
+    "gt": 2648,
+    "counts": [
+      1189,
+      9,
+      561,
+      53,
+      160,
+      112,
+      236,
+      21,
+      244,
+      53,
+      2,
+      8
+    ],
+    "heights": {
+      "1080": 331,
+      "360": 6
+    },
+    "steps": 5040
+  },
+  "H1": {
+    "images": 363,
+    "scenes": 145,
+    "ann_sha": "9356b0f71a32e1ca7a4efa22178e592050fd5755829d63d8f61859d3ee351e7e",
+    "gt": 2648,
+    "counts": [
+      950,
+      39,
+      604,
+      168,
+      165,
+      97,
+      274,
+      8,
+      226,
+      48,
+      69,
+      0
+    ],
+    "heights": {
+      "1080": 316,
+      "360": 47
+    },
+    "steps": 5430
+  },
+  "A350dp": {
+    "images": 337,
+    "scenes": 173,
+    "ann_sha": "8eef6b72df4c9beaefcb0749db8efa445f34ebb51b193b03a13043674a0032fc",
+    "gt": 2149,
+    "counts": [
+      951,
+      18,
+      620,
+      83,
+      158,
+      90,
+      76,
+      13,
+      35,
+      47,
+      56,
+      2
+    ],
+    "heights": {
+      "1080": 294,
+      "360": 43
+    },
+    "steps": 5040
+  },
+  "diff": 0,
+  "step_total": 20160,
+  "rule": "nearest total, tie: lexicographically earliest inclusions in original seed 20261221 permutation"
+}
