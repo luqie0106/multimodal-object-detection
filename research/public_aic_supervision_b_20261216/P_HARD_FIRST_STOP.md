@@ -3,7 +3,7 @@
 **工程停止（ENGINEERING_STOP），零 GPU、零模型更新，没有 B700 AP 或科学裁决。** 2026-12-16 22:22:50 JST，原 FIFO 的 `p-hard-20261216a` 由天选独立 `mmd-p-hard-20261216a.service` 接管，服务退出 1。外层 FIFO 回执退出 0 表示一次性流程已收妥失败回执，不代表准入或实验成功。已释放资源，未打断其他任务或更改 Dense/RF holds。没有自动重试。
 
 - 执行实现 `ba26261daa391b08ec837245816d816c83440222`；事前修订 `dcb505d4ea1e3a25d77dbf27c163a22cfb0c656a`，未改任何科研门或评分风险定义。CPU 用既定 prodenv；哈希、B700 Canonical ID 和 CPU package 检查已产生 `inputs.json`。在正式行级复现开始前，可信历史 C 评分缓存的 `pickle.load` 抛 `ModuleNotFoundError: numpy._core.numeric`。尚未测试 F₀/C 预测行的等价性，更不是模型或实验结果。
-- [准入日志](evidence/p-hard-20261216a/admit.log) · [完整回执](evidence/p-hard-20261216a/complete.json) · [systemd](evidence/p-hard-20261216a/service.json) · [原 FIFO 收妥回执](evidence/p-hard-20261216a/fifo/p_hard.result.json)。完整回执 SHA256 `5fb5faad3ac9dca80272fb12a2e52e8da851b1ad25dec9dda519cd62ae65bdcf`。
+- [准入日志](evidence/p-hard-20261216a/admit-transcript.txt) · [完整回执](evidence/p-hard-20261216a/complete.json) · [systemd](evidence/p-hard-20261216a/service.json) · [原 FIFO 收妥回执](evidence/p-hard-20261216a/fifo/p_hard.result.json)。完整回执 SHA256 `5fb5faad3ac9dca80272fb12a2e52e8da851b1ad25dec9dda519cd62ae65bdcf`。
 - 任务内部资源：CPU **4.646273 核秒**，墙钟 **5.418917 秒**，主存峰值 **1,423,937,536 字节**（约 1.326 GiB），新增盘 245,760 字节，swap 0，持锁 GPU 0 秒。独立 systemd 外层实际总 CPU **4.674 秒**、墙钟 **5.457 秒**，若批准恢复应按较大值计入累计上限。没有 `train.json`、新 checkpoint、候选或正式评分。
 
 ## 只读定位与最小修复建议（未应用、未运行）

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/luqie/projects/mmd/runs/research/p-hard-20261216a/source/score.py", line 414, in <module>
+    if sys.argv[1]=='admit': admit()
+  File "/home/luqie/projects/mmd/runs/research/p-hard-20261216a/source/score.py", line 97, in admit
+    compare_old_pools()
+  File "/home/luqie/projects/mmd/runs/research/p-hard-20261216a/source/score.py", line 132, in compare_old_pools
+    with (CBASE/'score-internal.pkl').open('rb') as f: old=pickle.load(f)
+ModuleNotFoundError: No module named 'numpy._core.numeric'
