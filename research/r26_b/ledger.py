@@ -117,6 +117,7 @@ def inputs(stage):
     a.bins=np.array([G%100<10,a.nof,(a.x[:,26:49:2]<a.x[:,25:49:2]).any(1)],int)
     sg=R.read(R.C.SCENES)['scene_groups']
     a.scene,ids=np.unique([sg[s] for s in a.stems],return_inverse=True)
+    a.im=IM
     a.sid=ids[IM]
     assert len(a.scene)==290 and all(len(np.unique(a.fold[a.sid==j]))==1 for j in range(290))
     if stage=='S2':fit(a)
@@ -157,13 +158,13 @@ def effect(x):
                 drop2=[R.CLASSES[c] for c in best],without2=summary(np.delete(x,best,axis=0).mean((0,2))))
 
 def order(a,s):
-    return [ii[np.argsort(-s[ii],kind='stable')] for c in range(12) for ii in [G[a.cls==c]]]
+    return [ii[np.argsort(-s[ii],kind='stable')] for c in range(12) for ii in [np.flatnonzero(a.cls==c)]]
 
 def calc(a,ids,hit):
     ret=np.empty((12,len(a.w),10))
     for c,ix in enumerate(ids):
         ok=hit[:,ix]>=0
-        ret[c]=R.paired(a.w,a.gt_n[:,c],IM[ix],np.nonzero(ok)[1],np.r_[0,ok.sum(1).cumsum()])
+        ret[c]=R.paired(a.w,a.gt_n[:,c],a.im[ix],np.nonzero(ok)[1],np.r_[0,ok.sum(1).cumsum()])
     return ret
 
 def evaluate(a,k):
@@ -199,14 +200,14 @@ def evaluate(a,k):
 # Types 0,1 = stable FP,TP. Type 2 = activation/deactivation (not in C,D).
 # Channels = C,D,O-,O+,FP-FP inv,TP-TP inv,rematch-related inv.
 @njit
-def scan(idx,old,new,types,weights):
+def scan(idx,new,types,weights,image):
     n=len(idx)
     tree=np.zeros((3,n+1),np.int64)
     sums=np.zeros(3,np.int64)
     out=np.zeros(7,np.int64)
     byrow=np.zeros((n,2),np.int64)
     for j in range(n):
-        row=idx[j]; q=types[row];w=weights[row//100]
+        row=idx[j]; q=types[row];w=weights[image[row]]
         if w==0:continue
         for r in range(3):
             p=new[row]+1
@@ -231,11 +232,11 @@ def scan(idx,old,new,types,weights):
     return out,byrow
 
 @njit
-def bootstrap(idx,new,types,W):
+def bootstrap(idx,new,types,W,image):
     # Same counts with scene multiplicity products. No pair of copies of one row.
     out=np.zeros((len(W),7),np.int64)
     for j in range(len(W)):
-        out[j]=scan(idx,new,new,types,W[j])[0]
+        out[j]=scan(idx,new,types,W[j],image)[0]
     return out
 
 @njit
@@ -265,14 +266,14 @@ def stratum(idx,rank,types,tag,nset):
     return out
 
 @njit
-def within_image(idx,local,types):
-    tree=np.zeros((700,2,101),np.int32)
+def within_image(idx,local,types,image,n_image):
+    tree=np.zeros((n_image,2,101),np.int32)
     sums=np.zeros((700,2),np.int64)
     out=np.zeros(4,np.int64)
     for row in idx:
         q=types[row]
         if q==2:continue
-        u=row//100;r=1-q;p=local[row]+1
+        u=image[row];r=1-q;p=local[row]+1
         rev=sums[u,r]
         while p>0:
             rev-=tree[u,r,p];p-=p&-p
@@ -334,26 +335,26 @@ def movement(a,mask,delta):
     out={}
     for name,q in [('up',delta>0),('down',delta<0),('same',delta==0)]:
         b=mask&q
-        out[name]=dict(rows=b.sum(),sum=delta[b].sum(),quantiles=quant(delta[b]),images=len(set(IM[b])),scenes=len(set(a.sid[b])))
+        out[name]=dict(rows=b.sum(),sum=delta[b].sum(),quantiles=quant(delta[b]),images=len(set(a.im[b])),scenes=len(set(a.sid[b])))
     return out
 
-def reversals(a,old,new,bootstrap95=False):
+def reversals(a,old,new,bootstrap95=False,strict_only=False):
     sums=np.zeros((10,7),np.int64)
     by=np.zeros((12,10,7),np.int64)
     im=np.zeros((10,4),np.int64)
     fold=np.zeros_like(im)
     tieb=np.zeros((10,2,4),np.int64)
     grp=np.zeros((10,3,2,2,4),np.int64)
-    for t in range(10):
+    for outi,t in enumerate([9] if strict_only else range(10)):
         stable=(old.hit[t]>=0)==(new.hit[t]>=0)
         ty=np.where(stable,(old.hit[t]>=0).astype(int),2)
         for c,ix in enumerate(old.ids):
-            x,byrow=scan(ix,old.rank,new.rank,ty,a.w[0])
+            x,byrow=scan(ix,new.rank,ty,a.w[0],a.im)
             by[c,t]=x
             sums[t]+=x
             checks=symmetry(ix,new.rank,ty,byrow)
             assert checks[1]==x[0]-x[1] and checks.sum()==0
-            im[t]+=within_image(ix,new.local,ty)
+            im[t]+=within_image(ix,new.local,ty,a.im,len(a.stems))
             fc=stratum(ix,new.rank,ty,a.fold,5)
             fold[t]+=np.trace(fc,axis1=0,axis2=1)
             tieb[t,0]+=ties(ix,old.s,new.rank,ty,True)
@@ -362,6 +363,8 @@ def reversals(a,old,new,bootstrap95=False):
                 table=stratum(ix,new.rank,ty,tag,2)
                 assert np.array_equal(table.sum((0,1)),x[:4])
                 grp[t,k]+=table
+    if strict_only:
+        sums,by,im,fold,tieb,grp=sums[-1:],by[:,-1:],im[-1:],fold[-1:],tieb[-1:],grp[-1:]
     rates=np.divide(sums[:,:2],sums[:,2:4])
     delta=old.rank-new.rank
     res=dict(counts=sums,rates=rates,net=sums[:,0]-sums[:,1],by_class=by,
@@ -369,7 +372,7 @@ def reversals(a,old,new,bootstrap95=False):
              ordered_subgroups=grp,tie_reversals=tieb,rank95={k:movement(a,ty==j,delta) for j,k in enumerate(['fp','tp'])})
     if bootstrap95:
         allc=np.zeros((601,7),np.int64)
-        for ix in old.ids:allc+=bootstrap(ix,new.rank,ty,a.w[:601])
+        for ix in old.ids:allc+=bootstrap(ix,new.rank,ty,a.w[:601],a.im)
         assert np.array_equal(allc[0],sums[-1])
         res['paired95']=paired_count(allc)
     return res
@@ -422,7 +425,7 @@ def count_events(a,o,n):
     for t in range(10):
         def claims(b):
             r=np.flatnonzero(b.hit[t]>=0)
-            key=(IM[r]*12+a.cls[r])*10000+b.hit[t,r].astype(int)
+            key=(a.im[r]*12+a.cls[r])*10000+b.hit[t,r].astype(int)
             assert len(set(key))==len(r)
             return dict(zip(key,r))
         x,y=claims(o),claims(n)
@@ -432,7 +435,7 @@ def count_events(a,o,n):
     return dict(events=out,Y_old=yo.mean(),Y_new=yn.mean(),abs_Y=np.abs(yo-yn).mean(),Z=a.z.mean(),
                 abs_Z_Yold=np.abs(a.z-yo).mean(),abs_Z_Ynew=np.abs(a.z-yn).mean())
 
-def compare(a,old,new,pair=True,boot=False):
+def compare(a,old,new,pair=True,boot=False,strict_only=False):
     out=effect(new.ap-old.ap)
     out['events']=count_events(a,old,new)
     out['envelope']=envelope(a,old,new)
@@ -441,7 +444,7 @@ def compare(a,old,new,pair=True,boot=False):
         backward=calc(a,old.ids,new.hit)
         out.update(sort=summary(metrics(forward-old.ap)),rematch=summary(metrics(new.ap-forward)),
                    reverse_sort=summary(metrics(new.ap-backward)),reverse_rematch=summary(metrics(backward-old.ap)),
-                   interaction=summary(metrics(forward-old.ap-new.ap+backward)),pairs=reversals(a,old,new,boot))
+                   interaction=summary(metrics(forward-old.ap-new.ap+backward)),pairs=reversals(a,old,new,boot,strict_only))
     return out
 
 def loss(a,stage):
