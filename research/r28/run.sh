@@ -30,9 +30,21 @@ if systemctl --user is-active --quiet "$cf"; then
     ctl="$(systemctl --user show "$cf" -p ControlGroup --value)"
     cpus="/sys/fs/cgroup$ctl/cgroup.procs"
     test -r "$cpus"
+    seen=0
     while read -r proc; do
-        [ ! -r "/proc/$proc/status" ] || awk '/^Cpus_allowed_list:/{if ($2 !~ /^(0|1|0-1)$/) exit 1}' "/proc/$proc/status"
+        comm="$(cat "/proc/$proc/comm" 2>/dev/null || true)"
+        # The waiting bash/time/timeout orchestrators may have a wide affinity;
+        # verify all actual trainer threads, not the nominal cgroup property.
+        case "$comm" in
+            python*)
+                for thread in /proc/"$proc"/task/*/status; do
+                    [ -r "$thread" ] || continue
+                    awk '/^Cpus_allowed_list:/{if ($2 !~ /^(0|1|0-1)$/) exit 1;print FILENAME,$2}' "$thread" >> "$here/start.txt"
+                    seen=1
+                done ;;
+        esac
     done < "$cpus"
+    if [ "$seen" = 0 ]; then echo "CF trainer thread affinity not observed; park" >> "$here/guard.txt"; exit 75; fi
     cfon=1
 fi
 test ! -e "$here"/attempted
