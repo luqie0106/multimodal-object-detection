@@ -1,0 +1,52 @@
+{
+  "approval": "Sentinel_f8af5a862ed881918c9b957092b9295e",
+  "unit": "mmd-rf2-full-exploratory-20261216b-fresh.service",
+  "before": {
+    "ActiveState": "deactivating",
+    "SubState": "stop-sigterm",
+    "InvocationID": "81bc23ba3f25410f9fb20bad7495db3c",
+    "MainPID": "523394",
+    "ControlPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0"
+  },
+  "after": {
+    "ActiveState": "failed",
+    "SubState": "failed",
+    "InvocationID": "81bc23ba3f25410f9fb20bad7495db3c",
+    "MainPID": "0",
+    "ControlPID": "0",
+    "Result": "exit-code",
+    "ExecMainStatus": "1"
+  },
+  "stop_cli_exit": 0,
+  "gpu_lock_released": true,
+  "gpu_compute_processes": "",
+  "terminal": {
+    "outcome": "ENGINEERING_STOP",
+    "error": "InterruptedError(15)",
+    "A_scientific_verdict": "STOP",
+    "approval": "Sentinel_64e00f91b3fc8191a8049314b975c135",
+    "exploratory": true,
+    "production": false,
+    "exported": false,
+    "result": null,
+    "gpu_lock_seconds": 166.91861906892154,
+    "wall_seconds": 167.65349346701987,
+    "cpu_core_seconds": 239.079063,
+    "memory_peak_bytes": 6020820992,
+    "swap_max": 0,
+    "disk_bytes": 103779,
+    "limits": {
+      "gpu_s": 16920,
+      "cpu_core_s": 25200,
+      "service_s": 18600,
+      "ram": 10737418240,
+      "reserved": 5153960755,
+      "disk": 6442450944,
+      "swap": 0
+    }
+  },
+  "owner_cancelled": true,
+  "recorded_at": 1797432521.288897
+}

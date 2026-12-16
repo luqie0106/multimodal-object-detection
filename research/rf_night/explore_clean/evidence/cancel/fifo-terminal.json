@@ -1,0 +1,43 @@
+{
+  "paused": false,
+  "task": {
+    "spec": {
+      "id": "rf2-full-exploratory-20261216b-fresh",
+      "directory": "/home/luqie/projects/mmd/runs/research/rf2-full-exploratory-20261216b-fresh/fifo",
+      "cwd": "/home/luqie/projects/mmd",
+      "gpu": false,
+      "authorized": true,
+      "stages": [
+        {
+          "name": "gate",
+          "argv": [
+            "/usr/bin/python3",
+            "-Bu",
+            "/home/luqie/projects/mmd/runs/research/rf2-full-exploratory-20261216b-fresh/src/full_explore.py",
+            "dispatch"
+          ],
+          "resume_argv": [
+            "/usr/bin/python3",
+            "-Bu",
+            "/home/luqie/projects/mmd/runs/research/rf2-full-exploratory-20261216b-fresh/src/full_explore.py",
+            "dispatch"
+          ]
+        }
+      ],
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "OMP_NUM_THREADS": "1"
+      }
+    },
+    "status": "done",
+    "stage": 1,
+    "added": 1797432352.7908635,
+    "started": 1797432353.4887006,
+    "pid": null,
+    "exit_code": 0,
+    "resume": false,
+    "restart_recoveries": 0,
+    "finished": 1797432521.3085475
+  }
+}
