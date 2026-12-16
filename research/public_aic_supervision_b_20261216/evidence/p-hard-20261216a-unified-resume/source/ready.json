@@ -1,0 +1,38 @@
+{
+  "owner_approval": "Sentinel_877be9ea2f28819188a9539d853c20e3",
+  "state": "PREPARED_NOT_QUEUED",
+  "source": "d72fecb327381e2ef2b42b3feafc2be9513314ed",
+  "amendment": "bdbee9170a638f7266a031392b5f0428fbf59fc5",
+  "budget": {
+    "gpu_lock_seconds": 360,
+    "cpu_core_seconds": 720,
+    "wall_seconds": 600,
+    "memory_bytes": 7516192768,
+    "reserved_bytes": 4294967296,
+    "disk_bytes": 1610612736
+  },
+  "prior_attempt_receipts": [
+    "5fb5faad3ac9dca80272fb12a2e52e8da851b1ad25dec9dda519cd62ae65bdcf",
+    "6368fca75856e29b530384ffb5fbfdf5081c0b203dbcabf6402a58f9975327b2"
+  ],
+  "prior_charged": {
+    "gpu_lock_seconds": 0.0,
+    "cpu_core_seconds": 29.675,
+    "wall_seconds": 33.027,
+    "disk_bytes": 520192,
+    "memory_peak_bytes": 1423937536
+  },
+  "files": {
+    "budget.py": "2ff25a406cfc16362345c78969d2c8aa4de5d9d81145200a78ba4ca5236b6466",
+    "export.py": "759f323655e79895ef66050fbcf332f85afd2842555aeac6d8bf2fd3071bdf48",
+    "queue_ph.py": "aa979b9e4f080d792f43c91299e5f086fd844ca5c79920290bedab729d99a4af",
+    "run.py": "52c658fd816197ec08bbf761b2b32b1616b69a8129428c1850c4380c50fb5397",
+    "score.py": "249439819094fc14d63285b9b3bcfc5ffb36deaba86e529c18afd5ade2c401df",
+    "seam.py": "0e28356c05407e1ec7b4d7d751216e261b2c4b6dc428c919bfee27ae67490673",
+    "train.py": "3876f63690181396a254390df5d87159a650f8c4105e53139f12c2fe35fcb8af",
+    "P_HARD_PROTOCOL.md": "cc05543c0dcd68bfb773b7c1a6d5d2225ed43f04899b1c05e4cc02415223b9a9",
+    "P_HARD_AMENDMENT.md": "90ef5123c1955956d20944ab155971eaa09f93e8fc48ce2a11077043cc08cfd5",
+    "P_HARD_UNIFIED_AMENDMENT.md": "b676e1aa88f56774979bf10023775d69ec78a6b28fd7e15b5a5b79324b7a54cc",
+    "diagnosis.json": "229b37af348988840d9addb551dbfaae8116352e29e028f0161d1249dcc0716f"
+  }
+}

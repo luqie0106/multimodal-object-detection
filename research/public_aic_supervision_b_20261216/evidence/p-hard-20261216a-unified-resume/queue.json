@@ -1,0 +1,40 @@
+{
+  "approval": "Sentinel_877be9ea2f28819188a9539d853c20e3",
+  "inherited_holds": [
+    "ecdet-dense-a700-20261216a",
+    "rf2-full-after-irx-deferred-20261216a"
+  ],
+  "row": {
+    "spec": {
+      "id": "p-hard-20261216a-unified-resume",
+      "directory": "/home/luqie/projects/mmd/runs/research/p-hard-20261216a-unified-resume/fifo",
+      "cwd": "/home/luqie/projects/mmd",
+      "gpu": false,
+      "authorized": true,
+      "stages": [
+        {
+          "name": "p_hard",
+          "argv": [
+            "/usr/bin/python3",
+            "-Bu",
+            "/home/luqie/projects/mmd/runs/research/p-hard-20261216a-unified-resume/source/queue_ph.py",
+            "execute"
+          ],
+          "resume_argv": [
+            "/usr/bin/python3",
+            "-Bu",
+            "/home/luqie/projects/mmd/runs/research/p-hard-20261216a-unified-resume/source/queue_ph.py",
+            "execute"
+          ]
+        }
+      ],
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    },
+    "status": "queued",
+    "added": 1797428275.8053875,
+    "stage": 0
+  }
+}
