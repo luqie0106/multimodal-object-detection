@@ -1,0 +1,111 @@
+ActiveState=failed
+SubState=failed
+InvocationID=02704598918e4771beab7444bfe200b6
+RuntimeMaxUSec=14min 40s
+MainPID=0
+Result=exit-code
+ExecMainStartTimestampMonotonic=870230096854
+ExecMainExitTimestampMonotonic=870237852807
+ExecMainCode=1
+ExecMainStatus=1
+MemoryMax=3221225472
+MemorySwapMax=0
+LimitCPU=710
+Nice=19
+IOSchedulingClass=3
+CPUAffinity=6
+paused False held IDs ['ecdet-dense-a700-20261216a', 'rf2-full-after-irx-deferred-20261216a']
+queue row {"added": 1797415808.7426417, "exit_code": 0, "finished": 1797415816.8421614, "pid": null, "restart_recoveries": 0, "resume": false, "spec": {"authorized": true, "cwd": "/home/luqie/projects/mmd", "directory": "/home/luqie/projects/mmd/runs/research/rf2-hx-r3-20261216a/fifo", "gpu": false, "id": "rf2-hx-r3-20261216a", "stages": [{"argv": ["/bin/bash", "/home/luqie/projects/mmd/runs/research/rf2-hx-r3-20261216a/launch.sh"], "name": "jointR3", "resume_argv": ["/bin/bash", "/home/luqie/projects/mmd/runs/research/rf2-hx-r3-20261216a/launch.sh"]}]}, "stage": 1, "started": 1797415809.003958, "status": "done"}
+-rw------- 1 luqie luqie 0 Dec 16 18:10 runs/research/rf2-hx-r3-20261216a/joint-sealed.pkl
+absent admission.json
+absent seal.json
+absent result.json
+absent joint-ledger.npz
+---- service.receipt ----
+2026-12-16T18:10:16+08:00
+source=f542a7998bc6a6f08f060f9ea8b02c0fc7a85d4f
+service_result=exit-code
+exit_code=exited
+exit_status=1
+invocation=02704598918e4771beab7444bfe200b6
+[cpu.stat]
+usage_usec 7429757
+user_usec 6986536
+system_usec 443220
+nice_usec 6979000
+core_sched.force_idle_usec 0
+nr_periods 78
+nr_throttled 2
+throttled_usec 860
+nr_bursts 0
+burst_usec 0
+[cpu.max]
+100000 100000
+[memory.peak]
+1133240320
+[memory.max]
+3221225472
+[memory.swap.max]
+0
+[memory.events]
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+[io.stat]
+not delegated
+Cpus_allowed_list:	6
+38625	/home/luqie/projects/mmd/runs/research/rf2-hx-r3-20261216a
+---- launch.txt ----
+2026-12-16T18:10:09+08:00
+source f542a7998bc6a6f08f060f9ea8b02c0fc7a85d4f
+ActiveState=active
+SubState=running
+InvocationID=02704598918e4771beab7444bfe200b6
+RuntimeMaxUSec=14min 40s
+MainPID=496500
+AllowedCPUs=6
+MemoryMax=3221225472
+MemorySwapMax=0
+Environment=CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 FROZEN_SHA=f542a7998bc6a6f08f060f9ea8b02c0fc7a85d4f
+LimitCPU=710
+Nice=19
+IOSchedulingClass=3
+CPUAffinity=6
+StandardOutput=append
+Cpus_allowed_list:	6
+100000 100000
+3221225472
+0
+---- approved_runtime.json ----
+Owner approval verified on TX; chat delivery identifier omitted from repository. Original checksum below.
+---- frozen.sha256 ----
+9f998b8358e7735722b2d5f48253c2e23f902a7a3da79446e4c79620d865223f  PREPARED.md
+2550073b7188b553f0510f2701929c96139eedcbd2bddf7176e6352d68529ce9  approved_runtime.json
+2a39dac1087625639d67da35852d49233cbb10d65abe22ff28c5cd9cb31032c1  fifo.json
+38fc20c888c79ee18e07eec37c610e5e144f3ca0c883497e7be7d6fa39b0c90e  launch.sh
+b4d52c4828ed576d326105c5ac26ce852787cba2b94ba938e8d3dfd10b79ff0c  prepare_decode.py
+6fd94c4f43a0060607f59501ffc15e0aea5da59ef3bd6bcb633a139e9a49f3ad  prepare_score.py
+420e31fbef697cbc41289c5ccabeb1794f6dad9a9f67d1e43438f5b331053f71  receipt.sh
+87a8fb1762a44ad872ab292abfe615a41e075931fb4eb5b419da6cb5e93ca618  service.sh
+a3b1dfb769738120f905394b9a8bdc2141ab37251a21174749ad0db1c73c9d1e  source
+---- run.log ----
+prepare_decode start 2026-12-16T18:10:09+08:00; CPU cgroup ceiling remaining 699
+Traceback (most recent call last):
+  File "/home/luqie/projects/mmd/runs/research/rf2-hx-r3-20261216a/prepare_decode.py", line 234, in <module>
+    run()
+  File "/home/luqie/projects/mmd/runs/research/rf2-hx-r3-20261216a/prepare_decode.py", line 194, in run
+    assert np.array_equal(y,z0['Y']) and np.array_equal(x,z0['X']),'base source mismatch'
+AssertionError: base source mismatch
+---- systemd-run.exit ----
+1
+a06ade6d205de96c308e9646fdca7670a954d14cc419ec9223c432454f4ad650  service.receipt
+bb6e7dc09424d0d3d4d61c49f0789eeef813e069d9ebed15b7e5f2cd4a8bcb1c  launch.txt
+2550073b7188b553f0510f2701929c96139eedcbd2bddf7176e6352d68529ce9  approved_runtime.json
+2f0e10d2d40c7ec4f899fbd7e75c98f548cff0d2df62384adc66939c209651c3  frozen.sha256
+787779931d1ddc91f5d7478d3a827e1ea04c14746eed5c97fba4cb1d3a2d0d62  run.log
+4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865  systemd-run.exit
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  joint-sealed.pkl
