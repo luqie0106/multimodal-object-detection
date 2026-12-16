@@ -1,0 +1,120 @@
+2026-12-16T14:57:37+08:00
+ActiveState=active
+SubState=exited
+Result=success
+ExecMainExitTimestamp=Wed 2026-12-16 14:57:36 CST
+ExecMainCode=1
+ExecMainStatus=0
+MemoryPeak=5807931392
+2026-12-16T14:57:36+08:00
+elapsed_ns 12167381736785
+locked_ns 12128362309555
+exit 0
+usage_usec 9088224335
+user_usec 7595259589
+system_usec 1492964746
+nice_usec 7546645000
+core_sched.force_idle_usec 0
+nr_periods 121674
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+memory.peak
+5807931392
+memory.swap.peak
+0
+memory.events
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+sock_throttled 0
+171839488	/home/luqie/projects/mmd/runs/research/r26-a-cfmrc-20261216
+Custody OK; 4 Final EMA, 8 native/black streams, 3 splits verified. Stage 1 stop [False, False, False] [-0.4752445574968931, -1.4285044011451902, 0.06994459475999548]
+{
+  "verified_assets": {
+    "real": [
+      [
+        "real.pth",
+        "624e1dd320fd395e59d53cf6fa09edf88d992bc37eeadf6c4458e010d47bbdc9",
+        31810915
+      ],
+      [
+        "real-native.json.gz",
+        "643450c487f42841eb9606ce3eb19f3b0713120eecac6309b863dc683a69fc34",
+        6422452
+      ],
+      [
+        "real-black.json.gz",
+        "dae1beb8e54a40edaf49e726013707d2dfb2bff2f86fcf0e5ecec55581565737",
+        6444821
+      ]
+    ],
+    "rgb": [
+      [
+        "rgb.pth",
+        "560f7f508759718e45bcaeebb8bedfcdf2ce62dfc020bb0040cec27d3aba1a14",
+        31810915
+      ],
+      [
+        "rgb-native.json.gz",
+        "57304756d5edbaaae50b46999cf50bb14bceaf0e51b307ccc6628cf1d1d00adf",
+        3297132
+      ],
+      [
+        "rgb-black.json.gz",
+        "2b6ffe9bf928054496cacc624ef0eeea84b10fc6a2a7b46f5b4a9fd7791db160",
+        3303306
+      ]
+    ],
+    "real2": [
+      [
+        "real2.pth",
+        "ed05f7ec65de9b01e0f92826ee37ec38ba0f424884ee66778970589e779998a3",
+        31810915
+      ],
+      [
+        "real2-native.json.gz",
+        "ad8c6d80bb5408aa3578e42934bc9e784930999f31c7e2908c6602ab6b441b60",
+        3281946
+      ],
+      [
+        "real2-black.json.gz",
+        "1a73465a65b7589d1cb0c3874382f8ebd061ff9810f475551d5883ae44b53aca",
+        3274852
+      ]
+    ],
+    "realA": [
+      [
+        "realA.pth",
+        "eb86b37d3658dd851cca74b49766bfc8531434c8d0d08c1933e18e90197ec6de",
+        31810915
+      ],
+      [
+        "realA-native.json.gz",
+        "47f1d39325220cb58c0aa6b40504228b14fe616e529f04b311bd7aa06c40edac",
+        6048685
+      ],
+      [
+        "realA-black.json.gz",
+        "6a6f548c49d9a933095033ef3fe96f42b0b8e5041026188ea83b143dd15c3623",
+        6049620
+      ]
+    ]
+  },
+  "terminal_mAP_deltas_pp": [
+    -0.4752445574968931,
+    -1.4285044011451902,
+    0.06994459475999548
+  ],
+  "seed_init": {
+    "real": "250df26e942884f0b59f86674b57c6a7764153fbff1fbad71268fe1a17da7ecd",
+    "rgb": "250df26e942884f0b59f86674b57c6a7764153fbff1fbad71268fe1a17da7ecd",
+    "real2": "6386be6b88887ed1afec0f84bc5065aa8b5030d8f16e5b039f35cb2fde949548",
+    "realA": "250df26e942884f0b59f86674b57c6a7764153fbff1fbad71268fe1a17da7ecd"
+  },
+  "checked": "4×30 epochs/5040 updates, source+checkpoint identity, all exported streams, freeze manifests, stored gate parity"
+}
