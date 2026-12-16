@@ -32,7 +32,11 @@ def run():
  routed=0; plan={};stamps={}
  for stem,name in names.items():
   f=TEST/name
-  assert f.resolve().is_relative_to(TEST.resolve()) and name==Path(name).name
+  # IDs in the unchanged official manifest are canonical visible/<basename>, not bare names.
+  n=Path(name); v=(TEST/'visible').resolve(strict=True)
+  assert n.parts==('visible',n.name) and name==f'visible/{n.name}'
+  assert v.parent==TEST.resolve(strict=True) and v.name=='visible'
+  assert f.resolve(strict=True).parent==v and not f.is_symlink() and f.is_file()
   st=stamp(f);assert st[2]==files[name]['bytes'] and sha(f)==files[name]['sha256'] and st==stamp(f),name
   stamps[stem]=st
   rows=b[stem];assert all(map(valid_box,rows))

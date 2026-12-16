@@ -4,10 +4,16 @@ from pathlib import Path
 
 SOURCE=Path(__file__).resolve().parent
 ROOT=Path.cwd().resolve();RUN=SOURCE.parent
-ID="k-ecdet1400-realhs-20261216a"
+ID="k-ecdet1400-realhs-20261216a-receipt-resume"
+FIRST_ID="k-ecdet1400-realhs-20261216a"
+FIRST_SOURCE="e36bc624a5b67acdd0817b1373b2e894c94f7ef7"
+FIRST_COMPLETE_SHA="743ee3078c1c346d3ba2300d54b873507e3742c57e763602384a70cbd2924322"
+# Conservative debit for the read-only identity diagnosis and any control/transfer overhead.
+DIAG_CPU=15.0
+DIAG_WALL=30.0
 SLOT="P13-swap3-ECDet1400-K"
 DESIGN="f84c70fd7ecd1d78e6f2a13a15d420e61bdab7cf"
-APPROVAL="Sentinel_eac39cf044008191b09039eaf24f9c75"
+APPROVAL="Sentinel_6c91bd04d5788191b618df6bdc874f97"
 LEFT=json.loads((SOURCE/'inputs.json').read_text())
 CONTRACTS=json.loads((SOURCE/'sam-contracts.json').read_text())
 OLD_S0=LEFT['s0_sha'];ANCHOR=LEFT['zip_sha']
