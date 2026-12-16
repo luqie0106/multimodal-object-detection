@@ -44,7 +44,7 @@ def append():
     spec=importlib.util.spec_from_file_location("original_fifo",SCRIPT)
     fifo=importlib.util.module_from_spec(spec); spec.loader.exec_module(fifo)
     assert str(QUEUE)==fifo.DEFAULT
-    argv=['/usr/bin/python3','-IBu',str(SRC/'fifo.py'),'execute']
+    argv=['/usr/bin/python3','-Bu',str(SRC/'fifo.py'),'execute']
     task=dict(id=ID,directory=str(JOB/'fifo'),cwd=str(ROOT),gpu=False,authorized=True,
               stages=[dict(name='z_roi_b700',argv=argv,resume_argv=argv)],
               env=dict(CUDA_VISIBLE_DEVICES='',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1'))
