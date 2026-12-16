@@ -1,0 +1,35 @@
+{
+  "status": "error",
+  "outcome": "ENGINEERING_STOP",
+  "academic_decision": null,
+  "error": "RuntimeError('train-T exited 1. Inspect bounded log.')",
+  "protocol": "7b58c097bf9b272c55c19e7f9dd54546113d27a5",
+  "source": "b70ee26c0353d3eb7ec6e357d6c932b7bd303591",
+  "budget": {
+    "wall_s": 1259.79,
+    "gpu_train_s": 490,
+    "gpu_export_s": 210,
+    "cpu_core_s": 1439.827,
+    "memory_bytes": 7516192768,
+    "vram_reserved_bytes": 4294967296,
+    "disk_bytes": 2684354560
+  },
+  "stages": [
+    "admit"
+  ],
+  "A0_charge": {
+    "cpu": 0.173,
+    "wall": 0.21
+  },
+  "gpu_lock_seconds": 7.028710633981973,
+  "gpu_train_seconds": 7.028710633981973,
+  "gpu_export_seconds": 0.0,
+  "cpu_core_seconds": 8.425535,
+  "wall_seconds": 8.43522694602143,
+  "memory_peak_bytes": 2623451136,
+  "new_bytes": 233472,
+  "process_exit_code": 1,
+  "outcome_artifacts": {
+    "inputs.json": "e3d1353412f57757f03e04a79b69222adc0eb3b056984a7958a8e8887fdc56c5"
+  }
+}

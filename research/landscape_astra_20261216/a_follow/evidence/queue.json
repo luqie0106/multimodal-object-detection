@@ -1,0 +1,44 @@
+{
+  "source": "b70ee26c0353d3eb7ec6e357d6c932b7bd303591",
+  "approval": "Sentinel_724ff930efc48191b133bf345123eb12",
+  "row": {
+    "spec": {
+      "id": "landscape-a-short-20261216a",
+      "directory": "/home/luqie/projects/mmd/runs/research/landscape-a-short-20261216a/fifo",
+      "cwd": "/home/luqie/projects/mmd",
+      "gpu": false,
+      "authorized": true,
+      "stages": [
+        {
+          "name": "A_T_then_conditional_P",
+          "argv": [
+            "/usr/bin/python3",
+            "-IBu",
+            "/home/luqie/projects/mmd/runs/research/landscape-a-short-20261216a/source/enqueue.py",
+            "execute"
+          ],
+          "resume_argv": [
+            "/usr/bin/python3",
+            "-IBu",
+            "/home/luqie/projects/mmd/runs/research/landscape-a-short-20261216a/source/enqueue.py",
+            "execute"
+          ]
+        }
+      ],
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      }
+    },
+    "status": "queued",
+    "stage": 0,
+    "added": 1797418691.7256
+  },
+  "prior_runnable_tasks": 0,
+  "holds_left_intact": [
+    "ecdet-dense-a700-20261216a",
+    "rf2-full-after-irx-deferred-20261216a"
+  ]
+}
