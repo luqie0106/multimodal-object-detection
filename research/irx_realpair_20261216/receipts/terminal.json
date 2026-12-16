@@ -1,0 +1,286 @@
+{
+  "complete": {
+    "hedges_in_top100": 5430,
+    "primaries_displaced": 5407,
+    "exit_code": 0,
+    "images": 1000,
+    "classes": 12,
+    "crc_pass": true,
+    "zip_path": "/home/luqie/projects/mmd/runs/production/irx-realpair-hs-20261216a/delivery/results.zip",
+    "zip_sha256": "cd00b54af754a7ef1f2ad90730f6b3a16ed5a95d0ff85a50fde57257026c8ca7",
+    "boxes": 100000,
+    "max_rows": 100,
+    "submitted": false,
+    "status": "complete",
+    "anchor_sha256": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+    "anchor_exact": true,
+    "anchor_reused": true,
+    "resources": {
+      "cpu_core_seconds": 724.486596,
+      "gpu_lock_seconds": 293.32156265107915,
+      "service_wall_seconds": 737.9486901800847,
+      "memory_peak_bytes": 5699723264,
+      "disk_bytes": 15144113,
+      "stages": {
+        "fusion-resume": {
+          "exit_code": 0,
+          "wall_seconds": 430.431364202057
+        },
+        "sam": {
+          "exit_code": 0,
+          "wall_seconds": 293.2616103820037
+        },
+        "emit": {
+          "exit_code": 0,
+          "wall_seconds": 7.107068298966624
+        }
+      },
+      "original_attempt": {
+        "cpu_core_seconds": 5.921513,
+        "gpu_lock_seconds": 0.0,
+        "service_wall_seconds": 7.0360332620330155,
+        "memory_peak_bytes": 135405568,
+        "disk_bytes": 44551,
+        "stages": {
+          "anchor": {
+            "exit_code": 0,
+            "wall_seconds": 6.0085001069819555
+          },
+          "fusion": {
+            "exit_code": 1,
+            "wall_seconds": 1.0030257169855759
+          }
+        }
+      },
+      "continuation_cpu_core_seconds": 718.565083,
+      "continuation_service_wall_seconds": 730.9126569180517
+    },
+    "gpu_lock_released": true,
+    "source_sha256": "213dc24b4ef5c82f8c8c4c6d219f60f420ce19dfd912d1e1a200ce0117f33c0a",
+    "A_handoff": {
+      "repair_verified_sha256": "736a8c41ed82a573e799a110d6d68ef50bcd6a45b737984eb50be7229d539b53",
+      "A_result_sha256": "9726f2f4febd4d8a9392bdadbc9a47f8c0e4678a2f5348ef996912ccbb111a52",
+      "A_log_sha256": "934c1f8e994f6ff16845b6c95cb7cde1ec14f52431bbfc899ada6cd46e861045",
+      "A_verdict": "STOP",
+      "A_checkpoint_sha256": "7ee09fd79e1cad14e757381cf26b6caf204d7aa45aa6350005cd5fdd0faec702",
+      "B_candidate_sha256": "e14f04135ac548de558c494e4b9dbda4af247319680f76cf7b5b0abdb8f82c47",
+      "ap_arrays_sha256": "2345d205a83fc65b1ea7c46cb723cd569dbf0805e30b0a84eda58d1395695a42",
+      "retrain": false,
+      "new_forward": false,
+      "run": "irx-realpair-hs-20261216a",
+      "recipe": "IRX Real-Real x2; single HS",
+      "rules_checked": true
+    },
+    "sam": {
+      "counts": {
+        "images_encoded": 1000,
+        "new_unique_prompts": 47859,
+        "rows_new": 47859,
+        "rows_left": 49790,
+        "rows_right": 2159,
+        "rows_base": 169
+      },
+      "peak_reserved_bytes": 3758096384,
+      "wall_s": 285.1898403100204,
+      "exit_code": 0,
+      "model_commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+      "detector_forward": 0
+    },
+    "fusion": {
+      "exit_code": 0,
+      "original_s0_exact_images": 1000,
+      "sources": [
+        {
+          "split": "Test1000",
+          "ir_mode": "real",
+          "images": 1000,
+          "rows_total": 299997,
+          "source_sha256": "9d6343133f83bf755429a363a0fc7066e22f52f85cc5e99d1e28bdfc37faf93b",
+          "checkpoint_path": "/home/luqie/projects/mmd/runs/research/irx-r12-20261213a/train/final.pth",
+          "checkpoint_sha256": "1eb8c4543b8855915ea87bd4a901809acdcffc7fb95d0d6aa43d67ccb6ebb826",
+          "train_split": "Train1400",
+          "config_sha256": "463f51b9594cc0219f8716073aa8e43952607d4ef0b70699556942928fd779f0",
+          "official_init_sha256": "be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c",
+          "ema_used": true,
+          "ema_updates": 35000,
+          "last_epoch": 49,
+          "identity_sha256": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931",
+          "adapter_sha256": "3f9b4b2bdaecb624041c4bdaae47bd84720e56397d80d6cc49cf31f17c9fa3a7",
+          "ir_stem_sha256": "4369876704ce4cf062f35124bc707e4f7c6c59c626a1b83a461369ca2a307be7",
+          "candidate_contract": {
+            "precision": "BF16 autocast forward, FP32 postprocess",
+            "input_size": [
+              1024,
+              1024
+            ],
+            "topk": 300,
+            "nms": false,
+            "coordinates": "clipped-original-normalized-cxcywh",
+            "color": "RGB + paired IR"
+          },
+          "row_format": [
+            "class",
+            "cx",
+            "cy",
+            "w",
+            "h",
+            "confidence"
+          ],
+          "labels_read": false,
+          "exit_code": 0,
+          "candidate_sha256": "a69a0fd2358a214dfac527b6ad7327930bd97b275c723b1d19a59637b049cb18",
+          "report_sha256": "ddbc4c06416855f6e0bc532bf9f2bfa4d7f6ac9391bcc9e9a663c513c476f52d",
+          "s0": "runs/production/irx-fixed-20261214b/fusion/P13-swap3-IRX-real/fused_predictions.json.gz",
+          "s0_sha": "b78ef0b7314f23e3a7fb27761abab3daec6c8271c558c58212a6002faa308b74",
+          "cache": "runs/production/irx-fixed-20261214b/geometry-cache/P13-swap3-IRX-real",
+          "cache_sha": "a82f46e53cfb321fb2b2acbe3e79b8b5f3ea85f2896b9ff4a70a1e57e9bf8413",
+          "zip_sha": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+          "zip_hs": "runs/production/irx-fixed-20261214b/delivery/P13-swap3-IRX-real-SAM33-Agree20-HS/results.zip",
+          "detector": "runs/production/irx-fixed-20261214b/detector/real"
+        },
+        {
+          "split": "Test1000",
+          "ir_mode": "real",
+          "images": 1000,
+          "rows_total": 299968,
+          "source_sha256": "2ba8e4602073982ff2a380398ee171a29078f559e9cc6de75fc2c962805cdeaf",
+          "checkpoint_path": "/home/luqie/projects/mmd/runs/production/irx-x-train2000-full50-20261214a/train/final.pth",
+          "checkpoint_sha256": "12a8108c18d35c9b1eba76f010b37310e3702f3619d4865c6c04e298b6bc1370",
+          "train_split": "Train2000",
+          "config_sha256": "fa1a08a178900b0057a5b3053ca1b3efc420ecf31ceb39936aaf6dc208b6afd7",
+          "official_init_sha256": "be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c",
+          "ema_used": true,
+          "ema_updates": 50000,
+          "last_epoch": 49,
+          "identity_sha256": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931",
+          "adapter_sha256": "3f9b4b2bdaecb624041c4bdaae47bd84720e56397d80d6cc49cf31f17c9fa3a7",
+          "ir_stem_sha256": "4369876704ce4cf062f35124bc707e4f7c6c59c626a1b83a461369ca2a307be7",
+          "candidate_contract": {
+            "precision": "BF16 autocast forward, FP32 postprocess",
+            "input_size": [
+              1024,
+              1024
+            ],
+            "topk": 300,
+            "nms": false,
+            "coordinates": "clipped-original-normalized-cxcywh",
+            "color": "RGB + paired IR"
+          },
+          "row_format": [
+            "class",
+            "cx",
+            "cy",
+            "w",
+            "h",
+            "confidence"
+          ],
+          "labels_read": false,
+          "exit_code": 0,
+          "candidate_sha256": "40d5f65f51e4676faec602a0901d2815948f5982ab09a2b44a484ab513d5eebb",
+          "report_sha256": "3232a425638489a3066c0ed81a43e8e845da69148af4d1f9fa2336997cb3fd56",
+          "s0": "runs/production/irx-full50-fixed-20261214a/fusion/P13-swap3-IRXFull50-real/fused_predictions.json.gz",
+          "s0_sha": "ecb88a8a6b61013c74ca13626142ba5263f994176face5a9711e70af004587a1",
+          "cache": "runs/production/irx-full50-fixed-20261214a/geometry-cache/P13-swap3-IRXFull50-real",
+          "cache_sha": "7ec811b51f757d0556211fb492b82c03b3940fc5de4aadee6aae87d77e84fa53",
+          "zip_sha": "8c9a866ff9975d71ba8f29fe0fa5eee828da81b4623ba8e2b988821bd4c4ec88",
+          "zip_hs": "runs/production/irx-full50-fixed-20261214a/delivery/P13-swap3-IRXFull50-real-SAM33-Agree20-HS/results.zip",
+          "detector": "runs/production/irx-full50-fixed-20261214a/detector/real"
+        }
+      ],
+      "same_slot": "IRX-real x2",
+      "pool_weight": 46.5,
+      "source_weights": [
+        [
+          "R45Final",
+          4.0
+        ],
+        [
+          "R45Best",
+          4.0
+        ],
+        [
+          "IRX-real",
+          2
+        ]
+      ],
+      "head": {
+        "path": "runs/research/mmd-r31-astra/models/RealCredit-full.joblib",
+        "sha256": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+        "n_features": 32,
+        "scope": "existing all-600 deployment fit; not the H600 OOF heads"
+      },
+      "pair_counts": {
+        "left": 249448,
+        "right": 254441,
+        "pairs": 113190,
+        "left_only": 136258,
+        "right_only": 141251,
+        "floor_drop": 0,
+        "nms_drop": 10245,
+        "out": 380454,
+        "surviving_singleton": 267461
+      },
+      "images": 1000,
+      "boxes": 99977,
+      "prediction_sha256": "454747beb247dcdfdac50d228d377ab10a51cdfb5d4a335dfee47c57033f2474",
+      "elapsed_seconds": 417.98508268396836,
+      "peak_rss_mib": 5251.44921875
+    },
+    "no_test_training": true,
+    "continuation_code_sha256": "dea38bca67fbf7f817c5ac754685c7e03906ff12787edb30369efa521574762a"
+  },
+  "anchor": {
+    "exit_code": 0,
+    "anchor_exact": true,
+    "images": 1000,
+    "anchor_sha256": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+    "pre_hs_sha256": "21de318e8110e54bc97b775b12bf2357827a253fd5ca2f43e33496eccbc4fb8b",
+    "cache_sha256": "a82f46e53cfb321fb2b2acbe3e79b8b5f3ea85f2896b9ff4a70a1e57e9bf8413"
+  },
+  "initial_failure": {
+    "status": "failed",
+    "exit_code": 1,
+    "error": "RuntimeError('fusion exit 1')",
+    "resources": {
+      "cpu_core_seconds": 5.921513,
+      "gpu_lock_seconds": 0.0,
+      "service_wall_seconds": 7.0360332620330155,
+      "memory_peak_bytes": 135405568,
+      "disk_bytes": 44551,
+      "stages": {
+        "anchor": {
+          "exit_code": 0,
+          "wall_seconds": 6.0085001069819555
+        },
+        "fusion": {
+          "exit_code": 1,
+          "wall_seconds": 1.0030257169855759
+        }
+      }
+    }
+  },
+  "terminal_gate": {
+    "status": "IRX_VERIFIED",
+    "receipt_sha256": "c37433d7eb657ce0df07800fd4c6cd3ed528f1feb338aaf7862e247c73455b9e",
+    "zip_sha256": "cd00b54af754a7ef1f2ad90730f6b3a16ed5a95d0ff85a50fde57257026c8ca7",
+    "zip_bytes": 2497268,
+    "resumed_child": "irx.continuation.child.json"
+  },
+  "terminal_child": {
+    "status": "CHILD_EXITED",
+    "unit": "mmd-irx-realpair-hs-resume-20261216a.service",
+    "exit_code": 0,
+    "begun": 1797411682.432366,
+    "ended": 1797412413.4558167,
+    "unit_status_after": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "InvocationID": "",
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainCode": "0",
+      "ExecMainStatus": "0"
+    }
+  }
+}
