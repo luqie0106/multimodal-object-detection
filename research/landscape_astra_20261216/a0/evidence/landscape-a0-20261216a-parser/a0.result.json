@@ -1,0 +1,3976 @@
+{
+  "approval": "Sentinel_3d26f28620d48191a6a8869d4981991d",
+  "areas": "unclipped original xywh width*height",
+  "assets_sha256": {
+    "/home/luqie/miniconda3/envs/fusion/lib/python3.10/site-packages/torchvision/transforms/v2/functional/_geometry.py": "e502f821d415ef63e4257eb573803933858babad22853401ea0d4f13db4caa63",
+    "/home/luqie/miniconda3/envs/fusion/lib/python3.10/site-packages/torchvision/transforms/v2/functional/_misc.py": "397bb8193085f62ff5973ed3eb680a704b3de1f6813bbc32626a543829e45046",
+    "runs/research/c3r-20261214a/A.json": "69f8802e854f4fb58b7cc062e6b04bbb57aa93d2f27dcb5d9896e55c9f661665",
+    "runs/research/c3r-20261214a/cfg/ecdet/ecdet_x_tx_1024_mmd.yml": "7ee8a1a0d69b3f6b7de9334e14a05fc7ffff344323282b001ad6225bd50db538",
+    "runs/research/c3r-20261214a/cfg/ecdet/ecdet_x_tx_1024_mmd_formal.yml": "463f51b9594cc0219f8716073aa8e43952607d4ef0b70699556942928fd779f0",
+    "runs/research/c3r-20261214a/split.json": "d17a87e550f0bef689b9fba5b6e3b46882f6c820addfdc6b75f66f314036f2d3",
+    "runs/research/ecdet_x_migration_20261209/source-guarded-04/ecdetseg/engine/data/dataset/coco_dataset.py": "2da84de09880ccb1f83dcc7dc1c6c198fdc9aef659560de4174028a819d86a87",
+    "runs/research/ecdet_x_migration_20261209/source-guarded-04/ecdetseg/engine/data/transforms/container.py": "9a083cf5fb54946787b4c7848dfc379e632e4c675d828a09bbc0523e83b359d9",
+    "runs/research/ecdet_x_migration_20261209/source-guarded-04/ecdetseg/engine/edgecrafter/criterion.py": "561e20b547f88937a875cd4553e517b20fbd558a826b7c0bf0edaa42af0d3e26",
+    "runs/research/native-g-paired-20261216a/C/train.json": "322e68dc8462f18a337952469a8bc2fa0444c18666227321995e12ad2cd01a3c",
+    "runs/val/mmd-r4a-scene-reviewed.json": "2f81b0167c74afae5fb2ae193dafdd32b49ffa26d9dcd754158fdb5207e9deb2"
+  },
+  "class_scenes": {
+    "animal": {
+      "000005_010_00000001": {
+        "nominal_mass": 2.01988416988417,
+        "share": 0.010414429573801754,
+        "unique_effective_gt": 4
+      },
+      "000005_013_00000001": {
+        "nominal_mass": 0.14835164835164835,
+        "share": 0.0007648942533196062,
+        "unique_effective_gt": 1
+      },
+      "000006_002_00000001": {
+        "nominal_mass": 7.892854631001183,
+        "share": 0.040695194267268586,
+        "unique_effective_gt": 99
+      },
+      "000006_004_00000104": {
+        "nominal_mass": 3.980417529330573,
+        "share": 0.020522849107687393,
+        "unique_effective_gt": 33
+      },
+      "000006_005_00000295": {
+        "nominal_mass": 0.7443609022556391,
+        "share": 0.0038378904640246907,
+        "unique_effective_gt": 6
+      },
+      "000006_007_00000211": {
+        "nominal_mass": 0.5833333333333334,
+        "share": 0.0030076397491641304,
+        "unique_effective_gt": 1
+      },
+      "000006_010_00000292": {
+        "nominal_mass": 3.6775150167628983,
+        "share": 0.01896109773010986,
+        "unique_effective_gt": 21
+      },
+      "000006_014_00000409": {
+        "nominal_mass": 0.9330628803245437,
+        "share": 0.004810829155429151,
+        "unique_effective_gt": 10
+      },
+      "000006_015_00000329": {
+        "nominal_mass": 0.583710407239819,
+        "share": 0.003009583924826163,
+        "unique_effective_gt": 6
+      },
+      "000008_007_00000868": {
+        "nominal_mass": 2.6327505827505826,
+        "share": 0.013574340518255453,
+        "unique_effective_gt": 14
+      },
+      "000008_012_00000001": {
+        "nominal_mass": 0.35,
+        "share": 0.0018045838494984783,
+        "unique_effective_gt": 2
+      },
+      "000008_017_00000001": {
+        "nominal_mass": 1.2878787878787878,
+        "share": 0.006640243602050678,
+        "unique_effective_gt": 5
+      },
+      "000008_035_00000001": {
+        "nominal_mass": 1.6161158493248045,
+        "share": 0.008332618744600168,
+        "unique_effective_gt": 3
+      },
+      "000008_037_00000453": {
+        "nominal_mass": 0.225,
+        "share": 0.001160089617534736,
+        "unique_effective_gt": 1
+      },
+      "000008_042_00000273": {
+        "nominal_mass": 0.5818181818181818,
+        "share": 0.0029998276978676,
+        "unique_effective_gt": 2
+      },
+      "000008_043_00000001": {
+        "nominal_mass": 2.147737682095116,
+        "share": 0.01107363638305184,
+        "unique_effective_gt": 19
+      },
+      "000012_008_00000163": {
+        "nominal_mass": 1.5641711229946524,
+        "share": 0.008064794132594422,
+        "unique_effective_gt": 15
+      },
+      "000012_010_00000001": {
+        "nominal_mass": 0.9678571428571429,
+        "share": 0.00499022676749069,
+        "unique_effective_gt": 4
+      },
+      "000012_015_00000253": {
+        "nominal_mass": 0.4166666666666667,
+        "share": 0.0021483141065458075,
+        "unique_effective_gt": 1
+      },
+      "000012_020_00000365": {
+        "nominal_mass": 0.625,
+        "share": 0.0032224711598187114,
+        "unique_effective_gt": 1
+      },
+      "000012_024_00000253": {
+        "nominal_mass": 0.5357142857142857,
+        "share": 0.002762118136987467,
+        "unique_effective_gt": 2
+      },
+      "000012_031_00000001": {
+        "nominal_mass": 0.9,
+        "share": 0.004640358470138944,
+        "unique_effective_gt": 6
+      },
+      "000012_034_00000321": {
+        "nominal_mass": 0.7352941176470589,
+        "share": 0.0037911425409631896,
+        "unique_effective_gt": 4
+      },
+      "000012_035_00000244": {
+        "nominal_mass": 1.6657738095238095,
+        "share": 0.008588652895954918,
+        "unique_effective_gt": 8
+      },
+      "000013_002_00000001": {
+        "nominal_mass": 1.1666666666666667,
+        "share": 0.006015279498328261,
+        "unique_effective_gt": 4
+      },
+      "000013_004_00000159": {
+        "nominal_mass": 0.5833333333333334,
+        "share": 0.0030076397491641304,
+        "unique_effective_gt": 1
+      },
+      "000013_010_00000232": {
+        "nominal_mass": 0.14251207729468598,
+        "share": 0.000734785694412769,
+        "unique_effective_gt": 2
+      },
+      "000013_011_00000076": {
+        "nominal_mass": 0.16071428571428573,
+        "share": 0.00082863544109624,
+        "unique_effective_gt": 1
+      },
+      "000013_021_00000083": {
+        "nominal_mass": 1.0909090909090908,
+        "share": 0.00562467693350175,
+        "unique_effective_gt": 8
+      },
+      "000013_023_00000001": {
+        "nominal_mass": 2.1807692307692306,
+        "share": 0.011243945523798211,
+        "unique_effective_gt": 6
+      },
+      "000013_030_00000001": {
+        "nominal_mass": 0.3269230769230769,
+        "share": 0.0016856002989820951,
+        "unique_effective_gt": 1
+      },
+      "000013_034_00000001": {
+        "nominal_mass": 1.561904761904762,
+        "share": 0.008053108879394569,
+        "unique_effective_gt": 5
+      },
+      "000013_044_00000001": {
+        "nominal_mass": 1.05,
+        "share": 0.0054137515484954345,
+        "unique_effective_gt": 7
+      },
+      "000013_046_00000001": {
+        "nominal_mass": 1.0129870129870129,
+        "share": 0.005222914295394483,
+        "unique_effective_gt": 8
+      },
+      "000013_048_00000001": {
+        "nominal_mass": 4.069613719613719,
+        "share": 0.02098274054889242,
+        "unique_effective_gt": 28
+      },
+      "000013_052_00000065": {
+        "nominal_mass": 1.2361111111111112,
+        "share": 0.006373331849419229,
+        "unique_effective_gt": 4
+      },
+      "000016_015_00000129": {
+        "nominal_mass": 1.4066520467836257,
+        "share": 0.007252633044256311,
+        "unique_effective_gt": 7
+      },
+      "000016_016_00000065": {
+        "nominal_mass": 0.8572580645161291,
+        "share": 0.004419983023080374,
+        "unique_effective_gt": 2
+      },
+      "000016_021_00000001": {
+        "nominal_mass": 3.669318181818182,
+        "share": 0.018918835227372033,
+        "unique_effective_gt": 15
+      },
+      "000016_030_00000069": {
+        "nominal_mass": 0.49624060150375937,
+        "share": 0.0025585936426831273,
+        "unique_effective_gt": 4
+      },
+      "000016_033_00000208": {
+        "nominal_mass": 0.07777777777777778,
+        "share": 0.00040101863322188405,
+        "unique_effective_gt": 1
+      },
+      "000016_042_00000261": {
+        "nominal_mass": 0.868997668997669,
+        "share": 0.00448051188207148,
+        "unique_effective_gt": 4
+      },
+      "000018_003_suppl_00000173": {
+        "nominal_mass": 0.4,
+        "share": 0.0020623815422839754,
+        "unique_effective_gt": 1
+      },
+      "000018_004_00000155": {
+        "nominal_mass": 0.6527777777777778,
+        "share": 0.0033656921002550985,
+        "unique_effective_gt": 2
+      },
+      "000018_007_00000001": {
+        "nominal_mass": 1.0666666666666667,
+        "share": 0.005499684112757267,
+        "unique_effective_gt": 3
+      },
+      "000018_008_00000001": {
+        "nominal_mass": 1.7936507936507937,
+        "share": 0.009247980725321,
+        "unique_effective_gt": 8
+      },
+      "000019_005_00000001": {
+        "nominal_mass": 2.1700280112044816,
+        "share": 0.011188564291368316,
+        "unique_effective_gt": 8
+      },
+      "000019_014_00000001": {
+        "nominal_mass": 0.36666666666666664,
+        "share": 0.0018905164137603106,
+        "unique_effective_gt": 1
+      },
+      "000019_018_00000001": {
+        "nominal_mass": 1.6220238095238095,
+        "share": 0.008363079914767608,
+        "unique_effective_gt": 7
+      },
+      "000019_028_00000273": {
+        "nominal_mass": 1.6888888888888889,
+        "share": 0.00870783317853234,
+        "unique_effective_gt": 4
+      },
+      "000019_044_00000001": {
+        "nominal_mass": 1.3257575757575757,
+        "share": 0.006835544884463933,
+        "unique_effective_gt": 10
+      },
+      "000023_008_00000068": {
+        "nominal_mass": 0.2857142857142857,
+        "share": 0.0014731296730599822,
+        "unique_effective_gt": 1
+      },
+      "000023_009_00000217": {
+        "nominal_mass": 0.5208333333333334,
+        "share": 0.002685392633182259,
+        "unique_effective_gt": 3
+      },
+      "000023_012_00000085": {
+        "nominal_mass": 1.75,
+        "share": 0.009022919247492392,
+        "unique_effective_gt": 6
+      },
+      "000032_003_00000001": {
+        "nominal_mass": 3.8143345216874627,
+        "share": 0.019666532784061996,
+        "unique_effective_gt": 18
+      },
+      "000279": {
+        "nominal_mass": 1.0114942528735633,
+        "share": 0.005215217693131892,
+        "unique_effective_gt": 10
+      },
+      "000347": {
+        "nominal_mass": 2.2083333333333335,
+        "share": 0.01138606476469278,
+        "unique_effective_gt": 3
+      },
+      "000348": {
+        "nominal_mass": 0.40476190476190477,
+        "share": 0.0020869337035016415,
+        "unique_effective_gt": 1
+      },
+      "000353": {
+        "nominal_mass": 1.08003663003663,
+        "share": 0.005568619026945331,
+        "unique_effective_gt": 3
+      },
+      "000404": {
+        "nominal_mass": 0.6055555555555555,
+        "share": 0.0031222165015132404,
+        "unique_effective_gt": 2
+      },
+      "000415": {
+        "nominal_mass": 0.13574660633484162,
+        "share": 0.0006999032383316658,
+        "unique_effective_gt": 2
+      },
+      "000426": {
+        "nominal_mass": 0.41025641025641024,
+        "share": 0.0021152631202912566,
+        "unique_effective_gt": 1
+      },
+      "000429": {
+        "nominal_mass": 0.8888888888888888,
+        "share": 0.004583070093964389,
+        "unique_effective_gt": 2
+      },
+      "000508": {
+        "nominal_mass": 1.180952380952381,
+        "share": 0.00608893598198126,
+        "unique_effective_gt": 6
+      },
+      "000519": {
+        "nominal_mass": 0.6279034690799397,
+        "share": 0.0032374413124163608,
+        "unique_effective_gt": 3
+      },
+      "000522": {
+        "nominal_mass": 0.81068524970964,
+        "share": 0.004179855739007592,
+        "unique_effective_gt": 4
+      },
+      "000542": {
+        "nominal_mass": 2.302331002331002,
+        "share": 0.011870712408589057,
+        "unique_effective_gt": 6
+      },
+      "000575": {
+        "nominal_mass": 4.517857142857143,
+        "share": 0.02329386295526097,
+        "unique_effective_gt": 9
+      },
+      "000581": {
+        "nominal_mass": 4.2605703120409,
+        "share": 0.021967303927890574,
+        "unique_effective_gt": 26
+      },
+      "000583": {
+        "nominal_mass": 4.1831529581529585,
+        "share": 0.021568143623613176,
+        "unique_effective_gt": 20
+      },
+      "000605": {
+        "nominal_mass": 0.3246753246753247,
+        "share": 0.0016740109921136162,
+        "unique_effective_gt": 2
+      },
+      "000610": {
+        "nominal_mass": 0.7843137254901961,
+        "share": 0.004043885377027402,
+        "unique_effective_gt": 2
+      },
+      "000761": {
+        "nominal_mass": 1.1483544746062093,
+        "share": 0.005920862681067646,
+        "unique_effective_gt": 12
+      },
+      "000766": {
+        "nominal_mass": 0.3557312252964427,
+        "share": 0.0018341337826636142,
+        "unique_effective_gt": 4
+      },
+      "000779": {
+        "nominal_mass": 0.36507936507936506,
+        "share": 0.0018823323600210885,
+        "unique_effective_gt": 4
+      },
+      "000782": {
+        "nominal_mass": 2.8655344655344654,
+        "share": 0.014774563476242144,
+        "unique_effective_gt": 17
+      },
+      "000812": {
+        "nominal_mass": 2.393939393939394,
+        "share": 0.01234304104851773,
+        "unique_effective_gt": 12
+      },
+      "000834": {
+        "nominal_mass": 0.7095238095238096,
+        "share": 0.0036582720214322893,
+        "unique_effective_gt": 2
+      },
+      "000914": {
+        "nominal_mass": 2.191341991341991,
+        "share": 0.011298458189438833,
+        "unique_effective_gt": 4
+      },
+      "000924": {
+        "nominal_mass": 1.1666666666666667,
+        "share": 0.006015279498328261,
+        "unique_effective_gt": 2
+      },
+      "000926": {
+        "nominal_mass": 1.05,
+        "share": 0.0054137515484954345,
+        "unique_effective_gt": 3
+      },
+      "000943": {
+        "nominal_mass": 0.36313131313131314,
+        "share": 0.0018722882940684067,
+        "unique_effective_gt": 2
+      },
+      "000962": {
+        "nominal_mass": 0.9920634920634921,
+        "share": 0.005115033587013827,
+        "unique_effective_gt": 5
+      },
+      "000982": {
+        "nominal_mass": 0.9705882352941176,
+        "share": 0.00500430815407141,
+        "unique_effective_gt": 8
+      },
+      "001305": {
+        "nominal_mass": 3.4212158249683604,
+        "share": 0.017639630923961473,
+        "unique_effective_gt": 25
+      },
+      "001313": {
+        "nominal_mass": 1.7424242424242424,
+        "share": 0.00898385899100974,
+        "unique_effective_gt": 20
+      },
+      "001324": {
+        "nominal_mass": 1.970028011204482,
+        "share": 0.010157373520226328,
+        "unique_effective_gt": 6
+      },
+      "001335": {
+        "nominal_mass": 0.9523809523809523,
+        "share": 0.0049104322435332744,
+        "unique_effective_gt": 2
+      },
+      "001340": {
+        "nominal_mass": 0.82984496124031,
+        "share": 0.004278642327548441,
+        "unique_effective_gt": 4
+      },
+      "001341": {
+        "nominal_mass": 4.985156247560339,
+        "share": 0.02570323557592522,
+        "unique_effective_gt": 39
+      },
+      "001351": {
+        "nominal_mass": 1.6161616161616161,
+        "share": 0.008332854716298889,
+        "unique_effective_gt": 8
+      },
+      "001362": {
+        "nominal_mass": 2.4255754475703326,
+        "share": 0.012506155081215614,
+        "unique_effective_gt": 22
+      },
+      "001367": {
+        "nominal_mass": 1.037037037037037,
+        "share": 0.005346915109625121,
+        "unique_effective_gt": 8
+      },
+      "001395": {
+        "nominal_mass": 3.1544312169312168,
+        "share": 0.0162641017955083,
+        "unique_effective_gt": 11
+      },
+      "001411": {
+        "nominal_mass": 4.921484593837535,
+        "share": 0.025374947467413696,
+        "unique_effective_gt": 19
+      },
+      "001438": {
+        "nominal_mass": 2.7961638361638363,
+        "share": 0.014416891712265623,
+        "unique_effective_gt": 40
+      },
+      "001443": {
+        "nominal_mass": 1.1970588235294117,
+        "share": 0.006171980056688073,
+        "unique_effective_gt": 11
+      },
+      "001529": {
+        "nominal_mass": 0.7182692307692308,
+        "share": 0.0037033630098224266,
+        "unique_effective_gt": 4
+      },
+      "001567": {
+        "nominal_mass": 1.513621794871795,
+        "share": 0.007804164129355828,
+        "unique_effective_gt": 13
+      },
+      "001593": {
+        "nominal_mass": 0.47692307692307695,
+        "share": 0.0024589933773385858,
+        "unique_effective_gt": 2
+      },
+      "001782": {
+        "nominal_mass": 6.620833333333334,
+        "share": 0.03413671115301288,
+        "unique_effective_gt": 21
+      },
+      "002164": {
+        "nominal_mass": 0.5011655011655012,
+        "share": 0.002583986198083069,
+        "unique_effective_gt": 2
+      },
+      "002224": {
+        "nominal_mass": 0.9075396825396825,
+        "share": 0.00467923272540025,
+        "unique_effective_gt": 3
+      },
+      "002251": {
+        "nominal_mass": 3.3249960184742795,
+        "share": 0.017143526041672654,
+        "unique_effective_gt": 23
+      },
+      "002265": {
+        "nominal_mass": 2.496969696969697,
+        "share": 0.012874260536681784,
+        "unique_effective_gt": 12
+      },
+      "002876": {
+        "nominal_mass": 1.0,
+        "share": 0.005155953855709938,
+        "unique_effective_gt": 1
+      },
+      "002877": {
+        "nominal_mass": 0.4583333333333333,
+        "share": 0.002363145517200388,
+        "unique_effective_gt": 1
+      },
+      "002903": {
+        "nominal_mass": 0.14583333333333334,
+        "share": 0.0007519099372910326,
+        "unique_effective_gt": 1
+      },
+      "002914": {
+        "nominal_mass": 0.32456140350877194,
+        "share": 0.0016734236198356815,
+        "unique_effective_gt": 3
+      },
+      "002918": {
+        "nominal_mass": 0.08781362007168458,
+        "share": 0.00045276297299244974,
+        "unique_effective_gt": 1
+      },
+      "003162": {
+        "nominal_mass": 1.7435897435897436,
+        "share": 0.00898986826123784,
+        "unique_effective_gt": 3
+      },
+      "003279": {
+        "nominal_mass": 0.8342245989304813,
+        "share": 0.004301223537383691,
+        "unique_effective_gt": 8
+      },
+      "003288": {
+        "nominal_mass": 0.9832775919732442,
+        "share": 0.005069733891567631,
+        "unique_effective_gt": 12
+      },
+      "003526": {
+        "nominal_mass": 2.312118437118437,
+        "share": 0.011921175970718841,
+        "unique_effective_gt": 10
+      },
+      "003532": {
+        "nominal_mass": 2.3095238095238093,
+        "share": 0.01190779819056819,
+        "unique_effective_gt": 6
+      },
+      "003541": {
+        "nominal_mass": 0.5714285714285714,
+        "share": 0.0029462593461199644,
+        "unique_effective_gt": 2
+      },
+      "003557": {
+        "nominal_mass": 0.5627705627705628,
+        "share": 0.0029016190529969348,
+        "unique_effective_gt": 4
+      },
+      "003592": {
+        "nominal_mass": 1.1764705882352942,
+        "share": 0.0060658280655411035,
+        "unique_effective_gt": 7
+      },
+      "003620": {
+        "nominal_mass": 1.0909090909090908,
+        "share": 0.00562467693350175,
+        "unique_effective_gt": 12
+      },
+      "003626": {
+        "nominal_mass": 0.5428571428571428,
+        "share": 0.0027989463788139664,
+        "unique_effective_gt": 2
+      },
+      "003639": {
+        "nominal_mass": 1.0606060606060606,
+        "share": 0.0054684359075711465,
+        "unique_effective_gt": 5
+      },
+      "003661": {
+        "nominal_mass": 1.5,
+        "share": 0.007733930783564907,
+        "unique_effective_gt": 3
+      },
+      "003696": {
+        "nominal_mass": 1.1829545454545454,
+        "share": 0.0060992590497659606,
+        "unique_effective_gt": 4
+      },
+      "003714": {
+        "nominal_mass": 0.8333333333333334,
+        "share": 0.004296628213091615,
+        "unique_effective_gt": 3
+      },
+      "003731": {
+        "nominal_mass": 0.3879310344827586,
+        "share": 0.002000154512990924,
+        "unique_effective_gt": 4
+      },
+      "003813": {
+        "nominal_mass": 0.36666666666666664,
+        "share": 0.0018905164137603106,
+        "unique_effective_gt": 1
+      },
+      "003824": {
+        "nominal_mass": 0.8333333333333334,
+        "share": 0.004296628213091615,
+        "unique_effective_gt": 1
+      },
+      "003856": {
+        "nominal_mass": 1.6282679738562091,
+        "share": 0.00839527453793293,
+        "unique_effective_gt": 6
+      },
+      "003863": {
+        "nominal_mass": 0.2857142857142857,
+        "share": 0.0014731296730599822,
+        "unique_effective_gt": 2
+      },
+      "003872": {
+        "nominal_mass": 0.2490842490842491,
+        "share": 0.0012842668944625486,
+        "unique_effective_gt": 2
+      },
+      "003882": {
+        "nominal_mass": 0.7323232323232324,
+        "share": 0.0037758247933229344,
+        "unique_effective_gt": 5
+      },
+      "hehe_87_00000315": {
+        "nominal_mass": 1.6527777777777777,
+        "share": 0.008521645955965036,
+        "unique_effective_gt": 7
+      },
+      "shuming_1001_00000447": {
+        "nominal_mass": 1.550877192982456,
+        "share": 0.0079962512428905,
+        "unique_effective_gt": 13
+      },
+      "shuming_403_00000023": {
+        "nominal_mass": 1.0285714285714285,
+        "share": 0.005303266823015936,
+        "unique_effective_gt": 3
+      },
+      "shuming_525_00000084": {
+        "nominal_mass": 0.4666666666666667,
+        "share": 0.0024061117993313045,
+        "unique_effective_gt": 2
+      },
+      "shuming_578_00000372": {
+        "nominal_mass": 0.6176470588235294,
+        "share": 0.0031845597344090796,
+        "unique_effective_gt": 2
+      },
+      "shuming_612_00000323": {
+        "nominal_mass": 0.3974358974358974,
+        "share": 0.002049161147782155,
+        "unique_effective_gt": 3
+      },
+      "shuming_681_00000137": {
+        "nominal_mass": 0.11145510835913312,
+        "share": 0.0005746573956828414,
+        "unique_effective_gt": 1
+      },
+      "shuming_682_00000056": {
+        "nominal_mass": 0.30952380952380953,
+        "share": 0.001595890479148314,
+        "unique_effective_gt": 1
+      },
+      "shuming_837_00000121": {
+        "nominal_mass": 0.4616013071895425,
+        "share": 0.002379995039604669,
+        "unique_effective_gt": 2
+      }
+    },
+    "ball": {
+      "000015_004_00000090": {
+        "nominal_mass": 1.1615079365079366,
+        "share": 0.23972113738570788,
+        "unique_effective_gt": 4
+      },
+      "000016_021_00000001": {
+        "nominal_mass": 1.0222402597402598,
+        "share": 0.21097797961083675,
+        "unique_effective_gt": 4
+      },
+      "001199": {
+        "nominal_mass": 1.8685060233485324,
+        "share": 0.3856369595508964,
+        "unique_effective_gt": 15
+      },
+      "003934": {
+        "nominal_mass": 0.0664488017429194,
+        "share": 0.01371422599110342,
+        "unique_effective_gt": 1
+      },
+      "003955": {
+        "nominal_mass": 0.04040816326530612,
+        "share": 0.008339754342746477,
+        "unique_effective_gt": 1
+      },
+      "003958": {
+        "nominal_mass": 0.07959022852639874,
+        "share": 0.016426456942256414,
+        "unique_effective_gt": 2
+      },
+      "003982": {
+        "nominal_mass": 0.027425373134328357,
+        "share": 0.005660264070820413,
+        "unique_effective_gt": 1
+      },
+      "003985": {
+        "nominal_mass": 0.029418126757516764,
+        "share": 0.006071544226612056,
+        "unique_effective_gt": 1
+      },
+      "hehe_16_00000102": {
+        "nominal_mass": 0.18253968253968253,
+        "share": 0.037673974443944526,
+        "unique_effective_gt": 2
+      },
+      "hehe_6_00000054": {
+        "nominal_mass": 0.1597542242703533,
+        "share": 0.03297133247268076,
+        "unique_effective_gt": 2
+      },
+      "shuming_373_00000007": {
+        "nominal_mass": 0.2074074074074074,
+        "share": 0.04280637096239494,
+        "unique_effective_gt": 2
+      }
+    },
+    "bicycle": {
+      "000002_082_00000061": {
+        "nominal_mass": 0.5,
+        "share": 0.019708561252925076,
+        "unique_effective_gt": 2
+      },
+      "000003_002_00000060": {
+        "nominal_mass": 1.586996336996337,
+        "share": 0.06255482903172006,
+        "unique_effective_gt": 13
+      },
+      "000003_013_00000085": {
+        "nominal_mass": 0.7333333333333333,
+        "share": 0.028905889837623443,
+        "unique_effective_gt": 2
+      },
+      "000003_051_00000365": {
+        "nominal_mass": 0.20238095238095238,
+        "share": 0.007977274792850625,
+        "unique_effective_gt": 1
+      },
+      "000005_003_00000181": {
+        "nominal_mass": 1.0,
+        "share": 0.03941712250585015,
+        "unique_effective_gt": 5
+      },
+      "000005_018_00000405": {
+        "nominal_mass": 0.3924242424242424,
+        "share": 0.0154682344379018,
+        "unique_effective_gt": 7
+      },
+      "000005_032_00000001": {
+        "nominal_mass": 0.3787878787878788,
+        "share": 0.014930728221912935,
+        "unique_effective_gt": 5
+      },
+      "000007_007_00000038": {
+        "nominal_mass": 1.1346211730306157,
+        "share": 0.04472350177507918,
+        "unique_effective_gt": 12
+      },
+      "000007_011_00000501": {
+        "nominal_mass": 0.2591093117408907,
+        "share": 0.010213343483297206,
+        "unique_effective_gt": 2
+      },
+      "000010_006_00000185": {
+        "nominal_mass": 0.11025641025641025,
+        "share": 0.0043459904301321964,
+        "unique_effective_gt": 1
+      },
+      "000011_002_00000001": {
+        "nominal_mass": 0.8472222222222222,
+        "share": 0.03339506212301193,
+        "unique_effective_gt": 3
+      },
+      "000011_019_00000165": {
+        "nominal_mass": 0.24444444444444444,
+        "share": 0.009635296612541148,
+        "unique_effective_gt": 2
+      },
+      "000011_020_00000179": {
+        "nominal_mass": 1.085217391304348,
+        "share": 0.0427761468585226,
+        "unique_effective_gt": 13
+      },
+      "000014_050_00000001": {
+        "nominal_mass": 0.25396825396825395,
+        "share": 0.010010697779263531,
+        "unique_effective_gt": 1
+      },
+      "000020_003_00000253": {
+        "nominal_mass": 0.5454545454545454,
+        "share": 0.021500248639554628,
+        "unique_effective_gt": 4
+      },
+      "000020_011_00000076": {
+        "nominal_mass": 1.1525252525252525,
+        "share": 0.04542922906987376,
+        "unique_effective_gt": 6
+      },
+      "000021_021_00000028": {
+        "nominal_mass": 1.6833333333333333,
+        "share": 0.06635215621818108,
+        "unique_effective_gt": 11
+      },
+      "000031": {
+        "nominal_mass": 4.265904939485684,
+        "share": 0.16814969759801848,
+        "unique_effective_gt": 80
+      },
+      "000051": {
+        "nominal_mass": 0.9679579148732664,
+        "share": 0.03815411571106681,
+        "unique_effective_gt": 22
+      },
+      "000203": {
+        "nominal_mass": 0.6761904761904762,
+        "share": 0.02665348283728915,
+        "unique_effective_gt": 2
+      },
+      "000680": {
+        "nominal_mass": 0.40789473684210525,
+        "share": 0.016078036811596773,
+        "unique_effective_gt": 3
+      },
+      "001015": {
+        "nominal_mass": 0.5333333333333333,
+        "share": 0.021022465336453414,
+        "unique_effective_gt": 4
+      },
+      "002903": {
+        "nominal_mass": 0.14583333333333334,
+        "share": 0.00574833036543648,
+        "unique_effective_gt": 1
+      },
+      "002972": {
+        "nominal_mass": 0.14835164835164835,
+        "share": 0.005847595097021725,
+        "unique_effective_gt": 3
+      },
+      "002987": {
+        "nominal_mass": 0.4224137931034483,
+        "share": 0.01665033623091946,
+        "unique_effective_gt": 5
+      },
+      "003056": {
+        "nominal_mass": 0.4222222222222222,
+        "share": 0.01664278505802562,
+        "unique_effective_gt": 4
+      },
+      "003941": {
+        "nominal_mass": 0.23594826226405174,
+        "share": 0.009300401558704588,
+        "unique_effective_gt": 4
+      },
+      "003949": {
+        "nominal_mass": 0.05083655083655084,
+        "share": 0.0020038305520992034,
+        "unique_effective_gt": 1
+      },
+      "003987": {
+        "nominal_mass": 0.030776515151515152,
+        "share": 0.001213121668030426,
+        "unique_effective_gt": 1
+      },
+      "hehe_173_000002_024_00000105": {
+        "nominal_mass": 0.16451612903225807,
+        "share": 0.0064847524122527665,
+        "unique_effective_gt": 2
+      },
+      "hehe_178_000002_025_00000079": {
+        "nominal_mass": 0.3907563025210084,
+        "share": 0.015402489046403631,
+        "unique_effective_gt": 3
+      },
+      "hehe_193_000002_029_00000285": {
+        "nominal_mass": 0.09453781512605042,
+        "share": 0.0037264086402589427,
+        "unique_effective_gt": 1
+      },
+      "hehe_195_000002_030_00000057": {
+        "nominal_mass": 0.16025641025641027,
+        "share": 0.006316846555424704,
+        "unique_effective_gt": 1
+      },
+      "hehe_209_000002_033_00000133": {
+        "nominal_mass": 0.3333333333333333,
+        "share": 0.013139040835283384,
+        "unique_effective_gt": 2
+      },
+      "hehe_229_000002_043_00000001": {
+        "nominal_mass": 0.3541666666666667,
+        "share": 0.013960230887488595,
+        "unique_effective_gt": 3
+      },
+      "hehe_237_000002_044_00000217": {
+        "nominal_mass": 0.13574660633484162,
+        "share": 0.005350740611653867,
+        "unique_effective_gt": 1
+      },
+      "hehe_244_000002_047_00000062": {
+        "nominal_mass": 0.11025641025641025,
+        "share": 0.0043459904301321964,
+        "unique_effective_gt": 1
+      },
+      "hehe_254_000002_049_00000071": {
+        "nominal_mass": 0.45,
+        "share": 0.017737705127632567,
+        "unique_effective_gt": 2
+      },
+      "hehe_25_00000001": {
+        "nominal_mass": 0.4722222222222222,
+        "share": 0.018613641183318128,
+        "unique_effective_gt": 2
+      },
+      "hehe_31_00000001": {
+        "nominal_mass": 0.23388305847076463,
+        "share": 0.009218997167785042,
+        "unique_effective_gt": 3
+      },
+      "hehe_61_00000090": {
+        "nominal_mass": 0.7417582417582418,
+        "share": 0.02923797548510863,
+        "unique_effective_gt": 5
+      },
+      "hehe_63_00000153": {
+        "nominal_mass": 0.32748538011695905,
+        "share": 0.012908531346945078,
+        "unique_effective_gt": 2
+      },
+      "hehe_65_00000229": {
+        "nominal_mass": 0.21794871794871795,
+        "share": 0.008590911315377597,
+        "unique_effective_gt": 2
+      },
+      "hehe_81_00000050": {
+        "nominal_mass": 0.30952380952380953,
+        "share": 0.012200537918477427,
+        "unique_effective_gt": 2
+      },
+      "shuming_67_00000001": {
+        "nominal_mass": 0.45555555555555555,
+        "share": 0.017956689141553957,
+        "unique_effective_gt": 2
+      }
+    },
+    "boat": {
+      "000006_010_00000292": {
+        "nominal_mass": 1.0981648118830323,
+        "share": 0.15724825601147527,
+        "unique_effective_gt": 6
+      },
+      "000006_014_00000409": {
+        "nominal_mass": 0.18661257606490872,
+        "share": 0.026721400848474113,
+        "unique_effective_gt": 2
+      },
+      "000006_015_00000329": {
+        "nominal_mass": 0.3891402714932127,
+        "share": 0.05572171715392511,
+        "unique_effective_gt": 4
+      },
+      "000012_031_00000001": {
+        "nominal_mass": 0.3,
+        "share": 0.04295755636401436,
+        "unique_effective_gt": 2
+      },
+      "000081": {
+        "nominal_mass": 1.5902724726254138,
+        "share": 0.22771406458982232,
+        "unique_effective_gt": 11
+      },
+      "000140": {
+        "nominal_mass": 1.25,
+        "share": 0.17898981818339318,
+        "unique_effective_gt": 5
+      },
+      "000943": {
+        "nominal_mass": 0.656060606060606,
+        "share": 0.09394253487685969,
+        "unique_effective_gt": 4
+      },
+      "000982": {
+        "nominal_mass": 0.2426470588235294,
+        "share": 0.03474508235324691,
+        "unique_effective_gt": 2
+      },
+      "001305": {
+        "nominal_mass": 0.5781981935125952,
+        "share": 0.08279327162462863,
+        "unique_effective_gt": 4
+      },
+      "003279": {
+        "nominal_mass": 0.10427807486631016,
+        "share": 0.014931770928668094,
+        "unique_effective_gt": 1
+      },
+      "003288": {
+        "nominal_mass": 0.3277591973244147,
+        "share": 0.0469324473096255,
+        "unique_effective_gt": 4
+      },
+      "shuming_726_00000312": {
+        "nominal_mass": 0.2605042016806723,
+        "share": 0.037302079755866815,
+        "unique_effective_gt": 2
+      }
+    },
+    "car": {
+      "00000291": {
+        "nominal_mass": 0.8202786377708978,
+        "share": 0.010812827995148955,
+        "unique_effective_gt": 3
+      },
+      "000003_002_00000060": {
+        "nominal_mass": 0.23809523809523808,
+        "share": 0.00313854675404444,
+        "unique_effective_gt": 2
+      },
+      "000003_023_00000089": {
+        "nominal_mass": 0.8173076923076923,
+        "share": 0.010773665299941011,
+        "unique_effective_gt": 5
+      },
+      "000003_026_00000001": {
+        "nominal_mass": 0.19047619047619047,
+        "share": 0.002510837403235552,
+        "unique_effective_gt": 1
+      },
+      "000003_029_00000084": {
+        "nominal_mass": 2.0781440781440783,
+        "share": 0.02739387987376224,
+        "unique_effective_gt": 10
+      },
+      "000003_030_00000082": {
+        "nominal_mass": 1.25,
+        "share": 0.01647737045873331,
+        "unique_effective_gt": 3
+      },
+      "000004_013_00000001": {
+        "nominal_mass": 0.6254901960784314,
+        "share": 0.00824514694327204,
+        "unique_effective_gt": 2
+      },
+      "000004_036_00000082": {
+        "nominal_mass": 1.1055555555555556,
+        "share": 0.014573318761279683,
+        "unique_effective_gt": 4
+      },
+      "000005_018_00000405": {
+        "nominal_mass": 0.11212121212121212,
+        "share": 0.0014779701987227454,
+        "unique_effective_gt": 2
+      },
+      "000007_004_00000433": {
+        "nominal_mass": 0.6410256410256411,
+        "share": 0.008449933568581185,
+        "unique_effective_gt": 4
+      },
+      "000007_007_00000038": {
+        "nominal_mass": 1.5860940136288433,
+        "share": 0.02090772691595332,
+        "unique_effective_gt": 15
+      },
+      "000007_011_00000501": {
+        "nominal_mass": 0.12955465587044535,
+        "share": 0.001707776047544829,
+        "unique_effective_gt": 1
+      },
+      "000011_002_00000001": {
+        "nominal_mass": 1.1527777777777777,
+        "share": 0.01519579720083183,
+        "unique_effective_gt": 4
+      },
+      "000011_019_00000165": {
+        "nominal_mass": 0.12222222222222222,
+        "share": 0.0016111206670761458,
+        "unique_effective_gt": 1
+      },
+      "000014_018_00000143": {
+        "nominal_mass": 0.27884615384615385,
+        "share": 0.0036757211023328152,
+        "unique_effective_gt": 2
+      },
+      "000014_022_00000069": {
+        "nominal_mass": 0.35555555555555557,
+        "share": 0.0046868964860396975,
+        "unique_effective_gt": 2
+      },
+      "000014_049_suppl_00000180": {
+        "nominal_mass": 0.3111111111111111,
+        "share": 0.004101034425284735,
+        "unique_effective_gt": 1
+      },
+      "000014_050_00000001": {
+        "nominal_mass": 0.25396825396825395,
+        "share": 0.0033477832043140696,
+        "unique_effective_gt": 1
+      },
+      "000017_012_00000135": {
+        "nominal_mass": 0.25882352941176473,
+        "share": 0.003411784942043603,
+        "unique_effective_gt": 1
+      },
+      "000021_006_00000208": {
+        "nominal_mass": 1.2199416164933405,
+        "share": 0.016081143962389386,
+        "unique_effective_gt": 12
+      },
+      "000021_021_00000028": {
+        "nominal_mass": 0.30238095238095236,
+        "share": 0.0039859543776364385,
+        "unique_effective_gt": 2
+      },
+      "000022_006_00000001": {
+        "nominal_mass": 0.25757575757575757,
+        "share": 0.0033953369430117122,
+        "unique_effective_gt": 1
+      },
+      "000023_008_00000068": {
+        "nominal_mass": 0.16666666666666666,
+        "share": 0.002196982727831108,
+        "unique_effective_gt": 1
+      },
+      "000031": {
+        "nominal_mass": 0.1213235294117647,
+        "share": 0.0015992741915829389,
+        "unique_effective_gt": 1
+      },
+      "000680": {
+        "nominal_mass": 0.8157894736842105,
+        "share": 0.010753652299383845,
+        "unique_effective_gt": 6
+      },
+      "000702": {
+        "nominal_mass": 0.12454212454212454,
+        "share": 0.00164170137903863,
+        "unique_effective_gt": 1
+      },
+      "001199": {
+        "nominal_mass": 50.92228764642155,
+        "share": 0.6712523185250133,
+        "unique_effective_gt": 467
+      },
+      "002972": {
+        "nominal_mass": 0.24725274725274726,
+        "share": 0.003259260090738457,
+        "unique_effective_gt": 5
+      },
+      "002996": {
+        "nominal_mass": 0.43956043956043955,
+        "share": 0.005794240161312812,
+        "unique_effective_gt": 2
+      },
+      "003309": {
+        "nominal_mass": 0.6493506493506493,
+        "share": 0.008559672965575745,
+        "unique_effective_gt": 4
+      },
+      "003409": {
+        "nominal_mass": 0.20168067226890757,
+        "share": 0.0026585337210729373,
+        "unique_effective_gt": 1
+      },
+      "hehe_178_000002_025_00000079": {
+        "nominal_mass": 0.13025210084033614,
+        "share": 0.0017169696948596054,
+        "unique_effective_gt": 1
+      },
+      "hehe_191_000002_029_00000143": {
+        "nominal_mass": 0.10317460317460317,
+        "share": 0.0013600369267525907,
+        "unique_effective_gt": 1
+      },
+      "hehe_195_000002_030_00000057": {
+        "nominal_mass": 0.6410256410256411,
+        "share": 0.008449933568581185,
+        "unique_effective_gt": 4
+      },
+      "hehe_209_000002_033_00000133": {
+        "nominal_mass": 0.6666666666666666,
+        "share": 0.008787930911324432,
+        "unique_effective_gt": 4
+      },
+      "hehe_219_000002_039_00000185": {
+        "nominal_mass": 0.8571428571428571,
+        "share": 0.011298768314559985,
+        "unique_effective_gt": 3
+      },
+      "hehe_222_000002_041_00000099": {
+        "nominal_mass": 0.4166666666666667,
+        "share": 0.00549245681957777,
+        "unique_effective_gt": 4
+      },
+      "hehe_229_000002_043_00000001": {
+        "nominal_mass": 0.11805555555555555,
+        "share": 0.0015561960988803682,
+        "unique_effective_gt": 1
+      },
+      "hehe_237_000002_044_00000217": {
+        "nominal_mass": 0.13574660633484162,
+        "share": 0.0017893976968760155,
+        "unique_effective_gt": 1
+      },
+      "hehe_238_000002_045_00000001": {
+        "nominal_mass": 1.1748251748251748,
+        "share": 0.015486423703872427,
+        "unique_effective_gt": 7
+      },
+      "hehe_240_000002_045_00000099": {
+        "nominal_mass": 0.5333333333333333,
+        "share": 0.007030344729059545,
+        "unique_effective_gt": 2
+      },
+      "hehe_241_000002_045_00000148": {
+        "nominal_mass": 0.7111111111111111,
+        "share": 0.009373792972079395,
+        "unique_effective_gt": 4
+      },
+      "hehe_244_000002_047_00000062": {
+        "nominal_mass": 0.2205128205128205,
+        "share": 0.0029067771475919275,
+        "unique_effective_gt": 2
+      },
+      "hehe_298_000002_074_00000223": {
+        "nominal_mass": 0.17692307692307693,
+        "share": 0.002332181664928407,
+        "unique_effective_gt": 1
+      },
+      "hehe_61_00000090": {
+        "nominal_mass": 0.2967032967032967,
+        "share": 0.003911112108886148,
+        "unique_effective_gt": 2
+      },
+      "hehe_63_00000153": {
+        "nominal_mass": 0.32748538011695905,
+        "share": 0.004316878342404984,
+        "unique_effective_gt": 2
+      },
+      "hehe_65_00000229": {
+        "nominal_mass": 0.21794871794871795,
+        "share": 0.002872977413317603,
+        "unique_effective_gt": 2
+      },
+      "hehe_6_00000054": {
+        "nominal_mass": 0.23963133640552994,
+        "share": 0.0031587954427802108,
+        "unique_effective_gt": 3
+      },
+      "hehe_81_00000050": {
+        "nominal_mass": 0.15476190476190477,
+        "share": 0.002040055390128886,
+        "unique_effective_gt": 1
+      },
+      "shuming_485_00000027": {
+        "nominal_mass": 0.30952380952380953,
+        "share": 0.004080110780257772,
+        "unique_effective_gt": 1
+      },
+      "shuming_623_00000091": {
+        "nominal_mass": 0.6343283582089553,
+        "share": 0.008361650680551232,
+        "unique_effective_gt": 9
+      }
+    },
+    "garbage can": {
+      "000003_002_00000060": {
+        "nominal_mass": 0.11904761904761904,
+        "share": 0.0060050649412072814,
+        "unique_effective_gt": 1
+      },
+      "000003_018_00000167": {
+        "nominal_mass": 0.4,
+        "share": 0.020177018202456466,
+        "unique_effective_gt": 1
+      },
+      "000005_018_00000405": {
+        "nominal_mass": 0.11212121212121212,
+        "share": 0.005655679344627949,
+        "unique_effective_gt": 2
+      },
+      "000006_010_00000292": {
+        "nominal_mass": 0.4264615151797355,
+        "share": 0.02151180438607172,
+        "unique_effective_gt": 3
+      },
+      "000006_015_00000329": {
+        "nominal_mass": 0.09728506787330317,
+        "share": 0.004907306463267127,
+        "unique_effective_gt": 1
+      },
+      "000007_007_00000038": {
+        "nominal_mass": 0.656568402214687,
+        "share": 0.03311898150660875,
+        "unique_effective_gt": 6
+      },
+      "000008_043_00000001": {
+        "nominal_mass": 0.08448275862068966,
+        "share": 0.004261525396208478,
+        "unique_effective_gt": 1
+      },
+      "000010_006_00000185": {
+        "nominal_mass": 0.12878787878787878,
+        "share": 0.006496388436396968,
+        "unique_effective_gt": 1
+      },
+      "000011_019_00000165": {
+        "nominal_mass": 0.12222222222222222,
+        "share": 0.006165200006306142,
+        "unique_effective_gt": 1
+      },
+      "000012_031_00000001": {
+        "nominal_mass": 0.15,
+        "share": 0.007566381825921175,
+        "unique_effective_gt": 1
+      },
+      "000013_039_00000063": {
+        "nominal_mass": 0.2717874231032126,
+        "share": 0.013709649457880642,
+        "unique_effective_gt": 2
+      },
+      "000015_004_00000090": {
+        "nominal_mass": 1.1615079365079366,
+        "share": 0.05858941694304571,
+        "unique_effective_gt": 4
+      },
+      "000017_012_00000135": {
+        "nominal_mass": 0.12549019607843137,
+        "share": 0.006330044926260852,
+        "unique_effective_gt": 1
+      },
+      "000021_006_00000208": {
+        "nominal_mass": 0.20544836708629813,
+        "share": 0.010363338605912988,
+        "unique_effective_gt": 2
+      },
+      "000021_021_00000028": {
+        "nominal_mass": 0.30238095238095236,
+        "share": 0.015252864950666495,
+        "unique_effective_gt": 2
+      },
+      "000023_003_00000341": {
+        "nominal_mass": 0.30952380952380953,
+        "share": 0.015613168847138932,
+        "unique_effective_gt": 1
+      },
+      "000051": {
+        "nominal_mass": 0.04399808703969393,
+        "share": 0.0022193755076829204,
+        "unique_effective_gt": 1
+      },
+      "000116": {
+        "nominal_mass": 0.11764705882352941,
+        "share": 0.0059344171183695485,
+        "unique_effective_gt": 1
+      },
+      "000190": {
+        "nominal_mass": 0.26785714285714285,
+        "share": 0.013511396117716384,
+        "unique_effective_gt": 1
+      },
+      "000301": {
+        "nominal_mass": 0.40370087428910956,
+        "share": 0.020363699722197384,
+        "unique_effective_gt": 2
+      },
+      "000311": {
+        "nominal_mass": 0.7649572649572649,
+        "share": 0.038586391647860124,
+        "unique_effective_gt": 4
+      },
+      "000323": {
+        "nominal_mass": 0.6634920634920635,
+        "share": 0.03346822860566191,
+        "unique_effective_gt": 3
+      },
+      "000374": {
+        "nominal_mass": 0.8532679738562091,
+        "share": 0.0430410086001747,
+        "unique_effective_gt": 3
+      },
+      "000380": {
+        "nominal_mass": 0.22549019607843138,
+        "share": 0.011374299476874968,
+        "unique_effective_gt": 1
+      },
+      "000702": {
+        "nominal_mass": 0.2490842490842491,
+        "share": 0.012564443569295236,
+        "unique_effective_gt": 2
+      },
+      "000766": {
+        "nominal_mass": 0.08893280632411067,
+        "share": 0.004485997129992791,
+        "unique_effective_gt": 1
+      },
+      "000779": {
+        "nominal_mass": 0.09126984126984126,
+        "share": 0.004603883121592249,
+        "unique_effective_gt": 1
+      },
+      "000943": {
+        "nominal_mass": 0.21666666666666667,
+        "share": 0.010929218192997253,
+        "unique_effective_gt": 1
+      },
+      "001015": {
+        "nominal_mass": 0.13333333333333333,
+        "share": 0.006725672734152155,
+        "unique_effective_gt": 1
+      },
+      "001199": {
+        "nominal_mass": 2.8478991596638656,
+        "share": 0.14365528295824573,
+        "unique_effective_gt": 13
+      },
+      "001313": {
+        "nominal_mass": 0.08712121212121213,
+        "share": 0.004394615706974419,
+        "unique_effective_gt": 1
+      },
+      "001593": {
+        "nominal_mass": 0.23846153846153847,
+        "share": 0.012028607005310585,
+        "unique_effective_gt": 1
+      },
+      "002308": {
+        "nominal_mass": 0.45,
+        "share": 0.022699145477763524,
+        "unique_effective_gt": 1
+      },
+      "002318": {
+        "nominal_mass": 0.3935897435897436,
+        "share": 0.019853668551776074,
+        "unique_effective_gt": 2
+      },
+      "002432": {
+        "nominal_mass": 0.25757575757575757,
+        "share": 0.012992776872793935,
+        "unique_effective_gt": 1
+      },
+      "002506": {
+        "nominal_mass": 0.45,
+        "share": 0.022699145477763524,
+        "unique_effective_gt": 1
+      },
+      "002906": {
+        "nominal_mass": 0.075,
+        "share": 0.0037831909129605874,
+        "unique_effective_gt": 1
+      },
+      "002972": {
+        "nominal_mass": 0.04945054945054945,
+        "share": 0.0024944115909630244,
+        "unique_effective_gt": 1
+      },
+      "002987": {
+        "nominal_mass": 0.08448275862068966,
+        "share": 0.004261525396208478,
+        "unique_effective_gt": 1
+      },
+      "002996": {
+        "nominal_mass": 0.16025641025641027,
+        "share": 0.008083741267009802,
+        "unique_effective_gt": 1
+      },
+      "003007": {
+        "nominal_mass": 0.0768321513002364,
+        "share": 0.003875609288296898,
+        "unique_effective_gt": 1
+      },
+      "003087": {
+        "nominal_mass": 0.1213235294117647,
+        "share": 0.006119867653318597,
+        "unique_effective_gt": 1
+      },
+      "003588": {
+        "nominal_mass": 0.09722222222222222,
+        "share": 0.0049041363686526136,
+        "unique_effective_gt": 1
+      },
+      "003592": {
+        "nominal_mass": 0.16666666666666666,
+        "share": 0.008407090917690194,
+        "unique_effective_gt": 1
+      },
+      "003985": {
+        "nominal_mass": 0.029418126757516764,
+        "share": 0.0014839251976714685,
+        "unique_effective_gt": 1
+      },
+      "hehe_16_00000102": {
+        "nominal_mass": 0.09126984126984126,
+        "share": 0.004603883121592249,
+        "unique_effective_gt": 1
+      },
+      "hehe_178_000002_025_00000079": {
+        "nominal_mass": 0.13025210084033614,
+        "share": 0.006570247523909143,
+        "unique_effective_gt": 1
+      },
+      "hehe_186_000002_028_00000050": {
+        "nominal_mass": 0.4166666666666667,
+        "share": 0.021017727294225484,
+        "unique_effective_gt": 1
+      },
+      "hehe_191_000002_029_00000143": {
+        "nominal_mass": 0.10317460317460317,
+        "share": 0.005204389615712977,
+        "unique_effective_gt": 1
+      },
+      "hehe_193_000002_029_00000285": {
+        "nominal_mass": 0.09453781512605042,
+        "share": 0.0047687280415469584,
+        "unique_effective_gt": 1
+      },
+      "hehe_195_000002_030_00000057": {
+        "nominal_mass": 0.16025641025641027,
+        "share": 0.008083741267009802,
+        "unique_effective_gt": 1
+      },
+      "hehe_222_000002_041_00000099": {
+        "nominal_mass": 0.10416666666666667,
+        "share": 0.005254431823556371,
+        "unique_effective_gt": 1
+      },
+      "hehe_229_000002_043_00000001": {
+        "nominal_mass": 0.11805555555555555,
+        "share": 0.005955022733363888,
+        "unique_effective_gt": 1
+      },
+      "hehe_254_000002_049_00000071": {
+        "nominal_mass": 0.225,
+        "share": 0.011349572738881762,
+        "unique_effective_gt": 1
+      },
+      "hehe_25_00000001": {
+        "nominal_mass": 0.2361111111111111,
+        "share": 0.011910045466727776,
+        "unique_effective_gt": 1
+      },
+      "hehe_31_00000001": {
+        "nominal_mass": 0.07796101949025487,
+        "share": 0.00393255227334234,
+        "unique_effective_gt": 1
+      },
+      "hehe_61_00000090": {
+        "nominal_mass": 0.44505494505494503,
+        "share": 0.022449704318667222,
+        "unique_effective_gt": 3
+      },
+      "hehe_81_00000050": {
+        "nominal_mass": 0.4642857142857143,
+        "share": 0.023419753270708398,
+        "unique_effective_gt": 3
+      },
+      "shuming_125_00000363": {
+        "nominal_mass": 0.4222222222222222,
+        "share": 0.02129796365814849,
+        "unique_effective_gt": 2
+      },
+      "shuming_133_00000038": {
+        "nominal_mass": 1.25,
+        "share": 0.06305318188267646,
+        "unique_effective_gt": 3
+      },
+      "shuming_373_00000007": {
+        "nominal_mass": 0.2074074074074074,
+        "share": 0.010462157586458907,
+        "unique_effective_gt": 2
+      },
+      "shuming_829_00000328": {
+        "nominal_mass": 0.9,
+        "share": 0.04539829095552705,
+        "unique_effective_gt": 2
+      }
+    },
+    "light": {
+      "000002": {
+        "nominal_mass": 0.5016806722689076,
+        "share": 0.007125418598796263,
+        "unique_effective_gt": 2
+      },
+      "000003_018_00000167": {
+        "nominal_mass": 0.4,
+        "share": 0.005681238279777255,
+        "unique_effective_gt": 1
+      },
+      "000007_004_00000433": {
+        "nominal_mass": 0.6074693422519509,
+        "share": 0.008627945202482236,
+        "unique_effective_gt": 4
+      },
+      "000007_011_00000501": {
+        "nominal_mass": 0.2591093117408907,
+        "share": 0.003680154351272716,
+        "unique_effective_gt": 2
+      },
+      "000008_043_00000001": {
+        "nominal_mass": 0.08448275862068966,
+        "share": 0.00119991670564261,
+        "unique_effective_gt": 1
+      },
+      "000011_020_00000179": {
+        "nominal_mass": 0.16695652173913045,
+        "share": 0.002371299455907028,
+        "unique_effective_gt": 2
+      },
+      "000013_044_00000001": {
+        "nominal_mass": 0.15,
+        "share": 0.0021304643549164707,
+        "unique_effective_gt": 1
+      },
+      "000014_012_00000217": {
+        "nominal_mass": 0.21666666666666667,
+        "share": 0.0030773374015460133,
+        "unique_effective_gt": 1
+      },
+      "000014_037_00000271": {
+        "nominal_mass": 0.18253968253968253,
+        "share": 0.002592628580057081,
+        "unique_effective_gt": 1
+      },
+      "000014_049_suppl_00000180": {
+        "nominal_mass": 0.3111111111111111,
+        "share": 0.004418740884271199,
+        "unique_effective_gt": 1
+      },
+      "000017_012_00000135": {
+        "nominal_mass": 0.3843137254901961,
+        "share": 0.0054584446217467745,
+        "unique_effective_gt": 2
+      },
+      "000021_006_00000208": {
+        "nominal_mass": 0.10591133004926108,
+        "share": 0.0015042687563449628,
+        "unique_effective_gt": 1
+      },
+      "000116": {
+        "nominal_mass": 0.35294117647058826,
+        "share": 0.005012857305685813,
+        "unique_effective_gt": 3
+      },
+      "000186": {
+        "nominal_mass": 0.564957264957265,
+        "share": 0.008024142100283687,
+        "unique_effective_gt": 3
+      },
+      "000190": {
+        "nominal_mass": 0.26785714285714285,
+        "share": 0.003804400633779412,
+        "unique_effective_gt": 1
+      },
+      "000242": {
+        "nominal_mass": 1.2,
+        "share": 0.017043714839331765,
+        "unique_effective_gt": 3
+      },
+      "000311": {
+        "nominal_mass": 0.38247863247863245,
+        "share": 0.0054323806200861574,
+        "unique_effective_gt": 2
+      },
+      "001015": {
+        "nominal_mass": 0.13333333333333333,
+        "share": 0.001893746093259085,
+        "unique_effective_gt": 1
+      },
+      "001199": {
+        "nominal_mass": 56.10466044995805,
+        "share": 0.7968598615555167,
+        "unique_effective_gt": 492
+      },
+      "002425": {
+        "nominal_mass": 0.47619047619047616,
+        "share": 0.006763378904496732,
+        "unique_effective_gt": 1
+      },
+      "002770": {
+        "nominal_mass": 0.11437908496732026,
+        "share": 0.0016245370898055878,
+        "unique_effective_gt": 1
+      },
+      "002903": {
+        "nominal_mass": 0.14583333333333334,
+        "share": 0.0020712847895021243,
+        "unique_effective_gt": 1
+      },
+      "002996": {
+        "nominal_mass": 0.38003663003663,
+        "share": 0.005397696625704123,
+        "unique_effective_gt": 2
+      },
+      "003007": {
+        "nominal_mass": 0.1536643026004728,
+        "share": 0.0021825087954227044,
+        "unique_effective_gt": 2
+      },
+      "003009": {
+        "nominal_mass": 0.09808612440191387,
+        "share": 0.0013931266116678676,
+        "unique_effective_gt": 1
+      },
+      "003017": {
+        "nominal_mass": 0.10818713450292397,
+        "share": 0.001536592224793556,
+        "unique_effective_gt": 1
+      },
+      "003040": {
+        "nominal_mass": 0.17261904761904762,
+        "share": 0.0024517248528800654,
+        "unique_effective_gt": 1
+      },
+      "003087": {
+        "nominal_mass": 0.3639705882352941,
+        "share": 0.005169509096488495,
+        "unique_effective_gt": 3
+      },
+      "003353": {
+        "nominal_mass": 0.6176470588235294,
+        "share": 0.008772500284950174,
+        "unique_effective_gt": 2
+      },
+      "003541": {
+        "nominal_mass": 0.2857142857142857,
+        "share": 0.00405802734269804,
+        "unique_effective_gt": 1
+      },
+      "003863": {
+        "nominal_mass": 0.14285714285714285,
+        "share": 0.00202901367134902,
+        "unique_effective_gt": 1
+      },
+      "003872": {
+        "nominal_mass": 0.12454212454212454,
+        "share": 0.0017688837134837607,
+        "unique_effective_gt": 1
+      },
+      "003955": {
+        "nominal_mass": 0.08081632653061224,
+        "share": 0.0011478420197917312,
+        "unique_effective_gt": 2
+      },
+      "003958": {
+        "nominal_mass": 0.03979511426319937,
+        "share": 0.0005652138162504952,
+        "unique_effective_gt": 1
+      },
+      "003993": {
+        "nominal_mass": 0.08166666666666667,
+        "share": 0.0011599194821211897,
+        "unique_effective_gt": 1
+      },
+      "003996": {
+        "nominal_mass": 0.07142857142857142,
+        "share": 0.00101450683567451,
+        "unique_effective_gt": 1
+      },
+      "hehe_104_000001_050_00000172": {
+        "nominal_mass": 0.5,
+        "share": 0.007101547849721569,
+        "unique_effective_gt": 1
+      },
+      "hehe_173_000002_024_00000105": {
+        "nominal_mass": 0.4935483870967742,
+        "share": 0.007009914974241291,
+        "unique_effective_gt": 6
+      },
+      "hehe_195_000002_030_00000057": {
+        "nominal_mass": 0.16025641025641027,
+        "share": 0.002276137131321016,
+        "unique_effective_gt": 1
+      },
+      "hehe_219_000002_039_00000185": {
+        "nominal_mass": 0.2857142857142857,
+        "share": 0.00405802734269804,
+        "unique_effective_gt": 1
+      },
+      "hehe_222_000002_041_00000099": {
+        "nominal_mass": 0.10416666666666667,
+        "share": 0.0014794891353586603,
+        "unique_effective_gt": 1
+      },
+      "hehe_229_000002_043_00000001": {
+        "nominal_mass": 0.3541666666666667,
+        "share": 0.005030263060219445,
+        "unique_effective_gt": 3
+      },
+      "hehe_244_000002_047_00000062": {
+        "nominal_mass": 0.11025641025641025,
+        "share": 0.0015659823463488587,
+        "unique_effective_gt": 1
+      },
+      "hehe_298_000002_074_00000223": {
+        "nominal_mass": 0.35384615384615387,
+        "share": 0.005025710785956802,
+        "unique_effective_gt": 2
+      },
+      "hehe_31_00000001": {
+        "nominal_mass": 0.23388305847076463,
+        "share": 0.003321863461938725,
+        "unique_effective_gt": 3
+      },
+      "hehe_65_00000229": {
+        "nominal_mass": 0.10897435897435898,
+        "share": 0.0015477732492982907,
+        "unique_effective_gt": 1
+      },
+      "shuming_102_00000228": {
+        "nominal_mass": 0.3611111111111111,
+        "share": 0.005128895669243356,
+        "unique_effective_gt": 1
+      },
+      "shuming_204_00000268": {
+        "nominal_mass": 0.24545454545454545,
+        "share": 0.0034862143989542248,
+        "unique_effective_gt": 1
+      },
+      "shuming_485_00000027": {
+        "nominal_mass": 0.6190476190476191,
+        "share": 0.008792392575845753,
+        "unique_effective_gt": 2
+      },
+      "shuming_90_00000328": {
+        "nominal_mass": 0.6428571428571429,
+        "share": 0.009130561521070588,
+        "unique_effective_gt": 2
+      }
+    },
+    "person": {
+      "00000129": {
+        "nominal_mass": 5.7236365323130025,
+        "share": 0.030004909769151107,
+        "unique_effective_gt": 19
+      },
+      "000002": {
+        "nominal_mass": 0.819327731092437,
+        "share": 0.004295146014950951,
+        "unique_effective_gt": 4
+      },
+      "00000291": {
+        "nominal_mass": 1.8508490477530726,
+        "share": 0.00970267038457592,
+        "unique_effective_gt": 6
+      },
+      "000002_081_00000001": {
+        "nominal_mass": 1.6602564102564104,
+        "share": 0.008703530264747092,
+        "unique_effective_gt": 5
+      },
+      "000003_023_00000089": {
+        "nominal_mass": 0.16346153846153846,
+        "share": 0.000856911280892088,
+        "unique_effective_gt": 1
+      },
+      "000003_026_00000001": {
+        "nominal_mass": 0.38095238095238093,
+        "share": 0.00199705934370369,
+        "unique_effective_gt": 2
+      },
+      "000003_051_00000365": {
+        "nominal_mass": 0.6071428571428571,
+        "share": 0.0031828133290277556,
+        "unique_effective_gt": 3
+      },
+      "00000419": {
+        "nominal_mass": 0.2714285714285714,
+        "share": 0.001422904782388879,
+        "unique_effective_gt": 1
+      },
+      "000004_002_00000001": {
+        "nominal_mass": 0.5344988344988345,
+        "share": 0.0028019929655409026,
+        "unique_effective_gt": 2
+      },
+      "00000519": {
+        "nominal_mass": 1.9039682539682539,
+        "share": 0.009981136178219066,
+        "unique_effective_gt": 4
+      },
+      "000005_003_00000181": {
+        "nominal_mass": 0.8,
+        "share": 0.004193824621777749,
+        "unique_effective_gt": 4
+      },
+      "000005_006_00000001": {
+        "nominal_mass": 1.8828282828282827,
+        "share": 0.009870314513880964,
+        "unique_effective_gt": 8
+      },
+      "000005_013_00000001": {
+        "nominal_mass": 1.6318681318681318,
+        "share": 0.008554710938653787,
+        "unique_effective_gt": 11
+      },
+      "000005_018_00000405": {
+        "nominal_mass": 1.9986291486291485,
+        "share": 0.01047737516665453,
+        "unique_effective_gt": 18
+      },
+      "000005_024_00000001": {
+        "nominal_mass": 0.9425287356321839,
+        "share": 0.0049410002727841296,
+        "unique_effective_gt": 8
+      },
+      "000005_032_00000001": {
+        "nominal_mass": 2.4162566844919784,
+        "share": 0.012666695969946911,
+        "unique_effective_gt": 26
+      },
+      "000005_036_00000001": {
+        "nominal_mass": 1.0964646464646464,
+        "share": 0.005747975539065336,
+        "unique_effective_gt": 6
+      },
+      "000006_010_00000292": {
+        "nominal_mass": 0.23714553455019557,
+        "share": 0.0012431834771765699,
+        "unique_effective_gt": 4
+      },
+      "000006_014_00000409": {
+        "nominal_mass": 0.2799188640973631,
+        "share": 0.001467413280439476,
+        "unique_effective_gt": 3
+      },
+      "000007_004_00000433": {
+        "nominal_mass": 0.31666666666666665,
+        "share": 0.0016600555794536922,
+        "unique_effective_gt": 1
+      },
+      "000007_007_00000038": {
+        "nominal_mass": 2.17536232329189,
+        "share": 0.011403860090886469,
+        "unique_effective_gt": 23
+      },
+      "000008_007_00000868": {
+        "nominal_mass": 1.5122377622377623,
+        "share": 0.007927574951568515,
+        "unique_effective_gt": 9
+      },
+      "000008_012_00000001": {
+        "nominal_mass": 1.5,
+        "share": 0.007863421165833278,
+        "unique_effective_gt": 9
+      },
+      "000008_037_00000453": {
+        "nominal_mass": 0.45,
+        "share": 0.0023590263497499835,
+        "unique_effective_gt": 2
+      },
+      "000008_042_00000273": {
+        "nominal_mass": 0.2909090909090909,
+        "share": 0.0015250271351919086,
+        "unique_effective_gt": 1
+      },
+      "000008_043_00000001": {
+        "nominal_mass": 4.659390205752203,
+        "share": 0.0244258317091921,
+        "unique_effective_gt": 45
+      },
+      "000009_008_00000241": {
+        "nominal_mass": 0.5681818181818182,
+        "share": 0.0029785686234216967,
+        "unique_effective_gt": 10
+      },
+      "000010_006_00000185": {
+        "nominal_mass": 1.802097902097902,
+        "share": 0.00944710319084026,
+        "unique_effective_gt": 15
+      },
+      "000010_015_00000237": {
+        "nominal_mass": 0.12237762237762238,
+        "share": 0.0006415378573523654,
+        "unique_effective_gt": 1
+      },
+      "000010_016_00000189": {
+        "nominal_mass": 1.6071428571428572,
+        "share": 0.008425094106249942,
+        "unique_effective_gt": 6
+      },
+      "000011_006_00000001": {
+        "nominal_mass": 1.0611263736263736,
+        "share": 0.0055627223906650255,
+        "unique_effective_gt": 6
+      },
+      "000011_008_00000001": {
+        "nominal_mass": 0.5227272727272727,
+        "share": 0.002740283133547961,
+        "unique_effective_gt": 3
+      },
+      "000011_012_00000280": {
+        "nominal_mass": 0.47619047619047616,
+        "share": 0.0024963241796296123,
+        "unique_effective_gt": 1
+      },
+      "000011_019_00000165": {
+        "nominal_mass": 0.24444444444444444,
+        "share": 0.0012814464122098677,
+        "unique_effective_gt": 2
+      },
+      "000011_020_00000179": {
+        "nominal_mass": 0.3339130434782609,
+        "share": 0.001750465929089843,
+        "unique_effective_gt": 4
+      },
+      "000012_024_00000253": {
+        "nominal_mass": 0.5357142857142857,
+        "share": 0.002808364702083314,
+        "unique_effective_gt": 2
+      },
+      "000012_031_00000001": {
+        "nominal_mass": 0.15,
+        "share": 0.0007863421165833279,
+        "unique_effective_gt": 1
+      },
+      "000013_004_00000159": {
+        "nominal_mass": 0.5833333333333334,
+        "share": 0.0030579971200462752,
+        "unique_effective_gt": 1
+      },
+      "000013_010_00000232": {
+        "nominal_mass": 0.14251207729468598,
+        "share": 0.0007470883233239347,
+        "unique_effective_gt": 2
+      },
+      "000013_039_00000063": {
+        "nominal_mass": 0.9630895420369104,
+        "share": 0.0050487857929638145,
+        "unique_effective_gt": 7
+      },
+      "000014_022_00000069": {
+        "nominal_mass": 1.5277777777777777,
+        "share": 0.008009040076311673,
+        "unique_effective_gt": 7
+      },
+      "000014_026_00000064": {
+        "nominal_mass": 1.7862637362637364,
+        "share": 0.009364096047664465,
+        "unique_effective_gt": 9
+      },
+      "000014_037_00000271": {
+        "nominal_mass": 0.7301587301587301,
+        "share": 0.003827697075432072,
+        "unique_effective_gt": 4
+      },
+      "000014_050_00000001": {
+        "nominal_mass": 0.25396825396825395,
+        "share": 0.00133137289580246,
+        "unique_effective_gt": 1
+      },
+      "000014_053_suppl_00000165": {
+        "nominal_mass": 1.3968253968253967,
+        "share": 0.007322550926913529,
+        "unique_effective_gt": 11
+      },
+      "000014_062_00000001": {
+        "nominal_mass": 0.2967032967032967,
+        "share": 0.001555401988846143,
+        "unique_effective_gt": 2
+      },
+      "000015_009_00000001": {
+        "nominal_mass": 0.11805555555555555,
+        "share": 0.0006188803695331747,
+        "unique_effective_gt": 1
+      },
+      "000017_012_00000135": {
+        "nominal_mass": 0.3843137254901961,
+        "share": 0.002014680455559899,
+        "unique_effective_gt": 2
+      },
+      "000018_006_00000063": {
+        "nominal_mass": 1.8095238095238095,
+        "share": 0.009486031882592528,
+        "unique_effective_gt": 6
+      },
+      "000019_014_00000001": {
+        "nominal_mass": 0.36666666666666664,
+        "share": 0.0019221696183148015,
+        "unique_effective_gt": 1
+      },
+      "000020_003_00000253": {
+        "nominal_mass": 0.8181818181818182,
+        "share": 0.004289138817727243,
+        "unique_effective_gt": 6
+      },
+      "000020_011_00000076": {
+        "nominal_mass": 1.1595959595959595,
+        "share": 0.006078927608334414,
+        "unique_effective_gt": 6
+      },
+      "000021_021_00000028": {
+        "nominal_mass": 0.17142857142857143,
+        "share": 0.0008986767046666605,
+        "unique_effective_gt": 1
+      },
+      "000023_003_00000341": {
+        "nominal_mass": 0.6190476190476191,
+        "share": 0.0032452214335184962,
+        "unique_effective_gt": 2
+      },
+      "000023_008_00000068": {
+        "nominal_mass": 1.3571428571428572,
+        "share": 0.007114523911944395,
+        "unique_effective_gt": 6
+      },
+      "000031": {
+        "nominal_mass": 14.366708977296145,
+        "share": 0.07531432230362499,
+        "unique_effective_gt": 242
+      },
+      "000051": {
+        "nominal_mass": 0.6599713055954088,
+        "share": 0.003459754888841041,
+        "unique_effective_gt": 15
+      },
+      "000081": {
+        "nominal_mass": 2.593561667091079,
+        "share": 0.01359617847193189,
+        "unique_effective_gt": 18
+      },
+      "000116": {
+        "nominal_mass": 1.4278711484593838,
+        "share": 0.007485301473918794,
+        "unique_effective_gt": 11
+      },
+      "000140": {
+        "nominal_mass": 0.25,
+        "share": 0.0013105701943055465,
+        "unique_effective_gt": 1
+      },
+      "000186": {
+        "nominal_mass": 0.17692307692307693,
+        "share": 0.0009274804452008483,
+        "unique_effective_gt": 1
+      },
+      "000190": {
+        "nominal_mass": 0.5357142857142857,
+        "share": 0.002808364702083314,
+        "unique_effective_gt": 2
+      },
+      "000203": {
+        "nominal_mass": 1.3523809523809525,
+        "share": 0.007089560670148099,
+        "unique_effective_gt": 4
+      },
+      "000301": {
+        "nominal_mass": 2.1111026228673286,
+        "share": 0.011066992698600736,
+        "unique_effective_gt": 12
+      },
+      "000311": {
+        "nominal_mass": 0.38247863247863245,
+        "share": 0.0020050603827409643,
+        "unique_effective_gt": 2
+      },
+      "000323": {
+        "nominal_mass": 0.9349206349206349,
+        "share": 0.004901116472672806,
+        "unique_effective_gt": 4
+      },
+      "000374": {
+        "nominal_mass": 0.8532679738562091,
+        "share": 0.004473070297165728,
+        "unique_effective_gt": 3
+      },
+      "000380": {
+        "nominal_mass": 1.2482174688057042,
+        "share": 0.006543506442513076,
+        "unique_effective_gt": 4
+      },
+      "000415": {
+        "nominal_mass": 1.2895927601809956,
+        "share": 0.006760407337141733,
+        "unique_effective_gt": 19
+      },
+      "000508": {
+        "nominal_mass": 0.5142857142857142,
+        "share": 0.002696030113999981,
+        "unique_effective_gt": 3
+      },
+      "000522": {
+        "nominal_mass": 0.40534262485482,
+        "share": 0.002124919850465207,
+        "unique_effective_gt": 2
+      },
+      "000761": {
+        "nominal_mass": 1.9139241243436824,
+        "share": 0.01003332764610869,
+        "unique_effective_gt": 20
+      },
+      "000766": {
+        "nominal_mass": 0.8893280632411067,
+        "share": 0.004662107410573091,
+        "unique_effective_gt": 10
+      },
+      "000812": {
+        "nominal_mass": 0.5227272727272727,
+        "share": 0.002740283133547961,
+        "unique_effective_gt": 3
+      },
+      "000943": {
+        "nominal_mass": 0.5095959595959596,
+        "share": 0.002671445103139993,
+        "unique_effective_gt": 3
+      },
+      "000982": {
+        "nominal_mass": 0.6066176470588235,
+        "share": 0.003180060030300223,
+        "unique_effective_gt": 5
+      },
+      "001072": {
+        "nominal_mass": 1.1602564102564104,
+        "share": 0.006082389876135998,
+        "unique_effective_gt": 2
+      },
+      "001199": {
+        "nominal_mass": 19.66603238410282,
+        "share": 0.10309486353141122,
+        "unique_effective_gt": 119
+      },
+      "001305": {
+        "nominal_mass": 0.18661257606490872,
+        "share": 0.000978275520292984,
+        "unique_effective_gt": 2
+      },
+      "001510": {
+        "nominal_mass": 1.8660714285714286,
+        "share": 0.009782470378923543,
+        "unique_effective_gt": 8
+      },
+      "002265": {
+        "nominal_mass": 0.8707070707070707,
+        "share": 0.004564490939359116,
+        "unique_effective_gt": 5
+      },
+      "002318": {
+        "nominal_mass": 0.20192307692307693,
+        "share": 0.001058537464631403,
+        "unique_effective_gt": 1
+      },
+      "002422": {
+        "nominal_mass": 0.6818181818181818,
+        "share": 0.003574282348106036,
+        "unique_effective_gt": 2
+      },
+      "002432": {
+        "nominal_mass": 0.5151515151515151,
+        "share": 0.0027005688852356716,
+        "unique_effective_gt": 2
+      },
+      "002506": {
+        "nominal_mass": 0.45,
+        "share": 0.0023590263497499835,
+        "unique_effective_gt": 1
+      },
+      "002770": {
+        "nominal_mass": 0.3431372549019608,
+        "share": 0.0017988218353213383,
+        "unique_effective_gt": 3
+      },
+      "002821": {
+        "nominal_mass": 1.2885057471264367,
+        "share": 0.00675470890950123,
+        "unique_effective_gt": 19
+      },
+      "002903": {
+        "nominal_mass": 1.1666666666666667,
+        "share": 0.0061159942400925505,
+        "unique_effective_gt": 8
+      },
+      "002906": {
+        "nominal_mass": 1.5,
+        "share": 0.007863421165833278,
+        "unique_effective_gt": 20
+      },
+      "002909": {
+        "nominal_mass": 1.7424242424242424,
+        "share": 0.009134277111826536,
+        "unique_effective_gt": 10
+      },
+      "002914": {
+        "nominal_mass": 0.9736842105263158,
+        "share": 0.005104326019926865,
+        "unique_effective_gt": 9
+      },
+      "002918": {
+        "nominal_mass": 0.8781362007168458,
+        "share": 0.004603436524800844,
+        "unique_effective_gt": 10
+      },
+      "002972": {
+        "nominal_mass": 1.0384615384615385,
+        "share": 0.005443906960961501,
+        "unique_effective_gt": 21
+      },
+      "002987": {
+        "nominal_mass": 0.8448275862068966,
+        "share": 0.004428823415239433,
+        "unique_effective_gt": 10
+      },
+      "002996": {
+        "nominal_mass": 1.2408424908424909,
+        "share": 0.006504844737304086,
+        "unique_effective_gt": 7
+      },
+      "003007": {
+        "nominal_mass": 0.9988179669030733,
+        "share": 0.005236084227840126,
+        "unique_effective_gt": 13
+      },
+      "003009": {
+        "nominal_mass": 1.1770334928229664,
+        "share": 0.006170340053572525,
+        "unique_effective_gt": 12
+      },
+      "003017": {
+        "nominal_mass": 1.9563202878992352,
+        "share": 0.010255580239343934,
+        "unique_effective_gt": 13
+      },
+      "003040": {
+        "nominal_mass": 0.8630952380952381,
+        "share": 0.0045245875755786725,
+        "unique_effective_gt": 5
+      },
+      "003056": {
+        "nominal_mass": 0.7388888888888889,
+        "share": 0.003873463018725282,
+        "unique_effective_gt": 7
+      },
+      "003058": {
+        "nominal_mass": 1.3714285714285714,
+        "share": 0.007189413637333284,
+        "unique_effective_gt": 8
+      },
+      "003087": {
+        "nominal_mass": 1.213235294117647,
+        "share": 0.006360120060600446,
+        "unique_effective_gt": 10
+      },
+      "003279": {
+        "nominal_mass": 0.5213903743315508,
+        "share": 0.0027332747367869686,
+        "unique_effective_gt": 5
+      },
+      "003288": {
+        "nominal_mass": 0.24581939799331104,
+        "share": 0.0012886543047686645,
+        "unique_effective_gt": 3
+      },
+      "003309": {
+        "nominal_mass": 0.8116883116883117,
+        "share": 0.004255098033459566,
+        "unique_effective_gt": 5
+      },
+      "003409": {
+        "nominal_mass": 0.20168067226890757,
+        "share": 0.0010572667113725417,
+        "unique_effective_gt": 1
+      },
+      "003526": {
+        "nominal_mass": 0.43956043956043955,
+        "share": 0.0023042992427350266,
+        "unique_effective_gt": 2
+      },
+      "003541": {
+        "nominal_mass": 0.2857142857142857,
+        "share": 0.0014977945077777673,
+        "unique_effective_gt": 1
+      },
+      "003557": {
+        "nominal_mass": 1.5649350649350648,
+        "share": 0.008203829008510044,
+        "unique_effective_gt": 11
+      },
+      "003588": {
+        "nominal_mass": 1.2638888888888888,
+        "share": 0.006625660426766929,
+        "unique_effective_gt": 13
+      },
+      "003714": {
+        "nominal_mass": 0.2777777777777778,
+        "share": 0.0014561891047839405,
+        "unique_effective_gt": 1
+      },
+      "003731": {
+        "nominal_mass": 0.8728448275862069,
+        "share": 0.004575697661152986,
+        "unique_effective_gt": 9
+      },
+      "003757": {
+        "nominal_mass": 1.2914746543778801,
+        "share": 0.006770272754914828,
+        "unique_effective_gt": 19
+      },
+      "003863": {
+        "nominal_mass": 1.2857142857142858,
+        "share": 0.006740075284999953,
+        "unique_effective_gt": 9
+      },
+      "003872": {
+        "nominal_mass": 0.8717948717948718,
+        "share": 0.004570193498091136,
+        "unique_effective_gt": 7
+      },
+      "003882": {
+        "nominal_mass": 0.4393939393939394,
+        "share": 0.0023034264021127787,
+        "unique_effective_gt": 3
+      },
+      "003934": {
+        "nominal_mass": 1.5947712418300655,
+        "share": 0.008360238625112506,
+        "unique_effective_gt": 24
+      },
+      "003941": {
+        "nominal_mass": 3.049069351700931,
+        "share": 0.0159840776508391,
+        "unique_effective_gt": 52
+      },
+      "003949": {
+        "nominal_mass": 1.6776061776061777,
+        "share": 0.008794482616614053,
+        "unique_effective_gt": 33
+      },
+      "003955": {
+        "nominal_mass": 1.7779591836734694,
+        "share": 0.00932056125125708,
+        "unique_effective_gt": 44
+      },
+      "003958": {
+        "nominal_mass": 1.6713947990543736,
+        "share": 0.008761920826231881,
+        "unique_effective_gt": 42
+      },
+      "003965": {
+        "nominal_mass": 1.9237883832778395,
+        "share": 0.010085038861100765,
+        "unique_effective_gt": 50
+      },
+      "003982": {
+        "nominal_mass": 1.7826492537313432,
+        "share": 0.009345147915365296,
+        "unique_effective_gt": 65
+      },
+      "003985": {
+        "nominal_mass": 1.5885788449059053,
+        "share": 0.00832777634175205,
+        "unique_effective_gt": 54
+      },
+      "003987": {
+        "nominal_mass": 1.6003787878787878,
+        "share": 0.008389634955971111,
+        "unique_effective_gt": 52
+      },
+      "003993": {
+        "nominal_mass": 1.47,
+        "share": 0.007706152742516613,
+        "unique_effective_gt": 18
+      },
+      "003996": {
+        "nominal_mass": 1.2142857142857142,
+        "share": 0.006365626658055511,
+        "unique_effective_gt": 17
+      },
+      "hehe_100_000001_049_00000001": {
+        "nominal_mass": 1.087179487179487,
+        "share": 0.0056993001270313,
+        "unique_effective_gt": 3
+      },
+      "hehe_111_000002_003_00000001": {
+        "nominal_mass": 0.2777777777777778,
+        "share": 0.0014561891047839405,
+        "unique_effective_gt": 2
+      },
+      "hehe_16_00000102": {
+        "nominal_mass": 0.9126984126984127,
+        "share": 0.0047846213442900905,
+        "unique_effective_gt": 10
+      },
+      "hehe_173_000002_024_00000105": {
+        "nominal_mass": 0.4935483870967742,
+        "share": 0.0025873192223064335,
+        "unique_effective_gt": 6
+      },
+      "hehe_178_000002_025_00000079": {
+        "nominal_mass": 0.3907563025210084,
+        "share": 0.0020484542532842997,
+        "unique_effective_gt": 3
+      },
+      "hehe_191_000002_029_00000143": {
+        "nominal_mass": 0.10317460317460317,
+        "share": 0.0005408702389197494,
+        "unique_effective_gt": 1
+      },
+      "hehe_193_000002_029_00000285": {
+        "nominal_mass": 0.5672268907563025,
+        "share": 0.0029735626257352734,
+        "unique_effective_gt": 6
+      },
+      "hehe_195_000002_030_00000057": {
+        "nominal_mass": 0.16025641025641027,
+        "share": 0.0008401090989138118,
+        "unique_effective_gt": 1
+      },
+      "hehe_219_000002_039_00000185": {
+        "nominal_mass": 0.2857142857142857,
+        "share": 0.0014977945077777673,
+        "unique_effective_gt": 1
+      },
+      "hehe_222_000002_041_00000099": {
+        "nominal_mass": 0.7291666666666666,
+        "share": 0.003822496400057844,
+        "unique_effective_gt": 7
+      },
+      "hehe_229_000002_043_00000001": {
+        "nominal_mass": 0.2361111111111111,
+        "share": 0.0012377607390663494,
+        "unique_effective_gt": 2
+      },
+      "hehe_237_000002_044_00000217": {
+        "nominal_mass": 0.13574660633484162,
+        "share": 0.0007116218249622877,
+        "unique_effective_gt": 1
+      },
+      "hehe_238_000002_045_00000001": {
+        "nominal_mass": 0.16783216783216784,
+        "share": 0.0008798233472261011,
+        "unique_effective_gt": 1
+      },
+      "hehe_240_000002_045_00000099": {
+        "nominal_mass": 0.26666666666666666,
+        "share": 0.0013979415405925828,
+        "unique_effective_gt": 1
+      },
+      "hehe_244_000002_047_00000062": {
+        "nominal_mass": 0.11025641025641025,
+        "share": 0.0005779950600527026,
+        "unique_effective_gt": 1
+      },
+      "hehe_254_000002_049_00000071": {
+        "nominal_mass": 0.45,
+        "share": 0.0023590263497499835,
+        "unique_effective_gt": 2
+      },
+      "hehe_25_00000001": {
+        "nominal_mass": 0.7083333333333334,
+        "share": 0.0037132822171990483,
+        "unique_effective_gt": 3
+      },
+      "hehe_31_00000001": {
+        "nominal_mass": 0.38980509745127434,
+        "share": 0.0020434677692320363,
+        "unique_effective_gt": 5
+      },
+      "hehe_6_00000054": {
+        "nominal_mass": 0.8786482334869432,
+        "share": 0.0046061207443488334,
+        "unique_effective_gt": 11
+      },
+      "shuming_125_00000363": {
+        "nominal_mass": 0.4222222222222222,
+        "share": 0.0022134074392715897,
+        "unique_effective_gt": 2
+      },
+      "shuming_139_00000166": {
+        "nominal_mass": 0.39285714285714285,
+        "share": 0.00205946744819443,
+        "unique_effective_gt": 1
+      },
+      "shuming_181_00000323": {
+        "nominal_mass": 0.9642857142857143,
+        "share": 0.005055056463749965,
+        "unique_effective_gt": 3
+      },
+      "shuming_204_00000268": {
+        "nominal_mass": 0.24545454545454545,
+        "share": 0.001286741645318173,
+        "unique_effective_gt": 1
+      },
+      "shuming_337_00000209": {
+        "nominal_mass": 3.471224250885268,
+        "share": 0.018197132163843322,
+        "unique_effective_gt": 86
+      },
+      "shuming_373_00000007": {
+        "nominal_mass": 0.8296296296296296,
+        "share": 0.0043491514596213695,
+        "unique_effective_gt": 8
+      },
+      "shuming_485_00000027": {
+        "nominal_mass": 0.6190476190476191,
+        "share": 0.0032452214335184962,
+        "unique_effective_gt": 2
+      },
+      "shuming_612_00000323": {
+        "nominal_mass": 0.5299145299145299,
+        "share": 0.0027779607537416714,
+        "unique_effective_gt": 4
+      },
+      "shuming_623_00000091": {
+        "nominal_mass": 0.14096185737976782,
+        "share": 0.0007389616352634922,
+        "unique_effective_gt": 2
+      },
+      "shuming_655_00000135": {
+        "nominal_mass": 1.0285714285714285,
+        "share": 0.005392060227999962,
+        "unique_effective_gt": 6
+      },
+      "shuming_67_00000001": {
+        "nominal_mass": 0.22777777777777777,
+        "share": 0.0011940750659228312,
+        "unique_effective_gt": 1
+      },
+      "shuming_681_00000137": {
+        "nominal_mass": 0.5572755417956656,
+        "share": 0.0029213948603714966,
+        "unique_effective_gt": 5
+      },
+      "shuming_682_00000056": {
+        "nominal_mass": 1.2380952380952381,
+        "share": 0.0064904428670369925,
+        "unique_effective_gt": 4
+      },
+      "shuming_726_00000312": {
+        "nominal_mass": 0.3907563025210084,
+        "share": 0.0020484542532842997,
+        "unique_effective_gt": 3
+      },
+      "shuming_810_00000222": {
+        "nominal_mass": 0.18382352941176472,
+        "share": 0.0009636545546364313,
+        "unique_effective_gt": 1
+      },
+      "shuming_837_00000121": {
+        "nominal_mass": 1.84640522875817,
+        "share": 0.009679374637681487,
+        "unique_effective_gt": 8
+      },
+      "shuming_888_00000023": {
+        "nominal_mass": 1.4782379170537066,
+        "share": 0.00774933821673161,
+        "unique_effective_gt": 8
+      },
+      "shuming_921_00000342": {
+        "nominal_mass": 1.6222222222222222,
+        "share": 0.008504144371938213,
+        "unique_effective_gt": 4
+      }
+    },
+    "seat": {
+      "000002": {
+        "nominal_mass": 1.0033613445378151,
+        "share": 0.02446424862548178,
+        "unique_effective_gt": 4
+      },
+      "000004_001_00000087": {
+        "nominal_mass": 0.5625,
+        "share": 0.013715038880805582,
+        "unique_effective_gt": 1
+      },
+      "000004_002_00000001": {
+        "nominal_mass": 1.2344988344988346,
+        "share": 0.03009991024615234,
+        "unique_effective_gt": 3
+      },
+      "000005_032_00000001": {
+        "nominal_mass": 1.2859180035650624,
+        "share": 0.03135362740697373,
+        "unique_effective_gt": 15
+      },
+      "000008_043_00000001": {
+        "nominal_mass": 0.16217573986116185,
+        "share": 0.003954216138167549,
+        "unique_effective_gt": 2
+      },
+      "000011_006_00000001": {
+        "nominal_mass": 0.8557692307692307,
+        "share": 0.020865614707550374,
+        "unique_effective_gt": 5
+      },
+      "000011_008_00000001": {
+        "nominal_mass": 0.696969696969697,
+        "share": 0.01699371820921365,
+        "unique_effective_gt": 4
+      },
+      "000011_012_00000280": {
+        "nominal_mass": 0.47619047619047616,
+        "share": 0.0116106149255497,
+        "unique_effective_gt": 1
+      },
+      "000011_015_00000244": {
+        "nominal_mass": 0.2222222222222222,
+        "share": 0.005418286965256526,
+        "unique_effective_gt": 1
+      },
+      "000011_018_00000337": {
+        "nominal_mass": 0.6428571428571429,
+        "share": 0.015674330149492093,
+        "unique_effective_gt": 2
+      },
+      "000013_039_00000063": {
+        "nominal_mass": 0.5435748462064252,
+        "share": 0.013253600267287174,
+        "unique_effective_gt": 4
+      },
+      "000014_012_00000217": {
+        "nominal_mass": 0.65,
+        "share": 0.015848489373375338,
+        "unique_effective_gt": 3
+      },
+      "000014_022_00000069": {
+        "nominal_mass": 0.4027777777777778,
+        "share": 0.009820645124527454,
+        "unique_effective_gt": 2
+      },
+      "000014_037_00000271": {
+        "nominal_mass": 0.18253968253968253,
+        "share": 0.004450735721460718,
+        "unique_effective_gt": 1
+      },
+      "000015_008_00000001": {
+        "nominal_mass": 0.18285714285714286,
+        "share": 0.0044584761314110846,
+        "unique_effective_gt": 1
+      },
+      "000018_006_00000063": {
+        "nominal_mass": 0.5952380952380952,
+        "share": 0.014513268656937124,
+        "unique_effective_gt": 2
+      },
+      "000019_014_00000001": {
+        "nominal_mass": 0.9526154401154401,
+        "share": 0.02322694719935819,
+        "unique_effective_gt": 4
+      },
+      "000020_011_00000076": {
+        "nominal_mass": 0.7707070707070707,
+        "share": 0.018791604338594226,
+        "unique_effective_gt": 4
+      },
+      "000022_006_00000001": {
+        "nominal_mass": 0.7727272727272727,
+        "share": 0.01884086149282383,
+        "unique_effective_gt": 3
+      },
+      "000023_003_00000341": {
+        "nominal_mass": 0.30952380952380953,
+        "share": 0.0075468997016073045,
+        "unique_effective_gt": 1
+      },
+      "000023_008_00000068": {
+        "nominal_mass": 0.2857142857142857,
+        "share": 0.006966368955329819,
+        "unique_effective_gt": 1
+      },
+      "000116": {
+        "nominal_mass": 0.18452380952380953,
+        "share": 0.004499113283650508,
+        "unique_effective_gt": 1
+      },
+      "000301": {
+        "nominal_mass": 0.15,
+        "share": 0.003657343701548155,
+        "unique_effective_gt": 1
+      },
+      "000761": {
+        "nominal_mass": 0.09808612440191387,
+        "share": 0.0023915644619373904,
+        "unique_effective_gt": 1
+      },
+      "000766": {
+        "nominal_mass": 0.17786561264822134,
+        "share": 0.004336771187606508,
+        "unique_effective_gt": 2
+      },
+      "001199": {
+        "nominal_mass": 12.295729108540964,
+        "share": 0.2997980494070974,
+        "unique_effective_gt": 73
+      },
+      "001438": {
+        "nominal_mass": 0.18356643356643357,
+        "share": 0.004475770264132358,
+        "unique_effective_gt": 3
+      },
+      "002318": {
+        "nominal_mass": 0.20192307692307693,
+        "share": 0.0049233472905455935,
+        "unique_effective_gt": 1
+      },
+      "002422": {
+        "nominal_mass": 0.3409090909090909,
+        "share": 0.008312144776245808,
+        "unique_effective_gt": 1
+      },
+      "002425": {
+        "nominal_mass": 0.47619047619047616,
+        "share": 0.0116106149255497,
+        "unique_effective_gt": 1
+      },
+      "002432": {
+        "nominal_mass": 0.25757575757575757,
+        "share": 0.00628028716427461,
+        "unique_effective_gt": 1
+      },
+      "002770": {
+        "nominal_mass": 0.22875816993464052,
+        "share": 0.005577648346587601,
+        "unique_effective_gt": 2
+      },
+      "003056": {
+        "nominal_mass": 0.2111111111111111,
+        "share": 0.0051473726169937,
+        "unique_effective_gt": 2
+      },
+      "003058": {
+        "nominal_mass": 0.17142857142857143,
+        "share": 0.004179821373197891,
+        "unique_effective_gt": 1
+      },
+      "003288": {
+        "nominal_mass": 0.16387959866220736,
+        "share": 0.00399576011986309,
+        "unique_effective_gt": 2
+      },
+      "003592": {
+        "nominal_mass": 0.5032679738562091,
+        "share": 0.012270826362492722,
+        "unique_effective_gt": 3
+      },
+      "003955": {
+        "nominal_mass": 0.04040816326530612,
+        "share": 0.0009852436093966458,
+        "unique_effective_gt": 1
+      },
+      "003958": {
+        "nominal_mass": 0.03979511426319937,
+        "share": 0.0009702960700193425,
+        "unique_effective_gt": 1
+      },
+      "003987": {
+        "nominal_mass": 0.09232954545454546,
+        "share": 0.002251205876899906,
+        "unique_effective_gt": 3
+      },
+      "003993": {
+        "nominal_mass": 0.32666666666666666,
+        "share": 0.007964881838927093,
+        "unique_effective_gt": 4
+      },
+      "003996": {
+        "nominal_mass": 0.35714285714285715,
+        "share": 0.008707961194162275,
+        "unique_effective_gt": 5
+      },
+      "hehe_111_000002_003_00000001": {
+        "nominal_mass": 1.25,
+        "share": 0.03047786417956796,
+        "unique_effective_gt": 9
+      },
+      "hehe_118_000002_004_00000097": {
+        "nominal_mass": 0.20833333333333334,
+        "share": 0.005079644029927994,
+        "unique_effective_gt": 1
+      },
+      "hehe_16_00000102": {
+        "nominal_mass": 0.36507936507936506,
+        "share": 0.008901471442921437,
+        "unique_effective_gt": 4
+      },
+      "hehe_195_000002_030_00000057": {
+        "nominal_mass": 0.16025641025641027,
+        "share": 0.003907418484559995,
+        "unique_effective_gt": 1
+      },
+      "hehe_6_00000054": {
+        "nominal_mass": 0.07987711213517665,
+        "share": 0.0019475870197696269,
+        "unique_effective_gt": 1
+      },
+      "shuming_125_00000363": {
+        "nominal_mass": 0.2111111111111111,
+        "share": 0.0051473726169937,
+        "unique_effective_gt": 1
+      },
+      "shuming_204_00000268": {
+        "nominal_mass": 0.24545454545454545,
+        "share": 0.005984744238896981,
+        "unique_effective_gt": 1
+      },
+      "shuming_304_00000152": {
+        "nominal_mass": 0.5666666666666667,
+        "share": 0.013816631761404142,
+        "unique_effective_gt": 1
+      },
+      "shuming_810_00000222": {
+        "nominal_mass": 0.5514705882352942,
+        "share": 0.013446116549809393,
+        "unique_effective_gt": 3
+      },
+      "shuming_888_00000023": {
+        "nominal_mass": 8.08322810230705,
+        "share": 0.1970876225876649,
+        "unique_effective_gt": 44
+      }
+    },
+    "sign": {
+      "000002_081_00000001": {
+        "nominal_mass": 0.41025641025641024,
+        "share": 0.008347884196821337,
+        "unique_effective_gt": 2
+      },
+      "000002_082_00000061": {
+        "nominal_mass": 0.25,
+        "share": 0.005086991932438003,
+        "unique_effective_gt": 1
+      },
+      "000002_083_00000001": {
+        "nominal_mass": 0.15263157894736842,
+        "share": 0.0031057424429621486,
+        "unique_effective_gt": 1
+      },
+      "000003_023_00000089": {
+        "nominal_mass": 0.16346153846153846,
+        "share": 0.0033261101096710016,
+        "unique_effective_gt": 1
+      },
+      "000003_051_00000365": {
+        "nominal_mass": 0.20238095238095238,
+        "share": 0.004118041088164097,
+        "unique_effective_gt": 1
+      },
+      "000004_011_00000001": {
+        "nominal_mass": 1.0436507936507937,
+        "share": 0.021236172670336423,
+        "unique_effective_gt": 3
+      },
+      "000004_013_00000001": {
+        "nominal_mass": 1.1467667918231121,
+        "share": 0.02333437367356793,
+        "unique_effective_gt": 3
+      },
+      "000004_014_00000001": {
+        "nominal_mass": 0.5041743970315399,
+        "share": 0.010258924360964951,
+        "unique_effective_gt": 2
+      },
+      "000004_036_00000082": {
+        "nominal_mass": 0.4722222222222222,
+        "share": 0.00960876253904956,
+        "unique_effective_gt": 2
+      },
+      "000005_018_00000405": {
+        "nominal_mass": 0.05606060606060606,
+        "share": 0.001140719403031552,
+        "unique_effective_gt": 1
+      },
+      "000005_036_00000001": {
+        "nominal_mass": 4.187076648841355,
+        "share": 0.08519850053262207,
+        "unique_effective_gt": 21
+      },
+      "000006_002_00000001": {
+        "nominal_mass": 0.06349206349206349,
+        "share": 0.0012919344590318735,
+        "unique_effective_gt": 1
+      },
+      "000006_005_00000295": {
+        "nominal_mass": 0.12406015037593984,
+        "share": 0.0025243719363978057,
+        "unique_effective_gt": 1
+      },
+      "000007_007_00000038": {
+        "nominal_mass": 2.2688778727865415,
+        "share": 0.04616705373820893,
+        "unique_effective_gt": 23
+      },
+      "000007_011_00000501": {
+        "nominal_mass": 0.12955465587044535,
+        "share": 0.0026361739568909488,
+        "unique_effective_gt": 1
+      },
+      "000011_020_00000179": {
+        "nominal_mass": 0.16695652173913045,
+        "share": 0.003397225916619466,
+        "unique_effective_gt": 2
+      },
+      "000013_010_00000232": {
+        "nominal_mass": 0.07125603864734299,
+        "share": 0.0014499155749460972,
+        "unique_effective_gt": 1
+      },
+      "000013_011_00000076": {
+        "nominal_mass": 0.32142857142857145,
+        "share": 0.00654041819884886,
+        "unique_effective_gt": 2
+      },
+      "000013_030_00000001": {
+        "nominal_mass": 0.3269230769230769,
+        "share": 0.006652220219342003,
+        "unique_effective_gt": 1
+      },
+      "000014_026_00000064": {
+        "nominal_mass": 1.895970695970696,
+        "share": 0.03857915053816718,
+        "unique_effective_gt": 10
+      },
+      "000014_037_00000271": {
+        "nominal_mass": 0.18253968253968253,
+        "share": 0.003714311569716637,
+        "unique_effective_gt": 1
+      },
+      "000014_049_suppl_00000180": {
+        "nominal_mass": 0.3111111111111111,
+        "share": 0.006330478849256181,
+        "unique_effective_gt": 1
+      },
+      "000014_050_00000001": {
+        "nominal_mass": 2.0632034632034633,
+        "share": 0.04198199748917666,
+        "unique_effective_gt": 9
+      },
+      "000014_053_suppl_00000165": {
+        "nominal_mass": 0.12698412698412698,
+        "share": 0.002583868918063747,
+        "unique_effective_gt": 1
+      },
+      "000014_062_00000001": {
+        "nominal_mass": 1.852869352869353,
+        "share": 0.03770212579963208,
+        "unique_effective_gt": 10
+      },
+      "000014_064_00000001": {
+        "nominal_mass": 1.2023310023310023,
+        "share": 0.024464992435911624,
+        "unique_effective_gt": 4
+      },
+      "000015_004_00000090": {
+        "nominal_mass": 1.357936507936508,
+        "share": 0.027631248242544197,
+        "unique_effective_gt": 5
+      },
+      "000015_008_00000001": {
+        "nominal_mass": 0.18285714285714286,
+        "share": 0.003720771242011796,
+        "unique_effective_gt": 1
+      },
+      "000015_009_00000001": {
+        "nominal_mass": 0.2361111111111111,
+        "share": 0.00480438126952478,
+        "unique_effective_gt": 2
+      },
+      "000016_015_00000129": {
+        "nominal_mass": 0.9651315789473685,
+        "share": 0.019638466223385657,
+        "unique_effective_gt": 4
+      },
+      "000016_016_00000065": {
+        "nominal_mass": 0.325,
+        "share": 0.006613089512169403,
+        "unique_effective_gt": 1
+      },
+      "000016_042_00000261": {
+        "nominal_mass": 0.4344988344988345,
+        "share": 0.008841168262997143,
+        "unique_effective_gt": 2
+      },
+      "000018_003_suppl_00000173": {
+        "nominal_mass": 0.4,
+        "share": 0.008139187091900804,
+        "unique_effective_gt": 1
+      },
+      "000018_004_00000155": {
+        "nominal_mass": 1.3055555555555556,
+        "share": 0.0265654023138429,
+        "unique_effective_gt": 4
+      },
+      "000018_007_00000001": {
+        "nominal_mass": 1.0666666666666667,
+        "share": 0.021704498911735478,
+        "unique_effective_gt": 3
+      },
+      "000019_014_00000001": {
+        "nominal_mass": 0.6166666666666667,
+        "share": 0.012547913433347073,
+        "unique_effective_gt": 2
+      },
+      "000021_006_00000208": {
+        "nominal_mass": 1.0399904214559388,
+        "share": 0.021161691535036633,
+        "unique_effective_gt": 10
+      },
+      "000021_021_00000028": {
+        "nominal_mass": 0.39285714285714285,
+        "share": 0.007993844465259718,
+        "unique_effective_gt": 3
+      },
+      "000023_012_00000085": {
+        "nominal_mass": 0.5833333333333334,
+        "share": 0.011869647842355339,
+        "unique_effective_gt": 2
+      },
+      "000116": {
+        "nominal_mass": 0.11764705882352941,
+        "share": 0.002393878556441413,
+        "unique_effective_gt": 1
+      },
+      "000186": {
+        "nominal_mass": 0.9529914529914529,
+        "share": 0.019391439332199563,
+        "unique_effective_gt": 5
+      },
+      "000190": {
+        "nominal_mass": 0.26785714285714285,
+        "share": 0.0054503484990407166,
+        "unique_effective_gt": 1
+      },
+      "000203": {
+        "nominal_mass": 0.6761904761904762,
+        "share": 0.013759101988689454,
+        "unique_effective_gt": 2
+      },
+      "000301": {
+        "nominal_mass": 1.1074017485782193,
+        "share": 0.02253337504394055,
+        "unique_effective_gt": 6
+      },
+      "000415": {
+        "nominal_mass": 0.06787330316742081,
+        "share": 0.0013810837825623536,
+        "unique_effective_gt": 1
+      },
+      "000508": {
+        "nominal_mass": 0.39365079365079364,
+        "share": 0.008009993645997616,
+        "unique_effective_gt": 2
+      },
+      "000680": {
+        "nominal_mass": 0.13596491228070176,
+        "share": 0.002766609647466282,
+        "unique_effective_gt": 1
+      },
+      "000702": {
+        "nominal_mass": 0.4981684981684982,
+        "share": 0.010136716524711624,
+        "unique_effective_gt": 4
+      },
+      "000812": {
+        "nominal_mass": 0.5984848484848485,
+        "share": 0.012177950383715217,
+        "unique_effective_gt": 3
+      },
+      "000943": {
+        "nominal_mass": 0.36313131313131314,
+        "share": 0.007388984241258432,
+        "unique_effective_gt": 2
+      },
+      "001015": {
+        "nominal_mass": 0.9333333333333333,
+        "share": 0.018991436547768543,
+        "unique_effective_gt": 7
+      },
+      "001305": {
+        "nominal_mass": 0.09330628803245436,
+        "share": 0.0018985933378673275,
+        "unique_effective_gt": 1
+      },
+      "001341": {
+        "nominal_mass": 0.36261925059879024,
+        "share": 0.0073785648093710405,
+        "unique_effective_gt": 3
+      },
+      "001510": {
+        "nominal_mass": 0.43154761904761907,
+        "share": 0.008781117026232266,
+        "unique_effective_gt": 2
+      },
+      "001529": {
+        "nominal_mass": 1.0932692307692307,
+        "share": 0.02224580702762311,
+        "unique_effective_gt": 6
+      },
+      "002308": {
+        "nominal_mass": 0.9,
+        "share": 0.018313170956776807,
+        "unique_effective_gt": 2
+      },
+      "002569": {
+        "nominal_mass": 0.5833333333333334,
+        "share": 0.011869647842355339,
+        "unique_effective_gt": 1
+      },
+      "002906": {
+        "nominal_mass": 0.075,
+        "share": 0.0015260975797314006,
+        "unique_effective_gt": 1
+      },
+      "002972": {
+        "nominal_mass": 0.0989010989010989,
+        "share": 0.0020124363688765723,
+        "unique_effective_gt": 2
+      },
+      "003007": {
+        "nominal_mass": 0.0768321513002364,
+        "share": 0.0015633781352646344,
+        "unique_effective_gt": 1
+      },
+      "003288": {
+        "nominal_mass": 0.08193979933110368,
+        "share": 0.0016673083925716529,
+        "unique_effective_gt": 1
+      },
+      "003409": {
+        "nominal_mass": 0.8067226890756303,
+        "share": 0.01641516724416969,
+        "unique_effective_gt": 4
+      },
+      "003696": {
+        "nominal_mass": 0.35,
+        "share": 0.007121788705413203,
+        "unique_effective_gt": 1
+      },
+      "003757": {
+        "nominal_mass": 0.06797235023041474,
+        "share": 0.0013830991890038807,
+        "unique_effective_gt": 1
+      },
+      "hehe_173_000002_024_00000105": {
+        "nominal_mass": 0.4112903225806452,
+        "share": 0.008368922211430261,
+        "unique_effective_gt": 5
+      },
+      "hehe_178_000002_025_00000079": {
+        "nominal_mass": 0.3907563025210084,
+        "share": 0.007951096633894693,
+        "unique_effective_gt": 3
+      },
+      "hehe_186_000002_028_00000050": {
+        "nominal_mass": 0.4166666666666667,
+        "share": 0.00847831988739667,
+        "unique_effective_gt": 1
+      },
+      "hehe_191_000002_029_00000143": {
+        "nominal_mass": 0.20634920634920634,
+        "share": 0.004198786991853589,
+        "unique_effective_gt": 2
+      },
+      "hehe_193_000002_029_00000285": {
+        "nominal_mass": 0.6617647058823529,
+        "share": 0.013465566879982948,
+        "unique_effective_gt": 7
+      },
+      "hehe_195_000002_030_00000057": {
+        "nominal_mass": 0.32051282051282054,
+        "share": 0.006521784528766669,
+        "unique_effective_gt": 2
+      },
+      "hehe_222_000002_041_00000099": {
+        "nominal_mass": 0.10416666666666667,
+        "share": 0.0021195799718491675,
+        "unique_effective_gt": 1
+      },
+      "hehe_229_000002_043_00000001": {
+        "nominal_mass": 0.5902777777777778,
+        "share": 0.01201095317381195,
+        "unique_effective_gt": 5
+      },
+      "hehe_237_000002_044_00000217": {
+        "nominal_mass": 0.4072398190045249,
+        "share": 0.00828650269537412,
+        "unique_effective_gt": 3
+      },
+      "hehe_238_000002_045_00000001": {
+        "nominal_mass": 0.16783216783216784,
+        "share": 0.0034150435350632745,
+        "unique_effective_gt": 1
+      },
+      "hehe_240_000002_045_00000099": {
+        "nominal_mass": 0.26666666666666666,
+        "share": 0.0054261247279338695,
+        "unique_effective_gt": 1
+      },
+      "hehe_241_000002_045_00000148": {
+        "nominal_mass": 0.17777777777777778,
+        "share": 0.003617416485289246,
+        "unique_effective_gt": 1
+      },
+      "hehe_244_000002_047_00000062": {
+        "nominal_mass": 0.6615384615384615,
+        "share": 0.013460963267374407,
+        "unique_effective_gt": 6
+      },
+      "hehe_254_000002_049_00000071": {
+        "nominal_mass": 0.45,
+        "share": 0.009156585478388404,
+        "unique_effective_gt": 2
+      },
+      "hehe_298_000002_074_00000223": {
+        "nominal_mass": 0.17692307692307693,
+        "share": 0.0036000250598792016,
+        "unique_effective_gt": 1
+      },
+      "hehe_31_00000001": {
+        "nominal_mass": 0.07796101949025487,
+        "share": 0.0015863483087662736,
+        "unique_effective_gt": 1
+      },
+      "hehe_61_00000090": {
+        "nominal_mass": 0.2967032967032967,
+        "share": 0.006037309106629717,
+        "unique_effective_gt": 2
+      },
+      "hehe_63_00000153": {
+        "nominal_mass": 0.32748538011695905,
+        "share": 0.006663661946585454,
+        "unique_effective_gt": 2
+      },
+      "hehe_65_00000229": {
+        "nominal_mass": 0.3269230769230769,
+        "share": 0.006652220219342003,
+        "unique_effective_gt": 3
+      },
+      "hehe_6_00000054": {
+        "nominal_mass": 0.07987711213517665,
+        "share": 0.0016253369000723572,
+        "unique_effective_gt": 1
+      },
+      "hehe_81_00000050": {
+        "nominal_mass": 0.15476190476190477,
+        "share": 0.003149090243890192,
+        "unique_effective_gt": 1
+      },
+      "shuming_309_00000310": {
+        "nominal_mass": 0.41025641025641024,
+        "share": 0.008347884196821337,
+        "unique_effective_gt": 1
+      },
+      "shuming_311_00000029": {
+        "nominal_mass": 0.2159090909090909,
+        "share": 0.004393311214378275,
+        "unique_effective_gt": 1
+      },
+      "shuming_525_00000084": {
+        "nominal_mass": 0.23333333333333334,
+        "share": 0.004747859136942136,
+        "unique_effective_gt": 1
+      },
+      "shuming_823_00000017": {
+        "nominal_mass": 0.975,
+        "share": 0.01983926853650821,
+        "unique_effective_gt": 3
+      },
+      "shuming_862_00000056": {
+        "nominal_mass": 0.9,
+        "share": 0.018313170956776807,
+        "unique_effective_gt": 2
+      }
+    },
+    "tricycle": {
+      "000002_082_00000061": {
+        "nominal_mass": 0.25,
+        "share": 0.1483657457330904,
+        "unique_effective_gt": 1
+      },
+      "000002_083_00000001": {
+        "nominal_mass": 0.30526315789473685,
+        "share": 0.18116238426356301,
+        "unique_effective_gt": 2
+      },
+      "000003_013_00000085": {
+        "nominal_mass": 0.36666666666666664,
+        "share": 0.2176030937418659,
+        "unique_effective_gt": 1
+      },
+      "000007_004_00000433": {
+        "nominal_mass": 0.31666666666666665,
+        "share": 0.18792994459524784,
+        "unique_effective_gt": 1
+      },
+      "000011_002_00000001": {
+        "nominal_mass": 0.2916666666666667,
+        "share": 0.1730933700219388,
+        "unique_effective_gt": 1
+      },
+      "hehe_81_00000050": {
+        "nominal_mass": 0.15476190476190477,
+        "share": 0.09184546164429405,
+        "unique_effective_gt": 1
+      }
+    },
+    "uav": {
+      "00000129": {
+        "nominal_mass": 7.359308621661563,
+        "share": 0.36508966242173124,
+        "unique_effective_gt": 26
+      },
+      "00000212": {
+        "nominal_mass": 0.9935897435897436,
+        "share": 0.04929122594548475,
+        "unique_effective_gt": 2
+      },
+      "00000291": {
+        "nominal_mass": 0.9907268170426066,
+        "share": 0.04914919835289868,
+        "unique_effective_gt": 3
+      },
+      "00000419": {
+        "nominal_mass": 7.363275946843721,
+        "share": 0.36528647838447104,
+        "unique_effective_gt": 21
+      },
+      "00000519": {
+        "nominal_mass": 1.9039682539682539,
+        "share": 0.09445440636324626,
+        "unique_effective_gt": 4
+      },
+      "000181": {
+        "nominal_mass": 0.4,
+        "share": 0.01984369354192418,
+        "unique_effective_gt": 1
+      },
+      "000186": {
+        "nominal_mass": 0.17692307692307693,
+        "share": 0.008777018297389541,
+        "unique_effective_gt": 1
+      },
+      "000190": {
+        "nominal_mass": 0.26785714285714285,
+        "share": 0.013288187639681372,
+        "unique_effective_gt": 1
+      },
+      "000234": {
+        "nominal_mass": 0.09653092006033183,
+        "share": 0.004788824987493015,
+        "unique_effective_gt": 1
+      },
+      "000242": {
+        "nominal_mass": 0.4,
+        "share": 0.01984369354192418,
+        "unique_effective_gt": 1
+      },
+      "003127": {
+        "nominal_mass": 0.20535714285714285,
+        "share": 0.010187610523755717,
+        "unique_effective_gt": 1
+      }
+    }
+  },
+  "decision": "PASS_A0_ONLY_PROPOSAL_ELIGIBLE",
+  "denominator_histogram_across_both_epochs": {
+    "2": 14,
+    "3": 29,
+    "4": 35,
+    "5": 46,
+    "6": 41,
+    "7": 40,
+    "8": 36,
+    "9": 32,
+    "10": 24,
+    "11": 27,
+    "12": 24,
+    "13": 38,
+    "14": 43,
+    "15": 26,
+    "16": 23,
+    "17": 37,
+    "18": 27,
+    "19": 13,
+    "20": 13,
+    "21": 9,
+    "22": 12,
+    "23": 8,
+    "24": 7,
+    "25": 6,
+    "26": 9,
+    "27": 5,
+    "28": 12,
+    "29": 8,
+    "30": 3,
+    "31": 4,
+    "32": 4,
+    "33": 2,
+    "34": 3,
+    "36": 6,
+    "37": 3,
+    "38": 1,
+    "39": 2,
+    "40": 2,
+    "41": 1,
+    "42": 3,
+    "43": 1,
+    "44": 2,
+    "46": 3,
+    "47": 2,
+    "49": 1,
+    "50": 1,
+    "51": 2,
+    "53": 1,
+    "54": 1,
+    "59": 1,
+    "63": 1,
+    "64": 1,
+    "66": 1,
+    "67": 2,
+    "69": 1,
+    "80": 1
+  },
+  "effective_gt_occurrences_two_epochs": 10186,
+  "eligibility": {
+    "effective": 5093
+  },
+  "image_sizes": "A metadata only",
+  "preregistration": "7b58c097bf9b272c55c19e7f9dd54546113d27a5",
+  "raw_gt": {
+    "animal": 1063,
+    "ball": 35,
+    "bicycle": 254,
+    "boat": 47,
+    "car": 622,
+    "garbage can": 107,
+    "light": 573,
+    "person": 1818,
+    "seat": 239,
+    "sign": 266,
+    "tricycle": 7,
+    "uav": 62
+  },
+  "reschedule": false,
+  "schema": "mmd-landscape-a0-v1",
+  "scope": "A700 labels + original C batch order only; nominal positive coefficients; no graphics, weights or scoring",
+  "service": {
+    "cgroup_cpu_usage_usec": 78957,
+    "cgroup_memory_peak_bytes": 15691776,
+    "cpu_system_seconds": 0.008098,
+    "cpu_user_seconds": 0.07085899999999999,
+    "cpus": [
+      0
+    ],
+    "gpu_requested": 0,
+    "max_rss_kib": 26408,
+    "script_wall_seconds": 0.05787914094980806,
+    "swap_bytes": 0
+  },
+  "sham_precheck": {
+    "car": {
+      "exact_fraction": "199441586266257330/733964049975526541",
+      "mixed_strata": 4,
+      "reallocated_nominal_fraction": 0.2717320913373176,
+      "rest_scalar": 2.0,
+      "strata": [
+        {
+          "area_bucket": "<32^2",
+          "epoch": 48,
+          "events": 22,
+          "fractional_events": 0,
+          "mass": 1.774141789582966,
+          "reassigned_mass": 0.0,
+          "top_mass_preserved": 0.0
+        },
+        {
+          "area_bucket": "32^2..<96^2",
+          "epoch": 48,
+          "events": 475,
+          "fractional_events": 1,
+          "mass": 26.681345233335445,
+          "reassigned_mass": 6.069267781941064,
+          "top_mass_preserved": 22.96615578680936
+        },
+        {
+          "area_bucket": ">=96^2",
+          "epoch": 48,
+          "events": 125,
+          "fractional_events": 1,
+          "mass": 10.041347757626866,
+          "reassigned_mass": 3.4981812376313655,
+          "top_mass_preserved": 2.461570971087991
+        },
+        {
+          "area_bucket": "<32^2",
+          "epoch": 49,
+          "events": 22,
+          "fractional_events": 0,
+          "mass": 1.184142356897775,
+          "reassigned_mass": 0.0,
+          "top_mass_preserved": 0.0
+        },
+        {
+          "area_bucket": "32^2..<96^2",
+          "epoch": 49,
+          "events": 475,
+          "fractional_events": 1,
+          "mass": 26.762396102774762,
+          "reassigned_mass": 7.244171561319269,
+          "top_mass_preserved": 23.06043320997995
+        },
+        {
+          "area_bucket": ">=96^2",
+          "epoch": 49,
+          "events": 125,
+          "fractional_events": 1,
+          "mass": 9.418245768140215,
+          "reassigned_mass": 3.802415804484236,
+          "top_mass_preserved": 2.434127678544247
+        }
+      ],
+      "top_scalar": 0.5102472313282053
+    },
+    "light": {
+      "exact_fraction": "967032802365085600/3344958726417444329",
+      "mixed_strata": 4,
+      "reallocated_nominal_fraction": 0.2891015649095342,
+      "rest_scalar": 2.0,
+      "strata": [
+        {
+          "area_bucket": "<32^2",
+          "epoch": 48,
+          "events": 7,
+          "fractional_events": 0,
+          "mass": 0.4326770254817931,
+          "reassigned_mass": 0.0,
+          "top_mass_preserved": 0.0
+        },
+        {
+          "area_bucket": "32^2..<96^2",
+          "epoch": 48,
+          "events": 200,
+          "fractional_events": 1,
+          "mass": 12.388948117451562,
+          "reassigned_mass": 3.804784957123284,
+          "top_mass_preserved": 9.94973003908478
+        },
+        {
+          "area_bucket": ">=96^2",
+          "epoch": 48,
+          "events": 366,
+          "fractional_events": 1,
+          "mass": 22.265288381143463,
+          "reassigned_mass": 6.014700133403433,
+          "top_mass_preserved": 18.252821703500572
+        },
+        {
+          "area_bucket": "<32^2",
+          "epoch": 49,
+          "events": 7,
+          "fractional_events": 0,
+          "mass": 0.7286691086691087,
+          "reassigned_mass": 0.0,
+          "top_mass_preserved": 0.0
+        },
+        {
+          "area_bucket": "32^2..<96^2",
+          "epoch": 49,
+          "events": 200,
+          "fractional_events": 1,
+          "mass": 12.723058399903334,
+          "reassigned_mass": 3.9507730832602315,
+          "top_mass_preserved": 10.00577950859966
+        },
+        {
+          "area_bucket": ">=96^2",
+          "epoch": 49,
+          "events": 366,
+          "fractional_events": 1,
+          "mass": 21.86854491901669,
+          "reassigned_mass": 6.58456946571625,
+          "top_mass_preserved": 17.896329198773035
+        }
+      ],
+      "top_scalar": 0.7450741990593653
+    }
+  },
+  "shuffle_order": "light then car, epoch 48 then 49, ascending area bin; shuffle logged batch and annotation order",
+  "shuffle_seed": 20261216,
+  "stop_reasons": [],
+  "summary": {
+    "animal": {
+      "effective_groups": 140,
+      "effective_gt": 1063,
+      "exact_top_share": "195930286936205328677550/4814580455112689928825359",
+      "rest_gt": 964,
+      "rest_gt_area_buckets": {
+        "32^2..<96^2": 492,
+        "<32^2": 32,
+        ">=96^2": 440
+      },
+      "top_group": "000006_002_00000001",
+      "top_gt": 99,
+      "top_gt_area_buckets": {
+        "32^2..<96^2": 85,
+        "<32^2": 0,
+        ">=96^2": 14
+      },
+      "top_share": 0.040695194267268586,
+      "total_nominal_coefficient": 193.95053330288331
+    },
+    "ball": {
+      "effective_groups": 11,
+      "effective_gt": 35,
+      "exact_top_share": "51272570666394385/132955541206696581",
+      "rest_gt": 20,
+      "rest_gt_area_buckets": {
+        "32^2..<96^2": 5,
+        "<32^2": 8,
+        ">=96^2": 7
+      },
+      "top_group": "001199",
+      "top_gt": 15,
+      "top_gt_area_buckets": {
+        "32^2..<96^2": 14,
+        "<32^2": 1,
+        ">=96^2": 0
+      },
+      "top_share": 0.3856369595508964,
+      "total_nominal_coefficient": 4.845246227240641
+    },
+    "bicycle": {
+      "effective_groups": 45,
+      "effective_gt": 254,
+      "exact_top_share": "3777208359528274336120/22463366949122517881023",
+      "rest_gt": 174,
+      "rest_gt_area_buckets": {
+        "32^2..<96^2": 92,
+        "<32^2": 9,
+        ">=96^2": 73
+      },
+      "top_group": "000031",
+      "top_gt": 80,
+      "top_gt_area_buckets": {
+        "32^2..<96^2": 64,
+        "<32^2": 6,
+        ">=96^2": 10
+      },
+      "top_share": 0.16814969759801848,
+      "total_nominal_coefficient": 25.369685467313946
+    },
+    "boat": {
+      "effective_groups": 12,
+      "effective_gt": 47,
+      "exact_top_share": "3067078372800/13468989622247",
+      "rest_gt": 36,
+      "rest_gt_area_buckets": {
+        "32^2..<96^2": 7,
+        "<32^2": 6,
+        ">=96^2": 23
+      },
+      "top_group": "000081",
+      "top_gt": 11,
+      "top_gt_area_buckets": {
+        "32^2..<96^2": 10,
+        "<32^2": 1,
+        ">=96^2": 0
+      },
+      "top_share": 0.22771406458982232,
+      "total_nominal_coefficient": 6.983637464334695
+    },
+    "car": {
+      "effective_groups": 51,
+      "effective_gt": 622,
+      "exact_top_share": "492675070260080916/733964049975526541",
+      "rest_gt": 155,
+      "rest_gt_area_buckets": {
+        "32^2..<96^2": 49,
+        "<32^2": 22,
+        ">=96^2": 84
+      },
+      "top_group": "001199",
+      "top_gt": 467,
+      "top_gt_area_buckets": {
+        "32^2..<96^2": 426,
+        "<32^2": 0,
+        ">=96^2": 41
+      },
+      "top_share": 0.6712523185250133,
+      "total_nominal_coefficient": 75.86161900835803
+    },
+    "garbage can": {
+      "effective_groups": 62,
+      "effective_gt": 107,
+      "exact_top_share": "40421210257422000864/281376427131960553681",
+      "rest_gt": 94,
+      "rest_gt_area_buckets": {
+        "32^2..<96^2": 40,
+        "<32^2": 11,
+        ">=96^2": 43
+      },
+      "top_group": "001199",
+      "top_gt": 13,
+      "top_gt_area_buckets": {
+        "32^2..<96^2": 0,
+        "<32^2": 0,
+        ">=96^2": 13
+      },
+      "top_share": 0.14365528295824573,
+      "total_nominal_coefficient": 19.824534824045593
+    },
+    "light": {
+      "effective_groups": 50,
+      "effective_gt": 573,
+      "exact_top_share": "2665463347641922065/3344958726417444329",
+      "rest_gt": 81,
+      "rest_gt_area_buckets": {
+        "32^2..<96^2": 30,
+        "<32^2": 7,
+        ">=96^2": 44
+      },
+      "top_group": "001199",
+      "top_gt": 492,
+      "top_gt_area_buckets": {
+        "32^2..<96^2": 170,
+        "<32^2": 0,
+        ">=96^2": 322
+      },
+      "top_share": 0.7968598615555167,
+      "total_nominal_coefficient": 70.40718595166595
+    },
+    "person": {
+      "effective_groups": 164,
+      "effective_gt": 1818,
+      "exact_top_share": "25537433140508777465563691658/247708103641147603466960392573",
+      "rest_gt": 1699,
+      "rest_gt_area_buckets": {
+        "32^2..<96^2": 853,
+        "<32^2": 348,
+        ">=96^2": 498
+      },
+      "top_group": "001199",
+      "top_gt": 119,
+      "top_gt_area_buckets": {
+        "32^2..<96^2": 0,
+        "<32^2": 0,
+        ">=96^2": 119
+      },
+      "top_share": 0.10309486353141122,
+      "total_nominal_coefficient": 190.75666537073326
+    },
+    "seat": {
+      "effective_groups": 51,
+      "effective_gt": 239,
+      "exact_top_share": "2291055724486255746040/7641996767548072834251",
+      "rest_gt": 166,
+      "rest_gt_area_buckets": {
+        "32^2..<96^2": 39,
+        "<32^2": 7,
+        ">=96^2": 120
+      },
+      "top_group": "001199",
+      "top_gt": 73,
+      "top_gt_area_buckets": {
+        "32^2..<96^2": 0,
+        "<32^2": 0,
+        ">=96^2": 73
+      },
+      "top_share": 0.2997980494070974,
+      "total_nominal_coefficient": 41.013372611522655
+    },
+    "sign": {
+      "effective_groups": 90,
+      "effective_gt": 266,
+      "exact_top_share": "7650879110951580/89800631033665873",
+      "rest_gt": 245,
+      "rest_gt_area_buckets": {
+        "32^2..<96^2": 116,
+        "<32^2": 36,
+        ">=96^2": 93
+      },
+      "top_group": "000005_036_00000001",
+      "top_gt": 21,
+      "top_gt_area_buckets": {
+        "32^2..<96^2": 0,
+        "<32^2": 0,
+        ">=96^2": 21
+      },
+      "top_share": 0.08519850053262207,
+      "total_nominal_coefficient": 49.14495704344168
+    },
+    "tricycle": {
+      "effective_groups": 6,
+      "effective_gt": 7,
+      "exact_top_share": "5852/26893",
+      "rest_gt": 6,
+      "rest_gt_area_buckets": {
+        "32^2..<96^2": 2,
+        "<32^2": 0,
+        ">=96^2": 4
+      },
+      "top_group": "000003_013_00000085",
+      "top_gt": 1,
+      "top_gt_area_buckets": {
+        "32^2..<96^2": 0,
+        "<32^2": 0,
+        ">=96^2": 1
+      },
+      "top_share": 0.2176030937418659,
+      "total_nominal_coefficient": 1.6850250626566416
+    },
+    "uav": {
+      "effective_groups": 11,
+      "effective_gt": 62,
+      "exact_top_share": "591369970890/1618921054799",
+      "rest_gt": 41,
+      "rest_gt_area_buckets": {
+        "32^2..<96^2": 9,
+        "<32^2": 29,
+        ">=96^2": 3
+      },
+      "top_group": "00000419",
+      "top_gt": 21,
+      "top_gt_area_buckets": {
+        "32^2..<96^2": 3,
+        "<32^2": 18,
+        ">=96^2": 0
+      },
+      "top_share": 0.36528647838447104,
+      "total_nominal_coefficient": 20.157537665803584
+    }
+  }
+}
