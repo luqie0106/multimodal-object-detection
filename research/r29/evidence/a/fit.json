@@ -1,0 +1,272 @@
+{
+  "config": {
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 100,
+    "l2_regularization": 1,
+    "learning_rate": 0.08,
+    "early_stopping": false,
+    "random_state": 31
+  },
+  "receipt": [
+    {
+      "fold": 0,
+      "train": 10426,
+      "held": 2645,
+      "exposed": 1856,
+      "same_scene": 508,
+      "singleton": 0,
+      "fit": {
+        "pX": {
+          "core_seconds": 1.2193922400000012,
+          "trees": 40,
+          "rows": 10426,
+          "columns": 478
+        },
+        "qX": {
+          "core_seconds": 0.4089363370000001,
+          "trees": 40,
+          "rows": 1856,
+          "columns": 478
+        },
+        "pPAIR": {
+          "core_seconds": 1.942664631000003,
+          "trees": 40,
+          "rows": 10426,
+          "columns": 734
+        },
+        "qPAIR": {
+          "core_seconds": 0.6330944110000019,
+          "trees": 40,
+          "rows": 1856,
+          "columns": 734
+        },
+        "DIRECT": {
+          "core_seconds": 2.73276886,
+          "trees": 80,
+          "rows": 10426,
+          "columns": 734
+        },
+        "pPERM": {
+          "core_seconds": 1.9447167920000012,
+          "trees": 40,
+          "rows": 10426,
+          "columns": 734
+        },
+        "qPERM": {
+          "core_seconds": 0.6539268559999982,
+          "trees": 40,
+          "rows": 1856,
+          "columns": 734
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "train": 10709,
+      "held": 2362,
+      "exposed": 1879,
+      "same_scene": 559,
+      "singleton": 1,
+      "fit": {
+        "pX": {
+          "core_seconds": 1.2244374059999998,
+          "trees": 40,
+          "rows": 10709,
+          "columns": 478
+        },
+        "qX": {
+          "core_seconds": 0.4218644079999976,
+          "trees": 40,
+          "rows": 1879,
+          "columns": 478
+        },
+        "pPAIR": {
+          "core_seconds": 1.9441748950000033,
+          "trees": 40,
+          "rows": 10709,
+          "columns": 734
+        },
+        "qPAIR": {
+          "core_seconds": 0.6389355109999997,
+          "trees": 40,
+          "rows": 1879,
+          "columns": 734
+        },
+        "DIRECT": {
+          "core_seconds": 2.7305845470000065,
+          "trees": 80,
+          "rows": 10709,
+          "columns": 734
+        },
+        "pPERM": {
+          "core_seconds": 1.936784227000004,
+          "trees": 40,
+          "rows": 10709,
+          "columns": 734
+        },
+        "qPERM": {
+          "core_seconds": 0.6418670389999974,
+          "trees": 40,
+          "rows": 1879,
+          "columns": 734
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "train": 10485,
+      "held": 2586,
+      "exposed": 1853,
+      "same_scene": 461,
+      "singleton": 1,
+      "fit": {
+        "pX": {
+          "core_seconds": 1.210072346000004,
+          "trees": 40,
+          "rows": 10485,
+          "columns": 478
+        },
+        "qX": {
+          "core_seconds": 0.43792514300000107,
+          "trees": 40,
+          "rows": 1853,
+          "columns": 478
+        },
+        "pPAIR": {
+          "core_seconds": 1.9399070999999992,
+          "trees": 40,
+          "rows": 10485,
+          "columns": 734
+        },
+        "qPAIR": {
+          "core_seconds": 0.6229319070000017,
+          "trees": 40,
+          "rows": 1853,
+          "columns": 734
+        },
+        "DIRECT": {
+          "core_seconds": 2.697594297000002,
+          "trees": 80,
+          "rows": 10485,
+          "columns": 734
+        },
+        "pPERM": {
+          "core_seconds": 1.9459364309999998,
+          "trees": 40,
+          "rows": 10485,
+          "columns": 734
+        },
+        "qPERM": {
+          "core_seconds": 0.6247224389999957,
+          "trees": 40,
+          "rows": 1853,
+          "columns": 734
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "train": 10253,
+      "held": 2818,
+      "exposed": 1864,
+      "same_scene": 473,
+      "singleton": 2,
+      "fit": {
+        "pX": {
+          "core_seconds": 1.2118123859999983,
+          "trees": 40,
+          "rows": 10253,
+          "columns": 478
+        },
+        "qX": {
+          "core_seconds": 0.44257080700000273,
+          "trees": 40,
+          "rows": 1864,
+          "columns": 478
+        },
+        "pPAIR": {
+          "core_seconds": 1.9107769179999963,
+          "trees": 40,
+          "rows": 10253,
+          "columns": 734
+        },
+        "qPAIR": {
+          "core_seconds": 0.6313758630000024,
+          "trees": 40,
+          "rows": 1864,
+          "columns": 734
+        },
+        "DIRECT": {
+          "core_seconds": 2.619551334999997,
+          "trees": 80,
+          "rows": 10253,
+          "columns": 734
+        },
+        "pPERM": {
+          "core_seconds": 1.9070297880000027,
+          "trees": 40,
+          "rows": 10253,
+          "columns": 734
+        },
+        "qPERM": {
+          "core_seconds": 0.6419493410000001,
+          "trees": 40,
+          "rows": 1864,
+          "columns": 734
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "train": 10411,
+      "held": 2660,
+      "exposed": 1860,
+      "same_scene": 556,
+      "singleton": 1,
+      "fit": {
+        "pX": {
+          "core_seconds": 1.2204706369999911,
+          "trees": 40,
+          "rows": 10411,
+          "columns": 478
+        },
+        "qX": {
+          "core_seconds": 0.4079734990000077,
+          "trees": 40,
+          "rows": 1860,
+          "columns": 478
+        },
+        "pPAIR": {
+          "core_seconds": 1.9569501999999943,
+          "trees": 40,
+          "rows": 10411,
+          "columns": 734
+        },
+        "qPAIR": {
+          "core_seconds": 0.6449238489999942,
+          "trees": 40,
+          "rows": 1860,
+          "columns": 734
+        },
+        "DIRECT": {
+          "core_seconds": 2.630082499000011,
+          "trees": 80,
+          "rows": 10411,
+          "columns": 734
+        },
+        "pPERM": {
+          "core_seconds": 1.960319609999999,
+          "trees": 40,
+          "rows": 10411,
+          "columns": 734
+        },
+        "qPERM": {
+          "core_seconds": 0.6548998560000001,
+          "trees": 40,
+          "rows": 1860,
+          "columns": 734
+        }
+      }
+    }
+  ]
+}
