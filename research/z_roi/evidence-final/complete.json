@@ -1,0 +1,47 @@
+{
+  "source": "ca722e8144809960c03dbd40ed672fb1b58656e8",
+  "approval": "Sentinel_078d26cf9aa08191bdc624362a41633d",
+  "protocol": "1db42c4fa7ae962f2d603989d48d29d66d682b10",
+  "outcome": "COMPLETE",
+  "error": null,
+  "decision": "STOP",
+  "process_exit_code": 0,
+  "score_exit_code": 0,
+  "count_gpu_forwards": 0,
+  "gpu_visible": false,
+  "limits": {
+    "cpu_core_s": 1440,
+    "wall_s": 1800,
+    "gpu_lock_s": 900,
+    "memory_bytes": 8589934592,
+    "reserved_bytes": 4294967296,
+    "disk_bytes": 1073741824
+  },
+  "pre_charged": {
+    "cpu_core_s": 150.46,
+    "wall_s": 155.258,
+    "gpu_lock_s": 116.15001371200196,
+    "disk_bytes": 26398720
+  },
+  "cpu_recovery_only": {
+    "cpu_core_s": 60.841878,
+    "wall_s": 61.7715753930388,
+    "gpu_lock_s": 0.0,
+    "disk_bytes": 48582656
+  },
+  "cumulative": {
+    "cpu_core_s": 211.30187800000002,
+    "wall_s": 217.0295753930388,
+    "gpu_lock_s": 116.15001371200196,
+    "disk_bytes": 74981376
+  },
+  "peak_ram_bytes": 2399469568,
+  "swap_max": 0,
+  "output_sha256": {
+    "bridge.json": "8b0e9f73d36bb567b022292ce9e17df14457dd59389f1881c1deeca727f9369b",
+    "report.json": "711f44a8d90b708709b6737bf9865058b81a60329189372c0abb53116d55194e",
+    "ap_arrays.npz": "1497388df7ddd5bb2390013f959988a1a02104c165818551753b8225957c9d35",
+    "formal.json.gz": "d6ecdfc7fb7b5ef0882c609781b1084831eca63050a826f56afcbebb28cb1413",
+    "lineage.json.gz": "8d20a605dbbf864e244a1a2dbf08046a524cf41fad18cbda61325e5466c4f545"
+  }
+}

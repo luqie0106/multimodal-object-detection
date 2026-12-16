@@ -1,0 +1,46 @@
+{
+  "first_terminal_sha": "e03eb30d1e5d4d23df148f5b0427ea63f16669f29e307a9b61315d33f5feb83e",
+  "resume_terminal_sha": "38ba4b4bbdf84dacecb76463fcc2b311b8dbb658cb5f6334ace04754a87b9810",
+  "upstream_assets": {
+    "identity.json": "df220ab54735662189f7150187472c256555e3d91f21eba9f7c2ed3f40a30125",
+    "windows.json": "6151413003bdd12b29b7d47504985eb985f061c09f4fe856472f9264e9890b29",
+    "parity.json": "551eb697815a1e8c6fe3f7c875ef424b497e81a3bb4372054795b2f41c8c14ce",
+    "admission.json": "2b2e823a8cd1db9eb1bd424858eb62fdcf3adcfd289fe47c92f40f8c6df276a1",
+    "forward.json": "6281cbc66815f5a173aa28b166ac6b409ec5dcb1d54039f2702110b0f9a4b022",
+    "crops.jsonl.gz": "254a259369458fa3fcf39ba25d95e88c82db7813c474ed398d91f7dc01be6033"
+  },
+  "historical_baseline_command": [
+    "taskset",
+    "-c",
+    "2",
+    "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/bin/python",
+    "-Bu",
+    "/home/luqie/projects/mmd/runs/research/rf2-a-to-f-20261216a/src/score_b.py",
+    "base"
+  ],
+  "crop_forwards_this_run": 0,
+  "gpu_lock_this_run": false,
+  "score_byte_identical": true,
+  "runtime": {
+    "exe": "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/bin/python",
+    "numpy": "1.26.4",
+    "ensemble_boxes": "1.0.11",
+    "numpy_file": "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/lib/python3.10/site-packages/numpy/__init__.py",
+    "wbf_file": "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/lib/python3.10/site-packages/ensemble_boxes/ensemble_boxes_wbf.py",
+    "wbf_sha256": "967bc5d3b464aebba1624e60379035f48cd4eaab70681f3e8f02088837cfde47"
+  },
+  "charged": {
+    "cpu_core_s": 150.46,
+    "wall_s": 155.258,
+    "gpu_lock_s": 116.15001371200196,
+    "disk_bytes": 26398720
+  },
+  "limits_remaining": {
+    "cpu_core_s": 1289.54,
+    "wall_s": 1644.742,
+    "gpu_lock_s": 783.849986287998,
+    "memory_bytes": 8589934592,
+    "reserved_bytes": 4294967296,
+    "disk_bytes": 1047343104
+  }
+}

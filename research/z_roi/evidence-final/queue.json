@@ -1,0 +1,55 @@
+{
+  "id": "z-roi-b700-20261216a-cpu-score",
+  "source": "ca722e8144809960c03dbd40ed672fb1b58656e8",
+  "approval": "Sentinel_078d26cf9aa08191bdc624362a41633d",
+  "ahead": {
+    "e-side-realhs-20261216a": "done",
+    "sib0-exemplar-sibling-20261216a": "done",
+    "e-side-realhs-20261216a-receipt-resume": "done",
+    "z-roi-b700-20261216a": "done",
+    "da0-natural-recovery-20261216a": "done",
+    "z-roi-b700-20261216a-resume": "done",
+    "sib1-exemplar-sibling-20261216a": "done",
+    "sib1-exemplar-sibling-20261216a-score-recovery": "done"
+  },
+  "holds": [
+    "ecdet-dense-a700-20261216a",
+    "rf2-full-after-irx-deferred-20261216a"
+  ],
+  "task": {
+    "id": "z-roi-b700-20261216a-cpu-score",
+    "directory": "/home/luqie/projects/mmd/runs/research/z-roi-b700-20261216a-cpu-score/fifo",
+    "cwd": "/home/luqie/projects/mmd",
+    "gpu": false,
+    "authorized": true,
+    "stages": [
+      {
+        "name": "z_roi_score_only",
+        "argv": [
+          "/usr/bin/python3",
+          "-Bu",
+          "/home/luqie/projects/mmd/runs/research/z-roi-b700-20261216a-cpu-score/source/cpu_recovery.py",
+          "dispatch"
+        ],
+        "resume_argv": [
+          "/usr/bin/python3",
+          "-Bu",
+          "/home/luqie/projects/mmd/runs/research/z-roi-b700-20261216a-cpu-score/source/cpu_recovery.py",
+          "dispatch"
+        ]
+      }
+    ],
+    "env": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "charged_in_advance": {
+    "cpu_core_s": 150.46,
+    "wall_s": 155.258,
+    "gpu_lock_s": 116.15001371200196,
+    "disk_bytes": 26398720
+  }
+}
