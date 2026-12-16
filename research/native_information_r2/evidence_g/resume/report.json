@@ -1,0 +1,1340 @@
+{
+  "decision": "PAIRED_SHORT_TRAINING_REVIEW_ONLY",
+  "batches": 20,
+  "images": 40,
+  "grad_finite": true,
+  "median_ratio": 0.18372594361541073,
+  "threshold": 0.05,
+  "min_ratio": 0.06936384344525351,
+  "max_ratio": 0.9574365710511318,
+  "negative_cosine_batches": 8,
+  "median_cosine": 0.0037253749324008822,
+  "optimizer_steps": 0,
+  "ema_updates": 0,
+  "weights_bn_and_buffers_unchanged": true,
+  "frozen_C_G_forward_same_rng": true,
+  "peak_reserved_bytes": 861929472,
+  "seconds": 8.497830715030432,
+  "per_batch": [
+    {
+      "nd": 0.9304218292236328,
+      "no": 6.955327987670898,
+      "nt": 7.007216930389404,
+      "ratio": 0.13377109330759243,
+      "cosine": -0.010908019728958607,
+      "levels": [
+        {
+          "level": 0,
+          "spatial": [
+            128,
+            128
+          ],
+          "selected": 382,
+          "valid": 31752,
+          "nd": 0.2807866334915161,
+          "no": 3.9705100059509277,
+          "nt": 3.9799437522888184,
+          "squared_share_direct": 0.09107372029869204,
+          "squared_share_old": 0.32587973954766614,
+          "squared_share_total": 0.32259879686266524,
+          "cosine": -0.001721529639326036
+        },
+        {
+          "level": 1,
+          "spatial": [
+            64,
+            64
+          ],
+          "selected": 151,
+          "valid": 7688,
+          "nd": 0.7603006958961487,
+          "no": 4.860946178436279,
+          "nt": 4.913990497589111,
+          "squared_share_direct": 0.6677455366405018,
+          "squared_share_old": 0.48843457159198383,
+          "squared_share_total": 0.4917875152733922,
+          "cosine": -0.008056576363742352
+        },
+        {
+          "level": 2,
+          "spatial": [
+            32,
+            32
+          ],
+          "selected": 67,
+          "valid": 2048,
+          "nd": 0.45693162083625793,
+          "no": 2.9971389770507812,
+          "nt": 3.018913507461548,
+          "squared_share_direct": 0.24118075178438073,
+          "squared_share_old": 0.1856857320359792,
+          "squared_share_total": 0.1856137802809712,
+          "cosine": -0.028401443734765053
+        }
+      ],
+      "valid_m_rows": 41488,
+      "all_m_rows": 43008,
+      "batch": 0,
+      "native_first_batch_equal": true,
+      "loss": 27.810121536254883,
+      "g_memory_dtype": "torch.bfloat16",
+      "g_T_dtype": "torch.bfloat16",
+      "reserved_bytes": 822083584,
+      "seconds": 5.160989099997096
+    },
+    {
+      "nd": 0.6178942918777466,
+      "no": 4.285503387451172,
+      "nt": 4.343393802642822,
+      "ratio": 0.14418242993041777,
+      "cosine": 0.022232113406062126,
+      "levels": [
+        {
+          "level": 0,
+          "spatial": [
+            128,
+            128
+          ],
+          "selected": 285,
+          "valid": 31752,
+          "nd": 0.19078239798545837,
+          "no": 3.0289766788482666,
+          "nt": 3.042767286300659,
+          "squared_share_direct": 0.0953340932084445,
+          "squared_share_old": 0.4995605943938628,
+          "squared_share_total": 0.49077119213573045,
+          "cosine": 0.04095692187547684
+        },
+        {
+          "level": 1,
+          "spatial": [
+            64,
+            64
+          ],
+          "selected": 188,
+          "valid": 7688,
+          "nd": 0.47161075472831726,
+          "no": 2.323056697845459,
+          "nt": 2.3826169967651367,
+          "squared_share_direct": 0.5825578169915034,
+          "squared_share_old": 0.29384339539370957,
+          "squared_share_total": 0.3009193093943599,
+          "cosine": 0.026403743773698807
+        },
+        {
+          "level": 2,
+          "spatial": [
+            32,
+            32
+          ],
+          "selected": 127,
+          "valid": 2048,
+          "nd": 0.35068321228027344,
+          "no": 1.9478824138641357,
+          "nt": 1.9823658466339111,
+          "squared_share_direct": 0.32210805521748137,
+          "squared_share_old": 0.2065959425202704,
+          "squared_share_total": 0.20830955873579365,
+          "cosine": 0.009186199866235256
+        }
+      ],
+      "valid_m_rows": 41488,
+      "all_m_rows": 43008,
+      "batch": 1,
+      "native_first_batch_equal": null,
+      "loss": 20.59629249572754,
+      "g_memory_dtype": "torch.bfloat16",
+      "g_T_dtype": "torch.bfloat16",
+      "reserved_bytes": 855638016,
+      "seconds": 5.337958998046815
+    },
+    {
+      "nd": 0.20750127732753754,
+      "no": 2.565329074859619,
+      "nt": 2.5732297897338867,
+      "ratio": 0.08088680682765524,
+      "cosine": -0.002310460666194558,
+      "levels": [
+        {
+          "level": 0,
+          "spatial": [
+            128,
+            128
+          ],
+          "selected": 401,
+          "valid": 31752,
+          "nd": 0.06168418377637863,
+          "no": 1.6699049472808838,
+          "nt": 1.6709038019180298,
+          "squared_share_direct": 0.08837025248935322,
+          "squared_share_old": 0.42373792539092864,
+          "squared_share_total": 0.4216438337161573,
+          "cosine": -0.0022702219430357218
+        },
+        {
+          "level": 1,
+          "spatial": [
+            64,
+            64
+          ],
+          "selected": 137,
+          "valid": 7688,
+          "nd": 0.1734592318534851,
+          "no": 1.7983314990997314,
+          "nt": 1.8069655895233154,
+          "squared_share_direct": 0.6988006314109035,
+          "squared_share_old": 0.49142057519143445,
+          "squared_share_total": 0.49310865301438983,
+          "cosine": 0.001667373813688755
+        },
+        {
+          "level": 2,
+          "spatial": [
+            32,
+            32
+          ],
+          "selected": 62,
+          "valid": 2048,
+          "nd": 0.09572739899158478,
+          "no": 0.7472184300422668,
+          "nt": 0.7513100504875183,
+          "squared_share_direct": 0.2128290805302831,
+          "squared_share_old": 0.08484162606908273,
+          "squared_share_total": 0.08524742238010354,
+          "cosine": -0.021196184679865837
+        }
+      ],
+      "valid_m_rows": 41488,
+      "all_m_rows": 43008,
+      "batch": 2,
+      "native_first_batch_equal": null,
+      "loss": 17.8983097076416,
+      "g_memory_dtype": "torch.bfloat16",
+      "g_T_dtype": "torch.bfloat16",
+      "reserved_bytes": 855638016,
+      "seconds": 5.5080263200215995
+    },
+    {
+      "nd": 0.2045503854751587,
+      "no": 1.9179279804229736,
+      "nt": 1.9294339418411255,
+      "ratio": 0.10665175520826795,
+      "cosine": 0.0030928580090403557,
+      "levels": [
+        {
+          "level": 0,
+          "spatial": [
+            128,
+            128
+          ],
+          "selected": 395,
+          "valid": 31752,
+          "nd": 0.03701210394501686,
+          "no": 1.1439179182052612,
+          "nt": 1.1446013450622559,
+          "squared_share_direct": 0.03274062320786213,
+          "squared_share_old": 0.3557338031587049,
+          "squared_share_total": 0.3519238300264865,
+          "cosine": 0.0022945532109588385
+        },
+        {
+          "level": 1,
+          "spatial": [
+            64,
+            64
+          ],
+          "selected": 139,
+          "valid": 7688,
+          "nd": 0.13561874628067017,
+          "no": 1.3704912662506104,
+          "nt": 1.3810133934020996,
+          "squared_share_direct": 0.439580932506835,
+          "squared_share_old": 0.5106083991408825,
+          "squared_share_total": 0.5123136798425809,
+          "cosine": 0.02840575762093067
+        },
+        {
+          "level": 2,
+          "spatial": [
+            32,
+            32
+          ],
+          "selected": 66,
+          "valid": 2048,
+          "nd": 0.14858843386173248,
+          "no": 0.7011799812316895,
+          "nt": 0.7109184861183167,
+          "squared_share_direct": 0.5276785078744343,
+          "squared_share_old": 0.13365783642625467,
+          "squared_share_total": 0.13576248740455799,
+          "cosine": -0.039960701018571854
+        }
+      ],
+      "valid_m_rows": 41488,
+      "all_m_rows": 43008,
+      "batch": 3,
+      "native_first_batch_equal": null,
+      "loss": 17.88618278503418,
+      "g_memory_dtype": "torch.bfloat16",
+      "g_T_dtype": "torch.bfloat16",
+      "reserved_bytes": 861929472,
+      "seconds": 5.685613626963459
+    },
+    {
+      "nd": 0.3225926160812378,
+      "no": 4.650731563568115,
+      "nt": 4.651769638061523,
+      "ratio": 0.06936384344525351,
+      "cosine": -0.03146307170391083,
+      "levels": [
+        {
+          "level": 0,
+          "spatial": [
+            128,
+            128
+          ],
+          "selected": 234,
+          "valid": 31752,
+          "nd": 0.07938750088214874,
+          "no": 2.1821630001068115,
+          "nt": 2.183745861053467,
+          "squared_share_direct": 0.060561331670077365,
+          "squared_share_old": 0.2201566607146525,
+          "squared_share_total": 0.2203777730976396,
+          "cosine": 0.0017574848607182503
+        },
+        {
+          "level": 1,
+          "spatial": [
+            64,
+            64
+          ],
+          "selected": 176,
+          "valid": 7688,
+          "nd": 0.2218569964170456,
+          "no": 3.1437630653381348,
+          "nt": 3.15095853805542,
+          "squared_share_direct": 0.47297415846360563,
+          "squared_share_old": 0.4569377810810958,
+          "squared_share_total": 0.45882701189292374,
+          "cosine": -0.002814937150105834
+        },
+        {
+          "level": 2,
+          "spatial": [
+            32,
+            32
+          ],
+          "selected": 190,
+          "valid": 2048,
+          "nd": 0.22032497823238373,
+          "no": 2.6427676677703857,
+          "nt": 2.6347057819366455,
+          "squared_share_direct": 0.4664645313764137,
+          "squared_share_old": 0.32290548605505953,
+          "squared_share_total": 0.32079519125560874,
+          "cosine": -0.07821989804506302
+        }
+      ],
+      "valid_m_rows": 41488,
+      "all_m_rows": 43008,
+      "batch": 4,
+      "native_first_batch_equal": null,
+      "loss": 12.949339866638184,
+      "g_memory_dtype": "torch.bfloat16",
+      "g_T_dtype": "torch.bfloat16",
+      "reserved_bytes": 861929472,
+      "seconds": 5.856837208033539
+    },
+    {
+      "nd": 1.4461078643798828,
+      "no": 3.1316330432891846,
+      "nt": 3.4463021755218506,
+      "ratio": 0.46177436640565706,
+      "cosine": -0.0023578330874443054,
+      "levels": [
+        {
+          "level": 0,
+          "spatial": [
+            128,
+            128
+          ],
+          "selected": 265,
+          "valid": 31752,
+          "nd": 0.2775077223777771,
+          "no": 1.3851975202560425,
+          "nt": 1.412634253501892,
+          "squared_share_direct": 0.036825509997443176,
+          "squared_share_old": 0.19565082211264234,
+          "squared_share_total": 0.16801681865015144,
+          "cosine": -0.000321967905620113
+        },
+        {
+          "level": 1,
+          "spatial": [
+            64,
+            64
+          ],
+          "selected": 205,
+          "valid": 7688,
+          "nd": 0.8072340488433838,
+          "no": 2.306318759918213,
+          "nt": 2.457047700881958,
+          "squared_share_direct": 0.31160008545352064,
+          "squared_share_old": 0.5423715861171812,
+          "squared_share_total": 0.5083004186933562,
+          "cosine": 0.017819389700889587
+        },
+        {
+          "level": 2,
+          "spatial": [
+            32,
+            32
+          ],
+          "selected": 130,
+          "valid": 2048,
+          "nd": 1.1673007011413574,
+          "no": 1.6028871536254883,
+          "nt": 1.9607089757919312,
+          "squared_share_direct": 0.6515745561609837,
+          "squared_share_old": 0.261977602161714,
+          "squared_share_total": 0.323682757715898,
+          "cosine": -0.023371431976556778
+        }
+      ],
+      "valid_m_rows": 41488,
+      "all_m_rows": 43008,
+      "batch": 5,
+      "native_first_batch_equal": null,
+      "loss": 21.502901077270508,
+      "g_memory_dtype": "torch.bfloat16",
+      "g_T_dtype": "torch.bfloat16",
+      "reserved_bytes": 861929472,
+      "seconds": 6.0314405870158225
+    },
+    {
+      "nd": 1.517045259475708,
+      "no": 8.881152153015137,
+      "nt": 9.007891654968262,
+      "ratio": 0.17081626722954787,
+      "cosine": -0.001268325257115066,
+      "levels": [
+        {
+          "level": 0,
+          "spatial": [
+            128,
+            128
+          ],
+          "selected": 217,
+          "valid": 31752,
+          "nd": 0.47018566727638245,
+          "no": 0.9527903199195862,
+          "nt": 1.061750888824463,
+          "squared_share_direct": 0.0960598042433086,
+          "squared_share_old": 0.011509489242847164,
+          "squared_share_total": 0.013893093502172004,
+          "cosine": -0.0017510205507278442
+        },
+        {
+          "level": 1,
+          "spatial": [
+            64,
+            64
+          ],
+          "selected": 159,
+          "valid": 7688,
+          "nd": 0.34006038308143616,
+          "no": 3.205808401107788,
+          "nt": 3.220796585083008,
+          "squared_share_direct": 0.05024756307505037,
+          "squared_share_old": 0.1302976263932707,
+          "squared_share_total": 0.12784398111099354,
+          "cosine": -0.00885995663702488
+        },
+        {
+          "level": 2,
+          "spatial": [
+            32,
+            32
+          ],
+          "selected": 224,
+          "valid": 2048,
+          "nd": 1.4016813039779663,
+          "no": 8.227384567260742,
+          "nt": 8.345134735107422,
+          "squared_share_direct": 0.8536925390341867,
+          "squared_share_old": 0.8581930130606572,
+          "squared_share_total": 0.8582630150055452,
+          "cosine": -0.0005762130604125559
+        }
+      ],
+      "valid_m_rows": 41488,
+      "all_m_rows": 43008,
+      "batch": 6,
+      "native_first_batch_equal": null,
+      "loss": 18.536893844604492,
+      "g_memory_dtype": "torch.bfloat16",
+      "g_T_dtype": "torch.bfloat16",
+      "reserved_bytes": 861929472,
+      "seconds": 6.209960191976279
+    },
+    {
+      "nd": 0.34615540504455566,
+      "no": 4.839261054992676,
+      "nt": 4.852820873260498,
+      "ratio": 0.0715306326959622,
+      "cosine": 0.0034625327680259943,
+      "levels": [
+        {
+          "level": 0,
+          "spatial": [
+            128,
+            128
+          ],
+          "selected": 319,
+          "valid": 31752,
+          "nd": 0.10587475448846817,
+          "no": 3.3067243099212646,
+          "nt": 3.3084158897399902,
+          "squared_share_direct": 0.0935497428259232,
+          "squared_share_old": 0.46691505210031453,
+          "squared_share_total": 0.464784540236452,
+          "cosine": -2.7545655029825866e-05
+        },
+        {
+          "level": 1,
+          "spatial": [
+            64,
+            64
+          ],
+          "selected": 177,
+          "valid": 7688,
+          "nd": 0.22967903316020966,
+          "no": 3.0989763736724854,
+          "nt": 3.110774517059326,
+          "squared_share_direct": 0.44025111854468985,
+          "squared_share_old": 0.41008929138636696,
+          "squared_share_total": 0.41091173412570275,
+          "cosine": 0.014409078285098076
+        },
+        {
+          "level": 2,
+          "spatial": [
+            32,
+            32
+          ],
+          "selected": 104,
+          "valid": 2048,
+          "nd": 0.23635068535804749,
+          "no": 1.697164535522461,
+          "nt": 1.7109460830688477,
+          "squared_share_direct": 0.46619917150322515,
+          "squared_share_old": 0.12299566200774233,
+          "squared_share_total": 0.12430371997690473,
+          "cosine": -0.01108403131365776
+        }
+      ],
+      "valid_m_rows": 41488,
+      "all_m_rows": 43008,
+      "batch": 7,
+      "native_first_batch_equal": null,
+      "loss": 16.559417724609375,
+      "g_memory_dtype": "torch.bfloat16",
+      "g_T_dtype": "torch.bfloat16",
+      "reserved_bytes": 861929472,
+      "seconds": 6.384818880003877
+    },
+    {
+      "nd": 1.0483002662658691,
+      "no": 2.8508691787719727,
+      "nt": 3.0469284057617188,
+      "ratio": 0.3677125117040376,
+      "cosine": 0.009600699879229069,
+      "levels": [
+        {
+          "level": 0,
+          "spatial": [
+            128,
+            128
+          ],
+          "selected": 145,
+          "valid": 31752,
+          "nd": 0.17498520016670227,
+          "no": 1.1453777551651,
+          "nt": 1.1586596965789795,
+          "squared_share_direct": 0.027863216217556514,
+          "squared_share_old": 0.16141463594768302,
+          "squared_share_total": 0.14460632917627406,
+          "cosine": -4.417628952069208e-05
+        },
+        {
+          "level": 1,
+          "spatial": [
+            64,
+            64
+          ],
+          "selected": 275,
+          "valid": 7688,
+          "nd": 1.0125399827957153,
+          "no": 2.1248090267181396,
+          "nt": 2.365344524383545,
+          "squared_share_direct": 0.9329384034945019,
+          "squared_share_old": 0.5555014895380647,
+          "squared_share_total": 0.6026488254179867,
+          "cosine": 0.012736372649669647
+        },
+        {
+          "level": 2,
+          "spatial": [
+            32,
+            32
+          ],
+          "selected": 180,
+          "valid": 2048,
+          "nd": 0.20754829049110413,
+          "no": 1.5168226957321167,
+          "nt": 1.5318049192428589,
+          "squared_share_direct": 0.03919827261082599,
+          "squared_share_old": 0.2830838274965819,
+          "squared_share_total": 0.25274491135809535,
+          "cosine": 0.00412774970754981
+        }
+      ],
+      "valid_m_rows": 41488,
+      "all_m_rows": 43008,
+      "batch": 8,
+      "native_first_batch_equal": null,
+      "loss": 18.878658294677734,
+      "g_memory_dtype": "torch.bfloat16",
+      "g_T_dtype": "torch.bfloat16",
+      "reserved_bytes": 861929472,
+      "seconds": 6.559098783065565
+    },
+    {
+      "nd": 0.8076246976852417,
+      "no": 4.0021796226501465,
+      "nt": 4.062110424041748,
+      "ratio": 0.20179621452133928,
+      "cosine": -0.026136480271816254,
+      "levels": [
+        {
+          "level": 0,
+          "spatial": [
+            128,
+            128
+          ],
+          "selected": 325,
+          "valid": 31752,
+          "nd": 0.12926553189754486,
+          "no": 1.4182618856430054,
+          "nt": 1.4242243766784668,
+          "squared_share_direct": 0.02561806316498899,
+          "squared_share_old": 0.12557977796508024,
+          "squared_share_total": 0.1229287256364867,
+          "cosine": 0.0006514096166938543
+        },
+        {
+          "level": 1,
+          "spatial": [
+            64,
+            64
+          ],
+          "selected": 171,
+          "valid": 7688,
+          "nd": 0.3663361966609955,
+          "no": 2.8496129512786865,
+          "nt": 2.87766695022583,
+          "squared_share_direct": 0.20575030206011072,
+          "squared_share_old": 0.5069657257372502,
+          "squared_share_total": 0.5018542517386129,
+          "cosine": 0.012678255327045918
+        },
+        {
+          "level": 2,
+          "spatial": [
+            32,
+            32
+          ],
+          "selected": 104,
+          "valid": 2048,
+          "nd": 0.7080578804016113,
+          "no": 2.426042318344116,
+          "nt": 2.48824405670166,
+          "squared_share_direct": 0.7686317825822014,
+          "squared_share_old": 0.36745451794927353,
+          "squared_share_total": 0.37521699475643705,
+          "cosine": -0.056954000145196915
+        }
+      ],
+      "valid_m_rows": 41488,
+      "all_m_rows": 43008,
+      "batch": 9,
+      "native_first_batch_equal": null,
+      "loss": 21.85026741027832,
+      "g_memory_dtype": "torch.bfloat16",
+      "g_T_dtype": "torch.bfloat16",
+      "reserved_bytes": 861929472,
+      "seconds": 6.730236432980746
+    },
+    {
+      "nd": 0.5607205033302307,
+      "no": 3.1010258197784424,
+      "nt": 3.1471474170684814,
+      "ratio": 0.18081774738989187,
+      "cosine": -0.007543366868048906,
+      "levels": [
+        {
+          "level": 0,
+          "spatial": [
+            128,
+            128
+          ],
+          "selected": 249,
+          "valid": 31752,
+          "nd": 0.09206532686948776,
+          "no": 1.0039124488830566,
+          "nt": 1.0081111192703247,
+          "squared_share_direct": 0.026958723547610794,
+          "squared_share_old": 0.10480473755933291,
+          "squared_share_total": 0.10260833420816484,
+          "cosine": -0.00015307165449485183
+        },
+        {
+          "level": 1,
+          "spatial": [
+            64,
+            64
+          ],
+          "selected": 196,
+          "valid": 7688,
+          "nd": 0.25504446029663086,
+          "no": 2.211329936981201,
+          "nt": 2.2230381965637207,
+          "squared_share_direct": 0.2068897220172648,
+          "squared_share_old": 0.5085062864814692,
+          "squared_share_total": 0.4989530445349725,
+          "cosine": -0.011639289557933807
+        },
+        {
+          "level": 2,
+          "spatial": [
+            32,
+            32
+          ],
+          "selected": 155,
+          "valid": 2048,
+          "nd": 0.49079909920692444,
+          "no": 1.9283519983291626,
+          "nt": 1.9865421056747437,
+          "squared_share_direct": 0.7661514719530116,
+          "squared_share_old": 0.38668903728584364,
+          "squared_share_total": 0.3984385733026342,
+          "cosine": -0.006907943170517683
+        }
+      ],
+      "valid_m_rows": 41488,
+      "all_m_rows": 43008,
+      "batch": 10,
+      "native_first_batch_equal": null,
+      "loss": 18.198652267456055,
+      "g_memory_dtype": "torch.bfloat16",
+      "g_T_dtype": "torch.bfloat16",
+      "reserved_bytes": 861929472,
+      "seconds": 6.901137278997339
+    },
+    {
+      "nd": 1.8057316541671753,
+      "no": 3.817214012145996,
+      "nt": 4.2552056312561035,
+      "ratio": 0.4730496242603942,
+      "cosine": 0.019946927204728127,
+      "levels": [
+        {
+          "level": 0,
+          "spatial": [
+            128,
+            128
+          ],
+          "selected": 378,
+          "valid": 31752,
+          "nd": 0.3649950325489044,
+          "no": 2.0552055835723877,
+          "nt": 2.0878169536590576,
+          "squared_share_direct": 0.04085709509019507,
+          "squared_share_old": 0.2898795133712679,
+          "squared_share_total": 0.24073749414718296,
+          "cosine": 0.0012589039979502559
+        },
+        {
+          "level": 1,
+          "spatial": [
+            64,
+            64
+          ],
+          "selected": 141,
+          "valid": 7688,
+          "nd": 1.7659523487091064,
+          "no": 2.977581262588501,
+          "nt": 3.500904083251953,
+          "squared_share_direct": 0.9564263638801913,
+          "squared_share_old": 0.6084630737228415,
+          "squared_share_total": 0.676891905063882,
+          "cosine": 0.025840168818831444
+        },
+        {
+          "level": 2,
+          "spatial": [
+            32,
+            32
+          ],
+          "selected": 81,
+          "valid": 2048,
+          "nd": 0.0941164568066597,
+          "no": 1.2170718908309937,
+          "nt": 1.2212563753128052,
+          "squared_share_direct": 0.0027165938645434154,
+          "squared_share_old": 0.10165750479945744,
+          "squared_share_total": 0.08237066717761579,
+          "cosine": 0.005872067995369434
+        }
+      ],
+      "valid_m_rows": 41488,
+      "all_m_rows": 43008,
+      "batch": 11,
+      "native_first_batch_equal": null,
+      "loss": 18.527698516845703,
+      "g_memory_dtype": "torch.bfloat16",
+      "g_T_dtype": "torch.bfloat16",
+      "reserved_bytes": 861929472,
+      "seconds": 7.072530067060143
+    },
+    {
+      "nd": 1.0106943845748901,
+      "no": 3.9014241695404053,
+      "nt": 4.034112453460693,
+      "ratio": 0.2590578057278893,
+      "cosine": 0.00398821709677577,
+      "levels": [
+        {
+          "level": 0,
+          "spatial": [
+            128,
+            128
+          ],
+          "selected": 283,
+          "valid": 31752,
+          "nd": 0.2817557156085968,
+          "no": 2.238957643508911,
+          "nt": 2.257976531982422,
+          "squared_share_direct": 0.07771516331800604,
+          "squared_share_old": 0.32934070827078954,
+          "squared_share_total": 0.3132873412753587,
+          "cosine": 0.004866862669587135
+        },
+        {
+          "level": 1,
+          "spatial": [
+            64,
+            64
+          ],
+          "selected": 246,
+          "valid": 7688,
+          "nd": 0.7174186110496521,
+          "no": 2.873250961303711,
+          "nt": 2.96354341506958,
+          "squared_share_direct": 0.5038549993870952,
+          "squared_share_old": 0.5423763961997579,
+          "squared_share_total": 0.5396679008817677,
+          "cosine": 0.0029907813295722008
+        },
+        {
+          "level": 2,
+          "spatial": [
+            32,
+            32
+          ],
+          "selected": 71,
+          "valid": 2048,
+          "nd": 0.653779149055481,
+          "no": 1.3973580598831177,
+          "nt": 1.5469385385513306,
+          "squared_share_direct": 0.41842962533961997,
+          "squared_share_old": 0.12828298835487026,
+          "squared_share_total": 0.1470449512103351,
+          "cosine": 0.007105090655386448
+        }
+      ],
+      "valid_m_rows": 41488,
+      "all_m_rows": 43008,
+      "batch": 12,
+      "native_first_batch_equal": null,
+      "loss": 20.82462501525879,
+      "g_memory_dtype": "torch.bfloat16",
+      "g_T_dtype": "torch.bfloat16",
+      "reserved_bytes": 861929472,
+      "seconds": 7.244320370955393
+    },
+    {
+      "nd": 0.31380507349967957,
+      "no": 3.0013504028320312,
+      "nt": 3.020642042160034,
+      "ratio": 0.10455462754484701,
+      "cosine": 0.009396362118422985,
+      "levels": [
+        {
+          "level": 0,
+          "spatial": [
+            128,
+            128
+          ],
+          "selected": 329,
+          "valid": 31752,
+          "nd": 0.10416550934314728,
+          "no": 1.9705573320388794,
+          "nt": 1.975151777267456,
+          "squared_share_direct": 0.1101863918376077,
+          "squared_share_old": 0.4310669698247374,
+          "squared_share_total": 0.42756527091080226,
+          "cosine": 0.017728203907608986
+        },
+        {
+          "level": 1,
+          "spatial": [
+            64,
+            64
+          ],
+          "selected": 165,
+          "valid": 7688,
+          "nd": 0.1488017588853836,
+          "no": 1.743137001991272,
+          "nt": 1.7535247802734375,
+          "squared_share_direct": 0.2248517167675819,
+          "squared_share_old": 0.33731032929471083,
+          "squared_share_total": 0.3369964218693063,
+          "cosine": 0.02733580954372883
+        },
+        {
+          "level": 2,
+          "spatial": [
+            32,
+            32
+          ],
+          "selected": 106,
+          "valid": 2048,
+          "nd": 0.25589296221733093,
+          "no": 1.4444661140441895,
+          "nt": 1.4656753540039062,
+          "squared_share_direct": 0.664961898933095,
+          "squared_share_old": 0.23162280307799601,
+          "squared_share_total": 0.2354382628049303,
+          "cosine": -0.005084876902401447
+        }
+      ],
+      "valid_m_rows": 41488,
+      "all_m_rows": 43008,
+      "batch": 13,
+      "native_first_batch_equal": null,
+      "loss": 14.926780700683594,
+      "g_memory_dtype": "torch.bfloat16",
+      "g_T_dtype": "torch.bfloat16",
+      "reserved_bytes": 861929472,
+      "seconds": 7.415385946049355
+    },
+    {
+      "nd": 3.0481278896331787,
+      "no": 3.1836342811584473,
+      "nt": 4.4311604499816895,
+      "ratio": 0.9574365710511318,
+      "cosine": 0.010746507905423641,
+      "levels": [
+        {
+          "level": 0,
+          "spatial": [
+            128,
+            128
+          ],
+          "selected": 353,
+          "valid": 31752,
+          "nd": 1.0186244249343872,
+          "no": 2.144486665725708,
+          "nt": 2.379288673400879,
+          "squared_share_direct": 0.11167650192582958,
+          "squared_share_old": 0.45373298816316965,
+          "squared_share_total": 0.28830974534597015,
+          "cosine": 0.005629656370729208
+        },
+        {
+          "level": 1,
+          "spatial": [
+            64,
+            64
+          ],
+          "selected": 169,
+          "valid": 7688,
+          "nd": 1.3436394929885864,
+          "no": 2.013864278793335,
+          "nt": 2.450092077255249,
+          "squared_share_direct": 0.1943117895297186,
+          "squared_share_old": 0.40014192048419156,
+          "squared_share_total": 0.3057242301925644,
+          "cosine": 0.02622685395181179
+        },
+        {
+          "level": 2,
+          "spatial": [
+            32,
+            32
+          ],
+          "selected": 78,
+          "valid": 2048,
+          "nd": 2.5393149852752686,
+          "no": 1.2169857025146484,
+          "nt": 2.823334217071533,
+          "squared_share_direct": 0.6940116836900267,
+          "squared_share_old": 0.14612502789594706,
+          "squared_share_total": 0.4059659707928875,
+          "cosine": 0.006802053190767765
+        }
+      ],
+      "valid_m_rows": 41488,
+      "all_m_rows": 43008,
+      "batch": 14,
+      "native_first_batch_equal": null,
+      "loss": 19.18766212463379,
+      "g_memory_dtype": "torch.bfloat16",
+      "g_T_dtype": "torch.bfloat16",
+      "reserved_bytes": 861929472,
+      "seconds": 7.5870966400252655
+    },
+    {
+      "nd": 0.2799857258796692,
+      "no": 3.3446927070617676,
+      "nt": 3.3601126670837402,
+      "ratio": 0.08371044828379165,
+      "cosine": 0.013345473445951939,
+      "levels": [
+        {
+          "level": 0,
+          "spatial": [
+            128,
+            128
+          ],
+          "selected": 399,
+          "valid": 31752,
+          "nd": 0.11137306690216064,
+          "no": 2.073499917984009,
+          "nt": 2.0767600536346436,
+          "squared_share_direct": 0.1582299083022233,
+          "squared_share_old": 0.38432231221766827,
+          "squared_share_total": 0.3820014078042593,
+          "cosine": 0.002438170136883855
+        },
+        {
+          "level": 1,
+          "spatial": [
+            64,
+            64
+          ],
+          "selected": 137,
+          "valid": 7688,
+          "nd": 0.1804451048374176,
+          "no": 2.1723976135253906,
+          "nt": 2.1800730228424072,
+          "squared_share_direct": 0.4153540294727056,
+          "squared_share_old": 0.4218579011636171,
+          "squared_share_total": 0.4209537685909687,
+          "cosine": 0.0010790692176669836
+        },
+        {
+          "level": 2,
+          "spatial": [
+            32,
+            32
+          ],
+          "selected": 64,
+          "valid": 2048,
+          "nd": 0.18283218145370483,
+          "no": 1.472499966621399,
+          "nt": 1.4915450811386108,
+          "squared_share_direct": 0.4264160082621072,
+          "squared_share_old": 0.1938197998625473,
+          "squared_share_total": 0.19704485007603184,
+          "cosine": 0.04275881126523018
+        }
+      ],
+      "valid_m_rows": 41488,
+      "all_m_rows": 43008,
+      "batch": 15,
+      "native_first_batch_equal": null,
+      "loss": 22.15468978881836,
+      "g_memory_dtype": "torch.bfloat16",
+      "g_T_dtype": "torch.bfloat16",
+      "reserved_bytes": 861929472,
+      "seconds": 7.762389934039675
+    },
+    {
+      "nd": 0.6419875025749207,
+      "no": 2.968888759613037,
+      "nt": 3.046725273132324,
+      "ratio": 0.21623831492379555,
+      "cosine": 0.014712841250002384,
+      "levels": [
+        {
+          "level": 0,
+          "spatial": [
+            128,
+            128
+          ],
+          "selected": 424,
+          "valid": 31752,
+          "nd": 0.2948080003261566,
+          "no": 1.7786505222320557,
+          "nt": 1.8013497591018677,
+          "squared_share_direct": 0.21087513919740836,
+          "squared_share_old": 0.3589164780683585,
+          "squared_share_total": 0.34956625459408314,
+          "cosine": -0.0053859008476138115
+        },
+        {
+          "level": 1,
+          "spatial": [
+            64,
+            64
+          ],
+          "selected": 117,
+          "valid": 7688,
+          "nd": 0.550491452217102,
+          "no": 2.02895450592041,
+          "nt": 2.11710524559021,
+          "squared_share_direct": 0.7352719731307659,
+          "squared_share_old": 0.46704289268642507,
+          "squared_share_total": 0.4828567491582024,
+          "cosine": 0.027950657531619072
+        },
+        {
+          "level": 2,
+          "spatial": [
+            32,
+            32
+          ],
+          "selected": 59,
+          "valid": 2048,
+          "nd": 0.14898110926151276,
+          "no": 1.2385666370391846,
+          "nt": 1.2472124099731445,
+          "squared_share_direct": 0.05385292036593006,
+          "squared_share_old": 0.1740407330266816,
+          "squared_share_total": 0.167576940354547,
+          "cosine": -0.0019077861215919256
+        }
+      ],
+      "valid_m_rows": 41488,
+      "all_m_rows": 43008,
+      "batch": 16,
+      "native_first_batch_equal": null,
+      "loss": 20.64449691772461,
+      "g_memory_dtype": "torch.bfloat16",
+      "g_T_dtype": "torch.bfloat16",
+      "reserved_bytes": 861929472,
+      "seconds": 7.932554448954761
+    },
+    {
+      "nd": 0.8445894122123718,
+      "no": 2.740588903427124,
+      "nt": 2.871026039123535,
+      "ratio": 0.3081780748496089,
+      "cosine": 0.004024710971862078,
+      "levels": [
+        {
+          "level": 0,
+          "spatial": [
+            128,
+            128
+          ],
+          "selected": 304,
+          "valid": 31752,
+          "nd": 0.13909180462360382,
+          "no": 1.3265204429626465,
+          "nt": 1.3336327075958252,
+          "squared_share_direct": 0.027121382148077623,
+          "squared_share_old": 0.2342826375378248,
+          "squared_share_total": 0.215773553268279,
+          "cosine": -0.0011563828447833657
+        },
+        {
+          "level": 1,
+          "spatial": [
+            64,
+            64
+          ],
+          "selected": 153,
+          "valid": 7688,
+          "nd": 0.6788016557693481,
+          "no": 1.950749158859253,
+          "nt": 2.0686707496643066,
+          "squared_share_direct": 0.645943482195282,
+          "squared_share_old": 0.5066581893600768,
+          "squared_share_total": 0.5191686797719647,
+          "cosine": 0.004985888954252005
+        },
+        {
+          "level": 2,
+          "spatial": [
+            32,
+            32
+          ],
+          "selected": 143,
+          "valid": 2048,
+          "nd": 0.482921302318573,
+          "no": 1.3949007987976074,
+          "nt": 1.478111982345581,
+          "squared_share_direct": 0.3269350333205782,
+          "squared_share_old": 0.2590591021759878,
+          "squared_share_total": 0.26505769226590914,
+          "cosine": 0.004345247056335211
+        }
+      ],
+      "valid_m_rows": 41488,
+      "all_m_rows": 43008,
+      "batch": 17,
+      "native_first_batch_equal": null,
+      "loss": 22.583934783935547,
+      "g_memory_dtype": "torch.bfloat16",
+      "g_T_dtype": "torch.bfloat16",
+      "reserved_bytes": 861929472,
+      "seconds": 8.101496501010843
+    },
+    {
+      "nd": 1.1403406858444214,
+      "no": 5.480560779571533,
+      "nt": 5.628755569458008,
+      "ratio": 0.20807007379518058,
+      "cosine": 0.027678610756993294,
+      "levels": [
+        {
+          "level": 0,
+          "spatial": [
+            128,
+            128
+          ],
+          "selected": 197,
+          "valid": 31752,
+          "nd": 0.8969496488571167,
+          "no": 3.489501953125,
+          "nt": 3.612769365310669,
+          "squared_share_direct": 0.6186811570454198,
+          "squared_share_old": 0.40539360600778496,
+          "squared_share_total": 0.41196061317284705,
+          "cosine": 0.01133581344038248
+        },
+        {
+          "level": 1,
+          "spatial": [
+            64,
+            64
+          ],
+          "selected": 186,
+          "valid": 7688,
+          "nd": 0.6149008274078369,
+          "no": 3.803952693939209,
+          "nt": 3.8813698291778564,
+          "squared_share_direct": 0.29076418800008574,
+          "squared_share_old": 0.4817483300779094,
+          "squared_share_total": 0.4754942526512854,
+          "cosine": 0.04635883867740631
+        },
+        {
+          "level": 2,
+          "spatial": [
+            32,
+            32
+          ],
+          "selected": 217,
+          "valid": 2048,
+          "nd": 0.343154639005661,
+          "no": 1.8411588668823242,
+          "nt": 1.888320803642273,
+          "squared_share_direct": 0.0905545985175694,
+          "squared_share_old": 0.1128580470386048,
+          "squared_share_total": 0.11254514789125349,
+          "cosine": 0.04600699245929718
+        }
+      ],
+      "valid_m_rows": 41488,
+      "all_m_rows": 43008,
+      "batch": 18,
+      "native_first_batch_equal": null,
+      "loss": 21.848413467407227,
+      "g_memory_dtype": "torch.bfloat16",
+      "g_T_dtype": "torch.bfloat16",
+      "reserved_bytes": 861929472,
+      "seconds": 8.270751810981892
+    },
+    {
+      "nd": 1.026436686515808,
+      "no": 5.499726295471191,
+      "nt": 5.555432319641113,
+      "ratio": 0.1866341398409296,
+      "cosine": -0.038770925253629684,
+      "levels": [
+        {
+          "level": 0,
+          "spatial": [
+            128,
+            128
+          ],
+          "selected": 253,
+          "valid": 31752,
+          "nd": 0.11595923453569412,
+          "no": 1.222975254058838,
+          "nt": 1.228434681892395,
+          "squared_share_direct": 0.012762811283852482,
+          "squared_share_old": 0.04944850728661634,
+          "squared_share_total": 0.04889544649166685,
+          "cosine": -0.00022292019275482744
+        },
+        {
+          "level": 1,
+          "spatial": [
+            64,
+            64
+          ],
+          "selected": 192,
+          "valid": 7688,
+          "nd": 0.2755574882030487,
+          "no": 3.0276710987091064,
+          "nt": 3.040151596069336,
+          "squared_share_direct": 0.07207092609036922,
+          "squared_share_old": 0.3030646185454336,
+          "squared_share_total": 0.2994709898193893,
+          "cosine": -0.00012115679419366643
+        },
+        {
+          "level": 2,
+          "spatial": [
+            32,
+            32
+          ],
+          "selected": 155,
+          "valid": 2048,
+          "nd": 0.9819337129592896,
+          "no": 4.425440788269043,
+          "nt": 4.484557151794434,
+          "squared_share_direct": 0.9151662802793774,
+          "squared_share_old": 0.6474867948006043,
+          "squared_share_total": 0.6516335016193427,
+          "cosine": -0.0503358356654644
+        }
+      ],
+      "valid_m_rows": 41488,
+      "all_m_rows": 43008,
+      "batch": 19,
+      "native_first_batch_equal": null,
+      "loss": 15.353536605834961,
+      "g_memory_dtype": "torch.bfloat16",
+      "g_T_dtype": "torch.bfloat16",
+      "reserved_bytes": 861929472,
+      "seconds": 8.43970278906636
+    }
+  ]
+}

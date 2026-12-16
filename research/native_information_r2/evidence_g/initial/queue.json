@@ -1,0 +1,34 @@
+{
+  "spec": {
+    "id": "native-g-veto-20261216a",
+    "directory": "/home/luqie/projects/mmd/runs/research/native-g-veto-20261216a/fifo",
+    "cwd": "/home/luqie/projects/mmd",
+    "gpu": false,
+    "authorized": true,
+    "stages": [
+      {
+        "name": "gate",
+        "argv": [
+          "/usr/bin/python3",
+          "-Bu",
+          "/home/luqie/projects/mmd/runs/research/native-g-veto-20261216a/src/fifo_g.py",
+          "execute"
+        ],
+        "resume_argv": [
+          "/usr/bin/python3",
+          "-Bu",
+          "/home/luqie/projects/mmd/runs/research/native-g-veto-20261216a/src/fifo_g.py",
+          "execute"
+        ]
+      }
+    ],
+    "env": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "OMP_NUM_THREADS": "1"
+    }
+  },
+  "status": "queued",
+  "stage": 0,
+  "added": 1797413280.0959792
+}
