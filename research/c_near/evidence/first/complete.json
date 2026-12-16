@@ -1,0 +1,36 @@
+{
+  "status": "ENGINEERING_STOP",
+  "error": "AssertionError('export exited 1')",
+  "approved": {
+    "gpu_s": 180,
+    "cpu_core_s": 480,
+    "wall_s": 480,
+    "ram": 6442450944,
+    "reserved": 2147483648,
+    "disk": 858993459
+  },
+  "cpu_core_seconds": 2.9008659999999997,
+  "gpu_lock_seconds": 1.4053489919751883,
+  "wall_seconds": 4.214926098007709,
+  "memory_peak_bytes": 1082404864,
+  "swap_max": 0,
+  "disk_bytes": 50524160,
+  "stages": [
+    {
+      "stage": "assemble",
+      "exit_code": 0,
+      "wall_s": 2.808692430960946,
+      "cpu_s": 1.586058
+    },
+    {
+      "stage": "export",
+      "exit_code": 1,
+      "wall_s": 1.4048033120343462,
+      "cpu_s": 1.314808
+    }
+  ],
+  "source": "eca9dda9bcb9a0c3308dd31a36d0d05db19a3c70",
+  "artifacts": {
+    "identities.json": "9aeb20a38c078fcec310bbb405074970adffa7da7b038aee70f487de965c154e"
+  }
+}
