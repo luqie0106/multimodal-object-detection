@@ -1,0 +1,25 @@
+ActiveState=failed
+SubState=failed
+InvocationID=0c4121de51ac426e824acfbd00ed0399
+RuntimeMaxUSec=15min
+Result=exit-code
+ExecMainStartTimestamp=Wed 2026-12-16 15:01:26 CST
+ExecMainExitTimestamp=Wed 2026-12-16 15:02:42 CST
+ExecMainCode=1
+ExecMainStatus=0
+MemoryPeak=936394752
+MemorySwapPeak=0
+CPUUsageNSec=75975997000
+CPUQuotaPerSecUSec=1s
+AllowedCPUs=6
+MemoryMax=3221225472
+MemorySwapMax=0
+LimitCPU=706
+Nice=19
+IOSchedulingClass=3
+CPUAffinity=6
+Dec 16 15:01:26 luqie-TX-linux systemd[2156]: Starting mmd-s-pair-20261216a.service - [systemd-run] /home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/bin/python -Bu /home/luqie/projects/mmd/runs/research/s-pair-20261216a/s_pair.py...
+Dec 16 15:01:26 luqie-TX-linux systemd[2156]: Started mmd-s-pair-20261216a.service - [systemd-run] /home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/bin/python -Bu /home/luqie/projects/mmd/runs/research/s-pair-20261216a/s_pair.py.
+Dec 16 15:02:43 luqie-TX-linux systemd[2156]: mmd-s-pair-20261216a.service: Control process exited, code=exited, status=1/FAILURE
+Dec 16 15:02:43 luqie-TX-linux systemd[2156]: mmd-s-pair-20261216a.service: Failed with result 'exit-code'.
+Dec 16 15:02:43 luqie-TX-linux systemd[2156]: mmd-s-pair-20261216a.service: Consumed 1min 15.975s CPU time over 1min 16.020s wall clock time, 893M memory peak.
