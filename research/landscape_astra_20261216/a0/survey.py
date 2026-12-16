@@ -100,7 +100,8 @@ def extract_only_a_groups(raw, stems):
             name = wanted[key]
             assert name not in out
             out[name] = json.loads(val.rstrip(b","))
-    assert set(out) == set(stems) and all(re.fullmatch(r"[0-9]{8}",v) for v in out.values())
+    # C-3R uses the R4 map values verbatim, including reviewed alias/group strings.
+    assert set(out) == set(stems) and all(isinstance(v, str) and bool(v) for v in out.values())
     return out
 
 

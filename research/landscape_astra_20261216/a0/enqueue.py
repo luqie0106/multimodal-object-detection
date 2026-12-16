@@ -12,7 +12,7 @@ import time
 ROOT=Path.cwd()
 SRC=Path(__file__).resolve().parent
 JOB=SRC.parent
-ID="landscape-a0-20261216a"
+ID="landscape-a0-20261216a-parser"
 UNIT="mmd-"+ID+".service"
 APPROVAL="Sentinel_3d26f28620d48191a6a8869d4981991d"
 L=ROOT/"runs/research/ecdet_long_20261211/deploy-084103b/research/serial_queue/queue.py"
