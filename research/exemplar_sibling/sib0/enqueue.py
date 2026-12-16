@@ -115,21 +115,31 @@ def execute():
                 f"CPUAffinity={cpu}","Nice=19","IOSchedulingClass=idle","UMask=0077",
                 "TasksMax=4","KillMode=control-group","LimitFSIZE=20M",
                 "LimitCPU=110:112",f"StandardOutput=append:{log}",f"StandardError=append:{log}"]
-        command = ["systemd-run","--user","--wait","--remain-after-exit","--unit="+UNIT,
+        command = ["systemd-run","--user","--remain-after-exit","--unit="+UNIT,
                    "--working-directory="+str(ROOT),"--property=Type=exec",
                    *["--property="+p for p in prop],
                    *[f"--setenv={k}={v}" for k,v in dict(ENV,FROZEN_SHA=proof["git_commit"]).items()],
                    str(PY),"-IBu",str(SRC/"survey.py")]
-        launched = subprocess.run(command,capture_output=True,text=True,timeout=131)
-        vals = service_values()
+        # By design systemd-run cannot combine --wait and --remain-after-exit.
+        # Remain keeps the real accounting available after the detached process ends.
+        launched = subprocess.run(command,capture_output=True,text=True,timeout=12)
+        out.update(called_unit=UNIT, stdout=launched.stdout,stderr=launched.stderr,
+                   start_exit_code=launched.returncode)
+        assert launched.returncode==0
+        while True:
+            vals = service_values()
+            if vals["MainPID"]=="0" and vals["SubState"] in {"exited","failed","dead"}:
+                break
+            if time.monotonic()-start>=132:
+                raise subprocess.TimeoutExpired(command,132)
+            time.sleep(.5)
         p = JOB/"sib0.result.json"
         used = int(vals["CPUUsageNSec"])/1e9
         elapsed = (int(vals["ExecMainExitTimestampMonotonic"])-int(vals["ExecMainStartTimestampMonotonic"]))/1e6
         disk = sum(f.stat().st_size for f in JOB.rglob("*") if f.is_file())
-        out.update(exit_code=launched.returncode, called_unit=UNIT, stdout=launched.stdout,
-                   stderr=launched.stderr, systemd=vals, cpu_s=used,wall_s=elapsed,
+        out.update(exit_code=int(vals["ExecMainStatus"]), systemd=vals, cpu_s=used,wall_s=elapsed,
                    disk_bytes_before_final_receipt=disk, selected_cpu=cpu, gpu_s=0)
-        assert launched.returncode==0 and vals["MainPID"]=="0" and vals["Result"]=="success"
+        assert vals["ExecMainStatus"]=="0" and vals["MainPID"]=="0" and vals["Result"]=="success"
         assert 0 < used <= 120 and 0 < elapsed <= 240 and time.monotonic()-start<=240
         assert int(vals["MemoryPeak"]) <= 3*2**30 and vals["MemorySwapMax"]=="0" and disk<49*2**20
         result=read(p)
