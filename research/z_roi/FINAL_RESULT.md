@@ -76,3 +76,5 @@
   - `ap_arrays.npz`: `1497388df7ddd5bb2390013f959988a1a02104c165818551753b8225957c9d35`
   - `formal.json.gz`: `d6ecdfc7fb7b5ef0882c609781b1084831eca63050a826f56afcbebb28cb1413`
   - `lineage.json.gz`: `8d20a605dbbf864e244a1a2dbf08046a524cf41fad18cbda61325e5466c4f545`
+
+- [K 的只读事后候选评审](K_FOLLOWUP_REVIEW.md)：历史排重、K−F₀ 原封存差值和下一阶段的独立审批建议。STOP 不变。
