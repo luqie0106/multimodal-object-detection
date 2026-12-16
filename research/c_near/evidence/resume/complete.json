@@ -1,0 +1,56 @@
+{
+  "status": "COMPLETE",
+  "error": null,
+  "approved": {
+    "gpu_s": 180,
+    "cpu_core_s": 480,
+    "wall_s": 480,
+    "ram": 6442450944,
+    "reserved": 2147483648,
+    "disk": 858993459
+  },
+  "cpu_core_seconds": 208.87943,
+  "gpu_lock_seconds": 89.95384677906986,
+  "wall_seconds": 137.5504755229922,
+  "memory_peak_bytes": 4453314560,
+  "swap_max": 0,
+  "disk_bytes": 31735808,
+  "stages": [
+    {
+      "stage": "reuse-sealed-assembly",
+      "exit_code": 0,
+      "identities_sha": "9aeb20a38c078fcec310bbb405074970adffa7da7b038aee70f487de965c154e",
+      "midpoint_sha": "a796de4dedf94c107406f591414539f65823b8810c27dd650a19c9d880494514",
+      "first_receipt_sha": "5824aacaa0e45eca8133680c2f363ace5c104d06644b6e950f240ff7a1932ee5"
+    },
+    {
+      "stage": "export",
+      "exit_code": 0,
+      "wall_s": 89.95331377198454,
+      "cpu_s": 161.87888
+    },
+    {
+      "stage": "score",
+      "exit_code": 0,
+      "wall_s": 47.569604809978046,
+      "cpu_s": 46.97491099999999
+    }
+  ],
+  "source": "9c2eace4838c269cac11ac33a3a8f1e2fffb541e",
+  "artifacts": {
+    "report.json": "d1d7be40c1d4e08383ac48e08a95288b7f164c996cb06f39677a499f1a6f4c3e",
+    "ap_arrays.npz": "a5a6e18031583c653584c537db46089315b9a19f69769a581ffe188bfca2a7cf",
+    "C350/admission.json": "856d8364ea43690dd623e60318d1b328dfc8bb11189cd141fddd7ca2563a01de",
+    "MID/admission.json": "3e9036896fe0f605cd226376302236ebab04d4b2748d5390512b98e061ea0ac2",
+    "C350/export.json": "dabba1609d3e22e9ec4117410b1fc18442bcabdd62740268eccc61523bc0dd18",
+    "MID/export.json": "22c092e047b22ffe47095cc44646b9c2adfaa31d81ae518d1589976e3e7059b3"
+  },
+  "first_receipt_sha": "5824aacaa0e45eca8133680c2f363ace5c104d06644b6e950f240ff7a1932ee5",
+  "cumulative": {
+    "cpu_core_seconds": 211.782059,
+    "gpu_lock_seconds": 91.35919577104505,
+    "wall_seconds": 141.76731473999098,
+    "memory_peak_bytes": 4453314560,
+    "disk_bytes": 82259968
+  }
+}
