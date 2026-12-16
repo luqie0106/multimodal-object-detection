@@ -1,0 +1,12 @@
+2026-12-16 15:36:00 UTC+08:00
+mmd-training-queue.service active/running, PID 286390 (existing process), unpaused; Linger=yes
+Atomic append through original queue.state + validate:
+  irx-realpair-hs-deferred-20261216a running wrapper PID 487097, waiting for actual A terminal, no GPU, production body not started
+  rf2-full-after-irx-deferred-20261216a queued, never started; conditional on A gates and verified IRX success
+mmd-rf2-a-to-f-20261216a.service remains active, original PID 486690 / InvocationID c4ad4c4462b8462b8f257be12c44f572
+A e6: 264 boundaries, 257 real AdamW = 257 EMA, 7 AMP skips, no restart
+IRX fixed run.py sha256 395706c2af4bbb5c5543686c7a06d3a5f32aaad34bb22ee8cc30fa46c0f232a4
+IRX source manifest sha256 213dc24b4ef5c82f8c8c4c6d219f60f420ce19dfd912d1e1a200ce0117f33c0a, all files verified
+FIFO adapter sha256 3fec57a831139b522b2bdee01f6553ed38ea0a95239886bbc139fca0b2cbbea4
+Safe pending priority CLI sha256 13cc72cf362df0ab147955c5703efafb32fc2dfeef3456584ccb47448514d002
+Controlled synthetic checks only: 10 individual A fail guards, 11 IRX invalid outcomes, 1 pending promotion pass + 6 rejects; no extra scoring/GPU

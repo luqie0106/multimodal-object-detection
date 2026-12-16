@@ -10,3 +10,16 @@
 保留 A 105 GPU 分／165 核分／130 分／9 GiB／reserved 3.5 GiB／盘 4 GiB 与 Full 282 GPU 分／420 核分／310 分／10 GiB／reserved 4.8 GiB／盘 6 GiB。A+Full 仍 ≤387 GPU 分／585 核分／440 分正式服务时间；IRX 单独计费。等待 FIFO 不持卡、不占显存，与 formal A/F 分开记入控制回执，不借用训练预算开展其他工作。新的 440 分限制是 A/F 正式服务时间合计，不把另获准且在中间的 IRX 32 分重新占用 RF 配额。两个 wrapper 结果、独立服务真实退出码和终端包 SHA 各自持久化。失败不自动重试。
 
 已用合成记录验证 A 每个单门失败、IRX 非零退出、进程尚活、锚点不符、图数错误、包路径错误、缺失结果均不能误放行。未额外运行模型、未读取 H600/Test1000，main 不动。
+
+## 已按原 FIFO 接管与动态优先级
+
+[现场回执](evidence/fifo-takeover.txt)。北京时间 15:36:00 确认 IRX **等待包装器**是现有常驻队列的 running 项，实际 IRX 生产服务尚未运行；Full 排队未开，A e6 没有停过。队列任务状态见 `runs/ops/training-queue/state.json`；独立结果见 `runs/ops/training-queue/rf2-irx-serial-20261216a/{A-sealed,irx.gate,irx.child,full.gate,full.child}.json`（分别按阶段出现，不存在不代表成功）。
+
+需将已排队的短任务移到另一尚未开始的长任务之前时，天选执行：
+
+```bash
+cd ~/projects/mmd
+python3 runs/ops/training-queue/rf2-irx-serial-20261216a/promote_pending.py <候选任务ID> <其应排在之前的任务ID>
+```
+
+只在原 FIFO 有唯一已认领 running 项时允许；在同一个 `control.lock` 事务内要求移动目标和跨越项都是已授权、未恢复、未运行的 stage 0 queued 项。保护 IRX/Full 及声明了依赖的记录，不跨、不拆、不改授权预算，不动正在执行的任务。旧 worker 的空闲选中/认领间隙不能安全重排，因此无 running 时命令拒绝，不尝试暂停或重启。通过一组可提权和六组必须拒绝的合成队列测试，未复用真实作业做测试。
