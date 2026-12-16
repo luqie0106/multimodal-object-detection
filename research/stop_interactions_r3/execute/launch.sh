@@ -3,18 +3,18 @@
 set -euo pipefail
 umask 077
 cd "$HOME/projects/mmd"
-d="$PWD/runs/research/rf2-hx-r3-20261216a"
-unit=mmd-rf2-hx-r3-20261216a
+d="$PWD/runs/research/rf2-hx-r3-20261216a-idrepair"
+unit=mmd-rf2-hx-r3-20261216a-idrepair
 test -s "$d/approved_runtime.json"
 if mkdir "$d/claimed" 2>/dev/null; then
     (cd "$d"; sha256sum -c frozen.sha256)
     set +e
     systemd-run --user --wait --unit="$unit" --service-type=exec \
       --property="WorkingDirectory=$PWD" --property=Restart=no \
-      --property=RuntimeMaxSec=880s --property=TimeoutStopSec=2s \
+      --property=RuntimeMaxSec=872s --property=TimeoutStopSec=2s \
       --property=AllowedCPUs=6 --property=CPUAffinity=6 --property=CPUQuota=100% \
       --property=MemoryMax=3221225472 --property=MemorySwapMax=0 --property=MemoryAccounting=yes \
-      --property=Nice=19 --property=IOSchedulingClass=idle --property=LimitCPU=710 --property=UMask=0077 \
+      --property=Nice=19 --property=IOSchedulingClass=idle --property=LimitCPU=702 --property=UMask=0077 \
       --property="StandardOutput=append:$d/run.log" --property="StandardError=append:$d/run.log" \
       --property="ExecStopPost=/bin/bash $d/receipt.sh" \
       --setenv=CUDA_VISIBLE_DEVICES= --setenv=PYTHONDONTWRITEBYTECODE=1 \

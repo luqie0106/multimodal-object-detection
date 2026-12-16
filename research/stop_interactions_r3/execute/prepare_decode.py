@@ -31,6 +31,10 @@ RF_FILES=dict(pairs='unlabeled_pairs.json.gz',origins='cluster_origins.json.gz',
     pred='predictions.json.gz',winner='winning_gt.json.gz',flow='flow.json.gz')
 ARMS=('X1','X01','M01','U01'); WT=(2,4,4)
 BUDGET=dict(core=720,wall=900,ram=3*2**30,disk=int(.80*2**30))
+# Immutable actual TX costs of the only earlier attempt; include in this run.
+PRIOR_CPU_S=7.429757
+PRIOR_WALL_S=7.755953
+PRIOR_DISK_B=38625
 
 sys.path[:0]=[str(HX),str(LEG),str(RF/'src')]
 import decode as D
@@ -58,25 +62,51 @@ def xy(b):
     return b.category,*corner
 def identity(ids):return [[str(k),int(v)] for k,v in ids]
 
-def streams(per):
-    # Only R01's existing action, with its common post-action NMS, changes
-    # stream 1. Do not run another stream NMS or add constituent RF tickets.
+def streams(per,rf_merged=False):
+    # Every original stream keeps its pre-NMS raw-row index. R01 is the
+    # sole synthetic stream: exactly one RF ticket per retained fused row,
+    # with the original output ordinal and its full immutable source tuple.
+    assert len(per)==3
     p=[]; line=[]
-    for v in per:
+    for family,v in enumerate(per):
         by={}
         origins={}
+        seen=set()
         for n,(b,ids) in enumerate(v):
+            src=tuple((str(k),int(j)) for k,j in ids)
+            assert src and min(j for k,j in src)>=0 and src not in seen
+            seen.add(src)
+            if family==1 and rf_merged:
+                assert tuple(k for k,j in src) in (('R0',),('R1',),('R0','R1'))
+                same_slot_id=n
+            else:
+                assert len(src)==1 and src[0][0] in (('F',),('R0','R1'),('D',))[family]
+                same_slot_id=src[0][1]
             assert .001<=b.confidence<=1.
             k=xy(b)
             if k is not None and (k not in by or b.confidence>by[k][0].confidence):
-                by[k]=(b,n)
-                origins[k]=identity(ids)
+                by[k]=(b,same_slot_id)
+                origins[k]=identity(src)
+        assert len({idx for box,idx in by.values()})==len(by)
         p.append(by);line.append(origins)
     X,Y=D.inputs(p)
     lin=[]
     for a in Y:
         lin.append(line[int(a[6])][tuple(a[:5])])
     return X,Y,p,lin
+
+def exact_legacy(stem,x,y,z):
+    # Do not compare sorted multisets or relax floating point identity.
+    # Compare every ordered field, then preserve the original exact test.
+    for name,new,old,cols in (
+            ('X',x,z['X'],('category','x1','y1','x2','y2')),
+            ('Y',y,z['Y'],('category','x1','y1','x2','y2','score','stream','raw_row'))):
+        assert new.shape==old.shape,(stem,name,'shape',new.shape,old.shape)
+        for j,k in enumerate(cols):
+            m=np.flatnonzero(new[:,j]!=old[:,j])
+            if len(m):
+                i=int(m[0]);raise AssertionError((stem,name,'ordered',k,i,int(len(m)),new[i,j],old[i,j]))
+        assert np.array_equal(new,old),(stem,name,'ordered full identity')
 
 def capture_fused(P,left,right):
     # Add an observer only at return, without changing any pairing/filtering.
@@ -95,8 +125,8 @@ def capture_fused(P,left,right):
     kept,stat=env['fused'](SimpleNamespace(c=C),left,right)
     return kept,memo,stat
 
-def pool(per,expected,expected_orig,check):
-    X,Y,p,lin=streams(per)
+def pool(per,expected,expected_orig,check,rf_merged=False):
+    X,Y,p,lin=streams(per,rf_merged)
     refs,ms,err=C.trace([[b for b,_ in v.values()] for v in p],WT,verify=check)
     assert [row(b) for b in refs[:100]]==expected and refs[:100]==top_predictions(refs), 'ordered P1/P01 drift'
     lookup={(int(a[6]),*a[:5]):j for j,a in enumerate(Y)}
@@ -191,12 +221,12 @@ def run():
             # Link frozen base.pkl constituents directly to the already
             # verified label-blind original three-source sealed identities.
             x,y,_,lin0=streams((F,R0,D0))
-            assert np.array_equal(y,z0['Y']) and np.array_equal(x,z0['X']),'base source mismatch'
+            exact_legacy(s,x,y,z0)
             assert [row(b) for b in P0[s]]==z0['W'][:100].tolist()
             RR,trace,stat=capture_fused(P,R0,R)
             assert trace['pairs']==pairs[s] and all(v==historical_flow[s][k] for k,v in stat.items())
             p1=pool((F,R,D0),old_pred['P1'][s],orig[s]['P1'],i<32)
-            p01=pool((F,RR,D0),old_pred['P01'][s],orig[s]['P01'],i<32)
+            p01=pool((F,RR,D0),old_pred['P01'][s],orig[s]['P01'],i<32,rf_merged=True)
             r=dict(X1=H.decode_frame(p1,'Hybrid',i<32),X01=H.decode_frame(p01,'Hybrid',i<32),
                    M01=plain(p01,i<32),U01=H.decode_frame(p01,'W-only',i<32))
             for j,k in enumerate(ARMS):
@@ -215,9 +245,9 @@ def run():
                 # label-free density guard later at each progress checkpoint;
                 # first 32 do not assume cheaper unseen frames.
                 factor=max(668/32,scale_prior)
-                forecast=cpu_total()+1.2*(spend*factor+90)
-                wall=time.monotonic()-float(os.environ['T0'])+1.2*(elapsed*factor+110)
-                ok=forecast<690 and wall<870 and out.tell()*(1+1.2*668/32)+32*2**20<BUDGET['disk']
+                forecast=PRIOR_CPU_S+cpu_total()+1.2*(spend*factor+90)
+                wall=PRIOR_WALL_S+time.monotonic()-float(os.environ['T0'])+1.2*(elapsed*factor+110)
+                ok=forecast<690 and wall<870 and PRIOR_DISK_B+out.tell()*(1+1.2*668/32)+32*2**20<BUDGET['disk']
                 save('admission.json',dict(pass32=ok,scipy=checks,pilot=pilot,estimate_cpu_s=forecast,
                                            estimate_wall_s=wall,pilot_cpu_s=spend,cold_cpu_s=cold,unlabelled_pair_scale=scale_prior))
                 if not ok:raise SystemExit(32)
@@ -225,7 +255,7 @@ def run():
                 # Conservative remaining cost under the higher of actual
                 # per-image and sparse-edge rates seen so far this run.
                 est_ratio=max((699-i)/(i+1), float(((699-i)*pilot/32/np.maximum(observed,1)).max()))
-                assert cpu_total()+1.2*(est_ratio*(cpu_total()-cold)+90)<700, 'later exact edge burden exceeded'
+                assert PRIOR_CPU_S+cpu_total()+1.2*(est_ratio*(cpu_total()-cold)+90)<700, 'later exact edge burden exceeded'
                 note('R3 sealed',i+1)
     save('seal.json',dict(source=os.environ['FROZEN_SHA'],spec=SPEC,images=700,sha=C.sha(f),
                            source_parity_700=True,proposals=ARMS,edges=observed,cpu_s=cpu_total()))

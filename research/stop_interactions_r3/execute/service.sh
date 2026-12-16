@@ -7,7 +7,7 @@ export T0="$("$py" -B -c 'import time;print(time.monotonic())')"
 {
     date -Is
     echo "source $FROZEN_SHA"
-    systemctl --user show mmd-rf2-hx-r3-20261216a.service -p ActiveState -p SubState -p MainPID -p InvocationID -p AllowedCPUs -p CPUAffinity -p Nice -p IOSchedulingClass -p MemoryMax -p MemorySwapMax -p RuntimeMaxUSec -p LimitCPU -p StandardOutput -p Environment
+    systemctl --user show mmd-rf2-hx-r3-20261216a-idrepair.service -p ActiveState -p SubState -p MainPID -p InvocationID -p AllowedCPUs -p CPUAffinity -p Nice -p IOSchedulingClass -p MemoryMax -p MemorySwapMax -p RuntimeMaxUSec -p LimitCPU -p StandardOutput -p Environment
     grep '^Cpus_allowed_list:' /proc/self/status
     cat "$c"/{cpu.max,memory.max,memory.swap.max}
 } > "$d/launch.txt"
@@ -19,9 +19,9 @@ test -z "$CUDA_VISIBLE_DEVICES"
 test ! -e "$d/joint-sealed.pkl"
 for stage in prepare_decode prepare_score; do
     spent=$(awk '$1=="usage_usec"{print int($2/1000000)+1}' "$c/cpu.stat")
-    limit=$((700-spent))
+    limit=$((692-spent))
     echo "$stage start $(date -Is); CPU cgroup ceiling remaining $limit"
     test "$limit" -gt 0
     (ulimit -t "$limit"; exec "$py" -Bu "$d/$stage.py")
-    test "$(du -sb "$d" | cut -f1)" -lt 850000000
+    test "$(du -sb "$d" | cut -f1)" -lt 849961375
 done
