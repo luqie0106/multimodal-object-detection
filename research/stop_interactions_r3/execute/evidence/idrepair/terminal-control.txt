@@ -1,0 +1,28 @@
+ActiveState=inactive
+SubState=dead
+InvocationID=
+RuntimeMaxUSec=infinity
+MainPID=0
+Result=success
+ExecMainStartTimestampMonotonic=0
+ExecMainExitTimestampMonotonic=0
+ExecMainCode=0
+ExecMainStatus=0
+MemoryMax=infinity
+MemorySwapMax=infinity
+LimitCPU=infinity
+Nice=0
+IOSchedulingClass=2
+CPUAffinity=
+paused False held IDs ['ecdet-dense-a700-20261216a', 'rf2-full-after-irx-deferred-20261216a']
+queue row {"added": 1797415808.7426417, "exit_code": 0, "finished": 1797415816.8421614, "pid": null, "restart_recoveries": 0, "resume": false, "spec": {"authorized": true, "cwd": "/home/luqie/projects/mmd", "directory": "/home/luqie/projects/mmd/runs/research/rf2-hx-r3-20261216a/fifo", "gpu": false, "id": "rf2-hx-r3-20261216a", "stages": [{"argv": ["/bin/bash", "/home/luqie/projects/mmd/runs/research/rf2-hx-r3-20261216a/launch.sh"], "name": "jointR3", "resume_argv": ["/bin/bash", "/home/luqie/projects/mmd/runs/research/rf2-hx-r3-20261216a/launch.sh"]}]}, "stage": 1, "started": 1797415809.003958, "status": "done"}
+queue row {"added": 1797416049.0809894, "exit_code": 0, "finished": 1797416180.867509, "pid": null, "restart_recoveries": 0, "resume": false, "spec": {"authorized": true, "cwd": "/home/luqie/projects/mmd", "directory": "/home/luqie/projects/mmd/runs/research/rf2-hx-r3-20261216a-idrepair/fifo", "gpu": false, "id": "rf2-hx-r3-20261216a-idrepair", "stages": [{"argv": ["/bin/bash", "/home/luqie/projects/mmd/runs/research/rf2-hx-r3-20261216a-idrepair/launch.sh"], "name": "jointR3", "resume_argv": ["/bin/bash", "/home/luqie/projects/mmd/runs/research/rf2-hx-r3-20261216a-idrepair/launch.sh"]}]}, "stage": 1, "started": 1797416049.5155754, "status": "done"}
+536 admission.json
+509 seal.json
+549997 result.json
+1295 assets.json
+237826150 joint-sealed.pkl
+923693 joint-ledger.npz
+640 run.log
+671 service.receipt
+2 systemd-run.exit
