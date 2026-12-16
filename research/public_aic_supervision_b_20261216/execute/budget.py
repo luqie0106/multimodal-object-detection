@@ -1,0 +1,40 @@
+"""Common cumulative hard caps; no phase-level budget reset."""
+import os
+import time
+from pathlib import Path
+
+CAPS=dict(gpu_lock_seconds=360, cpu_core_seconds=720, wall_seconds=600,
+          memory_bytes=7<<30, reserved_bytes=4<<30, disk_bytes=int(1.5*(1<<30)))
+
+def group():
+    return Path('/sys/fs/cgroup')/next(
+        line[3:].lstrip('/') for line in Path('/proc/self/cgroup').read_text().splitlines()
+        if line.startswith('0::'))
+
+def cpu():
+    return int(dict(line.split() for line in (group()/'cpu.stat').read_text().splitlines())['usage_usec'])/1e6
+
+def new_bytes(path):
+    return sum(max(p.stat().st_size,p.stat().st_blocks*512)
+               for p in path.rglob('*') if p.is_file() and not p.is_symlink())
+
+def forecast(est,deadline,peak,job,needed_cpu,downstream_cpu,downstream_wall,extra_disk):
+    left=deadline-time.monotonic()
+    cpu_left=CAPS['cpu_core_seconds']-(cpu()-float(os.environ['PH_CPU_ZERO']))
+    all_left=float(os.environ['PH_WALL_DEADLINE'])-time.monotonic()
+    disk=new_bytes(job)
+    return dict(passed=(est<left and needed_cpu+downstream_cpu<cpu_left and
+                        est+downstream_wall<all_left and peak<=CAPS['reserved_bytes'] and
+                        disk+extra_disk<CAPS['disk_bytes']),
+                projected_remaining_seconds=est,remaining_seconds=left,
+                cpu_left=cpu_left,projected_remaining_core_seconds=needed_cpu+downstream_cpu,
+                remaining_service_wall_seconds=all_left,downstream_wall_reserve_seconds=downstream_wall,
+                reserved=peak,disk_used_bytes=disk,additional_disk_reserve_bytes=extra_disk)
+
+def forecast_train(est,deadline,peak,job,first_cpu):
+    remaining_cpu=(cpu()-first_cpu)*680/19*1.2+20
+    return forecast(est,deadline,peak,job,remaining_cpu,140,120,int(1.10*(1<<30)))
+
+def forecast_export(est,deadline,peak,job,cpu8):
+    remaining_cpu=(cpu()-cpu8)*668/24*1.2+10
+    return forecast(est,deadline,peak,job,remaining_cpu,45,60,int(.42*(1<<30)))
