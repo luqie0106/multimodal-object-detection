@@ -1,0 +1,203 @@
+51397f242f249e0fcc695ca68550287fcfab23e8301266bc5de30bd4e9d70606  runs/research/ecdet_x_migration_20261209/source-guarded-04/ecdetseg/engine/data/transforms/mosaic.py
+21:class Mosaic(T.Transform):
+23:    Applies Mosaic augmentation to a batch of images. Combines four randomly selected images
+36:            probability (float): Probability of applying the Mosaic augmentation.
+50:        image, target = self.resize(image, target)
+78:        mosaic_target = []
+84:            target = sample["labels"]
+87:            target['boxes'] = target['boxes'] + offsets[i]
+90:                curr_m = target['masks']
+99:                del target['masks']
+104:        merged_target = {}
+105:        for key in mosaic_target[0]:
+106:            merged_target[key] = torch.cat([target[key] for target in mosaic_target])
+110:            merged_target['masks'] = torch.cat(all_masks, dim=0)
+112:        return merged_image, merged_target
+128:        image, target = inputs
+137:        mosaic_image, mosaic_target = self.create_mosaic_from_cache(mosaic_samples, max_height, max_width)
+141:            mosaic_target['boxes'] = convert_to_tv_tensor(mosaic_target['boxes'], 'boxes', box_format='xyxy',
+144:            mosaic_target['masks'] = convert_to_tv_tensor(mosaic_target['masks'], 'masks')
+147:        mosaic_image, mosaic_target = self.affine_transform(mosaic_image, mosaic_target)
+deaa88442d9338760c745342542ffbee004d4dfaf76480c53deb630fff5e6472  runs/research/ecdet_x_migration_20261209/source-guarded-04/ecdetseg/engine/data/dataloader.py
+94:        mixup_prob=0.0,
+95:        mixup_epoch=0,
+98:        self.mixup_prob, self.mixup_epoch = mixup_prob, mixup_epoch
+100:    def apply_mixup(self, images, targets):
+113:        if random.random() < self.mixup_prob and self.epoch < self.mixup_epoch:
+114:            # Generate mixup ratio
+122:            updated_targets = deepcopy(targets)
+132:                # Add mixup ratio to targets
+133:                updated_targets[i]['mixup'] = torch.tensor(
+144:        images, targets = self.apply_mixup(images, targets)
+2da84de09880ccb1f83dcc7dc1c6c198fdc9aef659560de4174028a819d86a87  runs/research/ecdet_x_migration_20261209/source-guarded-04/ecdetseg/engine/data/dataset/coco_dataset.py
+44:        img, target = self.load_item(idx)
+47:            img, target = self._transforms(img, target)
+51:        image, target = super(CocoDetection, self).__getitem__(idx)
+52:        image_id = self.ids[idx]
+53:        target = {'image_id': image_id, 'annotations': target}
+56:            image, target = self.prepare(image, target, category2label=mscoco_category2label)
+58:            image, target = self.prepare(image, target)
+60:        target['idx'] = torch.tensor([idx])
+63:            target['boxes'] = convert_to_tv_tensor(target['boxes'], key='boxes', spatial_size=image.size[::-1])
+66:            target['masks'] = convert_to_tv_tensor(target['masks'], key='masks')
+120:        image_id = target["image_id"]
+121:        image_id = torch.tensor([image_id])
+123:        anno = target["annotations"]
+162:        target = {}
+163:        target["boxes"] = boxes
+164:        target["labels"] = labels
+166:            target["masks"] = masks.bool()
+167:        target["image_id"] = image_id
+169:            target["keypoints"] = keypoints
+174:        target["area"] = area[keep]
+175:        target["iscrowd"] = iscrowd[keep]
+177:        target["orig_size"] = torch.as_tensor([int(w), int(h)])
+178:        # target["size"] = torch.as_tensor([int(w), int(h)])
+    40	        """
+    41	        super().__init__()
+    42	        self.resize = T.Resize(size=output_size, max_size=max_size)
+    43	        self.affine_transform = T.RandomAffine(degrees=rotation_range, translate=translation_range,
+    44	                                               scale=scaling_range, fill=fill_value)
+    45	        self.mosaic_cache = []
+    46	        self.max_cached_images = max_cached_images
+    47	        self.random_pop = random_pop
+    48
+    49	    def load_samples_from_cache(self, image, target, cache):
+    50	        image, target = self.resize(image, target)
+    51	        cache.append(dict(img=image, labels=target))
+    52
+    53	        if len(cache) > self.max_cached_images:
+    54	            if self.random_pop:
+    55	                index = random.randint(0, len(cache) - 2)  # do not remove last image
+    56	            else:
+    57	                index = 0
+    58	            cache.pop(index)
+    59	        sample_indices = random.choices(range(len(cache)), k=3)
+    60	        mosaic_samples = [dict(img=cache[idx]["img"].copy(), labels=self._clone(cache[idx]["labels"])) for idx in
+    61	                          sample_indices]  # sample 3 images
+    62	        mosaic_samples = [dict(img=image.copy(), labels=self._clone(target))] + mosaic_samples
+    63
+    64	        get_size_func = F.get_size if hasattr(F, "get_size") else F.get_spatial_size
+    65	        sizes = [get_size_func(mosaic_samples[idx]["img"]) for idx in range(4)]
+    66	        max_height = max(size[0] for size in sizes)
+    67	        max_width = max(size[1] for size in sizes)
+    68
+    69	        return mosaic_samples, max_height, max_width
+    70
+    71	    def create_mosaic_from_cache(self, mosaic_samples, max_height, max_width):
+    72	        # Create canvas for image and masks
+    73	        merged_image = Image.new(mode=mosaic_samples[0]["img"].mode, size=(max_width * 2, max_height * 2), color=0)
+    74
+    75	        placement_offsets = [[0, 0], [max_width, 0], [0, max_height], [max_width, max_height]]
+    76	        offsets = torch.tensor([[0, 0], [max_width, 0], [0, max_height], [max_width, max_height]]).repeat(1, 2)
+    77
+    78	        mosaic_target = []
+    79	        all_masks = []
+    80	        has_masks = 'masks' in mosaic_samples[0]["labels"]
+    81
+    82	        for i, sample in enumerate(mosaic_samples):
+    83	            img = sample["img"]
+    84	            target = sample["labels"]
+    85
+    86	            merged_image.paste(img, placement_offsets[i])
+    87	            target['boxes'] = target['boxes'] + offsets[i]
+    88
+    89	            if has_masks:
+    90	                curr_m = target['masks']
+    91	                # Create a full-size zero mask for this quadrant's objects
+    92	                full_size_m = torch.zeros((curr_m.shape[0], max_height * 2, max_width * 2),
+    93	                                         dtype=curr_m.dtype, device=curr_m.device)
+    94	                y_off, x_off = placement_offsets[i][1], placement_offsets[i][0]
+    95	                h_c, w_c = curr_m.shape[1], curr_m.shape[2]
+    96	                full_size_m[:, y_off : y_off + h_c, x_off : x_off + w_c] = curr_m
+    97	                all_masks.append(full_size_m)
+    98	                # Remove small masks to avoid cat mismatch later
+    99	                del target['masks']
+   100
+   101	            mosaic_target.append(target)
+   102
+   103	        # Merge targets (boxes, labels, etc.)
+   104	        merged_target = {}
+   105	        for key in mosaic_target[0]:
+   106	            merged_target[key] = torch.cat([target[key] for target in mosaic_target])
+   107
+   108	        # Concatenate full-size masks along the object dimension
+   109	        if has_masks:
+   110	            merged_target['masks'] = torch.cat(all_masks, dim=0)
+   111
+   112	        return merged_image, merged_target
+   113
+   114	    @staticmethod
+   115	    def _clone(tensor_dict):
+   116	        return {key: value.clone() for (key, value) in tensor_dict.items()}
+   117
+   118	    def forward(self, *inputs):
+   119	        """
+   120	        Args:
+   121	            inputs (tuple): Input tuple containing (image, target, dataset).
+    90	@register()
+    91	class BatchImageCollateFunction(BaseCollateFunction):
+    92	    def __init__(
+    93	        self,
+    94	        mixup_prob=0.0,
+    95	        mixup_epoch=0,
+    96	    ) -> None:
+    97	        super().__init__()
+    98	        self.mixup_prob, self.mixup_epoch = mixup_prob, mixup_epoch
+    99
+   100	    def apply_mixup(self, images, targets):
+   101	        """
+   102	        Applies Mixup augmentation to the batch if conditions are met.
+   103
+   104	        Args:
+   105	            images (torch.Tensor): Batch of images.
+   106	            targets (list[dict]): List of target dictionaries corresponding to images.
+   107
+   108	        Returns:
+   109	            tuple: Updated images and targets
+   110	        """
+   111	        beta = round(random.uniform(0.45, 0.55), 6)
+   112	        # Apply Mixup if within specified epoch range and probability threshold
+   113	        if random.random() < self.mixup_prob and self.epoch < self.mixup_epoch:
+   114	            # Generate mixup ratio
+   115	            beta = round(random.uniform(0.45, 0.55), 6)
+   116
+   117	            # Mix images
+   118	            images = images.roll(shifts=1, dims=0).mul_(1.0 - beta).add_(images.mul(beta))
+   119
+   120	            # Prepare targets for Mixup
+   121	            shifted_targets = targets[-1:] + targets[:-1]
+   122	            updated_targets = deepcopy(targets)
+   123
+   124	            for i in range(len(targets)):
+   125	                # Combine boxes, labels, and areas from original and shifted targets
+   126	                updated_targets[i]['boxes'] = torch.cat([targets[i]['boxes'], shifted_targets[i]['boxes']], dim=0)
+   127	                updated_targets[i]['labels'] = torch.cat([targets[i]['labels'], shifted_targets[i]['labels']], dim=0)
+   128	                updated_targets[i]['area'] = torch.cat([targets[i]['area'], shifted_targets[i]['area']], dim=0)
+   129	                if 'masks' in targets[i]:
+   130	                    updated_targets[i]['masks'] = torch.cat([targets[i]['masks'], shifted_targets[i]['masks']], dim=0)
+   131
+   132	                # Add mixup ratio to targets
+   133	                updated_targets[i]['mixup'] = torch.tensor(
+   134	                    [beta] * len(targets[i]['labels']) + [1.0 - beta] * len(shifted_targets[i]['labels']),
+   135	                    dtype=torch.float32
+   136	                    )
+   137	            targets = updated_targets
+   138
+   139	        return images, targets
+   140
+   141	    def __call__(self, items):
+   142	        images = torch.cat([x[0][None] for x in items], dim=0)
+   143	        targets = [x[1] for x in items]
+   144	        images, targets = self.apply_mixup(images, targets)
+   145
+   146	        return images, targets
+runs/research/c3r-20261214a/cfg/ecdet/ecdet_x_tx_1024_mmd.yml
+21:        - {type: Mosaic, output_size: 512, rotation_range: 10, translation_range: [0.1, 0.1], scaling_range: [0.5, 1.5], fill_value: 0, max_cached_images: 50, random_pop: True}
+35:      stop_epoch: 48
+37:    mixup_prob: 0
+38:    mixup_epoch: 24
+runs/research/c3r-20261214a/cfg/ecdet/ecdet_x_tx_1024_mmd_formal.yml
+17:      stop_epoch: 48
+19:    mixup_prob: 0
+20:    mixup_epoch: 24

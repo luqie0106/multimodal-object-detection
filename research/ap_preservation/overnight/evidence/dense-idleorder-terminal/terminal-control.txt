@@ -1,0 +1,73 @@
+2026-12-16T22:44:58+08:00
+LoadState=loaded
+ActiveState=failed
+SubState=failed
+InvocationID=948657b0558a4bf2b06cf716ad8d04ea
+MainPID=0
+ControlPID=0
+Result=exit-code
+ExecMainStartTimestampMonotonic=886651559602
+ExecMainExitTimestampMonotonic=886660067259
+ExecMainCode=1
+ExecMainStatus=1
+ControlGroup=
+CPUUsageNSec=7915369000
+ecdet-dense-a700-20261216a {'status': 'done', 'stage': 1, 'exit_code': 0, 'pid': None, 'started': 1797431276.9231086, 'finished': 1797431280.9893935}
+rf2-full-exploratory-20261216a {'status': 'done', 'stage': 1, 'exit_code': 0, 'pid': None, 'started': 1797431337.6857555, 'finished': 1797432192.0054238}
+ecdet-dense-a700-20261216a-idleorder {'status': 'cancelled', 'stage': 0, 'finished': 1797432190.407123}
+ecdet-dense-a700-20261216a-idleorder-fresh {'status': 'done', 'stage': 1, 'exit_code': 0, 'pid': None, 'started': 1797432230.4659, 'finished': 1797432239.0711548}
+paused False
+claimed True
+20-step-admission.json False
+epoch_budget.jsonl False
+train/last.pth False
+train/final.pth False
+final-native-ema.pth False
+B-native.json False
+export.json False
+result.json False
+assets.json False
+attempt terminal ['amp_dtype', 'autocast_dtype', 'config', 'config_sha256', 'data_contract', 'duration_seconds', 'ema_policy', 'errors', 'finished_utc', 'formal_epochs', 'gpu_before', 'gpu_lock', 'host', 'identity', 'initialization', 'memory_before', 'official_checkpoint_sha256', 'optimizer_reinitialized', 'raw_loss_guard', 'recipe_note', 'resume_checkpoint', 'scaler_policy', 'source_archive_sha256', 'source_commit', 'source_patch_receipt', 'source_root', 'stage', 'started_utc', 'status', 'test1000_read', 'training_loop_policy']
+{'status': 'failed', 'started_utc': '2026-12-16T14:43:50Z', 'finished_utc': '2026-12-16T14:43:58Z', 'duration_seconds': 7.615889072418213, 'ema_step_guard': None, 'loop_summary': None, 'formal_training_started': None, 'source_commit': 'd8752b75c9beaecfcdd0e5cd207bae3b6946ae23', 'amp_dtype': 'bfloat16'}
+5782b8d72be047f42290c2f511da73e8141ad59e0becd15e469b84896b8e2c6e  runs/research/ecdet-dense-a700-20261216a-idleorder/service.receipt
+4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865  runs/research/ecdet-dense-a700-20261216a-idleorder/systemd-run.exit
+68ecadc8b4afbf117a309891f85cc4aa8feb25bf306df2d89a7d37dad95afd41  runs/research/ecdet-dense-a700-20261216a-idleorder/launch.txt
+690de2841afa3645942b134886674aab802b09fa4a11c29361d95057e1928332  runs/research/ecdet-dense-a700-20261216a-idleorder/run.log
+4bb3a903959e24f4398be2e5f72972ac9f2a9db9b279996ae60fff9c18279b31  runs/research/ecdet-dense-a700-20261216a-idleorder/cuda-idle-order.json
+de078e6f1be1db34e173e3ddcbb0dbec8b365173a7a9abeee1ae7cfdb3f2882f  runs/research/ecdet-dense-a700-20261216a-idleorder/recovery-accounting.json
+5bdf2a2979989fcfe14bd21fb05be196c3377303ec4af71047bb4866058768e1  runs/research/ecdet-dense-a700-20261216a-idleorder/train/run_receipt.json
+fd1ef67f8775ad10ccb2c6495f904acd7c6bc482cae1bd97f9900b944bdfe492  runs/research/ecdet-dense-a700-20261216a-idleorder/frozen.sha256
+31a7ab2eb34ed75e946a6c4df0aaef5008d5ac80e64c5c79d94b4a67a497db8f  runs/research/ecdet-dense-a700-20261216a/service.receipt
+   268	    assert len(solver.train_dataloader.dataset.ids)==len(names)
+   269	    def norm(grads):
+   270	        return float(torch.linalg.vector_norm(torch.stack([torch.linalg.vector_norm(x.float())
+   271	                   for x in grads if x is not None])).item())
+   272	    def encoder(_mod,_input,output):
+   273	        nonlocal feat
+   274	        assert feat is None
+   275	        feat=tuple(output)
+   276	    def plus(_mod,args,_kwargs,losses):
+   277	        nonlocal feat
+   278	        assert feat is not None and len(args)==2
+   279	        loss,counts=auxiliary(torch,aux,feat,args[1])
+   280	        assert 'loss_dense_aux' not in losses
+   281	        if step < 20:
+   282	            ctr.update(counts)
+   283	            label_batches.append([int(t['image_id'].item()) for t in args[1]])
+   284	            if step==0:
+   285	                # Same quantities at the actual three-tensor fanout before
+   286	                # their gradients are combined and jointly clipped.
+   287	                parts={}
+   288	                a=torch.autograd.grad(loss,(*feat,enc[1],add[1]),retain_graph=True,allow_unused=False)
+   289	                b=torch.autograd.grad(sum(losses.values()),feat,retain_graph=True,allow_unused=True)
+   290	                parts.update(aux_encoder_output=norm(a[:3]),native_encoder_output=norm(b),
+   291	                             aux_encoder_weight=norm(a[3:4]),aux_head_weight=norm(a[4:]))
+   292	                assert all(v>0 and v<float('inf') for v in parts.values())
+   293	                delta.update(preclip_gradients_actual=parts,encoder_weight=enc[0],classification_weight=dec[0])
+   294	        feat=None
+   295	        return {**losses,'loss_dense_aux':loss}
+   296	    def before(opt,_args,_kwargs):
+   297	        if step < 3:
+   298	            lr=[g['lr'] for g in opt.param_groups]
+   299	            assert lr==old['loop_summary']['first_optimizer_calls'][step]['lr_by_group']
+   300	        if step in (0,1,19):

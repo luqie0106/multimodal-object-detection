@@ -1,0 +1,87 @@
+mmd-ecdet-dense-a700-20261216a.service
+ExecMainStartTimestampMonotonic=885698048909
+ExecMainExitTimestampMonotonic=885699960791
+CPUUsageNSec=1584449000
+mmd-ecdet-dense-a700-20261216a-idleorder.service
+ExecMainStartTimestampMonotonic=886651559602
+ExecMainExitTimestampMonotonic=886660067259
+CPUUsageNSec=7915369000
+runs/research/ecdet_x_migration_20261209/source-guarded-04/ecdetseg/engine/data/transforms/mosaic.py:21:class Mosaic(T.Transform):
+runs/research/ecdet_x_migration_20261209/source-guarded-04/ecdetseg/engine/data/transforms/mosaic.py:106:            merged_target[key] = torch.cat([target[key] for target in mosaic_target])
+runs/research/ecdet_x_migration_20261209/source-guarded-04/ecdetseg/engine/solver/ec_engine.py:23:def train_one_epoch(self_lr_scheduler, lr_scheduler, model: torch.nn.Module, criterion: torch.nn.Module,
+runs/research/ecdet_x_migration_20261209/source-guarded-04/ecdetseg/engine/solver/ec_engine.py:64:                loss_dict = criterion(outputs, targets, **metas)
+runs/research/ecdet_x_migration_20261209/source-guarded-04/ecdetseg/engine/solver/ec_engine.py:67:            scaler.scale(loss).backward()
+runs/research/ecdet_x_migration_20261209/source-guarded-04/ecdetseg/engine/solver/ec_engine.py:79:            loss_dict = criterion(outputs, targets, **metas)
+runs/research/ecdet_x_migration_20261209/source-guarded-04/ecdetseg/engine/solver/ec_engine.py:83:            loss.backward()
+runs/research/ecdet_x_migration_20261209/source-guarded-04/ecdetseg/engine/solver/ec_engine.py:88:            optimizer.step()
+    43	        targets = [{k: v.to(device) for k, v in t.items()} for t in targets]
+    44	        global_step = epoch * len(data_loader) + i
+    45	        metas = dict(epoch=epoch, step=i, global_step=global_step, epoch_step=len(data_loader))
+    46
+    47	        if scaler is not None:
+    48	            with torch.autocast(device_type=device.type, cache_enabled=True):
+    49	                outputs = model(samples, targets=targets)
+    50
+    51	            if torch.isnan(outputs['pred_boxes']).any() or torch.isinf(outputs['pred_boxes']).any():
+    52	                print(outputs['pred_boxes'])
+    53	                state = model.state_dict()
+    54	                new_state = {}
+    55	                for key, value in model.state_dict().items():
+    56	                    # Replace 'module' with 'model' in each key
+    57	                    new_key = key.replace('module.', '')
+    58	                    # Add the updated key-value pair to the state dictionary
+    59	                    state[new_key] = value
+    60	                new_state['model'] = state
+    61	                dist_utils.save_on_master(new_state, "./NaN.pth")
+    62
+    63	            with torch.autocast(device_type=device.type, enabled=False):
+    64	                loss_dict = criterion(outputs, targets, **metas)
+    65
+    66	            loss = sum(loss_dict.values())
+    67	            scaler.scale(loss).backward()
+    68
+    69	            if max_norm > 0:
+    70	                scaler.unscale_(optimizer)
+    71	                torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm)
+    72
+    73	            scaler.step(optimizer)
+    74	            scaler.update()
+    75	            optimizer.zero_grad()
+    76
+    77	        else:
+    78	            outputs = model(samples, targets=targets)
+    79	            loss_dict = criterion(outputs, targets, **metas)
+    80
+    81	            loss : torch.Tensor = sum(loss_dict.values())
+    82	            optimizer.zero_grad()
+    83	            loss.backward()
+    84
+    85	            if max_norm > 0:
+    86	                torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm)
+    87
+    88	            optimizer.step()
+    89
+    90	        # ema
+    91	        if ema is not None:
+    92	            ema.update(model)
+    93
+    94	        if self_lr_scheduler:
+    95	            optimizer = lr_scheduler.step(cur_iters + i, optimizer)
+    96	        else:
+    97	            if lr_warmup_scheduler is not None:
+    98	                lr_warmup_scheduler.step()
+    99
+   100	        loss_dict_reduced = dist_utils.reduce_dict(loss_dict)
+   101	        loss_value = sum(loss_dict_reduced.values())
+   102
+   103	        if not math.isfinite(loss_value):
+   104	            print("Loss is {}, stopping training".format(loss_value))
+   105	            print(loss_dict_reduced)
+   106	            sys.exit(1)
+   107
+   108	        metric_logger.update(loss=loss_value, **loss_dict_reduced)
+   109	        metric_logger.update(lr=optimizer.param_groups[0]["lr"])
+   110
+   111	        if writer and dist_utils.is_main_process() and global_step % 10 == 0:
+   112	            writer.add_scalar('Loss/total', loss_value.item(), global_step)
+   113	            for j, pg in enumerate(optimizer.param_groups):
