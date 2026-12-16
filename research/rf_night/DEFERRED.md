@@ -23,3 +23,7 @@ python3 runs/ops/training-queue/rf2-irx-serial-20261216a/promote_pending.py <候
 ```
 
 只在原 FIFO 有唯一已认领 running 项时允许；在同一个 `control.lock` 事务内要求移动目标和跨越项都是已授权、未恢复、未运行的 stage 0 queued 项。保护 IRX/Full 及声明了依赖的记录，不跨、不拆、不改授权预算，不动正在执行的任务。旧 worker 的空闲选中/认领间隙不能安全重排，因此无 running 时命令拒绝，不尝试暂停或重启。通过一组可提权和六组必须拒绝的合成队列测试，未复用真实作业做测试。
+
+### 追加 HSE（仅本地制包）
+
+[15:48:48 实际入队回执](evidence/hse-fifo-takeover.txt)。负责人对尚未核实的提交额度只豁免**离线生成、不提交**，未登记为已经查到额度。源码、冻结清单、课程规则及榜单保留历史最优的证据已核对。HSE 在 IRX 包装器已认领、Full 尚未开始时，用原 `control.lock` 原子插入二者之间；没移动其它任务。不要求 IRX 成功才准 HSE，但 IRX/A 必须终端、锁与实际资源已释放。HSE 的本地工程失败写独立回执，不自动取消原本可过门的 Full。HSE 本身仍零 GPU、120 核秒、240 秒墙钟、2 GiB/no swap、0.30 GiB 新盘、单核单线程。服务名 `mmd-hse-original-anchor-20261216a.service`；独立结果 `runs/production/hse-original-anchor-20261216a/` 与 FIFO `hse.gate.json`。截至回执未开始制包。
