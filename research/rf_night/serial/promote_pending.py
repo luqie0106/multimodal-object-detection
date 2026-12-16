@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import sys
 
-PAIR={"irx-realpair-hs-deferred-20261216a","hse-original-anchor-deferred-20261216a","rf2-full-after-irx-deferred-20261216a"}
+PAIR={"irx-realpair-hs-deferred-20261216a","hse-original-anchor-deferred-20261216a","rf2-full-after-irx-deferred-20261216a","rf-phase-p0-20261216a"}
 
 def promote(q, candidate, before):
     tasks=q['tasks']
