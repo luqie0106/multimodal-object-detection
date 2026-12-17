@@ -1,0 +1,3 @@
+# Mature second-view queue receipt
+
+Preparation evidence and CPU resources: [README.md](README.md). The coordinator originally verified and inserted the frozen spec after V0/V1 while IR-Bag remained active. Following the later authorized R/T production priorities, current readback at H2 enrollment shows **#96 queued**, after IR-Bag R #94 active and IR-Bag T #95 queued, before H2 #97 and GD-T12 #98. These are actual positions in the persistent queue at the receipt time. Not a GPU start or AP result. Frozen spec SHA is `ab839f6dbd26ad0ceffb55464591d045bd517eb1a5144cabb4f40a9def979ab1`. No interrupted services or main changes.
