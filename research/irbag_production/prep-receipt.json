@@ -1,0 +1,70 @@
+{
+  "t": {
+    "cpu_smoke": {
+      "arm": "T",
+      "ok": true,
+      "checkpoint": "cb8e887c7579c86ac440701591efd98abe182de867f286fae692eb06d43841be",
+      "endpoint": "9305a1de96c6ff994e2070652862c77db535ed8fc070fcbaa94df95069f094fe",
+      "output_rows": 300,
+      "output_sha": "5ae72e8143f468d88ee6156253f19cabe9790a01288bf588171b12530496eefe",
+      "gpu_used": false,
+      "real_endpoint": true
+    },
+    "queue": {
+      "spec_sha256": "9e98569d0681cc6e5cc539a285c03078a2db7b6f60c589cb225ce92a2df8ef0b",
+      "ready_sha": "25054640a206e558fa84a1f46b4f8ae5d216b46e65f9ae3fd9103afb91a00589",
+      "anchor_sha": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+      "source": "9629b37f255c31d22d85a65ea65c0911d55dc915",
+      "id": "irbag-t-realhs-20261217a",
+      "index": 93,
+      "status": "queued",
+      "active_preserved": [
+        "vp12-v0-realhs-20261217a"
+      ],
+      "after": "vp12-v1-realhs-20261217a",
+      "before": "astra-edge-memory-20261217a"
+    },
+    "cpu_resources": {
+      "User time (seconds)": "14.13",
+      "System time (seconds)": "0.85",
+      "Elapsed (wall clock) time (h:mm:ss or m:ss)": "0:15.39",
+      "Maximum resident set size (kbytes)": "1217428",
+      "Exit status": "0"
+    },
+    "reference_H600_export_wall_s": 296.69978660705965
+  },
+  "r": {
+    "cpu_smoke": {
+      "arm": "R",
+      "ok": true,
+      "checkpoint": "cb8e887c7579c86ac440701591efd98abe182de867f286fae692eb06d43841be",
+      "endpoint": "9b07b83721d549d87b3c37ca9782d49fb00336080e7c353408a6faa078477aca",
+      "output_rows": 300,
+      "output_sha": "7cf6821341baa3989d159da0aedb60375828b132732a5ada0adb316b9609be56",
+      "gpu_used": false,
+      "real_endpoint": true
+    },
+    "queue": {
+      "spec_sha256": "cd4ef6f706fea43acf4fcc96891c255cd369a30c2c1a0d18af82fc3c3c713187",
+      "ready_sha": "25054640a206e558fa84a1f46b4f8ae5d216b46e65f9ae3fd9103afb91a00589",
+      "anchor_sha": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+      "source": "9629b37f255c31d22d85a65ea65c0911d55dc915",
+      "id": "irbag-r-realhs-20261217a",
+      "index": 94,
+      "status": "queued",
+      "active_preserved": [
+        "vp12-v0-realhs-20261217a"
+      ],
+      "after": "vp12-v1-realhs-20261217a",
+      "before": "astra-edge-memory-20261217a"
+    },
+    "cpu_resources": {
+      "User time (seconds)": "14.49",
+      "System time (seconds)": "0.68",
+      "Elapsed (wall clock) time (h:mm:ss or m:ss)": "0:15.45",
+      "Maximum resident set size (kbytes)": "1225212",
+      "Exit status": "0"
+    },
+    "reference_H600_export_wall_s": 292.56725239299703
+  }
+}
