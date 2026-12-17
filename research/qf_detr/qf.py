@@ -57,7 +57,7 @@ def annotation():
     return v,files
 
 
-def produce_queries(limit=0):
+def produce_queries(limit=0, reuse_wbf=None):
     import importlib.util
     checked(CORE);_,vf=annotation()
     m=importlib.util.module_from_spec(s:=importlib.util.spec_from_file_location("fixed_pool_v38",CORE))
@@ -66,11 +66,12 @@ def produce_queries(limit=0):
     rows={}
     for k in sorted(vf)[:limit or None]:
         banks=[[b for b in bmap[k] if b.confidence>=.001] for _,bmap,_ in m.streams]
-        fused=m.fuse(banks,.75,m.ww.tolist())
+        fused=unique(m.fuse(banks,.75,m.ww.tolist())) if reuse_wbf is None else reuse_wbf[k][0]
+        banks=[sorted(b,key=lambda row:-row.confidence) for b in banks]
         # Match geometry deduplication in both arms. Raw arm never averages or NMSes across sources.
         # Stable per-source native confidence ranking then round-robin fixed order; no score calibration.
         raw=[b for rank in range(max(map(len,banks))) for bank in banks if rank<len(bank) for b in bank[rank:rank+1]]
-        rows[k]=[unique(fused),unique(raw)]
+        rows[k]=[fused,unique(raw)]
     return dict(rows=rows,sources=m.labels,weights=m.ww.tolist(),core=PINS[CORE],annotation=PINS[ANN])
 
 def unique(boxes):
@@ -206,7 +207,9 @@ def post_rows(out,post,frame,torch):
 def main(mode):
     if mode.startswith('prep'):
         t=time.monotonic();c=time.process_time()
-        out=produce_queries(limit=1 if mode=='prep-one' else 0)
+        old=J/'prep-classgroup.json.gz'
+        out=produce_queries(limit=1 if mode=='prep-one' else 0,
+                            reuse_wbf=read(old)['rows'] if old.exists() else None)
         write(J/(mode+'.json.gz'),out)
         print('Query rows',len(out['rows']),time.monotonic()-t,time.process_time()-c,flush=True);return
     import torch
