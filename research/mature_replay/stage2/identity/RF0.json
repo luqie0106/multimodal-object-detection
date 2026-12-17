@@ -1,0 +1,28 @@
+{
+  "endpoint": "RF0",
+  "phase": "H600",
+  "images": 600,
+  "rows": 177717,
+  "native_sha256": "e5393a451501aaacf4acf4ce30b30754190a8c8c2c09f607d45ac4356b4f37e8",
+  "checkpoint": "/home/luqie/projects/mmd/runs/research/r20-lgf-20261215a/R/last.ckpt",
+  "checkpoint_sha256": "debae63b7ca21c4446818547ad22c0ec1416c63d9d2eefeb9bb5d59d4bdc43e0",
+  "train_split": "A700",
+  "train_image_overlap": 0,
+  "train_ann_sha256": "69f8802e854f4fb58b7cc062e6b04bbb57aa93d2f27dcb5d9896e55c9f661665",
+  "h600_ann_sha256": "0c57974a0a4e56f102a8da8deffcb10e99875bccddc73449291139133ade304d",
+  "native_format": "stem -> [[class,cx,cy,w,h,score],...]",
+  "row_order": "native pre-NMS stable within stem",
+  "precision": "FP16 autocast",
+  "resize": [
+    1024,
+    1024
+  ],
+  "batch": 1,
+  "historical_capture": "/home/luqie/projects/mmd/runs/research/r20-lgf-20261215a/R/H.json.gz",
+  "historical_capture_sha256": "e5393a451501aaacf4acf4ce30b30754190a8c8c2c09f607d45ac4356b4f37e8",
+  "gpu_seconds_new": 0.0,
+  "cuda_reserved_new": null,
+  "stem_order_sha256": "ec6217f2861985da4c8260056e8573109a5df06210a6701f00886ed9d252f9bf",
+  "H600_fit_or_selection_in_this_stage": false,
+  "Test1000_read": false
+}

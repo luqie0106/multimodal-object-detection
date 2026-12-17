@@ -1,0 +1,28 @@
+{
+  "endpoint": "F_A",
+  "phase": "H600",
+  "images": 600,
+  "rows": 179996,
+  "native_sha256": "4076502caa3ddd5667a3c4f5cec42ea9a8004ca98a110dbb5a6a2b5364a9cb02",
+  "checkpoint": "/home/luqie/projects/mmd/runs/research/c3r-20261214a/fa/final.pth",
+  "checkpoint_sha256": "4d6a247891b5fdbb8d9916d27ef0c31b3bbe1e0b75b3602d25ef62cd5f495748",
+  "train_split": "A700",
+  "train_image_overlap": 0,
+  "train_ann_sha256": "69f8802e854f4fb58b7cc062e6b04bbb57aa93d2f27dcb5d9896e55c9f661665",
+  "h600_ann_sha256": "0c57974a0a4e56f102a8da8deffcb10e99875bccddc73449291139133ade304d",
+  "native_format": "stem -> [[class,cx,cy,w,h,score],...]",
+  "row_order": "native pre-NMS stable within stem",
+  "precision": "BF16 autocast, FP32 post",
+  "resize": [
+    1024,
+    1024
+  ],
+  "batch": 1,
+  "historical_capture": "/home/luqie/projects/mmd/runs/research/c3r-20261214a/fa/final_export/final_ema_h600_raw_top300.json",
+  "historical_capture_sha256": "2e76ec8d3921dbb2cc74e712e51bd972d8898f2de7ff2db27113c52bd7e10db8",
+  "gpu_seconds_new": 0.0,
+  "cuda_reserved_new": null,
+  "stem_order_sha256": "ec6217f2861985da4c8260056e8573109a5df06210a6701f00886ed9d252f9bf",
+  "H600_fit_or_selection_in_this_stage": false,
+  "Test1000_read": false
+}
