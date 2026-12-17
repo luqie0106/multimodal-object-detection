@@ -1,0 +1,48 @@
+{
+  "id": "astra-codino-admission-20261217a",
+  "authorized": true,
+  "authorization": "Sentinel_598bb9e48f5481919e32c071cc62e688",
+  "cwd": "/home/luqie/projects/mmd/runs/research/astra-codino-prep-20261217a/v1",
+  "gpu": false,
+  "directory": "/home/luqie/projects/mmd/runs/research/astra-codino-admission-20261217a/fifo",
+  "terminal_receipt": "result/complete.json",
+  "stages": [
+    {
+      "name": "admission",
+      "argv": [
+        "/usr/bin/systemd-run",
+        "--user",
+        "--wait",
+        "--pipe",
+        "--collect",
+        "--unit=mmd-astra-codino-admission-20261217a",
+        "--service-type=exec",
+        "-p",
+        "MemoryMax=9G",
+        "-p",
+        "MemoryHigh=7G",
+        "-p",
+        "MemorySwapMax=0",
+        "-p",
+        "CPUQuota=200%",
+        "-p",
+        "Nice=10",
+        "-p",
+        "IOWeight=25",
+        "-p",
+        "RuntimeMaxSec=680",
+        "-p",
+        "TimeoutStopSec=10",
+        "-p",
+        "UMask=0077",
+        "-p",
+        "WorkingDirectory=/home/luqie/projects/mmd/runs/research/astra-codino-prep-20261217a/v1",
+        "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/astra-codino-prep-20261217a/v1/launch.py",
+        "--supervise",
+        "Sentinel_598bb9e48f5481919e32c071cc62e688"
+      ]
+    }
+  ]
+}
