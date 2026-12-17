@@ -1,0 +1,48 @@
+--- a/launch.py
++++ b/launch.py
+@@ -1,15 +1,15 @@
+ """Single original persistent FIFO entry; authorization scoped to 600s admission."""
+ import json,sys,os,subprocess,signal,time
+ from pathlib import Path
+-from fit import ROOT,HERE,REF,sha,save
++from fit import ROOT,HERE,REF,RECOVERY,RESUME,sha,save
+ PY=ROOT/'.r45-envs/ltdetr/bin/python'
+-RUN=ROOT/'runs/research/astra-codino-admission-20261217a'
++RUN=ROOT/'runs/research/astra-codino-rpn-recovery-20261218a'
+ OUT=RUN/'result'
+ UNIT='mmd-'+RUN.name
+ def spec(yes):
+-    return dict(id=RUN.name,authorized=yes,authorization=REF if yes else 'HOLD',cwd=str(HERE),gpu=True,
++    return dict(id=RUN.name,authorized=yes,authorization=RECOVERY if yes else 'HOLD',cwd=str(HERE),gpu=True,
+        directory=str(RUN/'fifo'),terminal_receipt='result/complete.json',
+-       stages=[dict(name='admission',argv=[str(PY),'-Bu',str(HERE/'isolate.py'),REF if yes else 'HOLD'])])
++       stages=[dict(name='admission',argv=[str(PY),'-Bu',str(HERE/'isolate.py'),RECOVERY if yes else 'HOLD'])])
+ def superv():
+     from isolate import lease
+     lease()
+@@ -18,7 +18,7 @@
+     admission=json.loads((HERE/'cpu-admission.json').read_text())
+     assert admission['status']=='PASS' and admission['cuda_initialized'] is False
+     # Verify the actual staged code, not a conventional external wheel.
+-    for n in ('fit.py','launch.py','probe.py','ops_bridge.py','isolate.py'):
++    for n in ('fit.py','launch.py','probe.py','ops_bridge.py','isolate.py','mmdetection/mmdet/models/dense_heads/rpn_head.py','rpn-regression.log'):
+         s=next(x.split()[0] for x in (HERE/'SHA256SUMS').read_text().splitlines() if x.split()[-1]==n)
+         assert sha(HERE/n)==s
+     a=time.monotonic()
+@@ -43,7 +43,7 @@
+         try:
+             while p.poll() is None:
+                 m=cost()
+-                if time.monotonic()-gt>=553 or m['cpu_s']>=1110 or m['disk_bytes']>=2*(1<<30):
++                if time.monotonic()-gt>=536 or m['cpu_s']>=932.669525 or m['disk_bytes']>=2*(1<<30)-715:
+                     raise RuntimeError(('cumulative hard guard',m))
+                 time.sleep(.25)
+             if p.returncode:raise RuntimeError('probe process exit '+str(p.returncode))
+@@ -63,6 +63,6 @@
+ if __name__=='__main__':
+     q=sys.argv[1:]
+     if q==['--draft']:print(json.dumps(spec(False),indent=2))
+-    elif q==['--release-spec',REF]:print(json.dumps(spec(True),indent=2))
++    elif q==['--release-spec',RECOVERY]:print(json.dumps(spec(True),indent=2))
+     elif q==['--supervise',REF] and __debug__:superv()
+     else:raise SystemExit('Expected release for 10-minute admission only')

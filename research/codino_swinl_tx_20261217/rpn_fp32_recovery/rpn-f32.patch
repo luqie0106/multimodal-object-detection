@@ -1,0 +1,18 @@
+--- a/mmdetection/mmdet/models/dense_heads/rpn_head.py
++++ b/mmdetection/mmdet/models/dense_heads/rpn_head.py
+@@ -281,8 +281,13 @@
+ 
+         if results.bboxes.numel() > 0:
+             bboxes = get_box_tensor(results.bboxes)
+-            det_bboxes, keep_idxs = batched_nms(bboxes, results.scores,
+-                                                results.level_ids, cfg.nms)
++            # CUDA autocast can leave BF16 scores next to FP32 decoded boxes.
++            # MMCV split NMS copies kept FP32 scores into a buffer with the
++            # input score dtype. The postprocess boundary is uniformly FP32.
++            with torch.autocast(device_type=bboxes.device.type, enabled=False):
++                det_bboxes, keep_idxs = batched_nms(
++                    bboxes.float(), results.scores.float(),
++                    results.level_ids, cfg.nms)
+             results = results[keep_idxs]
+             # some nms would reweight the score, such as softnms
+             results.scores = det_bboxes[:, -1]

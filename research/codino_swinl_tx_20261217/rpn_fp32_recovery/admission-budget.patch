@@ -1,0 +1,11 @@
+--- a/probe.py
++++ b/probe.py
+@@ -79,7 +79,7 @@
+     t0=float(os.environ['MMD_CODINO_GPU_T0'])
+     # Reserve time for synchronization and receipt/assets, separate from
+     # supervisor's absolute 600-s kill guard.
+-    due=t0+532
++    due=t0+515
+     tries=[]
+     for p in ('gpu_fused','cpu_adam','cpu_adam_cpu_saved'):
+         if time.monotonic()>=due-45:break

@@ -1,0 +1,67 @@
+--- a/isolate.py
++++ b/isolate.py
+@@ -1,16 +1,18 @@
+ """Co-DINO only: dispatch/cgroup failure gate outside capped systemd service."""
+ import fcntl,json,os,signal,subprocess,sys,time
+ from pathlib import Path
+-from fit import ROOT,HERE,REF,save,sha
++from fit import ROOT,HERE,REF,RECOVERY,RESUME,save,sha
+ 
+ LOCK=ROOT/'runs/ops/mmd-next-stage-20261209.gpu.lock'
+-RUN=ROOT/'runs/research/astra-codino-admission-20261217a'
++RUN=ROOT/'runs/research/astra-codino-rpn-recovery-20261218a'
+ OUT=RUN/'result'
+ UNIT='mmd-'+RUN.name+'.service'
+ PY=ROOT/'.r45-envs/ltdetr/bin/python'
+ GIB=1<<30
+-GPU_SECONDS=600
+-WORK_SECONDS=565
++GPU_SECONDS=583.4327925869729
++PRIOR_GPU_SECONDS=16.567207413027063
++PRIOR_RECEIPT_SHA256='ab8c2f6907834e051255119be4d43923b0858c30a7fa9faf553365a1f18098b7'
++WORK_SECONDS=548
+ 
+ def call(*argv,timeout=2,ok=True):
+     x=subprocess.run(argv,timeout=timeout,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+@@ -123,7 +125,7 @@
+     ap=['systemd-run','--user','--wait','--pipe','--unit='+UNIT.removesuffix('.service'),
+         '--service-type=exec','-p','MemoryHigh='+str(high),'-p','MemoryMax='+str(maximum),
+         '-p','MemorySwapMax='+str(swap),'-p','CPUQuota=200%','-p','Nice=10','-p','IOWeight=25',
+-        '-p','RuntimeMaxSec=560','-p','TimeoutStopSec=5','-p','KillMode=control-group',
++        '-p','RuntimeMaxSec=543','-p','TimeoutStopSec=5','-p','KillMode=control-group',
+         '-p','OOMPolicy=kill','-p','Restart=no','-p','SendSIGKILL=yes','-p','FinalKillSignal=SIGKILL',
+         '-p','UMask=0077','-p','WorkingDirectory='+str(HERE)]
+     for k,v in e.items():ap+=['--setenv='+k+'='+v]
+@@ -140,6 +142,10 @@
+            OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1')
+     os.environ.update(e)
+     lease()
++    prior=ROOT/'runs/research/astra-codino-admission-20261217a/result/complete.json'
++    assert sha(prior)==PRIOR_RECEIPT_SHA256
++    prior_obj=json.loads(prior.read_text())
++    assert prior_obj['actual_lock_s']==PRIOR_GPU_SECONDS and prior_obj['independent_task_may_continue']
+     pre=None
+     p=None
+     high=maximum=swap=None
+@@ -246,14 +252,18 @@
+                memory_hard_ceiling=12*GIB,swap_hard_ceiling=8*GIB,host_reserve_bytes=2*GIB,
+                gpu_entry=pre,gpu_recovered=recovered,independent_task_may_continue=not blocked,
+                lock_held_for_unverified_cgroup=quarantine,
+-               actual_lock_s=time.monotonic()-t0,hard_cap_s=GPU_SECONDS,test1000_read=False,h600_read=False)
++               actual_lock_s=time.monotonic()-t0,hard_cap_s=GPU_SECONDS,previous_lock_s=PRIOR_GPU_SECONDS,
++               cumulative_lock_s=PRIOR_GPU_SECONDS+time.monotonic()-t0,cumulative_hard_cap_s=600,
++               historical_receipt_sha256=PRIOR_RECEIPT_SHA256,original_authorization=REF,recovery_authorization=RECOVERY,
++               resume_instruction=RESUME,test1000_read=False,h600_read=False)
+         write_terminal(OUT,result)
+         if quarantine:
+             retain_until_empty(discover,cgroups)
+-            result.update(lock_held_for_unverified_cgroup=False,actual_lock_s=time.monotonic()-t0)
++            result.update(lock_held_for_unverified_cgroup=False,actual_lock_s=time.monotonic()-t0,
++                          cumulative_lock_s=PRIOR_GPU_SECONDS+time.monotonic()-t0)
+             write_terminal(OUT,result)
+     return code
+ 
+ if __name__=='__main__':
+-    assert sys.argv[1:]==[REF]
++    assert sys.argv[1:]==[RECOVERY]
+     sys.exit(run())
