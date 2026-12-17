@@ -1,0 +1,13 @@
+dispatch success 0 COMPLETE None
+dispatch operator exception 0 ENGINEERING_FAILURE PROBE_EXCEPTION
+dispatch CUDA OOM 0 ENGINEERING_FAILURE CUDA_OOM
+dispatch system OOM 0 ENGINEERING_FAILURE CGROUP_OOM
+dispatch SIGKILL 0 ENGINEERING_FAILURE SIGKILL
+dispatch timeout 0 ENGINEERING_FAILURE TIMEOUT
+dispatch still populated despite stop 1 ENGINEERING_FAILURE DRIVER_OR_RESOURCE_UNVERIFIED
+dispatch GPU query failed 1 ENGINEERING_FAILURE DRIVER_OR_RESOURCE_UNVERIFIED
+systemd CPU ok rc 0 result success drained True
+systemd CPU exception rc 1 result exit-code drained True
+systemd CPU sigkill rc 255 result signal drained True
+systemd CPU timeout rc 1 result timeout drained True
+systemd CPU oom rc 1 result oom-kill drained True

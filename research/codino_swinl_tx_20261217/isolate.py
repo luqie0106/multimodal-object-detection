@@ -17,14 +17,34 @@ def call(*argv,timeout=2,ok=True):
     if ok and x.returncode:raise RuntimeError(f'{argv[0]} rc={x.returncode}: {x.stderr[-340:]}')
     return x
 
-def memavail():
-    return int(next(x.split()[1] for x in Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:')))*1024
+def headroom():
+    m=dict(x.split(':',1) for x in Path('/proc/meminfo').read_text().splitlines())
+    return int(m['MemAvailable'].split()[0])*1024,int(m['SwapFree'].split()[0])*1024
 
-def caps(available):
-    # Cgroup total is bounded by both approved ceiling and present headroom.
-    lim=min(10*GIB,available-2*GIB)
+def high_for(limit):
+    return min(8*GIB,limit-512*(1<<20))
+
+def caps(available,swapfree):
+    # Reserve is host-wide. Swap can be disk or zram; do not provision either.
+    lim=min(12*GIB,available-2*GIB)
     assert lim>=5*GIB,('insufficient host MemAvailable for safe probe',available,lim)
-    return min(8*GIB,lim-512*(1<<20)),lim
+    return high_for(lim),lim,min(8*GIB,max(0,swapfree-2*GIB))
+
+def large_after(maximum,current,available,swapfree,psi):
+    # At most 512 MiB per 30 s near the ceiling; no shrink of an active
+    # cgroup. Keep 2 GiB available even if the whole increase is used.
+    if psi>.20 or available<3*GIB or swapfree<2*GIB or current<maximum-512*(1<<20):
+        return maximum
+    return min(12*GIB,maximum+512*(1<<20),maximum+available-2*GIB)
+
+def pressure_full():
+    p=next(x for x in Path('/proc/pressure/memory').read_text().splitlines() if x.startswith('full '))
+    return float(next(v.split('=')[1] for v in p.split() if v.startswith('avg10=')))
+
+def overloaded(available,swapfree,psi):
+    return available<1.5*GIB or (psi>.50 and (available<2*GIB or swapfree<2*GIB))
+
+class HostPressure(RuntimeError):pass
 
 def startticks(pid):
     return Path(f'/proc/{pid}/stat').read_text().rsplit(')',1)[-1].split()[19]
@@ -49,7 +69,8 @@ def gpu_snapshot():
     apps=call('nvidia-smi','--query-compute-apps=pid,used_memory','--format=csv,noheader,nounits').stdout.strip().splitlines()
     apps=[x for x in apps if 'No running processes' not in x and x.strip()]
     assert all(x.split(',')[0].strip().isdigit() for x in apps),apps
-    return dict(uuid=u.strip(),gpu_used_MiB=int(m),compute_apps=apps,MemAvailable_bytes=memavail())
+    mem,swap=headroom()
+    return dict(uuid=u.strip(),gpu_used_MiB=int(m),compute_apps=apps,MemAvailable_bytes=mem,SwapFree_bytes=swap)
 
 def unitstat(unit=UNIT):
     x=call('systemctl','--user','show',unit,'-p','ActiveState','-p','SubState','-p','Result',
@@ -71,8 +92,9 @@ def healthy_again(pre,now):
     return (pre is not None and pre['uuid']==now['uuid'] and not now['compute_apps']
             and now['gpu_used_MiB']<=pre['gpu_used_MiB']+160 and now['MemAvailable_bytes']>=2*GIB)
 
-def reason(rc,st,timed,inner,attempts):
+def reason(rc,st,timed,inner,attempts,pressure):
     if st.get('Result') in ('oom-kill','oom'):return 'CGROUP_OOM'
+    if pressure:return 'SUSTAINED_HOST_MEMORY_PRESSURE'
     if timed or st.get('Result') in ('timeout','watchdog'):return 'TIMEOUT'
     if rc in (-9,137) or st.get('ExecMainStatus')=='9':return 'SIGKILL'
     if attempts and all(x.get('status')=='OOM' for x in attempts):return 'CUDA_OOM'
@@ -97,10 +119,10 @@ def write_terminal(out,record):
     try:os.fsync(fd)
     finally:os.close(fd)
 
-def child_args(high,maximum,t0,fd,e):
+def child_args(high,maximum,swap,t0,fd,e):
     ap=['systemd-run','--user','--wait','--pipe','--unit='+UNIT.removesuffix('.service'),
         '--service-type=exec','-p','MemoryHigh='+str(high),'-p','MemoryMax='+str(maximum),
-        '-p','MemorySwapMax=0','-p','CPUQuota=200%','-p','Nice=10','-p','IOWeight=25',
+        '-p','MemorySwapMax='+str(swap),'-p','CPUQuota=200%','-p','Nice=10','-p','IOWeight=25',
         '-p','RuntimeMaxSec=560','-p','TimeoutStopSec=5','-p','KillMode=control-group',
         '-p','OOMPolicy=kill','-p','Restart=no','-p','SendSIGKILL=yes','-p','FinalKillSignal=SIGKILL',
         '-p','UMask=0077','-p','WorkingDirectory='+str(HERE)]
@@ -120,8 +142,9 @@ def run():
     lease()
     pre=None
     p=None
-    high=maximum=None
-    launched=False; timed=False; rc=None; error=None; blocked=False; recovered=None; inner=None
+    high=maximum=swap=None
+    memory_adjustments=[]
+    launched=False; timed=False; pressure=False; rc=None; error=None; blocked=False; recovered=None; inner=None
     cgroups=set()
     def discover():
         x=unitstat()
@@ -141,10 +164,40 @@ def run():
         assert pre and not pre['compute_apps'],'device was not free at entry'
         st=discover()
         assert drained(st,cgroups),st
-        high,maximum=caps(pre['MemAvailable_bytes'])
-        p=subprocess.Popen(child_args(high,maximum,t0,fd,e))
+        high,maximum,swap=caps(pre['MemAvailable_bytes'],pre['SwapFree_bytes'])
+        initial=(high,maximum,swap)
+        p=subprocess.Popen(child_args(high,maximum,swap,t0,fd,e))
         launched=True
-        rc=p.wait(timeout=max(.1,t0+WORK_SECONDS-time.monotonic()))
+        tune_at=time.monotonic()+30
+        hot=0
+        while True:
+            left=t0+WORK_SECONDS-time.monotonic()
+            if left<=0:raise subprocess.TimeoutExpired('Co-DINO isolated service',WORK_SECONDS)
+            try:
+                rc=p.wait(timeout=min(10,left));break
+            except subprocess.TimeoutExpired:
+                if time.monotonic()>=t0+WORK_SECONDS:raise
+            mm,ss=headroom()
+            psi=pressure_full()
+            hot=hot+1 if overloaded(mm,ss,psi) else 0
+            if hot>=2:
+                pressure=True
+                raise HostPressure(f'sustained host memory pressure: mem={mm} swap={ss} memory_full_avg10={psi}')
+            if time.monotonic()>=tune_at:
+                tune_at=time.monotonic()+30
+                state=discover()
+                cp=state.get('ControlGroup')
+                if not cp or state.get('ActiveState')!='active':continue
+                try:current=int((Path('/sys/fs/cgroup')/cp.lstrip('/')/'memory.current').read_text())
+                except (OSError,ValueError):continue
+                target=large_after(maximum,current,mm,ss,psi)
+                if target>maximum:
+                    newhigh=high_for(target)
+                    cmd=call('systemctl','--user','set-property','--runtime',UNIT,
+                             'MemoryHigh='+str(newhigh),'MemoryMax='+str(target),ok=False)
+                    memory_adjustments.append(dict(seconds=time.monotonic()-t0,mem_current=current,mem_available=mm,
+                      swap_free=ss,psi_full_avg10=psi,requested_high=newhigh,requested_max=target,rc=cmd.returncode))
+                    if cmd.returncode==0:high,maximum=newhigh,target
     except subprocess.TimeoutExpired as ex:
         timed=True;error=str(ex)
     except Exception as ex:
@@ -184,11 +237,13 @@ def run():
         if blocked:code,kind=1,'DRIVER_OR_RESOURCE_UNVERIFIED'
         elif rc==0 and inner and inner.get('outcome')=='ADMITTED_NOT_LONG_TRAIN':
             code,kind=0,'ADMITTED'
-        else:code,kind=0,reason(rc,st,timed,inner,attempts)
+        else:code,kind=0,reason(rc,st,timed,inner,attempts,pressure)
         result=dict(outcome='COMPLETE' if kind=='ADMITTED' else 'ENGINEERING_FAILURE',outcome_scope='GPU_ADMISSION_ONLY',
                exit_code=0 if kind=='ADMITTED' else 1,dispatch_exit_code=code,failure_reason=None if kind=='ADMITTED' else kind,
                service_result=st,service_returncode=rc,service_receipt=inner,probe_attempts=attempts,error=error,
-               cgroups=sorted(cgroups),memory_high=high,memory_max=maximum,swap_max=0,
+               cgroups=sorted(cgroups),memory_high=high,memory_max=maximum,swap_max=swap,
+               initial_memory_limits=initial if launched else None,memory_adjustments=memory_adjustments,
+               memory_hard_ceiling=12*GIB,swap_hard_ceiling=8*GIB,host_reserve_bytes=2*GIB,
                gpu_entry=pre,gpu_recovered=recovered,independent_task_may_continue=not blocked,
                lock_held_for_unverified_cgroup=quarantine,
                actual_lock_s=time.monotonic()-t0,hard_cap_s=GPU_SECONDS,test1000_read=False,h600_read=False)

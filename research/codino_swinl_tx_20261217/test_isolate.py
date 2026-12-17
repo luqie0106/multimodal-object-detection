@@ -3,7 +3,7 @@ import contextlib,fcntl,json,os,sys,tempfile,types,subprocess
 from pathlib import Path
 import isolate as I
 
-ok=dict(uuid='GPU-valid',gpu_used_MiB=0,compute_apps=[],MemAvailable_bytes=11*I.GIB)
+ok=dict(uuid='GPU-valid',gpu_used_MiB=0,compute_apps=[],MemAvailable_bytes=11*I.GIB,SwapFree_bytes=12*I.GIB)
 success=dict(outcome='ADMITTED_NOT_LONG_TRAIN',updates=2)
 class Clock:
     now=0.
@@ -16,6 +16,7 @@ class P:
     def wait(self,timeout=None):
         if self.timeout:
             self.timeout=False
+            Clock.now=I.WORK_SECONDS
             raise subprocess.TimeoutExpired('mock',timeout)
         self.done=True;return self.rc
     def poll(self):return self.rc if self.done else None
@@ -64,9 +65,14 @@ def model_case(typename,rc,st,expected,recover=True,timeout=False,keep_children=
         print('dispatch',typename,code,x['outcome'],x['failure_reason'])
 
 def mock():
-    assert I.caps(14*I.GIB)==(8*I.GIB,10*I.GIB)
-    assert I.caps(8*I.GIB)==(int(5.5*I.GIB),6*I.GIB)
-    try:I.caps(4*I.GIB)
+    assert I.caps(14*I.GIB,20*I.GIB)==(8*I.GIB,12*I.GIB,8*I.GIB)
+    assert I.caps(8*I.GIB,9*I.GIB)==(int(5.5*I.GIB),6*I.GIB,7*I.GIB)
+    assert I.large_after(11*I.GIB,11*I.GIB,4*I.GIB,10*I.GIB,.0)==int(11.5*I.GIB)
+    assert I.large_after(12*I.GIB,12*I.GIB,4*I.GIB,10*I.GIB,.0)==12*I.GIB
+    assert I.large_after(11*I.GIB,11*I.GIB,4*I.GIB,10*I.GIB,.3)==11*I.GIB
+    assert I.overloaded(int(1.4*I.GIB),7*I.GIB,0.)
+    assert not I.overloaded(int(2.1*I.GIB),3*I.GIB,0.)
+    try:I.caps(4*I.GIB,10*I.GIB)
     except AssertionError:pass
     else:raise AssertionError('memory floor failed')
     base=dict(ActiveState='failed')
