@@ -163,12 +163,14 @@ def main(out,lockfd):
     a=Try(torch,v,d,r['micro'],r['checkpoint'],r['transfer']['source_parent_sha256'])
     a.restore(st);del st
     sp=r['seconds_per_update']
-    planned=max(a.step+1,int((finish-time.monotonic())/sp/1.12)+a.step)
+    planned=max(a.step+1,int((finish-time.monotonic())/sp)+a.step)
     choice=dict(r,variant=v,planned_updates=planned,examples_per_update=2,absolute_gpu_cap_s=fit.CAP)
     fit.save_json(out/'selected.json',choice)
+    # Planned dose drives the LR schedule only; actual GPU elapsed time
+    # drives the end, even when a partial last epoch remains.
     with (out/'updates.jsonl').open('x',buffering=1) as log:
-        while a.step<planned and time.monotonic()<finish-max(5,3*sp):
-            n=min(25,planned-a.step)
+        while time.monotonic()<finish-max(5,3*sp):
+            n=25
             ts=a.take(n,planned,deadline=finish-max(5,3*sp))
             if not ts:break
             log.write(json.dumps(dict(**a.last,group_updates=len(ts),median_step_s=statistics.median(ts)))+'\n')
