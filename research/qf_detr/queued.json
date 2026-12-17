@@ -1,0 +1,27 @@
+{
+  "index": 98,
+  "id": "qf-detr-20261217a",
+  "after": "astra-h2detr-20261217a",
+  "before": "gd-t12-20261217a",
+  "status": "queued",
+  "preceding": [
+    [
+      95,
+      "irbag-t-realhs-20261217a-recovery",
+      "running"
+    ],
+    [
+      96,
+      "astra-edge-memory-20261217a",
+      "queued"
+    ],
+    [
+      97,
+      "astra-h2detr-20261217a",
+      "queued"
+    ]
+  ],
+  "spec_sha": "294183efec29282611a6f704ab18f4a65b818fcdd8ca973a9cbd3d1b5de9a91a",
+  "original_snapshot_sha": "96d486d75f0baa9a26f8a49e11f28d9f16334f9fe9e65485a06b6356dce807ec",
+  "rollback": "q cancel qf-detr-20261217a only if still queued; no snapshot overwrite"
+}
