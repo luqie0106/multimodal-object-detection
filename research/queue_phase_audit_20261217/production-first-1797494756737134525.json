@@ -1,0 +1,34 @@
+{
+  "action": "move only unstarted approved Dense three-pack above two dependency-independent research jobs",
+  "prior_backup": "production-first-before-1797494756737134525.json",
+  "prior_sha256": "2ad22c18c3e9b9cd4260474013bcd8ea30f4d28d97e9020ff298fc4593d1f206",
+  "at_unix_ns": 1797494756737134525,
+  "dense_pid": 620427,
+  "before": [
+    "astra-dense1400-20261217a",
+    "h4x-realhs-repair-20261217a",
+    "mature-endpoints-stage2-recovery-20261217a",
+    "astra-k-transfer-20261217a",
+    "dense1400-combos-realhs-20261217a"
+  ],
+  "after": [
+    "astra-dense1400-20261217a",
+    "h4x-realhs-repair-20261217a",
+    "dense1400-combos-realhs-20261217a",
+    "mature-endpoints-stage2-recovery-20261217a",
+    "astra-k-transfer-20261217a"
+  ],
+  "verified_completed_donors": {
+    "runs/production/rf2-full-seed1-realhs-20261217a/complete.json": "82b3c03901dc886ba70d2bc9900b0060da8abaac2f3927522fe394673480cc75",
+    "runs/production/k-ecdet1400-realhs-20261216a-receipt-resume/complete.json": "51575cdda5f0c569f0598f7f33e9e8c446a1a854988cb3e613df551d7cd3a03f"
+  },
+  "unchanged_specs_sha256": {
+    "astra-dense1400-20261217a": "7b93fc869d0d8892b1b6cb22bed73e08bda0d76db2439e276800669cf7b750fa",
+    "h4x-realhs-repair-20261217a": "05b315eeea1cd655feaa4f5d87d127a56e08d8faaffe43e43bce10c11042387d",
+    "mature-endpoints-stage2-recovery-20261217a": "6949f01d7108cae6ed5d876b9c742a0f41dd0034afdd82fc098f48a600a55c0c",
+    "astra-k-transfer-20261217a": "82f3bdda34063adbff623d8790afc22c218f620be6cfe51b72f059e047249521",
+    "dense1400-combos-realhs-20261217a": "bd232a843f78dd52fa98a89e474221154dcfbd975e71d1c728633699d11fda05"
+  },
+  "no_worker_restart": true,
+  "readback_verified": true
+}

@@ -1,0 +1,17 @@
+{
+  "task": "mature-endpoints-stage2-recovery-20261217a",
+  "mode": "check",
+  "old": [
+    "/usr/bin/python3",
+    "-Bu",
+    "/home/luqie/projects/mmd/runs/research/mature-replay-20261217a/stage2-recovery/control.py",
+    "dispatch"
+  ],
+  "new_if_applied": [
+    "/usr/bin/python3",
+    "-Bu",
+    "/home/luqie/projects/mmd/runs/ops/queue-audit-20261217a/transport_gate.py",
+    "--wrapper"
+  ],
+  "next": "astra-k-transfer-20261217a"
+}
