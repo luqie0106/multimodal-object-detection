@@ -1,0 +1,22 @@
+{
+  "basis": "651683820ad9731f7f45d630dc4c5c7c70d4def4",
+  "r14_sha256": "037e8951ddf8c8f59c1ccd4711b477168a83c8f1f398524c5cbb2515c79eb461",
+  "r34_sha256": "f677f09b1b4fc3bb4ec74681e497e589a3a2a367fd6d9333ddf62380044afbb8",
+  "production_v12_ids": ["a1024","f3_b2long_1024","a1152","b1152","b1024_flip","a1024_flip","f3_r0_1024","r1full_1280","r1full_1280_flip","r1full_1536","r1full_tiles_2x2","f3_b2long_1280","R","D","F","W"],
+  "additional_slot_ids": ["R6","R7","XFinal","R34","C3","Best","C4","R45Final","R45Best","IRX-real"],
+  "families": {
+    "YOLO": [0,1,2,3,4,5,6,7,8,9,10,11],
+    "RT": [12],
+    "D-FINE": [13,16,22],
+    "RF": [14],
+    "DEIMv2": [15,17,18,19,20,21],
+    "LT": [23,24],
+    "ECDet-IRX": [25]
+  },
+  "substitutions_from_mature_pool": {
+    "14": "RF belongs to same architecture group; use incumbent RFFull, not experimental seed1",
+    "19": "Original anchor additionally includes R34 Full; authenticated project manifest identifies DEIMv2-X",
+    "22": "C4 Full in its original D-FINE family and exact side bypass",
+    "25": "Incumbent Train1400 IRX Real, not Train2000 or any K derivative"
+  }
+}
