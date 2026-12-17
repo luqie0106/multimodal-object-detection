@@ -1,0 +1,59 @@
+{
+  "execution": "smoke",
+  "device": "cpu",
+  "assignment": "Hungarian[2,5,2]",
+  "gt": "B700",
+  "train_images": 243,
+  "optimizer": "AdamW 3e-4 WD=1e-4 clip=1",
+  "checkpoint_parent_sha": "3bf95f4ecb9bbb246d15d86327c722045d16b6c7e49a269c677162f46303669c",
+  "qf_sha": "5eb2f7f461c777af6d6e2eb6a9fa00f42fac5dd6e8f9cd3903d1864259cecac4",
+  "wall_s": 36.0909505370073,
+  "cpu_s": 24.897876252,
+  "updates": [
+    {
+      "update": 1,
+      "foreign_queries": 128,
+      "matches": 3,
+      "loss": 3.628486394882202,
+      "parts": [
+        0.016238177195191383,
+        0.13304032385349274,
+        3.281214952468872
+      ],
+      "gn": 21.883153915405273,
+      "seconds": 36.09076684399042,
+      "bypass_exact": true,
+      "baseline_candidate_rows": 100,
+      "model_frozen": true,
+      "wbf_queries": 64,
+      "raw_queries": 64,
+      "matched_gt": 3,
+      "gt": 3,
+      "adapt_grad": 0.03599542623851448,
+      "parameter_delta_l2_sum": 0.12287383817601949,
+      "rows_raw": 300,
+      "trainable": 38966
+    }
+  ],
+  "service": {
+    "exit": 0,
+    "wall_s": 39.347,
+    "cpu_s": 27.208,
+    "peak_bytes_observed": 1626628096,
+    "peak_display": "1.5 GiB",
+    "swap_peak_bytes": 0,
+    "gpu": 0,
+    "CPUQuota": "70%",
+    "MemoryMax": "3G",
+    "RuntimeMaxSec": 110
+  },
+  "tested_source_sha256": "993d01c27184acac6f1680e14dab415e12c91442fe519045c5ea6c4a8b537749",
+  "local_smoke_checkpoint_sha256": "d66b31debbfd3fb46e19f781b23a0a1d312c1231a0df28794caf7e1903f9eecb",
+  "source_candidate_caches": {
+    "E": "8473fcd6644f51fdf7fe3a28cf988d7a99e8acd19429ee0a1282b7365e36b9f3",
+    "R": "2fe6fe1e26837c173bf11fe2e230bf211cbe3b835218aef07a5c011d6db169ab",
+    "D": "b4c0d2248004e2d2283fe173f4ae51f9c5c5e49850468a0b70a2203c81aaed49"
+  },
+  "access": "official development only; no H600 or Test1000 read in smoke"
+}
+
