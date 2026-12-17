@@ -52,6 +52,16 @@ class Contract(unittest.TestCase):
     if key is None:data[ix]=new
     else:data[ix][key]=new
     with self.assertRaises(AssertionError):contract(*data)
+ def test_bounded_sampling_tail_not_extra_budget(self):
+  d=fixture(); d[1]['cumulative']['cpu_core_seconds']+=.19;d[1]['cumulative']['wall_seconds']+=.137
+  self.assertEqual(contract(*d),'PRIMARY_ONLY')
+  for key,bad in (('wall_seconds',.76),('cpu_core_seconds',1.51),('gpu_lock_seconds',.01),('new_disk',1)):
+   d=fixture();d[1]['cumulative'][key]+=bad
+   with self.subTest(key=key),self.assertRaises(AssertionError):contract(*d)
+ def test_empty_error_never_hides_signal_or_missing_exit(self):
+  for value in (-9,1,None):
+   d=fixture();d[1]['phases']['export-dcr'].update(error=None,exit=value)
+   with self.subTest(exit=value),self.assertRaises(AssertionError):contract(*d)
  def test_complete_requires_fresh_exit_and_every_group_manifest(self):
   d=fixture()
   d[0].update(result='COMPLETE',exit=0);d[1]['result']='COMPLETE';d[10]=0

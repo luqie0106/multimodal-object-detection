@@ -72,7 +72,13 @@ def contract(note,r,base,pred,rmetrics,sidecars,ids,exited,digests,now,outer):
     for key,cap in [('cpu_core_seconds','cpu_s'),('wall_seconds','wall_s'),('gpu_lock_seconds','gpu_s'),('new_disk','disk')]:
         must(number(r[key],0,LIMITS[cap]) and number(c[key],base[key],LIMITS[cap]),f'invalid cumulative {key}')
         expected=base[key]+f[key]+p[key]+r[key]
-        must(abs(c[key]-expected)<1e-4,f'cumulative {key} omitted prior spend')
+        delta=c[key]-expected
+        # The frozen controller samples CPU and monotonic wall once for the current
+        # stage and again later for its cumulative snapshot. This is measured
+        # forward drift only, never a resource cap or negative accounting allowance.
+        grace=(min(.75,note['end']-note['begin']) if key=='wall_seconds' else
+               min(1.50,2*(note['end']-note['begin'])) if key=='cpu_core_seconds' else 0.)
+        must(-1e-7<=delta<=grace+1e-7,f'cumulative {key} omitted prior spend or exceeded sampling tail')
     must(number(r['ram_peak'],1,LIMITS['ram']) and str(r['swap_peak']).strip() in ('0','max=0'),'resource violation')
     mem=dict(v.split() for v in r['memory_events'].splitlines())
     must(all(mem.get(k)=='0' for k in ('oom','oom_kill')) and mem.get('oom_group_kill','0')=='0','OOM')
@@ -81,7 +87,9 @@ def contract(note,r,base,pred,rmetrics,sidecars,ids,exited,digests,now,outer):
     for n,v in r['phases'].items():
         must(v['name']==n and number(v['process_peak_gpu_mib'],0,LIMITS['vram_mib']) and
              number(v['cpu_s'],0,LIMITS['cpu_s']) and number(v['wall_s'],0,LIMITS['wall_s']),'invalid phase resource')
-        if v['error'] is not None:
+        if v['error'] is None:
+            must(v['exit']==0,'phase without error has nonzero/unknown exit')
+        else:
             must(v['exit']==1 and v['error']=="AssertionError(('formal group process exit', 1))",'unsafe or unknown control error')
     must(not r['errors'],'unknown outer supervisory error')
     if term=='COMPLETE':
@@ -147,7 +155,11 @@ def live(outer):
     out=contract(read(HERE/'dispatch.json'),r,read(bfile),read(pfile),read(mfile),(read(a),read(b)),
                  active,stopped(),digests,time.time(),outer)
     p=HERE/'transport-gate.json';t=p.with_suffix('.new')
+    old_base=read(bfile); first=read(a); rescue=read(b)
+    tails={k:r['cumulative'][k]-(old_base[k]+first[k]+rescue[k]+r[k]) for k in
+           ('cpu_core_seconds','wall_seconds','gpu_lock_seconds','new_disk')}
     d={'transport':'CONSUMABLE_TERMINAL','qualified_assets':out,'scientific_result':r['result'],
+       'verified_positive_sampling_tail':tails,
        'complete_sha256':digests['complete'],'primary_sha256':PRIMARY,'original_exit':outer,
        'decision_time':time.time(),'not_scientific_success':out!='FULLY_VERIFIED',
        'accepted_downstream':None if out=='FULLY_VERIFIED' else K_ID}
