@@ -4,7 +4,7 @@ from pathlib import Path
 from transport_gate import ROOT,HERE,QUEUE,ID,sha,CONTROL,read,must
 ORIGIN=ROOT/'runs/research/ecdet_long_20261211/deploy-084103b/research/serial_queue/queue.py'
 GATE=Path(__file__).resolve().with_name('transport_gate.py')
-GATE_SHA='55ad77a5c7d746679b1f2822d4a4588bdaf6f29e452ae115e130005444f7a192'
+GATE_SHA='8b0c6b415be44d4d77da9ccc0465e86c2a0420ddd82b0289ac1b5d22539da08f'
 ORIGINAL=['/usr/bin/python3','-Bu',str(HERE/'control.py'),'dispatch']
 WRAPPER=['/usr/bin/python3','-Bu',str(GATE),'--wrapper']
 
