@@ -32,3 +32,11 @@ CUDA_VISIBLE_DEVICES= "$PY" -Bu "$J/src/validate_b.py" score "$J/candidates.json
 
 Integration remains separate: a positive held-out result must be tested as a verified plug-in on both frozen mature pools with proper fixed confidence semantics and a consistent comparison of underlying candidate identities. Do not equate the 371-image engineering track or standalone native decode with the production chain.
 
+
+## Approval and actual serial registration
+
+The owner subsequently approved A and B within the listed budgets. B was **queued, not started** on TX as `hybrid-qf-b-20261218a`: immediately behind `hybrid-qf-a-20261218a` and before the next preexisting Reg task. H2 remains in front of both. The then-running high-resolution ECDet task was not interrupted. The existing worker and shared lock were not altered.
+
+`schedule_b.py` binds the actual source and six native candidate cache identities. The dedicated user systemd service caps GPU lock at 20 minutes for training and export together, uses a counted 20-update throughput check, releases the GPU before scoring, and enforces CPU/wall, memory/swap and allocator bounds. The CPU/engineering smoke source is unchanged. No formal GPU result, H600 AP, Stage C, production action, or Test1000 access has taken place at registration.
+
+Actual spec, seal, and queue readback: `stage_b_spec.json`, `stage_b_formal_seal.json`, `stage_b_queued.json`. The artifact root on TX is `runs/research/hybrid-qf-stage-b-20261218a`; after execution its `complete.json`, `report.json` and separate stage logs are the sources of truth.
