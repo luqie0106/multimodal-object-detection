@@ -1,0 +1,69 @@
+{
+  "runtime": {
+    "cpu_s": 52.395,
+    "wall_s": 53.797,
+    "systemd_memmax_gib": 5,
+    "gpu_s": 0,
+    "swap": 0
+  },
+  "actual_stages": [
+    {
+      "teacher": "C4",
+      "global_update": 1,
+      "ema_updates": 1,
+      "kd_coverage": {
+        "eligible": 9,
+        "geometry": 0,
+        "matched": 9,
+        "responses": 0
+      },
+      "sampled_box_gradient_pairs": [
+        {
+          "batch_index": 0,
+          "cosine": 0.0,
+          "matched_gt": 9,
+          "native_norm": 8.99675830138453,
+          "weighted_kd_norm": 0.0,
+          "weighted_norm_ratio": 0.0
+        }
+      ],
+      "student_bn_equals_initial": true,
+      "ema_bn_equals_native_formula_reference": true
+    },
+    {
+      "teacher": "ECDet",
+      "global_update": 2,
+      "ema_updates": 2,
+      "kd_coverage": {
+        "eligible": 9,
+        "geometry": 1,
+        "matched": 9,
+        "responses": 1
+      },
+      "sampled_box_gradient_pairs": [
+        {
+          "batch_index": 0,
+          "cosine": 0.2802588255249637,
+          "matched_gt": 9,
+          "native_norm": 9.127528976893531,
+          "weighted_kd_norm": 0.013541094917618028,
+          "weighted_norm_ratio": 0.0014835444458075676
+        }
+      ],
+      "student_bn_equals_initial": true,
+      "ema_bn_equals_native_formula_reference": true
+    }
+  ],
+  "source": {
+    "research/heterogeneous_kd/train.py": "6b4dcc0e8d7c57cf8e03eba6fdd608020da2d8e63e49a64736c565d7fa6a2be9",
+    "research/heterogeneous_kd/response.py": "0bc5d204e73dc4dda19d73d9aa85ab06678bcbb8e81874babdae3f6654f8e88b",
+    "research/heterogeneous_kd/post_export.py": "7e40bf5bc4d218f9d09940fb7b99975d5c93e8e4439cb7b5f19b32ea260cada7",
+    "research/heterogeneous_kd/fixed_pool.py": "b6b80ddfb9e629f442cc7533cb5747323ae140f4c907b6a07fe09ca857f2785a",
+    "research/heterogeneous_kd/native_admission.py": "818dce8f7454cb19119ea80723d391ab393f59a0b83673a89d0a3fe42965c2b7"
+  },
+  "first32_guard_branch_test": "zero rejected, nonzero accepted; CUDA gate not run",
+  "seed": 20261209,
+  "initial_state_digest": "ca07028f606eeabcc7770cc6a59e4f3062c5a7919fe8785fa35384516661083c",
+  "train_manifest": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+  "image_order": "4ae233da8035a38cc42fd20a3ad2b3c5762f03b60f400fd598ac9edee4eb0da2"
+}
