@@ -1,0 +1,7 @@
+--- a/research/hprdc/dispatch.py
++++ b/research/hprdc/dispatch.py
+@@ -232,3 +232,3 @@
+                 phase=dict(stage=name,exit=child.returncode,seconds=time.monotonic()-t,cpu=cpu()-c)
+-                phases.append(phase);event("stage_terminal",**phase)
++                phases.append(phase);event("stage_terminal",stage=phase["stage"],exit=phase["exit"],seconds=phase["seconds"],stage_cpu=phase["cpu"])
+         check(child.returncode==0,f"{name} exit {child.returncode}; see {name}.log")

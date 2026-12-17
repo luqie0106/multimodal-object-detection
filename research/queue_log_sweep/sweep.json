@@ -1,0 +1,482 @@
+{
+  "utc": "2026-12-17T12:29:23.497714+00:00",
+  "tasks": {
+    "yoloe-vp12-20261217a": {
+      "status": "running",
+      "sha256": {
+        "research/yoloe-vp12-20261217a/adapt.py": "6e44989ea30749385b28298f2f952d3b97fa8b848e8c1b13aa0b1ed3ad29b06e",
+        "research/yoloe-vp12-20261217a/real_smoke.py": "81835caa3f55797f3f778c05683aa719eac6f4328a1a7b89e7eb1af80fe0fd34",
+        "research/yoloe-vp12-20261217a/receipt.py": "13eda98205099dffed1afc66aec2d61190c6f715f503b96a319e783da9121059",
+        "research/yoloe-vp12-20261217a/score.py": "964634165d5c013be9eafd56b15ee4798fc5165c9ec0994c9cacc01fa535019a",
+        "research/yoloe-vp12-20261217a/vp12.py": "c321adbfee4f5891d6f94c61f3ef762a9a2c4b2665be6e49fe2837552e762001"
+      },
+      "expansions": [],
+      "tests": []
+    },
+    "ir-bag-20261217a": {
+      "status": "queued",
+      "sha256": {
+        "research/ir-bag-20261217a/src/check.py": "503e883f180e97cd5166a0dd749d2cbc4faa3576c9e92a235ff701741a5b5802",
+        "research/ir-bag-20261217a/src/geometry_audit.py": "a55e9cf7f617f4b5bad28aadfab9465811091231ae8d3829f75397c7e6c05343",
+        "research/ir-bag-20261217a/src/irbag.py": "89f3b7ad44ce99159f5465cdfdadb81fc6550d06551122ba93ecd0aac4554d23",
+        "research/ir-bag-20261217a/src/native_smoke.py": "1337294a70282fdc72ec612df1e7e81a337585d0e3136a97d4abb39c05f6fe96",
+        "research/ir-bag-20261217a/src/research/irbag/contract.py": "c066a35f4d380a6a2afc87f82678e818b8afea6699088e275722fc93215d9c9a",
+        "research/ir-bag-20261217a/src/research/irbag/dispatch.py": "11ac81585684976931e919f3c64d0e1c96cfb5a591dd098fc3f9f9638d713d59",
+        "research/ir-bag-20261217a/src/research/irbag/inputs.py": "cef3aa8181e3b7082b76634172e0c56b2a91fe1be9caaf7a058a91ea9cb78dae",
+        "research/ir-bag-20261217a/src/research/irbag/model.py": "c5ffd48661a677686cc0c609d8ce2be436cb377d944e927a12976fcead7f75f7",
+        "research/ir-bag-20261217a/src/research/irbag/run.py": "000fbeec2acb9fe401615ac6944c2ac1c8eb6deba43899fe996228202daef371",
+        "research/ir-bag-20261217a/src/research/irbag/score_h600.py": "ec8fc273851bbec199d882ed3c37ed60ba6209d2948ce8ad5fbbe62f4a1d26a2"
+      },
+      "expansions": [
+        [
+          "dispatch.py",
+          201,
+          "dict"
+        ]
+      ],
+      "tests": [
+        {
+          "original": "reproduced cpu conflict",
+          "deployed": {
+            "event": "stage_terminal",
+            "cpu": 10,
+            "wall": 7.04919220879674e-05,
+            "stage": "test",
+            "exit": 0,
+            "seconds": 6.868899799883366e-05,
+            "stage_cpu": 2
+          }
+        },
+        {
+          "label": "terminal",
+          "keys": [
+            "receipt"
+          ]
+        },
+        {
+          "label": "stage_started",
+          "keys": [
+            "stage"
+          ]
+        },
+        {
+          "label": "input",
+          "keys": [
+            "approval",
+            "assets",
+            "limits"
+          ]
+        },
+        {
+          "label": "stage_terminal",
+          "keys": [
+            "exit",
+            "seconds",
+            "stage",
+            "stage_cpu"
+          ]
+        },
+        {
+          "label": "lock_released",
+          "keys": [
+            "gpu_s"
+          ]
+        }
+      ]
+    },
+    "mspecgene-admission-20261217a": {
+      "status": "queued",
+      "sha256": {
+        "research/mspecgene-admission-20261217a/src/admit.py": "b398c4a9b78d3fd729fc17eb459228044a382941a63ff4f79a1b4899d7a897e8",
+        "research/mspecgene-admission-20261217a/src/bridge.py": "71f75b23331456c5a6afec531766a8b4b2494d2513f29b97673453ddca22f3e5",
+        "research/mspecgene-admission-20261217a/src/dispatch.py": "a47c2349cde7569790ad76851974c79a4fe870ceb58d0104032ffc03039aee2f",
+        "research/mspecgene-admission-20261217a/src/frozen.py": "3ec4e6d2fd8ddc0006bac6e1d2bef4742c5454e305b52835d790a849d1518c0b"
+      },
+      "expansions": [],
+      "tests": []
+    },
+    "owlv2-b700-20261217a": {
+      "status": "queued",
+      "sha256": {
+        "ops/queue-audit-v3-20261217a/install_gate.py": "edb401ae21fb517f630075cb7163dfd8a8186c0e3f1e699ae9c4a29419c556c8",
+        "ops/queue-audit-v3-20261217a/install_owl_trial.py": "b365d707262ef696496a80280af9874e25afcc0987f1c664ad5b7061b5b7e3fa",
+        "ops/queue-audit-v3-20261217a/owl_pilot.py": "0d24ff8578c902ad02db1fad851342f2540c7b37d86a05239e2306de124a666f",
+        "ops/queue-audit-v3-20261217a/phase_contract.py": "b5a4f3659733cd02620fe24972ec0f3d868dba2cf7626d74725338639e34d7ca",
+        "ops/queue-audit-v3-20261217a/pilot_names.py": "b4b3e8ca06ebc94be2177a7a3b03519db731354753ebd3d119f73d2c579e77ca",
+        "ops/queue-audit-v3-20261217a/pilot_status.py": "e49c56e6e94d1cfc27f62fcf4c7ab873ea4a60a7b0b5f11ac42f9bf667be9660",
+        "ops/queue-audit-v3-20261217a/run_systemd_fixtures.py": "e77c94376e6195db856af42a180407383f5f0b3540d99e21ad96bed01c1a5386",
+        "ops/queue-audit-v3-20261217a/systemd_fixture.py": "c8b59d54a9ab9afa294b2579a9b8efbe50b57f6f1363cfd4f75ccd89ce98306a",
+        "ops/queue-audit-v3-20261217a/terminal_status_live_copy.py": "84e7b2896f9a5047a1d8c242493aa7affbecf4d6252c37a048c260dbc6acc6f2",
+        "ops/queue-audit-v3-20261217a/test_gate.py": "d0a9b189d9cd1c1826558647ed1d1820615be62a59bcc716c850f119493c1e3c",
+        "ops/queue-audit-v3-20261217a/test_install_gate.py": "c3ba00594e31705ab9ccc5553729ff35c3c5bc0baa266fd902eb41fea10df685",
+        "ops/queue-audit-v3-20261217a/test_phase_fixture.py": "4686658ef9b86f74010a55332a0a4f37306f62ad09b8b5a52f50eec0f5711090",
+        "ops/queue-audit-v3-20261217a/test_phases.py": "12f837101282365fc92fb426272316c585e06dbf681ea2d4b3d1fba2538aa05a",
+        "ops/queue-audit-v3-20261217a/test_pilot_status.py": "581b239766330d3ac85d5cc54c9c87babdf37e1f0aba23610269ea6a4aa2d037",
+        "ops/queue-audit-v3-20261217a/transport_gate.py": "55ad77a5c7d746679b1f2822d4a4588bdaf6f29e452ae115e130005444f7a192",
+        "ops/queue-audit-v3-20261217a/worker_before.py": "c667947841977ab359db88360154bde4d25f1a07564f9e7d6b2f4bd7d11ca9a8",
+        "research/owlv2-b700-20261217a/common.py": "c013310fda01e34c834db90050d0ca5dc54646efd90887cfe380156ba9bfaedb",
+        "research/owlv2-b700-20261217a/freeze.py": "e9d88ddce048bfbe08996261b3c701102ac1dc6ca3eca12e4ad2de2ef32fc03a",
+        "research/owlv2-b700-20261217a/infer.py": "8375e5c7570da8d55d1eee76d2d6a1e384ce83d1bd15944093976c809a16bd4e",
+        "research/owlv2-b700-20261217a/launch.py": "dfbfcd68f53f9b32bad1010ddea6b5a898a55965bb57fcb304b72783bfdc7b29",
+        "research/owlv2-b700-20261217a/mapping_check.py": "6c7e7717c121713dbd711d94983ac48f18c69fd50290267f07efc9a895c955bd",
+        "research/owlv2-b700-20261217a/owlv2_mmd.py": "816e3b0c21b2b5e5bf6b8c07cea16ed91175ae3395da6d128ddb76ef1b5c8d47",
+        "research/owlv2-b700-20261217a/prep.py": "b237a80c81266294a12a708cf7f0ae328f4c5b76350569c1c13c20611a407cd7",
+        "research/owlv2-b700-20261217a/prep_finalize.py": "539b87b06c2ad0e17924a2eaea15bf3bd34108082c02e6987fe7ad562b75e695",
+        "research/owlv2-b700-20261217a/score.py": "de048e76ca66934a9b0696d8abe22c7c799f7a52a9ef78de53598fa92c3f5a92"
+      },
+      "expansions": [
+        [
+          "owlv2_mmd.py",
+          53,
+          "model"
+        ]
+      ],
+      "tests": []
+    },
+    "rp9-b700-20261217a": {
+      "status": "queued",
+      "sha256": {
+        "research/rp9-b700-20261217a/common.py": "fa7579066d4b3d5cb5fafdd2e0554d3d998b36d20f894af873673d81af9130d8",
+        "research/rp9-b700-20261217a/deploy.py": "219c98d6dceeb818e893b143bdbd40e39101c7491f825928ecf7d31f52826415",
+        "research/rp9-b700-20261217a/rp9.py": "1ed38aeb3a838e72553c0bea6a9f9d24a28e5738c06fd17830fbb79408aa616c",
+        "research/rp9-b700-20261217a/score.py": "3b70562fb828410e75f6f4b1a0cccb42cefbae6c5728480d7943db2fc33451eb"
+      },
+      "expansions": [],
+      "tests": []
+    },
+    "gd-t12-20261217a": {
+      "status": "queued",
+      "sha256": {
+        "research/gd-t12-20261217a/gdino_mmd.py": "b57e483b543fd0ff367eb84f204fdd27c9d8d580daadbaa300a5a7ffaa37d987",
+        "research/gd-t12-20261217a/screen.py": "90ed2c6dd20b7994549d9b3e15be2680c11dbea70c7556da6b5d849e45d690c3",
+        "research/gd-t12-20261217a/supervise.py": "7d58b09f54028bc75813e90dff082e5a441eeaeef96ab84b78d17c1d1ec00316",
+        "research/gd-t12-20261217a/tx_eval.py": "0b5c0443c84408488d82cb774e56da9a77ea3b86d4857d31817429e2ea3b0e41"
+      },
+      "expansions": [
+        [
+          "gdino_mmd.py",
+          109,
+          "model"
+        ],
+        [
+          "gdino_mmd.py",
+          117,
+          "model"
+        ]
+      ],
+      "tests": []
+    },
+    "pbj-x0-20261217a": {
+      "status": "queued",
+      "sha256": {
+        "research/pbj-x0-20261217a/real-smoke.py": "da592de8f183147abe827c465468374441d7da76a41f6577c89a6478322cf3e2",
+        "research/pbj-x0-20261217a/source/research/pbj/contract.py": "371faef5146cb8b2f00f03c44fefd3b294ef6d5f2110478e498f7ac34b442ea8",
+        "research/pbj-x0-20261217a/source/research/pbj/extract.py": "c3b80881d60a1a44d4c75f3fafdba3ab35606afe6eeb967ea53d78c138ff91ee",
+        "research/pbj-x0-20261217a/source/research/pbj/prep.py": "c9126c7fa9e79836f8884e28337ebc5582d40212a19a2f5b373942baf95948c8",
+        "research/pbj-x0-20261217a/source/research/pbj/score.py": "0d9c537599f42780e2f641a3701217c65a2107bd6382a904a13a68e7ddab14ea",
+        "research/pbj-x0-20261217a/source/research/pbj/supervisor.py": "26d6ea8a87c6ec67b3c5b09736a44ce8ba1c5d3953eb4f0c1780ad4aba7c8660"
+      },
+      "expansions": [
+        [
+          "score.py",
+          217,
+          "np.savez_compressed"
+        ],
+        [
+          "score.py",
+          249,
+          "np.savez_compressed"
+        ]
+      ],
+      "tests": []
+    },
+    "hpr-dc-20261217a": {
+      "status": "queued",
+      "sha256": {
+        "research/hpr-dc-20261217a/src/research/hprdc/contract.py": "8943878f6773e382b5dc9c968ee98d996e9915b2e65ff1a5aacdbbfbc4253062",
+        "research/hpr-dc-20261217a/src/research/hprdc/dispatch.py": "da60de3d1094cf172342aa31573b5678422d12a56d38fc6bff498be1021a08b2",
+        "research/hpr-dc-20261217a/src/research/hprdc/hpr_dc.py": "6529721877e0e9fb68e23e073f4bf1aff7b58a16db704169db189fa672169c0f",
+        "research/hpr-dc-20261217a/src/research/hprdc/run.py": "257e8245f9a324f96c814662e707a5dfd228a3b99587c86c51b0fadd3350d1a8",
+        "research/hpr-dc-20261217a/src/research/hprdc/score_h600.py": "540b9db54f68dd19d1a2105213f2d532d34242e356a4562ec0621acc06d5675d"
+      },
+      "expansions": [
+        [
+          "dispatch.py",
+          204,
+          "dict"
+        ],
+        [
+          "hpr_dc.py",
+          120,
+          "criterion.get_loss"
+        ],
+        [
+          "run.py",
+          113,
+          "crit.get_loss"
+        ]
+      ],
+      "tests": [
+        {
+          "original": "reproduced cpu conflict",
+          "deployed": {
+            "event": "stage_terminal",
+            "cpu": 10,
+            "wall": 7.070298306643963e-05,
+            "stage": "test",
+            "exit": 0,
+            "seconds": 6.900005973875523e-05,
+            "stage_cpu": 2
+          }
+        },
+        {
+          "label": "terminal",
+          "keys": [
+            "receipt"
+          ]
+        },
+        {
+          "label": "stage_started",
+          "keys": [
+            "stage"
+          ]
+        },
+        {
+          "label": "input",
+          "keys": [
+            "approval",
+            "limits"
+          ]
+        },
+        {
+          "label": "stage_terminal",
+          "keys": [
+            "exit",
+            "seconds",
+            "stage",
+            "stage_cpu"
+          ]
+        },
+        {
+          "label": "lock_released",
+          "keys": [
+            "gpu_s"
+          ]
+        },
+        {
+          "label": "locked_evaluation_assets",
+          "keys": [
+            "assets"
+          ]
+        }
+      ]
+    },
+    "dense-positive-query-20261217a": {
+      "status": "queued",
+      "sha256": {
+        "research/dense-positive-query-20261217a/src/cpu_admit.py": "bbd20f5481e603756e72ae9abf93ba7cc20dd97d372b33c70dbae568ea0e25ca",
+        "research/dense-positive-query-20261217a/src/dense_head.py": "11d6319c5b184c05fe87e7c903b543bb5448bbd3eae2c6437727cfc09412d95c",
+        "research/dense-positive-query-20261217a/src/dispatch.py": "6d8db61d3ce18dbbfd546ed29e5b75bb4090352e761f6492b215eaa218f97b4f",
+        "research/dense-positive-query-20261217a/src/export.py": "963fc0fde70c6a9917c42701281dab7cd458f505e697216631d51c647fbab04a",
+        "research/dense-positive-query-20261217a/src/run.py": "7b549c1b295d31c99f05202b7d1a7d03882cc0ef3df86be21c52f66082ebe922",
+        "research/dense-positive-query-20261217a/src/score.py": "3074f706dc6bf6d71a97090fcbfd17fe309904218de5effd91b1283be5339118",
+        "research/dense-positive-query-20261217a/src/seam.py": "d7755d53a66ba637cd180b4a942a1e24373249d0f103defd23fddbbbadc85793",
+        "research/dense-positive-query-20261217a/src/test_util.py": "92a37dbaaed9380714513976bd53046c087f19345be19243e447a9e7258d4dff",
+        "research/dense-positive-query-20261217a/src/train.py": "ccb2eede59ab70e143d15ec2aad9ee62efa742ecc295b89df1e4d7eb39d3fd13"
+      },
+      "expansions": [
+        [
+          "run.py",
+          196,
+          "event"
+        ],
+        [
+          "run.py",
+          44,
+          "dict"
+        ],
+        [
+          "score.py",
+          76,
+          "np.savez_compressed"
+        ],
+        [
+          "train.py",
+          160,
+          "criterion"
+        ]
+      ],
+      "tests": [
+        {
+          "label": "stage_start",
+          "keys": [
+            "argv",
+            "stage",
+            "timeout_s"
+          ]
+        },
+        {
+          "label": "admitted_service",
+          "keys": [
+            "budget",
+            "effective_cpus",
+            "manifest_sha256",
+            "memory_max_bytes",
+            "protocol",
+            "source",
+            "swap_max"
+          ]
+        },
+        {
+          "label": "gpu_lock",
+          "keys": [
+            "cap",
+            "spent",
+            "stage"
+          ]
+        },
+        {
+          "label": "terminal",
+          "keys": [
+            "academic_decision",
+            "actual_prior_preflight",
+            "budget",
+            "cpu_core_seconds",
+            "error",
+            "gpu_export_seconds",
+            "gpu_lock_seconds",
+            "gpu_train_seconds",
+            "memory_peak_bytes",
+            "new_bytes",
+            "outcome",
+            "outcome_artifacts",
+            "process_exit_code",
+            "protocol",
+            "source",
+            "stages",
+            "status",
+            "wall_seconds"
+          ]
+        },
+        {
+          "label": "stage_end",
+          "keys": [
+            "cpu_core_s",
+            "returncode",
+            "seconds",
+            "stage"
+          ]
+        },
+        {
+          "label": "gpu_released",
+          "keys": [
+            "kind_used_seconds",
+            "stage"
+          ]
+        },
+        {
+          "label": "failure",
+          "keys": [
+            "error"
+          ]
+        }
+      ]
+    },
+    "native-detail-stage1-recovery-20261217a": {
+      "status": "queued",
+      "sha256": {
+        "research/native-detail-stage1-recovery-20261217a/src/b_score.py": "fedb9ed3b55e8a60cb095bc19b1135cf88df8b5ddc90da1c5c11b4ce19dbd539",
+        "research/native-detail-stage1-recovery-20261217a/src/detail.py": "fa4e7af6ab28111b5991d7112e2c1e5ba284b6bc524e02c6a6a03cdb76b3a527",
+        "research/native-detail-stage1-recovery-20261217a/src/driver.py": "7547958a169f2916b94c82494210eee92e2c5596bc1e45ad77bbd105b4b61ee9",
+        "research/native-detail-stage1-recovery-20261217a/src/export.py": "1aa38e8516df243ad36f07176e4019b686c6e525130d2a2e2e82515677b56a3c",
+        "research/native-detail-stage1-recovery-20261217a/src/h_export.py": "7f1334734093cba2fa6972237f8db76710daa6afd8306db320d1c9da17c7868c",
+        "research/native-detail-stage1-recovery-20261217a/src/h_score.py": "e912477566109dc0534b682c2047f20eb6a6fffeb07de2085dd7be521759ed0d",
+        "research/native-detail-stage1-recovery-20261217a/src/meta.py": "5e1952d157686d9462c6eb902d0fe3440270bf05b153069384479ff3677bbb20",
+        "research/native-detail-stage1-recovery-20261217a/src/reuse_test.py": "caafe3fe63805e6250a5807ab403bb6ed82800644e3cd260a1ed6e2d3f715592",
+        "research/native-detail-stage1-recovery-20261217a/src/smoke.py": "9ffbd843ef04b5fd3f73c572ded861cb99ef5addfab08908f935d2e055d94547",
+        "research/native-detail-stage1-recovery-20261217a/src/train.py": "206193fcd2bb1661238ae3c285fae433504b1352c9b88d065e371bfb41f08b56"
+      },
+      "expansions": [
+        [
+          "b_score.py",
+          39,
+          "np.savez_compressed"
+        ],
+        [
+          "driver.py",
+          9,
+          "dict"
+        ],
+        [
+          "driver.py",
+          153,
+          "event"
+        ],
+        [
+          "driver.py",
+          140,
+          "event"
+        ],
+        [
+          "driver.py",
+          113,
+          "record"
+        ],
+        [
+          "h_score.py",
+          53,
+          "np.savez_compressed"
+        ],
+        [
+          "train.py",
+          204,
+          "criterion"
+        ]
+      ],
+      "tests": [
+        {
+          "label": "start",
+          "keys": [
+            "stage"
+          ]
+        },
+        {
+          "label": "service",
+          "keys": [
+            "approval",
+            "limits",
+            "metadata"
+          ]
+        },
+        {
+          "label": "reuse",
+          "keys": [
+            "exit",
+            "prior_receipt",
+            "reused_sha256",
+            "stage"
+          ]
+        },
+        {
+          "label": "phase",
+          "keys": [
+            "cpu",
+            "exit",
+            "seconds",
+            "stage"
+          ]
+        },
+        {
+          "label": "released",
+          "keys": [
+            "gpu"
+          ]
+        }
+      ]
+    }
+  },
+  "scope": "isolated logger sweep only",
+  "cpu_s": 0.239419,
+  "wall_s": 0.21386506606359035,
+  "gpu": 0
+}
