@@ -29,3 +29,9 @@ Dec9 attempt-07 真训练分支曾发生 partial_resume_mismatch；diagnostic-02
 真CPU不只是构图：真实图/标注/两套缓存各通过一个 batch，其母体严格加载，原生 GT 损失、2次实际更新、连续 EMA 1→2 和 BN 关系均成立；52.395 CPU核秒、53.797秒墙钟、zero GPU及swap。C4样本9/9提名但0项通过有效几何门，没有C4实际正KD梯度证据；ECDet 9提名有1项几何及响应，box头实测加权KD范数0.013541。首32新门的零/非零条件另作静态执行测试，正式GPU吞吐与有效性未测。
 
 `apply_mtpd.py` → `gate.py` 从原始树生成本次实现；`cpu-verified.json` 含部署摘要，`run_formal.py` 是待获授权的持久工作入口（不会自行生成授权或入队）。当前原 GPU 工作未受改动。
+
+## 实际批准与持久交接
+
+已在原 FIFO 控制锁下登记 #102：NRF #101 → MTPD #102 → GD-T12 #103；保持当前第二视图任务运行。正式 runner 持久 handoff 来自现有队列、仅使用原共享 GPU 锁。独立进程调用已实证的 Dec10 原生 GPU 导出，然后仅 CPU 用原 keyed H600 评分修复版本（SHA 8c57e964603fdcd94883acd44d779b278a7be250d8be2dfd1e3a80e4ee4736f3）与冻结双池。避开旧同进程评估 alias 与评分次序误判；CPU 尾段不持锁。授权实际限额按原案，已知 CPU Smoke 52.395 核秒／53.797 秒计入限制。
+
+成功仅标记为 COMPLETE_REVIEW_REQUIRED，真实首32无KD为 ADMISSION_STOP_NO_KD，资源/其他执行错误为 ENGINEERING_STOP，若服务终止却没有正式回执为 TRANSPORT_OR_SERVICE_STOP（资源可未知）。原 worker 只在服务已停止且持久回执已发布后放行下一独立任务，不把队列 done 当科研已通过。冻结队列回读见 queue-receipt.json；本次没有执行GPU阶段。
