@@ -14,8 +14,8 @@ import time
 import traceback
 from pathlib import Path, PureWindowsPath
 
-ID = "reg-ir8-20261217a"
-AUTH = "Sentinel_6d09b83faaa48191a5a09ce6f8fdf294"
+ID = "reg-ir8-recovery-20261217a"
+AUTH = "Sentinel_357edcdbdd94819188790629b152ca88"
 UNIT = "mmd-" + ID + ".service"
 SRC = Path(__file__).resolve().parents[2]
 JOB = SRC.parent
@@ -76,6 +76,33 @@ def check(ok, message):
     if not ok: raise RuntimeError(message)
 
 
+OLD=JOB.parent/"reg-ir8-20261217a"
+HASHES={
+ "bridge-ema.pth":"c5286fab6ebdeb2ea05d37ee84bb5321afe0cd744067ab23aeeb8317a1312c75",
+ "trained.json":"12c524923cdd89ee1b69efa64112fe9966940b5926732764240ef2d3d19d35d1",
+ "updates.jsonl":"c19d1ec2377a7eb59be4adf7d888266da1f410e040725ed08fd1a1bb5399e0d6",
+ "receipt.json":"34ca8f3a10f43eaaecceda3ef6a1991f04f76e69155390c1012d0cf1e47a90fa"}
+ORIGINAL=CAP.copy()
+# 549s GPU, 849s CPU, 549s service and 4MiB disk already used;
+# reserve a further 32 CPU/wall seconds for recovery regression & planning.
+CAP.update(gpu_s=3051,cpu_core_s=5119,service_wall_s=4819,disk_bytes=(2<<30)-(4<<20))
+
+def prior():
+    check(sha(OLD/"complete.json")=="0df18f8f615bee167c2f190ac012415cd8436c8315bd182b49b072e832518537","original receipt changed")
+    d=load(OLD/"complete.json")
+    check(sha(OLD/"src/deployment-manifest.json")==d["manifest"]=="f726bf60376909fd54bf77041198623cb067258f8343b258f02f66e4413f7689","original sources changed")
+    for name,h in load(OLD/"src/deployment-manifest.json")["files"].items():
+        check(sha(OLD/"src"/name)==h,"original module drift")
+        if name not in ("research/reg_ir8/dispatch.py","implementation.commit"):
+            check(sha(SRC/name)==h,"non-recovery module drift")
+    for name,h in HASHES.items():
+        check(sha(OLD/"I"/name)==h==sha(JOB/"I"/name),"I identity mismatch")
+    check(d["budget"]==ORIGINAL and d["phases"][0]["exit"]==0 and d["phases"][0]["stage"]=="train-I","unexpected prior")
+    return d
+
+def event_line(kind, cumulative, elapsed, **kw):
+    return json.dumps(dict(event=kind,cumulative_cpu=cumulative,wall=elapsed,**kw))
+
 def ownership():
     running=[t["spec"]["id"] for t in load(Q/"state.json")["tasks"] if t["status"]=="running"]
     check(running==[ID],f"not current sole FIFO task: {running}")
@@ -134,9 +161,10 @@ def plan():
     q=importlib.util.module_from_spec(mod);mod.loader.exec_module(q)
     check(q.DEFAULT == str(Q) and q.GPU_LOCK==str(LOCK),"FIFO GPU lock identity changed")
     task=template(tag);q.validate(task)
+    prior()
     assets=verify_assets()
     print(json.dumps(dict(task=task,manifest=tag,unit=UNIT,approval=AUTH,
-         asset_admission=assets,scheduling="insert after native-detail-stage1-20261217a; before full-image highres; no start or insertion here"),indent=2))
+         asset_admission=assets,scheduling="append only; never rerun train-I"),indent=2))
 
 
 def active():
@@ -154,7 +182,7 @@ def dispatch(tag):
                 while active():time.sleep(2)
             else:
                 (JOB/"dispatch.claim").touch(exist_ok=False)
-                p=["Type=exec","TimeoutStopSec=4","RuntimeMaxSec=5388s","CPUAccounting=yes","MemoryAccounting=yes",
+                p=["Type=exec","TimeoutStopSec=4","RuntimeMaxSec=4807s","CPUAccounting=yes","MemoryAccounting=yes",
                    "MemoryMax=9G","MemorySwapMax=0","CPUQuota=200%","CPUAffinity=2 3 6","Nice=19",
                    "IOSchedulingClass=idle","UMask=0077","TasksMax=65","KillMode=control-group","Restart=no",
                    "StandardOutput=append:"+str(JOB/"service.log"),"StandardError=append:"+str(JOB/"service.log")]
@@ -190,7 +218,7 @@ def run_service(tag):
                            if p.is_file() and not p.is_symlink())
     def remain():return CAP["service_wall_s"]-(time.monotonic()-start)
     def event(kind,**kw):
-        print(json.dumps(dict(event=kind,cpu=cpu(),wall=time.monotonic()-start,**kw)),flush=True)
+        print(event_line(kind,cpu(),time.monotonic()-start,**kw),flush=True)
     def budget(check_disk=False):
         if remain() < 9 or cpu() > CAP["cpu_core_s"]-10 or (check_disk and disk()>CAP["disk_bytes"]-(32<<20)):
             raise TimeoutError("remaining wall/CPU/disk envelope exhausted")
@@ -227,6 +255,7 @@ def run_service(tag):
         check(UNIT in str(cg) and sources()==tag,"wrong unit/manifest")
         ownership()
         check(mem("memory.max")<=CAP["memory_bytes"] and mem("memory.swap.max")==0,"cgroup resources not active")
+        prior()
         event("input",assets=verify_assets(),approval=AUTH,limits=CAP)
         check(shutil.disk_usage(JOB).free>CAP["disk_bytes"]+(128<<20),"disk capacity admission failed")
         with LOCK.open("r+") as lock:
@@ -237,7 +266,7 @@ def run_service(tag):
                 check(not foreign,"external CUDA compute process at launch")
                 deadline=t+CAP["gpu_s"]
                 for phase in ("train","export-h600"):
-                    for arm in ARMS:
+                    for arm in (ARMS[1:] if phase=="train" else ARMS):
                         left=deadline-time.monotonic()
                         launch(phase+"-"+arm,[str(GPU),"-Bu","-m","research.reg_ir8.run","--authorized-execution",
                             "--root",str(ROOT),"--run-dir",str(JOB),"--arm",arm,"--phase",phase,
@@ -273,6 +302,11 @@ def run_service(tag):
          cpu_core_seconds=cpu(),wall_seconds=time.monotonic()-start,memory_peak=mem("memory.peak"),
          swap_peak=mem("memory.swap.peak"),new_bytes=disk(),
          report_sha256=sha(JOB/"report.json") if (JOB/"report.json").exists() else None)
+    old=load(OLD/"complete.json")
+    terminal.update(original_budget=ORIGINAL,previous=old,
+        cumulative_gpu_s=old["gpu_lock_seconds"]+gpu_s,
+        cumulative_cpu_s=old["cpu_core_seconds"]+terminal["cpu_core_seconds"],
+        cumulative_service_s=old["wall_seconds"]+terminal["wall_seconds"])
     save(JOB/"complete.json",terminal)
     event("terminal",receipt=terminal)
     return terminal["exit_code"]
