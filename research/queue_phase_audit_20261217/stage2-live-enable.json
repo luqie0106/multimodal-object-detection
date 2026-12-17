@@ -1,0 +1,56 @@
+{
+  "readback": "exactly stage2 argv and resume_argv changed",
+  "observed_at": "2026-12-17T16:30:08.488944+08:00",
+  "source_revision": "50421ae52a5967291b04e55b8cb3c24e1a2e03fe",
+  "state_pre_sha256": "342f5d7ce227cb74ef199e7690d8e0105863ae796fad9f573ecc5407dadcf4fe",
+  "state_post_sha256": "85e4b9ba46e9d6f81c14e31c4b8b550ff1ae0134215f5c7aad720d7f5df1e61d",
+  "worker_pid": 286390,
+  "dense_timeout_pid": 620427,
+  "lock_holder_pid": 620428,
+  "queue_not_paused": true,
+  "tasks": [
+    [
+      80,
+      "astra-dense1400-20261217a",
+      "running"
+    ],
+    [
+      81,
+      "h4x-realhs-repair-20261217a",
+      "queued"
+    ],
+    [
+      82,
+      "dense1400-combos-realhs-20261217a",
+      "queued"
+    ],
+    [
+      83,
+      "mature-endpoints-stage2-recovery-20261217a",
+      "queued"
+    ],
+    [
+      84,
+      "astra-k-transfer-20261217a",
+      "queued"
+    ]
+  ],
+  "rollback_before_dispatch": "python3 -Bu runs/ops/queue-stage2-proof-v2-20261217a/install_gate.py rollback",
+  "applied": {
+    "task": "mature-endpoints-stage2-recovery-20261217a",
+    "mode": "apply",
+    "old": [
+      "/usr/bin/python3",
+      "-Bu",
+      "/home/luqie/projects/mmd/runs/research/mature-replay-20261217a/stage2-recovery/control.py",
+      "dispatch"
+    ],
+    "new_if_applied": [
+      "/usr/bin/python3",
+      "-Bu",
+      "/home/luqie/projects/mmd/runs/ops/queue-stage2-proof-v2-20261217a/transport_gate.py",
+      "--wrapper"
+    ],
+    "next": "astra-k-transfer-20261217a"
+  }
+}

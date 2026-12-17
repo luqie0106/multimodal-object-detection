@@ -1,0 +1,33 @@
+test_exact_terminal_projection (test_pilot_status.Status.test_exact_terminal_projection) ... ok
+test_gap_and_orphan_preserve_honest_status (test_pilot_status.Status.test_gap_and_orphan_preserve_honest_status) ... ok
+test_invalid_or_premature_is_not_a_receipt (test_pilot_status.Status.test_invalid_or_premature_is_not_a_receipt) ... ok
+test_bad_exit_crash_resume_and_duplicate_protection (test_phases.Stages.test_bad_exit_crash_resume_and_duplicate_protection) ... ok
+test_gpu_mutual_exclusion_and_consume_only_declared (test_phases.Stages.test_gpu_mutual_exclusion_and_consume_only_declared) ... ok
+test_live_legacy_worker_advances_across_outstanding_cpu (test_phases.Stages.test_live_legacy_worker_advances_across_outstanding_cpu) ... ok
+test_monotonic_resume_requires_same_boot (test_phases.Stages.test_monotonic_resume_requires_same_boot) ... ok
+test_sealed_breakpoint_resume_only_cpu_and_monotone_budget (test_phases.Stages.test_sealed_breakpoint_resume_only_cpu_and_monotone_budget) ... SYNTHETIC_TIMELINE released_to_next_ms=89.1 next_gpu_before_formal_cpu_complete_ms=11.3
+ok
+test_engineering_never_becomes_complete_when_science_receipt_absent (test_gate.Contract.test_engineering_never_becomes_complete_when_science_receipt_absent) ... ok
+test_fail_closed (test_gate.Contract.test_fail_closed) ... ok
+test_verified_engineering_stop_transport_not_success (test_gate.Contract.test_verified_engineering_stop_transport_not_success) ... ok
+test_verified_partial_transport_not_success (test_gate.Contract.test_verified_partial_transport_not_success) ... ok
+test_no_live_or_ambiguous_dispatch (test_install_gate.Installed.test_no_live_or_ambiguous_dispatch) ... ok
+test_only_82_argv_then_exact_restore (test_install_gate.Installed.test_only_82_argv_then_exact_restore) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.289s
+
+OK
+{"case": "real-lease", "terminal": "COMPLETE", "systemd_result": "success", "resources_unknown": false, "native_reused_sha": "a3f69be08f35d330bedb8d7f526a2299265a0139ce31d97a6c43239a3a4ccd79", "cpu_core_s_lower_bound": 0.105033, "terminal_republication_exact": true, "fixture": "/var/tmp/mmdq-fixture-vltyg1rk"}
+{"case": "wait-timeout", "terminal": "DEPENDENCY_UNMET", "systemd_result": "success", "resources_unknown": false, "native_reused_sha": "a3f69be08f35d330bedb8d7f526a2299265a0139ce31d97a6c43239a3a4ccd79", "cpu_core_s_lower_bound": 0.059874, "terminal_republication_exact": true, "fixture": "/var/tmp/mmdq-fixture-4m5woniv"}
+{"case": "reserve-exception", "terminal": "FAILED", "systemd_result": "exit-code", "resources_unknown": false, "native_reused_sha": "a3f69be08f35d330bedb8d7f526a2299265a0139ce31d97a6c43239a3a4ccd79", "cpu_core_s_lower_bound": 0.125899, "terminal_republication_exact": true, "fixture": "/var/tmp/mmdq-fixture-7gm12hhn"}
+{"case": "reserve-timeout", "terminal": "FAILED", "systemd_result": "exit-code", "resources_unknown": false, "native_reused_sha": "a3f69be08f35d330bedb8d7f526a2299265a0139ce31d97a6c43239a3a4ccd79", "cpu_core_s_lower_bound": 0.116851, "terminal_republication_exact": true, "fixture": "/var/tmp/mmdq-fixture-0al1hfgo"}
+{"case": "score-error", "terminal": "FAILED", "systemd_result": "exit-code", "resources_unknown": false, "native_reused_sha": "a3f69be08f35d330bedb8d7f526a2299265a0139ce31d97a6c43239a3a4ccd79", "cpu_core_s_lower_bound": 0.288212, "terminal_republication_exact": true, "fixture": "/var/tmp/mmdq-fixture-s178n3e6"}
+{"case": "sigkill", "terminal": "FAILED", "systemd_result": "signal", "resources_unknown": false, "native_reused_sha": "a3f69be08f35d330bedb8d7f526a2299265a0139ce31d97a6c43239a3a4ccd79", "cpu_core_s_lower_bound": 0.11563, "terminal_republication_exact": true, "fixture": "/var/tmp/mmdq-fixture-ytcvjv5p"}
+{"case": "oom", "terminal": "FAILED", "systemd_result": "oom-kill", "resources_unknown": false, "native_reused_sha": "a3f69be08f35d330bedb8d7f526a2299265a0139ce31d97a6c43239a3a4ccd79", "cpu_core_s_lower_bound": 0.123, "terminal_republication_exact": true, "fixture": "/var/tmp/mmdq-fixture-mcshl06w"}
+{"case": "interrupt-ack", "terminal": "FAILED", "systemd_result": "signal", "resources_unknown": true, "native_reused_sha": "a3f69be08f35d330bedb8d7f526a2299265a0139ce31d97a6c43239a3a4ccd79", "cpu_core_s_lower_bound": 3.5e-05, "terminal_republication_exact": true, "fixture": "/var/tmp/mmdq-fixture-zbo9zi0k"}
+{"case": "stale-ack", "terminal": "FAILED", "systemd_result": "exit-code", "resources_unknown": true, "native_reused_sha": "a3f69be08f35d330bedb8d7f526a2299265a0139ce31d97a6c43239a3a4ccd79", "cpu_core_s_lower_bound": 3.5e-05, "terminal_republication_exact": true, "fixture": "/var/tmp/mmdq-fixture-iofgmkzx"}
+{"case": "interrupt-terminal", "terminal": "COMPLETE", "systemd_result": "signal", "resources_unknown": false, "native_reused_sha": "a3f69be08f35d330bedb8d7f526a2299265a0139ce31d97a6c43239a3a4ccd79", "cpu_core_s_lower_bound": 0.078458, "terminal_republication_exact": true, "fixture": "/var/tmp/mmdq-fixture-jl4zoke7"}
+{"case": "interrupt-stop", "terminal": "FAILED", "systemd_result": "exit-code", "resources_unknown": false, "native_reused_sha": "a3f69be08f35d330bedb8d7f526a2299265a0139ce31d97a6c43239a3a4ccd79", "cpu_core_s_lower_bound": 0.312016, "terminal_republication_exact": true, "fixture": "/var/tmp/mmdq-fixture-1zc0kg1u"}
+{"case": "supervisor-killed", "terminal": "FAILED", "systemd_result": "exit-code", "resources_unknown": true, "native_reused_sha": "a3f69be08f35d330bedb8d7f526a2299265a0139ce31d97a6c43239a3a4ccd79", "cpu_core_s_lower_bound": 3.5e-05, "terminal_republication_exact": true, "fixture": "/var/tmp/mmdq-fixture-tjsfiadm"}
+{"case": "real systemd cgroup + inherited fake lock FD + child drained", "child_pid": 661752, "drained": true, "fixture_lock": "/var/tmp/mmdq-fixture-vjboge78/not-the-project-gpu.lock", "invocation": "dc61007cb35744d9afbf0857623c945d"}

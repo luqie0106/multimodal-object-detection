@@ -1,0 +1,49 @@
+{
+  "worker_pid": 286390,
+  "used_actual_original_worker_environment": true,
+  "cwd": "/home/luqie/projects/mmd",
+  "cuda_visible_devices": false,
+  "no_inherited_gpu_fd": true,
+  "argv_unmodified": true,
+  "status": {
+    "id": "owlv2-b700-20261217a",
+    "legacy_transport": "queued",
+    "science": "GPU_PENDING",
+    "advice": null,
+    "phase_receipt_sha": null,
+    "cpu_handoff_active": false,
+    "formal_receipt": null,
+    "formal_receipt_verified": false,
+    "units": {
+      "mmd-owlv2-b700-gpu-pilot.service": {
+        "ActiveState": "inactive",
+        "InvocationID": "",
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "ControlGroup": ""
+      },
+      "mmd-owlv2-b700-cpu-tail.service": {
+        "ActiveState": "inactive",
+        "InvocationID": "",
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "ControlGroup": ""
+      }
+    },
+    "phase_history": [],
+    "caps": {
+      "gpu_ns": 1200000000000,
+      "cpu_ns": 1800000000000,
+      "wall_ns": 1800000000000,
+      "disk_bytes": 1073741824
+    },
+    "resources": null,
+    "backlog_index": 92
+  },
+  "install_check": {
+    "read_only": true,
+    "actual_stage": "frozen_owlv2_b700"
+  }
+}

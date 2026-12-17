@@ -1,0 +1,69 @@
+{
+  "readback": "only OWL stage name, argv and resume_argv changed",
+  "observed_at": "2026-12-17T16:33:11.828147+08:00",
+  "source_revision": "8ab248a83196211a648a572b1e8332da85cfff6d",
+  "pilot_manifest_sha256": "0495d3977aca7dced91c8927c4ab2449d28efca4fe2ee232809061f88b442819",
+  "same_worker_regression": "14 unit checks, 13 real systemd / zero GPU fault/fd cases",
+  "state_pre_sha256": "85e4b9ba46e9d6f81c14e31c4b8b550ff1ae0134215f5c7aad720d7f5df1e61d",
+  "state_post_sha256": "c70231c5585aa7d693da2e9fd6d5cccc15b0c15403338ffcdf23f361bd635371",
+  "installer_durable_backup": "runs/ops/queue-audit-v3-20261217a/owl-trial-backup-1797496391641865138.json",
+  "worker_pid": 286390,
+  "dense_timeout_pid": 620427,
+  "lock_holder_pid": 620428,
+  "queue_not_paused": true,
+  "priority_unchanged": [
+    [
+      80,
+      "astra-dense1400-20261217a",
+      "running"
+    ],
+    [
+      81,
+      "h4x-realhs-repair-20261217a",
+      "queued"
+    ],
+    [
+      82,
+      "dense1400-combos-realhs-20261217a",
+      "queued"
+    ],
+    [
+      83,
+      "mature-endpoints-stage2-recovery-20261217a",
+      "queued"
+    ],
+    [
+      84,
+      "astra-k-transfer-20261217a",
+      "queued"
+    ],
+    [
+      92,
+      "owlv2-b700-20261217a",
+      "queued"
+    ]
+  ],
+  "owl_status": "GPU_PENDING",
+  "owl_units_active": false,
+  "actual_new_stage": {
+    "name": "gpu_export_and_handoff",
+    "argv": [
+      "/usr/bin/python3",
+      "-Bu",
+      "/home/luqie/projects/mmd/runs/ops/queue-audit-v3-20261217a/owl_pilot.py",
+      "dispatch",
+      "64330836cff0eb44b44390edb77bb3699c58717d02503865c20c40ff8da2da0a",
+      "0495d3977aca7dced91c8927c4ab2449d28efca4fe2ee232809061f88b442819"
+    ],
+    "resume_argv": [
+      "/usr/bin/python3",
+      "-Bu",
+      "/home/luqie/projects/mmd/runs/ops/queue-audit-v3-20261217a/owl_pilot.py",
+      "dispatch",
+      "64330836cff0eb44b44390edb77bb3699c58717d02503865c20c40ff8da2da0a",
+      "0495d3977aca7dced91c8927c4ab2449d28efca4fe2ee232809061f88b442819"
+    ]
+  },
+  "cuda_forward_started": false,
+  "rollback_before_dispatch": "python3 -Bu runs/ops/queue-audit-v3-20261217a/install_owl_trial.py rollback --operator-uses-pilot-status"
+}
