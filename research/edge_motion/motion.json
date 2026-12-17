@@ -1,0 +1,52 @@
+{
+  "seed": 121712,
+  "weights": "3200a1eb127fbd79e072ae93ddc14bbe7a70ae5d73b2211acda73732927a969d",
+  "eligible_scenes": 241,
+  "sample_scenes": 64,
+  "counts": {
+    "gt": 527,
+    "interior": 471,
+    "clean": 452,
+    "translation_pair": 446,
+    "clean_translation": 441,
+    "wave_pair": 442,
+    "clean_wave": 439,
+    "common_scenes": 64
+  },
+  "common": {
+    "n": 435,
+    "translation": {
+      "gain": 1.019174254644986,
+      "mae_px": 0.5786845657053734,
+      "sign_agreement": 0.9925287356321839,
+      "n_ge2": 1740
+    },
+    "wave": {
+      "gain": 0.9548448547633025,
+      "mae_px": 0.8776871108013189,
+      "sign_agreement": 0.9831365935919055,
+      "n_ge2": 1186
+    },
+    "wave_span": {
+      "gain": 0.8976016151244908,
+      "mae_px": 1.334497679788261,
+      "sign_agreement": 0.9623931623931624,
+      "n_ge2": 585
+    },
+    "center_only_mae": 2.5689317707561523,
+    "closer_to_edge": 402,
+    "closer_to_center": 33,
+    "clean_ge90": 224,
+    "clean_lt90": 211,
+    "median_span_error": 0.928990202304679,
+    "avg_pair_abs_response_error": 0.8776871108013189
+  },
+  "scene_mean": {
+    "translation": 1.0149978784683142,
+    "wave": 0.9509447870307166
+  },
+  "scenes_wave_below_translation": 51,
+  "wall_s": 86.59880512510426,
+  "cpu_s": 87.893859,
+  "mac_peak_MiB": 864.046875
+}
