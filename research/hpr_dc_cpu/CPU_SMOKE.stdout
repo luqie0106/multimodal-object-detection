@@ -1,0 +1,60 @@
+Training DINOv3 from scratch...
+Using Lite Spatial Prior Module with inplanes=64
+     --- Use Gateway@True ---
+     --- Use Share Bbox Head@False ---
+     --- Use Share Score Head@False ---
+     --- Wide Layer@1 ---
+parent DINOv3STAs HybridEncoder DEIMTransformer 300 6 5
+Using the new matching cost with iou_order_alpha = 4.0 at epoch 45
+stage finite [2.1073756217956543, 1.8485718965530396, 1.2748651504516602] [0.12343233078718185, 0.007394264917820692, 0.17731612920761108]
+z finite {'pred_logits': 7200, 'pred_boxes': 2400}
+zero eval max differences {'pred_logits': 0.0, 'pred_boxes': 0.0}
+{
+  "torch": "2.7.1+cpu",
+  "torchvision": "0.22.1+cpu",
+  "native_deploy": true,
+  "classes": 12,
+  "spatial": [
+    2,
+    3,
+    128,
+    128
+  ],
+  "queries": 300,
+  "steps": 0,
+  "arm_trainable_params": 11703696,
+  "three_level_selection": true,
+  "dn_equal": true,
+  "zero_identity": true,
+  "actual_spatial_to_main": true,
+  "reports": [
+    {
+      "spatial": true,
+      "aux": 1.644752860069275,
+      "gen_grad": 0.4059509038925171,
+      "native_inject_grad": 0.36736762523651123,
+      "roi_grad": 0.3441656231880188,
+      "roi_cell_nonuniform": 0.011211422272026539,
+      "roi_sampler_map_grad": [
+        0.23250672221183777,
+        null,
+        null
+      ]
+    },
+    {
+      "spatial": false,
+      "aux": 1.6432945728302002,
+      "gen_grad": 0.3780983090400696,
+      "native_inject_grad": 0.36745038628578186,
+      "roi_grad": 0.04575389623641968,
+      "roi_cell_nonuniform": 1.7462298274040222e-10,
+      "roi_sampler_map_grad": [
+        0.11037686467170715,
+        null,
+        null
+      ]
+    }
+  ],
+  "peak_rss_mib": 1095.1875,
+  "elapsed_s": 15.759519697000087
+}
