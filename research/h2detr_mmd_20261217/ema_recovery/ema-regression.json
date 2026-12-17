@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "original_receipt_sha256": "1a8aa64dca99474ec7885b4d089d0d82e5784c3c60c826884cddd8bfeaf00ceb",
+  "original_cost": {
+    "gpu_s": 7.037765013985336,
+    "cpu_s": 5.897073,
+    "wall_s": 7.038074404001236,
+    "disk_bytes": 403
+  },
+  "remaining_GPU_s": 7192.962234986015,
+  "CPU_preflight_s": 26.77,
+  "CPU_preflight_wall_s": 27.95,
+  "loss": 59.639286041259766,
+  "norm": 520.3097534179688,
+  "native_nonfloat_parameters": [
+    "decoder.reg_scale"
+  ],
+  "integer_copy": true,
+  "boolean_copy": true,
+  "bn_eval_buffers_exact": true,
+  "variant": "M",
+  "batch": 2,
+  "image_ids": [
+    2,
+    6
+  ],
+  "optimizer_update": true,
+  "parent_sha256": "a2a07513eed245bfccec1f78270666a8bc8e37a8c3ac2ccabde88490e1ba433b",
+  "cuda_initialized": false
+}
