@@ -53,6 +53,11 @@ def file_stamp(s):
 def mono():
     return time.monotonic_ns()
 
+def boot_id():
+    p=Path('/proc/sys/kernel/random/boot_id')
+    return p.read_text().strip() if p.exists() else 'synthetic-local-boot'
+
+
 class Journal:
     def __init__(self,root,job,plan_sha,caps,gpu_roles,cpu_roles):
         self.root=Path(root).resolve()
@@ -70,12 +75,13 @@ class Journal:
             yield s
 
     def new(self):
-        return {'job':self.job,'plan_sha':self.plan_sha,'status':'GPU_PENDING','started_ns':None,
+        return {'job':self.job,'plan_sha':self.plan_sha,'status':'GPU_PENDING','started_ns':None,'boot_id':boot_id(),
                 'caps':self.caps,'resources':dict.fromkeys(FIELDS,0),'claims':{},'assets':{},'events':[]}
 
     def read(self):
         d=json.loads(self.j.read_text())
         require((d['job'],d['plan_sha'],d['caps'])==(self.job,self.plan_sha,self.caps),'plan drift')
+        require(d.get('boot_id')==boot_id(),'boot changed: monotonic resume prohibited')
         return d
 
     def update(self,s,st,event,extra=None):
@@ -83,6 +89,14 @@ class Journal:
         s['status']=st
         s['events'].append({'phase':st,'event':event,'at_ns':mono(),**(extra or {})})
         atomic(self.j,s)
+
+    def prepare(self,start_ns):
+        with self.guard() as s:
+            require(s['status']=='GPU_PENDING' and not s['claims'] and s['started_ns'] is None
+                    and type(start_ns) is int and 0<start_ns<=mono(),'invalid new dispatch clock')
+            s['started_ns']=start_ns
+            self.update(s,'GPU_PENDING','original dispatch clock attested')
+            return s
 
     def claim(self,kind,unit,invocation):
         require(kind in ORIGINS and unit and invocation,'claim ownership missing')
@@ -93,8 +107,7 @@ class Journal:
                 return False   # reattach/log only; never redo this phase
             require(s['status']==kind.upper()+'_PENDING','not pending')
             if kind=='gpu':
-                require(s['started_ns'] is None,'stale start')
-                s['started_ns']=mono()
+                if s['started_ns'] is None:s['started_ns']=mono()
             self.time_left(s)
             s['claims'][kind]={'unit':unit,'invocation':invocation}
             self.update(s,kind.upper()+'_RUNNING','claimed',s['claims'][kind])
@@ -107,7 +120,7 @@ class Journal:
         require(v>0,'shared absolute wall cap')
         return v
 
-    def _attest(self,s,kind,unit,inv,asset_paths,cost,cuda_exited):
+    def _attest(self,s,kind,unit,inv,asset_paths,cost,cuda_exited,verified=None):
         require(s['status']==kind.upper()+'_RUNNING' and
                 s['claims'].get(kind)=={'unit':unit,'invocation':inv},'wrong phase owner')
         require(set(cost)==set(FIELDS) and all(type(v)==int and v>=0 for v in cost.values()),'invalid resource data')
@@ -119,19 +132,25 @@ class Journal:
             if f in ('cpu_ns','gpu_ns'): merged[f]+=v
             elif f=='wall_ns':
                 require(v<=self.caps[f],'reported wall exceeds cap')
-                merged[f]=max(merged[f],mono()-s['started_ns'])
+                merged[f]=max(merged[f],v,mono()-s['started_ns'])
             else:
                 require(v>=merged[f],'disk receipt is nonmonotonic')
                 merged[f]=v
             require(merged[f]<=self.caps[f],'cumulative '+f)
         require(set(asset_paths)<=self.roles[kind] and not set(asset_paths)&set(s['assets']),
                 'unexpected or duplicate role')
-        for role,path in asset_paths.items():s['assets'][role]=manifest_file(self.root,path)
+        for role,path in asset_paths.items():
+            v=verified[role] if verified is not None else manifest_file(self.root,path)
+            require(v['path']==path,'unexpected pre-seal path')
+            if verified is not None:
+                require(list(file_stamp((self.root/path).stat()))==v['_stamp'],'pre-sealed bytes changed')
+                v={k:x for k,x in v.items() if k!='_stamp'}
+            s['assets'][role]=v
         s['resources']=merged
 
-    def gpu_ready(self,unit,inv,asset_paths,cost,cuda_exited):
+    def gpu_ready(self,unit,inv,asset_paths,cost,cuda_exited,verified=None):
         with self.guard() as s:
-            self._attest(s,'gpu',unit,inv,asset_paths,cost,cuda_exited)
+            self._attest(s,'gpu',unit,inv,asset_paths,cost,cuda_exited,verified)
             require(set(asset_paths)==self.roles['gpu'],'required native assets incomplete')
             self.update(s,'CPU_PENDING','sealed GPU handoff')
             return s
@@ -147,6 +166,27 @@ class Journal:
             else:
                 require(not asset_paths,'failed or unmet must not publish new trusted assets')
             self.update(s,status,reason)
+            return s
+
+    def finish_after_exit(self,kind,status,reason,witness,identity=None,cost=None):
+        # ExecStopPost or an explicit verified observer, after the producing process died.
+        # This path cannot publish additional assets or reset/rerun a phase.
+        require(witness and kind in ORIGINS and status in ('FAILED','DEPENDENCY_UNMET'),'no verified failure witness')
+        with self.guard() as s:
+            if s['status'] in TERMINAL:return s
+            require(s['status'] in (kind.upper()+'_PENDING',kind.upper()+'_RUNNING'),'wrong phase terminalization')
+            prior=s['claims'].get(kind)
+            require(prior is None or identity==prior,'failure witness is not for original claim')
+            unknown=cost is None
+            if cost is not None:
+                require(set(cost)==set(FIELDS) and all(type(v)==int and v>=0 for v in cost.values()),'bad partial cost')
+                require(kind!='cpu' or cost['gpu_ns']==0,'CPU cost cannot contain GPU')
+                m=s['resources']
+                m['cpu_ns']+=cost['cpu_ns'];m['gpu_ns']+=cost['gpu_ns']
+                m['wall_ns']=max(m['wall_ns'],cost['wall_ns'])
+                m['disk_bytes']=max(m['disk_bytes'],cost['disk_bytes'])
+            self.update(s,status,reason,{'resource_measurement_incomplete':unknown,
+                         'over_budget':any(s['resources'][k]>self.caps[k] for k in FIELDS)})
             return s
 
     def fail_detached(self,why,witness,kind="cpu"):

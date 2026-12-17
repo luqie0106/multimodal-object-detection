@@ -90,6 +90,12 @@ class Stages(unittest.TestCase):
             self.assertEqual(projection('queued',None),'GPU_PENDING')
             self.assertEqual(projection('blocked',None),'DEPENDENCY_UNMET')
 
+    def test_monotonic_resume_requires_same_boot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t=Path(tmp);j=fresh(t);publish(j,t)
+            s=j.read();s['boot_id']='an-earlier-system-boot';atomic(j.j,s)
+            with self.assertRaises(ValueError):fresh(t).claim('cpu','test.cpu','1'*32)
+
     def test_sealed_breakpoint_resume_only_cpu_and_monotone_budget(self):
         with tempfile.TemporaryDirectory() as tmp:
             t=Path(tmp);j=fresh(t);publish(j,t)
