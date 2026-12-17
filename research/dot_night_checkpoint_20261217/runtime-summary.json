@@ -1,0 +1,175 @@
+{
+  "captured_utc": "2026-12-17T15:07:09.344761+00:00",
+  "report": {
+    "YOLOE V0": {
+      "outcome": "COMPLETE",
+      "exit_code": 0,
+      "gpu_lock_seconds": 288.2521528931102,
+      "cpu_core_seconds": 842.073837,
+      "wall_seconds": 850.6978063910501,
+      "memory_peak": 7177121792,
+      "receipt_sha256": "75ca86c4bb235acdb446c38641bc623c6e10ec6c34f480542f88d86470b2e4ed",
+      "package": {
+        "zip_sha256": "8629e1a62bb1b1617abbb2b63ff6672dd54e72bf3d1161022f905f7f6d759484",
+        "images": 1000,
+        "classes": 12,
+        "crc_pass": true,
+        "boxes": 100000,
+        "max_rows": 100
+      },
+      "online_display_user_report": "0.617",
+      "submitted_by_dot": false
+    },
+    "YOLOE V1": {
+      "outcome": "COMPLETE",
+      "exit_code": 0,
+      "gpu_lock_seconds": 279.2396164430538,
+      "cpu_core_seconds": 830.738168,
+      "wall_seconds": 838.6593144610524,
+      "memory_peak": 7018164224,
+      "receipt_sha256": "7d38a74a70bddc3c0349d353579fa9e89374e3e60aa8fee4a52d654b159b4f39",
+      "package": {
+        "zip_sha256": "0404324148248c3204c237f0407f37a4eeb892c36b68d54971adf565f61fa624",
+        "images": 1000,
+        "classes": 12,
+        "crc_pass": true,
+        "boxes": 100000,
+        "max_rows": 100
+      },
+      "online_display_user_report": "0.617",
+      "submitted_by_dot": false
+    },
+    "IR-Bag research": {
+      "outcome": "COMPLETE",
+      "scientific_verdict": "REVIEW_ONLY",
+      "exit_code": 0,
+      "gpu_lock_seconds": 2495.1717551260954,
+      "cpu_core_seconds": 4033.644685,
+      "wall_seconds": 3131.9692904070253,
+      "memory_peak": 6856040448,
+      "report_sha256": "4ff9e7fcd86d65d3f5db2ffc28ad15b225706bd2f1a3dcf5a64ec2fb653e2365",
+      "receipt_sha256": "9cc74f60273c186b006eecfcfba4bb12910c498a60582cfbc6570e57fc759ace"
+    },
+    "IR-Bag T recovery": {
+      "outcome": "COMPLETE",
+      "exit_code": 0,
+      "gpu_lock_seconds": 807.9359103678726,
+      "cpu_core_seconds": 1354.3018550000002,
+      "wall_seconds": 1368.6122418720042,
+      "memory_peak": 4005109760,
+      "receipt_sha256": "2d6bced469c11c5ea9ce9af93ddc3d6e2ff3db6f664edec6af3ac66f97fcd6b5",
+      "package": {
+        "zip_sha256": "1f890d0b97992b26349de5dbb9277f064cc1872ac473b03993d20971bdc2c886",
+        "images": 1000,
+        "classes": 12,
+        "crc_pass": true,
+        "boxes": 100000,
+        "max_rows": 100
+      },
+      "online_display_user_report": "0.617",
+      "submitted_by_dot": false
+    },
+    "IR-Bag R recovery": {
+      "outcome": "COMPLETE",
+      "exit_code": 0,
+      "gpu_lock_seconds": 813.2362083250191,
+      "cpu_core_seconds": 1373.233029,
+      "wall_seconds": 1394.0494819309097,
+      "memory_peak": 6001717248,
+      "receipt_sha256": "560c77b6b12787df9e3bd2c4266b3d6a6259fbbaff887291c9e8b6bca3585af1",
+      "package": {
+        "zip_sha256": "3590dad269ef735e1d060712acc885bc7f28db7f8bc9be206f3fe38431243be8",
+        "images": 1000,
+        "classes": 12,
+        "crc_pass": true,
+        "boxes": 100000,
+        "max_rows": 100
+      },
+      "online_display_user_report": "0.617",
+      "submitted_by_dot": false
+    },
+    "second-view": {
+      "outcome": "COMPLETE",
+      "exit_code": 0,
+      "gpu_s": 640.0521961139748,
+      "cpu_s": 988.800091,
+      "wall_s": 992.7907692820299,
+      "pools_mAP_pct": {
+        "P2E2": {
+          "T": 60.37892187709553,
+          "L": 60.371041243898546,
+          "parent": 60.3620793545629,
+          "vs_parent_pp": 0.016842522532627413,
+          "vs_L_pp": 0.007880633196982956
+        },
+        "P13E2": {
+          "T": 60.35654957290498,
+          "L": 60.37464563513556,
+          "parent": 60.36018883734949,
+          "vs_parent_pp": -0.003639264444508683,
+          "vs_L_pp": -0.018096062230576138
+        }
+      },
+      "native_ap_pct": {
+        "T": 56.71439611237621,
+        "L": 56.75216308214105,
+        "parent": 56.65179608184597
+      },
+      "observation": "NO_DUAL_POOL_INCREMENT",
+      "receipt_sha256": "e39624d2d52fc1302466d6412f85959da5e25e12228a4ca4e92a78f582116753"
+    },
+    "H2 first admission": {
+      "outcome": "ENGINEERING_STOP",
+      "exit_code": 1,
+      "gpu_s": 7.037765013985336,
+      "cpu_s": 5.897073,
+      "wall_s": 7.038074404001236,
+      "mem_peak_bytes": 2488315904,
+      "receipt_sha256": "1a8aa64dca99474ec7885b4d089d0d82e5784c3c60c826884cddd8bfeaf00ceb",
+      "failure_detail": "CUDA lerp in EMA on integer tensor. Recovery is a separate queued item; train status not inferred."
+    },
+    "QF-DETR": {
+      "outcome": "COMPLETE",
+      "exit_code": 0,
+      "gpu_lock_s": 68.60398726409767,
+      "cpu_core_s": 69.216278,
+      "wall_s": 70.60714023199398,
+      "memory_peak": 1822494720,
+      "report_sha": "08c17f56844461c95a26018cf3b28d7a30356f55cdbb244e4ef9923a634a73b3",
+      "receipt_sha256": "a17bd94193b55701a7034d5d562b25b5ad74b5204f4ebd35d09dea06c2e1c1b6"
+    },
+    "Co-DINO GPU admission": {
+      "outcome": "ENGINEERING_FAILURE",
+      "exit_code": 1,
+      "actual_lock_s": 16.567207413027063,
+      "service_result": {
+        "LoadState": "loaded",
+        "ActiveState": "failed",
+        "SubState": "failed",
+        "Result": "exit-code",
+        "OOMPolicy": "kill",
+        "ExecMainCode": "1",
+        "ExecMainStatus": "1",
+        "ControlGroup": "",
+        "KillMode": "control-group"
+      },
+      "failure_reason": "PROBE_EXCEPTION",
+      "gpu_recovered": {
+        "uuid": "GPU-a22b79e3-50e7-83ef-d560-d4635084a652",
+        "gpu_used_MiB": 12,
+        "compute_apps": [],
+        "MemAvailable_bytes": 9296855040,
+        "SwapFree_bytes": 10887823360
+      },
+      "independent_task_may_continue": true,
+      "receipt_sha256": "ab8c2f6907834e051255119be4d43923b0858c30a7fa9faf553365a1f18098b7",
+      "failure_detail": "RPN batched NMS copies FP32 scores to BF16 buffer; zero optimizer updates, not OOM."
+    }
+  },
+  "QF_H600_mAP50_95_percent": {
+    "native": 56.4273,
+    "wbf_queries": 51.5555,
+    "raw_queries": 49.4592
+  },
+  "notes": "Point-in-time summary; ongoing GPU results are not implied. No model weights, images, candidates or submission ZIPs."
+}
