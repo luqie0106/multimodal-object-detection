@@ -1,0 +1,25 @@
+Dec 17 11:46:04 luqie-TX-linux systemd[2156]: Starting mmd-hierarchy-mature-20261217a.service - [systemd-run] /bin/bash /home/luqie/projects/mmd/runs/research/hierarchy-mature-20261217a/run.sh...
+Dec 17 11:46:04 luqie-TX-linux systemd[2156]: Started mmd-hierarchy-mature-20261217a.service - [systemd-run] /bin/bash /home/luqie/projects/mmd/runs/research/hierarchy-mature-20261217a/run.sh.
+Dec 17 11:56:49 luqie-TX-linux systemd[2156]: mmd-hierarchy-mature-20261217a.service: Consumed 10min 44.729s CPU time over 10min 45.360s wall clock time, 2.8G memory peak.
+RUNNING P2E2-REF 600 cpu_s 103.069 wall_s 74.967
+RESULT P2E2 REF 60.37646952860621 0.0 [0. 0.] [0. 0. 0. 0. 0.] cpu_s 104.851 wall_s 76.76
+RUNNING P13E2-REF 600 cpu_s 179.726 wall_s 151.662
+RESULT P13E2 REF 60.46407914011249 0.0 [0. 0.] [0. 0. 0. 0. 0.] cpu_s 180.95 wall_s 152.886
+H0_PASS [('P2E2', 60.37646952860621), ('P13E2', 60.46407914011249)] cpu_s 181.766 wall_s 153.702
+PILOT P2E2 32 forecast_remaining_cpu_s 481.52228509219907 current 193.467269817 {'native': 232956, 'parent': 228894, 'H1_head': 6359, 'H1_C4': 214, 'H1_Best': 108, 'family': 198571, 'family_above_budget': 0, 'H2_head': 6355, 'H2_C4': 219, 'H2_Best': 119, 'H3_head': 6357, 'H3_C4': 210, 'H3_Best': 136, 'H4-W_head': 6355, 'H4-W_C4': 232, 'H4-W_Best': 131, 'H4-X_head': 6400, 'H4-X_C4': 232, 'H4-X_Best': 123, 'H2-EQ_head': 6342, 'H2-EQ_C4': 312, 'H2-EQ_Best': 325} cpu_s 193.467 wall_s 165.425
+RUNNING P2E2 600 {'native': 4435760, 'parent': 4341721, 'H1_head': 118944, 'H1_C4': 4718, 'H1_Best': 2286, 'family': 3727497, 'family_above_budget': 0, 'H2_head': 118930, 'H2_C4': 4880, 'H2_Best': 2455, 'H3_head': 118952, 'H3_C4': 4607, 'H3_Best': 2753, 'H4-W_head': 118930, 'H4-W_C4': 5250, 'H4-W_Best': 2655, 'H4-X_head': 119908, 'H4-X_C4': 4990, 'H4-X_Best': 2425, 'H2-EQ_head': 118983, 'H2-EQ_C4': 6893, 'H2-EQ_Best': 5975} cpu_s 411.853 wall_s 383.905
+RESULT P2E2 H1 mAP 60.295065935913996 delta -0.08140359269221165 cpu_s 413.473 wall_s 385.527
+RESULT P2E2 H2 mAP 60.34626957805673 delta -0.030199950549480548 cpu_s 414.983 wall_s 387.036
+RESULT P2E2 H3 mAP 59.935024294814546 delta -0.44144523379166145 cpu_s 416.467 wall_s 388.522
+RESULT P2E2 H4-W mAP 60.33498412565132 delta -0.04148540295489056 cpu_s 418.855 wall_s 390.91
+RESULT P2E2 H4-X mAP 60.45013017347404 delta 0.07366064486782875 cpu_s 420.133 wall_s 392.188
+RESULT P2E2 H2-EQ mAP 60.3946209870547 delta 0.018151458448492974 cpu_s 421.609 wall_s 393.664
+PILOT P13E2 32 forecast_remaining_cpu_s 254.74686107330052 current 432.863354936 {'native': 232956, 'parent': 228894, 'H1_head': 6370, 'H1_C4': 197, 'H1_Best': 115, 'family': 198571, 'family_above_budget': 0, 'H2_head': 6363, 'H2_C4': 196, 'H2_Best': 121, 'H3_head': 6364, 'H3_C4': 192, 'H3_Best': 140, 'H4-W_head': 6363, 'H4-W_C4': 215, 'H4-W_Best': 131, 'H4-X_head': 6400, 'H4-X_C4': 205, 'H4-X_Best': 123, 'H2-EQ_head': 6342, 'H2-EQ_C4': 268, 'H2-EQ_Best': 296} cpu_s 432.863 wall_s 404.923
+RUNNING P13E2 600 {'native': 4435760, 'parent': 4341721, 'H1_head': 119518, 'H1_C4': 4423, 'H1_Best': 2296, 'family': 3727497, 'family_above_budget': 0, 'H2_head': 119512, 'H2_C4': 4581, 'H2_Best': 2412, 'H3_head': 119526, 'H3_C4': 4326, 'H3_Best': 2671, 'H4-W_head': 119512, 'H4-W_C4': 4949, 'H4-W_Best': 2584, 'H4-X_head': 119937, 'H4-X_C4': 4662, 'H4-X_Best': 2367, 'H2-EQ_head': 118983, 'H2-EQ_C4': 6104, 'H2-EQ_Best': 5389} cpu_s 631.27 wall_s 603.389
+RESULT P13E2 H1 mAP 60.41314844168196 delta -0.05093069843052689 cpu_s 632.773 wall_s 604.892
+RESULT P13E2 H2 mAP 60.35005774288002 delta -0.11402139723247018 cpu_s 634.306 wall_s 606.425
+RESULT P13E2 H3 mAP 60.090483360827655 delta -0.3735957792848339 cpu_s 635.8 wall_s 607.919
+RESULT P13E2 H4-W mAP 60.428801393196075 delta -0.03527774691641383 cpu_s 638.225 wall_s 610.345
+RESULT P13E2 H4-X mAP 60.47179757493696 delta 0.007718434824468545 cpu_s 639.534 wall_s 611.654
+RESULT P13E2 H2-EQ mAP 60.39083966110922 delta -0.07323947900326999 cpu_s 641.035 wall_s 613.157
+COMPLETE cpu_s 641.96 wall_s 614.081
