@@ -1,0 +1,48 @@
+{
+  "split": "Test1000",
+  "ir_mode": "real",
+  "images": 1000,
+  "rows_total": 299997,
+  "source_sha256": "9d6343133f83bf755429a363a0fc7066e22f52f85cc5e99d1e28bdfc37faf93b",
+  "checkpoint_path": "/home/luqie/projects/mmd/runs/research/irx-r12-20261213a/train/final.pth",
+  "checkpoint_sha256": "1eb8c4543b8855915ea87bd4a901809acdcffc7fb95d0d6aa43d67ccb6ebb826",
+  "train_split": "Train1400",
+  "config_sha256": "463f51b9594cc0219f8716073aa8e43952607d4ef0b70699556942928fd779f0",
+  "official_init_sha256": "be9c77cd4def8aadd0cc679944ba57412f363de2d44f7c6b900289e61316314c",
+  "ema_used": true,
+  "ema_updates": 35000,
+  "last_epoch": 49,
+  "identity_sha256": "247dc78ba0ae15b9653ab25dec60cef3ef8b2efdd58acbc272852609dd971931",
+  "adapter_sha256": "3f9b4b2bdaecb624041c4bdaae47bd84720e56397d80d6cc49cf31f17c9fa3a7",
+  "ir_stem_sha256": "4369876704ce4cf062f35124bc707e4f7c6c59c626a1b83a461369ca2a307be7",
+  "candidate_contract": {
+    "precision": "BF16 autocast forward, FP32 postprocess",
+    "input_size": [
+      1024,
+      1024
+    ],
+    "topk": 300,
+    "nms": false,
+    "coordinates": "clipped-original-normalized-cxcywh",
+    "color": "RGB + paired IR"
+  },
+  "row_format": [
+    "class",
+    "cx",
+    "cy",
+    "w",
+    "h",
+    "confidence"
+  ],
+  "labels_read": false,
+  "exit_code": 0,
+  "candidate_sha256": "a69a0fd2358a214dfac527b6ad7327930bd97b275c723b1d19a59637b049cb18",
+  "report_sha256": "ddbc4c06416855f6e0bc532bf9f2bfa4d7f6ac9391bcc9e9a663c513c476f52d",
+  "s0": "runs/production/irx-fixed-20261214b/fusion/P13-swap3-IRX-real/fused_predictions.json.gz",
+  "s0_sha": "b78ef0b7314f23e3a7fb27761abab3daec6c8271c558c58212a6002faa308b74",
+  "cache": "runs/production/irx-fixed-20261214b/geometry-cache/P13-swap3-IRX-real",
+  "cache_sha": "a82f46e53cfb321fb2b2acbe3e79b8b5f3ea85f2896b9ff4a70a1e57e9bf8413",
+  "zip_sha": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+  "zip_hs": "runs/production/irx-fixed-20261214b/delivery/P13-swap3-IRX-real-SAM33-Agree20-HS/results.zip",
+  "detector": "runs/production/irx-fixed-20261214b/detector/real"
+}
