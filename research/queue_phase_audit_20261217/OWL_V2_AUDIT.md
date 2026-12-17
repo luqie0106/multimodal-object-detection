@@ -17,3 +17,7 @@
 3. tests-systemd-v3.txt 为实际 TX 结果。pilot-source.json 是提交绑定，install_owl_trial.py check 是对原真实队列的只读 dry-run；它不会启用。独立验收后才能按用户明确的单项条件启用，当前不作试点节省或调整总队列ETA。
 
 回退：尚未领取阶段、没有阶段日志/候选资产时，按原状态锁只还原 OWL 的 argv；领取后不要运行旧全段，依可验证阶段证据收尾/保留失败。操作员正常只读 pilot_status.py；若确有孤儿且原拥有者已验证退出，审批的只回执操作可携带 MMD_PILOT_MANIFEST（pilot-source.json 的SHA256）运行 owl_pilot.py reconcile。该动作不启GPU、不重新匹配，不在状态可信不足时覆写现有收据。
+
+## 只读状态入口最终验证
+
+修正真实入口的导入名称。终态投影现在核对 complete.json 的 phase SHA、终态、兼容结果、授权、原协议及资产身份；缺失回执和冲突回执不报成功。新增三组单测，加上天选实际 `pilot_status.py` 与 `install_owl_trial.py check` 只读验证；见 owl-status-live-v3.txt。real GPU 试点未启用。
