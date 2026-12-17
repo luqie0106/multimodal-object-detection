@@ -1,0 +1,75 @@
+{
+  "status": "COMPLETE",
+  "failed_stage": null,
+  "error": null,
+  "source": "b78090b202c6a822b05d28f7cd8b2c97f89ccf5f",
+  "protocol": "9423ebcf20ff2d55f6b2872e93fca25d6a9c9001",
+  "time": "2026-12-17T10:34:41.183212+08:00",
+  "wall_s": 1712.5554602310294,
+  "gpu_lock_s": 1614.7515146289952,
+  "cpu_core_s": 1339.309768,
+  "memory_peak": 5956759552,
+  "swap_peak": 0,
+  "disk_bytes": 73318400,
+  "stages": [
+    {
+      "stage": "I",
+      "start": 0.024869424989446998,
+      "cores_begin": 0.041502,
+      "command": [
+        "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/cmga-r-20261217a/source/train.py",
+        "I"
+      ],
+      "rc": 0,
+      "end": 738.8680559069617,
+      "cores_end": 580.021517
+    },
+    {
+      "stage": "R",
+      "start": 738.8684254740365,
+      "cores_begin": 580.021517,
+      "command": [
+        "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/cmga-r-20261217a/source/train.py",
+        "R"
+      ],
+      "rc": 0,
+      "end": 1175.9392144080484,
+      "cores_end": 910.005409
+    },
+    {
+      "stage": "C",
+      "start": 1175.9397800189909,
+      "cores_begin": 910.006054,
+      "command": [
+        "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/cmga-r-20261217a/source/train.py",
+        "C"
+      ],
+      "rc": 0,
+      "end": 1614.7474645560142,
+      "cores_end": 1241.60028
+    },
+    {
+      "stage": "score",
+      "start": 1614.7519609320443,
+      "cores_begin": 1241.600859,
+      "command": [
+        "taskset",
+        "-c",
+        "2",
+        "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/cmga-r-20261217a/source/score.py"
+      ],
+      "rc": 0,
+      "end": 1712.5513660529396,
+      "cores_end": 1339.306434
+    }
+  ],
+  "verdict": "STOP"
+}
