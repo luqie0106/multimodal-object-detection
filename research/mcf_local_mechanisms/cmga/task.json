@@ -1,0 +1,30 @@
+{
+  "id": "cmga-r-20261217a",
+  "authorized": true,
+  "directory": "/home/luqie/projects/mmd/runs/research/cmga-r-20261217a/fifo",
+  "cwd": "/home/luqie/projects/mmd",
+  "gpu": false,
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "stages": [
+    {
+      "name": "cmga-r-paired",
+      "argv": [
+        "/usr/bin/python3",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/cmga-r-20261217a/source/one_shot.py",
+        "dispatch"
+      ],
+      "resume_argv": [
+        "/usr/bin/python3",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/cmga-r-20261217a/source/one_shot.py",
+        "dispatch"
+      ]
+    }
+  ]
+}

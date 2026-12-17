@@ -1,25 +1,23 @@
-## CMGA-R §4/5 integration handoff (preparation only)
+## CMGA-R 20261217 • 9423ebc §4–5
+Standalone F_A A700 → B700 experiment. No REAL-A, H600, production or detector updates.
+Reuses CF paired loader/DN and DC-R 700-step optimizer schedule with seed 20261216,
+identical adapter initialization/data order/augmentations/dropout, cgroup accounting,
+original FIFO and GPU lock. The service owns CUDA inside the dispatch (not the queue wrapper).
+One new zero-init test on I at the actual entry; reuse historical 700/700 prodenv anchor.
 
-Not deployed or queued. Parent proposal 9423ebc; DC-R score recovery 0b91e9c.
-
-* Replace the REAL-A-only adapter block in ../execute/train.py, not its old weight hook.
-  Use the existing BASE/fa/final.pth F_A EMA (4d6a2478…, 17,500), config, paired
-  six-channel cf.cfg, E05 F0/RF/DEIM, and 原 prodenv anchor receipt. Never load REAL-A.
-  Construct FrozenECDet(p, arm, -torch.tensor(cf.IMAGENET_MEAN)/torch.tensor(cf.IMAGENET_STD)).to(dev).
-  Train only net.adapter, pair seed/loader order and .25 auxiliary black replacement.
-  The frozen detector retains native DN; compare zero-init with p(rgb) on the same inputs.
-  Check for no gradients in net.base and net.stem (not in net.adapter). Retain DC-R's
-  700-step clock, 100 warmup, clipping, optimizer and adapter EMA. First 20 updates count.
-* Export I/R/C once and read I with shift_query=True and donor_ir=preprocessed_IR
-  separately, never shift K/V. Donors use other scenes, original resolution, validity
-  and coarse A-derived contrast bins; use the same diagnostic transform and donor
-  validity for each paired read. Freeze bin definition and donor manifest before use.
-  Use only available authoritative masks; do not derive invalid pixels from black.
-* Use ../execute/score.py series()[0] in the original prodenv for F0/I/R/C/shiftQ/donor.
-  Supply those matrices to contract.contrasts, not DC-R's D/V decision. Diagnostic
-  differences are descriptive only. Retain AP arrays, single/pool and damage ledgers.
-* Budgets: 2,100 steps, 3,500 image exports, 42 GPU-min, 65 CPU-min, 75 wall-min,
-  9 GiB RAM / 5.5 GiB reserved / 2 GiB disk, zero swap. Reuse FIFO and unit infrastructure
-  after authorization; never launch unmodified DC-R scripts with their hardcoded caps.
-* Remaining: integrate actual serial runner, define donor bins and run the first
-  genuine preflight steps as part of training if authorized. No torch runtime verified here.
+* Freeze F_A EMA at 17,500 steps. Only q/k/v/out train. Local RGB to IR (I), local RGB to
+  RGB (R), image-mean Q to IR (C). All use the same frozen auxiliary patch embedding;
+  Q/K=16, V=64, 12² tokens, zero output projection. No artificial validity mask.
+* Evaluate I twice more without updates: horizontal half-cycle of Q alone (shiftQ);
+  fixed Q, wrong-scene IR (donor). Deterministic donor with replacement within resolution,
+  IR availability (paired loader requires valid files; no authoritative pixel mask), and
+  binary IR contrast stratum. Contrast = population std of native PIL L downsized to
+  64² via BOX, cut at A700 median. No GT or B result in donor assignment. If a stratum
+  cannot supply another scene stop, do not drop requests. No identity-causal claim.
+* e05 single and 2:4:4 pool, 2400 paired scene draws. Three simultaneous required
+  comparisons: pool I − {F0,R,C} each ≥0.10 pp, 98.333% lower >0 and 4/5 folds positive.
+  AP90/95, matching damage, exclusive coverage and two diagnostic comparisons descriptive.
+* 42 GPU lock min, 65 CPU core min, 75 service min, 9 GiB RAM, 5.5 GiB reserved, 2 GiB
+  disk, no swap. First 20 real updates and first 32 exports included; no proxy reruns.
+  On PASS request independent confirmation only. Original score runtime NumPy 1.26.4,
+  ensemble-boxes 1.0.11; do not score in training environment.
