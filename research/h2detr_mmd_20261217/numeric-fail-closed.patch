@@ -1,0 +1,26 @@
+--- upstream/engine/h2detr/criterion.py
++++ upstream/engine/h2detr/criterion.py
+@@ -516,7 +516,9 @@
+                     losses.update(l_dict)
+ 
+         # For debugging Objects365 pre-train.
+-        losses = {k:torch.nan_to_num(v, nan=0.0) for k, v in losses.items()}
++        invalid=[k for k,v in losses.items() if not torch.isfinite(v).all()]
++        if invalid:
++            raise FloatingPointError(f"raw H2-DETR loss nonfinite: {invalid}")
+         return losses
+ 
+     def get_loss_meta_info(self, loss, outputs, targets, indices):
+--- upstream/engine/h2detr/matcher.py
++++ upstream/engine/h2detr/matcher.py
+@@ -161,7 +161,9 @@
+         if masks_present:
+             C = C + self.cost_mask_ce * cost_mask_ce + self.cost_mask_dice * cost_mask_dice
+         C = C.view(bs, num_queries, -1)
+-        C = torch.nan_to_num(C.float(), nan=1e6, posinf=1e6, neginf=1e6)
++        C = C.float()
++        if not torch.isfinite(C).all():
++            raise FloatingPointError("raw H2-DETR match cost nonfinite")
+ 
+         sizes = [len(v["boxes"]) for v in targets]
+ 

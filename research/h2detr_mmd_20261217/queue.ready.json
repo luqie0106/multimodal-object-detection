@@ -1,0 +1,46 @@
+{
+  "id": "astra-h2detr-20261217a",
+  "authorized": true,
+  "authorization": "Sentinel_5fa7eece7e6c81918e95e0325ec9c3f8",
+  "cwd": "/home/luqie/projects/mmd/runs/research/astra-h2detr-prep-20261217a/v1",
+  "gpu": false,
+  "directory": "/home/luqie/projects/mmd/runs/research/astra-h2detr-20261217a/fifo",
+  "terminal_receipt": "result/complete.json",
+  "stages": [
+    {
+      "name": "train",
+      "argv": [
+        "/usr/bin/systemd-run",
+        "--user",
+        "--wait",
+        "--pipe",
+        "--collect",
+        "--unit=mmd-astra-h2detr-20261217a",
+        "--service-type=exec",
+        "-p",
+        "MemoryMax=10G",
+        "-p",
+        "MemorySwapMax=0",
+        "-p",
+        "CPUQuota=200%",
+        "-p",
+        "Nice=8",
+        "-p",
+        "IOWeight=35",
+        "-p",
+        "RuntimeMaxSec=7500",
+        "-p",
+        "TimeoutStopSec=10",
+        "-p",
+        "UMask=0077",
+        "-p",
+        "WorkingDirectory=/home/luqie/projects/mmd/runs/research/astra-h2detr-prep-20261217a/v1",
+        "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/astra-h2detr-prep-20261217a/v1/launch.py",
+        "--supervise",
+        "Sentinel_5fa7eece7e6c81918e95e0325ec9c3f8"
+      ]
+    }
+  ]
+}

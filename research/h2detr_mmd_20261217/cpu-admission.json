@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "source_commit": "decdc730f7b0a711d5f36fcd1bb0b4713b73b694",
+  "variant": "M",
+  "parent_sha256": "a2a07513eed245bfccec1f78270666a8bc8e37a8c3ac2ccabde88490e1ba433b",
+  "smoke": {
+    "variant": "M",
+    "source_parent_sha256": "a2a07513eed245bfccec1f78270666a8bc8e37a8c3ac2ccabde88490e1ba433b",
+    "source_parent_bytes": 80080343,
+    "tensors": 693,
+    "reset": [
+      "decoder.anchors",
+      "decoder.valid_mask",
+      "decoder.denoising_class_embed.weight",
+      "decoder.enc_score_head.weight",
+      "decoder.enc_score_head.bias",
+      "decoder.dec_score_head.0.weight",
+      "decoder.dec_score_head.0.bias",
+      "decoder.dec_score_head.1.weight",
+      "decoder.dec_score_head.1.bias",
+      "decoder.dec_score_head.2.weight",
+      "decoder.dec_score_head.2.bias",
+      "decoder.dec_score_head.3.weight",
+      "decoder.dec_score_head.3.bias"
+    ],
+    "parameters": 19891482,
+    "trainable": 19891480,
+    "loss": 59.609174728393555,
+    "grad_norm": 516.6749267578125,
+    "rows": [
+      2,
+      6
+    ],
+    "cuda_initialized": false
+  }
+}
