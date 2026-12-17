@@ -1,0 +1,29 @@
+2026-12-17T11:08:33+08:00 luqie-TX-linux systemd[2156]: mmd-mature-replay-20261217a.service: Consumed 11min 16.659s CPU time over 11min 17.442s wall clock time, 2.2G memory peak.
+2026-12-17T11:22:02+08:00 luqie-TX-linux systemd[2156]: mmd-mature-rankhx-20261217a.service: Consumed 13min 27.222s CPU time over 13min 27.490s wall clock time, 2.4G memory peak.
+2026-12-17T11:25:44+08:00 luqie-TX-linux systemd[2156]: mmd-mature-joint-20261217a.service: Consumed 3min 35.970s CPU time over 3min 36.065s wall clock time, 2.3G memory peak.
+155712912	.
+BEGIN P2E2-REF cpu_s 28.734 wall_s 0.282
+BEGIN P2E2-FD05 cpu_s 106.137 wall_s 77.772
+BEGIN P13E2-P200 cpu_s 192.627 wall_s 164.298
+BEGIN P2E2-P200 cpu_s 248.513 wall_s 220.21
+BEGIN P13E2-W70 cpu_s 307.206 wall_s 278.933
+BEGIN P2E2-W70 cpu_s 402.281 wall_s 374.051
+BEGIN P13E2-FD05 cpu_s 498.21 wall_s 470.012
+BEGIN P2E2-K cpu_s 587.761 wall_s 559.597
+FINISHED 672.937015924 cpu_s 672.937 wall_s 644.802
+BEGIN rank cpu_s 30.123 wall_s 0.401
+B700_OOF A 70000 0.0 cpu_s 35.58 wall_s 5.862
+B700_OOF A-raw 70000 0.0 cpu_s 35.644 wall_s 5.927
+BEGIN hx cpu_s 45.186 wall_s 15.474
+PILOT P13E2 32 432.72015078969997 remaining 804.8004682119999 {'Y': 232956, 'W': 6370, 'X': 40367, 'pairs': 813721, 'HX_eligible': 6324, 'W-only_eligible': 6330} cpu_s 65.2 wall_s 35.493
+PILOT P2E2 32 406.3919657359 remaining 428.025288621 {'Y': 232956, 'W': 6359, 'X': 40549, 'pairs': 817253, 'HX_eligible': 6312, 'W-only_eligible': 6304} cpu_s 441.975 wall_s 412.348
+FINISHED 804.258010223 cpu_s 804.258 wall_s 774.71
+BEGIN combine cpu_s 28.643 wall_s 0.296
+B700_OOF A 70000 0.0 cpu_s 33.541 wall_s 5.198
+B700_OOF A-raw 70000 0.0 cpu_s 33.599 wall_s 5.256
+BEGIN share cpu_s 53.847 wall_s 25.546
+BEGIN P13E2-share 0.23529411764705882 cpu_s 54.241 wall_s 25.939
+BEGIN P2E2-share 0.2597402597402597 cpu_s 132.205 wall_s 103.915
+GEOMETRY P13E2 {'W-only': {'shared_geometry': 54955, 'lost': 5014, 'added': 5007, 'old_total': 59969, 'new_total': 59962}, 'HX': {'shared_geometry': 31784, 'lost': 28185, 'added': 28179, 'old_total': 59969, 'new_total': 59963}} cpu_s 212.174 wall_s 183.899
+GEOMETRY P2E2 {'W-only': {'shared_geometry': 54921, 'lost': 5029, 'added': 5015, 'old_total': 59950, 'new_total': 59936}, 'HX': {'shared_geometry': 31770, 'lost': 28180, 'added': 28168, 'old_total': 59950, 'new_total': 59938}} cpu_s 212.423 wall_s 184.147
+FINISHED 212.447231058 cpu_s 212.447 wall_s 184.172
