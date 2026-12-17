@@ -1,0 +1,53 @@
+{
+  "systemd": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "FragmentPath": "/home/luqie/.config/systemd/user/mmd-training-queue.service",
+    "UnitFileState": "enabled",
+    "Restart": "on-failure",
+    "MainPID": "286390",
+    "MemoryMax": "10737418240",
+    "MemorySwapMax": "0",
+    "linger": "yes"
+  },
+  "paused": false,
+  "queue": [
+    {
+      "index": 76,
+      "id": "hx-top200-realhs-20261217a",
+      "status": "running",
+      "stage": 0,
+      "directory": "/home/luqie/projects/mmd/runs/production/hx-top200-realhs-20261217a/fifo"
+    },
+    {
+      "index": 77,
+      "id": "mature-endpoints-stage2-20261217a",
+      "status": "queued",
+      "stage": 0,
+      "directory": "/home/luqie/projects/mmd/runs/research/mature-replay-20261217a/stage2/fifo"
+    },
+    {
+      "index": 78,
+      "id": "astra-dense1400-20261217a",
+      "status": "queued",
+      "stage": 0,
+      "directory": "/home/luqie/projects/mmd/runs/research/astra-dense1400-20261217a/fifo",
+      "matches_task_file": true,
+      "stages": [
+        "train_export",
+        "fixed_pool"
+      ]
+    },
+    {
+      "index": 79,
+      "id": "astra-k-transfer-20261217a",
+      "status": "queued",
+      "stage": 0,
+      "directory": "/home/luqie/projects/mmd/runs/research/astra-k-transfer-20261217a/fifo",
+      "matches_task_file": true,
+      "stages": [
+        "dual_factorial"
+      ]
+    }
+  ]
+}

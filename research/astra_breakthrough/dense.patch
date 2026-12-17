@@ -1,0 +1,38 @@
+--- train_formal.py
++++ train_formal.py
+@@ -33,6 +33,8 @@
+ )
+ from export_final_h600 import run_export
+ from formal_loop import FINAL_POLICY, TrainingGuard, formal_fit
++from dense1400 import attach, native_ema
++FINAL_POLICY += "+dense1400-aac0974"
+ from train_admission import (
+     acquire_gpu_lock,
+     gpu_snapshot,
+@@ -238,6 +240,7 @@
+                 raise ValueError("resume checkpoint initialization receipt changed")
+             if solver.scaler is None or solver.scaler.is_enabled():
+                 solver.scaler = torch.amp.GradScaler("cuda", enabled=False)
++            attach(solver, torch)
+             result = original_load_resume(str(path))
+             restore_formal_rng(saved_state["ecdet_training_rng"], solver, torch)
+             return result
+@@ -263,6 +266,7 @@
+                 return
+             if resume is None:
+                 init = initialize_fresh_solver(solver, weights)
++                attach(solver, torch)
+                 identity["initialization"] = init
+             else:
+                 if not identity["initialization"]:
+@@ -354,6 +358,10 @@
+             stream.flush()
+             os.fsync(stream.fileno())
+         temporary.replace(final_path)
++        if solver.ema.updates != 35000 or solver.last_epoch != 49:
++            raise RuntimeError("Dense1400 incomplete Final")
++        torch.save(dict(ema=dict(module=native_ema(solver),updates=35000), last_epoch=49),
++                   output / "final-native-ema.pth")
+         attempt.update({
+             "status": "passed", "final_checkpoint": str(final_path),
+             "final_checkpoint_bytes": final_path.stat().st_size,

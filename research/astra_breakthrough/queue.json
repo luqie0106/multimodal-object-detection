@@ -1,0 +1,68 @@
+{
+  "id": "astra-dense1400-20261217a",
+  "authorized": true,
+  "authorization": "Owner explicitly approved Dense1400 after prior FIFO tasks on 2026-12-17. Train1400 only, 50 epochs, Final EMA export and P2E2/P13E2 CPU scoring.",
+  "cwd": "/home/luqie/projects/mmd/runs/research/astra-dense1400-20261217a",
+  "directory": "/home/luqie/projects/mmd/runs/research/astra-dense1400-20261217a/fifo",
+  "gpu": false,
+  "checkpoint": "/home/luqie/projects/mmd/runs/research/astra-dense1400-20261217a/train/last.pth",
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "HF_HUB_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1"
+  },
+  "stages": [
+    {
+      "name": "train_export",
+      "argv": [
+        "/usr/bin/timeout",
+        "--kill-after=45s",
+        "25200s",
+        "/bin/bash",
+        "/home/luqie/projects/mmd/runs/research/astra-dense1400-20261217a/train.sh",
+        "--output-dir",
+        "/home/luqie/projects/mmd/runs/research/astra-dense1400-20261217a/train"
+      ],
+      "resume_argv": [
+        "/usr/bin/timeout",
+        "--kill-after=45s",
+        "25200s",
+        "/bin/bash",
+        "/home/luqie/projects/mmd/runs/research/astra-dense1400-20261217a/train.sh",
+        "--output-dir",
+        "/home/luqie/projects/mmd/runs/research/astra-dense1400-20261217a/train",
+        "--resume",
+        "/home/luqie/projects/mmd/runs/research/astra-dense1400-20261217a/train/last.pth"
+      ]
+    },
+    {
+      "name": "fixed_pool",
+      "argv": [
+        "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/astra-dense1400-20261217a/fixed_pool.py",
+        "--root",
+        "/home/luqie/projects/mmd",
+        "--input-run",
+        "/home/luqie/projects/mmd/runs/research/astra-dense1400-20261217a/train",
+        "--out",
+        "/home/luqie/projects/mmd/runs/research/astra-dense1400-20261217a/fixed_pool",
+        "--workers",
+        "1"
+      ],
+      "resume_argv": [
+        "/home/luqie/projects/mmd/runs/ops/r45-production-20261207/prodenv/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/astra-dense1400-20261217a/fixed_pool.py",
+        "--root",
+        "/home/luqie/projects/mmd",
+        "--input-run",
+        "/home/luqie/projects/mmd/runs/research/astra-dense1400-20261217a/train",
+        "--out",
+        "/home/luqie/projects/mmd/runs/research/astra-dense1400-20261217a/fixed_pool",
+        "--workers",
+        "1"
+      ]
+    }
+  ]
+}

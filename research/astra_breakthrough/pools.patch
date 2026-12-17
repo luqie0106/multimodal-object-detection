@@ -1,0 +1,40 @@
+--- fixed_pool.py
++++ fixed_pool.py
+@@ -55,8 +55,10 @@
+     # candidates enter WBF; there is no premature Top100 cap on this stream.
+     cand['ECDet']={s:nms([b for b in bank[s] if b.confidence>=.001],.7) for s in stems}
+     plan={'recipe':'V38-dual22/44-control-ECDet2','ecdet_weight':2,
+-          'policy':'replace Final50 ECDet slot with IRX Final50; all other members, heads and postprocessing fixed',
++          'policy':'replace Final50 ECDet slot with Dense1400 Final50; all other members, heads and postprocessing fixed',
+           'ecdet_raw_sha256':C.sha(ep),'environment':env,'test1000_read':False,'head_fits':0}
++    if (out/'plan.json').exists() and P.read(out/'plan.json')!=plan:
++        raise ValueError('Select a new output directory for another candidate')
+     C.write(out/'plan.json',plan)
+     results=P.read(out/'summary.json') if (out/'summary.json').exists() else {}
+     def setup(v):
+@@ -73,6 +75,7 @@
+     setup('V38')
+     historical=root/'runs/ops/ecdet-closeout-fusion-20261210/results'
+     frozen=P.read(historical/'summary.json')
++    irx=P.read(root/'runs/research/irx-r12-20261213a/train/fixed_pool/summary.json')
+     with cf.ProcessPoolExecutor(max_workers=a.workers,mp_context=mp.get_context('fork')) as pool:
+         for label,variant in (("P2E2","dual22"),("P13E2","dual44")):
+             key=f"V38-{variant}-control-ECDet2"
+@@ -92,12 +95,14 @@
+                 return {**{k:100*m[k] for k in METRICS},
+                         "light":100*m["per_class"]["light"]["AP50-95"]}
+             prev,now=compact(ref['metrics']),compact(met)
+-            results[label]=dict(recipe=job,slot="ECDet weight 2 := IRX real",reference_pct=prev,
+-                                irx_pct=now,delta_pp={k:now[k]-prev[k] for k in prev},
++            results[label]=dict(recipe=job,slot="ECDet weight 2 := Dense1400",reference_pct=prev,
++                                irx_reference_pct=irx[label]['irx_pct'],
++                                delta_vs_irx_pp={k:now[k]-irx[label]['irx_pct'][k] for k in prev},
++                                dense_pct=now,delta_pp={k:now[k]-prev[k] for k in prev},
+                                 sha256=C.sha(p),seconds=time.monotonic()-t0)
+             C.write(directory/'result.json',dict(metrics=met, **results[label]))
+             C.write(out/'summary.json',results)
+-            print(label,results[label]["delta_pp"],flush=True)
++            print(label,'vs IRX',results[label]['delta_vs_irx_pp'],'vs RGB',results[label]['delta_pp'],flush=True)
+     C.write(out/'complete.json',dict(pools=results,exit_code=0,test1000_read=False))
+ if __name__=='__main__':
+     p=argparse.ArgumentParser();p.add_argument('--root',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--input-run',type=Path,required=True);p.add_argument('--workers',type=int,default=2);main(p.parse_args())

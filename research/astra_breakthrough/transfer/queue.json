@@ -1,0 +1,37 @@
+{
+  "id": "astra-k-transfer-20261217a",
+  "cwd": "/home/luqie/projects/mmd",
+  "directory": "/home/luqie/projects/mmd/runs/research/astra-k-transfer-20261217a/fifo",
+  "gpu": false,
+  "authorized": true,
+  "authorization": "Owner 2026-12-17: extend mature H600 dual-pool factorial in remaining stage2 budget, one F_A K crop export up to 600 windows / 3 min, extra 30 minutes if necessary. No training, Test1000 or production.",
+  "stages": [
+    {
+      "name": "dual_factorial",
+      "argv": [
+        "/usr/bin/systemd-run",
+        "--user",
+        "--wait",
+        "--pipe",
+        "--collect",
+        "--unit=mmd-astra-k-transfer-20261217a",
+        "--working-directory=/home/luqie/projects/mmd",
+        "-p",
+        "Nice=19",
+        "-p",
+        "CPUAffinity=6 7",
+        "-p",
+        "IOSchedulingClass=idle",
+        "-p",
+        "MemoryMax=6G",
+        "-p",
+        "MemorySwapMax=0",
+        "-p",
+        "RuntimeMaxSec=7200",
+        "/usr/bin/python3",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/astra-k-transfer-20261217a/control.py"
+      ]
+    }
+  ]
+}
