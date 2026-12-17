@@ -16,7 +16,10 @@ ARMS = ("REF","I","R","P")
 
 def sha(path):
     with path.open("rb") as f:
-        return hashlib.file_digest(f, "sha256").hexdigest()
+        h = hashlib.sha256()
+        for block in iter(lambda: f.read(1<<20), b""):
+            h.update(block)
+        return h.hexdigest()
 
 
 def main():

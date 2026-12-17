@@ -109,8 +109,9 @@ def probe(net, cfg, rgb, ir, left_steps, left_rows):
     row_s = (time.monotonic() - t0) / 8
     # C3 native intermediate indexes are consumed by the actual detector.
     captures = []
-    h = net.trunk.blocks[11].register_forward_hook(
-        lambda _m, _i, o: captures.append(o[:, 5:].detach().clone()) and None)
+    def save_tap(_m, _i, output):
+        captures.append(output[:, 5:].detach().clone())
+    h = net.trunk.blocks[11].register_forward_hook(save_tap)
     try:
         with torch.no_grad():
             net(rgb, ir, enabled=False)
@@ -296,7 +297,8 @@ def export(args, out, net, cfg):
         json.dump(rows, f, allow_nan=False)
     receipt(out/"exported.json", dict(ok=True, arm=args.arm, split="H600", images=len(rows),
         checkpoint_sha256=trained[args.arm]["checkpoint_sha256"], candidate_sha256=parent.sha256(cp),
-        precision="fp32", raw_topk=300, nms=False, shape=[1024,1024], elapsed=time.monotonic()-started, cpu_s=cpu_clock()))
+        precision="fp32", raw_topk=300, nms=False, shape=[1024,1024], elapsed=time.monotonic()-started, cpu_s=cpu_clock(),
+        reserved=torch.cuda.max_memory_reserved()))
 
 
 def main():
