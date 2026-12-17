@@ -1,0 +1,36 @@
+{
+  "torch": "2.10.0",
+  "synthetic_trunk_only": true,
+  "arms": {
+    "I": {
+      "zero_exact_fp32_bf16": true,
+      "changed_last_patch_max_abs": 2.4437904357910156e-06,
+      "grads_after_perturbation": {
+        "q.weight": 8.417639502100727e-11,
+        "k.weight": 7.432061910339627e-11,
+        "v.weight": 5.5421388367449254e-08,
+        "out.weight": 3.486102428951199e-08
+      }
+    },
+    "R": {
+      "zero_exact_fp32_bf16": true,
+      "changed_last_patch_max_abs": 2.5033950805664062e-06,
+      "grads_after_perturbation": {
+        "q.weight": 1.3818890476358092e-10,
+        "k.weight": 1.1628516899397923e-10,
+        "v.weight": 5.912377432082394e-08,
+        "out.weight": 3.605807563644703e-08
+      }
+    },
+    "P": {
+      "zero_exact_fp32_bf16": true,
+      "changed_last_patch_max_abs": 2.384185791015625e-06,
+      "grads_after_perturbation": {
+        "q.weight": 3.3910811936266327e-09,
+        "k.weight": 3.370939527513883e-09,
+        "v.weight": 5.4865687104665994e-08,
+        "out.weight": 3.446244178917368e-08
+      }
+    }
+  }
+}

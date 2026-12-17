@@ -1,0 +1,19 @@
+{
+  "state": "CPU_PREP_ONLY",
+  "prototype": "Reg-IR8",
+  "execution_authorized": false,
+  "mother": "C3 DEIMv2-X RGB Train1400 fixed Final100 EMA",
+  "mother_sha256": "cb8e887c7579c86ac440701591efd98abe182de867f286fae692eb06d43841be",
+  "arms": ["I", "R", "P"],
+  "block_index_zero_based": 8,
+  "rank": 96,
+  "updates_per_arm": 1400,
+  "seed": 20261216,
+  "gpu_minutes_proposed": 60,
+  "cpu_core_minutes_proposed": 100,
+  "wall_minutes_proposed": 90,
+  "ram_gib_proposed": 9,
+  "cuda_reserved_gib_proposed": 6.6,
+  "new_disk_gib_proposed": 2,
+  "phases": ["train:I", "train:R", "train:P", "export-h600:I", "export-h600:R", "export-h600:P", "frozen-h600-score"]
+}
