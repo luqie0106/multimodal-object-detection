@@ -11,13 +11,13 @@
 
 ## 已完成 / 尚待完成
 
-- `test_geometry.py` 两项 CPU 测试通过：镜像往返、裁剪、排序保留及类/分数异常拦截；坐标契约与现有 `r38_r39_evaluate.unpack` 匹配。
+- `test_geometry.py` 两项 CPU 测试通过：镜像往返、裁剪及类/分数异常拦截；坐标契约与现有 `r38_r39_evaluate.unpack` 匹配。
 - 真实生产后端源码与三个冻结资产清单，以只读方式从天选获取到隔离 fixture 项目；组件 SHA 全通过。使用模拟 EMA 标识及资源参数执行 materializer，实际生成完整独立目录，生成前编译所有 Python。未读取 Test1000、未运行其融合或 SAM、未读取初始权重内容。
-- 权重同步：`weight_inventory.py` 只 stat 五个官方文件；大小以 release v1 API 官方资产对照。首次检查只到 VisDrone-M，80,080,343 字节符合 release 元数据；训练代理统一完成一次真实 SHA / 有限加载，不重复读大文件。其余权重以实际同步为准。
+- 权重同步：`weight_inventory.py` 只 stat 五个官方文件；大小以 release v1 API 官方资产对照。首次检查只到 VisDrone-M，80,080,343 字节符合 release 元数据；训练代理已完成一次真实 SHA 及 1024 全原生 CPU loss/AdamW，不重复读大文件。其余权重以实际同步为准。
 - 等待**完整训练终态与 EMA**，再在真实 TX 环境对一个合成 RGB 执行模型/后处理和双视图 smoke。没有已训练 EMA，不可把本次契约测试写成真实推理准入。正式 GPU 投资须独立批准；首 32 图计入预算并外推，待估实测 GPU、墙钟、显存，不照抄论文 TensorRT 速度。
 
 ## 后续操作（需有生产授权与资源）
 
-提供只读 manifest：`approval`（实际生产授权）、`implementation`（本实现 SHA）、`source_commit`（官方 pin）、`variant`、`config`、`endpoint`（项目内路径）、`endpoint_sha256`、`parent_sha256`、`optimizer_steps`、`upstream`（项目内路径）、`upstream_manifest`（在 upstream 父目录，相对文件名）、`upstream_manifest_sha256`、`limits`（单位见代码）。`upstream_manifest` 使用 `{"commit":"<official SHA>","files":{"relative/path":"SHA256"}}`，文件列表完整覆盖可加载的 Python 与配置。
+提供只读 manifest：`approval`（实际生产授权）、`implementation`（本实现 SHA）、`source_commit`（官方 pin）、`variant`、`config`、`endpoint`（项目内路径）、`endpoint_sha256`、`parent_sha256`、`optimizer_steps`、`upstream`（项目内路径）、`upstream_manifest`（在 upstream 父目录，相对文件名）、`upstream_manifest_sha256`、`limits`（单位见代码）。`upstream_manifest` 使用 `{"source_commit":"<official SHA>","files":{"relative/path":"SHA256"}}`，文件列表完整覆盖可加载的 Python 与配置。
 
 `materialize.py --root <项目根> --manifest <manifest.json>` 只生成独立目录，不起服务。使用实际训练相同隔离环境执行 `CUDA_VISIBLE_DEVICES='' python -B <source>/native.py smoke`，工作目录为项目根，回执与 endpoint SHA 相绑定。只在通过真实 smoke、预算与数据访问获批后，才用 `one_shot.py spec` 生成原 FIFO 任务，由协调方单独登记。继承的正式服务墙钟硬限不超过 2095 秒；若实际生产资源需要放大，另行核实授权再调整，不自动更改固定上限。

@@ -48,7 +48,7 @@ def load_bundle(root, spec, device):
     source=upstream.parent/spec['upstream_manifest']
     assert sha(source)==spec['upstream_manifest_sha256']
     seal=json.loads(source.read_text())
-    assert seal['commit']==PIN
+    assert seal['source_commit']==PIN
     assert all(sha(upstream/k)==v for k,v in seal['files'].items())
     actual={str(p.relative_to(upstream)) for p in upstream.rglob('*') if p.is_file()
             and p.suffix in ('.py','.yaml','.yml') and '__pycache__' not in p.parts}
