@@ -1,0 +1,412 @@
+{
+  "scope": "Only C4/XFinal AP90/95 late-loss image union in each sealed mature pool. Conditional, not all pairs.",
+  "metrics_sha": "a9f7afcfd1c1c5b43c08286a56f7b8fad21b4e198a60b3f181962b6842aa53e8",
+  "images": {
+    "P2E2": 185,
+    "P13E2": 183
+  },
+  "stages": {
+    "P2E2/C4/8": {
+      "geometry_unreachable": 0,
+      "admission_pre200": 0,
+      "nms": 106,
+      "top100": 8,
+      "matching": 0,
+      "geometry_n": {
+        "owner_missing": 0,
+        "owner_sub_threshold": 0,
+        "owner_sub_threshold_multimember": 0
+      }
+    },
+    "P2E2/C4/9": {
+      "geometry_unreachable": 0,
+      "admission_pre200": 0,
+      "nms": 98,
+      "top100": 0,
+      "matching": 0,
+      "geometry_n": {
+        "owner_missing": 0,
+        "owner_sub_threshold": 0,
+        "owner_sub_threshold_multimember": 0
+      }
+    },
+    "P2E2/XFinal/8": {
+      "geometry_unreachable": 70,
+      "admission_pre200": 0,
+      "nms": 35,
+      "top100": 2,
+      "matching": 0,
+      "geometry_n": {
+        "owner_missing": 0,
+        "owner_sub_threshold": 70,
+        "owner_sub_threshold_multimember": 70
+      }
+    },
+    "P2E2/XFinal/9": {
+      "geometry_unreachable": 51,
+      "admission_pre200": 0,
+      "nms": 26,
+      "top100": 0,
+      "matching": 0,
+      "geometry_n": {
+        "owner_missing": 0,
+        "owner_sub_threshold": 51,
+        "owner_sub_threshold_multimember": 51
+      }
+    },
+    "P13E2/C4/8": {
+      "geometry_unreachable": 0,
+      "admission_pre200": 0,
+      "nms": 104,
+      "top100": 7,
+      "matching": 0,
+      "geometry_n": {
+        "owner_missing": 0,
+        "owner_sub_threshold": 0,
+        "owner_sub_threshold_multimember": 0
+      }
+    },
+    "P13E2/C4/9": {
+      "geometry_unreachable": 0,
+      "admission_pre200": 0,
+      "nms": 97,
+      "top100": 1,
+      "matching": 0,
+      "geometry_n": {
+        "owner_missing": 0,
+        "owner_sub_threshold": 0,
+        "owner_sub_threshold_multimember": 0
+      }
+    },
+    "P13E2/XFinal/8": {
+      "geometry_unreachable": 68,
+      "admission_pre200": 0,
+      "nms": 40,
+      "top100": 2,
+      "matching": 0,
+      "geometry_n": {
+        "owner_missing": 0,
+        "owner_sub_threshold": 68,
+        "owner_sub_threshold_multimember": 68
+      }
+    },
+    "P13E2/XFinal/9": {
+      "geometry_unreachable": 48,
+      "admission_pre200": 0,
+      "nms": 25,
+      "top100": 0,
+      "matching": 0,
+      "geometry_n": {
+        "owner_missing": 0,
+        "owner_sub_threshold": 48,
+        "owner_sub_threshold_multimember": 48
+      }
+    }
+  },
+  "control_counts": {
+    "P2E2/8/C4_victim/neither": 12168,
+    "P2E2/8/C4_victim/neither/same_c4_evidence": 11936,
+    "P2E2/9/C4_victim/neither": 12537,
+    "P2E2/9/C4_victim/neither/same_c4_evidence": 12300,
+    "P2E2/8/C4_victim/both_overlap": 448,
+    "P2E2/8/C4_victim/both_overlap/same_c4_evidence": 444,
+    "P2E2/8/C4_victim/victim_only": 116,
+    "P2E2/8/C4_victim/victim_only/same_c4_evidence": 114,
+    "P2E2/8/C4_victim/suppressor_only": 78,
+    "P2E2/8/C4_victim/suppressor_only/same_c4_evidence": 77,
+    "P2E2/8/C4_victim/neither/credit_flips": 83,
+    "P2E2/8/C4_victim/neither/same_c4_and_credit_flips": 78,
+    "P2E2/9/C4_victim/neither/credit_flips": 85,
+    "P2E2/9/C4_victim/neither/same_c4_and_credit_flips": 79,
+    "P2E2/8/other_victim/neither": 245,
+    "P2E2/9/other_victim/neither": 245,
+    "P2E2/9/C4_victim/both_overlap": 108,
+    "P2E2/9/C4_victim/both_overlap/same_c4_evidence": 108,
+    "P2E2/9/C4_victim/victim_only": 103,
+    "P2E2/9/C4_victim/victim_only/same_c4_evidence": 102,
+    "P2E2/9/C4_victim/suppressor_only": 62,
+    "P2E2/9/C4_victim/suppressor_only/same_c4_evidence": 61,
+    "P2E2/8/other_victim/neither/credit_flips": 2,
+    "P2E2/9/other_victim/neither/credit_flips": 2,
+    "P2E2/8/C4_victim/victim_only/credit_flips": 1,
+    "P2E2/8/C4_victim/suppressor_only/credit_flips": 1,
+    "P2E2/8/C4_victim/suppressor_only/same_c4_and_credit_flips": 1,
+    "P13E2/8/C4_victim/neither": 11629,
+    "P13E2/8/C4_victim/neither/same_c4_evidence": 11372,
+    "P13E2/9/C4_victim/neither": 11996,
+    "P13E2/9/C4_victim/neither/same_c4_evidence": 11734,
+    "P13E2/8/C4_victim/both_overlap": 440,
+    "P13E2/8/C4_victim/both_overlap/same_c4_evidence": 436,
+    "P13E2/8/C4_victim/victim_only": 112,
+    "P13E2/8/C4_victim/victim_only/same_c4_evidence": 110,
+    "P13E2/8/C4_victim/suppressor_only": 77,
+    "P13E2/8/C4_victim/suppressor_only/same_c4_evidence": 76,
+    "P13E2/8/C4_victim/neither/credit_flips": 72,
+    "P13E2/8/C4_victim/neither/same_c4_and_credit_flips": 66,
+    "P13E2/9/C4_victim/neither/credit_flips": 74,
+    "P13E2/9/C4_victim/neither/same_c4_and_credit_flips": 67,
+    "P13E2/8/other_victim/neither": 271,
+    "P13E2/9/other_victim/neither": 271,
+    "P13E2/9/C4_victim/both_overlap": 105,
+    "P13E2/9/C4_victim/both_overlap/same_c4_evidence": 105,
+    "P13E2/9/C4_victim/victim_only": 101,
+    "P13E2/9/C4_victim/victim_only/same_c4_evidence": 100,
+    "P13E2/9/C4_victim/suppressor_only": 56,
+    "P13E2/9/C4_victim/suppressor_only/same_c4_evidence": 55,
+    "P13E2/8/other_victim/neither/credit_flips": 4,
+    "P13E2/9/other_victim/neither/credit_flips": 4,
+    "P13E2/8/C4_victim/victim_only/credit_flips": 1,
+    "P13E2/8/C4_victim/suppressor_only/credit_flips": 1,
+    "P13E2/8/C4_victim/suppressor_only/same_c4_and_credit_flips": 1
+  },
+  "contracts": {
+    "only_aggregate": true,
+    "pair_rows_or_gt_not_distributed": true
+  },
+  "counts": {
+    "late_gt_case_rows": 551,
+    "conditional_comparison_rows": 705
+  },
+  "nms": {
+    "P2E2/C4/AP90": {
+      "gt_cases": 106,
+      "pairs": 123,
+      "relation_kind_counts": {
+        "C4→WBF": 107,
+        "Best→WBF": 16
+      },
+      "c4_member_suppressor": 123,
+      "stronger_victim_realcredit": 0,
+      "suppressor_top100": 123,
+      "median_mutual_iou": 0.9393144905905892,
+      "field_medians": {
+        "p": {
+          "victim": 0.07991889854530235,
+          "suppressor": 0.8007103313099254
+        },
+        "credit": {
+          "victim": 0.02289953901911877,
+          "suppressor": 0.6644985714806452
+        },
+        "s0": {
+          "victim": 0.04254915623877067,
+          "suppressor": 0.7231798624654872
+        },
+        "gt_iou": {
+          "victim": 0.9168406367027309,
+          "suppressor": 0.886045614745891
+        }
+      }
+    },
+    "P2E2/C4/AP95": {
+      "gt_cases": 98,
+      "pairs": 125,
+      "relation_kind_counts": {
+        "C4→WBF": 98,
+        "Best→WBF": 27
+      },
+      "c4_member_suppressor": 125,
+      "stronger_victim_realcredit": 0,
+      "suppressor_top100": 125,
+      "median_mutual_iou": 0.9624876662902244,
+      "field_medians": {
+        "p": {
+          "victim": 0.09017116992504566,
+          "suppressor": 0.8599048311060126
+        },
+        "credit": {
+          "victim": 0.026116582967606997,
+          "suppressor": 0.786029141280855
+        },
+        "s0": {
+          "victim": 0.047105359852849846,
+          "suppressor": 0.8019560778869941
+        },
+        "gt_iou": {
+          "victim": 0.9606895418340117,
+          "suppressor": 0.9401647435644646
+        }
+      }
+    },
+    "P2E2/XFinal/AP90": {
+      "gt_cases": 35,
+      "pairs": 40,
+      "relation_kind_counts": {
+        "C4→WBF": 22,
+        "Best→WBF": 18
+      },
+      "c4_member_suppressor": 38,
+      "stronger_victim_realcredit": 0,
+      "suppressor_top100": 40,
+      "median_mutual_iou": 0.9407171690153444,
+      "field_medians": {
+        "p": {
+          "victim": 0.08472064872840782,
+          "suppressor": 0.7892575325903954
+        },
+        "credit": {
+          "victim": 0.01909861887425946,
+          "suppressor": 0.6737335794723663
+        },
+        "s0": {
+          "victim": 0.039416433373675265,
+          "suppressor": 0.7256179412635355
+        },
+        "gt_iou": {
+          "victim": 0.9188968496007754,
+          "suppressor": 0.8895063397312052
+        }
+      }
+    },
+    "P2E2/XFinal/AP95": {
+      "gt_cases": 26,
+      "pairs": 34,
+      "relation_kind_counts": {
+        "Best→WBF": 15,
+        "C4→WBF": 19
+      },
+      "c4_member_suppressor": 33,
+      "stronger_victim_realcredit": 0,
+      "suppressor_top100": 34,
+      "median_mutual_iou": 0.9637453248532213,
+      "field_medians": {
+        "p": {
+          "victim": 0.09106523650033133,
+          "suppressor": 0.8813575413319972
+        },
+        "credit": {
+          "victim": 0.02973666636530655,
+          "suppressor": 0.8277337504158446
+        },
+        "s0": {
+          "victim": 0.05311651441433647,
+          "suppressor": 0.8345585536553539
+        },
+        "gt_iou": {
+          "victim": 0.9629615662279586,
+          "suppressor": 0.9432527631778864
+        }
+      }
+    },
+    "P13E2/C4/AP90": {
+      "gt_cases": 104,
+      "pairs": 120,
+      "relation_kind_counts": {
+        "C4→WBF": 105,
+        "Best→WBF": 15
+      },
+      "c4_member_suppressor": 120,
+      "stronger_victim_realcredit": 0,
+      "suppressor_top100": 120,
+      "median_mutual_iou": 0.9372314971158255,
+      "field_medians": {
+        "p": {
+          "victim": 0.07203908527598661,
+          "suppressor": 0.8112130094976986
+        },
+        "credit": {
+          "victim": 0.02221076810136257,
+          "suppressor": 0.6760103782677811
+        },
+        "s0": {
+          "victim": 0.03960586488878161,
+          "suppressor": 0.7344261334983726
+        },
+        "gt_iou": {
+          "victim": 0.9167568650174189,
+          "suppressor": 0.8837243387157676
+        }
+      }
+    },
+    "P13E2/C4/AP95": {
+      "gt_cases": 97,
+      "pairs": 124,
+      "relation_kind_counts": {
+        "C4→WBF": 97,
+        "Best→WBF": 27
+      },
+      "c4_member_suppressor": 124,
+      "stronger_victim_realcredit": 0,
+      "suppressor_top100": 124,
+      "median_mutual_iou": 0.960674599130626,
+      "field_medians": {
+        "p": {
+          "victim": 0.08181059500750373,
+          "suppressor": 0.8641463251674877
+        },
+        "credit": {
+          "victim": 0.02216588864604771,
+          "suppressor": 0.7881881187725346
+        },
+        "s0": {
+          "victim": 0.041978888730626024,
+          "suppressor": 0.8095484358898568
+        },
+        "gt_iou": {
+          "victim": 0.9603287634412905,
+          "suppressor": 0.9394186344314981
+        }
+      }
+    },
+    "P13E2/XFinal/AP90": {
+      "gt_cases": 40,
+      "pairs": 47,
+      "relation_kind_counts": {
+        "C4→WBF": 27,
+        "Best→WBF": 20
+      },
+      "c4_member_suppressor": 44,
+      "stronger_victim_realcredit": 0,
+      "suppressor_top100": 47,
+      "median_mutual_iou": 0.9391521407477583,
+      "field_medians": {
+        "p": {
+          "victim": 0.07801848579855526,
+          "suppressor": 0.8194811203900505
+        },
+        "credit": {
+          "victim": 0.01878955643218807,
+          "suppressor": 0.7032777852411704
+        },
+        "s0": {
+          "victim": 0.036407952030029465,
+          "suppressor": 0.774932110459848
+        },
+        "gt_iou": {
+          "victim": 0.9197980183724596,
+          "suppressor": 0.8894701680101544
+        }
+      }
+    },
+    "P13E2/XFinal/AP95": {
+      "gt_cases": 25,
+      "pairs": 32,
+      "relation_kind_counts": {
+        "C4→WBF": 17,
+        "Best→WBF": 15
+      },
+      "c4_member_suppressor": 31,
+      "stronger_victim_realcredit": 0,
+      "suppressor_top100": 32,
+      "median_mutual_iou": 0.961699416162564,
+      "field_medians": {
+        "p": {
+          "victim": 0.08249439071206485,
+          "suppressor": 0.8861451639848597
+        },
+        "credit": {
+          "victim": 0.019664753348289436,
+          "suppressor": 0.8297725483971887
+        },
+        "s0": {
+          "victim": 0.041434508384662894,
+          "suppressor": 0.8470314711882171
+        },
+        "gt_iou": {
+          "victim": 0.9629615662279586,
+          "suppressor": 0.942665694690108
+        }
+      }
+    }
+  }
+}
