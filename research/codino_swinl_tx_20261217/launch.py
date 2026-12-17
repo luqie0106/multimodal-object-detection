@@ -7,26 +7,29 @@ RUN=ROOT/'runs/research/astra-codino-admission-20261217a'
 OUT=RUN/'result'
 UNIT='mmd-'+RUN.name
 def spec(yes):
-    return dict(id=RUN.name,authorized=yes,authorization=REF if yes else 'HOLD',cwd=str(HERE),gpu=False,
+    return dict(id=RUN.name,authorized=yes,authorization=REF if yes else 'HOLD',cwd=str(HERE),gpu=True,
        directory=str(RUN/'fifo'),terminal_receipt='result/complete.json',
-       stages=[dict(name='admission',argv=['/usr/bin/systemd-run','--user','--wait','--pipe','--collect',
-       '--unit='+UNIT,'--service-type=exec','-p','MemoryMax=9G','-p','MemoryHigh=7G','-p','MemorySwapMax=0',
-       '-p','CPUQuota=200%','-p','Nice=10','-p','IOWeight=25','-p','RuntimeMaxSec=680',
-       '-p','TimeoutStopSec=10','-p','UMask=0077','-p','WorkingDirectory='+str(HERE),str(PY),'-Bu',
-       str(HERE/'launch.py'),'--supervise',REF if yes else 'HOLD'])])
+       stages=[dict(name='admission',argv=[str(PY),'-Bu',str(HERE/'isolate.py'),REF if yes else 'HOLD'])])
 def superv():
-    sys.path.insert(0,str(ROOT/'runs/research/astra-dense1400-20261217a'))
-    from train_admission import acquire_gpu_lock
+    from isolate import lease
+    lease()
     cg=Path('/sys/fs/cgroup')/Path('/proc/self/cgroup').read_text().strip().split('::')[-1].lstrip('/')
     assert cg.name.startswith(UNIT)
     admission=json.loads((HERE/'cpu-admission.json').read_text())
     assert admission['status']=='PASS' and admission['cuda_initialized'] is False
     # Verify the actual staged code, not a conventional external wheel.
-    for n in ('fit.py','launch.py','probe.py','ops_bridge.py'):
+    for n in ('fit.py','launch.py','probe.py','ops_bridge.py','isolate.py'):
         s=next(x.split()[0] for x in (HERE/'SHA256SUMS').read_text().splitlines() if x.split()[-1]==n)
         assert sha(HERE/n)==s
     a=time.monotonic()
     OUT.mkdir(exist_ok=False,parents=True)
+    outer=Path('/proc/'+os.environ['MMD_CODINO_DISPATCH_PID']+'/cgroup').read_text().strip().split('::')[-1]
+    inner='/'+str(cg.relative_to('/sys/fs/cgroup'))
+    assert outer!=inner and cg.name.startswith(UNIT)
+    save(OUT/'worker-cgroup.json',dict(cgroup=inner,dispatcher_cgroup=outer,
+        memory_high=(cg/'memory.high').read_text().strip(),memory_max=(cg/'memory.max').read_text().strip(),
+        memory_swap_max=(cg/'memory.swap.max').read_text().strip(),
+        memory_oom_group=(cg/'memory.oom.group').read_text().strip()))
     r=dict(outcome='ENGINEERING_STOP',approval=REF,test1000_read=False,h600_read=False,exit_code=1)
     def cost():
         x=dict(s.split() for s in (cg/'cpu.stat').read_text().splitlines())
@@ -34,28 +37,21 @@ def superv():
            mem_peak=int((cg/'memory.peak').read_text()),
            disk_bytes=sum(f.stat().st_size for f in OUT.rglob('*') if f.is_file()))
     try:
-        lock,_=acquire_gpu_lock()
-        g=time.monotonic()
+        gt=float(os.environ['MMD_CODINO_GPU_T0'])
+        p=subprocess.Popen([str(PY),'-Bu',str(HERE/'probe.py'),str(OUT)],
+                           env=os.environ.copy())
         try:
-            env={**os.environ,'CUDA_VISIBLE_DEVICES':'0','MMD_CODINO_GPU_T0':str(g),'MMD_CODINO_AUTH':REF,
-               **dict.fromkeys(('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'),'1'),
-               'HF_HUB_OFFLINE':'1'}
-            p=subprocess.Popen([str(PY),'-Bu',str(HERE/'probe.py'),str(OUT),str(lock)],env=env,pass_fds=(lock,),start_new_session=True)
-            try:
-                while p.poll() is None:
-                    m=cost()
-                    if time.monotonic()-g>=587 or m['cpu_s']>=1150 or m['wall_s']>=665 or m['disk_bytes']>=2*(1<<30):
-                        raise RuntimeError(('cumulative hard guard',m))
-                    time.sleep(.5)
-                if p.returncode:raise RuntimeError('probe process exit '+str(p.returncode))
-            finally:
-                if p.poll() is None:
-                    os.killpg(p.pid,signal.SIGTERM)
-                    try:p.wait(timeout=4)
-                    except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);p.wait()
+            while p.poll() is None:
+                m=cost()
+                if time.monotonic()-gt>=553 or m['cpu_s']>=1110 or m['disk_bytes']>=2*(1<<30):
+                    raise RuntimeError(('cumulative hard guard',m))
+                time.sleep(.25)
+            if p.returncode:raise RuntimeError('probe process exit '+str(p.returncode))
         finally:
-            os.close(lock)
-            r['actual_gpu_hold_s']=time.monotonic()-g
+            if p.poll() is None:
+                p.terminate()
+                try:p.wait(timeout=3)
+                except subprocess.TimeoutExpired:p.kill();p.wait()
         result=json.loads((OUT/'probe.json').read_text())
         assert result['outcome']=='ADMITTED_NOT_LONG_TRAIN' and sha(OUT/'admission-model.pth')==result['probe_only_sha256']
         r.update(**result,exit_code=0)
@@ -63,7 +59,7 @@ def superv():
         r['error']=repr(e)
         raise
     finally:
-        r.update(cost());save(OUT/'complete.json',r)
+        r.update(cost());save(OUT/'service-result.json',r)
 if __name__=='__main__':
     q=sys.argv[1:]
     if q==['--draft']:print(json.dumps(spec(False),indent=2))

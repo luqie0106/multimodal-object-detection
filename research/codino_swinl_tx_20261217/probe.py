@@ -69,7 +69,7 @@ def attempt(torch,out,profile,deadline,expected,d):
                static_recommended_gpu_seconds_per_epoch=700*sec,probe_only_sha256=fit.sha(p),
                cpu_optimizer_state_bytes=opt.state_bytes if cpu_optim else 0,source=ident,
                fp32_loss_paths=fp,operators=dict(CALLS),**mem)
-def run(out,gpu_fd):
+def run(out):
     import cv2,torch
     torch.set_num_threads(1);torch.set_num_interop_threads(1);cv2.setNumThreads(1)
     assert torch.cuda.device_count()==1 and torch.cuda.is_bf16_supported()
@@ -79,7 +79,7 @@ def run(out,gpu_fd):
     t0=float(os.environ['MMD_CODINO_GPU_T0'])
     # Reserve time for synchronization and receipt/assets, separate from
     # supervisor's absolute 600-s kill guard.
-    due=t0+550
+    due=t0+532
     tries=[]
     for p in ('gpu_fused','cpu_adam','cpu_adam_cpu_saved'):
         if time.monotonic()>=due-45:break
@@ -99,12 +99,9 @@ def run(out,gpu_fd):
         return
     raise RuntimeError('full-model admission exhausted; no automatic freezing or resolution downgrade')
 if __name__=='__main__':
-    import fcntl
-    assert os.getenv('MMD_CODINO_AUTH')==fit.REF and len(sys.argv)==3
-    fd=int(sys.argv[2]); k=fit.ROOT/'runs/ops/mmd-next-stage-20261209.gpu.lock'
-    assert os.path.samefile('/proc/self/fd/'+str(fd),k)
-    fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
-    sys.path.insert(0,str(fit.ROOT/'runs/research/astra-dense1400-20261217a'))
-    from train_admission import gpu_snapshot
-    gpu_snapshot()
-    run(Path(sys.argv[1]),fd)
+    from isolate import lease
+    assert os.getenv('MMD_CODINO_AUTH')==fit.REF and len(sys.argv)==2
+    lease()
+    from isolate import gpu_snapshot
+    assert not gpu_snapshot()['compute_apps'],'CUDA context still active before Co-DINO probe'
+    run(Path(sys.argv[1]))
