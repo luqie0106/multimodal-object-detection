@@ -13,7 +13,7 @@ from torch.nn.functional import pad
 from prep import ROOT,JOB,WEIGHT,WEIGHT_SHA,NFEAT,STRIDE,check,sha,read,write
 from contract import sides, overlap, paired
 
-NREG=21
+NREG=19
 
 def rectangles(aa,bb,hw):
     h,w=hw

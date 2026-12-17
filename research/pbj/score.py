@@ -26,7 +26,7 @@ def features(data,vis):
     # normalization. Fixed pre-result Rademacher projection to equalize cost.
     p=np.random.default_rng(2026121701).choice([-1.,1.],(NFEAT,K)).astype(np.float32)/np.sqrt(NFEAT)
     n=len(data['pairs'])
-    arr=np.empty((n,21,K+1),np.float32)
+    arr=np.empty((n,19,K+1),np.float32)
     for i in range(0,n,1024):
         j=slice(i,min(i+1024,n))
         r=np.asarray(vis[j],dtype=np.float32)
@@ -211,7 +211,7 @@ def main():
     d=load('prep.pkl.gz')
     n=len(d['pairs'])
     vis=np.load(JOB/'vision.npy',mmap_mode='r',allow_pickle=False)
-    check(vis.shape==(n,21,385) and vis.dtype==np.float16 and n==vis_meta['pairs'],
+    check(vis.shape==(n,19,385) and vis.dtype==np.float16 and n==vis_meta['pairs'],
           'exact feature/candidate join')
     o=oof(d,vis)
     np.savez_compressed(JOB/'oof.npz',**{k:v.astype('float32') for k,v in o.items()})
@@ -261,7 +261,7 @@ def synthetic():
     b=np.repeat(np.asarray([[.1,.21,.302,.51]]),20,axis=0)
     st=[str(i//2) for i in range(20)]
     rng=np.random.default_rng(387)
-    xx=rng.normal(0,.05,(20,21,385)).astype(np.float16)
+    xx=rng.normal(0,.05,(20,19,385)).astype(np.float16)
     xx[:,:,0]=2.
     d=dict(pairs=[dict(image=i,row=i%2,cls=i%12,a=aa,b=bb,wbf_members=3) for i,(aa,bb) in enumerate(zip(a,b))],
            stems=st,folds={s:int(s)%5 for s in st},by_image={s:[i for i,v in enumerate(st) if v==s] for s in st},
