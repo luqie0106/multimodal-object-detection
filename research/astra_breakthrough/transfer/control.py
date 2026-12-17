@@ -1,5 +1,5 @@
 """FIFO post-stage2 extension. Never modify other tasks or their artifacts."""
-import fcntl,json,os,sys,time,subprocess,resource
+import fcntl,hashlib,json,math,os,sys,time,subprocess,resource
 from pathlib import Path
 root=Path.cwd()
 job=Path(__file__).resolve().parent
@@ -10,10 +10,30 @@ clock=time.monotonic
 start=clock()
 def usage():
     return sum(r.ru_utime+r.ru_stime for r in (resource.getrusage(resource.RUSAGE_CHILDREN),resource.getrusage(resource.RUSAGE_SELF)))
-prior=json.loads((stage/'complete.json').read_text())
+def upstream(stage):
+    original=(stage/'complete.json').read_bytes()
+    receipt=json.loads(original)
+    follow=stage.with_name('stage2-recovery')/'complete.json'
+    if not follow.is_file():
+        raise FileNotFoundError('Stage2 recovery must reach a receipted terminal state before K')
+    repair=json.loads(follow.read_bytes())
+    assert repair['original_receipt_sha256']==hashlib.sha256(original).hexdigest()
+    assert repair['result'] in {'COMPLETE','PARTIAL','ENGINEERING_STOP'}
+    total=repair['cumulative']
+    for key in ('cpu_core_seconds','wall_seconds','gpu_lock_seconds'):
+        assert math.isfinite(total[key]) and total[key]>=receipt[key],key
+    return receipt,repair,total
+first,recovery,prior=upstream(stage)
 # Include the CPU check and window preparation (67s + ~3s, rounded up).
 cpu_left=6000-prior['cpu_core_seconds']-90
 wall_left=5400-prior['wall_seconds']-90
+mixed_path=job/'mixed-cached'/'manifest.json'
+mixed=json.loads(mixed_path.read_text()) if mixed_path.is_file() else {}
+if mixed:
+    assert mixed['result'] in {'complete','engineering_stop'} and mixed['gpu_lock_seconds']==0
+    assert 0<=mixed['cpu_core_seconds']<=900 and 0<=mixed['wall_seconds']<=1085
+    cpu_left-=mixed['cpu_core_seconds']
+    wall_left-=mixed['wall_seconds']
 extra=1800
 def remaining():
     return min(wall_left-(clock()-start),cpu_left-usage())+extra-8
@@ -27,8 +47,9 @@ def execute(phase,command,seconds,cuda):
             opts['pass_fds']=(lock.fileno(),)
         proc=subprocess.run(command,env=env,timeout=seconds,stdout=out,stderr=err,**opts)
         proc.check_returncode()
-info={'stage2':prior['result'],'prior_cpu_s':prior['cpu_core_seconds'],'prior_wall_s':prior['wall_seconds'],
-      'prior_gpu_s':prior['gpu_lock_seconds'],'gpu_s':0,'extension_s':extra,'preflight_charge_s':90,'result':'INCOMPLETE'}
+info={'stage2':first['result'],'stage2_recovery':recovery['result'],'prior_cpu_s':prior['cpu_core_seconds'],'prior_wall_s':prior['wall_seconds'],
+      'prior_gpu_s':prior['gpu_lock_seconds'],'mixed_cpu_s':mixed.get('cpu_core_seconds',0),
+      'mixed_wall_s':mixed.get('wall_seconds',0),'gpu_s':0,'extension_s':extra,'preflight_charge_s':90,'result':'INCOMPLETE'}
 try:
     if (job/'complete.json').exists():raise FileExistsError('Already accounted, do not relaunch')
     # One crop pass only. The queue serializes jobs, and the native lock excludes outside users.

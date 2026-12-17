@@ -72,11 +72,20 @@ def main():
         with gzip.open(job/'A-crops.jsonl.gz') as f:ka=E.unpack(dict(map(json.loads,f)))
         assert set(ka)==set(meta['windows']) and set(ka)<=set(names)
     ready={}
-    for group in ['primary','dense','rf']:
-        path=src/'results'/(group+'-metrics.json')
-        if path.exists():
-            for key,x in read(path)['groups'].items():
-                if key.split('/')[0] in pools:ready[key]=float(x['AP'][0])
+    recovery=src.with_name('stage2-recovery')
+    terminal=read(recovery/'complete.json')
+    path=recovery/'results'/'primary-metrics.json'
+    if path.is_file():
+        assert O.C.sha(path)==terminal['asset_sha'][str(path.relative_to(recovery))]
+        report=read(path)
+        assert report['assets']==O.C.sha(recovery/'results'/'primary-predictions.json')
+        for key,x in report['groups'].items():
+            if key.split('/')[0] in pools:ready[key]=float(x['AP'][0])
+    for group in ('primary','dense','rf'):
+        original=src/'results'/(group+'-metrics.json')
+        if original.is_file():
+            for key,x in read(original)['groups'].items():
+                if key.split('/')[0] in pools:ready.setdefault(key,float(x['AP'][0]))
     gt,_=E.truth_inputs(Path.cwd(),O.spec,names)
     assert sum(map(len,gt.values()))==4028
     scores={p:{} for p in pools}
@@ -84,6 +93,20 @@ def main():
         scores[p]['REF']=O.scope[p]['irx_pct']['mAP50-95']
         for k in ('DENSE','RF01','DENSE+RF01','F_A','RF0'):
             if p+'/'+k in ready:scores[p][k]=ready[p+'/'+k]
+    cache_dir=job/'mixed-cached'
+    mixed=cache_dir/'manifest.json'
+    if mixed.is_file():
+        m=read(mixed)
+        assert m['result'] in {'complete','engineering_stop'} and m['gpu_lock_seconds']==0
+        for rel,dig in m['inputs'].items():
+            assert O.C.sha(Path.cwd()/rel)==dig,rel
+        allowed={'IRX_K1400','DENSE_K1400','IRX_K1400_RF01','DENSE_K1400_RF01'}
+        for key,dig in m['completed'].items():
+            pool,tag=key.split('/')
+            assert pool in pools and tag in allowed
+            file=cache_dir/(pool+'-'+tag+'.json')
+            assert O.C.sha(file)==dig
+            scores[pool][tag]=100*read(file)['mAP50-95']
     emit('inherited.json',scores)
     def evaluate(tag,F,R):
         for p in pools:
