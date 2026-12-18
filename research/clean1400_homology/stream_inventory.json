@@ -1,0 +1,799 @@
+{
+  "status": "stage1_metadata_only_not_fresh_candidate_hashes_neither_scoring_nor_an_execution_permit",
+  "production_zip_sha256": "4c40c712141d2b979ea98515d959c297d7e3f609cf71314f42cab1250ec5473a",
+  "production_count": 26,
+  "production_weight_total": 46.5,
+  "historical_train1400_scope": {
+    "image_manifest_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+    "training_manifest_sha256": "096e357be43225c1edbc58f7c416571bcbf6f1308baa623392261af446b602e9",
+    "scene_group_manifest_sha256": "2f81b0167c74afae5fb2ae193dafdd32b49ffa26d9dcd754158fdb5207e9deb2",
+    "expected_classes": [
+      "person",
+      "boat",
+      "animal",
+      "seat",
+      "sign",
+      "bicycle",
+      "car",
+      "ball",
+      "light",
+      "garbage can",
+      "uav",
+      "tricycle"
+    ],
+    "h600_images": 600
+  },
+  "slots": [
+    {
+      "production_slot": 0,
+      "production_stream": "a1024",
+      "production_checkpoint_alias": "A",
+      "production_checkpoint_sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+      "original_weight": 0.1590909090909091,
+      "status": "ready_same_parent_existing_cache",
+      "production_detector_saw_h600_labels": false,
+      "inner_view_composition": "whole image",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "checkpoint_sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+        "candidate": {
+          "path": "runs/val/bt1ab-candidate-eval/candidates.json.gz",
+          "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+          "bytes": 12087800
+        },
+        "json_selector": "members.a1024.predictions",
+        "images": 600,
+        "inference": {
+          "imgsz": 1024,
+          "horizontal_flip": false
+        },
+        "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+        "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+        "source_recipe_id": "F1/a1024"
+      }
+    },
+    {
+      "production_slot": 1,
+      "production_stream": "f3_b2long_1024",
+      "production_checkpoint_alias": "B2LongFull",
+      "production_checkpoint_sha256": "038c6d592f31920e301ffa460d34199ee35cd8fc9487e79f3a3419129bd7ac47",
+      "original_weight": 0.3181818181818182,
+      "status": "checkpoint_retained_canonical_best_cache_is_different",
+      "production_detector_saw_h600_labels": true,
+      "inner_view_composition": "whole image",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "checkpoint_sha256": "5145b081a3f35bfa455a27c655c0f0b933caa99a2ddf84428a5c4a1ebb55f195",
+        "candidate": {
+          "path": "runs/val/mmd-r3-r0r1-b2long-150ep-score/b2long_1024_candidates.json.gz",
+          "sha256": "d39513bb3016fc0dfb33fdf6dab395c5d23f3977ec6559a646d0a702f27a7ad7",
+          "bytes": 1650855
+        },
+        "json_selector": null,
+        "images": 600,
+        "inference": {
+          "imgsz": 1024
+        },
+        "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+        "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+        "source_recipe_id": "F1/b2long_1024"
+      },
+      "last_checkpoint_if_required": {
+        "path": "runs/rgbdt/mmd-r3-b2-rgb-1024-b4-150ep-seed1/weights/last.pt",
+        "sha256": "9ef4bf7774be7151b1d50c88a7805953f7973a48b5b19cb105246abaebdaf988",
+        "different_tensors_best_last": 409
+      }
+    },
+    {
+      "production_slot": 2,
+      "production_stream": "a1152",
+      "production_checkpoint_alias": "A",
+      "production_checkpoint_sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+      "original_weight": 0.1590909090909091,
+      "status": "ready_same_parent_existing_cache",
+      "production_detector_saw_h600_labels": false,
+      "inner_view_composition": "whole image",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "checkpoint_sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+        "candidate": {
+          "path": "runs/val/bt1ab-candidate-eval/candidates.json.gz",
+          "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+          "bytes": 12087800
+        },
+        "json_selector": "members.a1152.predictions",
+        "images": 600,
+        "inference": {
+          "imgsz": 1152,
+          "horizontal_flip": false
+        },
+        "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+        "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+        "source_recipe_id": "F1/a1152"
+      }
+    },
+    {
+      "production_slot": 3,
+      "production_stream": "b1152",
+      "production_checkpoint_alias": "B",
+      "production_checkpoint_sha256": "537cb7cd3f2e786ef1eceaa06fe2a1076c13911f0f428c9db006a72f5e50369d",
+      "original_weight": 0.3181818181818182,
+      "status": "ready_same_parent_existing_cache",
+      "production_detector_saw_h600_labels": false,
+      "inner_view_composition": "whole image",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "checkpoint_sha256": "537cb7cd3f2e786ef1eceaa06fe2a1076c13911f0f428c9db006a72f5e50369d",
+        "candidate": {
+          "path": "runs/val/bt1ab-candidate-eval/candidates.json.gz",
+          "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+          "bytes": 12087800
+        },
+        "json_selector": "members.b1152.predictions",
+        "images": 600,
+        "inference": {
+          "imgsz": 1152,
+          "horizontal_flip": false
+        },
+        "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+        "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+        "source_recipe_id": "F1/b1152"
+      }
+    },
+    {
+      "production_slot": 4,
+      "production_stream": "b1024_flip",
+      "production_checkpoint_alias": "B",
+      "production_checkpoint_sha256": "537cb7cd3f2e786ef1eceaa06fe2a1076c13911f0f428c9db006a72f5e50369d",
+      "original_weight": 0.3181818181818182,
+      "status": "ready_same_parent_existing_cache",
+      "production_detector_saw_h600_labels": false,
+      "inner_view_composition": "horizontal image flip and inverse transform",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "checkpoint_sha256": "537cb7cd3f2e786ef1eceaa06fe2a1076c13911f0f428c9db006a72f5e50369d",
+        "candidate": {
+          "path": "runs/val/bt1ab-candidate-eval/candidates.json.gz",
+          "sha256": "827aab1abe48e7fef5bf55676499b93f1e9377b81a73ac88f8ea224ec947741f",
+          "bytes": 12087800
+        },
+        "json_selector": "members.b1024_flip.predictions",
+        "images": 600,
+        "inference": {
+          "imgsz": 1024,
+          "horizontal_flip": true
+        },
+        "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+        "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+        "source_recipe_id": "F1/b1024_flip"
+      }
+    },
+    {
+      "production_slot": 5,
+      "production_stream": "a1024_flip",
+      "production_checkpoint_alias": "A",
+      "production_checkpoint_sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+      "original_weight": 0.1590909090909091,
+      "status": "ready_same_parent_existing_cache",
+      "production_detector_saw_h600_labels": false,
+      "inner_view_composition": "horizontal image flip and inverse transform",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "checkpoint_sha256": "d83f2c95df6ef35e4a40a8a73cc33e13e23651ed7d8818f0e6e11b47162de2bf",
+        "candidate": {
+          "path": "runs/val/bt1-followups/tta/a1024_flip.json.gz",
+          "sha256": "b6e65a87d07f1f5c0e08e027d5fc9f6de0576dab3ca0df79b8923cbefb7952e4",
+          "bytes": 2240711
+        },
+        "json_selector": "predictions",
+        "images": 600,
+        "inference": {
+          "imgsz": 1024,
+          "horizontal_flip": true
+        },
+        "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+        "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+        "source_recipe_id": "F1/a1024_flip"
+      }
+    },
+    {
+      "production_slot": 6,
+      "production_stream": "f3_r0_1024",
+      "production_checkpoint_alias": "R0Full",
+      "production_checkpoint_sha256": "775015f38a0a03a37be7afc7c6922bf7c7cfd83fb15de4823dc1773c383b387b",
+      "original_weight": 0.3181818181818182,
+      "status": "ready_same_role_f1400_final_equal_tensors",
+      "production_detector_saw_h600_labels": true,
+      "inner_view_composition": "whole image",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "checkpoint_sha256": "3200a1eb127fbd79e072ae93ddc14bbe7a70ae5d73b2211acda73732927a969d",
+        "candidate": {
+          "path": "runs/val/mmd-r3-r0r1-b2long-150ep-score/r0_1024_candidates.json.gz",
+          "sha256": "1b9cd14c614a30ba8d33c3cd0b51c1d90c82045c8cee80ba0ea1b37e662ff491",
+          "bytes": 1435163
+        },
+        "json_selector": null,
+        "images": 600,
+        "inference": {
+          "imgsz": 1024
+        },
+        "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+        "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+        "source_recipe_id": "F1/r0_1024"
+      },
+      "last_checkpoint_if_required": {
+        "path": "runs/rgbdt/mmd-r3-r0-rgb-1024-b4-150ep-seed0/weights/last.pt",
+        "sha256": "609e34eece6f0e60ac30762b6a4ecf85bd9ee801341a64ef4447b11d33b5c2f8",
+        "different_tensors_best_last": 0
+      }
+    },
+    {
+      "production_slot": 7,
+      "production_stream": "r1full_1280",
+      "production_checkpoint_alias": "R1Full",
+      "production_checkpoint_sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+      "original_weight": 0.6363636363636364,
+      "status": "checkpoint_retained_canonical_best_cache_is_different",
+      "production_detector_saw_h600_labels": true,
+      "inner_view_composition": "whole image",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "checkpoint_sha256": "b10daf8eac0c70b1f7302497a810041e5a9487a43fee9c4538958942de1a972b",
+        "candidate": {
+          "path": "runs/val/mmd-r3-r0r1-b2long-150ep-score/r1_1280_candidates.json.gz",
+          "sha256": "b551ce91d7c92f9830802db81d195c7b9183e562c0568ee5ba88ce96f04dcbcb",
+          "bytes": 1241374
+        },
+        "json_selector": null,
+        "images": 600,
+        "inference": {
+          "imgsz": 1280
+        },
+        "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+        "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+        "source_recipe_id": "F1/r1_1280"
+      },
+      "last_checkpoint_if_required": {
+        "path": "runs/rgbdt/mmd-r3-r1-rgb-1280-b4-150ep-seed0/weights/last.pt",
+        "sha256": "33db787056cd59d069828a166dc773d94970f4523101460fc348206caa7f205f",
+        "different_tensors_best_last": 413
+      }
+    },
+    {
+      "production_slot": 8,
+      "production_stream": "r1full_1280_flip",
+      "production_checkpoint_alias": "R1Full",
+      "production_checkpoint_sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+      "original_weight": 0.3181818181818182,
+      "status": "checkpoint_retained_canonical_best_cache_is_different",
+      "production_detector_saw_h600_labels": true,
+      "inner_view_composition": "horizontal image flip and inverse transform",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "checkpoint_sha256": "b10daf8eac0c70b1f7302497a810041e5a9487a43fee9c4538958942de1a972b",
+        "candidate": {
+          "path": "runs/val/mmd-r4b-p0/candidates/r1_1280_flip.json.gz",
+          "sha256": "224384cc4b51c7ff2f413d284994a05faeb59a43ad0c9e9aa8a7306b56f672b0",
+          "bytes": 1230266
+        },
+        "json_selector": null,
+        "images": 600,
+        "inference": {
+          "imgsz": 1280,
+          "flip": true,
+          "grid": 0,
+          "inference_options": {
+            "imgsz": 1280,
+            "batch": 1,
+            "rect": true,
+            "half": false,
+            "conf": 0.001,
+            "iou": 0.7,
+            "max_det": 1000,
+            "agnostic_nms": false,
+            "augment": false
+          }
+        },
+        "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+        "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+        "source_recipe_id": "F1/r1_1280_flip"
+      },
+      "last_checkpoint_if_required": {
+        "path": "runs/rgbdt/mmd-r3-r1-rgb-1280-b4-150ep-seed0/weights/last.pt",
+        "sha256": "33db787056cd59d069828a166dc773d94970f4523101460fc348206caa7f205f",
+        "different_tensors_best_last": 413
+      }
+    },
+    {
+      "production_slot": 9,
+      "production_stream": "r1full_1536",
+      "production_checkpoint_alias": "R1Full",
+      "production_checkpoint_sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+      "original_weight": 0.3181818181818182,
+      "status": "checkpoint_retained_canonical_best_cache_is_different",
+      "production_detector_saw_h600_labels": true,
+      "inner_view_composition": "whole image",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "checkpoint_sha256": "b10daf8eac0c70b1f7302497a810041e5a9487a43fee9c4538958942de1a972b",
+        "candidate": {
+          "path": "runs/val/mmd-r4b-p0/candidates/r1_1536.json.gz",
+          "sha256": "c73d42a3e4b6bbe77bcaf4918b91a6d5f398e02d7336bb35aadfd36334c5064d",
+          "bytes": 1644144
+        },
+        "json_selector": null,
+        "images": 600,
+        "inference": {
+          "imgsz": 1536,
+          "flip": false,
+          "grid": 0,
+          "inference_options": {
+            "imgsz": 1536,
+            "batch": 1,
+            "rect": true,
+            "half": false,
+            "conf": 0.001,
+            "iou": 0.7,
+            "max_det": 1000,
+            "agnostic_nms": false,
+            "augment": false
+          }
+        },
+        "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+        "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+        "source_recipe_id": "F1/r1_1536"
+      },
+      "last_checkpoint_if_required": {
+        "path": "runs/rgbdt/mmd-r3-r1-rgb-1280-b4-150ep-seed0/weights/last.pt",
+        "sha256": "33db787056cd59d069828a166dc773d94970f4523101460fc348206caa7f205f",
+        "different_tensors_best_last": 413
+      }
+    },
+    {
+      "production_slot": 10,
+      "production_stream": "r1full_tiles_2x2",
+      "production_checkpoint_alias": "R1Full",
+      "production_checkpoint_sha256": "74491deb4275695428215edb3361caa78f20271244d8c1deea3dc18ff4713d20",
+      "original_weight": 0.1590909090909091,
+      "status": "checkpoint_retained_canonical_best_cache_is_different",
+      "production_detector_saw_h600_labels": true,
+      "inner_view_composition": "four grid tiles reprojected and native class NMS once",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "checkpoint_sha256": "b10daf8eac0c70b1f7302497a810041e5a9487a43fee9c4538958942de1a972b",
+        "candidate": {
+          "path": "runs/val/mmd-r4b-p0/candidates/r1_tiles_2x2.json.gz",
+          "sha256": "a515a73c0d4abebcc9bee5960cb46b866b5e724fc963a9ae53f481acea1ddee8",
+          "bytes": 1768493
+        },
+        "json_selector": null,
+        "images": 600,
+        "inference": {
+          "imgsz": 704,
+          "flip": false,
+          "grid": 2,
+          "tile_options": {
+            "overlap": 0.2,
+            "edge_pixels": 1.0,
+            "nms_iou": 0.7
+          },
+          "inference_options": {
+            "imgsz": 704,
+            "batch": 1,
+            "rect": true,
+            "half": false,
+            "conf": 0.001,
+            "iou": 0.7,
+            "max_det": 1000,
+            "agnostic_nms": false,
+            "augment": false
+          }
+        },
+        "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+        "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+        "source_recipe_id": "F1/r1_tiles_2x2"
+      },
+      "last_checkpoint_if_required": {
+        "path": "runs/rgbdt/mmd-r3-r1-rgb-1280-b4-150ep-seed0/weights/last.pt",
+        "sha256": "33db787056cd59d069828a166dc773d94970f4523101460fc348206caa7f205f",
+        "different_tensors_best_last": 413
+      }
+    },
+    {
+      "production_slot": 11,
+      "production_stream": "f3_b2long_1280",
+      "production_checkpoint_alias": "B2LongFull",
+      "production_checkpoint_sha256": "038c6d592f31920e301ffa460d34199ee35cd8fc9487e79f3a3419129bd7ac47",
+      "original_weight": 0.3181818181818182,
+      "status": "checkpoint_retained_canonical_best_cache_is_different",
+      "production_detector_saw_h600_labels": true,
+      "inner_view_composition": "whole image",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "checkpoint_sha256": "5145b081a3f35bfa455a27c655c0f0b933caa99a2ddf84428a5c4a1ebb55f195",
+        "candidate": {
+          "path": "runs/val/mmd-r4b-p0/candidates/b2long_1280.json.gz",
+          "sha256": "fca713567273d5110f7deb54b0f6e1b091f8f6b5c8e6ab6c71ef120e17c55487",
+          "bytes": 1411273
+        },
+        "json_selector": null,
+        "images": 600,
+        "inference": {
+          "imgsz": 1280,
+          "flip": false,
+          "grid": 0,
+          "inference_options": {
+            "imgsz": 1280,
+            "batch": 1,
+            "rect": true,
+            "half": false,
+            "conf": 0.001,
+            "iou": 0.7,
+            "max_det": 1000,
+            "agnostic_nms": false,
+            "augment": false
+          }
+        },
+        "training_scope": "Train1400; no H600 fitting overlap; historical model/checkpoint/recipe selection bias",
+        "postprocess": "YOLO class-aware NMS .70/conf .001/max_det1000, FP32; original-image normalized coordinates. Tiles additionally use fixed seam rules and .70 merge NMS.",
+        "source_recipe_id": "F1/b2long_1280"
+      },
+      "last_checkpoint_if_required": {
+        "path": "runs/rgbdt/mmd-r3-b2-rgb-1024-b4-150ep-seed1/weights/last.pt",
+        "sha256": "9ef4bf7774be7151b1d50c88a7805953f7973a48b5b19cb105246abaebdaf988",
+        "different_tensors_best_last": 409
+      }
+    },
+    {
+      "production_slot": 12,
+      "production_stream": "R",
+      "production_checkpoint_alias": "R",
+      "production_checkpoint_sha256": "73dd9f4c594913e9aa32e34872f71ed212303b376c4ec31db014ae5d649045c1",
+      "original_weight": 2,
+      "status": "ready_same_role_f1400_final",
+      "production_detector_saw_h600_labels": true,
+      "inner_view_composition": "whole image",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "checkpoint_sha256": "ecd11482b80825d7e14c2d2ea321190b61b8dc925961bbd657560bd48bbbe202",
+        "candidate": {
+          "path": "runs/val/mmd-r7-rtdetr-jobs/job-20261126-101940/candidate-export/candidates.json.gz",
+          "sha256": "4263af9034293d800b2ba76678bde7eef52f5bec89c295a3ac9c9357a4237725",
+          "bytes": 8209541
+        },
+        "images": 600,
+        "inference": {
+          "imgsz": 1024,
+          "conf": 0.001,
+          "max_det": 300,
+          "batch": 1,
+          "half": false,
+          "rect": false
+        },
+        "training_scope": "Train1400; H600 excluded from fitting; historically reused holdout",
+        "checkpoint_selection_bias": false,
+        "postprocess": "Raw300 FP32/rect=False/conf .001; single score and V08 proxy apply class-aware NMS .70",
+        "source_recipe_id": "RT1400-1024"
+      }
+    },
+    {
+      "production_slot": 13,
+      "production_stream": "D",
+      "production_checkpoint_alias": "D",
+      "production_checkpoint_sha256": "7b4be3a3e29f2fef492c1d01bdfe7aaa11808d0d1c011180712f15905ca4874c",
+      "original_weight": 2,
+      "status": "ready_same_parent_existing_cache",
+      "production_detector_saw_h600_labels": false,
+      "inner_view_composition": "whole image",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "checkpoint_sha256": "7b4be3a3e29f2fef492c1d01bdfe7aaa11808d0d1c011180712f15905ca4874c",
+        "candidate": {
+          "path": "runs/val/mmd-r12-jobs/job-20261127-221714/deim-candidates/native/candidates.json.gz",
+          "sha256": "f2470b0253c23c6d63f5bbc9f050ed83b372e5451529274824f51dd1cbf17c98",
+          "bytes": 5176942
+        },
+        "images": 600,
+        "inference": {
+          "imgsz": 1024,
+          "resize": "square scale-fill",
+          "conf": 0.001,
+          "max_queries": 300,
+          "half": false,
+          "single_label_per_query": false
+        },
+        "training_scope": "Train1400; H600 excluded from fitting; historically reused holdout",
+        "checkpoint_selection_bias": false,
+        "postprocess": "RGB1024 square scale-fill FP32; raw top300 conf>=.001; Native flattened query-class vs Plain one class/query; V08-proxy applies class-aware NMS .70 before fusion",
+        "source_recipe_id": "DEIM-Native-Final"
+      }
+    },
+    {
+      "production_slot": 14,
+      "production_stream": "F",
+      "production_checkpoint_alias": "RFFull",
+      "production_checkpoint_sha256": "f1d0f8c670a4825e13f2067d25211e366d5c93a37361db57e5353635a7f5bb56",
+      "original_weight": 4,
+      "status": "ready_architecture_dose_role_with_h600_selected_currently_known_e50",
+      "production_detector_saw_h600_labels": true,
+      "inner_view_composition": "whole image",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "checkpoint_sha256": "2e08b764db2ff02d457aafa940b3488e16239453910b822a80656df9387c0331",
+        "candidate": {
+          "path": "runs/val/mmd-r12-rf-native/job-20261128-212135/result/candidates.json.gz",
+          "sha256": "fa054c9c1d6d3c329f20f497f178349dc7647e0e90e3911fe45f4346caf42227",
+          "bytes": 4033926
+        },
+        "images": 600,
+        "inference": {
+          "weights": "best epoch50 EMA",
+          "precision": "native autocast FP16",
+          "threshold": 0.0,
+          "max_rows": 300,
+          "nms": false,
+          "loader": "official validation aspect-preserving PIL resize/normalize/padded NestedTensor",
+          "geometry": "official clamp; reserved/zero-area filter"
+        },
+        "training_scope": "Train1400; H600 excluded from fitting; historically reused holdout",
+        "checkpoint_selection_bias": true,
+        "postprocess": "Cache retained before final submission confidence/top100 selection; no added NMS.",
+        "source_recipe_id": "RF-native-Best"
+      }
+    },
+    {
+      "production_slot": 15,
+      "production_stream": "W",
+      "production_checkpoint_alias": "W",
+      "production_checkpoint_sha256": "9c07f225367b47120a10c93e588d62f496ebe439d42cd519a017e26293c71eb3",
+      "original_weight": 4,
+      "status": "ready_same_parent_existing_cache",
+      "production_detector_saw_h600_labels": false,
+      "inner_view_composition": "full-image plus four K2 windows merged before external WBF",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "candidate": {
+          "path": "runs/research/mmd-r29-astra/supplement/pretop/FullLocal-A.json.gz",
+          "sha256": "ef3c3661cbaf893f1864245f76b1e21301891d5ba3aefbf05d1235fa7fe7b798"
+        },
+        "images": 600,
+        "training_scope": "Train1400 qualification from fixed V16 source asset and its own historical detector report",
+        "checkpoint_sha256": "9c07f225367b47120a10c93e588d62f496ebe439d42cd519a017e26293c71eb3",
+        "checkpoint_selection_bias": true
+      }
+    },
+    {
+      "production_slot": 16,
+      "production_stream": "R6",
+      "production_checkpoint_alias": "R6",
+      "production_checkpoint_sha256": "48e2484819d3a431c47a401d34705f3e6ead46979191cfeb13491aae44738b39",
+      "original_weight": 0.5,
+      "status": "ready_same_parent_existing_cache",
+      "production_detector_saw_h600_labels": false,
+      "inner_view_composition": "whole image",
+      "also_realcredit_witness": true,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "candidate": {
+          "path": "runs/research/mmd-r31-astra/input/round6/route2-dfine-rgbir-s0-bestAP.json.gz",
+          "sha256": "85b15e7c307a85ba92d43305a6acad86aca1c014262ea45fd8f794dbf8d2afb9"
+        },
+        "images": 600,
+        "training_scope": "Train1400 qualification from fixed V16 source asset and its own historical detector report",
+        "checkpoint_sha256": "48e2484819d3a431c47a401d34705f3e6ead46979191cfeb13491aae44738b39",
+        "checkpoint_selection_bias": true
+      }
+    },
+    {
+      "production_slot": 17,
+      "production_stream": "R7",
+      "production_checkpoint_alias": "R7",
+      "production_checkpoint_sha256": "0bacecc1eac8cc2c72ac5b018192ba633d7e344b59dcbce8bb478a5725ff02a6",
+      "original_weight": 0.5,
+      "status": "ready_same_parent_existing_cache",
+      "production_detector_saw_h600_labels": false,
+      "inner_view_composition": "whole image",
+      "also_realcredit_witness": true,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "candidate": {
+          "path": "runs/research/mmd-r31-astra/input/round7/route2-deimv2l-rgbir-1024-final.json.gz",
+          "sha256": "db7acf15eca6536f4e22f55e80993d0b85d3cfab46a2b222133aec51a8fc284d"
+        },
+        "images": 600,
+        "training_scope": "Train1400 qualification from fixed V16 source asset and its own historical detector report",
+        "checkpoint_sha256": "0bacecc1eac8cc2c72ac5b018192ba633d7e344b59dcbce8bb478a5725ff02a6",
+        "checkpoint_selection_bias": false
+      }
+    },
+    {
+      "production_slot": 18,
+      "production_stream": "XFinal",
+      "production_checkpoint_alias": "XFinal",
+      "production_checkpoint_sha256": "592ccd9ca0c2e9bb4d7418f5854584cef18e0416050490514aad0b9271c136ff",
+      "original_weight": 4,
+      "status": "ready_same_parent_existing_cache",
+      "production_detector_saw_h600_labels": false,
+      "inner_view_composition": "whole image",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "candidate": {
+          "path": "runs/ops/r28-jobs/mmd-r28-x-1024-cpu3/managed/final/candidates.json.gz",
+          "sha256": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3"
+        },
+        "images": 600,
+        "training_scope": "Train1400 qualification from fixed V16 source asset and its own historical detector report",
+        "checkpoint_sha256": "592ccd9ca0c2e9bb4d7418f5854584cef18e0416050490514aad0b9271c136ff",
+        "checkpoint_selection_bias": false
+      }
+    },
+    {
+      "production_slot": 19,
+      "production_stream": "R34",
+      "production_checkpoint_alias": "R34",
+      "production_checkpoint_sha256": "a99c83920c6cf4722b99980f7050fa2f91438b7677e65ede770900d55bf8b57d",
+      "original_weight": 4,
+      "status": "no_distinct_same_role_counterpart_verified",
+      "production_detector_saw_h600_labels": true,
+      "inner_view_composition": "whole image",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": false
+    },
+    {
+      "production_slot": 20,
+      "production_stream": "C3",
+      "production_checkpoint_alias": "C3",
+      "production_checkpoint_sha256": "cb8e887c7579c86ac440701591efd98abe182de867f286fae692eb06d43841be",
+      "original_weight": 4,
+      "status": "ready_same_parent_existing_cache",
+      "production_detector_saw_h600_labels": false,
+      "inner_view_composition": "whole image",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "checkpoint_sha256": "cb8e887c7579c86ac440701591efd98abe182de867f286fae692eb06d43841be",
+        "candidate": {
+          "path": "runs/ops/r38-c3/endpoint/candidates.json.gz",
+          "sha256": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc"
+        },
+        "images": 600,
+        "inference": "RGB straight-resize1024/ImageNet FP32 native query-class top300, threshold0, no NMS, original clipped normalized coordinates",
+        "training_scope": "Train1400",
+        "checkpoint_selection_bias": false
+      }
+    },
+    {
+      "production_slot": 21,
+      "production_stream": "Best79",
+      "production_checkpoint_alias": "Best79",
+      "production_checkpoint_sha256": "0f271d57ebcec623ee73eb173cfd2bece4e149db4068676477512fe12d58d5f7",
+      "original_weight": 4,
+      "status": "ready_same_parent_existing_cache",
+      "production_detector_saw_h600_labels": false,
+      "inner_view_composition": "whole image",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": true,
+      "h600_proxy_metadata": {
+        "checkpoint_sha256": "0f271d57ebcec623ee73eb173cfd2bece4e149db4068676477512fe12d58d5f7",
+        "candidate": {
+          "path": "cache/route2-round8/route2-deimv2l-rgbir-1280-best.json.gz",
+          "sha256": "a3e4af44248d0fa16c92bd8db5118ee786fb7e6099ac3c247aaa3a7b8cc211b3"
+        },
+        "images": 600,
+        "inference": "same-name RGB then three-channel IR, 6 channels; straight-resize1280; RGB ImageNet normalization in model; FP32 native query-class top300; ir_override=none; original admitted exporter threshold/clip semantics",
+        "training_scope": "Train1400",
+        "checkpoint_selection_bias": true
+      }
+    },
+    {
+      "production_slot": 22,
+      "production_stream": "C4Full120",
+      "production_checkpoint_alias": "C4Full120",
+      "production_checkpoint_sha256": "45e7e8e0128b87408b63d54049a6b5d258f9a0ba94fad3a1f2576630eb1a4deb",
+      "original_weight": 4,
+      "status": "ready_architecture_dose_role_with_resumed_instead_of_uninterrupted_schedule",
+      "production_detector_saw_h600_labels": true,
+      "inner_view_composition": "whole image",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": true,
+      "h600_proxy_metadata": {
+        "checkpoint_sha256": "4279eb974e510d806a704ef55af8593a88a037a8d2402db9624007ce995e7fda",
+        "candidate": {
+          "path": "runs/archive/autodl-teammate/c4-final120-77f7fd4/Final120-H600/candidates.json.gz",
+          "sha256": "862d81e6f7d0043458c8a3082a38f35b6d494658244895871284b88d4344dc0d"
+        },
+        "images": 600,
+        "inference": "original C4 ancestry on same RGB square 1024, FP32, native no-NMS query-class top300, [0,1] only",
+        "training_scope": "Train1400 historical Final100→120 continuation, unlike Full120 uninterrupted recipe",
+        "checkpoint_selection_bias": false
+      }
+    },
+    {
+      "production_slot": 23,
+      "production_stream": "R45Final",
+      "production_checkpoint_alias": "R45Final",
+      "production_checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+      "original_weight": 4,
+      "status": "ready_same_parent_existing_cache",
+      "production_detector_saw_h600_labels": false,
+      "inner_view_composition": "whole image",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "checkpoint_sha256": "348aa4ad93ef6cababcab583367060dfc5017ace8be4068b5df5f9a26389dcfe",
+        "candidate": {
+          "path": "/mnt/mmdtraining/r45-large-1616-01/endpoint-final/candidates.json.gz",
+          "sha256": "c97cd7e69eadae23276f79ab63069b0791ab165762d7bc0f74fdeef814cbe4dc"
+        },
+        "images": 600,
+        "training_scope": "Train1400",
+        "checkpoint_selection_bias": false,
+        "inference": "RGB 1024 LT-DETR native exported EMA; 300x12 query-class raw tuple, registered leakage/shape/threshold/float contract"
+      }
+    },
+    {
+      "production_slot": 24,
+      "production_stream": "R45Best",
+      "production_checkpoint_alias": "R45Best",
+      "production_checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+      "original_weight": 4,
+      "status": "ready_same_parent_existing_cache",
+      "production_detector_saw_h600_labels": false,
+      "inner_view_composition": "whole image",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "checkpoint_sha256": "dcb79fd7630c4f52d358128f7c11c513bef0b1417dc4cc86407aada23685e6a0",
+        "candidate": {
+          "path": "/mnt/mmdtraining/r45-large-1616-01/endpoint-best/candidates.json.gz",
+          "sha256": "47fb54e05e2ac2791a36b35351096a55f996482a4f40180a369b44e5ead78c25"
+        },
+        "images": 600,
+        "training_scope": "Train1400",
+        "checkpoint_selection_bias": true,
+        "inference": "RGB 1024 LT-DETR native exported EMA; 300x12 query-class raw tuple, registered leakage/shape/threshold/float contract"
+      }
+    },
+    {
+      "production_slot": 25,
+      "production_stream": "IRX-real",
+      "production_checkpoint_alias": "IRX-real",
+      "production_checkpoint_sha256": "1eb8c4543b8855915ea87bd4a901809acdcffc7fb95d0d6aa43d67ccb6ebb826",
+      "original_weight": 2,
+      "status": "ready_same_parent_existing_cache",
+      "production_detector_saw_h600_labels": false,
+      "inner_view_composition": "whole image",
+      "also_realcredit_witness": false,
+      "also_raw_bypass": false,
+      "h600_proxy_metadata": {
+        "checkpoint_sha256": "1eb8c4543b8855915ea87bd4a901809acdcffc7fb95d0d6aa43d67ccb6ebb826",
+        "candidate": {
+          "path": "runs/research/irx-r12-20261213a/train/final_export/final_ema_h600_raw_top300.json",
+          "sha256": "537443f994342e54f44e391e373c24bfd90bcdfe6d3e97ae30b917d902202fec"
+        },
+        "images": 600,
+        "inference": "paired real IR RGB/IR 1024, fixed final50/35000-step EMA; original H600 full raw Top300 (do not use NMS70/Top100 cut), platform loader/padding/discrete identity still mandatory before scoring",
+        "training_scope": "Train1400",
+        "checkpoint_selection_bias": false
+      }
+    }
+  ]
+}
