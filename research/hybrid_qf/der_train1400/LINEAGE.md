@@ -30,6 +30,6 @@ H600 与 Train1400 零同图，但232共享场景、455图。因此 H600 600图/
 
 [成熟共享审计](https://github.com/luqie0106/multimodal-object-detection/blob/ffe02b7989dcfbb636d8dfb1d87b4289fd0afd3c/research/shared_mature_query_20261218/AUDIT.md)：原三槽 R28 XFinal×4（RGB FP32）、Train1400 IRX Real×2（实际 RGB/IR、BF16→FP32）、RF-native-Final×4（RGB 原比例 pad、FP16），现成同域候选（共537794）但其对应末层 query 未封存。NRF H371 F_A 权重不同，不能替用；V2 E_FP32 不可贴成熟 IRX BF16。若考虑 V2 的成熟 E_FP32，必须另命名、同次生成真实候选及特征固定 REF*，不能用已有 BF16 结果冒充。正式成熟真实三族一次 export 初估GPU5–8／CPU5–9／墙8–14分钟，Top100 约100–115MiB (FP16示例)，原始300约0.30–0.36 GiB，更高精度约0.55–0.65 GiB，不含评分/训练，不启动。B2 原 Dense 同源 reserve、decoder memory/masks/token/reference 不是 E 原生末层 bank 的副本。
 
-研究的独立集合出口只和同容量三族基线比较，不能径直换原26路。生产最小路线为 61.7 RealHS 原完整锚点的受保护 assist：先证明关闭分支逐位一致，保留冻结 Top92 或其他已固定强锚，让原 Top100 尾段与原坐标/新坐标真正单席竞争，保证不重复记三族证据、不将旧 RealCredit 二次打分。换几何则以冻结合规接口计算必要的来源证据并明确究竟在哪一阶段竞争；源三族须按生产真实单视图或每一真实视图重新同前向导出，不可从旧 ZIP 倒推特征。原样重放有效的 SAM33/Agree20/HS，变化提示重算，最终≤100及独立验包，候选不自动提交。单视图1000图三源导出可据旧速度估8–14min GPU，真实产品精度、多视图、尾段/SAM 变化未知，生产单独审批。在 B700 正式 AP 和视觉对照未兑现前，不为补满磁盘主动安排新导出。
+V2 正式规模使用全100席竞争，不使用 Top92 或任何其他固定保留席位。旧61.7 RealHS仅用于关闭旁路与独立参照，不进入主动 V2 候选。主动 REF* 是由同一精度/亲本候选重放所得的普通几何输入，不保席、不加投票，不重复使用信用头。详见同目录 FORMAL_BUDGET.md；旧 V1 的保守 assist 只属于原 V1。
 
 [现有 V1 冻结合同](https://github.com/luqie0106/multimodal-object-detection/blob/32aa09b6cbaa8dee962dc278ba14be0260e3ca63/research/hybrid_qf/der_set/NATIVE_COMPETE.md) · [R25 来源与复核](https://github.com/luqie0106/multimodal-object-detection/blob/e7fb46572f3d0335305d24eda8da0fd090ec61fc/research/r25_b/RESULT.md)
