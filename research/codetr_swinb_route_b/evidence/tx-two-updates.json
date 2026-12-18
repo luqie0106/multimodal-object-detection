@@ -1,0 +1,126 @@
+{
+  "outcome": "ADMITTED_NOT_LONG_TRAIN",
+  "updates": 2,
+  "images": 4,
+  "admission_images_per_second": 0.9397883335581577,
+  "timings_1400_rough_seconds": 1489.6971477603074,
+  "source_manifest": {
+    "projects/configs/co_deformable_detr/co_deformable_detr_swin_base_3x_coco.py": "0f426368a65da9c471aea4310edc12e216857ed96caecfc45a342eb5c4d18c18",
+    "projects/configs/co_deformable_detr/co_deformable_detr_r50_1x_coco.py": "e35f4b2dad6981d2cf2ff51efee77949bf8bca5a0cbaedba0422dad49f643892",
+    "LICENSE": "73873d580b3060451c5eba350c62f4fd182a531efe1d94af677613bcb19cc8a5"
+  },
+  "fp32_hungarian_calls": 28,
+  "fused_counts": {
+    "layout_new": 1,
+    "fused_forward": 96,
+    "layout_hits": 11,
+    "fused_backward": 96
+  },
+  "driver_calls": {
+    "cuModuleLoadData": 1,
+    "cuLaunchKernel": 192
+  },
+  "kernel_identity": {
+    "msda-sm120.cubin": "ddeacd131db7b57e373e2766c27a033b3a1929ed27c84fae2ddb283e6b4508f7",
+    "fused_msda.py": "527013035daaca4c965daf705291d61c79826c061ebe525275aa80efa1368a40",
+    "native-build.json": "c539ddb8480b6ee318d71b7c8a9a21e7997cd4dc10b6bd019bdbba95a05e7be0"
+  },
+  "peak_allocated": 3690802688,
+  "peak_reserved": 3982491648,
+  "service_invocation": "f83effbe2ab841a5aa710fdd1d91a86c",
+  "frozen_unchanged": true,
+  "estimate_not_steady_state": true,
+  "ops": {
+    "msda_cuda_fused": 96,
+    "focal_forward": 96,
+    "rpn_nms_fp32_boundary": 4,
+    "nms": 20,
+    "roi_align": 9,
+    "focal_backward": 96
+  },
+  "precision_paths": [
+    "query.loss",
+    "query.loss_aux",
+    "query.get_bboxes",
+    "rpn.loss",
+    "rpn.get_bboxes",
+    "roi.loss",
+    "atss.loss"
+  ],
+  "h600_read": false,
+  "test1000_read": false,
+  "no_checkpoint_written": true,
+  "updates_readout": [
+    {
+      "update": 1,
+      "wall_seconds": 3.3526695519685745,
+      "images_per_second": 0.5965395542264723,
+      "gradient_by_group": {
+        "neck": 10.42058277130127,
+        "encoder": 54.372413635253906,
+        "decoder": 29.02665138244629,
+        "query_cls": 20.944419860839844,
+        "query_box": 84.73985290527344,
+        "rpn": 4.139616966247559,
+        "roi": 108.4530258178711,
+        "atss": 14.724800109863281
+      },
+      "fused_delta": {
+        "layout_new": 1,
+        "fused_forward": 48,
+        "layout_hits": 5,
+        "fused_backward": 48
+      },
+      "peak_allocated": 3375409664,
+      "peak_reserved": 3921674240
+    },
+    {
+      "update": 2,
+      "wall_seconds": 0.9036080130608752,
+      "images_per_second": 2.2133491194098807,
+      "gradient_by_group": {
+        "neck": 17.035566329956055,
+        "encoder": 54.675445556640625,
+        "decoder": 26.346149444580078,
+        "query_cls": 14.262861251831055,
+        "query_box": 16.728609085083008,
+        "rpn": 2.28200101852417,
+        "roi": 113.14949798583984,
+        "atss": 11.356305122375488
+      },
+      "fused_delta": {
+        "fused_forward": 48,
+        "layout_hits": 6,
+        "fused_backward": 48
+      },
+      "peak_allocated": 3690802688,
+      "peak_reserved": 3982491648
+    }
+  ],
+  "queue": {
+    "outcome": "ACTUALLY_QUEUED",
+    "sequence": 143,
+    "state": "queued",
+    "A_sequence": 142,
+    "A_state": "done",
+    "paused": false,
+    "staged_sha256": "03094f55c8ef782d2472cd91cff9d17a0664839e0f0ac1629f989dba03e18163",
+    "A_parity_sha256": "d15322b2658a984e9f5a67e498955ab132fe6373c6f9d91ad3ce5edc16bceab8",
+    "release_sha256": "93a6a68bb16f8e7dded196aebf16a3b93b7cd54575072b7af01b42c54d1f603e"
+  },
+  "weight_sha256": "56b80502c1b57cd8ffe272c66fb005158d4a25243102dd1a4396d98d5af7b2ba",
+  "weight_bytes": 507000751,
+  "cold_gpu_lock_s": 19.752093927003443,
+  "cpu_through_proof_s": 9.496546,
+  "host_peak_bytes": 2274488320,
+  "swap_bytes": 0,
+  "service_result": 0,
+  "safe_clean_gpu_handoff": true,
+  "staged_disk_bytes": 619105948,
+  "receipts_sha256": {
+    "result/complete.json": "cb9a82578b288d55b3073b4e0f266aaef728b56588be4506df22b82da3349846",
+    "result/probe.json": "4cc68fba02c2213beede945e9068fca23aa714247eeb9fc194f7c1c37165d9b3",
+    "result/steps.json": "9cbd355f96c1e11c8a9923035ab5016be233be9d3d78c4cc21370702c928cc8a",
+    "cpu-readiness.json": "483d9db49e08fa752da89aebe51fffb3239aed46b1392d56ab71dc1f83bedc5a"
+  }
+}
