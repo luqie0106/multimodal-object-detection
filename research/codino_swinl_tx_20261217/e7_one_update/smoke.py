@@ -123,6 +123,7 @@ def run(a):
         del doc
         # Smoke-only keeps the saved LR. Original formal schedule must reject 4,201.
         # No new LR curve is evaluated here; no exact NumPy byte state is fabricated.
+        allocator_startup_restore=counts.snapshot(torch.cuda)
         torch.cuda.reset_peak_memory_stats()
         telemetry=[]
         it=iter(loader(seq))
@@ -167,6 +168,7 @@ def run(a):
             previous_epoch=6,previous_update=4200,checkpoint_sha256=S,lr=opt.param_groups[0]['lr'],
             rng_restored=['python','torch CPU','torch CUDA0'],numpy_rng='historically not saved/not fabricated',
             loss=l,grad_norm=g,trainable_with_grad=len(active),optimizer_exact_4201=len(gauged),
+            startup_restore_allocator=allocator_startup_restore,
             param_witness_changed=True,fp32_paths=safe_fp32,gradient_paths=paths,allocator_samples=telemetry,
             allocator_peak_rules='7.35 GiB warning only; real Torch/driver fatal retained',
             allocator_backend=torch.cuda.memory.get_allocator_backend(),
