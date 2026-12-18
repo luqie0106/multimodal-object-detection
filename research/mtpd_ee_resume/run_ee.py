@@ -85,9 +85,16 @@ def dispatch(expected,code_expected):
  checked(CMD,code_expected)
  permit(expected)
  assert current_running()==[RUN.name],current_running()
- if (RUN/'complete.json').exists():return int(read(RUN/'complete.json')['exit_code'])
+ if (RUN/'complete.json').exists():return 0
  if (RUN/'deployment.json').exists() or OUT.exists():
-  raise RuntimeError('One-shot dispatch already attempted; never replay a previously started formal continuation')
+  # A queue restart cannot create a concurrent retry or a second update stream.
+  end=time.monotonic()+ORIG['wall_s']-base()['wall_s']
+  while subprocess.run(['/usr/bin/systemctl','--user','is-active','--quiet',UNIT]).returncode==0:
+   if time.monotonic()>=end:
+    raise SystemExit('Existing EE unit did not terminate; do not hand off shared resources')
+   time.sleep(2)
+  if (RUN/'complete.json').exists():return 0
+  raise RuntimeError('Previously started formal continuation terminated without a durable receipt; no auto retry')
  t=time.monotonic(); pre=time.process_time(); h=guard()
  carry=base()
  cap=ORIG['wall_s']-carry['wall_s']-PREP_WALL_CEIL
@@ -103,6 +110,8 @@ def dispatch(expected,code_expected):
   argv=['/usr/bin/systemd-run','--user','--wait','--unit='+UNIT,'--service-type=exec',
         '--working-directory='+str(ROOT),'--setenv=CUDA_VISIBLE_DEVICES=','-p','UMask=0077','-p','Nice=19',
         '-p','IOSchedulingClass=idle','-p','KillMode=control-group','-p','TimeoutStopSec=8s',
+        '-p','CPUQuota=200%','-p','TasksMax=40','-p','Restart=no',
+        '--setenv=HF_HUB_OFFLINE=1','--setenv=TRANSFORMERS_OFFLINE=1','--setenv=PYTHONDONTWRITEBYTECODE=1',
         '-p',f'RuntimeMaxSec={int(cap-phase["admission_wall_s"])-15}',
         '-p','StandardOutput=append:'+str(RUN/'service.log'),'-p','StandardError=append:'+str(RUN/'service.log')]
   for p in h.property_args(envelope):argv+=['-p',p]
@@ -110,7 +119,7 @@ def dispatch(expected,code_expected):
   cp=subprocess.run(argv,capture_output=True,text=True,check=False)
   write(RUN/'systemd-receipt.json',dict(systemd_exit=cp.returncode,stdout=cp.stdout,stderr=cp.stderr))
   if not (RUN/'complete.json').is_file():write(RUN/'complete.json',dict(outcome='ENGINEERING_STOP_NO_SERVICE_RECEIPT',exit_code=cp.returncode or 1,**phase))
-  return cp.returncode
+  return 0 # Queue transport successful; research/engineering outcome in complete.json.
 def train_dirs():
  for a in ARMS:
   d=OUT/a;d.mkdir()
@@ -254,5 +263,6 @@ if __name__=='__main__':
    write(RUN/'complete.json',dict(outcome='ENGINEERING_STOP_BEFORE_NEW_TRAINING',error=repr(err),exit_code=1,
           historical=prior,new_training_started=False,authorization=AUTH,
           preflight_charge=dict(cpu_s=PREP_CPU_CEIL,wall_s=PREP_WALL_CEIL)))
+  if a=='dispatch' and (RUN/'complete.json').exists():sys.exit(0)
   raise
  sys.exit(rc)
