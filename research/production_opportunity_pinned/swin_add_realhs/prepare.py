@@ -85,14 +85,15 @@ def donor_proof():
     return f,g
 
 
-def prepare(root,source):
+def prepare(root,source,recovery=False):
     assert len(source)==40 and set(source)<=set('0123456789abcdef')
     base=root/'runs/production';vp=base/'vp12-v0-realhs-20261217a/source';hi=base/'highres1280-xfinal4-realhs-20261218a/source'
     for f,h in PINS.items():ref(vp/f,h)
     f,g=assemble(vp,hi)
-    for x in IDS:assert not (base/x).exists(),x
+    ids=[x+('-after-sidecar' if recovery else '') for x in IDS]
+    for x in ids:assert not (base/x).exists(),x
     own=Path(__file__).resolve().parent
-    for x in IDS:
+    for x in ids:
         d=base/x/'source';d.mkdir(mode=0o700,parents=True)
         for n in PINS:shutil.copyfile(vp/n,d/n)
         for n in ('sealed.py','native.py','run.py'):shutil.copyfile(own/n,d/n)
@@ -101,4 +102,4 @@ def prepare(root,source):
         (d/'ready.json').write_text(json.dumps(dict(source=source,files={p.name:sha(p) for p in sorted(d.iterdir())}),indent=2)+'\n')
 
 
-if __name__=='__main__':prepare(Path(sys.argv[1]),sys.argv[2])
+if __name__=='__main__':prepare(Path(sys.argv[1]),sys.argv[2],sys.argv[3:]==['--recovery'])

@@ -11,7 +11,7 @@ import time
 import traceback
 from zipfile import ZipFile
 
-from sealed import ROOT,RUN,SOURCE,ID,ARM,ARMS,IDS,APPROVAL,DESIGN,LIM,GROUP,ANCHOR,G,bank,task_path,check,sha,read,atomic
+from sealed import ROOT,RUN,SOURCE,ID,ARM,ARMS,IDS,APPROVAL,DESIGN,LIM,GROUP,ANCHOR,G,bank,task_path,check,sha,read,atomic,RETRY,FIRST,FIRST_SHA,DEBIT
 
 Q=ROOT/'runs/ops/training-queue'
 F=ROOT/'runs/research/ecdet_long_20261211/deploy-084103b/research/serial_queue/queue.py'
@@ -57,6 +57,18 @@ def precedents():
     assert [t['spec']['id'] for t in q if t['status']=='running']==[ID]
     assert active['spec']==read(RUN/'fifo-spec.json')
     tally={k:0 for k in GROUP}; proof={}
+    if RETRY:
+        for a in FIRST:
+            j,t=lookup[FIRST[a]]
+            assert j<our and t['status']=='done'
+            nm=ROOT/'runs/production'/FIRST[a]
+            d=read(check(nm/'complete.json',FIRST_SHA[a]))
+            assert d['outcome']=='ENGINEERING_STOP' and d['accounting_complete'] and not d['stages']
+            assert d['gpu_lock_seconds']==0 and d['wall_seconds']<=DEBIT['wall_s']
+            assert d['cpu_core_seconds']<=DEBIT['cpu_s'] and d['disk_bytes']<=DEBIT['disk']
+            assert not (nm/'native/report.json').exists(), 'never re-export a valid bank'
+            proof['first_'+a]=FIRST_SHA[a]
+        for k in GROUP:tally[k]+=3*DEBIT[k]
     history=['L','B','LB'][:i]
     for a in history:
         j,r=lookup[IDS[a]]
@@ -187,9 +199,11 @@ def service():
         assert sp.check_output(['loginctl','show-user',str(os.getuid()),'-p','Linger','--value'],text=True).strip()=='yes'
         host=module(check(HOST,'8eb2ff11951dd32dc4b09abfd09b5bae6a08848889b02f65f8711ec4a9d34042'),'frozen_host_admission')
         observed=[]
-        host.await_low_pressure(receipt=observed.append,check=guard,timeout=15,memory_limit=LIM['memory'],
-                                minimum_memory=int(7.5*G),minimum_available=9*G,swap_limit=0,requested_swap=0)
-        atomic(RUN/'host-admission.json',observed)
+        try:
+            host.await_low_pressure(receipt=observed.append,check=guard,timeout=15,memory_limit=LIM['memory'],
+                                    minimum_memory=int(7.5*G),minimum_available=9*G,swap_limit=0,requested_swap=0)
+        finally:
+            atomic(RUN/'host-admission.json',observed)
         if ARM=='LB':
             for a in ARMS:bank(a)
         child('anchor_txt',SAM,'geometry.py','anchor')

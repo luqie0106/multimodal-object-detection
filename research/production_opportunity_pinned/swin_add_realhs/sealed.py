@@ -5,7 +5,13 @@ from pathlib import Path
 ROOT=Path.cwd().resolve()
 SOURCE=Path(__file__).resolve().parent
 RUN=SOURCE.parent
-IDS={a:f'swin-{suffix}-add2-realhs-20261218a' for a,suffix in [('L','l-e6'),('B','b-e10'),('LB','lb')]}
+FIRST={a:f'swin-{suffix}-add2-realhs-20261218a' for a,suffix in [('L','l-e6'),('B','b-e10'),('LB','lb')]}
+RETRY=RUN.name.endswith('-after-sidecar')
+IDS={a:i+('-after-sidecar' if RETRY else '') for a,i in FIRST.items()}
+FIRST_SHA={'L':'1b5d4d8d9a788d708baf94f127e8bab0036a89decccee58565b0b806e1679c3b',
+           'B':'f430f7d2c141b31743b0fb3c58bb32b8e5781337015495cfa4a646ebe0e986c8',
+           'LB':'c6bd733341b7806d0643af49b7f6c2e35b11cdbd23b481b7b759df648bfaa59e'}
+DEBIT=dict(gpu_total_s=0,cpu_s=1,wall_s=16,disk=1<<20)
 ARM=next(a for a,i in IDS.items() if i==RUN.name)
 ID=IDS[ARM]
 ARMS={'L':('L',),'B':('B',),'LB':('L','B')}[ARM]
@@ -22,6 +28,8 @@ a=CAP[ARM]
 LIM=dict(gpu_total_s=60*a[0],cpu_s=60*a[1],wall_s=60*a[2],disk=int(a[3]*G),
          det_gpu_s=60*a[4],sam_gpu_s=600,memory=9*G,reserved=int(4.6*G))
 GROUP=dict(gpu_total_s=47*60,cpu_s=96*60,wall_s=105*60,disk=int(3.5*G))
+if RETRY:
+    for name,debit in DEBIT.items():LIM[name]-=debit
 RF_OLD='f1d0f8c670a4825e13f2067d25211e366d5c93a37361db57e5353635a7f5bb56'
 RF_OLD_CAND='5c52933009e2570ebdccd0d3719ebf8387618f706ed8de8fe2fc5fde00332267'
 
