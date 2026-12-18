@@ -1,0 +1,232 @@
+{
+  "status": "PASS_CPU_ONLY",
+  "official": {
+    "weights_sha256": "614254c94b57acbff6a4448f7aa5d6315f8483b115438796e2606ce7a62712fe",
+    "weights_size": 946099183,
+    "tensors_loaded": 692,
+    "reset": [
+      "query_head.cls_branches.0.weight",
+      "query_head.cls_branches.0.bias",
+      "query_head.cls_branches.1.weight",
+      "query_head.cls_branches.1.bias",
+      "query_head.cls_branches.2.weight",
+      "query_head.cls_branches.2.bias",
+      "query_head.cls_branches.3.weight",
+      "query_head.cls_branches.3.bias",
+      "query_head.cls_branches.4.weight",
+      "query_head.cls_branches.4.bias",
+      "query_head.cls_branches.5.weight",
+      "query_head.cls_branches.5.bias",
+      "query_head.cls_branches.6.weight",
+      "query_head.cls_branches.6.bias",
+      "query_head.dn_generator.label_embedding.weight",
+      "roi_head.0.bbox_head.fc_cls.weight",
+      "roi_head.0.bbox_head.fc_cls.bias",
+      "roi_head.0.bbox_head.fc_reg.weight",
+      "roi_head.0.bbox_head.fc_reg.bias",
+      "bbox_head.0.atss_cls.weight",
+      "bbox_head.0.atss_cls.bias"
+    ],
+    "extra": [
+      "query_head.label_embedding.weight"
+    ],
+    "trainable_parameters": 234826789
+  },
+  "cuda_initialized": false,
+  "cpu_fixture_updates": 1,
+  "cpu_fixture_shape": [
+    1,
+    3,
+    288,
+    512
+  ],
+  "native_shape": [
+    1,
+    3,
+    768,
+    1365
+  ],
+  "native_frozen_features": [
+    {
+      "shape": [
+        1,
+        192,
+        192,
+        342
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 25214976,
+      "requires_grad": false
+    },
+    {
+      "shape": [
+        1,
+        384,
+        96,
+        171
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 12607488,
+      "requires_grad": false
+    },
+    {
+      "shape": [
+        1,
+        768,
+        48,
+        86
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 6340608,
+      "requires_grad": false
+    },
+    {
+      "shape": [
+        1,
+        1536,
+        24,
+        43
+      ],
+      "dtype": "torch.bfloat16",
+      "bytes": 3170304,
+      "requires_grad": false
+    }
+  ],
+  "original_native_neck_input_feature_count": 4,
+  "native_swin_saved_tensors": 0,
+  "actual_fixture_neck_input_dtypes": [
+    "torch.bfloat16",
+    "torch.bfloat16",
+    "torch.bfloat16",
+    "torch.bfloat16"
+  ],
+  "zero_frozen_gradients": true,
+  "frozen_param_buffer_bytes_bit_equal_after_step": true,
+  "frozen_state_sha256": "2751cc99dafab26e1269dd49fb6e9a4a929e46fb479fce7d9aea74a7620a6045",
+  "grad_and_real_updates": {
+    "neck": {
+      "count": 15,
+      "norm": 15.460904121398926,
+      "witness_param": "neck.convs.0.conv.weight"
+    },
+    "encoder": {
+      "count": 96,
+      "norm": 204.52362060546875,
+      "witness_param": "query_head.transformer.encoder.layers.5.norms.1.weight"
+    },
+    "decoder": {
+      "count": 138,
+      "norm": 189.8544921875,
+      "witness_param": "query_head.transformer.decoder.layers.0.attentions.0.attn.out_proj.weight"
+    },
+    "query_heads": {
+      "count": 14,
+      "norm": 38.288734436035156,
+      "witness_param": "query_head.cls_branches.4.weight"
+    },
+    "rpn": {
+      "count": 6,
+      "norm": 5.164403915405273,
+      "witness_param": "rpn_head.rpn_reg.weight"
+    },
+    "roi": {
+      "count": 8,
+      "norm": 117.02783966064453,
+      "witness_param": "roi_head.0.bbox_head.fc_cls.weight"
+    },
+    "atss": {
+      "count": 18,
+      "norm": 25.222936630249023,
+      "witness_param": "bbox_head.0.atss_cls.weight"
+    }
+  },
+  "optimizer_state_bytes": {
+    "exp_avg": 158502340,
+    "exp_avg_sq": 158502340,
+    "step": 1424
+  },
+  "parameter_memory": {
+    "backbone_parameters": 195201204,
+    "backbone_param_bytes": 780804816,
+    "backbone_buffers_bytes": 3981312,
+    "trainable_parameters": 39625585,
+    "trainable_param_bytes": 158502340,
+    "trainable_param_tensors": 356,
+    "adamw_fp32_moment_bytes_analytical": 317004680,
+    "frozen_grad_and_two_moments_saved_bytes_analytical": 2342414448
+  },
+  "bf16_weight_storage_counterfactual": {
+    "fp32_param_bytes": 780804816,
+    "bf16_param_bytes_hypothetical": 390402408,
+    "relative_l2": 0.0016676099499985213,
+    "max_abs": 0.07309722900390625,
+    "changed_elements": 195198235,
+    "total_elements": 195201204,
+    "ever_cast_the_model": false
+  },
+  "amp_parameter_storage": "FP32 original",
+  "precision_observed": {
+    "swin_stem": [
+      [
+        "torch.bfloat16"
+      ]
+    ],
+    "neck": [
+      [
+        "torch.bfloat16",
+        "torch.bfloat16",
+        "torch.bfloat16",
+        "torch.bfloat16",
+        "torch.bfloat16"
+      ]
+    ],
+    "encoder": [
+      [
+        "torch.bfloat16"
+      ]
+    ],
+    "decoder": [
+      [
+        "torch.float32",
+        "torch.float32"
+      ]
+    ]
+  },
+  "hungarian_calls": 7,
+  "hungarian_example": {
+    "scores": "torch.float32",
+    "bboxes": "torch.float32"
+  },
+  "fp32_losses": [
+    "query_head.loss_by_feat",
+    "query_head.loss_aux_by_feat",
+    "rpn_head.loss_by_feat",
+    "roi_head.0.bbox_head.loss_and_target",
+    "bbox_head.0.loss_by_feat"
+  ],
+  "loss_dtype": "torch.float32",
+  "loss": 140.67279052734375,
+  "loss_parts": 82,
+  "before_clip_norm": 340.1319274902344,
+  "operators": {
+    "msda": 30,
+    "nms": 6,
+    "roi_align": 2
+  },
+  "focal_cpu_path": "MMDet CPU fallback; separate pinned bridge parity",
+  "pytorch_checkpoint_fixture": {
+    "direct": [
+      "torch.bfloat16"
+    ],
+    "checkpoint": [
+      "torch.bfloat16",
+      "torch.bfloat16"
+    ],
+    "rng_unchanged_after_backward": true,
+    "output_and_grad_exact": true
+  },
+  "encoder_checkpoint_outer_layer_calls": 6,
+  "encoder_checkpoint_real_region_calls": 12,
+  "loader_serial_identity": true,
+  "seconds": 48.696550205932
+}

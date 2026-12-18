@@ -1,0 +1,20 @@
+{
+  "id": "astra-codino-frozen-transfer-20261218a",
+  "authorized": false,
+  "authorization": "HOLD",
+  "cwd": "/home/luqie/projects/mmd/runs/research/astra-codino-prep-20261217a/v4-frozen",
+  "gpu": true,
+  "directory": "/home/luqie/projects/mmd/runs/research/astra-codino-frozen-transfer-20261218a/fifo",
+  "terminal_receipt": "result/complete.json",
+  "stages": [
+    {
+      "name": "admission",
+      "argv": [
+        "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/astra-codino-prep-20261217a/v4-frozen/isolate.py",
+        "HOLD"
+      ]
+    }
+  ]
+}

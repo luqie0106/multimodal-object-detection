@@ -1,0 +1,38 @@
+{
+  "status": "HOLD_PENDING_DISTINCT_OWNER_GPU_APPROVAL",
+  "gpu_launches": 0,
+  "test1000_read": false,
+  "h600_read": false,
+  "gpu_lock_total_s": 600,
+  "gpu_lock_prior_s": 95.50036897405516,
+  "gpu_lock_remaining_s": 504.49963102594484,
+  "cpu_hard_core_s": 1110,
+  "prior_known_core_s": 234.206887,
+  "v4_service_core_s": 116.68,
+  "v4_service_core_s_individual": [
+    23.224,
+    46.689,
+    46.767
+  ],
+  "cpu_control_reserve_s": 10,
+  "remaining_cumulative_cpu_s": 749.1131129999999,
+  "wall_service_s": [
+    27.589,
+    51.87,
+    50.655
+  ],
+  "prior_cpu_fixture_failures": [
+    "CPU test recursively disabled CPU autocast",
+    "Test expected MMCV CUDA focal callback in the MMDet CPU fallback"
+  ],
+  "cpu_integration_peak_memory_systemd": "3.9G",
+  "cpu_integration_swap_bytes": 0,
+  "hard_ram_bytes": 10737418240,
+  "hard_swap_bytes": 4294967296,
+  "host_reserved_floor_bytes": 2147483648,
+  "disk_hard_bytes": 2147483648,
+  "disk_existing_receipts_conservative_reserve_bytes": 1048576,
+  "remaining_disk_bytes": 2146435072,
+  "fallback_profiles_permitted": 0,
+  "queue_written": false
+}
