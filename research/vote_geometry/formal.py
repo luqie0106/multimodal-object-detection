@@ -21,8 +21,14 @@ WEIGHTS=('YOLO','RT','DFINE','RF','DEIMv2','LT','IRX')
 ORDER=('REF',*(f'W-{g}' for g in WEIGHTS),'G_TARGET','G_BLIND')
 WINNERS=ORDER[1:-1]
 CG=Path('/sys/fs/cgroup') / Path('/proc/self/cgroup').read_text().strip().split('::')[-1].lstrip('/')
-MAX_CORE=1500.
-MAX_DISK=int(.5*2**30)
+PRIOR=ROOT/'runs/research/mature-vote-geometry-20261218a'
+PRIOR_SEAL='71832d8d6acab82b695e8a1b977d77373646e7ca5c50b4794cba149a605ff5c3'
+PRIOR_ADMISSION='357d935accb8b2c0cbc452fe2efe90cf239fcbcbf4dc3c86f3d95dee74bdc1c7'
+PRIOR_KERNEL_CPU=726.352440
+PRIOR_DISK=60334808
+# Debit whole original stage and reserve additional launch/readback overhead.
+MAX_CORE=771.
+MAX_DISK=int(.5*2**30)-PRIOR_DISK
 ST=time.monotonic()
 MS=('mAP50-95','AP50','AP75','AP90','AP95')
 IX=[0,1,6,9,10]
@@ -62,8 +68,15 @@ def official_inputs(c,stems):
     import assess as S
     S.ledger.Counter=Counter
     for k in ('truth','folds','dimensions'):c.Ev.checked(ROOT,c.spec[k])
-    raw=c.P.read(c.Ev.checked(ROOT,c.spec['truth']))
-    if set(raw)!=set(c.stems):raise ValueError('old GT identity differs')
+    rec=c.spec['truth']
+    if rec['sha256']!='3594c504c0e639baf0ffa68aa3a1f0462392aa50733d4341759e8c129a2cc42d' or rec.get('selector')!='truth':
+        raise ValueError('frozen GT spec/selector differs')
+    raw=c.P.read(c.Ev.checked(ROOT,rec))
+    # Same pinned asset, same selector and row converter used by E.asset_bank.
+    for key in rec.get('selector','').split('.'):
+        if key:raw=raw[key]
+    if set(raw)!=set(c.stems) or sum(map(len,raw.values()))!=4028:
+        raise ValueError('old GT identity differs')
     gt=c.E.unpack({s:raw[s] for s in stems}); del raw
     olddim=c.P.read(c.Ev.checked(ROOT,c.spec['dimensions']))
     assert set(stems)<=set(olddim) and all(len(olddim[s])==2 and min(olddim[s])>0 for s in stems)
@@ -81,15 +94,19 @@ def official_inputs(c,stems):
     return S,gt,ws,count,keys,dict(scenes=len(g),images=len(stems),GT=count.sum(0),
        fold_images=ws[601:].sum(1),truth_sha256=c.spec['truth']['sha256'])
 
-def score_stage(c,name,stems,seals):
+def score_stage(c,name,stems,seals,*,from_dir=None):
     import numpy as np
     S,gt,ws,cnt,keys,meta=official_inputs(c,stems)
     result={}
     for pool,asset in seals.items():
         resources()
-        p=OUT/asset['file']
+        p=(OUT if from_dir is None else from_dir)/asset['file']
         if sha(p)!=asset['sha256']:raise ValueError('stage output seal differs')
         with p.open('rb') as f:bank=pickle.load(f)
+        if any(bank['REF'][s]!=c.refs[pool][s] for s in stems):
+            raise ValueError('sealed original REF does not equal pinned historical anchor')
+        if name=='discovery' and tuple(bank)!=ORDER:
+            raise ValueError('not the ten predeclared discovery arms')
         old={}
         for a,z in bank.items():
             if list(z)!=list(stems):raise ValueError('prediction/image ordering mismatch')
@@ -128,13 +145,24 @@ def main():
     g={r['stem']:str(r['scene']) for f in sdoc for r in f}
     d,h=v.scene_partition(c.stems,g)
     if (len(d),len(h))!=(325,275):raise ValueError('frozen image counts differ')
-    sample=tuple(sorted(d,key=lambda s:sha256(f'VG-v1:scope-admission:{s}'.encode()).digest())[:32])
-    left={
-        pool:{a:{} for a in ORDER} for pool in POOLS
-    }
-    counts={p:Counter() for p in POOLS}
-    rolehist={p:[] for p in POOLS}
-    slots={}
+    if sha(PRIOR/'admission.json')!=PRIOR_ADMISSION or sha(PRIOR/'discovery-sealed.json')!=PRIOR_SEAL:
+        raise ValueError('original admission/discovery seal differs')
+    passed=json.loads((PRIOR/'admission.json').read_text())
+    frozen=json.loads((PRIOR/'discovery-sealed.json').read_text())
+    if not (passed['verified_pairs']==64 and passed['exact_anchor'] and passed['exact_WBF_trace']
+            and not passed['labels_opened'] and frozen['scope_size']==325 and tuple(frozen['files'])==POOLS):
+        raise ValueError('original successful discovery completeness differs')
+    odk=frozen['files']
+    for p,q in odk.items():
+        if sha(PRIOR/q['file'])!=q['sha256'] or sha(PRIOR/q['geometry_audit'])!=q['geometry_audit_sha256']:
+            raise ValueError('original prediction or geometry audit hash differs')
+        if frozen['slots'][p]['anchor']!=c.scope[p]['sha256']:
+            raise ValueError('original pool anchor hash differs')
+    slots=dict(frozen['slots'])
+    put('carried-discovery.json',dict(original=PRIOR.name,admission_sha256=PRIOR_ADMISSION,
+        sealed_sha256=PRIOR_SEAL,files=odk,prior_kernel_cpu_s=PRIOR_KERNEL_CPU,prior_disk_bytes=PRIOR_DISK,
+        continuation_cpu_cap_s=MAX_CORE,reason='use the already pinned legacy truth selector; no discovery replay'))
+    print('CARRIED_DISCOVERY',PRIOR_SEAL,resources(),flush=True)
     def step(pool, stems, *, winner=None, pred, stats, events, counter0=0):
         c.switch(pool)
         slots[pool]=dict(families=dict(zip(c.labels,v.MATURE_FAMILY)),weights=dict(zip(c.labels,c.ww)),
@@ -154,18 +182,6 @@ def main():
             if n.get('eligible_common'):events.append((s,n))
             if i%20==0:resources()
             if i%50==0:print('UNLABELLED',pool,winner or 'discovery',counter0+i,'cpu_s',cpu(),flush=True)
-    cold=resources()
-    for p in POOLS:step(p,sample,pred=left[p],stats=counts[p],events=rolehist[p])
-    used=resources()
-    # Reserve branch at most one of [REF+selected W] / [REF+G trace+two NMS].
-    # Allocate no less than 35% of full per-pair envelope for either.
-    full_pair=(used-cold)/64
-    predicted=used+1.2*(586*full_pair+550*.35*full_pair+70.)
-    put('admission.json',dict(frozen=FROZEN,scope='mature S0',labels_opened=False,
-        sample_per_pool=len(sample),verified_pairs=64,exact_anchor=True,exact_WBF_trace=True,
-        initial_cpu_s=cold,used_cpu_s=used,projected_total_cpu_s=predicted,counts=counts))
-    print('GATE_PASSED_EXACT_ANCHOR',used,predicted,counts,flush=True)
-    if predicted>MAX_CORE:raise RuntimeError(('resource forecast over hard limit',predicted))
     def seal(stage,stems,preds,stats,events):
         files={}
         for p,bank in preds.items():
@@ -181,18 +197,13 @@ def main():
             resources()
         put(stage+'-sealed.json',dict(files=files,slots=slots,scope_size=len(stems)))
         return files
-    for p in POOLS:step(p,(s for s in d if s not in left[p]['REF']),pred=left[p],
-                       stats=counts[p],events=rolehist[p],counter0=32)
-    odk=seal('discovery',d,left,counts,rolehist)
-    del left,counts,rolehist
-    gc.collect()
-    disc=score_stage(c,'discovery',d,odk)
+    disc=score_stage(c,'discovery',d,odk,from_dir=PRIOR)
     val={k:math.fsum(disc['scores'][p][k]['comparison']['REF']['delta_pp']['mAP50-95'] for p in POOLS)/2
          for k in WINNERS}
     winner=max(WINNERS,key=val.__getitem__)
     winner=winner if val[winner]>0 else None
     put('selection.json',dict(frozen=FROZEN,winner=winner,discovery_mean_delta_pp=val,reserve_outcomes_used=False,
-          discovery_seal=sha(OUT/'discovery-sealed.json')))
+          discovery_seal=PRIOR_SEAL))
     sel=sha(OUT/'selection.json')
     put('discovery-result.json',disc)
     print('DISCOVERY_COMPLETE',winner,val,resources(),flush=True)
@@ -200,6 +211,14 @@ def main():
        discovery=disc,selection=dict(winner=winner,mean_delta_pp=val),discovery_input_seals=odk,original_slots=slots,
        reserve=None,score_calls_planned=dict(discovery=20,reserve=(6 if winner=='G_TARGET' else 4) if winner else 0))
     if winner is not None:
+        # Original admission measured 1.053 sec per all-arm frame/pool. The
+        # largest of the two reserve paths amounts to <35%; include the same
+        # 20% reserve and up to 70 sec scorer/sealing load before committing.
+        per_pair=(passed['used_cpu_s']-passed['initial_cpu_s'])/64.
+        estimate=resources()+1.2*(550*.35*per_pair+70.)
+        put('reserve-forecast.json',dict(winner=winner,projected_continuation_cpu_s=estimate,
+             projected_total_cpu_s=estimate+PRIOR_KERNEL_CPU,budget_cpu_s=1500))
+        if estimate>MAX_CORE:raise RuntimeError(('locked reserve cannot fit residual budget',estimate))
         order=('REF','G_TARGET','G_BLIND') if winner=='G_TARGET' else ('REF',winner)
         reserve={p:{a:{} for a in order} for p in POOLS}
         rc={p:Counter() for p in POOLS}
@@ -211,7 +230,7 @@ def main():
         assert sha(OUT/'selection.json')==sel
         result.update(reserve=score_stage(c,'reserve',h,rdk),reserve_input_seals=rdk)
     result.update(outcome='COMPLETE' if winner else 'COMPLETE_NO_POSITIVE_DISCOVERY',cpu_s=resources(),
-                  wall_s=time.monotonic()-ST, prod_sam_calls=0,gpu_calls=0)
+                  wall_s=time.monotonic()-ST,prior_kernel_cpu_s=PRIOR_KERNEL_CPU,prior_discovery_active_s=723.9315435, prod_sam_calls=0,gpu_calls=0)
     put('RESULT.json',result)
     print('TERMINAL',result['outcome'],result['cpu_s'],winner,flush=True)
 
