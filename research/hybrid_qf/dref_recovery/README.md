@@ -19,3 +19,15 @@ The two export source variants in this directory are each the exact deployed byt
 | Train + locked mature score | only when both real seals validate | v2-train1400-stage-t-dref-20261219a | in its independent run plan/terminal |
 
 The T implementation and original preregistered controls live in this directory's parent; T's start is not inferred from the presence of deployed source. A source can be sealed only after actual forward completion with native row provenance.
+
+## A E/R-only resource recovery (#137)
+
+A recovery #135 sealed current D_A on all 700 images (208,820 legitimate rows, PT SHA256 `bec198c657ebc749e59cbeb5c8e90ac7fc2df32cd21e7a8c105caa8f587e4178`). E reached exactly its counted first32 runtime gate: remaining E projection 198.074 s plus unchanged 72 s R reserve exceeded the remaining 262.893 s by 7.181 s. No E predictions were persisted; the 32-frame gate only produced its timing receipt. #135 at this point was an engineering/resource stop, and consumed cumulative 215.782 GPU s, 256.372 CPU core-s, and 285.302 wall s. H remained independent and running.
+
+The owner then explicitly authorized **+180 GPU seconds for A only**. The A aggregate therefore becomes 660 s and A/H/T aggregate becomes 66 GPU minutes; A CPU, wall, RAM, reserved memory, disk and swap limits and the H/T budgets are unchanged. #137 was actually appended behind running #136 without restarting H. The new A dispatcher in `er/dispatch.py` uses the **identical** `a/export.py` bytes, exact preexisting D artifact hashes and original output paths, and runs just E then R with the same admission and R identity checks. A's existing usage is debited; no first32 shortcut was used.
+
+- #137: `v2-train1400-a700-dref-er-20261219a`
+- Recovery executable-source seal SHA256: `36043230c9ea25916aca85f185d4193939454729a326689afeddc830a12bf354`
+- Queue spec SHA256: `aceac2c98550495407566e7fc378134cfb0ff8e43747a18854ace00f227b88a1`
+
+Only successful A/H terminal receipts enable T. None of this execution or budgeting establishes a scientific AP result.
