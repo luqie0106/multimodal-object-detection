@@ -98,22 +98,31 @@ def evaluate_pool(name, kit, context):
         assert all(len(geo[s])==len(before[s]) and all(
             b.category==a.category and b.confidence==a.confidence for a,b in zip(before[s],geo[s]))
             for s in stems)
-        # In production the stage writes Agree20 sorted primaries before HS.
-        prim = {s:top(p) for s,p in B.rescore(geo,scores).items()}
-        # Record native high-IoU matching turnover before HS/cap; no model or score changes.
-        primary_hits = H.accounting(truth,prim,noflags,stems)
+        # HG1 alternate boxes still identify the original prompt rows: no sort
+        # before the ordinal consumer. The unchanged assemble() sorts and caps.
+        prim = B.rescore(geo,scores)
+        prim_top = {s:top(p) for s,p in prim.items()}
+        # Only this diagnostic view is sorted independently of the SAM evidence.
+        primary_hits = H.accounting(truth,prim_top,noflags,stems)
         pred, flags, counts = H.build(prim,{"sam":alt},["sam"],dims,stems,.03,.5,.995)
         counts.update(rows_post_cap=sum(map(len,pred.values())),max_per_image=max(map(len,pred.values())))
         assert all(pred[s] == top(pred[s]) and
-                   [b for b,f in zip(pred[s],flags[s]) if not f] == prim[s][:len(pred[s])-sum(flags[s])]
+                   [b for b,f in zip(pred[s],flags[s]) if not f] == prim_top[s][:len(pred[s])-sum(flags[s])]
                    for s in stems)
         met, table, sizes = V.score_table(truth,dims,stems,pred,weights)
         hits = H.accounting(truth,pred,flags,stems)
         folds = fold_mAP(pred)
         if alpha == .33:
-            for k in (*H.KEYS,"by_iou"):
-                assert abs(met[k]-e0["HS"]["metrics"][k])<1e-10 if k in H.KEYS else met[k]==e0["HS"]["metrics"][k], (name,k)
-            assert counts==e0["HS"]["counts"], (name,counts,e0["HS"]["counts"])
+            expected = e0["HS"]["metrics"]
+            bad = {k:(met[k],expected[k],100*(met[k]-expected[k])) for k in H.KEYS
+                   if not abs(met[k]-expected[k])<1e-10}
+            if met["by_iou"]!=expected["by_iou"]:
+                bad["by_iou"]={t:(x,expected["by_iou"][t],100*(x-expected["by_iou"][t]))
+                               for t,x in met["by_iou"].items() if x!=expected["by_iou"][t]}
+            if counts!=e0["HS"]["counts"]:
+                bad["counts"]=(counts,e0["HS"]["counts"])
+            if bad:
+                raise RuntimeError((name,".33 baseline parity",bad))
             ref_hits, ref_table, ref_folds, ref_counts, ref_primary_hits = hits,table,folds,counts,primary_hits
             print("REFERENCE_MATCHES_HG1",name,met["mAP50-95"],flush=True)
         final_risk = {f"{thresholds[i]:.2f}":turnover(ref_hits[i],hits[i],stems,scene) for i in idt}
@@ -130,7 +139,10 @@ def evaluate_pool(name, kit, context):
             final_turnover_vs_33=final_risk, primary_turnover_vs_33=p_risk,
             primary_turnover_vs_native_same_agree20=source_risk)
         print("RESULT",name, alpha, met["mAP50-95"],flush=True)
-    return result
+        if alpha==.33:
+            # Both baselines must pass before either new dose is opened.
+            yield result
+    yield result
 
 
 def main():
@@ -161,8 +173,12 @@ def main():
                 frozen_coefficients=list(ALPHAS), images=len(stems), scenes=len(set(scene.values())),
                 inputs={str(k.relative_to(ROOT)):v for k,v in EXPECTED.items()}, pools={})
     started=time.perf_counter()
+    pools={name:evaluate_pool(name,kit,ctx) for name in NAMES}
     for name in NAMES:
-        record["pools"][name]=evaluate_pool(name,kit,ctx)
+        next(pools[name])
+    print("BOTH_BASELINES_VERIFIED",flush=True)
+    for name in NAMES:
+        record["pools"][name]=next(pools[name])
     use=resource.getrusage(resource.RUSAGE_SELF)
     record["resources"]=dict(cpu_seconds=use.ru_utime+use.ru_stime,wall_seconds=time.perf_counter()-started,
                              peak_rss_kib=use.ru_maxrss,visible_cuda=os.environ["CUDA_VISIBLE_DEVICES"])
