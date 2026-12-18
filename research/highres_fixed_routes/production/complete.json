@@ -1,0 +1,90 @@
+{
+  "source": "6ab45312d3280aefe8792c2c303ebd77e99c1548",
+  "approval": "user-approved-xfinal4-p0",
+  "design": "f1a4c1425782368373459a80cd6d90c84b97fea8",
+  "outcome": "COMPLETE",
+  "error": null,
+  "exit_code": 0,
+  "limits": {
+    "cpu_s": 3000.0,
+    "wall_s": 2100.0,
+    "det_gpu_s": 240.0,
+    "sam_gpu_s": 600.0,
+    "gpu_total_s": 900.0,
+    "memory": 10737418240,
+    "native_reserved": 7301444403,
+    "reserved": 5153960755,
+    "disk": 2147483648
+  },
+  "stages": {
+    "anchor_txt": {
+      "exit": 0,
+      "wall_s": 6.312653681030497,
+      "cpu_s": 5.8791530000000005
+    },
+    "anchor_s0": {
+      "exit": 0,
+      "wall_s": 273.92172472400125,
+      "cpu_s": 272.998712
+    },
+    "native_export": {
+      "exit": 0,
+      "wall_s": 166.28211303497665,
+      "cpu_s": 160.519517
+    },
+    "fusion": {
+      "exit": 0,
+      "wall_s": 281.7185578760691,
+      "cpu_s": 281.855245
+    },
+    "sam": {
+      "exit": 0,
+      "wall_s": 311.5595394850243,
+      "cpu_s": 307.9090010000001
+    },
+    "emit_and_validate": {
+      "exit": 0,
+      "wall_s": 6.8652304810239,
+      "cpu_s": 6.784552000000076
+    }
+  },
+  "package": {
+    "hedges_in_top100": 5441,
+    "primaries_displaced": 5420,
+    "changed_final_images": 1000,
+    "shared_final_class_geometry_rows": 44049,
+    "shared_final_all_fields_rows": 37914,
+    "exit_code": 0,
+    "images": 1000,
+    "classes": 12,
+    "crc_pass": true,
+    "zip_path": "/home/luqie/projects/mmd/runs/production/highres1280-xfinal4-realhs-20261218a/delivery/results.zip",
+    "zip_sha256": "affce7827dac889472b44c018b0c53dad180ee20bf85408bcce28f2c2c17e3ce",
+    "boxes": 100000,
+    "max_rows": 100,
+    "submitted": false
+  },
+  "cpu_core_seconds": 1036.087628,
+  "wall_seconds": 1046.8467342150398,
+  "gpu_seconds_per_phase": {
+    "native_export": 166.33836360101122,
+    "sam": 311.61183777602855
+  },
+  "gpu_lock_seconds": 477.9502013770398,
+  "memory_peak": 6580453376,
+  "swap_max": 0,
+  "disk_bytes": 25321472,
+  "no_auto_submit": true,
+  "assets": {
+    "anchor.json": "e0841f3973810ab747ff5e7cb4d4d15c96dac698e7b11a5500190f853e1a9619",
+    "anchor_fusion.json": "7f5934fcfba296aee886542f8b5c426fc9c00e9dcdc9ea2f6f33faab138e6e12",
+    "native/report.json": "a442b912043e90787e03c325368ec4e1c97d22e6614a478ff296402d04e2a5b6",
+    "native/candidates.json.gz": "85bc47897b681b4dfd3f62124a0f42feb66b2b4ba174702909ae847d86d10bb5",
+    "fusion.json": "7ba59c5df2ae7010bbc17a3feae67202a9434e462a51ea8c9aea309bdd3ce4b5",
+    "x1280_s0.json.gz": "4fa3760365f263567e6813c9cfb6fac87f93380783c7cfedf38998fc4626441e",
+    "sam_admission.json": "7aaa0cca7446dbb493af145df1404fad13a04d2d1a99b15c7389a6f71e07c4b5",
+    "sam.json": "c243307d928ac36898970daadcfd1540c52dab0e8253787700dad06acb6d7de0",
+    "package.json": "a95d5078287255bae87c37f34792349ecba516d07016923d0f9576842b42c5f2",
+    "delivery/results.zip": "affce7827dac889472b44c018b0c53dad180ee20bf85408bcce28f2c2c17e3ce"
+  }
+}
