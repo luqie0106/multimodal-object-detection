@@ -1,0 +1,541 @@
+{
+  "outcome": "CPU_PROFILE_WIRING_ONLY",
+  "model_identity": {
+    "weights_sha256": "56b80502c1b57cd8ffe272c66fb005158d4a25243102dd1a4396d98d5af7b2ba",
+    "weights_bytes": 507000751,
+    "loaded": 693,
+    "class_dependent_reset": {
+      "query_head.cls_branches.0.weight": [
+        [
+          80,
+          256
+        ],
+        [
+          12,
+          256
+        ]
+      ],
+      "query_head.cls_branches.0.bias": [
+        [
+          80
+        ],
+        [
+          12
+        ]
+      ],
+      "query_head.cls_branches.1.weight": [
+        [
+          80,
+          256
+        ],
+        [
+          12,
+          256
+        ]
+      ],
+      "query_head.cls_branches.1.bias": [
+        [
+          80
+        ],
+        [
+          12
+        ]
+      ],
+      "query_head.cls_branches.2.weight": [
+        [
+          80,
+          256
+        ],
+        [
+          12,
+          256
+        ]
+      ],
+      "query_head.cls_branches.2.bias": [
+        [
+          80
+        ],
+        [
+          12
+        ]
+      ],
+      "query_head.cls_branches.3.weight": [
+        [
+          80,
+          256
+        ],
+        [
+          12,
+          256
+        ]
+      ],
+      "query_head.cls_branches.3.bias": [
+        [
+          80
+        ],
+        [
+          12
+        ]
+      ],
+      "query_head.cls_branches.4.weight": [
+        [
+          80,
+          256
+        ],
+        [
+          12,
+          256
+        ]
+      ],
+      "query_head.cls_branches.4.bias": [
+        [
+          80
+        ],
+        [
+          12
+        ]
+      ],
+      "query_head.cls_branches.5.weight": [
+        [
+          80,
+          256
+        ],
+        [
+          12,
+          256
+        ]
+      ],
+      "query_head.cls_branches.5.bias": [
+        [
+          80
+        ],
+        [
+          12
+        ]
+      ],
+      "query_head.cls_branches.6.weight": [
+        [
+          80,
+          256
+        ],
+        [
+          12,
+          256
+        ]
+      ],
+      "query_head.cls_branches.6.bias": [
+        [
+          80
+        ],
+        [
+          12
+        ]
+      ],
+      "roi_head.0.bbox_head.fc_cls.weight": [
+        [
+          81,
+          1024
+        ],
+        [
+          13,
+          1024
+        ]
+      ],
+      "roi_head.0.bbox_head.fc_cls.bias": [
+        [
+          81
+        ],
+        [
+          13
+        ]
+      ],
+      "roi_head.0.bbox_head.fc_reg.weight": [
+        [
+          320,
+          1024
+        ],
+        [
+          48,
+          1024
+        ]
+      ],
+      "roi_head.0.bbox_head.fc_reg.bias": [
+        [
+          320
+        ],
+        [
+          48
+        ]
+      ],
+      "bbox_head.0.atss_cls.weight": [
+        [
+          80,
+          256,
+          3,
+          3
+        ],
+        [
+          12,
+          256,
+          3,
+          3
+        ]
+      ],
+      "bbox_head.0.atss_cls.bias": [
+        [
+          80
+        ],
+        [
+          12
+        ]
+      ]
+    },
+    "missing": [],
+    "extra": [],
+    "inherited_groups": [
+      "backbone",
+      "bbox_head",
+      "neck",
+      "query_head",
+      "roi_head",
+      "rpn_head"
+    ]
+  },
+  "exact_profiles": {
+    "last_stage": {
+      "parameter_storage_bytes": 500225448,
+      "trainable_parameters": 63404594,
+      "fp32_gradient_upper_bytes": 253618376,
+      "adamw_fp32_moment_bytes": 507236752,
+      "adamw_fused_scalar_steps_upper_bytes": 1544,
+      "fp32_model_buffers_bytes": 3981312,
+      "activation_and_allocator_bytes": null,
+      "parameter_count": {
+        "frozen": 61651768,
+        "swin_stage3": 25228352,
+        "inherited_detector": 38064469,
+        "new_class_heads": 111773
+      },
+      "parameter_tensors": {
+        "frozen": 303,
+        "swin_stage3": 28,
+        "inherited_detector": 338,
+        "new_class_heads": 20
+      },
+      "lr_and_decay": [
+        {
+          "group": "swin_stage3",
+          "lr": 1e-05,
+          "weight_decay": 0.0,
+          "parameters": 62528,
+          "tensors": 20
+        },
+        {
+          "group": "swin_stage3",
+          "lr": 1e-05,
+          "weight_decay": 0.05,
+          "parameters": 25165824,
+          "tensors": 8
+        },
+        {
+          "group": "inherited_detector",
+          "lr": 2.5e-05,
+          "weight_decay": 0.05,
+          "parameters": 37987842,
+          "tensors": 128
+        },
+        {
+          "group": "inherited_detector",
+          "lr": 2.5e-05,
+          "weight_decay": 0.0,
+          "parameters": 76627,
+          "tensors": 210
+        },
+        {
+          "group": "new_class_heads",
+          "lr": 0.0001,
+          "weight_decay": 0.05,
+          "parameters": 111616,
+          "tensors": 10
+        },
+        {
+          "group": "new_class_heads",
+          "lr": 0.0001,
+          "weight_decay": 0.0,
+          "parameters": 157,
+          "tensors": 10
+        }
+      ]
+    },
+    "last_two": {
+      "parameter_storage_bytes": 500225448,
+      "trainable_parameters": 122402130,
+      "fp32_gradient_upper_bytes": 489608520,
+      "adamw_fp32_moment_bytes": 979217040,
+      "adamw_fused_scalar_steps_upper_bytes": 2500,
+      "fp32_model_buffers_bytes": 3981312,
+      "activation_and_allocator_bytes": null,
+      "parameter_count": {
+        "frozen": 2654232,
+        "swin_stage2": 58997536,
+        "swin_stage3": 25228352,
+        "inherited_detector": 38064469,
+        "new_class_heads": 111773
+      },
+      "parameter_tensors": {
+        "frozen": 64,
+        "swin_stage2": 239,
+        "swin_stage3": 28,
+        "inherited_detector": 338,
+        "new_class_heads": 20
+      },
+      "lr_and_decay": [
+        {
+          "group": "swin_stage2",
+          "lr": 5e-06,
+          "weight_decay": 0.0,
+          "parameters": 277280,
+          "tensors": 166
+        },
+        {
+          "group": "swin_stage2",
+          "lr": 5e-06,
+          "weight_decay": 0.05,
+          "parameters": 58720256,
+          "tensors": 73
+        },
+        {
+          "group": "swin_stage3",
+          "lr": 1e-05,
+          "weight_decay": 0.0,
+          "parameters": 62528,
+          "tensors": 20
+        },
+        {
+          "group": "swin_stage3",
+          "lr": 1e-05,
+          "weight_decay": 0.05,
+          "parameters": 25165824,
+          "tensors": 8
+        },
+        {
+          "group": "inherited_detector",
+          "lr": 2.5e-05,
+          "weight_decay": 0.05,
+          "parameters": 37987842,
+          "tensors": 128
+        },
+        {
+          "group": "inherited_detector",
+          "lr": 2.5e-05,
+          "weight_decay": 0.0,
+          "parameters": 76627,
+          "tensors": 210
+        },
+        {
+          "group": "new_class_heads",
+          "lr": 0.0001,
+          "weight_decay": 0.05,
+          "parameters": 111616,
+          "tensors": 10
+        },
+        {
+          "group": "new_class_heads",
+          "lr": 0.0001,
+          "weight_decay": 0.0,
+          "parameters": 157,
+          "tensors": 10
+        }
+      ]
+    },
+    "full": {
+      "parameter_storage_bytes": 500225448,
+      "trainable_parameters": 125056362,
+      "fp32_gradient_upper_bytes": 500225448,
+      "adamw_fp32_moment_bytes": 1000450896,
+      "adamw_fused_scalar_steps_upper_bytes": 2756,
+      "fp32_model_buffers_bytes": 3981312,
+      "activation_and_allocator_bytes": null,
+      "parameter_count": {
+        "swin_stage0": 539400,
+        "swin_stage1": 2114832,
+        "swin_stage2": 58997536,
+        "swin_stage3": 25228352,
+        "inherited_detector": 38064469,
+        "new_class_heads": 111773
+      },
+      "parameter_tensors": {
+        "swin_stage0": 33,
+        "swin_stage1": 31,
+        "swin_stage2": 239,
+        "swin_stage3": 28,
+        "inherited_detector": 338,
+        "new_class_heads": 20
+      },
+      "lr_and_decay": [
+        {
+          "group": "swin_stage0",
+          "lr": 1.25e-06,
+          "weight_decay": 0.05,
+          "parameters": 530432,
+          "tensors": 10
+        },
+        {
+          "group": "swin_stage0",
+          "lr": 1.25e-06,
+          "weight_decay": 0.0,
+          "parameters": 8968,
+          "tensors": 23
+        },
+        {
+          "group": "swin_stage1",
+          "lr": 2.5e-06,
+          "weight_decay": 0.0,
+          "parameters": 17680,
+          "tensors": 22
+        },
+        {
+          "group": "swin_stage1",
+          "lr": 2.5e-06,
+          "weight_decay": 0.05,
+          "parameters": 2097152,
+          "tensors": 9
+        },
+        {
+          "group": "swin_stage2",
+          "lr": 5e-06,
+          "weight_decay": 0.0,
+          "parameters": 277280,
+          "tensors": 166
+        },
+        {
+          "group": "swin_stage2",
+          "lr": 5e-06,
+          "weight_decay": 0.05,
+          "parameters": 58720256,
+          "tensors": 73
+        },
+        {
+          "group": "swin_stage3",
+          "lr": 1e-05,
+          "weight_decay": 0.0,
+          "parameters": 62528,
+          "tensors": 20
+        },
+        {
+          "group": "swin_stage3",
+          "lr": 1e-05,
+          "weight_decay": 0.05,
+          "parameters": 25165824,
+          "tensors": 8
+        },
+        {
+          "group": "inherited_detector",
+          "lr": 2.5e-05,
+          "weight_decay": 0.05,
+          "parameters": 37987842,
+          "tensors": 128
+        },
+        {
+          "group": "inherited_detector",
+          "lr": 2.5e-05,
+          "weight_decay": 0.0,
+          "parameters": 76627,
+          "tensors": 210
+        },
+        {
+          "group": "new_class_heads",
+          "lr": 0.0001,
+          "weight_decay": 0.05,
+          "parameters": 111616,
+          "tensors": 10
+        },
+        {
+          "group": "new_class_heads",
+          "lr": 0.0001,
+          "weight_decay": 0.0,
+          "parameters": 157,
+          "tensors": 10
+        }
+      ]
+    }
+  },
+  "synthetic_additional_native_backbone_proofs": {
+    "last_two": {
+      "active_blocks": 20,
+      "actual_checkpoint_replay_calls": {
+        "L2.0": 2,
+        "L2.1": 2,
+        "L2.2": 2,
+        "L2.3": 2,
+        "L2.4": 2,
+        "L2.5": 2,
+        "L2.6": 2,
+        "L2.7": 2,
+        "L2.8": 2,
+        "L2.9": 2,
+        "L2.10": 2,
+        "L2.11": 2,
+        "L2.12": 2,
+        "L2.13": 2,
+        "L2.14": 2,
+        "L2.15": 2,
+        "L2.16": 2,
+        "L2.17": 2,
+        "L3.0": 2,
+        "L3.1": 2
+      },
+      "actual_stage_gradient_norms": {
+        "L2": 1.6706963777542114,
+        "L3": 0.031574636697769165
+      },
+      "frozen_bytes_and_versions_unchanged": true,
+      "optimizer_updates": 0
+    },
+    "full": {
+      "active_blocks": 24,
+      "actual_checkpoint_replay_calls": {
+        "L0.0": 2,
+        "L0.1": 2,
+        "L1.0": 2,
+        "L1.1": 2,
+        "L2.0": 2,
+        "L2.1": 2,
+        "L2.2": 2,
+        "L2.3": 2,
+        "L2.4": 2,
+        "L2.5": 2,
+        "L2.6": 2,
+        "L2.7": 2,
+        "L2.8": 2,
+        "L2.9": 2,
+        "L2.10": 2,
+        "L2.11": 2,
+        "L2.12": 2,
+        "L2.13": 2,
+        "L2.14": 2,
+        "L2.15": 2,
+        "L2.16": 2,
+        "L2.17": 2,
+        "L3.0": 2,
+        "L3.1": 2
+      },
+      "actual_stage_gradient_norms": {
+        "L0": 41.54694366455078,
+        "L1": 31.33668327331543,
+        "L2": 11.627837181091309,
+        "L3": 0.08570535480976105
+      },
+      "frozen_bytes_and_versions_unchanged": true,
+      "optimizer_updates": 0
+    }
+  },
+  "old_last_stage_true_model_cpu_reused": true,
+  "wall_seconds": 26.348748125,
+  "cpu_seconds": 25.488655,
+  "peak_rss_bytes": 2442936320,
+  "gpu": false,
+  "h600": false,
+  "test1000": false,
+  "ap": false
+}
