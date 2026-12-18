@@ -3,6 +3,7 @@ import argparse
 import fcntl
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import signal
@@ -15,6 +16,7 @@ UNIT="mmd-"+ID+".service"
 APPROVAL="Sentinel_8fd990d18804819188a45ae5178682cd"
 PROTOCOL="4b9661832a3a7ab127f1ee8f36c18a6ec0616a2d"
 RECOVERY="Sentinel_382906d35a9481919d21da1f91a08d52"
+GPU_TOTAL_S=3780  # explicit latest owner global hard cap, not sum of enlarged phase caps
 LIM=dict(gpu_s=2700,cpu_core_s=3900,wall_s=4500,ram=7<<30,reserved=5<<30,swap=0,disk=int(.9*(1<<30)))
 ROOT=Path.cwd().resolve()
 QUEUE=ROOT/"runs/ops/training-queue"
@@ -66,6 +68,13 @@ def sealed(job,tag):
         q=Path(receipt["path"])
         if _sha(q)!=receipt["sha256"] or _read(q)["outcome"]!=receipt["outcome"]:
             raise ValueError(f"{k} terminal identity mismatch")
+    enclosing=d["cumulative_gpu_binding"]
+    a_h_gpu={k:float(_read(d["prerequisite_receipts"][k]["path"])["cumulative_gpu_lock_seconds"])
+             for k in ("A700","H600")}
+    cap=min(LIM["gpu_s"],math.floor(GPU_TOTAL_S-sum(a_h_gpu.values())))
+    if cap<=0 or enclosing!={"cap_s":GPU_TOTAL_S,"prior_A_H_s":a_h_gpu,"stage_T_gpu_s":cap} \
+       or any(d["limits"][k]["gpu_s"]!=cap for k in ("train","eval")):
+        raise ValueError("cumulative GPU budget seal mismatch")
     admission_path=Path(d["archive_admission"])
     if _sha(admission_path)!=d["archive_admission_sha256"]:
         raise ValueError("archive admission manifest changed")
@@ -123,7 +132,7 @@ def dispatch(job,tag):
 
 
 def service(job,tag):
-    sealed(job,tag)
+    approved=sealed(job,tag)
     owned()
     p=job/"run_plan.json"
     out=job/"result"
@@ -195,7 +204,7 @@ def service(job,tag):
                 if sp.check_output(["nvidia-smi","--query-compute-apps=pid","--format=csv,noheader"],
                                       timeout=4,text=True).strip():
                     raise RuntimeError("GPU not idle under the shared lock")
-                end=claimed+LIM["gpu_s"]
+                end=claimed+approved["cumulative_gpu_binding"]["stage_T_gpu_s"]
                 for phase in ("train","eval"):
                     run(phase,(NET,"-Bu",SRC/"train_open_set_v2.py",phase,p,out),lock.fileno(),end)
             finally:
@@ -206,6 +215,8 @@ def service(job,tag):
     # Queue controller releases the stage only after this persisted terminal.
     _write(job/"complete.json",dict(plan=tag,protocol=PROTOCOL,outcome="COMPLETE" if fail is None else "STOP",
              exit_code=int(fail is not None),error=fail,stages=ledger,gpu_hold_s=held,
+             cumulative_gpu_binding=approved["cumulative_gpu_binding"],
+             cumulative_gpu_s=held+sum(approved["cumulative_gpu_binding"]["prior_A_H_s"].values()),
              cpu_core_s=cpu(),wall_s=time.monotonic()-start,ram_bytes=int((cg/"memory.peak").read_text()),
              disk_bytes=disk()-disk0,result=str(out)))
     return int(fail is not None)

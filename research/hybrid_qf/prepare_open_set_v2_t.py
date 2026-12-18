@@ -5,11 +5,12 @@ returns a validated spec and after checking the running job/production order.
 """
 import argparse
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
 
-from service_open_set_v2 import APPROVAL, ID, LIM, LOCK, PROTOCOL, SRC, _read, _sha, _write
+from service_open_set_v2 import APPROVAL, GPU_TOTAL_S, ID, LIM, LOCK, PROTOCOL, SRC, _read, _sha, _write
 
 ROOT=Path.cwd().resolve()
 RR=ROOT/"runs/research"
@@ -47,6 +48,13 @@ def assemble(job, a, b, h):
     receipt={k:_read(v) for k,v in path.items()}
     if not all(x["outcome"]=="COMPLETE" for x in receipt.values()):
         raise ValueError("three completely admitted native data cohorts required")
+    earlier_gpu_s={k:float(receipt[k]["cumulative_gpu_lock_seconds"]) for k in ("A700","H600")}
+    cap_A,cap_H=660.,600.
+    if not (0<earlier_gpu_s["A700"]<=cap_A and 0<earlier_gpu_s["H600"]<=cap_H):
+        raise ValueError("cumulative A/H actual GPU receipt exceeds the approved interval")
+    remaining_t_gpu_s=min(LIM["gpu_s"],math.floor(GPU_TOTAL_S-sum(earlier_gpu_s.values())))
+    if remaining_t_gpu_s<=0:
+        raise ValueError("no GPU entitlement remains from the owner's 63-minute cumulative cap")
     B=receipt["B700"]
     bp={k:job0/"complete.json" for k,job0 in (("D",B_BASE),("R",B_REPAIR))}
     actual_exits={k:_read(v) for k,v in bp.items()}
@@ -136,13 +144,14 @@ def assemble(job, a, b, h):
     receipts.update({f"B457_{k}":dict(path=str(v),sha256=_sha(v),outcome=actual_exits[k]["outcome"]) for k,v in bp.items()})
     _write(plan,dict(authorization=APPROVAL,recovery_authorization=RECOVERY,protocol=PROTOCOL,sealed=True,
         evaluation_scope="mature_dual_S0",gpu_lock=str(LOCK),service_limits=LIM,
+        cumulative_gpu_binding=dict(cap_s=GPU_TOTAL_S,prior_A_H_s=earlier_gpu_s,stage_T_gpu_s=remaining_t_gpu_s),
         splits=planned,archive_admission=str(admission),archive_admission_sha256=_sha(admission),
         prerequisite_receipts=receipts,
         source_files={f:_sha(SRC/f) for f in source_files},
         scene_manifest=str(ROOT/"runs/val/mmd-r4a-scene-reviewed.json"),
         mature_s0=dict(endpoint=endpoint,native_replacements=native_replacements,replay_receipt=str(job/"result/mature_s0_replay.json")),
         training=dict(seed=372,warm_passes=4,fine_passes=8,microbatch=4,warm_lr=3e-4,fine_lr=3e-4,wd=1e-4,clip=1.),
-        limits={k:dict(gpu_s=LIM["gpu_s"],reserved_bytes=LIM["reserved"]) for k in ("train","eval")}))
+        limits={k:dict(gpu_s=remaining_t_gpu_s,reserved_bytes=LIM["reserved"]) for k in ("train","eval")}))
     subprocess.run([sys.executable,"-Bu",str(SRC/"service_open_set_v2.py"),
                     "freeze",str(job),_sha(plan)],check=True)
     print(json.dumps(dict(id=ID,spec=str(job/"spec.json"),spec_sha256=_sha(job/"spec.json"),

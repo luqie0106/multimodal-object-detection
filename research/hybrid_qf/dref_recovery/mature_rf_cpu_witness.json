@@ -1,0 +1,241 @@
+{
+    "checks": [
+        {
+            "loader_idx": 0,
+            "shape": [
+                1,
+                3,
+                768,
+                1344
+            ],
+            "old_shape": [
+                1,
+                3,
+                768,
+                1344
+            ],
+            "tensor": true,
+            "max_abs": 0.0,
+            "mask": true,
+            "no_padding": [
+                false,
+                false
+            ],
+            "old_amp": [
+                true,
+                "torch.float16"
+            ],
+            "original_size": [
+                360,
+                640
+            ],
+            "post_to_archive_ordered": true,
+            "post_to_archive_unordered": 300,
+            "candidates": 300
+        },
+        {
+            "loader_idx": 1,
+            "shape": [
+                1,
+                3,
+                768,
+                1344
+            ],
+            "old_shape": [
+                1,
+                3,
+                768,
+                1344
+            ],
+            "tensor": true,
+            "max_abs": 0.0,
+            "mask": true,
+            "no_padding": [
+                false,
+                false
+            ],
+            "old_amp": [
+                true,
+                "torch.float16"
+            ],
+            "original_size": [
+                360,
+                640
+            ],
+            "post_to_archive_ordered": true,
+            "post_to_archive_unordered": 300,
+            "candidates": 300
+        },
+        {
+            "loader_idx": 2,
+            "shape": [
+                1,
+                3,
+                768,
+                1344
+            ],
+            "old_shape": [
+                1,
+                3,
+                768,
+                1344
+            ],
+            "tensor": true,
+            "max_abs": 0.0,
+            "mask": true,
+            "no_padding": [
+                false,
+                false
+            ],
+            "old_amp": [
+                true,
+                "torch.float16"
+            ],
+            "original_size": [
+                360,
+                640
+            ],
+            "post_to_archive_ordered": true,
+            "post_to_archive_unordered": 300,
+            "candidates": 300
+        },
+        {
+            "loader_idx": 3,
+            "shape": [
+                1,
+                3,
+                768,
+                1344
+            ],
+            "old_shape": [
+                1,
+                3,
+                768,
+                1344
+            ],
+            "tensor": true,
+            "max_abs": 0.0,
+            "mask": true,
+            "no_padding": [
+                false,
+                false
+            ],
+            "old_amp": [
+                true,
+                "torch.float16"
+            ],
+            "original_size": [
+                360,
+                640
+            ],
+            "post_to_archive_ordered": true,
+            "post_to_archive_unordered": 300,
+            "candidates": 300
+        },
+        {
+            "loader_idx": 4,
+            "shape": [
+                1,
+                3,
+                768,
+                1344
+            ],
+            "old_shape": [
+                1,
+                3,
+                768,
+                1344
+            ],
+            "tensor": true,
+            "max_abs": 0.0,
+            "mask": true,
+            "no_padding": [
+                false,
+                false
+            ],
+            "old_amp": [
+                true,
+                "torch.float16"
+            ],
+            "original_size": [
+                360,
+                640
+            ],
+            "post_to_archive_ordered": true,
+            "post_to_archive_unordered": 300,
+            "candidates": 300
+        },
+        {
+            "loader_idx": 5,
+            "shape": [
+                1,
+                3,
+                768,
+                1344
+            ],
+            "old_shape": [
+                1,
+                3,
+                768,
+                1344
+            ],
+            "tensor": true,
+            "max_abs": 0.0,
+            "mask": true,
+            "no_padding": [
+                false,
+                false
+            ],
+            "old_amp": [
+                true,
+                "torch.float16"
+            ],
+            "original_size": [
+                360,
+                640
+            ],
+            "post_to_archive_ordered": true,
+            "post_to_archive_unordered": 299,
+            "candidates": 299
+        }
+    ],
+    "cfg_probe_diff": {
+        "pretrain_weights": [
+            "/home/luqie/.roboflow/models/C:\\Users\\96451\\projects\\mmd\\runs\\rgbdt\\mmd-r12-rf-M-1024-b2-a8-20261127-221714-train\\last.ckpt",
+            "C:\\Users\\96451\\projects\\mmd\\runs\\rgbdt\\mmd-r12-rf-M-1024-b2-a8-20261127-221714-train\\last.ckpt"
+        ]
+    },
+    "saved_runtime": {
+        "float32_matmul_precision": "high",
+        "tf32_matmul": true,
+        "cudnn_allow_tf32": true,
+        "model_training": false,
+        "parameter_dtypes": {
+            "torch.float32": 509
+        },
+        "export_is_method": true,
+        "optimized": false,
+        "metadata_recovered_on_cpu": true
+    },
+    "current_runtime": {
+        "float32_matmul_precision": "high",
+        "tf32_matmul": true,
+        "cudnn_allow_tf32": true
+    },
+    "native_filedigests": {
+        "rfdetr/detr.py": true,
+        "rfdetr/config.py": true,
+        "rfdetr/training/module_data.py": true,
+        "rfdetr/training/module_model.py": true,
+        "rfdetr/training/trainer.py": true,
+        "rfdetr/datasets/coco.py": true,
+        "rfdetr/assets/model_weights.py": true,
+        "rfdetr/training/callbacks/ema.py": true,
+        "rfdetr/models/weights.py": true,
+        "rfdetr/models/lwdetr.py": true,
+        "rfdetr/models/postprocess.py": true
+    },
+    "cuda": false,
+    "cpu_seconds": 3.53803541,
+    "wall_seconds": 3.750548221054487
+}
