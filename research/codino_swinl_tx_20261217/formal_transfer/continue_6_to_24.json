@@ -1,0 +1,62 @@
+{
+  "status": "PROPOSAL_ONLY_DO_NOT_START",
+  "source_training": {
+    "id": "astra-codino-swinl-train1400-20261218a",
+    "release_sha256": "4533506364e84366590024327cbaea3c8a8531aa249331b3348646ecd98a8030",
+    "old_plan_sha256": "beb6043f8d6a461ce2b3aac299feb30aa6dd99eb8e167cc82da43c30ea6d566e",
+    "required_boundary_epoch": 6,
+    "required_successful_updates": 4200,
+    "required_resume_file_kind": "epoch_training_state",
+    "final_epoch_state_sha256": null,
+    "ema": "disabled"
+  },
+  "train_identity": {
+    "train1400_annotations_sha256": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+    "official_swin_l_sha256": "614254c94b57acbff6a4448f7aa5d6315f8483b115438796e2606ce7a62712fe",
+    "native_sm120_cubin_sha256": "ddeacd131db7b57e373e2766c27a033b3a1929ed27c84fae2ddb283e6b4508f7",
+    "frozen_backbone": true,
+    "all_original_auxiliaries": true,
+    "real_input_wh": [1365, 768],
+    "accumulate": 2,
+    "optimizer": "same fused AdamW groups and FP32 moment state; no reset",
+    "canonical_images": 1400,
+    "epoch_seed_base": 46
+  },
+  "continuation": {
+    "epochs_inclusive": [7, 24],
+    "updates_per_epoch": 700,
+    "new_updates": 12600,
+    "last_completed_update": 16800,
+    "lr_phase_kind": "one new linear warmup then cosine on the extension's update index",
+    "lr_first": 0.000001,
+    "lr_peak": 0.000005,
+    "lr_last": 0.000001,
+    "warmup_updates": 200,
+    "milestones": [6, 10, 20, 24],
+    "segments": [[7, 10], [11, 20], [21, 24]],
+    "no_restart_lr_at_milestone": true
+  },
+  "evaluation": {
+    "h600_authoritative_annotation_sha256": "0c57974a0a4e56f102a8da8deffcb10e99875bccddc73449291139133ade304d",
+    "reuse_existing_epoch6_export_only_if_exact": true,
+    "new_single_native_h600_forwards_at_epochs": [10, 20, 24],
+    "maximum_new_h600_exports": 3,
+    "locked_training_selection": "epoch24 final; H600 milestone diagnostics only",
+    "pools": ["standalone", "P2E2", "P13E2"],
+    "mutable_training_inputs": [],
+    "test1000": false,
+    "production": false
+  },
+  "proposed_extension_hard_resources": {
+    "gpu_train_minutes": 675,
+    "gpu_export_each_minutes": 12,
+    "gpu_total_minutes": 711,
+    "cpu_total_core_minutes": 840,
+    "cpu_score_each_minutes": 18,
+    "service_wall_minutes": 780,
+    "host_ram_gib": 10,
+    "host_swap_request_gib": 1,
+    "cuda_reserved_gib": 7.35,
+    "new_disk_gib": 14
+  }
+}
