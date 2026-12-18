@@ -141,7 +141,7 @@ def local_geometry(members,groups,target,reference,*,key,select_slots=None):
     return _centroid(members,new),_centroid(members,blind),dose,tuple(sorted(by))
 
 
-def capture(core,pp,stem,expected_stock):
+def capture(core,pp,stem,expected_stock,*,independent_vote=False):
     """Observe unmodified mature compose. Bind true ranked rows and memberships."""
     official_fuse,official_pool,official_nms=core.fuse,core.make_pool,core.nms
     seen={}
@@ -159,7 +159,9 @@ def capture(core,pp,stem,expected_stock):
         stock=core.compose(pp,stem,'REF')['REF']
     finally:
         core.fuse,core.make_pool,core.nms=official_fuse,official_pool,official_nms
-    if stock!=expected_stock: raise ValueError('original exact S0 anchor did not replay')
+    if expected_stock is None:
+        if not independent_vote:raise ValueError('fixed anchor required')
+    elif stock!=expected_stock:raise ValueError('original exact S0 anchor did not replay')
     pool_rows,kinds=seen['pool']; ranked=seen['ranked']
     if len(pool_rows)!=len(kinds) or len(ranked)!=len(kinds):
         raise ValueError('RealCredit-to-terminal shape differs')
