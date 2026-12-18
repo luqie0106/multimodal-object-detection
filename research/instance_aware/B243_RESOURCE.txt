@@ -1,0 +1,25 @@
+Protocol commit: eddcb4f187bf6c735891c5b5e11a9de051ccd4f7
+Unit: mmd-instance-aware-b243-20261218a.service
+Invocation ID: 330d33e3c23549e093bdf97b9299633c
+Started: 2026-12-18T10:06:32+08:00
+Finished: 2026-12-18T10:07:59+08:00
+ExecMainStatus/process exit: 0, success
+CPU: 85.55 user + 1.56 system = 87.11 core seconds, 1.4518 core-min
+Wall: 87.68 s
+Max process RSS: 1360400 KiB (1.2974 GiB)
+GPU: 0; CUDA invisible
+CPU affinity: physical core logical CPU7, not sibling15; 1 numerical thread; nice 19; idle IO
+Service RAM max 3221225472 bytes, swap max 0, RuntimeMax 420s.
+Shared CPU guard projected available 8323850240 bytes after reserve. Separate low-priority CPU slot used no replay-heavy lock, no FIFO entry.
+Formal phases: 5 scene folds (49/49/49/48/48 images) and all 499 paired bootstrap repetitions completed.
+Code file SHA256 on TX verified matches committed sources:
+  d08ef01d509238fd00a9485a019719353c5321a60d2fdaf9e1d4a01e3602d801  formal_b.py
+  04e57d8063518740c4a22347194b8a27e1db6cb03920741c719ae01490cedcfc  instance_smoke.py
+Runner SHA256: 00bb2d4ec67c808e2f77de8fea15739d4edd4a65470ad929d77042f0cf4b28db
+Original resource.receipt SHA256: 825bdad5172c0dee195f204ce0a306a48e9d6f7d8e6e91a54eff7cb3679f3c13
+Original formal.log SHA256: 63a8dd04ed91965abfa4a5457ee5ab5acf20f0765f75e17862bde59241522496
+Aggregate B243_SUMMARY.json SHA256: 367bf31d7b6b4d068ae331788ffd5dd061a8906756ffb6849c4004011734e65d
+Private TX prediction/action/fold/bootstrap archive, not pushed:
+  runs/research/astra-instance-aware-b243-20261218a/output/private_replay.json.gz
+  bytes=6847853
+  SHA256=080181fa6ed09e84ee00cb4de9f6a61fb2c148720ff87303f28241c8f477a7a1
