@@ -29,6 +29,12 @@ def eligible():
         if t['status'] not in ('running','queued'):continue
         if '/runs/production/' in s['directory'] or any(k in i for k in ('realhs','production','submission','replacement')):
             raise ValueError('another authorized production task must take priority: '+i)
+    units=subprocess.run(['systemctl','--user','list-units','--type=service','--state=activating,running','--no-legend','--plain'], capture_output=True,text=True,check=True)
+    names=[l.split()[0].lower() for l in units.stdout.splitlines() if l.split()]
+    if any(('realhs' in n or 'production' in n or 'submission' in n) for n in names):
+        raise ValueError('an independent production service still has priority')
+    if (x:=os.statvfs(D)).f_frsize*x.f_bavail < 1<<30:
+        raise ValueError('cannot reserve disk margin')
     mem=int(next(s.split()[1] for s in Path('/proc/meminfo').read_text().splitlines() if s.startswith('MemAvailable:')))
     if mem<9*(1<<20) or full_avg10('/proc/pressure/io')>=1.0 or full_avg10('/proc/pressure/memory')>=.2:
         raise ValueError('measured headroom does not admit CPU-only replay')

@@ -184,4 +184,12 @@ def execute(inv_path,out):
 
 if __name__=='__main__':
     if len(sys.argv)!=3:raise SystemExit('approved immutable inventory + dedicated scorer output only')
-    execute(Path(sys.argv[1]),Path(sys.argv[2]))
+    terminal=Path(sys.argv[2]).parent/'terminal.json'
+    try:
+        execute(Path(sys.argv[1]),Path(sys.argv[2]))
+    except Exception as exc:
+        atomic(terminal,dict(outcome='ENGINEERING_STOP',error_type=type(exc).__name__,gpu=False,score_variants=False))
+        raise
+    else:
+        atomic(terminal,dict(outcome='THREE_LOCKED_BASES_SCORED',gpu=False,variant_runs=0,
+                             score_sha256=digest(Path(sys.argv[2])/'complete.json')))
