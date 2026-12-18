@@ -284,7 +284,7 @@ def main(out):
                    'E_REAL_minus_E_PERM':res['E_REAL']-res['E_PERM']},
         seconds=dict(cpu=time.process_time()-cpu,wall=time.monotonic()-t))
     save(out,obj)
-    print(json.dumps(obj),flush=True)
+    print(out.read_text(),end='',flush=True)
 
 
 if __name__=='__main__':main(Path(sys.argv[1]))

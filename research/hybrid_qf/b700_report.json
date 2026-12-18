@@ -1,0 +1,47 @@
+{
+  "scope": "B700 official development only, scene-OOF, single E true visual source",
+  "images": 700,
+  "scenes": 290,
+  "fold_images": [
+    139,
+    137,
+    136,
+    136,
+    152
+  ],
+  "ref_exact_all_images": true,
+  "eligible_images": 700,
+  "eligible_scenes": 290,
+  "candidates_visual_scope": 8400,
+  "permuted_e_rows": 66761,
+  "equal_dose": {
+    "new_rows_each_arm": 1400,
+    "removed_rows_each_arm": 1407
+  },
+  "alternatives": 1116,
+  "fit_labels": {
+    "positive": 312,
+    "negative": 421
+  },
+  "different_scene_choices": {
+    "GEO": 36,
+    "E_PERM": 32
+  },
+  "mAP50_95_pct": {
+    "REF": 44.15393304671048,
+    "GEO": 43.927527239219195,
+    "E_REAL": 43.84032410354292,
+    "E_PERM": 43.811032595433815
+  },
+  "delta_pp": {
+    "GEO_minus_REF": -0.22640580749128247,
+    "E_REAL_minus_REF": -0.3136089431675586,
+    "E_PERM_minus_REF": -0.34290045127666247,
+    "E_REAL_minus_GEO": -0.08720313567627613,
+    "E_REAL_minus_E_PERM": 0.02929150810910386
+  },
+  "seconds": {
+    "cpu": 40.043997248,
+    "wall": 61.64764232200105
+  }
+}
