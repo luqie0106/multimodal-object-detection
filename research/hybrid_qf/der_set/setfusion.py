@@ -65,6 +65,26 @@ def neighborhood(box: Tensor, src: Tensor, valid: Tensor, k: int):
     return idx, mask, relative
 
 
+@torch.no_grad()
+def feature_arm(feature, score, label, source, valid, seen, arm):
+    if arm=="REAL":
+        return feature
+    if arm=="GEOM":
+        return torch.zeros_like(feature)
+    if arm!="PERM":
+        raise ValueError(f"unknown feature arm {arm}")
+    result=feature.clone()
+    bins=torch.bucketize(score.float(),score.new_tensor([.05,.20,.50],dtype=torch.float32),right=True)
+    name=(source*CLASSES+label)*4+bins
+    for b in range(feature.shape[0]):
+        ok=valid[b]&seen[b]
+        for code in name[b,ok].unique():
+            ids=(ok&(name[b]==code)).nonzero(as_tuple=True)[0]
+            if len(ids)>1:
+                result[b,ids]=feature[b,ids.roll(1)]
+    return result
+
+
 class SetFuse(nn.Module):
     """Every detector row can seed an output. Native path is external and untouched."""
     def __init__(self, dim=64, k=8):

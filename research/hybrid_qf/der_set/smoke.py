@@ -2,7 +2,7 @@
 import json
 import time
 import torch
-from setfusion import SetFuse, assisted, corners, detection_loss, neighborhood, decoded
+from setfusion import SetFuse, assisted, corners, detection_loss, neighborhood, decoded, feature_arm
 from pathlib import Path
 
 torch.set_num_threads(1)
@@ -23,6 +23,12 @@ seen=valid.clone()
 gt=torch.tensor([[.322,.326,.197,.191],[.699,.695,.215,.17]])
 labels=torch.tensor([2,7])
 args=(box,score,category,source,f,valid,seen)
+assert feature_arm(f,score,category,source,valid,seen,"REAL") is f
+assert not feature_arm(f,score,category,source,valid,seen,"GEOM").any()
+same_label=category.clone()
+same_label[0,1]=same_label[0,0]  # only the first two rows share source/class/bin
+p=feature_arm(f,score,same_label,source,valid,seen,"PERM")
+assert torch.equal(p[0,:2],f[0,:2].flip(0)) and torch.equal(p[0,2:],f[0,2:])
 out=model(*args)
 y=detection_loss(out,[(gt,labels)])
 assert y['matches']==2 and len(set(y['pairs'][0][0]))==len(set(y['pairs'][0][1]))==2
