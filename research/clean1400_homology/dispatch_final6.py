@@ -29,6 +29,10 @@ def run(expected):
     me=[a for a in state['tasks'] if a['spec']['id']=='clean1400-final6-20261218a']
     if len(me)!=1 or me[0]['status']!='running' or not me[0]['spec']['gpu']:
         raise ValueError('not running under existing authorized GPU FIFO')
+    earlier=('swin-b-e10-add2-realhs-20261218a-after-sidecar','swin-lb-add2-realhs-20261218a-after-sidecar')
+    if any(not any(x['spec']['id']==item and x['status'] in
+               ('done','failed','skipped','cancelled') for x in state['tasks']) for item in earlier):
+        raise ValueError('approved earlier B/LB production has not finished')
     begin=float(me[0]['started'])
     import time
     remaining=plan['limits']['gpu_lock_s']-max(0,time.time()-begin)
@@ -51,7 +55,8 @@ def run(expected):
     emit(D/'run.lock',dict(s,started=True))
     cutoff=monotonic()+remaining-6.0
     prop=['RuntimeMaxSec='+str(max(1,int(cutoff-monotonic()))),'CPUQuota=200%','MemoryAccounting=yes',
-          'MemoryMax=5G','MemorySwapMax=0','Nice=19','IOSchedulingClass=idle','CPUAccounting=yes','TasksMax=48']
+          'MemoryMax=5G','MemorySwapMax=0','Nice=19','IOSchedulingClass=idle','CPUAccounting=yes','TasksMax=48',
+          'TimeoutStopSec=3s','KillMode=control-group']
     cmd=['systemd-run','--user','--unit='+UNIT,'--working-directory='+str(ROOT),'--wait','--quiet','--pipe','--collect']
     for a in prop:cmd+=['-p',a]
     env=['CUDA_VISIBLE_DEVICES=0','OPENBLAS_NUM_THREADS=1','MKL_NUM_THREADS=1','OMP_NUM_THREADS=1',
