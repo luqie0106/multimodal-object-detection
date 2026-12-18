@@ -1,5 +1,10 @@
 """Approved single P13E2 matched DEIM maturity study with fixed existing scorer."""
 import argparse
+from contextlib import ExitStack
+import gc
+import gzip
+import json
+import pickle
 import os
 from pathlib import Path
 import time
@@ -55,12 +60,18 @@ def run(a):
         raise ValueError('explicit owner and isolated systemd required')
     for n,h in rep['source'].items():exact(APP/n,h)
     cg=old.host(a,cfg)
+    if (cfg['formal_sha256']!=old.digest(Path(__file__)) or
+        int((cg/'memory.max').read_text())!=2684354560 or cfg['memory_limit_bytes']!=2684354560):
+        raise ValueError('wrong separately pinned scorer or 2.5 GiB service')
     def usage():
         return int(dict(x.split() for x in (cg/'cpu.stat').read_text().splitlines())['usage_usec'])/1e6
+    def memory():
+        m=dict(x.split() for x in (cg/'memory.stat').read_text().splitlines())
+        return sum(int(m.get(k,'0')) for k in ('anon','shmem','kernel'))
     def records():
         return dict(cpu_s=usage(),wall_s=time.monotonic()-started,
               mem_peak=int((cg/'memory.peak').read_text()),swap_peak=int((cg/'memory.swap.peak').read_text()),
-              invocation=os.environ['INVOCATION_ID'])
+              non_file_bytes=memory(),invocation=os.environ['INVOCATION_ID'])
     g=old.mod(R/'runs/ops/recovery-memory-v1-20261218a/admission.py','strict_existing_cpu_guard')
     a.out.mkdir()
     def log(row):
@@ -73,6 +84,7 @@ def run(a):
         if usage()>=cfg['cpu_limit_s']-7 or time.monotonic()-started>=cfg['wall_limit_s']-6:
             raise TimeoutError('fixed run resource boundary')
         if (cg/'memory.swap.current').read_text().strip()!='0':raise ValueError('swap prohibited')
+        if memory()>2240*1024**2:raise MemoryError('unreclaimable working set exceeded 2.1875 GiB guard')
     try:
         check()
         m=old.read(old.MANIFEST)
@@ -91,44 +103,81 @@ def run(a):
         exact(c.DATA/'fixed_pool/P13E2/predictions.json.gz',old.REF_SHA)
         slot=c.labels.index(old.ORIGINAL_SLOT); ww=c.ww
         if ww[slot]!=2:raise ValueError('not original slot weight')
-        banks={}
-        for e,r in paths.items():
-            check();q=read_candidate_rows(r,c.stems)
-            banks[e]={s:c.nms(q[s],.7) for s in c.stems};del q
+        # Only REF compose/evaluate are authorized. Free already-verified,
+        # unused comparison data; keep all 25 original streams, both bypasses,
+        # exact REF and frozen OOF heads byte-for-byte.
+        del c.refs['P2E2'],c.admit,c.native
+        gc.collect();check()
         order=[('REF' if ep is None else f'{kind}-E{ep:03}',kind,ep,w) for kind,ep,w in old.ARM_ORDER]
-        preds={k:{} for k,*_ in order}
         w_append=np.r_[ww,[2.]]
         if len(w_append)!=26 or sum(w_append)!=44.5 or not np.array_equal(w_append[:25],ww):
             raise ValueError('append weight or another original source changed')
-        start=usage();fused_rows=0
-        for i,s in enumerate(c.stems,1):
-            if i%8==0:check()
-            per=[bank[s] for _,bank,_ in c.streams]
-            for k,mode,ep,w in order:
-                c.ww=w_append if mode=='append' else ww
-                rr=per.copy() if ep is not None else per
-                if mode=='replace':rr[slot]=banks[ep][s]
-                elif mode=='append':rr.append(banks[ep][s])
-                pp=c.compose(rr,s,'REF')['REF']
-                if ep is None and pp!=c.refs['P13E2'][s]:
-                    raise ValueError(f'fixed actual reference row mismatch at image ordinal {i}')
-                preds[k][s]=pp;fused_rows+=len(pp)
-            c.ww=ww
-            if i==32:
-                exp=usage()+(usage()-start)*1.2*568/32+35
-                old.atom(a.out/'admission.json',dict(passed=exp<833,first_images=32,arms=7,first_rows_reused=True,
-                    exact_ref_32=True,measured_core_s=usage()-start,projected_total_core_s=exp,**records()))
-                if exp>=833:raise TimeoutError('exact seven-arm estimate exceeds approved cap, no shortened recipe')
-            elif i%100==0:print('ROWS',i,round(usage(),2),flush=True)
-        # Candidate outputs generated without labels. Freeze derivatives before formal matching.
-        # At most six small gzip results plus unchanged exact REF reused directly.
+        # Identical Python Boxes and original native NMS70; spool one endpoint
+        # at a time and load only each image's three rows for its seven replays.
+        # Never mix precisions, don't quantize, and don't alter row ordering.
+        idx={}
+        with ExitStack() as stack:
+            files={}
+            for e,r in paths.items():
+                check();q=read_candidate_rows(r,c.stems);check()
+                d=stack.enter_context((a.out/f'E{e:03}.spool').open('x+b'))
+                idx[e]={}
+                for i,s in enumerate(c.stems):
+                    if i%32==0:check()
+                    idx[e][s]=d.tell()
+                    pickle.dump(c.nms(q.pop(s),.7),d,protocol=5)
+                del q;gc.collect();check()
+                files[e]=d
+            sealed={}
+            for k,_,_,_ in order[1:]:
+                f=stack.enter_context((a.out/f'{k}-S0.partial').open('xb'))
+                z=stack.enter_context(gzip.GzipFile(filename='',mode='wb',fileobj=f,mtime=0))
+                z.write(b'{');sealed[k]=z
+            start=usage();fused_rows=0
+            for i,s in enumerate(c.stems,1):
+                if i%8==0:check()
+                per=[bank[s] for _,bank,_ in c.streams]
+                now={}
+                for e,d in files.items():d.seek(idx[e][s]);now[e]=pickle.load(d)
+                for k,mode,ep,w in order:
+                    c.ww=w_append if mode=='append' else ww
+                    rr=per.copy() if ep is not None else per
+                    if mode=='replace':rr[slot]=now[ep]
+                    elif mode=='append':rr.append(now[ep])
+                    pp=c.compose(rr,s,'REF')['REF']
+                    if ep is None:
+                        if pp!=c.refs['P13E2'][s]:
+                            raise ValueError(f'fixed actual reference row mismatch at image ordinal {i}')
+                    else:
+                        z=sealed[k]
+                        if i>1:z.write(b', ')
+                        z.write(json.dumps(s,allow_nan=False).encode()+b': '+json.dumps(
+                            [[b.category,*b.xywh,b.confidence] for b in pp],allow_nan=False).encode())
+                    fused_rows+=len(pp)
+                c.ww=ww
+                if i==32:
+                    exp=usage()+(usage()-start)*1.2*568/32+35
+                    m=memory()
+                    passed=exp<833 and m<=2*1024**3
+                    old.atom(a.out/'admission.json',dict(passed=passed,first_images=32,arms=7,first_rows_reused=True,
+                        exact_ref_32=True,measured_core_s=usage()-start,projected_total_core_s=exp,**records()))
+                    if not passed:raise TimeoutError('exact seven-arm CPU or memory estimate exceeds scoped admission')
+                elif i%100==0:print('ROWS',i,round(usage(),2),flush=True)
+            for z in sealed.values():z.write(b'}')
+        # Whole frozen derivatives are hashed before label matching. REF keeps
+        # the exact established bank; never reserialize it or substitute a pool.
         seals={'REF':old.REF_SHA}
         for k,_,_,_ in order[1:]:
-            check();f=a.out/f'{k}-S0.json.gz';c.E.save_bank(f,preds[k]);seals[k]=old.digest(f)
+            check();p=a.out/f'{k}-S0.partial';f=a.out/f'{k}-S0.json.gz'
+            p.rename(f);seals[k]=old.digest(f)
+        for e in paths:(a.out/f'E{e:03}.spool').unlink()
         old.atom(a.out/'sealed.json',dict(inputs=BANKS,outputs=seals,images=600,arm_count=7,no_fitting=True))
         scored={}
         for k,mode,e,_ in order:
-            check();raw=c.evaluate(preds.pop(k),'P13E2-'+k)
+            check()
+            pred=c.refs['P13E2'] if e is None else c.take(c.P.read(a.out/f'{k}-S0.json.gz'))
+            check();raw=c.evaluate(pred,'P13E2-'+k)
+            del pred;gc.collect()
             if e is None and abs(raw['ap'][0,0]-c.scope['P13E2']['irx_pct']['mAP50-95'])>=1e-8:
                 raise ValueError('actual exact S0 reference measured AP differs')
             scored[k]=raw
