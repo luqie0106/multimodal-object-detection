@@ -1,0 +1,85 @@
+{
+  "split": "A",
+  "witness": [
+    {
+      "split": "A",
+      "family": "D",
+      "success": true,
+      "cpu_real_frames": 1,
+      "rows": 300,
+      "channels": 3,
+      "old_geometry_gpu_exact": "not tested on CPU",
+      "wall_s": 11.548804491991177
+    },
+    {
+      "split": "A",
+      "family": "E",
+      "success": true,
+      "cpu_real_frames": 1,
+      "rows": 300,
+      "channels": 3,
+      "old_geometry_gpu_exact": "not tested on CPU",
+      "wall_s": 11.171471190988086
+    },
+    {
+      "split": "A",
+      "family": "R",
+      "success": true,
+      "cpu_real_frames": 1,
+      "rows": 278,
+      "channels": 3,
+      "old_geometry_gpu_exact": "not tested on CPU",
+      "wall_s": 8.844639888964593
+    }
+  ],
+  "actual": {
+    "cpu_core_seconds": 34.36,
+    "wall_seconds": 39.52,
+    "peak_rss_bytes": 1259655168,
+    "gpu_s": 0
+  },
+  "attempts": [
+    {
+      "relative_path": "compat-cpu/cpu-R.time",
+      "cpu_core_s": 1.6099999999999999,
+      "wall_s": 2.97,
+      "max_rss_bytes": 551395328
+    },
+    {
+      "relative_path": "cpu-D.time",
+      "cpu_core_s": 11.08,
+      "wall_s": 12.14,
+      "max_rss_bytes": 1168871424
+    },
+    {
+      "relative_path": "cpu-E.time",
+      "cpu_core_s": 10.850000000000001,
+      "wall_s": 11.75,
+      "max_rss_bytes": 1214406656
+    },
+    {
+      "relative_path": "cpu-R.time",
+      "cpu_core_s": 7.859999999999999,
+      "wall_s": 9.65,
+      "max_rss_bytes": 1259655168
+    },
+    {
+      "relative_path": "initial-cpu/cpu-D.time",
+      "cpu_core_s": 1.0,
+      "wall_s": 1.03,
+      "max_rss_bytes": 572399616
+    },
+    {
+      "relative_path": "initial-cpu/cpu-E.time",
+      "cpu_core_s": 0.98,
+      "wall_s": 0.99,
+      "max_rss_bytes": 572293120
+    },
+    {
+      "relative_path": "initial-cpu/cpu-R.time",
+      "cpu_core_s": 0.98,
+      "wall_s": 0.99,
+      "max_rss_bytes": 572534784
+    }
+  ]
+}

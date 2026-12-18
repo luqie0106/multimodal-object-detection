@@ -1,0 +1,43 @@
+{
+  "id": "v2-train1400-a700-20261218a",
+  "directory": "/home/luqie/projects/mmd/runs/research/v2-train1400-a700-20261218a/fifo",
+  "cwd": "/home/luqie/projects/mmd",
+  "gpu": false,
+  "authorized": true,
+  "authorization": "Sentinel_8fd990d18804819188a45ae5178682cd",
+  "resource_envelope": {
+    "gpu_s": 480,
+    "cpu_s": 600,
+    "wall_s": 900,
+    "ram": 6442450944,
+    "cuda_reserved": 4294967296,
+    "disk": 1073741824,
+    "swap": 0
+  },
+  "terminal_receipt": "/home/luqie/projects/mmd/runs/research/v2-train1400-a700-20261218a/complete.json",
+  "stages": [
+    {
+      "name": "sealed_true_native_export_A",
+      "argv": [
+        "/usr/bin/python3",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/v2-train1400-a700-20261218a/dispatch.py",
+        "dispatch",
+        "A",
+        "a656cd57084613e68b06fe01fd3ab99588e1a8708c8851d166672a84b81857c3"
+      ],
+      "resume_argv": [
+        "/usr/bin/python3",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/v2-train1400-a700-20261218a/dispatch.py",
+        "dispatch",
+        "A",
+        "a656cd57084613e68b06fe01fd3ab99588e1a8708c8851d166672a84b81857c3"
+      ]
+    }
+  ],
+  "env": {
+    "CUDA_VISIBLE_DEVICES": ""
+  },
+  "shared_lock_held_by": "finite original FIFO user systemd child"
+}

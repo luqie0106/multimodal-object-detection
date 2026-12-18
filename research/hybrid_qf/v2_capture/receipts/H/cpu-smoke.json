@@ -1,0 +1,109 @@
+{
+  "split": "H",
+  "witness": [
+    {
+      "split": "H",
+      "family": "D",
+      "success": true,
+      "cpu_real_frames": 1,
+      "rows": 300,
+      "channels": 3,
+      "old_geometry_gpu_exact": "not tested on CPU",
+      "wall_s": 11.30791440908797
+    },
+    {
+      "split": "H",
+      "family": "E",
+      "success": true,
+      "cpu_real_frames": 1,
+      "rows": 300,
+      "channels": 6,
+      "old_geometry_gpu_exact": "not tested on CPU",
+      "wall_s": 11.03989936306607
+    },
+    {
+      "split": "H",
+      "family": "R",
+      "success": true,
+      "cpu_real_frames": 1,
+      "rows": 300,
+      "channels": 3,
+      "old_geometry_gpu_exact": "not tested on CPU",
+      "wall_s": 7.150625576963648
+    }
+  ],
+  "actual": {
+    "cpu_core_seconds": 51.37,
+    "wall_seconds": 58.21,
+    "peak_rss_bytes": 2129031168,
+    "gpu_s": 0
+  },
+  "attempts": [
+    {
+      "relative_path": "compat-cpu/cpu-D.time",
+      "cpu_core_s": 2.58,
+      "wall_s": 3.67,
+      "max_rss_bytes": 731373568
+    },
+    {
+      "relative_path": "compat-cpu/cpu-E.time",
+      "cpu_core_s": 2.6300000000000003,
+      "wall_s": 3.6,
+      "max_rss_bytes": 772472832
+    },
+    {
+      "relative_path": "compat-cpu/cpu-R.time",
+      "cpu_core_s": 3.62,
+      "wall_s": 5.13,
+      "max_rss_bytes": 920367104
+    },
+    {
+      "relative_path": "cpu-D.time",
+      "cpu_core_s": 10.77,
+      "wall_s": 11.86,
+      "max_rss_bytes": 1238978560
+    },
+    {
+      "relative_path": "cpu-E.time",
+      "cpu_core_s": 10.54,
+      "wall_s": 11.56,
+      "max_rss_bytes": 1212026880
+    },
+    {
+      "relative_path": "cpu-R.time",
+      "cpu_core_s": 7.95,
+      "wall_s": 7.98,
+      "max_rss_bytes": 2129031168
+    },
+    {
+      "relative_path": "initial-cpu/cpu-D.time",
+      "cpu_core_s": 0.99,
+      "wall_s": 1.0,
+      "max_rss_bytes": 572923904
+    },
+    {
+      "relative_path": "initial-cpu/cpu-E.time",
+      "cpu_core_s": 0.99,
+      "wall_s": 1.0,
+      "max_rss_bytes": 572530688
+    },
+    {
+      "relative_path": "initial-cpu/cpu-R.time",
+      "cpu_core_s": 1.0,
+      "wall_s": 1.01,
+      "max_rss_bytes": 572551168
+    },
+    {
+      "relative_path": "modelcfg-cpu/cpu-R.time",
+      "cpu_core_s": 5.3,
+      "wall_s": 6.38,
+      "max_rss_bytes": 2128109568
+    },
+    {
+      "relative_path": "windows-path-cpu/cpu-R.time",
+      "cpu_core_s": 5.0,
+      "wall_s": 5.02,
+      "max_rss_bytes": 2128785408
+    }
+  ]
+}
