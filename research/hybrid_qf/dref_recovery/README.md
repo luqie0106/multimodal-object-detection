@@ -46,3 +46,17 @@ A new specific owner authorization permits the unchanged Final100 RF-native-Fina
 - Source seal `4335c584022b05222a7d1330e949ee478c870a32b820365d096e0eae8f3f32a0`, queue spec `caaceb7f42139ec2e31466e8e098edb4e025c341629b167590f693ee8c770d63`.
 - No increase to H 600 GPU s, and actual combined A+H+T remains hard-capped at 3,780 s; approved A phase limit is separately 660 s. T does not change scheduling, dose or number of comparisons to fit remaining time.
 - Final mature `REF*` uses only the three real same-forward slots D/XFinal ×4, E/ECDet ×2 and R/RF-native-Final ×4. D/R retain original member ingress (NMS .70, prefilter 0), E retains its own original member ingress (NMS .70, .001 prefilter). The other 22 sources, total weights, WBF75, C4/Best raw paths, R6/R7 witness and original fold RealCredit/Top100 selection stay fixed. Each old original S0 still must independently replay exactly and is not fed into the active V2 path. Report old→REF* actual AP separate from REF*→each V2 arm; this remains a mature crossed-endpoint S0 study, not full RealHS or online production.
+
+## Accepted banks and stage T handoff
+
+A700 #137 and mature H600 #138 finished with authentic exit 0. A's R bank matched all 700 historical rows at the per-image ordered archive boundary; H uses the explicitly authorized current same-forward R, not an approximate matching of old rows. H's current R 177,915 rows and archived R 177,926 rows had zero identical six-field tuples within each same image over all 600 images. The first image measured 0/300 even ignoring order. The same-forward H-R itself passed every provenance check and ran 52.413 GPU lock seconds.
+
+| item | authentic seal |
+|---|---|
+| A700 manifest | `c3726ac534ac283b2e57d3eef73b0819b0bafe92730d14a4ee12a2baa767f964` |
+| H600 mature manifest | `06017b76523b0970516f6613a9ead8e58060cb1034e4cbf95a8564e8dfcd53b9` |
+| H600 current R archive | `83a5abff9534ada4a7b992e196b88b1980be15a73868a250b0bf2d114350bf02` |
+| #139 T plan | `e2b716b44fc4ff765a6e0bcc54d3a4a19d02f65e1c545abff0ba2e4142e6e714` |
+| #139 T queue spec | `5164a5e543bee2230059fc84b9446791846af36c4fe61a7236d5b9cec12aea17` |
+
+A accumulated 468.186 GPU s, 508.646 CPU core-s and 547.948 wall-s; H accumulated 433.919 GPU s, 509.862 CPU core-s and 557.481 wall-s. Both had zero swap. Combined actual 902.105 GPU s leaves 2,877.895 s under the aggregate 3,780 s; T therefore retains its unchanged 2,700 s phase cap without reducing updates. #139 was actually handed to the independent user-systemd cgroup (RAM 7 GiB, no swap, one CPU quota and 74m57s runtime safety cap) and began the CPU old-S0 proof. This records dispatch, not successful passage of T's per-step budget or formal scoring.
