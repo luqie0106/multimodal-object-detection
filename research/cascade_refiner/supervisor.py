@@ -20,6 +20,9 @@ SRC=Path(__file__).resolve().parent
 JOB=SRC.parent
 RECEIPT=JOB/'complete.json'
 OUT=JOB/'result'
+PAYLOAD='approved_run.sh'
+ENTRY=__file__
+CUMULATIVE_PRIOR=None
 
 def sha(p):
     h=hashlib.sha256()
@@ -52,7 +55,7 @@ def worker():
     env=dict(os.environ,CAS_R_SCOPE=SCOPE,CAS_R_APPROVAL=OWNER,CAS_R_BUDGET_SHA=sha(SRC/'PROTOCOL.md'))
     assert OUT.is_dir() and not any(OUT.iterdir())
     started=time.monotonic()
-    p=subprocess.Popen(['bash',str(SRC/'approved_run.sh'),str(ROOT),str(OUT)],env=env,start_new_session=True)
+    p=subprocess.Popen(['bash',str(SRC/PAYLOAD),str(ROOT),str(OUT)],env=env,start_new_session=True)
     why=None
     try:
         while p.poll() is None:
@@ -81,6 +84,11 @@ def worker():
         payload_exit=p.returncode,cpu_s=c,wall_s=wall,memory_peak=peak,memory_events=ev,assets=ats,owner_approval=OWNER)
     if 'gpu-lock-seconds.txt' in ats:
         rec['gpu_lock_s']=float((OUT/'gpu-lock-seconds.txt').read_text())
+    if CUMULATIVE_PRIOR:
+        rec['fresh_train_steps']=0
+        rec['cumulative_prior']=CUMULATIVE_PRIOR
+        rec['cumulative']=dict(gpu_lock_s=rec.get('gpu_lock_s',0.)+CUMULATIVE_PRIOR['gpu_s'],
+            cpu_s=c+CUMULATIVE_PRIOR['cpu_s'],wall_s=wall+CUMULATIVE_PRIOR['wall_s'])
     publish(rec)
     return rec['exit_code']
 
@@ -96,7 +104,7 @@ def dispatch():
     cmd=['systemd-run','--user','--wait','--pipe','--unit='+UNIT]
     cmd += ['--property='+p for p in options]
     cmd += ['--setenv='+p for p in ('CUDA_VISIBLE_DEVICES=','OMP_NUM_THREADS=1','OPENBLAS_NUM_THREADS=1','MKL_NUM_THREADS=1','PYTHONUNBUFFERED=1')]
-    cmd += ['/usr/bin/python3','-Bu',__file__,'worker']
+    cmd += ['/usr/bin/python3','-Bu',ENTRY,'worker']
     code=subprocess.call(cmd,cwd=ROOT)
     if not RECEIPT.is_file():
         publish(dict(outcome='ENGINEERING_STOP',exit_code=1,reason='resource_setup_or_kill',systemd_exit_code=code,owner_approval=OWNER))

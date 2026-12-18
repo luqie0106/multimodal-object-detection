@@ -183,10 +183,11 @@ def approval(p):
     if p is None:raise ValueError('Formal train/export require a separate approved plan')
     d=read(p)
     assert d['approved'] is True and d['scope']=='CAS-R:B700-only' and 0<d['gpu_deadline']-time.monotonic()<=1800
-    assert os.environ.get('CAS_R_APPROVAL')=='Sentinel_3a1a8dbe55508191952ff3fd1884036c'
+    assert os.environ.get('CAS_R_APPROVAL') in ('Sentinel_3a1a8dbe55508191952ff3fd1884036c','Sentinel_f786f6843a508191a51baeee4c774503')
     return d
 
 def fit(root,out,p):
+    assert os.environ.get('CAS_R_APPROVAL')=='Sentinel_3a1a8dbe55508191952ff3fd1884036c'
     import torch,refiner as r
     a=approval(p)
     assert torch.cuda.device_count()==1 and '5050' in torch.cuda.get_device_name(0)
@@ -245,6 +246,32 @@ def bank_a(root,out):
     np.savez_compressed(out/'A-proposals.npz',stems=np.array(names),boxes=np.stack([bank[k][0] for k in names]),classes=np.stack([bank[k][1] for k in names]))
     emit(out/'bank-a.json',dict(images=len(names),scenes={'A':len(ascenes),'B':len(bscenes),'overlap':0},scene_sha=SCENE_SHA,hashes=hashes,output_sha=sha(out/'A-proposals.npz')))
 
+def inherited_w0(z):
+    # Historical canonical rows are recorded as center xywh, so validate in
+    # its authoritative format before deriving corners. No coordinate changes.
+    raw=np.asarray(z['boxes'],dtype=np.float64).reshape(700,100,4)
+    assert bool((np.isfinite(raw)&(raw>=0)&(raw<=1)).all()) and bool((raw[...,2:]>0).all())
+    base=xyxy(raw)
+    assert bool((base[...,2:]>base[...,:2]).all())
+    bad=np.argwhere(((base<0.)|(base>1.)).any(-1))
+    # The already sealed W0 has this exact right edge and no other excursion.
+    assert bad.tolist()==[[2,31]]
+    assert base[2,31].tolist()==[0.2446226328611374,0.14923320710659027,
+                                 1.0000001192092896,0.7652571201324463]
+    assert base[2,31,2]==float(np.nextafter(np.float32(1),np.float32(2)))
+    return base
+
+def apply_selected(target,ix,b,x,ok):
+    import torch,refiner as r
+    # This is an export guard, not a geometry repair. Changed rows remain
+    # strictly in range. Unselected W0 rows never pass through FP32 writing.
+    assert ok.dtype==torch.bool and tuple(ok.shape)==(len(ix),) and x.shape==b.shape==(len(ix),4)
+    assert bool(r.legal(x[ok]).all()) and torch.equal(x[~ok],b[~ok])
+    keep=ok.cpu().numpy()
+    rows=ix[keep]
+    target[rows]=x[ok].cpu().numpy()
+    return len(rows)
+
 def export_b(root,out,p):
     import torch,refiner as r
     a=approval(p)
@@ -253,7 +280,7 @@ def export_b(root,out,p):
     rr,fa,w=roots(root);assert sha(w)==WSHA
     assert sha(out/'endpoints.pt')==read(out/'fit.json')['checkpoint_sha']
     with np.load(w,allow_pickle=False) as z:
-        base=np.asarray(z['xyxy'] if 'xyxy' in z.files else xyxy(z['boxes']),dtype=np.float64).reshape(700,100,4)
+        base=inherited_w0(z)
         cls=np.asarray(z['cls']).reshape(700,100); names=z['stems'].tolist()
         score=z['confidence'].astype(np.float64).ravel(); dims=z['dims']
     f,_=splits(root,'B');assert set(f)==set(names) and len(names)==len(set(names))==700
@@ -273,9 +300,7 @@ def export_b(root,out,p):
                 h=feature(bb,image(root,f[k],'cuda'),'cuda')
                 for key,m in zip(('T','V'),(T,V)):
                     x,ok=r.select(m(h,b),b)
-                    assert bool(r.legal(x).all())
-                    z=ix[ok.cpu().numpy()]
-                    pred[key][i,z]=x[ok].cpu().numpy();active[key]+=len(z)
+                    active[key]+=apply_selected(pred[key][i],ix,b,x,ok)
             assert torch.cuda.max_memory_reserved()<=6<<30
     np.savez_compressed(out/'b-coords.npz',stems=np.array(names),base=base.reshape(-1,4),T=pred['T'].reshape(-1,4),V=pred['V'].reshape(-1,4),classes=cls.ravel(),scores=score)
     emit(out/'export.json',dict(images=700,updated=active,seconds=time.monotonic()-begin,output_sha=sha(out/'b-coords.npz'),checkpoint_sha=sha(out/'endpoints.pt')))

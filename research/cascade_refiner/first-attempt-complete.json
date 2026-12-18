@@ -1,0 +1,51 @@
+{
+  "outcome": "ENGINEERING_STOP",
+  "scientific_verdict": null,
+  "exit_code": 1,
+  "reason": "payload_exit_or_missing_result",
+  "payload_exit": 1,
+  "cpu_s": 110.182077,
+  "wall_s": 113.41145486407913,
+  "memory_peak": 5020123136,
+  "memory_events": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0,
+    "sock_throttled": 0
+  },
+  "assets": {
+    "fit.json": {
+      "bytes": 246,
+      "sha256": "81a3c85b5709cc89a101642b25d2cd6ff3db34ad111082a6dd07068cfbbf4f62"
+    },
+    "endpoints.pt": {
+      "bytes": 1290511,
+      "sha256": "e2b17efa986f201b8a5ec472d96be7f75ccffe953a3e2c246ca249e9be044273"
+    },
+    "A-proposals.npz": {
+      "bytes": 1197496,
+      "sha256": "b8f4bbd6c68cf9eca5c39474c142fb4da4d2926c21de8b664bd0cf93c4665710"
+    },
+    "decision.json": {
+      "bytes": 166,
+      "sha256": "1920b671e92961f03d6bebb966558c9e8dc8d27662c77875bb77d7b0b74fefc9"
+    },
+    "train-admission.json": {
+      "bytes": 159,
+      "sha256": "2fec05b143ab08e9423db40e28b8c5c4f9fcf1083e4a919d79f9ab50c5866551"
+    },
+    "gpu-lock-seconds.txt": {
+      "bytes": 6,
+      "sha256": "54d7c5d367334bef7919723c00a583c8f8f2466daf656ef71ee678fd1af312de"
+    },
+    "bank-a.json": {
+      "bytes": 527,
+      "sha256": "3baa97b55493859d89c34bc65ab06a2cc796e041e0ecf09fb2b451c45904dec1"
+    }
+  },
+  "owner_approval": "Sentinel_3a1a8dbe55508191952ff3fd1884036c",
+  "gpu_lock_s": 99.48
+}
