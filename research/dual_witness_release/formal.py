@@ -26,7 +26,10 @@ LIM_CPU=720.; LIM_DISK=int(.3*2**30)
 CG=Path('/sys/fs/cgroup') / Path('/proc/self/cgroup').read_text().strip().split('::')[-1].lstrip('/')
 START_CPU=time.process_time()
 def SHA(p):
-    with open(p,'rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+    h=hashlib.sha256()
+    with open(p,'rb') as f:
+        for block in iter(lambda:f.read(2**20),b''):h.update(block)
+    return h.hexdigest()
 def write(name,data):
     p=OUT/name
     tmp=p.with_suffix(p.suffix+'.tmp')
