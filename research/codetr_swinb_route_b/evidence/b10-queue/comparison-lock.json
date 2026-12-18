@@ -1,0 +1,10 @@
+{
+  "mode": "STANDALONE_NATIVE_ONLY",
+  "mature_slot_trial": false,
+  "C3_role": "full-image RGB DEIMv2-X, weight 4",
+  "C3_candidate_sha256": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc",
+  "reason": "C3 cached raw300 before NMS; this approved native endpoint is capped 100 before any pool. P2E2/P13E2 use separate exact raw300 ECDet slot weight 2, not the C3 recipe. Do not change either interface or infer matched-budget pool gains.",
+  "train_images": 1400,
+  "historical_c3_development_selection_bias": true,
+  "selector_policy": "frozen by source role and interface before label use; no heldout metric lookup"
+}
