@@ -1,0 +1,16 @@
+Running as unit: mmd-astra-l-e24-cpu-contract.service; invocation ID: ee0b5e4349bf48f19d6a82db704e3a26
+test_exact_approved_lr (__main__.Timeline) ... ok
+test_predecessors_are_queue_observations_not_hidden_science_gates (__main__.Timeline) ... ok
+test_pts_checkpoint_verified_same_witness (__main__.Timeline) ... ok
+test_reserve_line_observes_not_hard_memory_error (__main__.Timeline) ... {"event": "TORCH_RESERVE_WARNING_NOT_CUDA_OOM", "allocated_bytes": 7516192768, "reserved_bytes": 8589934592, "allocated_peak_bytes": 7516192768, "reserved_peak_bytes": 8589934592, "telemetry_warning_above_bytes": 7892002406, "reserved_warning": true, "warning": "Torch allocator reserve exceeded historical 7.35 GiB telemetry line; not itself CUDA OOM."}
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.050s
+
+OK
+          Finished with result: success
+Main processes terminated with: code=exited, status=0/SUCCESS
+               Service runtime: 1.387s
+             CPU time consumed: 1.269s
+                   Memory peak: 294.4M (swap: 0B)
