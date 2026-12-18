@@ -19,7 +19,9 @@ RUN=Path(__file__).resolve().parent
 IDENT='astra-codetr-swinb-b10-gpu-double-restore-20261218a'
 FIFO_PY=ROOT/'runs/research/ecdet_long_20261211/deploy-084103b/research/serial_queue/queue.py'
 MEM_GUARD=ROOT/'runs/ops/recovery-memory-v1-20261218a/admission.py'
-P2_ID='mmd-wbf-stage2-p2-20261218a.service'
+P2_ID='mmd-wbf-stage2-p2-reference-20261218a.service'
+P2_REC=ROOT/'runs/research/wbf-stage2-p2-reference-20261218a/complete.json'
+P2_SOURCE='e34156d02d7c79dbc6224414448a9df6f8bcce608ba45f308c400e298b2ef4ff'
 ENDPOINT_ID='r15-maturity-e25-e50-20261218a'
 ENDPOINT_REC=ROOT/'runs/research'/ENDPOINT_ID/'complete.json'
 G=1<<30
@@ -44,31 +46,33 @@ def signed(pin):
 
 
 def verify_prerequisite(proof):
-    def contains_terminal(obj):
-        if not isinstance(obj,dict):return False
-        outcome=str(obj.get('outcome',obj.get('status',obj.get('state','')))).upper()
-        return bool(outcome and any(k in outcome for k in ('DONE','PASS','COMPLETE','STOP','SEALED','FINISHED','BLOCKED'))
-                    and not any(k in outcome for k in ('STARTED','QUEUED','RUNNING','PENDING')))
+    path=Path(proof['p2_path']).resolve(strict=True)
+    if path!=P2_REC:raise ValueError('P2 obsolete stop is not a real replacement receipt')
+    v=read(check(path,proof['p2_sha256']))
+    if v.get('state')!='COMPLETE_APPROVED_P2_ONLY' or v.get('source')!=P2_SOURCE or v.get('gpu') or not v.get('no_Test1000'):
+        raise ValueError('corrected P2 lacks actual formal sealed terminal')
     endpoint=Path(proof['endpoint_path']).resolve(strict=True)
     if endpoint!=ENDPOINT_REC:raise ValueError('not the fixed four-endpoint stage terminal')
     z=read(check(endpoint,proof['endpoint_sha256']))
-    if not contains_terminal(z):raise ValueError('four-endpoint actual formal terminal missing')
+    if z.get('status')!='SEALED_FOUR' or z.get('child_exit')!=0 or not z.get('successful') or z.get('score_started'):
+        raise ValueError('four-endpoint actual formally completed terminal required')
+    w=read(check(endpoint.parent/'service.json',z['service_sha256']))
+    if w.get('sealed_endpoints')!=4 or not w.get('gpu_no_training') or not w.get('no_test1000'):
+        raise ValueError('qualified four-endpoint actual child seal required')
+    for fam in ('rf','deim'):
+        for e in ('100','25','50'):
+            x=w['stages'][fam][e]
+            if x['child_return']!=0 or not x['receipt_sha256']:raise ValueError('individual four-endpoint proof incomplete')
     q=read(ROOT/'runs/ops/training-queue/state.json')
     t=[a for a in q['tasks'] if a['spec']['id']==ENDPOINT_ID]
-    if len(t)!=1 or t[0]['status'] not in ('done','failed'):
-        raise ValueError('four-endpoint original FIFO is not terminal; do not start B')
-    path=Path(proof['p2_path']).resolve(strict=True)
-    if not path.is_relative_to(ROOT/'runs/research') or 'wbf-stage2-p2' not in str(path):
-        raise ValueError('P2 receipt must be from its actual original service')
-    v=read(check(path,proof['p2_sha256']))
-    if not contains_terminal(v):raise ValueError('P2 has no verified actual terminal')
-    for unit in (P2_ID,'mmd-wbf-stage2-p2-affinity-20261218a.service'):
+    if len(t)!=1 or t[0]['status']!='done' or t[0].get('exit_code')!=0:
+        raise ValueError('four-endpoint native FIFO not cleanly terminal')
+    for unit in (P2_ID,'mmd-'+ENDPOINT_ID+'.service'):
         a=subprocess.run(['systemctl','--user','is-active','--quiet',unit])
-        if a.returncode==0:raise ValueError('P2 systemd service is still active')
-    if (ROOT/'runs/research/wbf-stage2-p1-20261218a/result/terminal.json').is_file() is False:
+        if a.returncode==0:raise ValueError('approved predecessor systemd still active')
+    if not (ROOT/'runs/research/wbf-stage2-p1-20261218a/result/terminal.json').is_file():
         raise ValueError('P1 not terminal')
     return proof
-
 
 def prepare(pin,proof,proof_pin):
     if os.environ.get('CUDA_VISIBLE_DEVICES')!='' or (RUN/'preflight.json').exists():
