@@ -58,6 +58,10 @@ def service(deadline):
     p=read(PLAN)
     os.umask(0o077)
     taken={}
+    def total_disk():
+        former=R/'runs/research/r15-maturity-e25-e50-20261218a'
+        return sum(x.stat().st_size for a in (D,former) for x in a.rglob('*') if x.is_file())
+    assert total_disk()<.30*(1<<30)
     for family in ('deim',)
         entry={}
         taken[family]=entry
@@ -69,13 +73,13 @@ def service(deadline):
             q=subprocess.run(cmd,timeout=max(1,deadline-monotonic()-3))
             entry[str(epoch)]=dict(child_return=q.returncode,receipt_sha256=digest(d/'terminal.json') if (d/'terminal.json').is_file() else None)
             if q.returncode!=0 or not entry[str(epoch)]['receipt_sha256']:break
-            if sum(f.stat().st_size for f in (D/'exports').rglob('*') if f.is_file())>p['limits']['output_bytes']:
+            if total_disk()>.30*(1<<30):
                 raise OSError('output budget crossed')
     success=sum(1 for f in taken.values() for e,r in f.items() if e!='100' and r['child_return']==0)
     u=resource.getrusage(resource.RUSAGE_SELF);c=resource.getrusage(resource.RUSAGE_CHILDREN)
     emit(D/'service.json',dict(status=('SEALED_DEIM_TWO' if success==2 else 'SEALED_PARTIAL' if success else 'ENGINEERING_STOP'),
             sealed_endpoints=success,stages=taken,cpu_s=u.ru_utime+u.ru_stime+c.ru_utime+c.ru_stime,
-            gpu_no_training=True,no_test1000=True))
+            gpu_no_training=True,no_test1000=True,disk_bytes_both_attempts=total_disk()))
     return 0 if success==2 else 77
 def dispatch(expected):
     t0=monotonic(); p=read(PLAN); ds=D/'deployment.json'; z=read(ds)
