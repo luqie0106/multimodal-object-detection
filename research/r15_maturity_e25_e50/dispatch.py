@@ -27,12 +27,19 @@ def verify_predecessors(s,old):
         raise RuntimeError('P1 actual terminal mismatch')
     if digest(P2)!=s['P2_sha256'] or read(P2)['state']!='COMPLETE_APPROVED_P2_ONLY':
         raise RuntimeError('P2 corrected formal score required')
-    for n in (P1_UNIT,P2_UNIT):
-        st=old.unitstat(n)
-        if not old.drained(st,[st.get('ControlGroup')]):
-            raise RuntimeError('CPU predecessor still active')
-    g=read(R/'runs/ops/cpu-sidecar-guard-20261217a/state.json')['units']
-    if P1_UNIT in g or P2_UNIT in g:raise RuntimeError('CPU predecessor reservation still active')
+    side=R/'runs/ops/cpu-sidecar-guard-20261217a'
+    with (side/'reserve.lock').open('r') as fd:
+        fcntl.flock(fd,fcntl.LOCK_SH)
+        g=read(side/'state.json')['units']
+        for n in (P1_UNIT,P2_UNIT):
+            o=old.call('systemctl','--user','show',n,'-p','ActiveState','-p','ControlGroup','-p','MainPID','-p','ControlPID',ok=False)
+            st=dict(x.split('=',1) for x in o.stdout.splitlines() if '=' in x)
+            if not old.drained(st,[st.get('ControlGroup')]) or st.get('MainPID')!='0' or st.get('ControlPID')!='0':
+                raise RuntimeError('CPU predecessor still active')
+            # Exact existing expiry rule; unlike reserve() we issue no fake registration
+            # and do not edit the legacy JSON. hostcheck independently requires zero tails.
+            if n in g and time()-g[n]['reserved_at']<120:
+                raise RuntimeError('CPU predecessor effective reservation still active')
 
 def digest(s): return sha256(s.read_bytes()).hexdigest()
 def read(s):return json.loads(s.read_text())
