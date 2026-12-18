@@ -20,10 +20,10 @@ def main(pin):
     qmod=importlib.util.module_from_spec(mod);mod.loader.exec_module(qmod)
     if sha(OLD/'queue.release.json')!=PS:raise ValueError('old immutable release changed')
     if sha(RUN/'preflight.json')!=pin:raise ValueError('CPU-ready release hash does not bind')
-    incoming=load(RUN/'queue.release.json');mod.validate(incoming)
+    incoming=load(RUN/'queue.release.json');qmod.validate(incoming)
     if incoming['id']!=NEW or incoming['authorization']!=AUTH or incoming['gpu'] is not True:
         raise ValueError('new project plan not exactly approved')
-    with mod.state(Q) as q:
+    with qmod.state(Q) as q:
         if q['paused'] or len(q['tasks'])!=146:raise RuntimeError('STOP: #146 no longer unpaused exact FIFO tail')
         l,o=q['tasks'][-2:]
         if l['spec']['id']!=PREV or l['status']!='running' or o['status']!='queued' or o.get('stage')!=0:
