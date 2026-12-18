@@ -17,6 +17,23 @@ MEM=R/'runs/ops/recovery-memory-v1-20261218a'
 Q=R/'runs/ops/training-queue/state.json'
 IDENT='r15-maturity-e25-e50-20261218a'
 UNIT='mmd-'+IDENT
+P1=R/'runs/research/clean1400-base-s0-20261218a/terminal.json'
+P2=R/'runs/research/wbf-stage2-p2-reference-20261218a/complete.json'
+P1_UNIT='mmd-clean1400-base-s0-20261218a.service'
+P2_UNIT='mmd-wbf-stage2-p2-reference-20261218a.service'
+OLD_SHARED=R/'runs/research/astra-codino-prep-20261217a/v5-fused-msda'
+def verify_predecessors(s,old):
+    if digest(P1)!=s['P1_sha256'] or read(P1)['outcome']!='THREE_LOCKED_BASES_SCORED':
+        raise RuntimeError('P1 actual terminal mismatch')
+    if digest(P2)!=s['P2_sha256'] or read(P2)['state']!='COMPLETE_APPROVED_P2_ONLY':
+        raise RuntimeError('P2 corrected formal score required')
+    for n in (P1_UNIT,P2_UNIT):
+        st=old.unitstat(n)
+        if not old.drained(st,[st.get('ControlGroup')]):
+            raise RuntimeError('CPU predecessor still active')
+    g=read(R/'runs/ops/cpu-sidecar-guard-20261217a/state.json')['units']
+    if P1_UNIT in g or P2_UNIT in g:raise RuntimeError('CPU predecessor reservation still active')
+
 def digest(s): return sha256(s.read_bytes()).hexdigest()
 def read(s):return json.loads(s.read_text())
 def emit(p,d):
@@ -58,6 +75,9 @@ def dispatch(expected):
     if digest(ds)!=expected or p['id']!=IDENT or p['approval']!=z['approval'] or z['execution_order']!=p['execution_order']:
         raise ValueError('mismatched frozen owner deployment')
     for s,h in z['staged_sha256'].items(): assert digest(D/s)==h
+    sys.path.insert(0,str(OLD_SHARED))
+    import isolate_a as old # existing checked immutable lease/drain helper, no torch import here
+    verify_predecessors(z,old)
     me,=[t for t in read(Q)['tasks'] if t['spec']['id']==IDENT]
     assert me['status']=='running' and me['spec']['gpu'] is True and me['spec']['authorized'] is True
     fd=int(os.environ['MMD_GPU_LOCK_FD'])
@@ -68,6 +88,8 @@ def dispatch(expected):
         except BlockingIOError: pass
         else: raise RuntimeError('canonical GPU lock not held')
     finally: os.close(independent)
+    first_driver=old.gpu_snapshot()
+    if first_driver['compute_apps']:raise RuntimeError('existing GPU work present; no preemption')
     begin=float(me['started']); remaining=p['limits']['gpu_s']-(time()-begin)
     if remaining<690:raise TimeoutError('too little original GPU balance at launch')
     free=os.statvfs(D); assert free.f_bavail*free.f_frsize>=2*2**30
@@ -95,10 +117,24 @@ def dispatch(expected):
             except subprocess.TimeoutExpired:
                 subprocess.run(['systemctl','--user','stop',UNIT+'.service'],timeout=5,check=False)
                 raise
+    usable=None; state={}
+    end=min(monotonic()+6,monotonic()+max(0.,p['limits']['gpu_s']-(time()-begin)-.5))
+    import time as clock
+    while monotonic()<end:
+        state=old.unitstat(UNIT+'.service')
+        if old.drained(state,[state.get('ControlGroup')]):
+            seen=old.gpu_snapshot()
+            if old.healthy_again(first_driver,seen):
+                usable=seen;break
+        clock.sleep(.25)
+    if not old.drained(state,[state.get('ControlGroup')]):
+        old.call('systemctl','--user','kill','--kill-whom=all','--signal=SIGKILL',UNIT+'.service',ok=False)
+        old.retain_until_empty(lambda:old.unitstat(UNIT+'.service'),[state.get('ControlGroup')])
     real=read(D/'service.json') if (D/'service.json').exists() else {}
-    good=q.returncode==0 and real.get('status')=='SEALED_FOUR' and time()-begin<=p['limits']['gpu_s']
+    good=usable is not None and q.returncode==0 and real.get('status')=='SEALED_FOUR' and time()-begin<=p['limits']['gpu_s']
     emit(D/'complete.json',dict(status=real.get('status','ENGINEERING_STOP'),child_exit=q.returncode,
-         successful=good,actual_lock_s=time()-begin,scope=p['scope'],wall_s=monotonic()-t0,
+         successful=good,verified_gpu_release=usable is not None,driver_after=usable,unit_state=state,
+         actual_lock_s=time()-begin,scope=p['scope'],wall_s=monotonic()-t0,
          service_sha256=digest(D/'service.json') if (D/'service.json').exists() else None,score_started=False))
     return 0 if good else 77
 if __name__=='__main__':
