@@ -1,0 +1,97 @@
+{
+  "mode": "synthetic CPU only",
+  "params": 90241,
+  "matched": 2,
+  "known_links": 16,
+  "positive_links": 8,
+  "matching_hypothesis": [
+    1,
+    1
+  ],
+  "grads": {
+    "projections.0.weight": 1.322479248046875,
+    "projections.1.weight": 0.13209037482738495,
+    "projections.2.weight": 0.14332546293735504,
+    "link.0.weight": 0.21584782004356384,
+    "raw_quality.weight": 0.5617366433143616,
+    "generated_quality.weight": 0.6155461072921753,
+    "klass.weight": 4.698200702667236,
+    "delta.weight": 7.452573776245117
+  },
+  "first_loss": 3.9890546798706055,
+  "synthetic_fit_steps": 25,
+  "natural_selection": [
+    [
+      2,
+      2
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "natural_last_audit": {
+    "gate_allowed": [
+      2,
+      2
+    ],
+    "selected": [
+      1,
+      1
+    ],
+    "duplicates": {
+      "same_seed": 2,
+      "geometry": 0,
+      "learned_link": 0
+    },
+    "skipped_by_top100": 0,
+    "gate_excluded": [
+      4,
+      4
+    ]
+  },
+  "active_selector_witness": {
+    "gate_allowed": [
+      2,
+      2
+    ],
+    "selected": [
+      1,
+      1
+    ],
+    "duplicates": {
+      "same_seed": 2,
+      "geometry": 0,
+      "learned_link": 0
+    },
+    "skipped_by_top100": 0,
+    "gate_excluded": [
+      4,
+      4
+    ]
+  },
+  "raw_bounds_bitwise": true,
+  "native_bypass_bitwise": true,
+  "generated_is_new": true,
+  "protected_witness": {
+    "added": [
+      0,
+      1
+    ],
+    "displaced": 1,
+    "duplicates": 1,
+    "passthrough": false
+  },
+  "seconds": 2.682386911008507,
+  "torch": "2.7.1+cu128",
+  "source_commit": "66f489654b1b208f825ede03860786f2d43a3a65",
+  "actual_systemd": {
+    "exit_code": 0,
+    "wall_s": 6.499,
+    "cpu_core_s": 2.322,
+    "peak_memory_mib": 355.2,
+    "swap_bytes": 0,
+    "gpu_s": 0,
+    "real_data_read": false
+  }
+}
