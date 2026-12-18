@@ -1,0 +1,59 @@
+{
+  "n": 600,
+  "ref": {
+    "P2E2": {
+      "sha256": "144c048edc8a3fc6a792388f67d4cee9efaa34fa4108efcb5139acd34e402388",
+      "rows": 59950,
+      "expected_total_weight": 38.5,
+      "archived_score": {
+        "mAP50-95": 60.3764695286062,
+        "AP50": 85.17478796657569,
+        "AP75": 65.50160148609936,
+        "AP90": 28.819006368644878,
+        "AP95": 9.833271635487469,
+        "light": 57.14663899357855
+      }
+    },
+    "P13E2": {
+      "sha256": "21a645b25f94d324d23c1e4cb213c709d511d945eae00b23e01967a927876db2",
+      "rows": 59969,
+      "expected_total_weight": 42.5,
+      "archived_score": {
+        "mAP50-95": 60.46407914011248,
+        "AP50": 85.17715780634532,
+        "AP75": 66.15722911060031,
+        "AP90": 28.549313485992695,
+        "AP95": 9.871612743415115,
+        "light": 57.105238394756064
+      }
+    }
+  },
+  "weights": [
+    4.0,
+    2.0,
+    4.0
+  ],
+  "bank_sha256": "0b030cf425c80e3c358758eaeb5678b9e02aa0b99456ea0f14b9016f171679c9",
+  "stems_sha256": "774274deec01206e2b6b985b9c824c7a804a8226f0ad66e46ad74ffa1b19b116",
+  "source_pins": {
+    "XFinal": "130487c7593187563636cb9f7ebc6505fad82c10c9a620e40c8d42c2631e57b3",
+    "ECDet": "537443f994342e54f44e391e373c24bfd90bcdfe6d3e97ae30b917d902202fec",
+    "RF": "afc2e94e017b341907d0b561b46605389bbadae357856c92a29abfc5b83af895",
+    "P2E2": "144c048edc8a3fc6a792388f67d4cee9efaa34fa4108efcb5139acd34e402388",
+    "P13E2": "21a645b25f94d324d23c1e4cb213c709d511d945eae00b23e01967a927876db2"
+  },
+  "bank_rows": [
+    161090,
+    151856,
+    163858
+  ],
+  "environment": {
+    "numpy": "1.26.4",
+    "scikit-learn": "1.7.2",
+    "ensemble-boxes": "1.0.11",
+    "numba": "0.67.0",
+    "scipy": "1.15.3",
+    "joblib": "1.6.0"
+  },
+  "read_H_gt": false
+}

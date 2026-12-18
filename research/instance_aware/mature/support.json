@@ -1,0 +1,47 @@
+{
+  "eligible_pairs": 190598,
+  "images": 600,
+  "images_with_veto_support": 6,
+  "images_with_bridge_support": 0,
+  "rare_images": 6,
+  "natural_scores_min": 0.14512719213962555,
+  "natural_scores_max": 0.8548147082328796,
+  "deterministic_original_B_head_checks": [
+    {
+      "k": 0,
+      "exact_oof_rows": 4900,
+      "exact_auc": 0.7698983754914323,
+      "sha256": "73627be89f184000f7c81077ee06043713252f1a77aad513be23794cac5c6088"
+    },
+    {
+      "k": 1,
+      "exact_oof_rows": 4900,
+      "exact_auc": 0.8658219623131903,
+      "sha256": "3dcd2d176c2c70c21f5cf43af7fb21f0833920c99ad28d58f01840a8d5ad8c79"
+    },
+    {
+      "k": 2,
+      "exact_oof_rows": 4900,
+      "exact_auc": 0.8352858481724461,
+      "sha256": "1f01759d79d4c982c3c54fa16e0b03245bec6d2494bbca7ea9c2d4568f6a0b6a"
+    },
+    {
+      "k": 3,
+      "exact_oof_rows": 4800,
+      "exact_auc": 0.8364950316169828,
+      "sha256": "d7c5398b07e9dbd56b90431b8263e4151ee7785a8fb6ef0df33f5231b59ad265"
+    },
+    {
+      "k": 4,
+      "exact_oof_rows": 4800,
+      "exact_auc": 0.8663415967918339,
+      "sha256": "b6579de0e0018b07c87085819110df92cf5d4762849c185463e81a20130fa245"
+    }
+  ],
+  "deployment": "unweighted mean of five B-OOF sigmoid scores",
+  "match_orig_contract": true,
+  "cpu_sec": 28.215456121,
+  "wall_sec": 28.324165402096696,
+  "gpu_sec": 0,
+  "read_H_gt": false
+}
