@@ -1,0 +1,33 @@
+{
+  "queue_number": 140,
+  "task_id": "astra-codino-frozen-transfer-20261218a",
+  "state_after_add": "queued",
+  "predecessor_queue_number": 139,
+  "predecessor_id": "v2-train1400-stage-t-dref-20261219a",
+  "predecessor_state_after_add": "running",
+  "predecessor_stage_after_add": 0,
+  "active_queue_at_add": [
+    [
+      139,
+      "v2-train1400-stage-t-dref-20261219a",
+      "running",
+      0,
+      782976
+    ],
+    [
+      140,
+      "astra-codino-frozen-transfer-20261218a",
+      "queued",
+      0,
+      null
+    ]
+  ],
+  "manifest_sha256": "ce1f2f18bb91c33b8004f9180bdd17f242562d9ea9f2ec17d1c4b3f5ebce4bd2",
+  "queue_release_spec_sha256": "8a3e6882c8c95cc0d4c4c2d79e0133fead2de51f78a38271a8a3c3107ad71396",
+  "gpu_approval_sha256": "b7f54ef1373e7ab1a2b301c71711d2d51dcc7e7756905228c53decd21bfb53b0",
+  "owner_approval": "Sentinel_33b2f8886e0481918752e7e33f8b661f",
+  "freeze_commit": "602c89a981605783bc31e3a000a7a76347f23b4d",
+  "via_original_worker": true,
+  "duplicate_readd": false,
+  "monitor_utc": "2026-12-18T05:26:53Z"
+}

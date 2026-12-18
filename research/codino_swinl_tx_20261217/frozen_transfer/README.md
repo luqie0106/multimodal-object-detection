@@ -30,3 +30,7 @@ The BF16 frozen-storage comparison rounds one parameter tensor at a time on CPU 
 [Fixed admission plan](PROTOCOL.md) · [CPU and historical budget](prep-budget.json) · [Inactive queue proposal](queue.hold.json). The GPU lock remainder is 504.499631 s; maximum RAM/swap 10/4 GiB with the common recovery policy. Actual trial swap request is the default ≤1 GiB, not 4 GiB. Startup reserves 3 GiB plus other sidecar promises; the live guard uses 5-second PSI/paging samples, 4-sample sustained-stop criteria, and the 2 GiB emergency floor. [Guard-only CPU regression](host-policy-regression.json) preserves the prior actual model-path receipt. **No real GPU run or enqueue here.**
 
 The deployed identity manifest is ce1f2f18bb91c33b8004f9180bdd17f242562d9ea9f2ec17d1c4b3f5ebce4bd2 (SHA256 of [SHA256SUMS](SHA256SUMS)). It pins the reused v3 identity receipt, RPN and focal test evidence, operative RPN source, and [shared host admission identity](shared-policy.json) for the existing v4-frozen workspace; no weights are bundled. The original CPU model-path receipt remains byte-identical: c4870676fb09b154f0f1793e59aafd5251d1395130c91dbe251803e5cde9794c. Only the resource wrapper was revalidated.
+
+## Approved dispatch, December 18
+
+The owner separately approved the exact one-run admission. [Original FIFO registration](admission/queue-registration.json) proves entry #140 was appended after running V2 #139. The sealed preparation stayed unchanged and started no independent competing GPU work. This is only a dispatch receipt, not an admission result.
