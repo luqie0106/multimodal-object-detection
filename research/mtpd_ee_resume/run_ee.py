@@ -34,6 +34,9 @@ OLD_SCORE='8c57e964603fdcd94883acd44d779b278a7be250d8be2dfd1e3a80e4ee4736f3'
 ORDER='4ae233da8035a38cc42fd20a3ad2b3c5762f03b60f400fd598ac9edee4eb0da2'
 G=1<<30
 ORIG=dict(gpu_s=3600.,cpu_s=4200.,wall_s=5100.,disk_bytes=4*G)
+# Round up all isolated copy/verification/checkpoint-inspection work; do not reset original costs.
+PREP_CPU_CEIL=18.0
+PREP_WALL_CEIL=35.0
 ARMS=('CE','EC','EE')
 PERMIT=RUN/'permit.json'
 CMD=Path(__file__).resolve()
@@ -82,15 +85,19 @@ def dispatch(expected,code_expected):
  checked(CMD,code_expected)
  permit(expected)
  assert current_running()==[RUN.name],current_running()
+ if (RUN/'complete.json').exists():return int(read(RUN/'complete.json')['exit_code'])
+ if (RUN/'deployment.json').exists() or OUT.exists():
+  raise RuntimeError('One-shot dispatch already attempted; never replay a previously started formal continuation')
  t=time.monotonic(); pre=time.process_time(); h=guard()
  carry=base()
- cap=ORIG['wall_s']-carry['wall_s']
+ cap=ORIG['wall_s']-carry['wall_s']-PREP_WALL_CEIL
  def log(x):append(RUN/'host-resources.jsonl',x)
  def check():
   if time.monotonic()-t>cap-40:raise TimeoutError('No budget for safe admission')
  with h.one_recovery_lease():
   envelope=h.await_low_pressure(check=check,receipt=log,timeout=60,memory_limit=10*G,swap_limit=4*G,minimum_memory=7*G)
   phase=dict(admission_wall_s=time.monotonic()-t,admission_core_s=time.process_time()-pre,envelope=envelope,
+             prior_prep_cpu_charge_s=PREP_CPU_CEIL,prior_prep_wall_charge_s=PREP_WALL_CEIL,
              approval=AUTH,permit_sha=expected,code_sha=code_expected,shared_helper_sha=HELP_SHA)
   write(RUN/'deployment.json',phase)
   argv=['/usr/bin/systemd-run','--user','--wait','--unit='+UNIT,'--service-type=exec',
@@ -128,7 +135,7 @@ def service(expected,code_expected):
   assert int((c/file).read_text())==phase['envelope'][k]
  h=guard(); hg=h.RuntimeGuard(lambda e:append(RUN/'host-resources.jsonl',e))
  charged=base(); cpu0=cpu(c);wall0=time.monotonic()
- charged['cpu_s']+=phase['admission_core_s'];charged['wall_s']+=phase['admission_wall_s']
+ charged['cpu_s']+=phase['admission_core_s']+phase['prior_prep_cpu_charge_s'];charged['wall_s']+=phase['admission_wall_s']+phase['prior_prep_wall_charge_s']
  status='ENGINEERING_STOP';fail=None;report={}
  env=dict(os.environ,CUDA_VISIBLE_DEVICES='',PYTHONDONTWRITEBYTECODE='1',PYTHONPATH=f'{DEP}:{ROOT}',
       OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1',MKL_NUM_THREADS='1',NUMBA_NUM_THREADS='1')
@@ -239,4 +246,13 @@ def score_pools(expected):
  return 0
 if __name__=='__main__':
  a=sys.argv[1];p=sys.argv[2:]
- sys.exit({'dispatch':dispatch,'service':service,'export':export,'score-pools':score_pools}[a](*p))
+ try:
+  rc={'dispatch':dispatch,'service':service,'export':export,'score-pools':score_pools}[a](*p)
+ except Exception as err:
+  if a in ('dispatch','service') and not (RUN/'complete.json').exists():
+   prior=base()
+   write(RUN/'complete.json',dict(outcome='ENGINEERING_STOP_BEFORE_NEW_TRAINING',error=repr(err),exit_code=1,
+          historical=prior,new_training_started=False,authorization=AUTH,
+          preflight_charge=dict(cpu_s=PREP_CPU_CEIL,wall_s=PREP_WALL_CEIL)))
+  raise
+ sys.exit(rc)
