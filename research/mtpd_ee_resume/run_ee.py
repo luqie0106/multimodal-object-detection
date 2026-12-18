@@ -9,7 +9,7 @@ import subprocess
 import sys
 import time
 
-ROOT=Path.cwd()
+ROOT=Path("/home/luqie/projects/mmd")
 R=ROOT/'runs/research'
 PR=R/'mtpd-native-20261217a-recovery'
 LEG=PR/'formal'
@@ -205,14 +205,12 @@ def service(expected,code_expected):
   write(RUN/'complete.json',dict(outcome=status,error=fail,exit_code=int(status!='COMPLETE_REVIEW_REQUIRED'),approval=AUTH,
       historical=base(),charged=fin,stages=report,source_pair=p,limits=ORIG,envelope=phase['envelope'],
       no_CE_or_EC_training=True,no_Test1000=True,no_H600_supervision=True))
-  if status=='ENGINEERING_STOP_BUDGET':return 1
- return 0
+ return int(status=='ENGINEERING_STOP_BUDGET')
 def export(arm):
  assert arm in ARMS and os.environ['CUDA_VISIBLE_DEVICES']=='0'
  import torch
  vram=int(6.5*G)
  torch.cuda.set_per_process_memory_fraction(min(vram/torch.cuda.get_device_properties(0).total_memory,1.),0)
- from pathlib import Path
  m=mod(checked(DEP/'research/rpsb_post_export.py',OLD_EXP),'frozen_bf16_independent_rpsb_export')
  sys.argv=[m.__file__,'--root',str(ROOT),'--arm','rgb','--run',str(OUT/arm),'--out',str(OUT/arm/'h600-export-score'),'--device','cuda','--allow-short']
  try:m.main()

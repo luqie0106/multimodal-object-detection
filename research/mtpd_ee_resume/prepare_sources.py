@@ -65,7 +65,7 @@ def run(args) -> dict:
 ''')
     text=changed(text, '    if args.resume or args.arm != "kd" or args.stop_after_epoch or args.verify_gradient_rejection:\n',
                             '    pair = validate_ee_boundary(args, run_dir) if args.resume else None\n'
-                            '    if args.arm != "kd" or args.stop_after_epoch or args.verify_gradient_rejection:\n')
+                            '    if not args.resume or args.arm != "kd" or args.stop_after_epoch or args.verify_gradient_rejection:\n')
     text=changed(text, '''            if state.get("identity") != identity:
                 raise ValueError("Resume identity differs from source/config/student/cache/arm")
 ''','''            ee_identity_pair(state.get("identity"), identity, pair)
@@ -114,9 +114,9 @@ def main(a):
         import importlib.metadata
         iddoc=dict(fixed_pool_input_source_sha256=a.original_pool_sha, live_pool_source_sha256=sha(__file__),
                     backend_source_sha256=oldm['source_sha256'], old_manifest_sha256=sha(old/'manifest.json'),
-                    scorer_files=[sha(E.__file__),sha(root/'e05_competition_eval.py')],
+                    scorer_files=[sha(E.__file__),sha(root/'e05_competition_eval.py')], actual_predict_source=sha(C.__file__),
                     spec_sha=sha(root/'mmd_r38_r39_v16.json'), baseline_sha=sha(baseline_path),
-                    image_order=hashlib.sha256("\\n".join(stems).encode()).hexdigest(), job=job, name=name,
+                    image_order=hashlib.sha256("\\n".join(stems).encode()).hexdigest(), job=copy.deepcopy(job), name=name,
                     truth=spec['truth'],dims=spec['dimensions'],folds=spec['folds'],
                     manifest=spec['manifest'], streams=records,native=oldm['inputs'],
                     heads=[r['sha256'] for r in spec['heads']], parent_ecdet_sha256=sha(ep),
