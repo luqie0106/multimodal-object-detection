@@ -9,7 +9,7 @@ exec 9>"$HOME/projects/mmd/runs/ops/cpu-sidecar-guard-20261217a/replay-heavy.loc
 rc=0
 start=$(/bin/date +%s)
 if /usr/bin/flock -n 9; then
-    /usr/bin/taskset -c 6 "$HOME/projects/mmd/.r45-envs/ltdetr/bin/python" -Bu "$D/run.py" "$arm" "$D/result" || rc=$?
+    /usr/bin/python3 -Bu "$D/site_guard.py" "$D" "$arm" || rc=$?
 else
     rc=75
 fi
@@ -27,8 +27,8 @@ mem=int(read('memory.peak'));swapp=read('memory.swap.peak') if (cg/'memory.swap.
 term=dict(exit_code=rc,outcome='COMPLETE' if rc==0 and f.is_file() else 'ENGINEERING_STOP',
  gpu_s=0,invocation_id=os.environ.get('INVOCATION_ID'),cpu_core_s=usage,elapsed_wall_s=elapsed,
  memory_peak_bytes=mem,swap_peak_bytes=int(swapp),result_sha256=hashlib.sha256(f.read_bytes()).hexdigest() if f.is_file() else None,
- cgroup_events=read('memory.events'),limits={'cpu_s':table[arm],'memory_bytes':3758096384,'swap_bytes':0})
-if usage>table[arm] or mem>term['limits']['memory_bytes'] or int(swapp)>0:term['outcome']='RESOURCE_STOP'
+ cgroup_events=read('memory.events'),limits={'cpu_s':table[arm],'memory_bytes':2684354560,'swap_bytes':0})
+if (D/'guard-stop.json').exists() or usage>table[arm] or mem>term['limits']['memory_bytes'] or int(swapp)>0:term['outcome']='RESOURCE_STOP'
 q=D/'terminal.tmp'
 with q.open('x') as o:
  json.dump(term,o,indent=2);o.flush();os.fsync(o.fileno())

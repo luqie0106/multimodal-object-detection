@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 from time import time
+import site_guard
 
 D=Path(__file__).resolve().parent
 ROOT=Path.home()/'projects/mmd'
@@ -21,10 +22,10 @@ def main(sha,arm):
     z=json.loads(data)
     if z['arm']!=arm or z['approval']!=APPROVAL or z['core']!=6 or tuple(z['limits'])!=CAP[arm]:
         raise ValueError('wrong approval, affinity or resource limits')
-    if set(z['files'])!={'run.py','service.sh','launch.py'}:raise ValueError('sealed source list')
+    if set(z['files'])!={'run.py','service.sh','launch.py','site_guard.py'}:raise ValueError('sealed source list')
     for p,h in z['files'].items():
         if sha256((D/p).read_bytes()).hexdigest()!=h:raise ValueError('source mismatch: '+p)
-    if D!=ROOT/'runs/research'/f'clean1400-{arm}-geometry-backlog-20261218a':
+    if D!=ROOT/'runs/research'/f'clean1400-{arm}-geometry-backlog-20261218a-v2':
         raise ValueError('new isolated research directory required')
     units=subprocess.run(['systemctl','--user','list-units','--type=service','--state=activating,running','--no-legend','--plain'],
                          check=True,capture_output=True,text=True).stdout
@@ -33,18 +34,18 @@ def main(sha,arm):
     if arm=='r16':
         # A safe, completed R20 or a preserved R20 engineering STOP is required;
         # this independent R16 never consumes R20 outputs.
-        old=D.with_name('clean1400-r20-geometry-backlog-20261218a')/'terminal.json'
+        old=D.with_name('clean1400-r20-geometry-backlog-20261218a-v2')/'terminal.json'
         if not old.is_file():raise ValueError('finish prior R20 or notify coordinator of guard refusal')
         if json.loads(old.read_bytes())['outcome'] not in ('COMPLETE','ENGINEERING_STOP','RESOURCE_STOP'):
             raise ValueError('unknown prior terminal')
     lock=GUARD/'replay-heavy.lock'
     mo=subprocess.run(['/usr/bin/flock','-n',str(lock),'/usr/bin/true'],check=True)
     unit=f'mmd-clean1400-{arm}-geometry-backlog-20261218a.service'
-    r=subprocess.run(['/usr/bin/python3','-Bu',str(GUARD/'control.py'),'reserve',unit,'4','6','3584','0'],
-                     check=True,text=True,capture_output=True)
-    reserve=json.loads(r.stdout); cpu,wall=CAP[arm]
+    ctrl=site_guard.original();reserve=site_guard.reserve(unit,ctrl)
+    ctrl.atomic(D/'admitted.json',reserve)
+    cpu,wall=CAP[arm]
     argv=['systemd-run','--user','--unit='+unit.removesuffix('.service'),'--working-directory='+str(ROOT)]
-    for p in ('CPUQuota=100%','AllowedCPUs=6','MemoryMax=3758096384','MemorySwapMax=0',
+    for p in ('CPUQuota=100%','CPUAffinity=6','AllowedCPUs=6','MemoryMax=2684354560','MemorySwapMax=0',
               f'RuntimeMaxSec={wall}',f'LimitCPU={cpu}','Nice=19','IOSchedulingClass=idle',
               'KillMode=control-group','TimeoutStopSec=3s','StandardOutput=append:'+str(D/'service.log'),
               'StandardError=append:'+str(D/'service.log')):
@@ -54,7 +55,7 @@ def main(sha,arm):
            '/usr/bin/bash',str(D/'service.sh'),str(D),arm]
     subprocess.run(argv,check=True)
     audit=dict(outcome='SYSTEMD_ACCEPTED',unit=unit,approval=APPROVAL,arm=arm,manifest_sha=sha,
-               caps=z['limits'],memory_bytes=3758096384,swap_bytes=0,affinity='6',sibling='14',
+               caps=z['limits'],memory_bytes=2684354560,swap_bytes=0,affinity='6',sibling='14',
                zero_gpu=True,reservation=reserve,launched_wall_unix=time())
     with (D/'launch.json').open('x') as f:json.dump(audit,f,indent=2)
     print(json.dumps(audit),flush=True)
