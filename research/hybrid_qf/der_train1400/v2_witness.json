@@ -1,0 +1,47 @@
+{
+  "scope": "B700 input identity only; no detector/AP/GT fitting",
+  "outcome": "METADATA_AND_E_WITNESS_ONLY",
+  "F_A_E_FP32": {
+    "fdr_pinned_sha256": "2ec3187e93e60dc80f1b5a9f586aec4c314714e7b600a6cc0531950ead0220ea",
+    "fdr_rehashed_sha256": null,
+    "source_prec": "FP32/FP32",
+    "native_saved_dtype": "float32",
+    "hidden_saved_dtype": "float32",
+    "images": 700,
+    "witness": {
+      "images": 8,
+      "valid_rows": 2400,
+      "zero_pad_rows": 0
+    },
+    "read_only_BF16_comparison_first_frame": {
+      "rows_fp32": 300,
+      "rows_bf16": 300,
+      "same_rank_exact_rows": 0,
+      "same_rank_class_diff": 238,
+      "same_rank_geometry_diff": 300,
+      "same_rank_score_diff": 300,
+      "score_max_abs_rank_witness": 0.0131712406873703,
+      "frame_identity_private": true
+    }
+  },
+  "D_R": {
+    "D": {
+      "B243_sealed_receipt_rows": 72687,
+      "B457_available": false,
+      "query_storage_dtype": "float16",
+      "geometry_storage_dtype": "float64",
+      "native_forward_prec": "FP32"
+    },
+    "R": {
+      "B243_sealed_receipt_rows": 72237,
+      "B457_available": false,
+      "query_storage_dtype": "float16",
+      "geometry_storage_dtype": "float64",
+      "native_forward_prec": "FP16 autocast"
+    }
+  },
+  "official_B700_images": 700,
+  "wall_s": 0.0887112159980461,
+  "cpu_core_s": 0.08058,
+  "max_rss_kib": 40576
+}
