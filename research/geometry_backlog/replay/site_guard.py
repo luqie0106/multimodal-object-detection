@@ -38,7 +38,14 @@ def read_b(old):
         rel=p/'cpu.max'
         if not rel.is_file() or rel.read_text().split()[0]!='max':raise ValueError('shared ancestor CPU limit')
         q[str(p)]=rel.read_text().strip()
-    if (group/'cpuset.cpus.effective').read_text().strip()!='0-15':raise ValueError('B suite CPU layout changed')
+    # This user slice does not delegate cpuset. Check actual live scheduling
+    # affinity instead of requiring a controller file that cannot exist here.
+    leader=int(props['MainPID'])
+    if leader<=0 or os.sched_getaffinity(leader)!=set(range(16)):raise ValueError('B leader live CPU layout changed')
+    for pid in (group/'cgroup.procs').read_text().split():
+        try: live_mask=os.sched_getaffinity(int(pid))
+        except ProcessLookupError: continue
+        if not live_mask or not live_mask<=set(range(16)):raise ValueError('B child affinity cannot be established')
     z=old.cgroup(props);p=json.loads(BP.read_bytes())
     if (z['swap']!=0 or props['MemorySwapMax']!='0' or int(props['MemoryMax'])!=9*G or
         z['memory']>=int(props['MemoryHigh'])):raise ValueError('B memory/swap protection')
