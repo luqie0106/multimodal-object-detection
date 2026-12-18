@@ -1,0 +1,163 @@
+{
+  "status": "PASS_GPU_E7_UPDATE4201_SMOKE_NOT_CONTINUATION",
+  "epoch": 7,
+  "update": 4201,
+  "steps": 1,
+  "microbatches": 2,
+  "previous_epoch": 6,
+  "previous_update": 4200,
+  "checkpoint_sha256": "7dc2828e49b02b8b8f5b84956855b2d6fa438336fb0aee130a0dfd3054986b09",
+  "lr": 1e-06,
+  "rng_restored": [
+    "python",
+    "torch CPU",
+    "torch CUDA0"
+  ],
+  "numpy_rng": "historically not saved/not fabricated",
+  "loss": 42.51853942871094,
+  "grad_norm": 253.8616943359375,
+  "trainable_with_grad": 356,
+  "optimizer_exact_4201": 356,
+  "startup_restore_allocator": {
+    "allocated_bytes": 1271037440,
+    "reserved_bytes": 1279262720,
+    "allocated_peak_bytes": 1271037440,
+    "reserved_peak_bytes": 1279262720,
+    "telemetry_warning_above_bytes": 7892002406,
+    "reserved_warning": false
+  },
+  "param_witness_changed": true,
+  "fp32_paths": [
+    "query_head.loss_by_feat",
+    "query_head.loss_aux_by_feat",
+    "rpn_head.loss_by_feat",
+    "roi_head.0.bbox_head.loss_and_target",
+    "bbox_head.0.loss_by_feat"
+  ],
+  "gradient_paths": {
+    "neck": {
+      "count": 15,
+      "norm": 13.109334945678711,
+      "witness_param": "neck.convs.3.conv.weight"
+    },
+    "encoder": {
+      "count": 96,
+      "norm": 166.77496337890625,
+      "witness_param": "query_head.transformer.encoder.layers.5.norms.1.bias"
+    },
+    "decoder": {
+      "count": 138,
+      "norm": 82.00384521484375,
+      "witness_param": "query_head.transformer.decoder.layers.2.attentions.0.attn.in_proj_weight"
+    },
+    "query_heads": {
+      "count": 14,
+      "norm": 60.661338806152344,
+      "witness_param": "query_head.cls_branches.1.weight"
+    },
+    "rpn": {
+      "count": 6,
+      "norm": 0.7981025576591492,
+      "witness_param": "rpn_head.rpn_reg.weight"
+    },
+    "roi": {
+      "count": 8,
+      "norm": 80.2668685913086,
+      "witness_param": "roi_head.0.bbox_head.fc_reg.weight"
+    },
+    "atss": {
+      "count": 18,
+      "norm": 59.71429443359375,
+      "witness_param": "bbox_head.0.atss_cls.weight"
+    }
+  },
+  "allocator_samples": [
+    {
+      "allocated_bytes": 1453675520,
+      "reserved_bytes": 6064963584,
+      "allocated_peak_bytes": 7241469952,
+      "reserved_peak_bytes": 7897874432,
+      "telemetry_warning_above_bytes": 7892002406,
+      "reserved_warning": true,
+      "warning": "Torch allocator reserve exceeded historical 7.35 GiB telemetry line; not itself CUDA OOM."
+    },
+    {
+      "allocated_bytes": 1453676032,
+      "reserved_bytes": 7585398784,
+      "allocated_peak_bytes": 7412623872,
+      "reserved_peak_bytes": 7897874432,
+      "telemetry_warning_above_bytes": 7892002406,
+      "reserved_warning": true,
+      "warning": "Torch allocator reserve exceeded historical 7.35 GiB telemetry line; not itself CUDA OOM."
+    },
+    {
+      "allocated_bytes": 1453677568,
+      "reserved_bytes": 7585398784,
+      "allocated_peak_bytes": 7412623872,
+      "reserved_peak_bytes": 7897874432,
+      "telemetry_warning_above_bytes": 7892002406,
+      "reserved_warning": true,
+      "warning": "Torch allocator reserve exceeded historical 7.35 GiB telemetry line; not itself CUDA OOM."
+    }
+  ],
+  "allocator_peak_rules": "7.35 GiB warning only; real Torch/driver fatal retained",
+  "allocator_backend": "native",
+  "observed_process_allocator_fraction": 1.0,
+  "allocator_environment": {
+    "PYTORCH_CUDA_ALLOC_CONF": null,
+    "PYTORCH_ALLOC_CONF": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "TORCH_CUDNN_V8_API_LRU_CACHE_LIMIT": null
+  },
+  "driver_before_cuda_setup": {
+    "uuid": "GPU-a22b79e3-50e7-83ef-d560-d4635084a652",
+    "total_MiB": 8151,
+    "used_MiB": 12,
+    "free_MiB": 7756,
+    "compute_apps": [],
+    "own_process_driver_MiB": null,
+    "scope": "one sampled driver instant; includes non-Torch context/workspace; not a peak"
+  },
+  "driver_before_step": {
+    "uuid": "GPU-a22b79e3-50e7-83ef-d560-d4635084a652",
+    "total_MiB": 8151,
+    "used_MiB": 7398,
+    "free_MiB": 371,
+    "compute_apps": [
+      {
+        "pid": 879791,
+        "MiB": 7378
+      }
+    ],
+    "own_process_driver_MiB": 7378,
+    "scope": "one sampled driver instant; includes non-Torch context/workspace; not a peak"
+  },
+  "driver_after_step": {
+    "uuid": "GPU-a22b79e3-50e7-83ef-d560-d4635084a652",
+    "total_MiB": 8151,
+    "used_MiB": 7398,
+    "free_MiB": 371,
+    "compute_apps": [
+      {
+        "pid": 879791,
+        "MiB": 7378
+      }
+    ],
+    "own_process_driver_MiB": 7378,
+    "scope": "one sampled driver instant; includes non-Torch context/workspace; not a peak"
+  },
+  "dispatch": {
+    "layout_new": 1,
+    "fused_forward": 60,
+    "layout_hits": 5,
+    "fused_backward": 48
+  },
+  "cpu_s": 11.375297999999999,
+  "duration_s": 15.496530567994341,
+  "update_s": 5.557553688064218,
+  "source_inode_unchanged": true,
+  "archive_weights_written": false,
+  "long_training_authorized": false,
+  "h600": false,
+  "test1000": false
+}

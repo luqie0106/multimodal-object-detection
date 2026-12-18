@@ -1,0 +1,37 @@
+{
+  "outcome": "E7_SINGLE_UPDATE_VERIFIED_NO_FORMAL_TRAINING",
+  "verified_gpu_release": true,
+  "action": "lone same-optimizer E7 update",
+  "child_return": 0,
+  "operator_error": null,
+  "governor": {
+    "memory_max": 9736028160,
+    "memory_high": 8589934592,
+    "swap_max": 1073741824
+  },
+  "active_state": {
+    "LoadState": "not-found",
+    "ActiveState": "inactive",
+    "SubState": "dead",
+    "Result": "success",
+    "OOMPolicy": "",
+    "ExecMainCode": "0",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "KillMode": "control-group"
+  },
+  "boundary_checkpoint_sha256": "7dc2828e49b02b8b8f5b84956855b2d6fa438336fb0aee130a0dfd3054986b09",
+  "peak_rss_cgroup_bytes": 4214165504,
+  "swap_peak_cgroup_bytes": 0,
+  "observed_cpu_s": 14.692772,
+  "actual_lock_wall_s": 26.944671154022217,
+  "gpu_after": {
+    "uuid": "GPU-a22b79e3-50e7-83ef-d560-d4635084a652",
+    "gpu_used_MiB": 12,
+    "compute_apps": [],
+    "MemAvailable_bytes": 12909477888,
+    "SwapFree_bytes": 10727280640
+  },
+  "smoke_receipt_sha256": "c01be9ee11130f084049bb0e024228bcff5116762bdb2bb3150c4213d975c2a0",
+  "allowed_to_start_L_formal": false
+}
