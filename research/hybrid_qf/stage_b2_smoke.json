@@ -1,0 +1,35 @@
+{
+  "mode": "smoke",
+  "device": "cpu",
+  "trace": [
+    {
+      "fgl": 7.496460437774658,
+      "l1": 0.013747895136475563,
+      "giou": 0.1817261129617691,
+      "usefulness": 1.3862943649291992,
+      "matches": 33,
+      "new_recall": 0,
+      "strict_correction": 6,
+      "update": 1,
+      "loss": 2.942955255508423,
+      "grad": 0.24846525490283966,
+      "aux_queries": 96,
+      "native_rows": 100,
+      "guided": 96,
+      "seconds": 26.42974213208072,
+      "fgl_only_grad": 0.8957700133323669,
+      "fdr_grad": 0.16221940517425537,
+      "add_grad": 0.18510521948337555,
+      "native_exact": true,
+      "zero_fdr_seed_exact": true,
+      "both_heads_updated": true,
+      "gt": 44
+    }
+  ],
+  "train_scope": "NRF B700 243 legal Dev images",
+  "parent": "3bf95f4ecb9bbb246d15d86327c722045d16b6c7e49a269c677162f46303669c",
+  "qf_sha": "5eb2f7f461c777af6d6e2eb6a9fa00f42fac5dd6e8f9cd3903d1864259cecac4",
+  "wall_s": 26.43045071302913,
+  "cpu_s": 16.799349209,
+  "n_parameters": 34181
+}
