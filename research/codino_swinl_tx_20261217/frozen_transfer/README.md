@@ -34,3 +34,5 @@ The deployed identity manifest is ce1f2f18bb91c33b8004f9180bdd17f242562d9ea9f2ec
 ## Approved dispatch, December 18
 
 The owner separately approved the exact one-run admission. [Original FIFO registration](admission/queue-registration.json) proves entry #140 was appended after running V2 #139. The sealed preparation stayed unchanged and started no independent competing GPU work. This is only a dispatch receipt, not an admission result.
+
+[True GPU terminal result](admission/RESULT.md): passed two-update engineering admission and stopped. The frozen recipe is not recommended for full training at the measured throughput. This authorized run took place after the HOLD preparation documented above.
