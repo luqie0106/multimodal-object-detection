@@ -1,0 +1,32 @@
+{
+  "index": 170,
+  "task": {
+    "spec": {
+      "authorized": true,
+      "cwd": "/home/luqie/projects/mmd",
+      "directory": "/home/luqie/projects/mmd/runs/research/c4-e25-e50-history-20261218a/fifo",
+      "gpu": true,
+      "id": "c4-e25-e50-history-20261218a",
+      "stages": [
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-Bu",
+            "/home/luqie/projects/mmd/runs/research/c4-e25-e50-history-20261218a/dispatch.py",
+            "3d735c26443be33a516139c45530488abb83157706edc0a07aebb5bc843b2531"
+          ],
+          "name": "c4_r39_e25_e50_one_forward"
+        }
+      ],
+      "terminal_receipt": "/home/luqie/projects/mmd/runs/research/c4-e25-e50-history-20261218a/complete.json"
+    },
+    "status": "queued",
+    "stage": 0,
+    "added": 1797606990.2298079
+  },
+  "predecessor": "r16-lb-realhs-20261218a",
+  "paused": false,
+  "time": 1797606990.2628279,
+  "release_sha256": "3d735c26443be33a516139c45530488abb83157706edc0a07aebb5bc843b2531",
+  "queue_spec_sha256": "95fed94f7f81b5376247c006e59d1fd0e5f91832d2c1d12d02890aa2e48fa63f"
+}
