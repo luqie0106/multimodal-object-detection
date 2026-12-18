@@ -24,6 +24,8 @@ assert {x.name for x in p.iterdir()}=={'owner-approved.json'}
 PY
 # Read-only CPU qualification before taking the producer lock. Does not touch GPU.
 "$py" "$S/bind_inputs.py" full "$out"
+test "$(du -sb "$out" | cut -f1)" -lt 1073741824
+"$py" "$S/score_oof.py" "$out" verify-ref
 (
     flock -n 9
     export MMD_GPU_LOCK_FD=9 CUDA_VISIBLE_DEVICES=0
@@ -34,3 +36,4 @@ PY
 ) 9<>"$root/runs/ops/mmd-next-stage-20261209.gpu.lock"
 export CUDA_VISIBLE_DEVICES=
 "$py" "$S/score_oof.py" "$out"
+test "$(du -sb "$out" | cut -f1)" -lt 1073741824

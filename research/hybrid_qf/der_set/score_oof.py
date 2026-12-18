@@ -40,17 +40,26 @@ def matched(truth,pred,thresh):
 def disc(permit, old):
     return dict(TP=len(permit),rescued=len(permit-old),damaged=len(old-permit),baseline=len(old))
 
-def score(out):
+def fixed_ref(out,verify_only=False):
     assert os.environ['CUDA_VISIBLE_DEVICES']==''
     approved(out,False)
-    t=time.monotonic()
     receipt=B.read(out/'bind.json')
     B.check(receipt['reference_sha'],out/'reference.json')
     baseline=B.read(out/'reference.json');names=list(baseline)
     truth=gt(); assert set(truth)==set(baseline) and len(baseline)==700
     ref={k:unpack(v) for k,v in baseline.items()}
-    ref0=score_competition(truth,ref)
-    assert abs(ref0['mAP50-95']*100-44.15393304671048)<1e-8,'historical REF drift'
+    if verify_only:
+        result=score_competition(truth,ref)
+        assert abs(result['mAP50-95']*100-44.15393304671048)<1e-8,'historical REF drift'
+        B.freeze_write(out/'ref-before-gpu.json',dict(reference_sha=receipt['reference_sha'],metrics=result))
+        return
+    exact=B.read(out/'ref-before-gpu.json')
+    assert exact['reference_sha']==receipt['reference_sha'] and abs(exact['metrics']['mAP50-95']*100-44.15393304671048)<1e-8
+    return receipt,baseline,names,truth,ref,exact['metrics']
+
+def score(out):
+    t=time.monotonic()
+    receipt,baseline,names,truth,ref,ref0=fixed_ref(out)
     strict=[.75,.90,.95]
     q0={t:matched(truth,ref,t) for t in strict}
     res={'REF':ref0}; folds=defaultdict(dict); audits={};risks={}
@@ -93,4 +102,5 @@ def score(out):
     d={k:point['REAL_guarded']-point[k] for k in ('REF','GEOM_guarded','PERM_guarded')}
     B.freeze_write(out/'report.json',dict(mAP_points=point,real_guarded_delta_pp=d,research_pass=all(x>0 for x in d.values()),
        receipt=receipt,metrics=res,fold_metrics=folds,adoption=audits,formal_risk=risks,seconds=time.monotonic()-t))
-if __name__=='__main__':score(Path(sys.argv[1]))
+if __name__=='__main__':
+    p=Path(sys.argv[1]);fixed_ref(p,True) if sys.argv[2:]==['verify-ref'] else score(p)

@@ -130,6 +130,8 @@ def held(n,fold):
 def train(out):
     allowed=approved(out,True)
     d,ref=read_bank(out,700);witness=B.read(out/'bind.json')
+    pre=B.read(out/'ref-before-gpu.json')
+    assert pre['reference_sha']==witness['reference_sha'] and abs(100*pre['metrics']['mAP50-95']-44.15393304671048)<1e-8
     if witness['support_images']!=700: raise ValueError('incomplete common image support; no substitute/cohort shortening')
     labels=bind_truth(d['stems'])
     declared=0;expected={};size=0
@@ -190,6 +192,8 @@ def train(out):
             folds.append(dict(arm=arm,fold=fold,trained_frames=len(tr),held_frames=len(ev),updates=ni,real_first_gradients=gradients))
         assert set(output)==set(ref)
         B.freeze_write(out/(arm+'-oof.json'),{k:output[k] for k in ref})
+        if sum(p.stat().st_size for p in out.iterdir() if p.is_file())>=1<<30:
+            raise OSError('sealed disk budget exceeded')
     assert declared==4206
     B.freeze_write(out/'trained.json',dict(steps=declared,passes=size*len(ARMS),folds=folds,
            reserved=int(torch.cuda.max_memory_reserved()),gpu_stage_s=time.monotonic()-t))
