@@ -1,0 +1,19 @@
+{
+  "id": "astra-codino-swinl-train1400-20261218a",
+  "authorized": true,
+  "authorization": "Sentinel_410363bb54f8819181842a1457caf227",
+  "cwd": "/home/luqie/projects/mmd",
+  "gpu": true,
+  "directory": "/home/luqie/projects/mmd/runs/research/astra-codino-swinl-train1400-20261218a/fifo",
+  "terminal_receipt": "complete.json",
+  "stages": [
+    {
+      "name": "frozen_swinl_train1400_export",
+      "argv": [
+        "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/astra-codino-swinl-train1400-20261218a/code/dispatch.py"
+      ]
+    }
+  ]
+}
