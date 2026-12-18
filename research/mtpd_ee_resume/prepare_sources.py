@@ -52,12 +52,13 @@ def prepare_train(text):
 def ee_identity_pair(saved, current, pair):
     from copy import deepcopy
     p, historical = pair
-    if saved != historical:
+    canonical=lambda doc:json.dumps(doc,sort_keys=True,separators=(",",":"),allow_nan=False)
+    if canonical(saved) != canonical(historical):
         raise ValueError("Checkpoint identity differs from frozen historical receipt")
     expected = deepcopy(historical)
     expected["source"]["code_checkout"] = str(CODE_ROOT)
     expected["source"]["sources"]["{REL}"] = p["new_source_sha256"]
-    if current != expected:
+    if canonical(current) != canonical(expected):
         raise ValueError("Recovery changes more than the two explicitly approved source fields")
 
 
