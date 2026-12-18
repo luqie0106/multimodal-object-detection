@@ -73,7 +73,7 @@ def preflight(manifest_sha):
     y=call('/usr/bin/python3','-B',str(HERE/'asset_sha_preflight.py'),'--root',str(ROOT),'--manifest',str(RUN/'inputs.json'),
            '--manifest-sha256',manifest_sha,'--max-total-bytes',str(520_000_000),timeout=25)
     assert_upstream()
-    if not y.stdout.startswith('PASS ') or manifest_sha not in y.stdout:
+    if not y.stdout.startswith('PASS: ') or manifest_sha not in y.stdout:
         raise ValueError('no real preflight witness '+y.stdout[-600:])
     # Read current exact policy once; no equality rerun, heavy model loading or GPU call here.
     permit=dict(owner_approval=AUTH,card=CARD,schema='codetr-swinb-formal-transfer-v1',
@@ -84,7 +84,8 @@ def preflight(manifest_sha):
     write(RUN/'permit.json',permit)
     write(RUN/'preflight.json',dict(outcome='PASS_CPU_ASSET_SHA_PREFLIGHT',manifest_sha256=manifest_sha,tool_commit=PUBLIC_PRE,
           formal_source=FORMAL,invocation=y.stdout.strip(),permit_sha256=sha(RUN/'permit.json'),
-          wall_seconds=time.monotonic()-started,counted_preflight_cpu_seconds=time.process_time()-cpu+children_cpu()-child_cpu,no_cuda=True))
+          wall_seconds=time.monotonic()-started,counted_preflight_cpu_seconds=time.process_time()-cpu+children_cpu()-child_cpu+10,
+          initial_cpu_bound_seconds=10,initial_wall_bound_seconds=25,no_cuda=True))
     spec=dict(id=IDENT,authorized=True,authorization=AUTH,cwd=str(HERE),gpu=True,
               directory=str(RUN/'fifo'),stages=[dict(name='last-stage-ten-updates',argv=['/usr/bin/python3','-B',
               str(HERE/'dispatch_last_stage.py'),'dispatch',manifest_sha,sha(RUN/'preflight.json')])])
@@ -191,7 +192,7 @@ def dispatch(pin,pre_sha):
     size=sum(f.stat().st_size for f in RUN.rglob('*') if f.is_file() and not f.is_symlink())
     safe=post is not None or (pre is None and proc is None)
     ok=(bad is None and rc==0 and result.get('updates')==10 and result.get('profile')=='last_stage' and safe and
-        elapsed<=GPULIM and elapsed+pf['wall_seconds']<=WALLLIM and cpu is not None and
+        elapsed<=GPULIM and elapsed+pf['wall_seconds']+pf['initial_wall_bound_seconds']<=WALLLIM and cpu is not None and
         cpu+pf['counted_preflight_cpu_seconds']<=CPULIM and size<=int(.25*G))
     outcome=('ADMISSION_PASS_ONLY' if result.get('can_propose_10e') else 'TEN_STEPS_THROUGHPUT_OR_MEMORY_GATE_STOP') if ok else 'ENGINEERING_OR_RESOURCE_STOP'
     write(terminal,dict(outcome=outcome,owner=AUTH,card=CARD,profile='last_stage',updates=(read(progress)['updates'] if progress.exists() else 0),
