@@ -67,12 +67,14 @@ def preflight(pin):
     # actual outcome/label parsing starts only in the separately budgeted scoring child.
     r=sorted(read(H_STAGE)['images'],key=lambda x:x['id'])
     h={Path(x['file_name']).stem for x in r}
-    rr={Path(q.strip().replace(chr(92),'/')).stem for q in H_LIST.read_text().splitlines() if q.strip()}
+    canonical=[Path(q.strip().replace(chr(92),'/')).stem for q in H_LIST.read_text().splitlines() if q.strip()]
+    rr=set(canonical)
     fit={Path(x['file_name']).stem for x in read(ROOT/'runs/data/mmd-r11-coco/train.json')['images']}
-    if len(r)!=600 or len(h)!=600 or h!=rr or len(fit)!=1400 or h&fit:
+    if len(r)!=600 or len(h)!=600 or len(canonical)!=600 or h!=rr or len(fit)!=1400 or h&fit:
         raise ValueError('not exactly 600 approved image-disjoint H600 stems')
+    by_stem={Path(x['file_name']).stem:x for x in r}
     write(RUN/'h-images-only.json',dict(scope='H600_LOCKED_SCORE_ONLY',visible_root=str(ROOT/'datasets/Train2000/visible'),
-        images=[{k:x[k] for k in ('id','file_name','height','width')} for x in r]))
+        images=[{k:by_stem[s][k] for k in ('id','file_name','height','width')} for s in canonical]))
     fit_permit=permit('fit')
     fit_permit.update(epochs=10,updates=7000,profile_probe_receipt=str(B144/'result/finished.json'),profile_probe_sha256=B144_FINISHED)
     write(RUN/'fit.permit.json',fit_permit)
@@ -115,7 +117,7 @@ def release_scores(deadline,used):
     # Reuse the existing bounded CPU sidecar lane. No scheduler replacement.
     remaining=int(min(1190-used,deadline-time.monotonic()-4))
     if remaining<=5:raise TimeoutError('no remaining approved H600 CPU/wall time')
-    args=['/usr/bin/python3','-B',str(SIDECAR),'reserve',SIDE_UNIT,'2','3072','0','6']
+    args=['/usr/bin/python3','-B',str(SIDECAR),'reserve',SIDE_UNIT,'2','6','3072','0']
     reservation=call(*args)
     write(RUN/'score-reserved.json',dict(reserve=reservation.stdout.strip(),gpu=False))
     cmd=['systemd-run','--user','--no-block','--service-type=exec','--unit='+SIDE_UNIT.removesuffix('.service')]
