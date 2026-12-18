@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "weighted_params": 159914,
+  "frames": [
+    {
+      "real_a_frame": "00000130",
+      "proposal_rows": 32,
+      "prototype": [
+        {
+          "loss": 0.14172904193401337,
+          "grad": 0.4189424216747284,
+          "positive": [
+            2,
+            2
+          ]
+        },
+        {
+          "loss": 0.14172904193401337,
+          "grad": 0.392212837934494,
+          "positive": [
+            2,
+            2
+          ]
+        }
+      ],
+      "p3_shape": [
+        1,
+        256,
+        160,
+        160
+      ],
+      "spatial_std": 1.0780940055847168
+    }
+  ],
+  "actual_loader": true,
+  "backbone_sha256": "4d6a247891b5fdbb8d9916d27ef0c31b3bbe1e0b75b3602d25ef62cd5f495748",
+  "proposal_source_sha256": {
+    "A.json:0": "3dfb41a913a1af941883112e6b0614a759f41bdd54c7e3cad455ad14cb11ee63",
+    "A.json.gz:1": "3cb9782a38582d53d7c05aa5d031a4ed5522193c6d964e8773225b868c7b7598",
+    "A.json.gz:2": "9aabad50e3f3d1143656a8cb4cc65b4af9d8eb670bf5013918514154fe637426"
+  },
+  "gpu_seconds": 0,
+  "wall_s": 16.00027166295331
+}
