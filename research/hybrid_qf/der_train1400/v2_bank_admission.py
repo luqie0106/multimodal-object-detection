@@ -22,6 +22,8 @@ OLD = {"D": "b4c0d2248004e2d2283fe173f4ae51f9c5c5e49850468a0b70a2203c81aaed49",
        "R": "2fe6fe1e26837c173bf11fe2e230bf211cbe3b835218aef07a5c011d6db169ab"}
 B_ANN = "3a5e334c61ebf374c2dd00e3213503171b71564f71c5ac66ea538074ce12a34a"
 CAPTURE = "132ed8a37cc5c69137f1e2a18d325a79b417ed06694a86a2a653b2a4c4e157dc"
+ORIGINAL_PARTIAL = "62db8101bd65edfbffce41df5bfc63bff48630a8bd18565a1774fc83cd3e5062"
+RECOVERY_R = ROOT / "hybrid-qf-dr457-r-only-recovery-20261218a"
 BF_PIN = "75abddeb667e48ec0f2065b59aae091b17f530c2e5cbe535092d7d3c433f0ddc"
 
 def sha(path):
@@ -127,15 +129,29 @@ def d_r_bank(official, full_sha):
     dr = ROOT / "hybrid-qf-a-dr457-prep-20261218a"
     prep = load(dr/"prep.json")
     terminal = load(dr/"complete.json") if (dr/"complete.json").exists() else None
+    roots = {"D":dr,"R":dr}
+    receipts = {"D":terminal,"R":terminal}
+    if terminal and terminal["outcome"] == "ENGINEERING_STOP":
+        assert terminal["exit_code"] != 0 and set(terminal["certified_exports"]) == {"D"}
+        assert sha(dr/"complete.json") == ORIGINAL_PARTIAL
+        r_seal = RECOVERY_R/"complete.json"
+        r_data = load(r_seal) if r_seal.is_file() else None
+        if r_data:
+            assert (r_data["outcome"],r_data["exit_code"],r_data["original_receipt_sha256"]) == ("COMPLETE",0,ORIGINAL_PARTIAL)
+            assert set(r_data["certified_exports"]) == {"R"}
+        roots["R"] = RECOVERY_R
+        receipts["R"] = r_data
+    elif terminal:
+        assert (terminal["outcome"],terminal["exit_code"]) == ("COMPLETE",0)
     if full_sha:
-        assert terminal and terminal["outcome"] == "COMPLETE" and terminal["exit_code"] == 0
+        assert all(receipts.values()), "waiting for both true D/R terminal receipts"
     assert prep["weights"] == {k:W[k] for k in "DR"} and prep["old_banks_sha"] == OLD
     sources, banks = {}, {}
     for k in "DR":
         hist = next(json.loads(l) for l in (nrf/f"export-{k}B.log").read_text().splitlines()
                     if l.startswith('{"kind"'))
         assert hist["weights"] == W[k] and hist["sha256"] == OLD[k] and hist["images"] == 243
-        new = dr/f"features-{k}B457.pt"; new_doc = dr/f"export-{k}.json"
+        rd = roots[k]; new = rd/f"features-{k}B457.pt"; new_doc = rd/f"export-{k}.json"
         d = {"B243_sealed_receipt_rows":hist["rows"],"B457_available":new.is_file() and new_doc.is_file(),
              "query_storage_dtype":"float16","geometry_storage_dtype":"float64",
              "native_forward_prec":"FP32" if k == "D" else "FP16 autocast"}
@@ -146,7 +162,8 @@ def d_r_bank(official, full_sha):
         assert r["images"] == 457 and r["weights"] == W[k] and r["cohort"] == prep["cohort_sha"]
         d["B457_receipt_rows"] = r["rows"]
         if full_sha:
-            assert terminal["certified_exports"][k] == r
+            assert receipts[k]["certified_exports"][k] == r
+            d["source_receipt_sha256"] = sha(rd/"complete.json")
             import torch
             torch.set_num_threads(1)
             old = nrf/f"features-{k}B.pt"
