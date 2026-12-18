@@ -1,0 +1,110 @@
+"""One production-independent FIFO item; only native family ports and hold-out bank export."""
+import fcntl
+import json
+from hashlib import sha256
+import os
+from pathlib import Path
+import resource
+import subprocess
+import sys
+from time import monotonic, time
+
+D=Path(__file__).resolve().parent
+R=Path.home()/'projects/mmd'
+PLAN=D/'plan.json'
+GPU=R/'runs/ops/mmd-next-stage-20261209.gpu.lock'
+MEM=R/'runs/ops/recovery-memory-v1-20261218a'
+Q=R/'runs/ops/training-queue/state.json'
+IDENT='r15-maturity-e25-e50-20261218a'
+UNIT='mmd-'+IDENT
+def digest(s): return sha256(s.read_bytes()).hexdigest()
+def read(s):return json.loads(s.read_text())
+def emit(p,d):
+    with p.open('x') as f: json.dump(d,f,indent=2,allow_nan=False);f.write('\n');f.flush();os.fsync(f.fileno())
+def hostcheck(d):
+    sys.path.insert(0,str(MEM))
+    from admission import G, plan, snapshot
+    s=snapshot()
+    if s['sidecar_memory_tail']!=0:
+        raise RuntimeError('CPU-sidecar memory tails still present; release waits')
+    e=plan(s,memory_limit=d['limits']['ram_bytes'],minimum_memory=6*G,swap_limit=0,requested_swap=0)
+    if not e or e['swap_max']!=0: raise RuntimeError('host memory/pressure or no-swap admission')
+    return s,e
+def service(deadline):
+    p=read(PLAN)
+    os.umask(0o077)
+    taken={}
+    for family in ('rf','deim'):
+        entry={}
+        taken[family]=entry
+        for epoch in (100,25,50):
+            if monotonic()>deadline-12:break
+            d=D/('exports/'+family+f'-e{epoch}'+('-witness' if epoch==100 else ''))
+            cmd=[str(R/p[family]['python']),'-Bu',str(D/'export.py'),family,'--epoch',str(epoch),
+                 '--out',str(d),'--deadline',str(deadline)]
+            q=subprocess.run(cmd,timeout=max(1,deadline-monotonic()-3))
+            entry[str(epoch)]=dict(child_return=q.returncode,receipt_sha256=digest(d/'terminal.json') if (d/'terminal.json').is_file() else None)
+            if q.returncode!=0 or not entry[str(epoch)]['receipt_sha256']:break
+            if sum(f.stat().st_size for f in (D/'exports').rglob('*') if f.is_file())>p['limits']['output_bytes']:
+                raise OSError('output budget crossed')
+    success=sum(1 for f in taken.values() for e,r in f.items() if e!='100' and r['child_return']==0)
+    u=resource.getrusage(resource.RUSAGE_SELF);c=resource.getrusage(resource.RUSAGE_CHILDREN)
+    emit(D/'service.json',dict(status=('SEALED_FOUR' if success==4 else 'SEALED_PARTIAL' if success else 'ENGINEERING_STOP'),
+            sealed_endpoints=success,stages=taken,cpu_s=u.ru_utime+u.ru_stime+c.ru_utime+c.ru_stime,
+            gpu_no_training=True,no_test1000=True))
+    return 0 if success==4 else 77
+def dispatch(expected):
+    t0=monotonic(); p=read(PLAN); ds=D/'deployment.json'; z=read(ds)
+    if digest(ds)!=expected or p['id']!=IDENT or p['approval']!=z['approval'] or z['execution_order']!=p['execution_order']:
+        raise ValueError('mismatched frozen owner deployment')
+    for s,h in z['staged_sha256'].items(): assert digest(D/s)==h
+    me,=[t for t in read(Q)['tasks'] if t['spec']['id']==IDENT]
+    assert me['status']=='running' and me['spec']['gpu'] is True and me['spec']['authorized'] is True
+    fd=int(os.environ['MMD_GPU_LOCK_FD'])
+    a,b=os.fstat(fd),GPU.stat(); assert (a.st_dev,a.st_ino)==(b.st_dev,b.st_ino)
+    independent=os.open(GPU,os.O_RDONLY)
+    try:
+        try: fcntl.flock(independent,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError: pass
+        else: raise RuntimeError('canonical GPU lock not held')
+    finally: os.close(independent)
+    begin=float(me['started']); remaining=p['limits']['gpu_s']-(time()-begin)
+    if remaining<690:raise TimeoutError('too little original GPU balance at launch')
+    free=os.statvfs(D); assert free.f_bavail*free.f_frsize>=2*2**30
+    sys.path.insert(0,str(MEM))
+    from admission import one_recovery_lease,property_args
+    with one_recovery_lease():
+        s,e=hostcheck(p)
+        # Same cgroup as all exports; quota bounds CPU below 20 core-min within <=14 wall GPU min.
+        pri=[*property_args(e),'RuntimeMaxSec='+str(int(remaining-5)),
+           'CPUQuota=100%','CPUAccounting=yes','IOAccounting=yes','Nice=19','IOSchedulingClass=idle',
+           'TasksMax=64','TimeoutStopSec=3s','KillMode=control-group','UMask=0077']
+        emit(D/'admission.json',dict(host=s,envelope=e,props=pri,scope=p['scope']))
+        (D/'exports').mkdir(mode=0o700,exist_ok=False)
+        end=monotonic()+remaining-8
+        cmd=['systemd-run','--user','--unit='+UNIT,'--working-directory='+str(R),
+             '--wait','--quiet','--pipe','--collect']
+        for s in pri: cmd+=['-p',s]
+        for env in ['CUDA_VISIBLE_DEVICES=0','HF_HUB_OFFLINE=1','TRANSFORMERS_OFFLINE=1','PYTHONNOUSERSITE=1',
+                    'PYTHONDONTWRITEBYTECODE=1','OMP_NUM_THREADS=1','OPENBLAS_NUM_THREADS=1',
+                    'MKL_NUM_THREADS=1','NUMEXPR_NUM_THREADS=1']:
+            cmd+=['--setenv='+env]
+        cmd+=['/usr/bin/python3','-Bu',str(D/'dispatch.py'),'service',str(end)]
+        with (D/'service.log').open('x') as f:
+            try: q=subprocess.run(cmd,timeout=int(remaining-1),stdout=f,stderr=subprocess.STDOUT)
+            except subprocess.TimeoutExpired:
+                subprocess.run(['systemctl','--user','stop',UNIT+'.service'],timeout=5,check=False)
+                raise
+    real=read(D/'service.json') if (D/'service.json').exists() else {}
+    good=q.returncode==0 and real.get('status')=='SEALED_FOUR' and time()-begin<=p['limits']['gpu_s']
+    emit(D/'complete.json',dict(status=real.get('status','ENGINEERING_STOP'),child_exit=q.returncode,
+         successful=good,actual_lock_s=time()-begin,scope=p['scope'],wall_s=monotonic()-t0,
+         service_sha256=digest(D/'service.json') if (D/'service.json').exists() else None,score_started=False))
+    return 0 if good else 77
+if __name__=='__main__':
+    if sys.argv[1]=='service':
+        sys.exit(service(float(sys.argv[2])))
+    try: sys.exit(dispatch(sys.argv[2]))
+    except Exception as e:
+        if not (D/'complete.json').exists():emit(D/'complete.json',dict(status='ENGINEERING_STOP',error=repr(e),score_started=False))
+        raise

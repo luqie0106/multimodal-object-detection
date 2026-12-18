@@ -1,0 +1,23 @@
+{
+  "scope":"RF-DETR-L and DEIMv2-L fixed E25/E50 H600 maturity four banks",
+  "approval":"Sentinel_9caab9d55a6481919ee346a511b82d02",
+  "execution_order":"Sentinel_3f13b995dca48191b847c9d40b4e6f05",
+  "id":"r15-maturity-e25-e50-20261218a",
+  "r15":"runs/val/mmd-r15-jobs/job-20261129-003315",
+  "witness_rows":[0,75,150,225,300,375,450,525],
+  "limits":{"gpu_s":840,"cpu_s":1200,"wall_s":1500,"ram_bytes":8589934592,"reserved_bytes":4831838208,"output_bytes":322122547,"swap_bytes":0},
+  "rf":{"folder":"rf-large-1400","python":".r45-envs/rfdetr-lowenc/bin/python","exact_runtime":"official rfdetr 1.12.1 data module, original aspect-ratio+mask, FP16 postprocess",
+        "source":"bbc1a95d9cd8866f35463f9e7dacca6a25107d3012dbc8188d14c871966c1d85",
+        "manifest":"runs/data/mmd-r12-rf/manifest.json","manifest_sha256":"920165130334972fbea39a10d0016736f6f613d0d971f7e345829b3244042e7a",
+        "annotation":"runs/data/mmd-r12-rf/valid/_annotations.coco.json",
+        "refsha":"8544077f634c8cd94aa7fa449070333ca5f8388fff0b180d744cd86befc2ab67",
+        "ema100":"f2117c7661d567b7047d0d5ab656fd9d1e33e12715642a88708e813f69547165",
+        "endpoints":{"100":["last.ckpt",552590307,"02cbb7b1d144c584805ecb2bf588da6927c8e16d2ef1317049e7cbf50982f633"],"25":["checkpoint_24.ckpt",552588323,"71137d4c7d824d9a76caf4ee74343249f76ed28cf69dbaf7dd0ba6d73570f136"],"50":["checkpoint_49.ckpt",552588963,"ac059e78598aebaaef4792762225b19d4e621be01ef0514155cc7267e816ac6f"]}},
+  "deim":{"folder":"deimv2-large-1400","python":".r45-envs/ltdetr/bin/python","exact_runtime":"official DEIMv2 f005f50, FP32, square1024 ImageNet and official top300",
+         "source":"567f7e98ae852cb07984ec7dad349b5935f44016861b96cecc2f2f84d06a306a",
+         "manifest":"runs/data/mmd-r11-coco/manifest.json","manifest_sha256":"3b397faaad481fa53d6c1b717c271f04c152ea044a0655c8d7d85d49af7913f6",
+         "annotation":"runs/data/mmd-r11-coco/val.json",
+         "refsha":"944b0962044725637aa192afb91c9dd7b336f043d36a7e90c8a48f0a6ca2e547",
+         "ema100":"4e30c64bc076b4515eac353d395e69d48cb257e9b467408fc466233ecabe3d86",
+         "endpoints":{"100":["last.pth",521382850,"2a7062702a43803525025bb9ffdc5d9a21b53329ce93fda2f7b49d5f8b6450d4"],"25":["epoch025.pth",521382850,"cb1b7f3bde2aca7b9542272eab2bc7e20ac8e6598a57dccde75210178453a08d"],"50":["epoch050.pth",521382850,"c1fc632aea5afdc87ea3f93ecfd4a511bf9f47284037be3f513e71aa0256f27c"]}}
+}
