@@ -293,7 +293,7 @@ def grad_groups(model, route):
 def witness(p, area, device="cpu"):
     if area not in SIZES:
         raise ValueError("only measured reduced CPU fixture and native 1024-scale contract")
-    data = json.loads(Path(p).read_bytes())
+    data = p if isinstance(p,dict) else json.loads(Path(p).read_bytes())
     if data["annotation_sha256"] != ANN_SHA or data["data"] != "MMD fixed Train1400":
         raise ValueError("non-authorized annotation")
     bb = base64.b64decode(data["base64"], validate=True)
