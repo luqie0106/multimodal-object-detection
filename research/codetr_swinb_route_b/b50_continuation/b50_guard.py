@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import random
 import re
+import struct
 import sys
 
 ROOT=Path.home()/'projects/mmd'
@@ -143,13 +144,32 @@ def legacy_state_contract(meta,state,rows):
     return expect
 
 
+def check_rng_layout(rng):
+    import torch
+    if set(rng)!={'cpu','cuda','python','numpy'} or len(rng['cuda'])!=1:
+        raise ValueError('not a full original single-device RNG state')
+    if torch.__version__.partition('+')[0]!='2.7.1':
+        raise ValueError('CUDA RNG layout not admitted for this Torch version')
+    cpu,cuda=rng['cpu'],rng['cuda'][0]
+    tmpl=torch.Generator(device='cpu').get_state()
+    def bytes_layout(x,shape):
+        return (torch.is_tensor(x) and x.device.type=='cpu' and
+                x.dtype==torch.uint8 and x.shape==shape and x.is_contiguous())
+    if not bytes_layout(cpu,tmpl.shape):
+        raise ValueError('CPU RNG native byte layout differs')
+    # PyTorch v2.7.1 CUDAGeneratorImpl: uint64 seed, int64 Philox offset.
+    # Check the actual byte serialization; never instantiate a CUDA generator on this route.
+    if not bytes_layout(cuda,torch.Size([16])):
+        raise ValueError('CUDA RNG native 16-byte Philox layout differs')
+    _seed,offset=struct.unpack('=Qq',cuda.numpy().tobytes())
+    if offset%4:
+        raise ValueError('CUDA Philox offset is not a multiple of four')
+    return dict(cpu_rng_bytes=cpu.numel(),cuda_rng_bytes=cuda.numel(),cuda_philox_offset_mod4=offset%4)
+
+
 def numeric_state_checks(state,opt,expected_last_multiplier):
     import torch
-    if set(state['rng'])!={'cpu','cuda','python','numpy'} or len(state['rng']['cuda'])!=1:
-        raise ValueError('not a full original single-device RNG state')
-    r=[state['rng']['cpu'],*state['rng']['cuda']]
-    if any(not torch.is_tensor(x) or x.dtype!=torch.uint8 or x.ndim!=1 or x.numel()<100 for x in r):
-        raise ValueError('original CPU or CUDA RNG content absent/invalid')
+    rng_summary=check_rng_layout(state['rng'])
     if not isinstance(state['rng']['python'],tuple) or len(state['rng']['python'])!=3:
         raise ValueError('invalid Python RNG structure')
     if len(state['rng']['numpy'])!=5 or state['rng']['numpy'][0]!='MT19937' or len(state['rng']['numpy'][1])!=624:
@@ -180,7 +200,45 @@ def numeric_state_checks(state,opt,expected_last_multiplier):
             lo=min(lo,step);hi=max(hi,step);actual+=1
     if not 0<actual<=sum(len(g['params']) for g in groups):
         raise ValueError('no optimizer can be resumed without real acquired moments')
-    return dict(active_adam_states=actual,adam_state_step_min=lo,adam_state_step_max=hi)
+    return dict(active_adam_states=actual,adam_state_step_min=lo,adam_state_step_max=hi,
+                **rng_summary)
+
+
+def tensor_bytes_equal(a,b):
+    import torch
+    return (torch.is_tensor(a) and torch.is_tensor(b) and a.device.type==b.device.type=='cpu'
+            and a.shape==b.shape and a.dtype==b.dtype
+            and ((a.data_ptr()==b.data_ptr() and a.stride()==b.stride()) or torch.equal(
+                a.contiguous().reshape(-1).view(torch.uint8),
+                b.contiguous().reshape(-1).view(torch.uint8))))
+
+
+def verify_loaded_optimizer(opt,expected):
+    # Compare the loaded real optimiser, not just the serialized tensors.
+    loaded=opt.state_dict()
+    e=expected['param_groups']; actual=loaded['param_groups']
+    if len(e)!=len(actual):
+        raise ValueError('loaded AdamW group count differs')
+    e_to_actual={}
+    for before,after in zip(e,actual):
+        if set(before)!=set(after) or any(before[k]!=after[k] for k in before if k!='params'):
+            raise ValueError('loaded AdamW group options/LR changed')
+        if len(before['params'])!=len(after['params']):
+            raise ValueError('loaded AdamW group parameter count differs')
+        for k,v in zip(before['params'],after['params']):
+            if k in e_to_actual or v in e_to_actual.values():
+                raise ValueError('non-bijective loaded AdamW parameter mapping')
+            e_to_actual[k]=v
+    if not set(expected['state'])<=set(e_to_actual) or set(loaded['state'])!={e_to_actual[k] for k in expected['state']}:
+        raise ValueError('loaded AdamW state identities changed')
+    for orig,v in expected['state'].items():
+        after=loaded['state'][e_to_actual[orig]]
+        if set(v)!=set(after) or any(not tensor_bytes_equal(x,after[k]) for k,x in v.items()):
+            raise ValueError('loaded AdamW step or moment bytes differ')
+    return dict(restored_adam_state_bytes_equal=len(loaded['state']),
+                restored_adam_group_count=len(actual),
+                restored_group_parameter_counts=[len(g['params']) for g in actual],
+                restored_group_lrs=[g['lr'] for g in actual])
 
 
 def verify_human_cpu(meta,full=False):
@@ -201,11 +259,12 @@ def verify_human_cpu(meta,full=False):
     o,_=tp.optimizer(m,'last_stage',fused=False)
     opt_count.update(numeric_state_checks(state,o,.10))
     rs.restore_values(m,o,state,identity,lambda c,s,p:None) # already checked exact above
+    opt_count.update(verify_loaded_optimizer(o,state['optimizer']))
+    opt_count.update(sampler_next_epoch_order_sha256=state['sampler']['epoch_order_sha'],
+                     scheduler_next_global_update=state['scheduler']['next_global_update'])
     original=torch.load(meta.endpoint,map_location='cpu',mmap=True,weights_only=True)
     reconstructed=m.state_dict()
-    def same_bytes(a,b):
-        return a.dtype==b.dtype and a.shape==b.shape and torch.equal(a.contiguous().reshape(-1).view(torch.uint8),b.contiguous().reshape(-1).view(torch.uint8))
-    if set(original)!=set(reconstructed) or any(not same_bytes(v,original[k]) for k,v in reconstructed.items()):
+    if set(original)!=set(reconstructed) or any(not tensor_bytes_equal(v,original[k]) for k,v in reconstructed.items()):
         raise ValueError('actual restored frozen+live model differs bytewise from official inference state')
     # Verify CPU RNG components can form live valid states, but never call CUDA here.
     from copy import deepcopy
