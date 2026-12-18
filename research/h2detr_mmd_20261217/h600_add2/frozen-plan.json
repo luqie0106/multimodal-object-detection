@@ -1,0 +1,29 @@
+{
+  "approval": "Sentinel_0182e1e928388191a65350a026fcbdce",
+  "H2_new_stream_weight": 2,
+  "source_weight_rule": "One fixed historical conservative newcomer x2, matches YOLOE-VP12 protocol; never tuned",
+  "candidate_sha256": "fdf00a1a1775a54f42465fc138161b1998ed64ba54afc56d962ebfd6c9df7a8b",
+  "weights": {
+    "P2E2": [
+      38.5,
+      40.5
+    ],
+    "P13E2": [
+      42.5,
+      44.5
+    ]
+  },
+  "arms": [
+    "REF",
+    "H2-add2"
+  ],
+  "scope": "same 600 H600 / mature S0 (no SAM/Agree20/HS); C3 and all existing direct or native sources unchanged; C4/Best natural denominator",
+  "nms_front": 0.7,
+  "wbf": 0.75,
+  "nms_back": 0.9,
+  "topk": 100,
+  "cpu_s": 480,
+  "gpu_s": 0,
+  "wall_s": 900,
+  "ram_GiB": 4
+}
