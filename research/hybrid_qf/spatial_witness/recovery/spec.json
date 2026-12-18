@@ -1,0 +1,47 @@
+{
+  "id": "spatial-witness-b700-20261218b",
+  "authorized": true,
+  "gpu": false,
+  "cwd": "/home/luqie/projects/mmd",
+  "directory": "/home/luqie/projects/mmd/runs/research/spatial-witness-b700-20261218b/fifo",
+  "env": {
+    "CUDA_VISIBLE_DEVICES": ""
+  },
+  "terminal_receipt": "/home/luqie/projects/mmd/runs/research/spatial-witness-b700-20261218b/complete.json",
+  "stages": [
+    {
+      "name": "spatial_witness_b700",
+      "argv": [
+        "/usr/bin/python3",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/spatial-witness-b700-20261218b/dispatch.py",
+        "dispatch",
+        "98892fe21c61003129e0656d22d5d0d10e040f7600ea3e69a20fb843fc9d620c"
+      ],
+      "resume_argv": [
+        "/usr/bin/python3",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/spatial-witness-b700-20261218b/dispatch.py",
+        "dispatch",
+        "98892fe21c61003129e0656d22d5d0d10e040f7600ea3e69a20fb843fc9d620c"
+      ]
+    }
+  ],
+  "shared_lock_held_by": "bounded independent systemd, GPU extract only",
+  "resource_envelope": {
+    "gpu_s": 360,
+    "cpu_s": 714,
+    "wall_s": 1189.9,
+    "ram": 6442450944,
+    "cuda_reserved": 4294967296,
+    "extra_disk": 188698503,
+    "swap": 0
+  },
+  "recovery_of": "spatial-witness-b700-20261218a",
+  "aggregate_prior_debit": {
+    "cpu_s": 6.0,
+    "wall_s": 10.1,
+    "gpu_s": 0.0,
+    "disk_bytes": 45177
+  }
+}

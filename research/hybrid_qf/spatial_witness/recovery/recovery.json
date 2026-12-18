@@ -1,0 +1,53 @@
+{
+  "original": {
+    "id": "spatial-witness-b700-20261218a",
+    "receipt_sha": "7efe0d13e078b62dbeb9f542bdc95ffe9303060eecf47d801c2911ac04399f57",
+    "receipt": {
+      "seal": "759b7a9348c51a05410a9c475214845f0864979b18a5f2f0df98c2c04915c1b8",
+      "approval": "Sentinel_dd23dd0b87e881918aa8383639ebb32e",
+      "outcome": "ENGINEERING_STOP",
+      "exit_code": 1,
+      "reason": "RuntimeError(('prepare', 1, 'Traceback (most recent call last):\\n  File \"/home/luqie/projects/mmd/runs/research/spatial-witness-b700-20261218a/real_b700.py\", line 302, in <module>\\n    p=argparse.ArgumentParser();p.add_argument(\\'mode\\',choices=[\\'prepare\\',\\'extract\\',\\'score\\']);p.add_argument(\\'job\\',type=Path);a=p.parse_args()\\nNameError: name \\'argparse\\' is not defined. Did you mean: \\'prepare\\'?\\n'))",
+      "wall_s": 0.25459592894185334,
+      "cpu_s": 0.096044,
+      "gpu_lock_s": 0.0,
+      "memory_peak": 31154176,
+      "swap_peak": 0,
+      "disk_bytes": 45177,
+      "stages": {
+        "prepare": {
+          "exit_code": 1,
+          "wall_s": 0.2515115519054234,
+          "cpu_s": 0.070824
+        }
+      },
+      "report_sha": null,
+      "no_h600": true,
+      "no_test": true,
+      "no_production": true
+    }
+  },
+  "prepare": {
+    "exit_code": 0,
+    "wall_s": 9.806,
+    "cpu_s": 5.893,
+    "peak_ram_display": "484.9M",
+    "peak_swap_bytes": 0,
+    "gpu_s": 0,
+    "images": 700,
+    "rows": 280000,
+    "W0": 70000,
+    "DER_GD_each": 52500,
+    "geometry_sha": "147c62773fa1c242aa8c8e03472580a3528e218db86ef77245aba4a8a30971db",
+    "manifest_sha": "c94c8a7557e79540d0aea1ba967464f108cecf3c15132629506b6fba9ea8922c",
+    "log_sha": "a685ca8b65edeea4402b8143e0272f31c392e1aaad7f4f1f073c5752d8ce9dfb",
+    "source_sha": "c8820163a5cb87e7bc9809c899556fe21fecae100b2d5edbf5abf4cb9d6ebbfd"
+  },
+  "aggregate_debit": {
+    "cpu_s": 6.0,
+    "wall_s": 10.1,
+    "gpu_s": 0.0,
+    "disk_bytes": 45177
+  },
+  "scope": "ordinary minimal engineering repair: frozen candidate/dose/objective/scoring unchanged"
+}
