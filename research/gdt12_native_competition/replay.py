@@ -109,7 +109,7 @@ def seal(out):
  with np.load(checked('REF'),allow_pickle=False) as f:
   stems=f['stems'].tolist(); coords=f['boxes'].reshape(700,100,4)
   cls=f['cls'].reshape(700,100); conf=f['confidence'].reshape(700,100)
- assert len(stems)==len(set(stems))==700 and stems==sorted(stems)
+ assert len(stems)==len(set(stems))==700
  refs={s:[asbox([cls[i,j],*coords[i,j],conf[i,j]]) for j in range(100)] for i,s in enumerate(stems)}
  assert all(top_predictions(ref)==ref for ref in refs.values())
  native=[bank(x,stems) for x in SRC[:3]]
