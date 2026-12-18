@@ -1,0 +1,33 @@
+--- launch.py.v2
++++ launch.py.v3
+@@ -3,7 +3,7 @@
+ from pathlib import Path
+ from fit import ROOT,HERE,REF,RECOVERY,RESUME,sha,save
+ PY=ROOT/'.r45-envs/ltdetr/bin/python'
+-RUN=ROOT/'runs/research/astra-codino-rpn-recovery-20261218a'
++RUN=ROOT/'runs/research/astra-codino-focal-recovery-20261218a'
+ OUT=RUN/'result'
+ UNIT='mmd-'+RUN.name
+ def spec(yes):
+@@ -18,9 +18,11 @@
+     admission=json.loads((HERE/'cpu-admission.json').read_text())
+     assert admission['status']=='PASS' and admission['cuda_initialized'] is False
+     # Verify the actual staged code, not a conventional external wheel.
+-    for n in ('fit.py','launch.py','probe.py','ops_bridge.py','isolate.py','mmdetection/mmdet/models/dense_heads/rpn_head.py','rpn-regression.log'):
++    for n in ('fit.py','launch.py','probe.py','ops_bridge.py','isolate.py','mmdetection/mmdet/models/dense_heads/rpn_head.py','rpn-regression.log','focal-cpu.log','focal-cpu.time','test_focal_cpu.py'):
+         s=next(x.split()[0] for x in (HERE/'SHA256SUMS').read_text().splitlines() if x.split()[-1]==n)
+         assert sha(HERE/n)==s
++    f=json.loads((HERE/'focal-cpu.log').read_text())
++    assert f['actual_mmdet_wrapper'] and f['cuda_initialized'] is False
+     a=time.monotonic()
+     OUT.mkdir(exist_ok=False,parents=True)
+     outer=Path('/proc/'+os.environ['MMD_CODINO_DISPATCH_PID']+'/cgroup').read_text().strip().split('::')[-1]
+@@ -43,7 +45,7 @@
+         try:
+             while p.poll() is None:
+                 m=cost()
+-                if time.monotonic()-gt>=536 or m['cpu_s']>=932.669525 or m['disk_bytes']>=2*(1<<30)-715:
++                if time.monotonic()-gt>=536 or m['cpu_s']>=918.454113 or m['disk_bytes']>=2147482262:
+                     raise RuntimeError(('cumulative hard guard',m))
+                 time.sleep(.25)
+             if p.returncode:raise RuntimeError('probe process exit '+str(p.returncode))

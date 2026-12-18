@@ -1,0 +1,34 @@
+--- isolate.py.v2
++++ isolate.py.v3
+@@ -4,14 +4,14 @@
+ from fit import ROOT,HERE,REF,RECOVERY,RESUME,save,sha
+ 
+ LOCK=ROOT/'runs/ops/mmd-next-stage-20261209.gpu.lock'
+-RUN=ROOT/'runs/research/astra-codino-rpn-recovery-20261218a'
++RUN=ROOT/'runs/research/astra-codino-focal-recovery-20261218a'
+ OUT=RUN/'result'
+ UNIT='mmd-'+RUN.name+'.service'
+ PY=ROOT/'.r45-envs/ltdetr/bin/python'
+ GIB=1<<30
+-GPU_SECONDS=583.4327925869729
+-PRIOR_GPU_SECONDS=16.567207413027063
+-PRIOR_RECEIPT_SHA256='ab8c2f6907834e051255119be4d43923b0858c30a7fa9faf553365a1f18098b7'
++GPU_SECONDS=568.9189042689977
++PRIOR_GPU_SECONDS=31.08109573100228
++PRIOR_RECEIPT_SHA256='5d1964b40ca5a91fda1543f7a102c0a1e94ddfbb979c81145c24cb5a4a8b33c2'
+ WORK_SECONDS=548
+ 
+ def call(*argv,timeout=2,ok=True):
+@@ -142,10 +142,10 @@
+            OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1')
+     os.environ.update(e)
+     lease()
+-    prior=ROOT/'runs/research/astra-codino-admission-20261217a/result/complete.json'
++    prior=ROOT/'runs/research/astra-codino-rpn-recovery-20261218a/result/complete.json'
+     assert sha(prior)==PRIOR_RECEIPT_SHA256
+     prior_obj=json.loads(prior.read_text())
+-    assert prior_obj['actual_lock_s']==PRIOR_GPU_SECONDS and prior_obj['independent_task_may_continue']
++    assert prior_obj['cumulative_lock_s']==PRIOR_GPU_SECONDS and prior_obj['independent_task_may_continue']
+     pre=None
+     p=None
+     high=maximum=swap=None

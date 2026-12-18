@@ -1,0 +1,85 @@
+{
+  "outcome": "ENGINEERING_FAILURE",
+  "outcome_scope": "GPU_ADMISSION_ONLY",
+  "exit_code": 1,
+  "dispatch_exit_code": 0,
+  "failure_reason": "PROBE_EXCEPTION",
+  "service_result": {
+    "LoadState": "loaded",
+    "ActiveState": "failed",
+    "SubState": "failed",
+    "Result": "exit-code",
+    "OOMPolicy": "kill",
+    "ExecMainCode": "1",
+    "ExecMainStatus": "1",
+    "ControlGroup": "",
+    "KillMode": "control-group"
+  },
+  "service_returncode": 1,
+  "service_receipt": {
+    "outcome": "ENGINEERING_STOP",
+    "approval": "Sentinel_598bb9e48f5481919e32c071cc62e688",
+    "test1000_read": false,
+    "h600_read": false,
+    "exit_code": 1,
+    "error": "RuntimeError('probe process exit 1')",
+    "cpu_s": 10.475412,
+    "wall_s": 14.33550607599318,
+    "mem_peak": 3368792064,
+    "disk_bytes": 671
+  },
+  "probe_attempts": [
+    {
+      "profile": "gpu_fused",
+      "status": "ENGINEERING_STOP",
+      "error": "NotImplementedError('Unvalidated MMCV op in actual graph: sigmoid_focal_loss_forward')",
+      "peak_allocated": 6257757696,
+      "peak_reserved": 6312427520,
+      "current_allocated": 5843570176,
+      "current_reserved": 6312427520
+    }
+  ],
+  "error": null,
+  "cgroups": [
+    "/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-astra-codino-rpn-recovery-20261218a.service"
+  ],
+  "memory_high": 8589934592,
+  "memory_max": 10858614784,
+  "swap_max": 8589934592,
+  "initial_memory_limits": [
+    8589934592,
+    10858614784,
+    8589934592
+  ],
+  "memory_adjustments": [],
+  "memory_hard_ceiling": 12884901888,
+  "swap_hard_ceiling": 8589934592,
+  "host_reserve_bytes": 2147483648,
+  "gpu_entry": {
+    "uuid": "GPU-a22b79e3-50e7-83ef-d560-d4635084a652",
+    "gpu_used_MiB": 12,
+    "compute_apps": [],
+    "MemAvailable_bytes": 13006098432,
+    "SwapFree_bytes": 10905145344
+  },
+  "gpu_recovered": {
+    "uuid": "GPU-a22b79e3-50e7-83ef-d560-d4635084a652",
+    "gpu_used_MiB": 12,
+    "compute_apps": [],
+    "MemAvailable_bytes": 12285476864,
+    "SwapFree_bytes": 10905235456
+  },
+  "independent_task_may_continue": true,
+  "lock_held_for_unverified_cgroup": false,
+  "actual_lock_s": 14.513887666049413,
+  "hard_cap_s": 583.4327925869729,
+  "previous_lock_s": 16.567207413027063,
+  "cumulative_lock_s": 31.08109573100228,
+  "cumulative_hard_cap_s": 600,
+  "historical_receipt_sha256": "ab8c2f6907834e051255119be4d43923b0858c30a7fa9faf553365a1f18098b7",
+  "original_authorization": "Sentinel_598bb9e48f5481919e32c071cc62e688",
+  "recovery_authorization": "Sentinel_6c461bda1fcc81918619cb8f1be76aa8",
+  "resume_instruction": "Sentinel_cdda1c27f7fc819197cd59287af32e58",
+  "test1000_read": false,
+  "h600_read": false
+}

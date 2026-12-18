@@ -1,0 +1,11 @@
+--- probe.py.v2
++++ probe.py.v3
+@@ -57,7 +57,7 @@
+             raise torch.OutOfMemoryError('peak reserved > 7.35GiB safe')
+     from ops_bridge import CALLS
+     mem=snap(torch)
+-    assert all(CALLS[k]>0 for k in ('msda','roi_align','nms'))
++    assert all(CALLS[k]>0 for k in ('msda','roi_align','nms','sigmoid_focal_loss_forward','sigmoid_focal_loss_backward'))
+     # Both real optimizer updates completed; archive a bounded proof snapshot only.
+     p=out/'admission-model.pth';tmp=p.with_suffix('.tmp')
+     torch.save(dict(model={k:v.detach().cpu() for k,v in model.state_dict().items()},updates=2,

@@ -1,0 +1,20 @@
+{
+  "id": "astra-codino-focal-recovery-20261218a",
+  "authorized": true,
+  "authorization": "Sentinel_cc8cbef12b48819191e2434ff00bd155",
+  "cwd": "/home/luqie/projects/mmd/runs/research/astra-codino-prep-20261217a/v3-focal",
+  "gpu": true,
+  "directory": "/home/luqie/projects/mmd/runs/research/astra-codino-focal-recovery-20261218a/fifo",
+  "terminal_receipt": "result/complete.json",
+  "stages": [
+    {
+      "name": "admission",
+      "argv": [
+        "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/astra-codino-prep-20261217a/v3-focal/isolate.py",
+        "Sentinel_cc8cbef12b48819191e2434ff00bd155"
+      ]
+    }
+  ]
+}
