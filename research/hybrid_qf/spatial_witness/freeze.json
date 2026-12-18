@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "authorizer": "Sentinel_dd23dd0b87e881918aa8383639ebb32e",
+  "scope": "B700 only; independent old D/E/R/GD geometry; exact W0 controlled reference",
+  "roi_source": "official frozen PBJ Lightly stage-1 normalized original-image stride8",
+  "per_source": 75,
+  "nms_iou": 0.70,
+  "stride": 8,
+  "vision_dim": 16,
+  "patch_pooling": "original pixels interior + 1.25x outer ring + inner/outside 4 side strips",
+  "menus": "each image at most one .70 same-class absolute geometry replacement and one <.50 detached reserve at last original seat; conflict-free fixed common dose",
+  "true_query_vectors_used": false,
+  "folds": "existing fixed B700 scene folds; two passes, scene OOF",
+  "gpu_s": 360,
+  "cpu_s": 720,
+  "wall_s": 1200,
+  "memory_bytes": 6442450944,
+  "reserved_bytes": 4294967296,
+  "extra_disk_bytes": 188743680,
+  "swap_bytes": 0
+}
