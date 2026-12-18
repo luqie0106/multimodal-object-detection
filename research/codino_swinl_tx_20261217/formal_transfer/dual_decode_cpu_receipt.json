@@ -1,0 +1,43 @@
+{
+  "outcome": "PASS_ACTUAL_NATIVE_HEAD_CPU_FIXTURES",
+  "rows": [
+    {
+      "dtype": "torch.float32",
+      "score_ties": 188,
+      "native": 100,
+      "raw": 300,
+      "xyz_logits_one_forward": 1,
+      "native_reference_exact": true,
+      "query_class_inverse_exact": true,
+      "input_wh": [
+        1365,
+        768
+      ],
+      "original_wh": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "score_ties": 297,
+      "native": 100,
+      "raw": 300,
+      "xyz_logits_one_forward": 1,
+      "native_reference_exact": true,
+      "query_class_inverse_exact": true,
+      "input_wh": [
+        1365,
+        768
+      ],
+      "original_wh": [
+        640,
+        360
+      ]
+    }
+  ],
+  "native_head_sha256": "fac7c5cdb0dff2f93189a54bdf3f9dfba8f4c2b34cad36aafefb649bd7195c4f",
+  "cuda_initialized": false,
+  "h600_read": false,
+  "test1000_read": false
+}

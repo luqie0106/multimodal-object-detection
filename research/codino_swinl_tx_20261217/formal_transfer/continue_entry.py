@@ -102,9 +102,7 @@ def main(args,p):
     # Load trusted source separately, preserving real optimizer payload. No
     # training state is invented by this entry. Old preparation has no lease.
     from verify_e6_source import pinned_read
-    d, observed, _ = pinned_read(args.resume)
-    if observed!=args.resume_sha256:
-        raise ValueError('checkpoint artifact digest disagrees with reviewed pin')
+    d, _, _ = pinned_read(args.resume,args.resume_sha256)
     b=boundary(d,base,p,begin,args.parent_e6_sha256)
     F.require_time(due,15)
     args.out.mkdir(parents=True,exist_ok=False)
@@ -207,6 +205,11 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest='action',required=True)
     sub.add_parser('plan')
+    i=sub.add_parser('inspect-resume')
+    i.add_argument('--segment',choices=SEGS,required=True)
+    i.add_argument('--resume',type=Path,required=True)
+    i.add_argument('--resume-sha256',required=True)
+    i.add_argument('--parent-e6-sha256',required=True)
     q=sub.add_parser('train')
     q.add_argument('--segment',choices=SEGS,required=True)
     for name in ('approval','resume','parent-e6-sha256','resume-sha256','out'):
@@ -216,5 +219,23 @@ if __name__=='__main__':
     P=proposed()
     if a.action=='plan':
         print(json.dumps(dict(proposal=P,entry_sha256=F.digest(__file__),segments=SEGS),indent=2))
+    elif a.action=='inspect-resume':
+        if os.environ.get('CUDA_VISIBLE_DEVICES')!='':
+            raise PermissionError('resume inspection must run with GPU masked')
+        from verify_e6_source import pinned_read
+        base=F.config()
+        assert F.digest(F.PLAN)==P['source_training']['old_plan_sha256']
+        begin=SEGS[a.segment][0]
+        if begin==7 and a.resume_sha256!=a.parent_e6_sha256:
+            raise ValueError('first resume is not the independently pinned e6 source')
+        d,h,st=pinned_read(a.resume,a.resume_sha256)
+        b=boundary(d,base,P,begin,a.parent_e6_sha256)
+        print(json.dumps(dict(status='PASS_CPUMMAP_RESUME_SCHEMA_NOT_CUDA',
+            checkpoint_sha256=h,bytes=st.st_size,global_updates=b['update_completed'],
+            next_global_update=b['update_completed']+1,next_epoch=begin,
+            next_lr=phase_lr(b['update_completed'],P),numpy_rng=b['numpy_rng'],
+            official_swin_sha256=d['official_sha256'],field_keys=sorted(d),
+            adamw_set=len(d['optimizer']['state']),original_dose_still_frozen=True),
+            indent=2))
     elif a.action=='train':
         main(a,P)

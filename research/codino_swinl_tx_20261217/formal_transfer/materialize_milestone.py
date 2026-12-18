@@ -34,7 +34,7 @@ def main(args):
            or a.get('publisher_sha256')!=F.digest(__file__)
            or a.get('extension_plan_sha256')!=F.digest(NEW)):
         raise PermissionError('separate approved CPU milestone publish release required')
-    doc, observed, _ = pinned_read(args.source)
+    doc, observed, _ = pinned_read(args.source,args.source_sha256)
     if observed!=args.source_sha256:
         raise ValueError('wrong source identity')
     base=F.config(); p=proposed()

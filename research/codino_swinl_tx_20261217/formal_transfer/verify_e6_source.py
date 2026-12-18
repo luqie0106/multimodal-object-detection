@@ -54,7 +54,7 @@ def host_ready():
     return a>=6*1024*1024 and m['some']<=1. and m['full']<.5 and i['full']<1.
 
 
-def pinned_read(path):
+def pinned_read(path, expected_sha=None):
     import torch
     fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
     with os.fdopen(fd,'rb') as f:
@@ -62,12 +62,15 @@ def pinned_read(path):
         assert stat.S_ISREG(s.st_mode) and 0<s.st_size<720*(1<<20)
         h=hashlib.sha256()
         for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+        observed=h.hexdigest()
+        if expected_sha is not None and expected_sha!=observed:
+            raise ValueError('checkpoint file digest does not match reviewed release')
         # mmap uses this same stable FD on Linux; no full parameter copy.
         doc=torch.load(f'/proc/self/fd/{fd}',map_location='cpu',weights_only=True,mmap=True)
         a=os.fstat(fd)
         assert (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)==                (a.st_dev,a.st_ino,a.st_size,a.st_mtime_ns,a.st_ctime_ns)
         assert not torch.cuda.is_initialized()
-        return doc,h.hexdigest(),a
+        return doc,observed,a
 
 
 def main():
