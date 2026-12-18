@@ -24,6 +24,11 @@ P2_REC=ROOT/'runs/research/wbf-stage2-p2-reference-20261218a/complete.json'
 P2_SOURCE='e34156d02d7c79dbc6224414448a9df6f8bcce608ba45f308c400e298b2ef4ff'
 ENDPOINT_ID='r15-maturity-e25-e50-20261218a'
 ENDPOINT_REC=ROOT/'runs/research'/ENDPOINT_ID/'complete.json'
+ENDPOINT_STOP='fed062b846dde0d258a686aafe60608ab6a998a3c42cfda8b1a104fe71bfc0b3'
+ENDPOINT_STOP_CHILD='122de48a68f5e1d08521773b52ef6498fa76770f3581dd0759e0d2dd757c7ad0'
+DEIM_ID='r15-maturity-deim-import-recovery-20261218a'
+DEIM_REC=ROOT/'runs/research'/DEIM_ID/'complete.json'
+LATEST_ORDER='Sentinel_c4262ac34c088191857f4b5ac35f11f5'
 G=1<<30
 
 
@@ -36,7 +41,7 @@ def commands():
 
 def signed(pin):
     q=read(check(RUN/'manifest.json',pin))
-    if q['approval']!=AUTH or q['scope']!=SCOPE or q['directory']!=str(RUN):
+    if q['approval']!=AUTH or q['execution_order']!=LATEST_ORDER or q['scope']!=SCOPE or q['directory']!=str(RUN):
         raise ValueError('exact authorized one-time B diagnostic scope')
     if q['gpu_seconds']!=300 or not (0<q['cpu_seconds']<=480 and 0<q['wall_seconds']<=480
                                    and 0<q['memory_bytes']<=9*G and 0<q['disk_bytes']<=G):
@@ -52,22 +57,28 @@ def verify_prerequisite(proof):
     if v.get('state')!='COMPLETE_APPROVED_P2_ONLY' or v.get('source')!=P2_SOURCE or v.get('gpu') or not v.get('no_Test1000'):
         raise ValueError('corrected P2 lacks actual formal sealed terminal')
     endpoint=Path(proof['endpoint_path']).resolve(strict=True)
-    if endpoint!=ENDPOINT_REC:raise ValueError('not the fixed four-endpoint stage terminal')
-    z=read(check(endpoint,proof['endpoint_sha256']))
-    if z.get('status')!='SEALED_FOUR' or z.get('child_exit')!=0 or not z.get('successful') or z.get('score_started'):
-        raise ValueError('four-endpoint actual formally completed terminal required')
-    w=read(check(endpoint.parent/'service.json',z['service_sha256']))
-    if w.get('sealed_endpoints')!=4 or not w.get('gpu_no_training') or not w.get('no_test1000'):
-        raise ValueError('qualified four-endpoint actual child seal required')
-    for fam in ('rf','deim'):
-        for e in ('100','25','50'):
-            x=w['stages'][fam][e]
-            if x['child_return']!=0 or not x['receipt_sha256']:raise ValueError('individual four-endpoint proof incomplete')
+    if endpoint!=ENDPOINT_REC or proof['endpoint_sha256']!=ENDPOINT_STOP:
+        raise ValueError('not the exact prior #162 safely released engineering terminal')
+    z=read(check(endpoint,ENDPOINT_STOP))
+    if z.get('status')!='ENGINEERING_STOP' or z.get('child_exit')!=77 or z.get('successful') or not z.get('verified_gpu_release') or z.get('score_started'):
+        raise ValueError('preserve the actual #162 engineering stop, not a four-bank success')
+    if z.get('service_sha256')!=ENDPOINT_STOP_CHILD or z['driver_after']['compute_apps']:
+        raise ValueError('missing exact #162 verified released driver proof')
+    w=read(check(endpoint.parent/'service.json',ENDPOINT_STOP_CHILD))
+    if w.get('sealed_endpoints')!=0 or not w.get('gpu_no_training') or not w.get('no_test1000'):
+        raise ValueError('not the original zero-bank #162 log')
+    deim=Path(proof['deim_path']).resolve(strict=True)
+    if deim!=DEIM_REC:raise ValueError('require the authorized DEIM-only recovery, no RF retry')
+    r=read(check(deim,proof['deim_sha256']))
+    if r.get('status') not in ('SEALED_DEIM_TWO','SEALED_PARTIAL','ENGINEERING_STOP') or r.get('verified_gpu_release') is not True:
+        raise ValueError('DEIM real released terminal missing')
+    if r.get('driver_after',{}).get('compute_apps',[]):raise ValueError('DEIM CUDA apps not empty')
     q=read(ROOT/'runs/ops/training-queue/state.json')
-    t=[a for a in q['tasks'] if a['spec']['id']==ENDPOINT_ID]
-    if len(t)!=1 or t[0]['status']!='done' or t[0].get('exit_code')!=0:
-        raise ValueError('four-endpoint native FIFO not cleanly terminal')
-    for unit in (P2_ID,'mmd-'+ENDPOINT_ID+'.service'):
+    for ix,allowed in ((ENDPOINT_ID,('failed','skipped')),(DEIM_ID,('done','failed','skipped'))):
+        orders=[a for a in q['tasks'] if a['spec']['id']==ix]
+        if len(orders)!=1 or orders[0]['status'] not in allowed:
+            raise ValueError('native FIFO predecessor not terminal: '+ix)
+    for unit in (P2_ID,'mmd-'+ENDPOINT_ID+'.service','mmd-'+DEIM_ID+'.service'):
         a=subprocess.run(['systemctl','--user','is-active','--quiet',unit])
         if a.returncode==0:raise ValueError('approved predecessor systemd still active')
     if not (ROOT/'runs/research/wbf-stage2-p1-20261218a/result/terminal.json').is_file():
