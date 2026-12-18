@@ -27,18 +27,17 @@ def proof(q):
         x=b['phases'][name]
         if x['result']['end_updates']!=updates or x['gpu_after']['apps']:
             raise ValueError('B smoke diagnostic clock or expired release')
-    l=Path(q['l_smoke_terminal']).resolve(strict=True)
-    if not l.is_relative_to(ROOT/'runs/research') or any(s in str(l).lower() for s in ('test1000','production')) or 'swinl' not in str(l).lower().replace('-',''):
-        raise ValueError('wrong independently reviewed L E7 smoke receipt')
-    # L owner pins that native terminal/transcript in the formal release; the
-    # formal review consumes only the approved, normalized result from it.
+    l=ROOT/'runs/research/astra-codino-l-e7-one-update-20261218a/complete.json'
+    if q['l_smoke_terminal']!=str(l):raise ValueError('wrong L E7 diagnostic')
     native=read(check(l,q['l_smoke_sha256']))
-    r=q['l_review']
-    if (r['source_sha256']!=q['l_smoke_sha256'] or r['native_outcome']!=native.get('outcome',native.get('status'))
-        or r['real_updates']!=1 or r['saved_lr']!=1e-6 or r['epoch']!=7 or not r['gpu_released']):
-        raise ValueError('independent L diagnostic release was not proved by coordinator')
-    if any(bool(native.get(k)) for k in ('formal_training','production_started','AP_measured')):
-        raise ValueError('L continuation unauthorized')
+    if (native.get('outcome')!='E7_SINGLE_UPDATE_VERIFIED_NO_FORMAL_TRAINING' or native.get('child_return')!=0
+        or native['gpu_after']['compute_apps'] or not native['verified_gpu_release'] or native['allowed_to_start_L_formal']):
+        raise ValueError('independent L diagnostic release invalid')
+    inner=read(check(l.parent/'probe/exactly-one-update.json',native['smoke_receipt_sha256']))
+    if (inner.get('status')!='PASS_GPU_E7_UPDATE4201_SMOKE_NOT_CONTINUATION' or inner['epoch']!=7
+        or inner['update']!=4201 or inner['steps']!=1 or inner['microbatches']!=2 or inner['lr']!=1e-6
+        or inner['long_training_authorized'] or inner['test1000'] or inner['h600']):
+        raise ValueError('not exact observed L single step at loaded E6 LR')
     return b
 
 
