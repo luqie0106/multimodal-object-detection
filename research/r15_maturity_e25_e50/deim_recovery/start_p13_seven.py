@@ -46,6 +46,10 @@ def run(mode,pin):
     memory_tail=0;active=[]
     units=own_units()
     for unit in units:
+        # Do not count the always-running scheduler daemon itself as a second
+        # training child. Its resident cost is already in MemAvailable, and
+        # actual live systemd training units are reserved individually below.
+        if unit=='mmd-training-queue.service':continue
         if unit.startswith('mmd-') and any(s in unit for s in ('-fit.','-train','-formal','phase','medoid','realhs','production')):
             d=props(unit,'MemoryCurrent','MemoryMax','MemorySwapCurrent','MainPID')
             if not d.get('MemoryCurrent','').isdigit() or not d.get('MemoryMax','').isdigit() or not d.get('MemorySwapCurrent','').isdigit():
