@@ -1,0 +1,74 @@
+{
+  "train_images": 40,
+  "held_B_images": 20,
+  "dataset": "B only",
+  "train": {
+    "same": 1358,
+    "different_matched_instances": 35
+  },
+  "hold": {
+    "same": 744,
+    "different_matched_instances": 7
+  },
+  "per_family_pair": {
+    "1": {
+      "fit": {
+        "same": 446,
+        "different_matched_instances": 12
+      },
+      "hold": {
+        "same": 255,
+        "different_matched_instances": 2
+      }
+    },
+    "2": {
+      "fit": {
+        "same": 420,
+        "different_matched_instances": 8
+      },
+      "hold": {
+        "same": 202,
+        "different_matched_instances": 3
+      }
+    },
+    "3": {
+      "fit": {
+        "same": 492,
+        "different_matched_instances": 15
+      },
+      "hold": {
+        "same": 287,
+        "different_matched_instances": 2
+      }
+    }
+  },
+  "nms70_baseline_frames_checked": 20,
+  "env": {
+    "numpy": "2.2.6",
+    "wbf": "1.0.9",
+    "torch": "2.7.1+cu128"
+  },
+  "base_mAP_smoke_only": 0.31477864222518115,
+  "geometry": {
+    "pair_auc_smoke_only": 0.7275345622119815,
+    "actions": {
+      "veto_override": 0,
+      "bridges": 0
+    },
+    "frames_changed": 0,
+    "mAP_smoke_only": 0.31477864222518115
+  },
+  "visual": {
+    "pair_auc_smoke_only": 0.8730798771121352,
+    "actions": {
+      "veto_override": 0,
+      "bridges": 24
+    },
+    "frames_changed": 10,
+    "mAP_smoke_only": 0.31593469713605077
+  },
+  "cpu_seconds": 6.817539194,
+  "wall_seconds": 7.115951244952157,
+  "gpu_seconds": 0,
+  "scientific_result": false
+}
