@@ -1,0 +1,427 @@
+{
+  "scope": "CPU engineering only",
+  "profile": "last-stage",
+  "source": "26653521e47157fdd819e764b4bb949057ea9f3b",
+  "source_file_sha": {
+    "projects/configs/co_deformable_detr/co_deformable_detr_swin_base_3x_coco.py": "0f426368a65da9c471aea4310edc12e216857ed96caecfc45a342eb5c4d18c18",
+    "projects/configs/co_deformable_detr/co_deformable_detr_r50_1x_coco.py": "e35f4b2dad6981d2cf2ff51efee77949bf8bca5a0cbaedba0422dad49f643892",
+    "LICENSE": "73873d580b3060451c5eba350c62f4fd182a531efe1d94af677613bcb19cc8a5"
+  },
+  "initialization": {
+    "weights_sha256": "56b80502c1b57cd8ffe272c66fb005158d4a25243102dd1a4396d98d5af7b2ba",
+    "weights_bytes": 507000751,
+    "loaded": 693,
+    "class_dependent_reset": {
+      "query_head.cls_branches.0.weight": [
+        [
+          80,
+          256
+        ],
+        [
+          12,
+          256
+        ]
+      ],
+      "query_head.cls_branches.0.bias": [
+        [
+          80
+        ],
+        [
+          12
+        ]
+      ],
+      "query_head.cls_branches.1.weight": [
+        [
+          80,
+          256
+        ],
+        [
+          12,
+          256
+        ]
+      ],
+      "query_head.cls_branches.1.bias": [
+        [
+          80
+        ],
+        [
+          12
+        ]
+      ],
+      "query_head.cls_branches.2.weight": [
+        [
+          80,
+          256
+        ],
+        [
+          12,
+          256
+        ]
+      ],
+      "query_head.cls_branches.2.bias": [
+        [
+          80
+        ],
+        [
+          12
+        ]
+      ],
+      "query_head.cls_branches.3.weight": [
+        [
+          80,
+          256
+        ],
+        [
+          12,
+          256
+        ]
+      ],
+      "query_head.cls_branches.3.bias": [
+        [
+          80
+        ],
+        [
+          12
+        ]
+      ],
+      "query_head.cls_branches.4.weight": [
+        [
+          80,
+          256
+        ],
+        [
+          12,
+          256
+        ]
+      ],
+      "query_head.cls_branches.4.bias": [
+        [
+          80
+        ],
+        [
+          12
+        ]
+      ],
+      "query_head.cls_branches.5.weight": [
+        [
+          80,
+          256
+        ],
+        [
+          12,
+          256
+        ]
+      ],
+      "query_head.cls_branches.5.bias": [
+        [
+          80
+        ],
+        [
+          12
+        ]
+      ],
+      "query_head.cls_branches.6.weight": [
+        [
+          80,
+          256
+        ],
+        [
+          12,
+          256
+        ]
+      ],
+      "query_head.cls_branches.6.bias": [
+        [
+          80
+        ],
+        [
+          12
+        ]
+      ],
+      "roi_head.0.bbox_head.fc_cls.weight": [
+        [
+          81,
+          1024
+        ],
+        [
+          13,
+          1024
+        ]
+      ],
+      "roi_head.0.bbox_head.fc_cls.bias": [
+        [
+          81
+        ],
+        [
+          13
+        ]
+      ],
+      "roi_head.0.bbox_head.fc_reg.weight": [
+        [
+          320,
+          1024
+        ],
+        [
+          48,
+          1024
+        ]
+      ],
+      "roi_head.0.bbox_head.fc_reg.bias": [
+        [
+          320
+        ],
+        [
+          48
+        ]
+      ],
+      "bbox_head.0.atss_cls.weight": [
+        [
+          80,
+          256,
+          3,
+          3
+        ],
+        [
+          12,
+          256,
+          3,
+          3
+        ]
+      ],
+      "bbox_head.0.atss_cls.bias": [
+        [
+          80
+        ],
+        [
+          12
+        ]
+      ]
+    },
+    "missing": [],
+    "extra": [],
+    "inherited_groups": [
+      "backbone",
+      "bbox_head",
+      "neck",
+      "query_head",
+      "roi_head",
+      "rpn_head"
+    ]
+  },
+  "config": {
+    "classes": 12,
+    "queries": 300,
+    "levels": 4,
+    "first_stride": 8,
+    "backbone_depths": [
+      2,
+      2,
+      18,
+      2
+    ],
+    "train_heads": [
+      "query",
+      "RPN",
+      "RoI",
+      "ATSS",
+      "positive_query_aux"
+    ]
+  },
+  "runner": {
+    "dtype": "BF16 CPU autocast and FP32 weight/loss/ops islands",
+    "gpu": false,
+    "torch": "2.7.1",
+    "python": "3.9.6",
+    "threads": 1
+  },
+  "trainable": 63404594,
+  "backbone_trainable": 25228352,
+  "fp32_paths": [
+    "query.loss",
+    "query.loss_aux",
+    "query.get_bboxes",
+    "rpn.loss",
+    "rpn.get_bboxes",
+    "roi.loss",
+    "atss.loss"
+  ],
+  "reduced_training_input": [
+    1,
+    3,
+    144,
+    256
+  ],
+  "ground_truth_rows": 9,
+  "step": {
+    "loss": 135.8520965576172,
+    "loss_keys": [
+      "acc0",
+      "d0.loss_bbox",
+      "d0.loss_bbox_aux0",
+      "d0.loss_bbox_aux1",
+      "d0.loss_cls",
+      "d0.loss_cls_aux0",
+      "d0.loss_cls_aux1",
+      "d0.loss_iou",
+      "d0.loss_iou_aux0",
+      "d0.loss_iou_aux1",
+      "d1.loss_bbox",
+      "d1.loss_bbox_aux0",
+      "d1.loss_bbox_aux1",
+      "d1.loss_cls",
+      "d1.loss_cls_aux0",
+      "d1.loss_cls_aux1",
+      "d1.loss_iou",
+      "d1.loss_iou_aux0",
+      "d1.loss_iou_aux1",
+      "d2.loss_bbox",
+      "d2.loss_bbox_aux0",
+      "d2.loss_bbox_aux1",
+      "d2.loss_cls",
+      "d2.loss_cls_aux0",
+      "d2.loss_cls_aux1",
+      "d2.loss_iou",
+      "d2.loss_iou_aux0",
+      "d2.loss_iou_aux1",
+      "d3.loss_bbox",
+      "d3.loss_bbox_aux0",
+      "d3.loss_bbox_aux1",
+      "d3.loss_cls",
+      "d3.loss_cls_aux0",
+      "d3.loss_cls_aux1",
+      "d3.loss_iou",
+      "d3.loss_iou_aux0",
+      "d3.loss_iou_aux1",
+      "d4.loss_bbox",
+      "d4.loss_bbox_aux0",
+      "d4.loss_bbox_aux1",
+      "d4.loss_cls",
+      "d4.loss_cls_aux0",
+      "d4.loss_cls_aux1",
+      "d4.loss_iou",
+      "d4.loss_iou_aux0",
+      "d4.loss_iou_aux1",
+      "enc_loss_bbox",
+      "enc_loss_cls",
+      "enc_loss_iou",
+      "loss_bbox",
+      "loss_bbox0",
+      "loss_bbox1",
+      "loss_bbox_aux0",
+      "loss_bbox_aux1",
+      "loss_centerness1",
+      "loss_cls",
+      "loss_cls0",
+      "loss_cls1",
+      "loss_cls_aux0",
+      "loss_cls_aux1",
+      "loss_iou",
+      "loss_iou_aux0",
+      "loss_iou_aux1",
+      "loss_rpn_bbox",
+      "loss_rpn_cls"
+    ],
+    "gradients": {
+      "neck": {
+        "norm": 23.089096069335938,
+        "tensors": 12
+      },
+      "encoder": {
+        "norm": 96.33706665039062,
+        "tensors": 96
+      },
+      "decoder": {
+        "norm": 38.14474105834961,
+        "tensors": 132
+      },
+      "query_cls": {
+        "norm": 14.885224342346191,
+        "tensors": 14
+      },
+      "query_box": {
+        "norm": 28.79799461364746,
+        "tensors": 42
+      },
+      "rpn": {
+        "norm": 2.700758934020996,
+        "tensors": 6
+      },
+      "roi": {
+        "norm": 174.38211059570312,
+        "tensors": 8
+      },
+      "atss": {
+        "norm": 64.6524887084961,
+        "tensors": 17
+      },
+      "last_stage": {
+        "norm": 10.40238094329834,
+        "tensors": 26
+      },
+      "last_output_norm": {
+        "norm": 0.7005484104156494,
+        "tensors": 2
+      }
+    },
+    "update": {
+      "neck": true,
+      "encoder": true,
+      "decoder": true,
+      "query_cls": true,
+      "query_box": true,
+      "rpn": true,
+      "roi": true,
+      "atss": true,
+      "last_stage": true,
+      "last_output_norm": true
+    }
+  },
+  "hungarian_calls": [
+    [
+      300,
+      9
+    ],
+    [
+      300,
+      9
+    ],
+    [
+      300,
+      9
+    ],
+    [
+      300,
+      9
+    ],
+    [
+      300,
+      9
+    ],
+    [
+      300,
+      9
+    ],
+    [
+      772,
+      9
+    ]
+  ],
+  "ops": {
+    "msda_cpu_reference": 24,
+    "rpn_nms_fp32_boundary": 1,
+    "nms": 1,
+    "roi_align": 1
+  },
+  "checkpoint_executions": {
+    "stage3-block0": 2,
+    "stage3-block1": 2
+  },
+  "frozen_parameter_and_buffer_bytes_unchanged": true,
+  "actual_wall_s": 26.5938005,
+  "actual_cpu_s": 26.172152,
+  "peak_rss_bytes": 2151661568,
+  "h600_read": false,
+  "test1000_read": false,
+  "ap": false,
+  "full_training": false
+}

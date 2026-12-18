@@ -1,0 +1,44 @@
+{
+  "attempts": [
+    {
+      "stage": "frozen.attempt01",
+      "failure": "Legacy MMCV ConfigDict lost in FP32 wrapper; true RPN proposal decoding exposed cfg.min_bbox_size",
+      "stderr_sha256": "062d1ecbf114239fe9dfb688e6789860c74ee5c85ef027f32a3f31997334d47c",
+      "process_timing": [
+        "real 48.26",
+        "user 40.49",
+        "sys 1.78"
+      ],
+      "optimizer_updates": 0,
+      "weights_saved": 0,
+      "gpu": 0
+    },
+    {
+      "stage": "frozen.bootstrap02",
+      "failure": "Legacy MMCV ConfigDict lost in FP32 wrapper; true RPN proposal decoding exposed cfg.min_bbox_size",
+      "stderr_sha256": "f2184c9fc484def0066157b526f688dba9373e7735214b29046b577976a687ad",
+      "process_timing": [
+        "real 60.10",
+        "user 41.03",
+        "sys 1.90"
+      ],
+      "optimizer_updates": 0,
+      "weights_saved": 0,
+      "gpu": 0
+    },
+    {
+      "stage": "stage3.attempt01",
+      "failure": "Legacy MMCV ConfigDict lost in FP32 wrapper; true RPN proposal decoding exposed cfg.min_bbox_size",
+      "stderr_sha256": "23dc51c338803a909c1f9fca6e6db351147b34a6f07d30ae52ff920329c29e5e",
+      "process_timing": [
+        "real 11.53",
+        "user 10.11",
+        "sys 0.84"
+      ],
+      "optimizer_updates": 0,
+      "weights_saved": 0,
+      "gpu": 0
+    }
+  ],
+  "repair": "Preserve dict subclass while converting only floating tensor leaves at the existing operator boundary."
+}
