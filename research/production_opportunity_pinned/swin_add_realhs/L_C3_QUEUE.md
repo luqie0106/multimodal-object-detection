@@ -1,0 +1,5 @@
+# L C3×4 replacement: actual queue registration
+
+Queue **#160** swin-l-e6-replace-c3-realhs-20261218a was appended through the original FIFO after #158/#159, with no reordering, pause or cancellation. At readback #158 was done, #159 running, #160 queued. This is a queued independent production job, not a finished package.
+
+Original conditional authority Sentinel_193a776f98a88191aea83b412bf0053b; mandatory manual B and LB confirmations are [B 61.7%](B_ONLINE.md) and [LB 61.8%](LB_ONLINE.md), each bound to its approved exact ZIP in a local receipt, SHA256 821d1c83339fd6e5b1170adaf06de0fcfb7e511a174fe0ef8384325137dbb880. Actual FIFO spec SHA256 13747c1c318bb5027d3476ae7e15e840de32e8d73c0a4c0b461b7957698cfb5a. Engine source c73b1883d32258400c54ac409e638f98e8c23df0. Per-service budget fixed in [protocol](L_C3_REPLACE_PLAN.md), GPU SAM only; exact L bank verified, no detector path, original 61.7% RealHS anchor only. Preserve the original 61.7% and separate new LB 61.8% displayed best. No automatic contest submission.
