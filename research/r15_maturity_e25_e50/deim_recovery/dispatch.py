@@ -62,7 +62,7 @@ def service(deadline):
         former=R/'runs/research/r15-maturity-e25-e50-20261218a'
         return sum(x.stat().st_size for a in (D,former) for x in a.rglob('*') if x.is_file())
     assert total_disk()<.30*(1<<30)
-    for family in ('deim',)
+    for family in ('deim',):
         entry={}
         taken[family]=entry
         for epoch in (100,25,50):
