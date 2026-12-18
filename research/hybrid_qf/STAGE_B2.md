@@ -38,3 +38,5 @@ CUDA_VISIBLE_DEVICES= "$PY" -Bu "$J/src/eval_b2.py" score "$J/predictions.json.g
 ## 后续批准与执行封套
 
 负责人随后批准按上述预算执行 Cascade 和 B2。这里的 B2 已在天选部署同一源码，并封存 `stage_b2_spec.json` / `stage_b2_formal_seal.json`；该步骤本身不代表训练已开始。额外保守计入此前 CPU smoke 的 18.893 核秒、29.608 墙秒及 0 GPU，使整个任务仍受 GPU 900 秒、CPU 720 核秒、墙 1,200 秒保护。持久化一过性 user systemd 管理服务，仅训练/导出持原共享 GPU 锁，评分前归还；不改现有 FIFO worker。通过计入预算的前 20 次更新实测吞吐，预计不能在硬限内完成即停，不另发未经许可的重试。
+
+实际注册回执：`stage_b2_queued.json`。锁内在 CAS-R 后、既有 Dense 前插入，既有任务相对顺序不变。注册读回为 #112 HPR 正在运行 → #113 CAS-R queued → #114 B2 queued → #115 Dense queued，队列未暂停。不将排队报告为已启动/已出分。
