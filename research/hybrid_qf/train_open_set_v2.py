@@ -37,7 +37,7 @@ WEIGHTS = {
 PRECISIONS = {"D":"FP32","E":"FP32","R":"FP16"}
 ANN = {"A":"69f8802e854f4fb58b7cc062e6b04bbb57aa93d2f27dcb5d9896e55c9f661665",
        "B":"3a5e334c61ebf374c2dd00e3213503171b71564f71c5ac66ea538074ce12a34a",
-       "H":"0c57974a0a4e56f102a8da8deffcb10e99875bccddc73449291133ade304d"}
+       "H":"0c57974a0a4e56f102a8da8deffcb10e99875bccddc73449291139133ade304d"}
 TRAIN = dict(warm_passes=4,fine_passes=8,microbatch=4,warm_lr=3e-4,fine_lr=3e-4,wd=1e-4,clip=1.)
 CLASSES_COMP = 12
 POOLS = ("P2E2","P13E2")
