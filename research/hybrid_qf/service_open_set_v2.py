@@ -11,7 +11,10 @@ import subprocess as sp
 import sys
 import time
 
-ID="v2-train1400-stage-t-dref-20261219a"
+ID="v2-train1400-stage-t-dref-reader-20261219a"
+PREVIOUS_ID="v2-train1400-stage-t-dref-20261219a"
+PREVIOUS_PLAN="e2b716b44fc4ff765a6e0bcc54d3a4a19d02f65e1c545abff0ba2e4142e6e714"
+PREVIOUS_STOP="6ae66db90f9a230896d059802bcbca3aa2f7c1b11a7eb4e1c509ef8aa22c91c3"
 UNIT="mmd-"+ID+".service"
 APPROVAL="Sentinel_8fd990d18804819188a45ae5178682cd"
 PROTOCOL="4b9661832a3a7ab127f1ee8f36c18a6ec0616a2d"
@@ -70,11 +73,41 @@ def sealed(job,tag):
         q=Path(receipt["path"])
         if _sha(q)!=receipt["sha256"] or _read(q)["outcome"]!=receipt["outcome"]:
             raise ValueError(f"{k} terminal identity mismatch")
+    prior_dir=ROOT/"runs/research"/PREVIOUS_ID
+    old_plan=prior_dir/"run_plan.json"
+    old_stop=prior_dir/"complete.json"
+    recovery=d["reader_recovery"]
+    if _sha(old_plan)!=PREVIOUS_PLAN or recovery["plan_sha256"]!=PREVIOUS_PLAN or _sha(old_stop)!=PREVIOUS_STOP:
+        raise ValueError("original preupdate T stop changed")
+    orig=_read(old_plan)
+    before=_read(old_stop)
+    if before["stages"]["real_s0_replay"]["exit_code"]!=0 or before["error"]!="RuntimeError('train exited 1')" \
+       or before["exit_code"]!=1 or before["gpu_hold_s"]!=recovery["already_gpu_s"]:
+        raise ValueError("only the original zero-update reader stop is recoverable")
+    for k in ("splits","archive_admission","archive_admission_sha256","prerequisite_receipts","scene_manifest","training"):
+        if d[k]!=orig[k]:
+            raise ValueError("the reader fix changed frozen training: "+k)
+    orig_s0=orig["mature_s0"]
+    mature=d["mature_s0"]
+    if any(mature[k]!=v for k,v in orig_s0.items()) or mature.get("accepted_replay_plan_sha256")!=PREVIOUS_PLAN:
+        raise ValueError("mature RF replay changed")
+    if _sha(Path(mature["replay_receipt"]))!=recovery["replay_sha256"]:
+        raise ValueError("independent successful replay receipt changed")
+    witness=job/"cpu_identity_witness.json"
+    if _sha(witness)!=recovery["cpu_witness_sha256"]:
+        raise ValueError("CPU trainer-reader witness changed")
+    ce=_read(witness)
+    if not ce["passed"] or ce["cohort_images"]!={"A":700,"B":700,"H":600} or ce["cuda_initialized"] or ce["updates"]!=0:
+        raise ValueError("real reader admission incomplete")
+    if recovery["already_cpu_s"]<before["cpu_core_s"]+ce["cpu_core_s"] \
+       or recovery["already_wall_s"]<before["wall_seconds" if "wall_seconds" in before else "wall_s"]+ce["wall_s"]:
+        raise ValueError("failed T and recovery preflight must count")
     enclosing=d["cumulative_gpu_binding"]
     a_h_gpu={k:float(_read(d["prerequisite_receipts"][k]["path"])["cumulative_gpu_lock_seconds"])
              for k in ("A700","H600")}
-    cap=min(LIM["gpu_s"],math.floor(GPU_TOTAL_S-sum(a_h_gpu.values())))
-    if cap<=0 or enclosing!={"cap_s":GPU_TOTAL_S,"prior_A_H_s":a_h_gpu,"stage_T_gpu_s":cap} \
+    prev_gpu=recovery["already_gpu_s"]
+    cap=math.floor(min(LIM["gpu_s"]-prev_gpu,GPU_TOTAL_S-sum(a_h_gpu.values())-prev_gpu))
+    if cap<=0 or enclosing!={"cap_s":GPU_TOTAL_S,"prior_A_H_s":a_h_gpu,"prior_T_s":prev_gpu,"stage_T_gpu_s":cap} \
        or any(d["limits"][k]["gpu_s"]!=cap for k in ("train","eval")):
         raise ValueError("cumulative GPU budget seal mismatch")
     admission_path=Path(d["archive_admission"])
@@ -89,8 +122,6 @@ def sealed(job,tag):
                 if p.stat().st_size!=a["size"] or a["sha256"]!=f["sha256"] \
                    or (a["split"],a["kind"])!=(split,kind):
                     raise ValueError(f"{split}/{kind} candidate seal incomplete")
-    if Path(d["mature_s0"]["replay_receipt"])!=job/"result/mature_s0_replay.json":
-        raise ValueError("replay receipt must be in this isolated job")
     return d
 
 
@@ -111,7 +142,7 @@ def owned():
 
 
 def dispatch(job,tag):
-    sealed(job,tag)
+    approved=sealed(job,tag)
     owned()
     terminal=job/"complete.json"
     if terminal.exists():
@@ -119,7 +150,10 @@ def dispatch(job,tag):
             raise ValueError("existing task completed another plan")
         return 0
     (job/"started").touch(exist_ok=False)
-    props=["Type=exec","RuntimeMaxSec=4497s","TimeoutStopSec=2s",
+    remain=math.floor(LIM["wall_s"]-approved["reader_recovery"]["already_wall_s"]-3)
+    if remain<=0:
+        raise RuntimeError("no wall clock left for compatibility recovery")
+    props=["Type=exec",f"RuntimeMaxSec={remain}s","TimeoutStopSec=2s",
         "MemoryMax=7G","MemorySwapMax=0","CPUQuota=100%","Nice=19","IOSchedulingClass=idle",
         "KillMode=control-group","Restart=no","UMask=0077",
         "StandardOutput=append:"+str(job/"service.log"),"StandardError=append:"+str(job/"service.log")]
@@ -144,7 +178,8 @@ def service(job,tag):
        or int((cg/"memory.swap.max").read_text())!=0:
         raise RuntimeError("independent systemd cgroup is not enforcing the agreed limits")
     start=time.monotonic()
-    ledger={}
+    carry=approved["reader_recovery"]
+    ledger={"reused_real_s0_replay":dict(source_sha256=carry["replay_sha256"],new_gpu_s=0.,new_compute=False)}
     held=0.
     fail=None
 
@@ -174,8 +209,9 @@ def service(job,tag):
             try:
                 while x.poll() is None:
                     seconds=time.monotonic()
-                    if seconds-start>LIM["wall_s"]-5 or cpu()>LIM["cpu_core_s"]-4 \
-                       or disk()-disk0>LIM["disk"]:
+                    if seconds-start+carry["already_wall_s"]>LIM["wall_s"]-5 \
+                       or cpu()+carry["already_cpu_s"]>LIM["cpu_core_s"]-4 \
+                       or disk()-disk0+carry["already_disk_bytes"]>LIM["disk"]:
                         raise TimeoutError("stage T service budget")
                     if deadline is not None and seconds>deadline-2:
                         raise TimeoutError("stage T cumulative GPU budget")
@@ -191,14 +227,12 @@ def service(job,tag):
                 ledger[name]=dict(cpu_core_s=cpu()-c,wall_s=time.monotonic()-t,exit_code=x.returncode)
         if x.returncode:
             raise RuntimeError(f"{name} exited {x.returncode}")
-        if disk()-disk0>LIM["disk"]:
+        if disk()-disk0+carry["already_disk_bytes"]>LIM["disk"]:
             raise TimeoutError("stage T final disk budget")
 
     try:
-        # Fail on a mismatched old anchor before spending on the fusion head.
-        with SIDE_LOCK.open("r+") as rlock:
-            fcntl.flock(rlock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
-            run("real_s0_replay",("taskset","-c","6",REPLAY,"-Bu",SRC/"replay_open_set_v2_mature.py",p,out))
+        # sealed() already verifies the actual successful old S0 receipt and
+        # checks the preserved original plan. The reader verifies per-pool bytes.
         with LOCK.open("r+") as lock:
             fcntl.flock(lock.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
             claimed=time.monotonic()
@@ -218,9 +252,13 @@ def service(job,tag):
     _write(job/"complete.json",dict(plan=tag,protocol=PROTOCOL,outcome="COMPLETE" if fail is None else "STOP",
              exit_code=int(fail is not None),error=fail,stages=ledger,gpu_hold_s=held,
              cumulative_gpu_binding=approved["cumulative_gpu_binding"],
-             cumulative_gpu_s=held+sum(approved["cumulative_gpu_binding"]["prior_A_H_s"].values()),
+             cumulative_gpu_s=held+carry["already_gpu_s"]+sum(approved["cumulative_gpu_binding"]["prior_A_H_s"].values()),
              cpu_core_s=cpu(),wall_s=time.monotonic()-start,ram_bytes=int((cg/"memory.peak").read_text()),
-             disk_bytes=disk()-disk0,result=str(out)))
+             disk_bytes=disk()-disk0,result=str(out),
+             cumulative_T_gpu_s=held+carry["already_gpu_s"],
+             cumulative_T_cpu_core_s=cpu()+carry["already_cpu_s"],
+             cumulative_T_wall_s=time.monotonic()-start+carry["already_wall_s"],
+             cumulative_T_disk_bytes=disk()-disk0+carry["already_disk_bytes"]))
     return int(fail is not None)
 
 

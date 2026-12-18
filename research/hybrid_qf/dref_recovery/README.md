@@ -49,7 +49,7 @@ A new specific owner authorization permits the unchanged Final100 RF-native-Fina
 
 ## Accepted banks and stage T handoff
 
-A700 #137 and mature H600 #138 finished with authentic exit 0. A's R bank matched all 700 historical rows at the per-image ordered archive boundary; H uses the explicitly authorized current same-forward R, not an approximate matching of old rows. H's current R 177,915 rows and archived R 177,926 rows had zero identical six-field tuples within each same image over all 600 images. The first image measured 0/300 even ignoring order. The same-forward H-R itself passed every provenance check and ran 52.413 GPU lock seconds.
+A700 #137 and mature H600 #138 finished with authentic exit 0. A's R bank matched the ordered historical candidate rows exactly on all 700 images; H uses the explicitly authorized current same-forward R, not an approximate matching of old rows. H's current R 177,915 rows and archived R 177,926 rows had zero identical six-field tuples within each same image over all 600 images. The first image measured 0/300 even ignoring order. The same-forward H-R itself passed every provenance check and ran 52.413 GPU lock seconds.
 
 | item | authentic seal |
 |---|---|
@@ -60,3 +60,14 @@ A700 #137 and mature H600 #138 finished with authentic exit 0. A's R bank matche
 | #139 T queue spec | `5164a5e543bee2230059fc84b9446791846af36c4fe61a7236d5b9cec12aea17` |
 
 A accumulated 468.186 GPU s, 508.646 CPU core-s and 547.948 wall-s; H accumulated 433.919 GPU s, 509.862 CPU core-s and 557.481 wall-s. Both had zero swap. Combined actual 902.105 GPU s leaves 2,877.895 s under the aggregate 3,780 s; T therefore retains its unchanged 2,700 s phase cap without reducing updates. #139 was actually handed to the independent user-systemd cgroup (RAM 7 GiB, no swap, one CPU quota and 74m57s runtime safety cap) and began the CPU old-S0 proof. This records dispatch, not successful passage of T's per-step budget or formal scoring.
+
+## T reader engineering recovery (#141; pinned previous replay reused)
+
+#139 completed both old mature S0 identity gates (600/600 each) and generated the locked new same-endpoint dual references without inference or label fitting, then stopped before the first model update. Training's local R_A checkpoint SHA literal was only **54** hexadecimal characters, missing `2eefeb9bb5`. The 64-digit SHA in the approved manifests (R20 A-only RF) never changed. The actual A/R archive file SHA, shape, source flag, precision, split and size matched exactly. The correction is a full SHA check, not a bypass or model replacement.
+
+The actual trainer reader was then run inside a CPU-only, single-thread low-priority cgroup with no GPU and no optimizer. It opened every native partition and official A700, B700 and label-free H600 stems, and packed real sample input (A 982 rows, B 999, H 1000 on both distinct mature references). Result: 0 updates, 0 GPU, 4.057 CPU seconds / 5.177 seconds service wall, peak 985.6 MiB and zero swap. This check did not score AP. The paired reproved old/endpoint references remain in their original paths and use the original plan/receipt SHA; neither is regenerated or reattached to a different detector.
+
+- #139 genuine stop receipt: `6ae66db90f9a230896d059802bcbca3aa2f7c1b11a7eb4e1c509ef8aa22c91c3`.
+- Exact old replay receipt reused across both pools: `a074de6cf661f7af010f9d96f2587db69cc79f81fb1bb58ad88e511d317b9e8e`.
+- Actual queued #141 immediately after existing active #140: `v2-train1400-stage-t-dref-reader-20261219a`, plan `d4be673beb9676b5b5cfcebbdc12e5f673792370b15d3c6de34bc85c99c6ea3b`, spec `b4e7153fc7b0c9b2d7c8a68fec1ede86b588eb79c740caf2b1d5a3081f718f37`.
+- Previous #139 2.031 locked GPU seconds, 334.393 CPU core-seconds, 336.316 service wall seconds and 7,247,804 bytes are counted. The new T allocator takes the lower prior-aware cap and uses **2,697 GPU seconds**, full unchanged training/validation doses only if they fit the real first-40-update admissions. A/B/H definitions, checkpoints, input representation, learning configuration and end-point criteria are unchanged.

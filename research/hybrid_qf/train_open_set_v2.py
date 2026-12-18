@@ -32,7 +32,7 @@ COUNTS = {"A":700,"B":700,"H":600}
 WEIGHTS = {
     "D":"00659103c74f26b7fcf16f10e2eb4400d18f80350c67ce6c5664a345d13866a6",
     "E":"4d6a247891b5fdbb8d9916d27ef0c31b3bbe1e0b75b3602d25ef62cd5f495748",
-    "R":"debae63b7ca21c4446818547ad22c0ec1416c63d9d4bdc43e0",
+    "R":"debae63b7ca21c4446818547ad22c0ec1416c63d9d2eefeb9bb5d59d4bdc43e0",
 }
 PRECISIONS = {"D":"FP32","E":"FP32","R":"FP16"}
 ANN = {"A":"69f8802e854f4fb58b7cc062e6b04bbb57aa93d2f27dcb5d9896e55c9f661665",
@@ -325,7 +325,7 @@ def _mature(p,stems,ident):
     """Frozen dual-pool S0 fixture; the trusted original RealCredit replay is upstream."""
     m=p["mature_s0"]
     seal=_json(m["replay_receipt"])
-    if seal["plan_sha256"]!=ident or set(seal["stems"])!=set(stems):
+    if seal["plan_sha256"]!=m.get("accepted_replay_plan_sha256",ident) or set(seal["stems"])!=set(stems):
         raise ValueError("mature replay receipt did not come from this plan")
     if seal["scope"]!="mature_dual_S0" or set(seal["pools"])!=set(POOLS) \
        or seal["endpoint"]!=m["endpoint"] or seal["only_coordinate_endpoint_change"]!="D_E_R_same_forward_native" \
