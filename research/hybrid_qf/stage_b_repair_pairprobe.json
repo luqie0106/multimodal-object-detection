@@ -1,0 +1,47 @@
+{
+  "scope": "one official B700 Dev frame reused from CPU smoke; no evaluation claims",
+  "native_query_pairs": 300,
+  "exact_ref_unchanged": true,
+  "median_native_token_vs_center_cos": 0.9103846549987793,
+  "median_native_vs_substituted_final_iou": 0.8223599791526794,
+  "native_final_same_argmax": 152,
+  "native_final_iou_lt_50": 22,
+  "pair_probe": {
+    "first_cpu_update": {
+      "matched": 3,
+      "original_prior_cls_correct": 3,
+      "model_cls_correct": 3,
+      "assigned_original_prior_iou": [
+        0.9865252375602722,
+        0.8103830218315125,
+        0.8089443445205688
+      ],
+      "assigned_refined_iou": [
+        0.9909294247627258,
+        0.8052065372467041,
+        0.8765057921409607
+      ],
+      "newly_matched_from_below_50": 0,
+      "assigned_from_below_50": 0
+    },
+    "final486": {
+      "matched": 3,
+      "original_prior_cls_correct": 3,
+      "model_cls_correct": 3,
+      "assigned_original_prior_iou": [
+        0.9865252375602722,
+        0.8103830218315125,
+        0.8089443445205688
+      ],
+      "assigned_refined_iou": [
+        0.9653528928756714,
+        0.7928180694580078,
+        0.5997804403305054
+      ],
+      "newly_matched_from_below_50": 0,
+      "assigned_from_below_50": 0
+    }
+  },
+  "wall_s": 13.21169626293704,
+  "cpu_s": 7.886419178000001
+}

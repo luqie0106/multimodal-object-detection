@@ -1,0 +1,143 @@
+{
+  "native_exact_images": 371,
+  "native_exact_rows": 37100,
+  "cached_rows": {
+    "NATIVE": 37100,
+    "GUIDANCE": 24496,
+    "GEOMETRY": 24100,
+    "JOINT": 35882
+  },
+  "ms_scope": "same NRF scene-locked H600 371 evaluation images",
+  "metrics": {
+    "NATIVE": {
+      "mAP": 57.68306998699029,
+      "AP50": 81.15248132294613,
+      "AP75": 60.35867291197171,
+      "AP90": 29.59699353059131,
+      "AP95": 17.552963011503305
+    },
+    "GUIDANCE": {
+      "mAP": 48.809846779898116,
+      "AP50": 72.40142872425074,
+      "AP75": 48.920978004487544,
+      "AP90": 25.45999171235281,
+      "AP95": 7.9497374988827945
+    },
+    "GEOMETRY": {
+      "mAP": 37.95753847265823,
+      "AP50": 68.48975916564348,
+      "AP75": 35.73763901513776,
+      "AP90": 5.089479353303973,
+      "AP95": 0.4824133339739001
+    },
+    "JOINT": {
+      "mAP": 37.709025019190435,
+      "AP50": 68.10300612315712,
+      "AP75": 35.49722870831748,
+      "AP90": 4.987384742855178,
+      "AP95": 0.44040302075235144
+    },
+    "NATIVE_PLUS_GUIDANCE": {
+      "mAP": 52.746320268758495,
+      "AP50": 77.54617011872129,
+      "AP75": 53.4348913825895,
+      "AP90": 26.994920813883766,
+      "AP95": 8.224791723911094
+    },
+    "NATIVE_PLUS_GEOMETRY": {
+      "mAP": 44.75124496772394,
+      "AP50": 75.02564175107491,
+      "AP75": 45.45930996031545,
+      "AP90": 6.632705531771157,
+      "AP95": 0.6843215039026577
+    },
+    "NATIVE_PLUS_JOINT": {
+      "mAP": 56.23547751468999,
+      "AP50": 79.06611906766385,
+      "AP75": 57.98736611171498,
+      "AP90": 28.059529700202667,
+      "AP95": 17.994595326105255
+    }
+  },
+  "union_counts": {
+    "GUIDANCE": {
+      "main_kept": 20123,
+      "main_displaced": 16977,
+      "auxiliary_kept": 16977,
+      "gained0.75": 124,
+      "lost0.75": 135,
+      "lost0.9": 171,
+      "gained0.9": 116,
+      "lost0.95": 121,
+      "gained0.5": 28,
+      "gained0.95": 54,
+      "lost0.5": 16
+    },
+    "GEOMETRY": {
+      "main_kept": 20067,
+      "main_displaced": 17033,
+      "auxiliary_kept": 17033,
+      "lost0.75": 250,
+      "gained0.9": 46,
+      "lost0.9": 367,
+      "gained0.75": 73,
+      "lost0.95": 220,
+      "gained0.5": 27,
+      "gained0.95": 10,
+      "lost0.5": 17
+    },
+    "JOINT": {
+      "main_kept": 31339,
+      "main_displaced": 5761,
+      "auxiliary_kept": 5761,
+      "lost0.75": 14,
+      "gained0.75": 32,
+      "gained0.5": 11,
+      "gained0.9": 6,
+      "gained0.95": 3,
+      "lost0.9": 16,
+      "lost0.95": 6,
+      "lost0.5": 4
+    }
+  },
+  "assignment_logs": [
+    {
+      "updates": 243,
+      "mean_matched": 7.617283950617284,
+      "mean_wbf_raw_queries": 128,
+      "mean_loss": 2.372163260179292,
+      "mean_L1": 0.025810174793464903,
+      "mean_GIoU_loss": 0.24993275512209154,
+      "mean_focal": 1.7432468780028967,
+      "preclip_norm_gt_one": 243
+    },
+    {
+      "updates": 243,
+      "mean_matched": 7.617283950617284,
+      "mean_wbf_raw_queries": 128,
+      "mean_loss": 1.273624391099553,
+      "mean_L1": 0.0241131389019206,
+      "mean_GIoU_loss": 0.2409711074881225,
+      "mean_focal": 0.6711164817765907,
+      "preclip_norm_gt_one": 243
+    }
+  ],
+  "training_assignment_detail_available": false,
+  "geometry_pairs": {
+    "matched_score_class_pairs": 23481,
+    "guide_on_gt50": 2711,
+    "same_gt_gain": 542,
+    "same_gt_loss": 2169,
+    "lost_0.75": 462,
+    "lost_0.9": 354,
+    "lost_0.5": 293,
+    "gained_0.9": 31,
+    "gained_0.75": 56,
+    "gained_0.5": 61,
+    "lost_0.95": 167,
+    "gained_0.95": 10,
+    "median_ref_to_new_iou": 0.804414501452839
+  },
+  "cpu_s": 5.057544190000001,
+  "wall_s": 8.419682198902592
+}
