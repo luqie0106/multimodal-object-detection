@@ -1,0 +1,5 @@
+# Swin LB ADD2 online: owner-reported 61.8% displayed best
+
+The owner manually submitted the unique [joint LB RealHS ZIP](LB_RESULT.md) and reported **61.8%** in Sentinel_e30b88e2bcc4819199dfc3b95c4dd49a. ZIP SHA256: 93e61055458002464ec169f6b578605fa28f8463283ed17598a7977846deb507. At displayed precision this is **+0.1 percentage points** over the preserved original 61.7% anchor. This is the owner’s report, not a separately fetched or signed leaderboard response. It establishes a new displayed best within the reported receipts, not a calibrated expected gain, causal significance or independent H600 result.
+
+Both records and packages are kept: the original 61.7% anchor and the new 61.8% displayed LB best. Do not overwrite the anchor, move packages, edit main/production defaults, infer extra scoreboard digits or re-tune. The already authorized [deferred L C3 replacement](L_C3_REPLACE_PLAN.md) uses the original 61.7% recipe, **not** LB; this result clears only the second of its two manual-submission prerequisites (the first was the [B receipt](B_ONLINE.md)). No new composition or automatic platform upload.
