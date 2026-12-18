@@ -62,6 +62,7 @@ def block(source,pin,epoch):
     if os.environ.get('CUDA_VISIBLE_DEVICES')!='':
         raise ValueError('manifest staging must be explicitly CUDA hidden')
     q=read(check(source,pin))
+    for name,h in q['source'].items():check(source.parent/name,h)
     if q['scope']!=SCOPE or q['owner_approval']!=LR_AUTH or q['target_updates']!=35000 or q['fit_time_gpus']!=MAXTRAIN:
         raise ValueError('outside independently approved formal schedule')
     if epoch not in (20,30,40,50):raise ValueError('exact milestone only')

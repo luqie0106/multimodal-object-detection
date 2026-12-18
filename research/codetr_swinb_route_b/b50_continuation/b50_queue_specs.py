@@ -13,6 +13,7 @@ def prepare(p,pin):
     if os.environ.get('CUDA_VISIBLE_DEVICES')!='':
         raise ValueError('CPU preparation only')
     q=read(check(p,pin))
+    for name,h in q['source'].items():check(p.parent/name,h)
     if (q['scope'],q['owner_approval'],q['target_updates'],q['fit_time_gpus'],q['fit_block_gpu_s'])!=(SCOPE,LR_AUTH,35000,30000,7500):
         raise ValueError('single approved absolute dose / exact hard ceilings required')
     proof(q)

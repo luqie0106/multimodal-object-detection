@@ -23,6 +23,8 @@ def fscope(epoch,stage,block):
     if epoch not in (20,30,40,50) or stage not in ('fit','forward') or block.resolve()!=BASE/f'block-{epoch}':
         raise ValueError('wrong distinct approved block scope')
     spec=read(block/'release-contract.json')
+    signed=read(check(D/'formal-owner-manifest.json',spec['formal_manifest']))
+    for name,h in signed['source'].items():check(D/name,h)
     f=check(block/'fit.permit.json',spec['fit_permit_sha256'])
     fit=read(f)
     if not 0<fit['segment_gpu_seconds']<=7500 or fit['target_epoch']!=epoch:
