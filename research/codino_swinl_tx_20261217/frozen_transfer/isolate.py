@@ -1,5 +1,5 @@
 """Co-DINO only: dispatch/cgroup failure gate outside capped systemd service."""
-import fcntl,json,os,signal,subprocess,sys,time
+import contextlib,fcntl,importlib.util,json,os,signal,subprocess,sys,time
 from pathlib import Path
 from fit import ROOT,HERE,REF,RECOVERY,save,sha
 from release import RUN,PREP_AUTHORIZATIONS,gpu_authorization
@@ -15,6 +15,22 @@ PRIOR_RECEIPT_SHA256='dc29fcbe6726fff5857a176a550a92626fa59c8c7aa5c21bd38357492b
 WORK_SECONDS=484
 HARD_RAM=10*GIB
 HARD_SWAP=4*GIB
+MIN_RAM=5*GIB
+STARTUP_SECONDS=14
+SWAP_REQUEST=GIB  # General-policy default; no demonstrated reason for more.
+SHARED_POLICY=ROOT/'runs/ops/recovery-memory-v1-20261218a/admission.py'
+SHARED_POLICY_SHA='8eb2ff11951dd32dc4b09abfd09b5bae6a08848889b02f65f8711ec4a9d34042'
+
+def load_policy():
+    if sha(SHARED_POLICY)!=SHARED_POLICY_SHA:
+        raise RuntimeError('Shared recovery guard identity changed; do not launch')
+    spec=importlib.util.spec_from_file_location('mmd_recovery_memory_v1_frozen',SHARED_POLICY)
+    gp=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gp)
+    assert gp.FLOOR==3*GIB and gp.EMERGENCY==2*GIB and gp.MAX_MEMORY==HARD_RAM and gp.MAX_SWAP==HARD_SWAP
+    return gp
+
+shared=load_policy()
 
 def call(*argv,timeout=2,ok=True):
     x=subprocess.run(argv,timeout=timeout,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
@@ -25,30 +41,44 @@ def headroom():
     m=dict(x.split(':',1) for x in Path('/proc/meminfo').read_text().splitlines())
     return int(m['MemAvailable'].split()[0])*1024,int(m['SwapFree'].split()[0])*1024
 
-def high_for(limit):
-    return min(8*GIB,limit-512*(1<<20))
+def bounded_high(generic,limit):
+    return min(generic,8*GIB,limit-512*(1<<20))
 
-def caps(available,swapfree):
-    # Reserve is host-wide. Swap can be disk or zram; do not provision either.
-    lim=min(HARD_RAM,available-2*GIB)
-    assert lim>=5*GIB,('insufficient host MemAvailable for safe probe',available,lim)
-    return high_for(lim),lim,min(HARD_SWAP,max(0,swapfree-2*GIB))
+def startup_plan(check,receipt):
+    p=shared.await_low_pressure(check=check,receipt=receipt,timeout=STARTUP_SECONDS,
+           memory_limit=HARD_RAM,swap_limit=HARD_SWAP,minimum_memory=MIN_RAM,requested_swap=SWAP_REQUEST)
+    p['memory_high']=bounded_high(p['memory_high'],p['memory_max'])
+    return p
 
-def large_after(maximum,current,available,swapfree,psi):
-    # At most 512 MiB per 30 s near the ceiling; no shrink of an active
-    # cgroup. Keep 2 GiB available even if the whole increase is used.
-    if psi>.20 or available<3*GIB or swapfree<2*GIB or current<maximum-512*(1<<20):
+def large_after(maximum,current,s,rate):
+    # Preserve normal headroom after the active sidecar promises AND this
+    # unit's whole new promised tail, not just after the incremental cap lift.
+    ml=512*(1<<20)
+    available=s['available']-s['sidecar_memory_tail']
+    swaps=s['swap_free']-s['sidecar_swap_tail']
+    if (s['full']>.20 or s['some']>1.0 or shared.thrash(rate) or
+            available<shared.FLOOR or swaps<shared.SWAP_RESERVE or current<maximum-ml):
         return maximum
-    return min(HARD_RAM,maximum+512*(1<<20),maximum+available-2*GIB)
+    potential=min(HARD_RAM,maximum+ml,(current+available-shared.FLOOR)//shared.M*shared.M)
+    return max(maximum,potential)
 
-def pressure_full():
-    p=next(x for x in Path('/proc/pressure/memory').read_text().splitlines() if x.startswith('full '))
-    return float(next(v.split('=')[1] for v in p.split() if v.startswith('avg10=')))
-
-def overloaded(available,swapfree,psi):
-    return available<1.5*GIB or (psi>.50 and (available<2*GIB or swapfree<2*GIB))
-
-class HostPressure(RuntimeError):pass
+class RuntimeMemory:
+    def __init__(self,receipt):
+        self.shared=shared.RuntimeGuard(receipt,interval=5)
+        self.tight=0
+        self.receipt=receipt
+    def check(self):
+        prev=self.shared.last
+        self.shared.check()
+        s=self.shared.last
+        if s is prev:return None
+        rate=shared.rates(prev,s) if prev else (0,0)
+        swap_net=s['swap_free']-s['sidecar_swap_tail']
+        self.tight=self.tight+1 if s['full']>.50 and swap_net<shared.SWAP_RESERVE else 0
+        if self.tight>=4:
+            self.receipt(dict(event='ENGINEERING_STOP_HOST_LEGACY_LOW_SWAP',sample=s,rates_mib_s=rate))
+            raise shared.HostPressure('Sustained PSI with low swap after sidecar promises')
+        return s,rate
 
 def startticks(pid):
     return Path(f'/proc/{pid}/stat').read_text().rsplit(')',1)[-1].split()[19]
@@ -123,17 +153,21 @@ def write_terminal(out,record):
     try:os.fsync(fd)
     finally:os.close(fd)
 
-def child_args(high,maximum,swap,t0,fd,e):
+def child_args(plan,t0,fd,e):
     ap=['systemd-run','--user','--wait','--pipe','--unit='+UNIT.removesuffix('.service'),
-        '--service-type=exec','-p','MemoryHigh='+str(high),'-p','MemoryMax='+str(maximum),
-        '-p','MemorySwapMax='+str(swap),'-p','CPUQuota=200%','-p','Nice=10','-p','IOWeight=25',
+        '--service-type=exec','-p','CPUQuota=200%','-p','Nice=10','-p','IOWeight=25',
         '-p','RuntimeMaxSec=477','-p','TimeoutStopSec=5','-p','KillMode=control-group',
         '-p','OOMPolicy=kill','-p','Restart=no','-p','SendSIGKILL=yes','-p','FinalKillSignal=SIGKILL',
         '-p','UMask=0077','-p','WorkingDirectory='+str(HERE)]
+    for v in shared.property_args(plan):ap+=['-p',v]
     for k,v in e.items():ap+=['--setenv='+k+'='+v]
     return ap+[str(PY),'-Bu',str(HERE/'launch.py'),'--supervise',REF]
 
 def run():
+    with contextlib.ExitStack() as safeguard:
+        return run_locked(safeguard)
+
+def run_locked(safeguard):
     t0=time.monotonic()
     approved=gpu_authorization()
     fd=int(os.environ['MMD_GPU_LOCK_FD'])
@@ -154,6 +188,8 @@ def run():
     p=None
     high=maximum=swap=None
     memory_adjustments=[]
+    memory_guard_events=[]
+    runtime=RuntimeMemory(memory_guard_events.append)
     launched=False; timed=False; pressure=False; rc=None; error=None; blocked=False; recovered=None; inner=None
     cgroups=set()
     def discover():
@@ -174,42 +210,45 @@ def run():
         assert pre and not pre['compute_apps'],'device was not free at entry'
         st=discover()
         assert drained(st,cgroups),st
-        high,maximum,swap=caps(pre['MemAvailable_bytes'],pre['SwapFree_bytes'])
+        safeguard.enter_context(shared.one_recovery_lease())
+        # Original FIFO holds its own GPU lease before entry. The stability
+        # samples are BEFORE the CUDA service (and charged to its lock budget);
+        # do not split scheduling or run preparatory CUDA.
+        plan=startup_plan(lease,memory_guard_events.append)
+        high,maximum,swap=(plan[k] for k in ('memory_high','memory_max','swap_max'))
         initial=(high,maximum,swap)
-        p=subprocess.Popen(child_args(high,maximum,swap,t0,fd,e))
+        p=subprocess.Popen(child_args(plan,t0,fd,e))
         launched=True
         tune_at=time.monotonic()+30
-        hot=0
+        runtime.check()
         while True:
             left=t0+WORK_SECONDS-time.monotonic()
             if left<=0:raise subprocess.TimeoutExpired('Co-DINO isolated service',WORK_SECONDS)
             try:
-                rc=p.wait(timeout=min(10,left));break
+                rc=p.wait(timeout=min(5,left));break
             except subprocess.TimeoutExpired:
                 if time.monotonic()>=t0+WORK_SECONDS:raise
-            mm,ss=headroom()
-            psi=pressure_full()
-            hot=hot+1 if overloaded(mm,ss,psi) else 0
-            if hot>=2:
-                pressure=True
-                raise HostPressure(f'sustained host memory pressure: mem={mm} swap={ss} memory_full_avg10={psi}')
-            if time.monotonic()>=tune_at:
+            measured=runtime.check()
+            if measured is not None and time.monotonic()>=tune_at:
                 tune_at=time.monotonic()+30
+                sample,rate=measured
                 state=discover()
                 cp=state.get('ControlGroup')
                 if not cp or state.get('ActiveState')!='active':continue
                 try:current=int((Path('/sys/fs/cgroup')/cp.lstrip('/')/'memory.current').read_text())
                 except (OSError,ValueError):continue
-                target=large_after(maximum,current,mm,ss,psi)
+                target=large_after(maximum,current,sample,rate)
                 if target>maximum:
-                    newhigh=high_for(target)
+                    newhigh=bounded_high(max(MIN_RAM,target-GIB),target)
                     cmd=call('systemctl','--user','set-property','--runtime',UNIT,
                              'MemoryHigh='+str(newhigh),'MemoryMax='+str(target),ok=False)
-                    memory_adjustments.append(dict(seconds=time.monotonic()-t0,mem_current=current,mem_available=mm,
-                      swap_free=ss,psi_full_avg10=psi,requested_high=newhigh,requested_max=target,rc=cmd.returncode))
+                    memory_adjustments.append(dict(seconds=time.monotonic()-t0,mem_current=current,
+                      sample=sample,rates_mib_s=rate,requested_high=newhigh,requested_max=target,rc=cmd.returncode))
                     if cmd.returncode==0:high,maximum=newhigh,target
     except subprocess.TimeoutExpired as ex:
         timed=True;error=str(ex)
+    except shared.HostPressure as ex:
+        pressure=True;error=repr(ex)
     except Exception as ex:
         error=repr(ex)
     finally:
@@ -253,7 +292,9 @@ def run():
                service_result=st,service_returncode=rc,service_receipt=inner,probe_attempts=attempts,error=error,
                cgroups=sorted(cgroups),memory_high=high,memory_max=maximum,swap_max=swap,
                initial_memory_limits=initial if launched else None,memory_adjustments=memory_adjustments,
-               memory_hard_ceiling=HARD_RAM,swap_hard_ceiling=HARD_SWAP,host_reserve_bytes=2*GIB,
+               memory_hard_ceiling=HARD_RAM,swap_hard_ceiling=HARD_SWAP,swap_requested_bytes=SWAP_REQUEST,
+               shared_policy_sha256=SHARED_POLICY_SHA,host_reserve_bytes=shared.FLOOR,
+               emergency_floor_bytes=shared.EMERGENCY,memory_guard_events=memory_guard_events,
                gpu_entry=pre,gpu_recovered=recovered,independent_task_may_continue=not blocked,
                lock_held_for_unverified_cgroup=quarantine,
                actual_lock_s=time.monotonic()-t0,hard_cap_s=GPU_SECONDS,previous_lock_s=PRIOR_GPU_SECONDS,

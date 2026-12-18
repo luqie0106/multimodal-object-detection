@@ -22,7 +22,7 @@ def superv():
     assert admission['status']=='PASS' and admission['cuda_initialized'] is False
     # Verify the actual staged code, not a conventional external wheel.
     for n in ('fit.py','launch.py','probe.py','ops_bridge.py','isolate.py','freeze.py','release.py','feed.py',
-              'test_frozen_cpu.py','frozen-cpu.json','prep-budget.json','mmdetection/mmdet/models/dense_heads/rpn_head.py',
+              'test_frozen_cpu.py','frozen-cpu.json','prep-budget.json','shared-policy.json','host-policy-regression.json','test_host_policy.py','mmdetection/mmdet/models/dense_heads/rpn_head.py',
               'rpn-regression.log','focal-cpu.log','focal-cpu.time','test_focal_cpu.py'):
         s=next(x.split()[0] for x in (HERE/'SHA256SUMS').read_text().splitlines() if x.split()[-1]==n)
         assert sha(HERE/n)==s

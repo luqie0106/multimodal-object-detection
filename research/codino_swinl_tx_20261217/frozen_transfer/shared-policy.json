@@ -1,0 +1,18 @@
+{
+  "helper": "runs/ops/recovery-memory-v1-20261218a/admission.py",
+  "pin": "8eb2ff11951dd32dc4b09abfd09b5bae6a08848889b02f65f8711ec4a9d34042",
+  "exclusive_lease": true,
+  "normal_memory_reserve_bytes": 3221225472,
+  "emergency_memory_floor_bytes": 2147483648,
+  "sidecar_tail_accounting": true,
+  "sample_interval": 5,
+  "sustained_bad": 4,
+  "max_memory_bytes": 10737418240,
+  "approved_swap_ceiling_bytes": 4294967296,
+  "default_requested_swap_bytes": 1073741824,
+  "startup_before_cuda_service_inside_original_gpu_lock": true,
+  "startup_timeout_s": 14,
+  "existing_gpu_lock_reused": true,
+  "own_memory_high_hard_cap": 8589934592,
+  "no_startup_release_manifest_exists": true
+}
