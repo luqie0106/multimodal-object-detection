@@ -28,6 +28,7 @@ B_BASE=RR/"hybrid-qf-a-dr457-prep-20261218a"
 B_REPAIR=RR/"hybrid-qf-dr457-r-only-recovery-20261218a"
 B_ADMISSION=RR/"v2-train1400-b700-admission-20261218a"
 RECOVERY="Sentinel_382906d35a9481919d21da1f91a08d52"
+MATURE_R_APPROVAL="Sentinel_facc2030a4008191a922bed087afcb0c"
 SLOTS={"D":"XFinal","E":"ECDet","R":"RF-native-Final"}
 ENDPOINTS={"D":"D_current_FP32_same_weight","E":"E_FP32_same_weight","R":"locked_R_exact"}
 B243={"D":"b4c0d2248004e2d2283fe173f4ae51f9c5c5e49850468a0b70a2203c81aaed49",
@@ -102,18 +103,20 @@ def assemble(job, a, b, h):
            or doc["images"]!=(700 if s=="A" else 600) or doc["protocol"]!=PROTOCOL \
            or set(doc["sources"])!=set(PRE) or set(rr["qualified_sources"])!=set(PRE) \
            or rr["seal"]!=doc["source_seal"] or doc["recovery_authorization"]!=RECOVERY \
-           or doc["native_D_endpoint"]!="same_weight_current_FP32_no_archive_join":
+           or doc["native_D_endpoint"]!="same_weight_current_FP32_no_archive_join" \
+           or (s=="H" and doc["mature_R_endpoint_approval"]!=MATURE_R_APPROVAL):
             raise ValueError(f"{s}: changed same-forward export contract")
         for k,x in doc["sources"].items():
             expected=(W if s=="A" else MATURE_W)[k]
             identity=None if s=="A" else MATURE[k]
+            contract="R_current_FP16_same_weight" if (s,k)==("H","R") else ENDPOINTS[k]
             if x["checkpoint_sha256"]!=expected or x["precision"]!=PRE[k].lower()+"-native" \
                or x["view"]!="native-whole-no-flip" or x["candidate_dtype"]!="float64" \
                or x["split"]!=s or x["kind"]!=k or x["images"]!=doc["images"] \
-               or x["slot"]!=(k+"_A" if s=="A" else SLOTS[k]) or x["endpoint_contract"]!=ENDPOINTS[k] \
+               or x["slot"]!=(k+"_A" if s=="A" else SLOTS[k]) or x["endpoint_contract"]!=contract \
                or x["same_forward_query_row"] is not True:
                 raise ValueError(f"{s}/{k}: altered model, provenance or precision")
-            if k=="R":
+            if (s,k)==("A","R"):
                 if x["archive_exact_all_images"]!=doc["images"] or x["historical_archive_role"]!="unchanged-exact":
                     raise ValueError(f"{s}/{k}: unchanged native geometry not exact")
             elif x["archive_exact_all_images"] is not None or x["historical_archive_role"]!="separate_anchor_no_feature_join":
@@ -121,9 +124,13 @@ def assemble(job, a, b, h):
             add(s,k,_file(x["filename"],manifest.parent),x["sha256"],expected,identity)
             if s=="H":
                 endpoint[k]=dict(weights=x["checkpoint_sha256"],endpoint_id=identity,native_forward_prec=PRE[k])
-                if k in "DE":
-                    native_replacements[k]=dict(path=str(_file(x["geometry_file"],manifest.parent)),sha256=x["geometry_sha256"],
-                       same_forward_feature_sealed=True,weights=endpoint[k]["weights"],native_forward_prec=PRE[k],slot=SLOTS[k])
+                native_replacements[k]=dict(path=str(_file(x["geometry_file"],manifest.parent)),sha256=x["geometry_sha256"],
+                   same_forward_feature_sealed=True,weights=endpoint[k]["weights"],native_forward_prec=PRE[k],slot=SLOTS[k])
+                if k=="R":
+                    compare=x["independent_historical_geometry_comparison"]
+                    if compare["images"]!=600 or compare["current_rows"]!=x["rows"]:
+                        raise ValueError("mature R independent historical comparison incomplete")
+                    native_replacements[k]["historical_geometry_comparison"]=compare
 
     for k in "DR":
         cert=b_source[k]
@@ -142,7 +149,8 @@ def assemble(job, a, b, h):
                   "open_set_v2.py","der_set/setfusion.py","prepare_open_set_v2_t.py"]
     receipts={k:dict(path=str(v),sha256=_sha(v),outcome=receipt[k]["outcome"]) for k,v in path.items()}
     receipts.update({f"B457_{k}":dict(path=str(v),sha256=_sha(v),outcome=actual_exits[k]["outcome"]) for k,v in bp.items()})
-    _write(plan,dict(authorization=APPROVAL,recovery_authorization=RECOVERY,protocol=PROTOCOL,sealed=True,
+    _write(plan,dict(authorization=APPROVAL,recovery_authorization=RECOVERY,
+        mature_R_endpoint_approval=MATURE_R_APPROVAL,protocol=PROTOCOL,sealed=True,
         evaluation_scope="mature_dual_S0",gpu_lock=str(LOCK),service_limits=LIM,
         cumulative_gpu_binding=dict(cap_s=GPU_TOTAL_S,prior_A_H_s=earlier_gpu_s,stage_T_gpu_s=remaining_t_gpu_s),
         splits=planned,archive_admission=str(admission),archive_admission_sha256=_sha(admission),

@@ -328,7 +328,7 @@ def _mature(p,stems,ident):
     if seal["plan_sha256"]!=ident or set(seal["stems"])!=set(stems):
         raise ValueError("mature replay receipt did not come from this plan")
     if seal["scope"]!="mature_dual_S0" or set(seal["pools"])!=set(POOLS) \
-       or seal["endpoint"]!=m["endpoint"] or seal["only_coordinate_endpoint_change"]!="D_E_same_forward_FP32" \
+       or seal["endpoint"]!=m["endpoint"] or seal["only_coordinate_endpoint_change"]!="D_E_R_same_forward_native" \
        or not seal["other_slots_and_credit_frozen"]:
         raise ValueError("wrong mature S0 replay or modified original routes/RealCredit")
     for k,e in m["endpoint"].items():
