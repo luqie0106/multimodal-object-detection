@@ -1,0 +1,50 @@
+{
+  "id": "hybrid-qf-b2-guidance-h600-20261218a",
+  "authorized": true,
+  "authorization": "Sentinel_395f146efc9881919b696e323f60c415",
+  "cwd": "/home/luqie/projects/mmd",
+  "gpu": false,
+  "directory": "/home/luqie/projects/mmd/runs/research/hybrid-qf-b2-guidance-h600-20261218a/fifo",
+  "terminal_receipt": "result/complete.json",
+  "stages": [
+    {
+      "name": "native_reserve_extension_and_mature_s0",
+      "argv": [
+        "/usr/bin/systemd-run",
+        "--user",
+        "--wait",
+        "--pipe",
+        "--collect",
+        "--unit=mmd-hybrid-qf-b2-guidance-h600-20261218a",
+        "--service-type=exec",
+        "-p",
+        "MemoryMax=6G",
+        "-p",
+        "MemorySwapMax=0",
+        "-p",
+        "CPUQuota=100%",
+        "-p",
+        "Nice=10",
+        "-p",
+        "IOWeight=28",
+        "-p",
+        "RuntimeMaxSec=1480",
+        "-p",
+        "TimeoutStopSec=6",
+        "-p",
+        "KillMode=control-group",
+        "-p",
+        "OOMPolicy=kill",
+        "-p",
+        "UMask=0077",
+        "-p",
+        "WorkingDirectory=/home/luqie/projects/mmd",
+        "/home/luqie/projects/mmd/.r45-envs/ltdetr/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/hybrid-qf-b2-guidance-h600-prep-20261218a/control.py",
+        "service",
+        "Sentinel_395f146efc9881919b696e323f60c415"
+      ]
+    }
+  ]
+}
