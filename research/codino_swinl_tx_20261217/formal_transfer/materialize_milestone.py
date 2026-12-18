@@ -7,7 +7,7 @@ import sys
 
 import formal as F
 import epoch_resume_prep as E
-from continue_entry import NEW, ROOT, boundary, legacy_validate, proposed
+from continue_entry import NEW, ROOT, boundary, legacy_validate, proposed, phase_lr
 from verify_e6_source import pinned_read
 
 
@@ -60,6 +60,12 @@ def main(args):
     c={k:v for k,v in doc.items() if k!='trainable_model_state'}
     c.update(kind='swinl_full_milestone_training_state',model_state=full,ema=None,
              source_checkpoint_sha256=observed,architecture='Swin-L frozen; full auxiliary Co-DINO',
+             scheduler=dict(kind=p['continuation']['lr_phase_kind'],frozen_plan_sha256=F.digest(NEW),
+                 absolute_update=s['update_completed'],stored_group_lr=doc['optimizer']['param_groups'][0]['lr'],
+                 next_lr=phase_lr(s['update_completed'],p) if s['update_completed']<16800 else None),
+             sampler=dict(kind='Python Random(seed+epoch) permutation; sequential native sampler',
+                 next_epoch=args.epoch+1,next_microbatch=0,seed=base['seed'],train_sha256=base['train_sha256']),
+             grad_scaler=None,pending_accumulation=0,
              history=dict(source_numpy_rng_present='numpy_rng' in doc,
                           original_e6_digest=args.parent_e6_sha256))
     publish(torch,a,c)

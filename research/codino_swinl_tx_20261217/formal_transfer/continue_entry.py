@@ -17,6 +17,7 @@ NEW=HERE/'continue_6_to_24.json'
 SCOPE='formal_swinl_6_to_24_independent_extension'
 ROOT=Path('/home/luqie/projects/mmd')
 SEGS={'7-10':(7,10),'11-20':(11,20),'21-24':(21,24)}
+RESTORE_HOOK=None
 
 
 def proposed():
@@ -86,7 +87,7 @@ def release(args,p):
                 a['remaining_train_gpu_seconds'],a['remaining_total_gpu_seconds'],
                 p['proposed_extension_hard_resources']['gpu_train_minutes']*60):
         raise PermissionError('future owner, exact release and remaining real budget required')
-    if args.segment=='7-10' and args.parent_e6_sha256!=args.resume_sha256:
+    if args.segment=='7-10' and args.parent_e6_sha256!=args.resume_sha256 and a.get('typed_retry_checkpoint_sha256')!=args.resume_sha256:
         raise PermissionError('first extension must use the actual e6 file')
     if not args.resume.is_absolute():
         raise ValueError('require exactly pinned resume file')
@@ -133,6 +134,7 @@ def main(args,p):
         np.random.seed(base['seed'])
     torch.set_rng_state(d['torch_rng'])
     torch.cuda.set_rng_state(d['cuda_rng'],0)
+    if RESTORE_HOOK is not None: RESTORE_HOOK(d,opt,model,base,torch)
     del d
     fit.safe_loss(model,torch,'cuda')
     data=fit.annotation()
