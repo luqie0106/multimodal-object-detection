@@ -46,7 +46,7 @@ def signed(pin):
 def verify_prerequisite(proof):
     def contains_terminal(obj):
         if not isinstance(obj,dict):return False
-        outcome=str(obj.get('outcome',obj.get('status',''))).upper()
+        outcome=str(obj.get('outcome',obj.get('status',obj.get('state','')))).upper()
         return bool(outcome and any(k in outcome for k in ('DONE','PASS','COMPLETE','STOP','SEALED','FINISHED','BLOCKED'))
                     and not any(k in outcome for k in ('STARTED','QUEUED','RUNNING','PENDING')))
     endpoint=Path(proof['endpoint_path']).resolve(strict=True)
