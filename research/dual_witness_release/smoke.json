@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "cases": 7,
+  "original": [
+    "stock_winner",
+    "unrelated",
+    "tail"
+  ],
+  "modified": [
+    "stock_winner",
+    "unrelated",
+    "credited_suppressed"
+  ],
+  "certificate": {
+    "checked": 1,
+    "certified": 1,
+    "fallback_nonlocal": 0,
+    "fallback_no_capacity": 0,
+    "action": "release",
+    "blocker": "stock_winner",
+    "carrier": "credited_suppressed",
+    "old_score": 0.72,
+    "donor": "D/D0/1",
+    "opposite_scores_from_donors_ignored": true,
+    "diagonal": 0.9971469329529247,
+    "anti": 0.874163319946452,
+    "witness": [
+      [
+        "D",
+        "D0",
+        0,
+        0
+      ],
+      [
+        "D",
+        "D0",
+        1,
+        1
+      ],
+      [
+        "R",
+        "R0",
+        0,
+        0
+      ],
+      [
+        "R",
+        "R0",
+        1,
+        1
+      ]
+    ],
+    "dropped": [
+      "tail"
+    ]
+  },
+  "same_ticket_control_moves_donor": true,
+  "nonlocal_counterfactual": {
+    "checked": 1,
+    "certified": 1,
+    "fallback_nonlocal": 1,
+    "fallback_no_capacity": 0,
+    "action": "identity"
+  },
+  "cpu_s": 0.0002510000000000012,
+  "wall_s": 0.0002522498834878206,
+  "gpu": false
+}
