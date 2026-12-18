@@ -1,0 +1,77 @@
+{
+  "outcome": "ENGINEERING_STOP",
+  "scientific_verdict": null,
+  "error": "RuntimeError('train-H: exit 1; see train-H.log')",
+  "approval": "Sentinel_ba46d238a3e081919f7f8ad8ab6325f7",
+  "unit": "mmd-native-detail-stage1-recovery-20261217a.service",
+  "manifest": "dad43d233acd237462f8e3a0ccdd61f94f3063e7ea94148139030002798a5d18",
+  "budget": {
+    "gpu_s": 2100,
+    "cpu_core_s": 4200,
+    "service_wall_s": 3600,
+    "memory_bytes": 9663676416,
+    "reserved_bytes": 6979321856,
+    "disk_bytes": 3221225472,
+    "swap_max": 0
+  },
+  "phases": [
+    {
+      "stage": "teachers",
+      "exit": 0,
+      "reused_sha256": "59c22a7572811293d8357ac74f094eb7c5f07b5093113e77b47c967222b54acb",
+      "prior_receipt": "c480f2396713cccf19d0c475a02f4e9bfd138e2aa19f5c2dd7726d0ac0665758"
+    },
+    {
+      "stage": "train-H",
+      "exit": 1,
+      "seconds": 4.509236295009032,
+      "cpu": 3.704145
+    }
+  ],
+  "recovery": "Sentinel_d7e6f650e6608191966fa45adb31a4aa",
+  "prior": {
+    "outcome": "ENGINEERING_STOP",
+    "scientific_verdict": null,
+    "error": "TypeError(\"dict() got multiple values for keyword argument 'cpu'\")",
+    "approval": "Sentinel_ba46d238a3e081919f7f8ad8ab6325f7",
+    "unit": "mmd-native-detail-stage1-20261217a.service",
+    "manifest": "8db4d0a6ca197ff91f2e1463ff2786ea5ab94a57b90ab031cb7f9a217f3238a4",
+    "budget": {
+      "gpu_s": 2100,
+      "cpu_core_s": 4200,
+      "service_wall_s": 3600,
+      "memory_bytes": 9663676416,
+      "reserved_bytes": 6979321856,
+      "disk_bytes": 3221225472,
+      "swap_max": 0
+    },
+    "phases": [],
+    "gpu_lock_seconds": 95.67848835594486,
+    "synthetic": {
+      "cpu_s": 2.613,
+      "wall_s": 4.615
+    },
+    "cpu_core_seconds": 100.290805,
+    "wall_seconds": 100.35197164503391,
+    "memory_peak": 1699328000,
+    "swap_peak": 0,
+    "new_bytes": 63819776,
+    "report_sha256": null,
+    "exit_code": 1
+  },
+  "regression": {
+    "pass": true,
+    "cpu_s": 3.139472603,
+    "wall_s": 3.3465853299712762,
+    "bank": "59c22a7572811293d8357ac74f094eb7c5f07b5093113e77b47c967222b54acb",
+    "log": "PASS H 1695 766\nPASS L 1695 766\nREGRESSION_OK 59c22a7572811293d8357ac74f094eb7c5f07b5093113e77b47c967222b54acb\n"
+  },
+  "gpu_lock_seconds": 100.21415057196282,
+  "cpu_core_seconds": 107.25209860300001,
+  "wall_seconds": 108.41273596709128,
+  "memory_peak": 2309365760,
+  "swap_peak": 0,
+  "new_bytes": 127664128,
+  "report_sha256": null,
+  "exit_code": 1
+}

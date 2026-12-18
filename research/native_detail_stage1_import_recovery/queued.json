@@ -1,0 +1,71 @@
+{
+  "task": {
+    "id": "native-detail-stage1-import-recovery-20261218a",
+    "directory": "/home/luqie/projects/mmd/runs/research/native-detail-stage1-import-recovery-20261218a/fifo",
+    "cwd": "/home/luqie/projects/mmd",
+    "gpu": false,
+    "authorized": true,
+    "terminal_receipt": "/home/luqie/projects/mmd/runs/research/native-detail-stage1-import-recovery-20261218a/complete.json",
+    "stages": [
+      {
+        "name": "paired_native_detail",
+        "argv": [
+          "/usr/bin/python3",
+          "-Bu",
+          "/home/luqie/projects/mmd/runs/research/native-detail-stage1-import-recovery-20261218a/src/driver.py",
+          "dispatch",
+          "0e40e94967a555d7734f2a9ac906be195dc04453c4a67141f4a067e0e106d3a5"
+        ],
+        "resume_argv": [
+          "/usr/bin/python3",
+          "-Bu",
+          "/home/luqie/projects/mmd/runs/research/native-detail-stage1-import-recovery-20261218a/src/driver.py",
+          "dispatch",
+          "0e40e94967a555d7734f2a9ac906be195dc04453c4a67141f4a067e0e106d3a5"
+        ]
+      }
+    ],
+    "env": {
+      "CUDA_VISIBLE_DEVICES": "",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "resource_envelope": {
+      "gpu_s": 2100,
+      "cpu_core_s": 4200,
+      "service_wall_s": 3600,
+      "memory_bytes": 9663676416,
+      "reserved_bytes": 6979321856,
+      "disk_bytes": 3221225472,
+      "swap_max": 0
+    },
+    "shared_lock_held_by": "systemd child, GPU phase only"
+  },
+  "manifest": "0e40e94967a555d7734f2a9ac906be195dc04453c4a67141f4a067e0e106d3a5",
+  "unit": "mmd-native-detail-stage1-import-recovery-20261218a.service",
+  "approval": "Sentinel_ba46d238a3e081919f7f8ad8ab6325f7",
+  "prior": {
+    "c": "5e830a678e96aac68f3bb28a74cf5f1d5fe9dbabcc61c85a94759bb12a20bfc8",
+    "f0": "4d6a247891b5fdbb8d9916d27ef0c31b3bbe1e0b75b3602d25ef62cd5f495748",
+    "sample": "a02567333392075f56344cd0817b19707242b770ea56690276b75ee72584c7a2",
+    "assets": 21
+  },
+  "accumulated": {
+    "gpu_s": 100.21415057196282,
+    "cpu_s": 113.37509860300001,
+    "wall_s": 117.90773596709127,
+    "disk": 127664128,
+    "memory": 2309365760,
+    "swap": 0
+  },
+  "queue_index": 126,
+  "ahead": {
+    "mtpd-native-20261217a-recovery": "running",
+    "rp9-b700-20261217a-recovery": "queued",
+    "astra-codino-rpn-recovery-20261218a": "queued",
+    "hybrid-qf-a-dr457-20261218a": "queued",
+    "hybrid-qf-b2-guidance-h600-20261218a": "queued"
+  },
+  "at": 1797563022.8946948
+}
