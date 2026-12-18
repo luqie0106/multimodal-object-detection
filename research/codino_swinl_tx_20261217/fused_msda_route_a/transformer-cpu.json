@@ -1,0 +1,91 @@
+{
+  "status": "PASS_CPU_SYNTHETIC_REAL_TRANSFORMER",
+  "transformer_overlay": "mmdetection/projects/CO-DETR/codetr/transformer.py",
+  "regular_queries": 900,
+  "fixture_dn_queries": 2,
+  "second_path_aux0_queries": 17,
+  "second_path_aux1_queries": 13,
+  "levels": [
+    [
+      28,
+      32
+    ],
+    [
+      14,
+      16
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "cpu_real_encoder_decoder_aux": true,
+  "all_five_feature_level_backward": true,
+  "encoder_checkpoint_forward_recompute": [
+    [
+      true,
+      "torch.bfloat16"
+    ],
+    [
+      true,
+      "torch.bfloat16"
+    ],
+    [
+      true,
+      "torch.bfloat16"
+    ],
+    [
+      true,
+      "torch.bfloat16"
+    ],
+    [
+      true,
+      "torch.bfloat16"
+    ],
+    [
+      true,
+      "torch.bfloat16"
+    ],
+    [
+      true,
+      "torch.bfloat16"
+    ],
+    [
+      true,
+      "torch.bfloat16"
+    ],
+    [
+      true,
+      "torch.bfloat16"
+    ],
+    [
+      true,
+      "torch.bfloat16"
+    ],
+    [
+      true,
+      "torch.bfloat16"
+    ],
+    [
+      true,
+      "torch.bfloat16"
+    ]
+  ],
+  "dispatch": {
+    "layout_new": 1,
+    "cpu_reference": 30,
+    "layout_hits": 2
+  },
+  "cuda_initialized": false,
+  "native_cubin_executed": false,
+  "no_dataset_access": true,
+  "no_optimizer_step": true
+}

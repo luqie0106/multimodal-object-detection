@@ -1,0 +1,31 @@
+{
+  "status": "PASS_CPU_ONLY",
+  "tests": 7,
+  "cuda_initialized": false,
+  "native_cuda_kernel_executed": false,
+  "autograd_adapter_mock_only": true,
+  "fp32_max_abs": [
+    1.9073486328125e-06,
+    9.5367431640625e-07,
+    1.52587890625e-05,
+    1.9073486328125e-06
+  ],
+  "three_gradients": [
+    "value",
+    "locations_xy",
+    "attention"
+  ],
+  "bf16_max_abs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "fused_function_wiring_only_mock": true,
+  "sdpa_cpu_fixture_max_abs": [
+    1.6391277313232422e-07,
+    2.682209014892578e-07
+  ],
+  "sdpa_enabled_in_graph": false,
+  "consolidated_fail_closed_guards": true
+}

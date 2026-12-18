@@ -1,0 +1,33 @@
+{
+  "status": "BUILT_OFFLINE_NOT_CUDA_TESTED",
+  "official_mmcv_commit": "57c4e25e06e2d4f8a9357c84bcd24089a284dc88",
+  "vendor_sha256": {
+    "LICENSE": "866d999d3ca92d2c5dc9b0afc941c5fac6529e2d180fc638274f91f7fce161d7",
+    "common_cuda_helper.hpp": "2851c7a7580a2bb1cd61d3275ab79e323364c82122781dbc217adcf8d18a5fec",
+    "ms_deform_attn_cuda.cu": "5cb973adf1326bbe9852a0d60b389abcc22d1a601a45f4fbe78835a431179729",
+    "ms_deform_attn_cuda_kernel.cuh": "4ca3b6d22e90ad9d11ebddff8c9f0ea76af9582fdc99066ac87847ea77e2f90a"
+  },
+  "nvrtc": [
+    12,
+    8
+  ],
+  "nvrtc_lib_sha256": "3d917ecfcbb1d6e1e834c0baf11a2a095c5c137d07e194b1795f2b8dcfa59ee2",
+  "nvrtc_builtins_sha256": {
+    "libnvrtc-builtins.so.12.8": "eccaa824230ee7858a94a3055cb01f1cb634df05d313880d0bdcf195161fcb4e"
+  },
+  "architecture": "sm_120",
+  "kernels": {
+    "forward": "_Z31ms_deformable_im2col_gpu_kernelIfEviPKT_PKxS4_S2_S2_iiiiiiiPS0_",
+    "backward_c32": "_Z61ms_deformable_col2im_gpu_kernel_shm_blocksize_aware_reduce_v1IfLj32EEviPKT_S2_PKxS4_S2_S2_iiiiiiiPS0_S5_S5_"
+  },
+  "options": [
+    "--gpu-architecture=sm_120",
+    "--std=c++17"
+  ],
+  "cubin_bytes": 24216,
+  "cubin_sha256": "ddeacd131db7b57e373e2766c27a033b3a1929ed27c84fae2ddb283e6b4508f7",
+  "cuda_driver_or_runtime_loaded": false,
+  "cuda_executed": false,
+  "torch_abi_target": "2.7.1+cu128, CXX11 ABI (Tensor integration uses PyTorch, driver launch ABI only)",
+  "compiler_cpu_wall_s": 0.3190176049247384
+}
