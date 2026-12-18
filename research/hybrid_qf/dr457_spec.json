@@ -1,0 +1,40 @@
+{
+  "id": "hybrid-qf-a-dr457-20261218a",
+  "directory": "/home/luqie/projects/mmd/runs/research/hybrid-qf-a-dr457-prep-20261218a/fifo",
+  "cwd": "/home/luqie/projects/mmd",
+  "gpu": false,
+  "authorized": true,
+  "resource_envelope": {
+    "gpu_s": 360,
+    "cpu_s": 360,
+    "wall_s": 600,
+    "cuda_reserved": 4294967296,
+    "ram": 6442450944,
+    "swap": 0,
+    "added_disk": 262144000
+  },
+  "terminal_receipt": "/home/luqie/projects/mmd/runs/research/hybrid-qf-a-dr457-prep-20261218a/complete.json",
+  "stages": [
+    {
+      "name": "export_dr457_only",
+      "argv": [
+        "/usr/bin/python3",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/hybrid-qf-a-dr457-prep-20261218a/dr457_queue.py",
+        "dispatch",
+        "78208dff78e0d373a6c9e47f36e40208dc217a24f5d991ec85f709e8aa77c723"
+      ],
+      "resume_argv": [
+        "/usr/bin/python3",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/hybrid-qf-a-dr457-prep-20261218a/dr457_queue.py",
+        "dispatch",
+        "78208dff78e0d373a6c9e47f36e40208dc217a24f5d991ec85f709e8aa77c723"
+      ]
+    }
+  ],
+  "env": {
+    "CUDA_VISIBLE_DEVICES": ""
+  },
+  "shared_lock_held_by": "dedicated user systemd service, frozen DR457 shell"
+}
