@@ -1,0 +1,12 @@
+# LB joint package and cumulative resource receipt
+
+Queue #157 independent RealHS service exit 0; Beijing 2026-12-18 **20:42:35–20:56:08**. Original 61.7% S0/pre-HS/final TXT reproduced exactly. Preserve all 26 old routes, C3, native C4 and Best79, IRX Real, RF, R6/R7 and old head. Add L E6 ×2 and B E10 ×2 in frozen sequence, 28 routes and total weight 50.5. This recipe is pre-authorized, independent of either single's online result, and not an evaluation from Test1000 labels.
+
+- Detector GPU **zero**. Both exact 1,000-image native banks and their source/terminal seals verified: [L](L_RESULT.md) 05fe1282f899ca591a7ce87478b4c6fdb4579d5eaa0726240315408f54cbe746 and [B](B_RESULT.md) cd8727c17413342c74adfdc6ed4596f119597dc00d3bd2bb4a0fa96dfd2c0b9d.
+- Exact prompt masks supplied 45,281 rows from incumbent, 8,881 from L and 24,421 from B. 21,417 fresh unique prompts and 996 actual encoded images. Original SAM33→Agree20→HS→final Top100 fully replayed; sibling scores/seats not inherited.
+- ZIP SHA256 **93e61055458002464ec169f6b578605fa28f8463283ed17598a7977846deb507**, 2,503,704 bytes, 1,000 TXT, legal normalized class/box/score format with at most 100 rows/image and CRC. Verified copy on Mac. No automatic submission. TX terminal SHA256 64f517982eed757507901ee2f5a7e477f1069e63d05650af69a2de8998509b65.
+- LB used SAM GPU **223.306 s (3.72 min)**, CPU **805.776 core-s (13.43 min)**, wall **813.120 s (13.55 min)**, host peak 5,726,879,744 B, new disk 17,580,032 B, zero swap. All recoveries in budget.
+
+**Total incl. all three original startup-only receipts:** GPU **1,384.365 s (23.07 min)**, CPU **3,085.873 core-s (51.43 min)**, service wall **3,176.994 s (52.95 min)**, total newly recorded disk **66,072,576 bytes** and peak memory 7,225,552,896 B, zero swap. Original caps were GPU47 min, CPU96 core-min, service105 min and disk3.5 GiB. [Original interlock returns](FIRST_STOP.md) and [actual append recovery](RECOVERY_QUEUE.md) preserved.
+
+The assistant did not send any of the packages to the platform. [L](L_ONLINE.md) and [B](B_ONLINE.md) have separate owner-reported 61.7% displayed receipts; no LB score had been confirmed as of this artifact. Original incumbent retained. [Deferred L-C3 replacement](L_C3_REPLACE_PLAN.md) requires affirmative manual submissions for both B and LB, not mere delivery, and is outside the above budget. No raw material, models or competition ZIP in Git.
