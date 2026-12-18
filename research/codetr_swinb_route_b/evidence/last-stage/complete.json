@@ -1,0 +1,144 @@
+{
+  "outcome": "ENGINEERING_OR_RESOURCE_STOP",
+  "owner": "Sentinel_410363bb54f8819181842a1457caf227",
+  "card": "Sentinel_c58956f5875c819195dd485dd1bec662",
+  "profile": "last_stage",
+  "updates": 10,
+  "ap_measured": false,
+  "fit_started": false,
+  "test1000_read": false,
+  "h600_read": false,
+  "gpu_lock_seconds": 27.079807875095867,
+  "service_cpu_seconds": null,
+  "cpu_with_dispatch_seconds": null,
+  "preflight_cpu_seconds": 10.278048545,
+  "release_wall_seconds": 27.079807875095867,
+  "new_disk_bytes": 223689,
+  "systemd": {
+    "ActiveState": "inactive",
+    "SubState": "dead",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "MemoryPeak": "[not set]",
+    "MemorySwapPeak": "[not set]",
+    "CPUUsageNSec": "[not set]"
+  },
+  "unit": "mmd-astra-codetr-swinb-last-stage-20261218a.service",
+  "worker_exit": 0,
+  "error": null,
+  "clean": {
+    "uuid": "GPU-a22b79e3-50e7-83ef-d560-d4635084a652",
+    "used_mib": 12,
+    "apps": []
+  },
+  "safe_for_next": true,
+  "plan": {
+    "memory_max": 9663676416,
+    "memory_high": 8589934592,
+    "swap_max": 0
+  },
+  "samples": [
+    {
+      "event": "startup_sample",
+      "sample": {
+        "t": 1029387.032639747,
+        "available": 13014962176,
+        "swap_free": 10653503488,
+        "swap_total": 12027158528,
+        "some": 0.0,
+        "full": 0.0,
+        "pswpin": 28547425,
+        "pswpout": 26061118,
+        "sidecar_memory_tail": 0,
+        "sidecar_swap_tail": 0
+      },
+      "rates_mib_s": null,
+      "envelope": {
+        "memory_max": 9663676416,
+        "memory_high": 8589934592,
+        "swap_max": 0
+      },
+      "stable": 0
+    },
+    {
+      "event": "startup_sample",
+      "sample": {
+        "t": 1029390.033448807,
+        "available": 13026979840,
+        "swap_free": 10653523968,
+        "swap_total": 12027158528,
+        "some": 0.0,
+        "full": 0.0,
+        "pswpin": 28547430,
+        "pswpout": 26061118,
+        "sidecar_memory_tail": 0,
+        "sidecar_swap_tail": 0
+      },
+      "rates_mib_s": [
+        0.006508661367599464,
+        0.0
+      ],
+      "envelope": {
+        "memory_max": 9663676416,
+        "memory_high": 8589934592,
+        "swap_max": 0
+      },
+      "stable": 1
+    },
+    {
+      "event": "startup_sample",
+      "sample": {
+        "t": 1029393.034405664,
+        "available": 13049954304,
+        "swap_free": 10653630464,
+        "swap_total": 12027158528,
+        "some": 0.0,
+        "full": 0.0,
+        "pswpin": 28547446,
+        "pswpout": 26061118,
+        "sidecar_memory_tail": 0,
+        "sidecar_swap_tail": 0
+      },
+      "rates_mib_s": [
+        0.020826690611802565,
+        0.0
+      ],
+      "envelope": {
+        "memory_max": 9663676416,
+        "memory_high": 8589934592,
+        "swap_max": 0
+      },
+      "stable": 2
+    },
+    {
+      "event": "startup_sample",
+      "sample": {
+        "t": 1029396.035284251,
+        "available": 13055008768,
+        "swap_free": 10653630464,
+        "swap_total": 12027158528,
+        "some": 0.0,
+        "full": 0.0,
+        "pswpin": 28547446,
+        "pswpout": 26061118,
+        "sidecar_memory_tail": 0,
+        "sidecar_swap_tail": 0
+      },
+      "rates_mib_s": [
+        0.0,
+        0.0
+      ],
+      "envelope": {
+        "memory_max": 9663676416,
+        "memory_high": 8589934592,
+        "swap_max": 0
+      },
+      "stable": 3
+    }
+  ],
+  "manifest_sha256": "f663f8fae54cbe0533bdfa2bedf4651f8bed67da7356385b282c14be4b1c1ed5",
+  "preflight_sha256": "44b97e44812c8b4e18899f63117f4022324c219e1d0f93cf057718d9bd9b93f8",
+  "progress_sha256": "2061ee51f6adadf41c8f2777ce110ea740dbcd6d026a922fff9da6ff5f39b22a",
+  "finished_sha256": "3cafa326ae756013a134cec159582e887e561d4ba378009f342c6fbe77af124a"
+}

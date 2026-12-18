@@ -1,0 +1,105 @@
+{
+  "scope": "probe",
+  "profile": "last_stage",
+  "updates": 10,
+  "steady": {
+    "seconds": [
+      0.8125015140976757,
+      0.816485736053437,
+      0.8210562369786203,
+      0.8260683759581298,
+      0.8292953179916367,
+      0.8318523339694366,
+      0.8353342829504982,
+      0.8488714400446042
+    ],
+    "median": 0.8276818469748832,
+    "p90": 0.8488714400446042,
+    "forecast_10e_seconds_including_20pct": 7672.527514589019
+  },
+  "first_two_seconds": [
+    4.241537317982875,
+    0.8656396950827911
+  ],
+  "can_propose_10e": true,
+  "kernel_sha256": {
+    "cubin": "ddeacd131db7b57e373e2766c27a033b3a1929ed27c84fae2ddb283e6b4508f7",
+    "shim": "527013035daaca4c965daf705291d61c79826c061ebe525275aa80efa1368a40",
+    "manifest": "c539ddb8480b6ee318d71b7c8a9a21e7997cd4dc10b6bd019bdbba95a05e7be0"
+  },
+  "parameter_resident": {
+    "parameter_storage_bytes": 500225448,
+    "trainable_parameters": 63404594,
+    "fp32_gradient_upper_bytes": 253618376,
+    "adamw_fp32_moment_bytes": 507236752,
+    "adamw_fused_scalar_steps_upper_bytes": 1544,
+    "fp32_model_buffers_bytes": 3981312,
+    "activation_and_allocator_bytes": null,
+    "parameter_count": {
+      "frozen": 61651768,
+      "swin_stage3": 25228352,
+      "inherited_detector": 38064469,
+      "new_class_heads": 111773
+    },
+    "parameter_tensors": {
+      "frozen": 303,
+      "swin_stage3": 28,
+      "inherited_detector": 338,
+      "new_class_heads": 20
+    },
+    "lr_and_decay": [
+      {
+        "group": "swin_stage3",
+        "lr": 1e-05,
+        "weight_decay": 0.0,
+        "parameters": 62528,
+        "tensors": 20
+      },
+      {
+        "group": "swin_stage3",
+        "lr": 1e-05,
+        "weight_decay": 0.05,
+        "parameters": 25165824,
+        "tensors": 8
+      },
+      {
+        "group": "inherited_detector",
+        "lr": 2.5e-05,
+        "weight_decay": 0.05,
+        "parameters": 37987842,
+        "tensors": 128
+      },
+      {
+        "group": "inherited_detector",
+        "lr": 2.5e-05,
+        "weight_decay": 0.0,
+        "parameters": 76627,
+        "tensors": 210
+      },
+      {
+        "group": "new_class_heads",
+        "lr": 0.0001,
+        "weight_decay": 0.05,
+        "parameters": 111616,
+        "tensors": 10
+      },
+      {
+        "group": "new_class_heads",
+        "lr": 0.0001,
+        "weight_decay": 0.0,
+        "parameters": 157,
+        "tensors": 10
+      }
+    ]
+  },
+  "ops": {
+    "layout_new": 1,
+    "fused_forward": 480,
+    "layout_hits": 59,
+    "fused_backward": 480
+  },
+  "reserved": 4137680896,
+  "final_sha256": null,
+  "h600": false,
+  "test1000": false
+}

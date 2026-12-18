@@ -1,0 +1,295 @@
+{
+  "updates": 10,
+  "latest": [
+    {
+      "update": 1,
+      "epoch": 1,
+      "seconds": 4.241537317982875,
+      "loss": [
+        137.13217163085938,
+        148.57125854492188
+      ],
+      "gradient_groups": {
+        "neck": 10.72681999206543,
+        "encoder": 53.26805114746094,
+        "decoder": 29.2147216796875,
+        "query_cls": 20.96588134765625,
+        "query_box": 100.72010040283203,
+        "rpn": 4.190337181091309,
+        "roi": 107.91255187988281,
+        "atss": 14.59935474395752,
+        "swin_stage_3": 13.672816276550293
+      },
+      "allocated": 3480781312,
+      "reserved": 3955228672,
+      "calls": {
+        "layout_new": 1,
+        "fused_forward": 48,
+        "layout_hits": 5,
+        "fused_backward": 48
+      },
+      "fp32_hungarian": 14
+    },
+    {
+      "update": 2,
+      "epoch": 1,
+      "seconds": 0.8656396950827911,
+      "loss": [
+        117.83441162109375,
+        131.6402130126953
+      ],
+      "gradient_groups": {
+        "neck": 34.183441162109375,
+        "encoder": 82.01869201660156,
+        "decoder": 26.66922950744629,
+        "query_cls": 14.396431922912598,
+        "query_box": 20.86328887939453,
+        "rpn": 2.376920223236084,
+        "roi": 113.30335998535156,
+        "atss": 12.673965454101562,
+        "swin_stage_3": 24.705753326416016
+      },
+      "allocated": 3997741568,
+      "reserved": 4108320768,
+      "calls": {
+        "layout_new": 1,
+        "fused_forward": 96,
+        "layout_hits": 11,
+        "fused_backward": 96
+      },
+      "fp32_hungarian": 28
+    },
+    {
+      "update": 3,
+      "epoch": 1,
+      "seconds": 0.8260683759581298,
+      "loss": [
+        148.40931701660156,
+        150.654052734375
+      ],
+      "gradient_groups": {
+        "neck": 22.00739288330078,
+        "encoder": 100.55199432373047,
+        "decoder": 34.03004837036133,
+        "query_cls": 14.476649284362793,
+        "query_box": 26.91099739074707,
+        "rpn": 4.86469841003418,
+        "roi": 136.11651611328125,
+        "atss": 23.3864803314209,
+        "swin_stage_3": 19.841815948486328
+      },
+      "allocated": 3997741568,
+      "reserved": 4131389440,
+      "calls": {
+        "layout_new": 1,
+        "fused_forward": 144,
+        "layout_hits": 17,
+        "fused_backward": 144
+      },
+      "fp32_hungarian": 42
+    },
+    {
+      "update": 4,
+      "epoch": 1,
+      "seconds": 0.8488714400446042,
+      "loss": [
+        144.26988220214844,
+        153.3248748779297
+      ],
+      "gradient_groups": {
+        "neck": 27.298070907592773,
+        "encoder": 122.44183349609375,
+        "decoder": 34.85468292236328,
+        "query_cls": 13.054031372070312,
+        "query_box": 32.25770950317383,
+        "rpn": 5.8630290031433105,
+        "roi": 141.55374145507812,
+        "atss": 23.645694732666016,
+        "swin_stage_3": 21.429744720458984
+      },
+      "allocated": 4002140160,
+      "reserved": 4131389440,
+      "calls": {
+        "layout_new": 1,
+        "fused_forward": 192,
+        "layout_hits": 23,
+        "fused_backward": 192
+      },
+      "fp32_hungarian": 56
+    },
+    {
+      "update": 5,
+      "epoch": 1,
+      "seconds": 0.8210562369786203,
+      "loss": [
+        142.3963623046875,
+        140.01609802246094
+      ],
+      "gradient_groups": {
+        "neck": 16.957738876342773,
+        "encoder": 85.98360443115234,
+        "decoder": 34.712501525878906,
+        "query_cls": 12.840359687805176,
+        "query_box": 21.247072219848633,
+        "rpn": 6.547237873077393,
+        "roi": 130.8985595703125,
+        "atss": 22.21175765991211,
+        "swin_stage_3": 16.094194412231445
+      },
+      "allocated": 4002140160,
+      "reserved": 4131389440,
+      "calls": {
+        "layout_new": 1,
+        "fused_forward": 240,
+        "layout_hits": 29,
+        "fused_backward": 240
+      },
+      "fp32_hungarian": 70
+    },
+    {
+      "update": 6,
+      "epoch": 1,
+      "seconds": 0.8353342829504982,
+      "loss": [
+        136.18243408203125,
+        143.47186279296875
+      ],
+      "gradient_groups": {
+        "neck": 17.088586807250977,
+        "encoder": 88.65849304199219,
+        "decoder": 30.007667541503906,
+        "query_cls": 14.5095853805542,
+        "query_box": 27.265295028686523,
+        "rpn": 5.43803596496582,
+        "roi": 127.05455780029297,
+        "atss": 19.81419563293457,
+        "swin_stage_3": 12.092394828796387
+      },
+      "allocated": 4003717120,
+      "reserved": 4135583744,
+      "calls": {
+        "layout_new": 1,
+        "fused_forward": 288,
+        "layout_hits": 35,
+        "fused_backward": 288
+      },
+      "fp32_hungarian": 84
+    },
+    {
+      "update": 7,
+      "epoch": 1,
+      "seconds": 0.8292953179916367,
+      "loss": [
+        144.3640594482422,
+        136.10250854492188
+      ],
+      "gradient_groups": {
+        "neck": 16.97015380859375,
+        "encoder": 84.38094329833984,
+        "decoder": 33.88462448120117,
+        "query_cls": 14.384364128112793,
+        "query_box": 27.9034423828125,
+        "rpn": 5.87610387802124,
+        "roi": 122.19452667236328,
+        "atss": 20.349241256713867,
+        "swin_stage_3": 11.221368789672852
+      },
+      "allocated": 4003730944,
+      "reserved": 4137680896,
+      "calls": {
+        "layout_new": 1,
+        "fused_forward": 336,
+        "layout_hits": 41,
+        "fused_backward": 336
+      },
+      "fp32_hungarian": 98
+    },
+    {
+      "update": 8,
+      "epoch": 1,
+      "seconds": 0.816485736053437,
+      "loss": [
+        143.5521697998047,
+        142.23495483398438
+      ],
+      "gradient_groups": {
+        "neck": 20.301420211791992,
+        "encoder": 83.68546295166016,
+        "decoder": 38.0178108215332,
+        "query_cls": 14.187485694885254,
+        "query_box": 23.181350708007812,
+        "rpn": 4.061102390289307,
+        "roi": 129.2911376953125,
+        "atss": 15.229071617126465,
+        "swin_stage_3": 18.734397888183594
+      },
+      "allocated": 4003730944,
+      "reserved": 4137680896,
+      "calls": {
+        "layout_new": 1,
+        "fused_forward": 384,
+        "layout_hits": 47,
+        "fused_backward": 384
+      },
+      "fp32_hungarian": 112
+    },
+    {
+      "update": 9,
+      "epoch": 1,
+      "seconds": 0.8318523339694366,
+      "loss": [
+        139.42283630371094,
+        146.57867431640625
+      ],
+      "gradient_groups": {
+        "neck": 23.904176712036133,
+        "encoder": 93.97737121582031,
+        "decoder": 27.133136749267578,
+        "query_cls": 15.085963249206543,
+        "query_box": 48.47690200805664,
+        "rpn": 4.76329231262207,
+        "roi": 140.71531677246094,
+        "atss": 15.429405212402344,
+        "swin_stage_3": 15.241114616394043
+      },
+      "allocated": 4003730944,
+      "reserved": 4137680896,
+      "calls": {
+        "layout_new": 1,
+        "fused_forward": 432,
+        "layout_hits": 53,
+        "fused_backward": 432
+      },
+      "fp32_hungarian": 126
+    },
+    {
+      "update": 10,
+      "epoch": 1,
+      "seconds": 0.8125015140976757,
+      "loss": [
+        137.14718627929688,
+        131.71365356445312
+      ],
+      "gradient_groups": {
+        "neck": 16.336055755615234,
+        "encoder": 86.73414611816406,
+        "decoder": 35.05423355102539,
+        "query_cls": 14.39315414428711,
+        "query_box": 28.61170768737793,
+        "rpn": 3.2259621620178223,
+        "roi": 140.6020965576172,
+        "atss": 17.9725284576416,
+        "swin_stage_3": 11.14255428314209
+      },
+      "allocated": 4003730944,
+      "reserved": 4137680896,
+      "calls": {
+        "layout_new": 1,
+        "fused_forward": 480,
+        "layout_hits": 59,
+        "fused_backward": 480
+      },
+      "fp32_hungarian": 140
+    }
+  ]
+}
