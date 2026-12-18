@@ -1,0 +1,66 @@
+{
+  "outcome": "COMPLETE",
+  "scientific_verdict": "STOP",
+  "exit_code": 0,
+  "reason": null,
+  "payload_exit": 0,
+  "cpu_s": 98.245493,
+  "wall_s": 100.64205769903492,
+  "memory_peak": 2447564800,
+  "memory_events": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0,
+    "sock_throttled": 0
+  },
+  "assets": {
+    "fit.json": {
+      "bytes": 246,
+      "sha256": "81a3c85b5709cc89a101642b25d2cd6ff3db34ad111082a6dd07068cfbbf4f62"
+    },
+    "export.json": {
+      "bytes": 267,
+      "sha256": "306b817a689daaaffd68deb341f7034739aa6713d23ca6b0667fb9c9bda98383"
+    },
+    "b-coords.npz": {
+      "bytes": 3768239,
+      "sha256": "87a9835e55b07ae2bc3d9a05ee1aa939460425f4ee2282eed74a187d1d517bca"
+    },
+    "result.json": {
+      "bytes": 19017,
+      "sha256": "d5e6429fd184d1f196f7acea6e80fbfbb4a8c1e77f6468c9d9d334b010109157"
+    },
+    "endpoints.pt": {
+      "bytes": 1290511,
+      "sha256": "e2b17efa986f201b8a5ec472d96be7f75ccffe953a3e2c246ca249e9be044273"
+    },
+    "decision.json": {
+      "bytes": 81,
+      "sha256": "2068817f98bb565b42e92a59ea3620868acd16570d78aedaba805830331e505b"
+    },
+    "match-and-envelope.npz": {
+      "bytes": 118714,
+      "sha256": "c01a628835b01a7d125900e411b80124bb05401b35fc9636bce86adca393f08a"
+    },
+    "gpu-lock-seconds.txt": {
+      "bytes": 6,
+      "sha256": "df2b377879e40d21b7376dd03cdb79ae4c6e0cdddd6e7b4cc118d8e55c99ccc2"
+    }
+  },
+  "owner_approval": "Sentinel_f786f6843a508191a51baeee4c774503",
+  "gpu_lock_s": 79.78,
+  "fresh_train_steps": 0,
+  "cumulative_prior": {
+    "gpu_s": 99.48,
+    "cpu_s": 113.182077,
+    "wall_s": 116.41145486407913
+  },
+  "cumulative": {
+    "gpu_lock_s": 179.26,
+    "cpu_s": 211.42757,
+    "wall_s": 217.05351256311405
+  }
+}
