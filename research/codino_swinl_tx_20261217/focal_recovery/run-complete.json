@@ -1,0 +1,83 @@
+{
+  "outcome": "ENGINEERING_FAILURE",
+  "outcome_scope": "GPU_ADMISSION_ONLY",
+  "exit_code": 1,
+  "dispatch_exit_code": 0,
+  "failure_reason": "SUSTAINED_HOST_MEMORY_PRESSURE",
+  "service_result": {
+    "LoadState": "not-found",
+    "ActiveState": "inactive",
+    "SubState": "dead",
+    "Result": "success",
+    "OOMPolicy": "",
+    "ExecMainCode": "0",
+    "ExecMainStatus": "0",
+    "ControlGroup": "",
+    "KillMode": "control-group"
+  },
+  "service_returncode": null,
+  "service_receipt": null,
+  "probe_attempts": [
+    {
+      "profile": "gpu_fused",
+      "status": "OOM",
+      "error": "CUDA out of memory. Tried to allocate 66.00 MiB. GPU 0 has a total capacity of 7.59 GiB of which 48.06 MiB is free. Including non-PyTorch memory, this process has 7.52 GiB memory in use. Of the allocated memory 7.23 GiB is allocated by PyTorch, and 175.21 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+      "peak_allocated": 7804839424,
+      "peak_reserved": 7946108928,
+      "current_allocated": 7348702720,
+      "current_reserved": 7944011776
+    },
+    {
+      "profile": "cpu_adam",
+      "status": "OOM",
+      "error": "CUDA out of memory. Tried to allocate 66.00 MiB. GPU 0 has a total capacity of 7.59 GiB of which 26.06 MiB is free. Including non-PyTorch memory, this process has 7.54 GiB memory in use. Of the allocated memory 7.24 GiB is allocated by PyTorch, and 188.66 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+      "peak_allocated": 7813814272,
+      "peak_reserved": 7967080448,
+      "current_allocated": 7359536128,
+      "current_reserved": 7967080448
+    }
+  ],
+  "error": "HostPressure('sustained host memory pressure: mem=131440640 swap=1932500992 memory_full_avg10=31.43')",
+  "cgroups": [
+    "/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-astra-codino-focal-recovery-20261218a.service"
+  ],
+  "memory_high": 8589934592,
+  "memory_max": 9715089408,
+  "swap_max": 8589934592,
+  "initial_memory_limits": [
+    8589934592,
+    9715089408,
+    8589934592
+  ],
+  "memory_adjustments": [],
+  "memory_hard_ceiling": 12884901888,
+  "swap_hard_ceiling": 8589934592,
+  "host_reserve_bytes": 2147483648,
+  "gpu_entry": {
+    "uuid": "GPU-a22b79e3-50e7-83ef-d560-d4635084a652",
+    "gpu_used_MiB": 12,
+    "compute_apps": [],
+    "MemAvailable_bytes": 11862573056,
+    "SwapFree_bytes": 10900582400
+  },
+  "gpu_recovered": {
+    "uuid": "GPU-a22b79e3-50e7-83ef-d560-d4635084a652",
+    "gpu_used_MiB": 12,
+    "compute_apps": [],
+    "MemAvailable_bytes": 13018705920,
+    "SwapFree_bytes": 10594332672
+  },
+  "independent_task_may_continue": true,
+  "lock_held_for_unverified_cgroup": false,
+  "actual_lock_s": 64.4192725920584,
+  "hard_cap_s": 568.9189042689977,
+  "previous_lock_s": 31.08109573100228,
+  "cumulative_lock_s": 95.50036897405516,
+  "cumulative_hard_cap_s": 600,
+  "historical_receipt_sha256": "5d1964b40ca5a91fda1543f7a102c0a1e94ddfbb979c81145c24cb5a4a8b33c2",
+  "original_authorization": "Sentinel_598bb9e48f5481919e32c071cc62e688",
+  "recovery_authorization": "Sentinel_cc8cbef12b48819191e2434ff00bd155",
+  "resume_instruction": "Sentinel_cc8cbef12b48819191e2434ff00bd155",
+  "test1000_read": false,
+  "h600_read": false
+}
