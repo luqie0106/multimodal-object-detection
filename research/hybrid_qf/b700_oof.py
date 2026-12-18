@@ -51,9 +51,14 @@ def read(p):
     with (gzip.open if p.suffix=='.gz' else open)(p,'rt') as f:return json.load(f)
 
 
+def json_scalar(value):
+    if isinstance(value,np.generic):return value.item()
+    raise TypeError(f'Non-serializable result: {type(value).__name__}')
+
+
 def save(p,obj):
     tmp=p.with_suffix('.part')
-    with tmp.open('x') as f:json.dump(obj,f,indent=2,allow_nan=False);f.write('\n')
+    with tmp.open('x') as f:json.dump(obj,f,indent=2,allow_nan=False,default=json_scalar);f.write('\n')
     tmp.rename(p)
 
 
