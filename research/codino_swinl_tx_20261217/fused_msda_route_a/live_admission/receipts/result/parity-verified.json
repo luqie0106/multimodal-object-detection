@@ -1,0 +1,270 @@
+{
+  "outcome": "PASS_TRUE_CUDA_PARITY",
+  "case_count": 4,
+  "cases": [
+    {
+      "case": "FP32_four_levels_batch2_im2col1_noncontiguous",
+      "levels": [
+        [
+          5,
+          8
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "batch": 2,
+      "im2col_step": 1,
+      "noncontig": true,
+      "nondefault_stream": false,
+      "measurements": [
+        {
+          "quantity": "output",
+          "dtype": "torch.float32",
+          "max_abs": 2.384185791015625e-06,
+          "rtol": 0.0002,
+          "atol": 3e-05,
+          "entries": 15872
+        },
+        {
+          "quantity": "value",
+          "dtype": "torch.float32",
+          "max_abs": 6.67572021484375e-06,
+          "rtol": 0.0008,
+          "atol": 0.0001,
+          "entries": 30720
+        },
+        {
+          "quantity": "sampling_xy",
+          "dtype": "torch.float32",
+          "max_abs": 9.1552734375e-05,
+          "rtol": 0.0008,
+          "atol": 0.0001,
+          "entries": 15872
+        },
+        {
+          "quantity": "attention",
+          "dtype": "torch.float32",
+          "max_abs": 3.814697265625e-06,
+          "rtol": 0.0008,
+          "atol": 0.0001,
+          "entries": 7936
+        }
+      ]
+    },
+    {
+      "case": "FP32_five_levels_nondefault_stream",
+      "levels": [
+        [
+          7,
+          11
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "batch": 1,
+      "im2col_step": 64,
+      "noncontig": false,
+      "nondefault_stream": true,
+      "measurements": [
+        {
+          "quantity": "output",
+          "dtype": "torch.float32",
+          "max_abs": 2.384185791015625e-06,
+          "rtol": 0.0002,
+          "atol": 3e-05,
+          "entries": 7936
+        },
+        {
+          "quantity": "value",
+          "dtype": "torch.float32",
+          "max_abs": 1.52587890625e-05,
+          "rtol": 0.0008,
+          "atol": 0.0001,
+          "entries": 28160
+        },
+        {
+          "quantity": "sampling_xy",
+          "dtype": "torch.float32",
+          "max_abs": 0.00018310546875,
+          "rtol": 0.0008,
+          "atol": 0.0001,
+          "entries": 9920
+        },
+        {
+          "quantity": "attention",
+          "dtype": "torch.float32",
+          "max_abs": 3.337860107421875e-06,
+          "rtol": 0.0008,
+          "atol": 0.0001,
+          "entries": 4960
+        }
+      ]
+    },
+    {
+      "case": "BF16_value_and_attention_FP32_locations",
+      "levels": [
+        [
+          7,
+          11
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "batch": 1,
+      "im2col_step": 1,
+      "noncontig": true,
+      "nondefault_stream": false,
+      "measurements": [
+        {
+          "quantity": "output",
+          "dtype": "torch.bfloat16",
+          "max_abs": 0.0,
+          "rtol": 0.016,
+          "atol": 0.002,
+          "entries": 7936
+        },
+        {
+          "quantity": "value",
+          "dtype": "torch.bfloat16",
+          "max_abs": 0.00048828125,
+          "rtol": 0.016,
+          "atol": 0.002,
+          "entries": 28160
+        },
+        {
+          "quantity": "sampling_xy",
+          "dtype": "torch.float32",
+          "max_abs": 0.0001373291015625,
+          "rtol": 0.0008,
+          "atol": 0.0001,
+          "entries": 9920
+        },
+        {
+          "quantity": "attention",
+          "dtype": "torch.bfloat16",
+          "max_abs": 0.0,
+          "rtol": 0.016,
+          "atol": 0.002,
+          "entries": 4960
+        }
+      ]
+    },
+    {
+      "case": "BF16_all_external_noncontiguous",
+      "levels": [
+        [
+          5,
+          8
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "batch": 1,
+      "im2col_step": 1,
+      "noncontig": true,
+      "nondefault_stream": false,
+      "measurements": [
+        {
+          "quantity": "output",
+          "dtype": "torch.bfloat16",
+          "max_abs": 0.0,
+          "rtol": 0.016,
+          "atol": 0.002,
+          "entries": 7936
+        },
+        {
+          "quantity": "value",
+          "dtype": "torch.bfloat16",
+          "max_abs": 0.0001220703125,
+          "rtol": 0.016,
+          "atol": 0.002,
+          "entries": 15360
+        },
+        {
+          "quantity": "sampling_xy",
+          "dtype": "torch.bfloat16",
+          "max_abs": 1.7881393432617188e-07,
+          "rtol": 0.016,
+          "atol": 0.002,
+          "entries": 7936
+        },
+        {
+          "quantity": "attention",
+          "dtype": "torch.bfloat16",
+          "max_abs": 0.0,
+          "rtol": 0.016,
+          "atol": 0.002,
+          "entries": 3968
+        }
+      ]
+    }
+  ],
+  "case_gpu_seconds": 0.6450200430117548,
+  "torch": "2.7.1+cu128",
+  "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "capability": [
+    12,
+    0
+  ],
+  "kernel_sha256": "ddeacd131db7b57e373e2766c27a033b3a1929ed27c84fae2ddb283e6b4508f7",
+  "fused_dispatch": {
+    "layout_new": 2,
+    "fused_forward": 4,
+    "fused_backward": 4,
+    "layout_hits": 2
+  },
+  "peak_reserved": 6291456,
+  "peak_allocated": 2627584,
+  "official_v4_comparator": "ops_bridge.deform",
+  "scope": "PARITY_ONLY_B_MAY_QUEUE_BEHIND_THIS_TASK",
+  "approval": "Sentinel_f6f84dffc7088191a5074f0ba501a7d0",
+  "systemd_invocation": "b80ea28304544407a5eafb32191f87bd"
+}

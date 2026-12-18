@@ -1,0 +1,603 @@
+{
+  "outcome": "ADMITTED_NOT_LONG_TRAIN",
+  "profile": "frozen_swin_fp32_storage_bf16_amp_native_fused_msda",
+  "source": {
+    "weights_sha256": "614254c94b57acbff6a4448f7aa5d6315f8483b115438796e2606ce7a62712fe",
+    "weights_size": 946099183,
+    "tensors_loaded": 692,
+    "reset": [
+      "query_head.cls_branches.0.weight",
+      "query_head.cls_branches.0.bias",
+      "query_head.cls_branches.1.weight",
+      "query_head.cls_branches.1.bias",
+      "query_head.cls_branches.2.weight",
+      "query_head.cls_branches.2.bias",
+      "query_head.cls_branches.3.weight",
+      "query_head.cls_branches.3.bias",
+      "query_head.cls_branches.4.weight",
+      "query_head.cls_branches.4.bias",
+      "query_head.cls_branches.5.weight",
+      "query_head.cls_branches.5.bias",
+      "query_head.cls_branches.6.weight",
+      "query_head.cls_branches.6.bias",
+      "query_head.dn_generator.label_embedding.weight",
+      "roi_head.0.bbox_head.fc_cls.weight",
+      "roi_head.0.bbox_head.fc_cls.bias",
+      "roi_head.0.bbox_head.fc_reg.weight",
+      "roi_head.0.bbox_head.fc_reg.bias",
+      "bbox_head.0.atss_cls.weight",
+      "bbox_head.0.atss_cls.bias"
+    ],
+    "extra": [
+      "query_head.label_embedding.weight"
+    ],
+    "trainable_parameters": 234826789
+  },
+  "updates": 6,
+  "warmup_update_seconds": [
+    5.8692603330127895,
+    2.669229762046598
+  ],
+  "measured_update_seconds": [
+    2.6651247260160744,
+    2.669556464999914,
+    2.820213587023318,
+    3.0137529759667814
+  ],
+  "microbatch": 1,
+  "accumulation": 2,
+  "seconds_per_update": 2.744885026011616,
+  "images_per_second": 0.728627968402031,
+  "static_recommended_gpu_seconds_per_epoch": 1921.4195182081312,
+  "fp32_loss_paths": [
+    "query_head.loss_by_feat",
+    "query_head.loss_aux_by_feat",
+    "rpn_head.loss_by_feat",
+    "roi_head.0.bbox_head.loss_and_target",
+    "bbox_head.0.loss_by_feat"
+  ],
+  "hungarian_calls": 84,
+  "amp": "BF16 CUDA; no GradScaler",
+  "immutable_backbone": true,
+  "frozen_output_evidence": [
+    [
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          192,
+          192,
+          342
+        ],
+        "bytes": 50429952
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          384,
+          96,
+          171
+        ],
+        "bytes": 25214976
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          768,
+          48,
+          86
+        ],
+        "bytes": 12681216
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          1536,
+          24,
+          43
+        ],
+        "bytes": 6340608
+      }
+    ],
+    [
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          192,
+          192,
+          342
+        ],
+        "bytes": 50429952
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          384,
+          96,
+          171
+        ],
+        "bytes": 25214976
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          768,
+          48,
+          86
+        ],
+        "bytes": 12681216
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          1536,
+          24,
+          43
+        ],
+        "bytes": 6340608
+      }
+    ],
+    [
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          192,
+          192,
+          342
+        ],
+        "bytes": 50429952
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          384,
+          96,
+          171
+        ],
+        "bytes": 25214976
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          768,
+          48,
+          86
+        ],
+        "bytes": 12681216
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          1536,
+          24,
+          43
+        ],
+        "bytes": 6340608
+      }
+    ],
+    [
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          192,
+          192,
+          342
+        ],
+        "bytes": 50429952
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          384,
+          96,
+          171
+        ],
+        "bytes": 25214976
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          768,
+          48,
+          86
+        ],
+        "bytes": 12681216
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          1536,
+          24,
+          43
+        ],
+        "bytes": 6340608
+      }
+    ],
+    [
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          192,
+          192,
+          342
+        ],
+        "bytes": 50429952
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          384,
+          96,
+          171
+        ],
+        "bytes": 25214976
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          768,
+          48,
+          86
+        ],
+        "bytes": 12681216
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          1536,
+          24,
+          43
+        ],
+        "bytes": 6340608
+      }
+    ],
+    [
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          192,
+          192,
+          342
+        ],
+        "bytes": 50429952
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          384,
+          96,
+          171
+        ],
+        "bytes": 25214976
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          768,
+          48,
+          86
+        ],
+        "bytes": 12681216
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          1536,
+          24,
+          43
+        ],
+        "bytes": 6340608
+      }
+    ],
+    [
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          192,
+          192,
+          342
+        ],
+        "bytes": 50429952
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          384,
+          96,
+          171
+        ],
+        "bytes": 25214976
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          768,
+          48,
+          86
+        ],
+        "bytes": 12681216
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          1536,
+          24,
+          43
+        ],
+        "bytes": 6340608
+      }
+    ],
+    [
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          192,
+          192,
+          342
+        ],
+        "bytes": 50429952
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          384,
+          96,
+          171
+        ],
+        "bytes": 25214976
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          768,
+          48,
+          86
+        ],
+        "bytes": 12681216
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          1536,
+          24,
+          43
+        ],
+        "bytes": 6340608
+      }
+    ],
+    [
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          192,
+          192,
+          342
+        ],
+        "bytes": 50429952
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          384,
+          96,
+          171
+        ],
+        "bytes": 25214976
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          768,
+          48,
+          86
+        ],
+        "bytes": 12681216
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          1536,
+          24,
+          43
+        ],
+        "bytes": 6340608
+      }
+    ],
+    [
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          192,
+          192,
+          342
+        ],
+        "bytes": 50429952
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          384,
+          96,
+          171
+        ],
+        "bytes": 25214976
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          768,
+          48,
+          86
+        ],
+        "bytes": 12681216
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          1536,
+          24,
+          43
+        ],
+        "bytes": 6340608
+      }
+    ],
+    [
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          192,
+          192,
+          342
+        ],
+        "bytes": 50429952
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          384,
+          96,
+          171
+        ],
+        "bytes": 25214976
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          768,
+          48,
+          86
+        ],
+        "bytes": 12681216
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          1536,
+          24,
+          43
+        ],
+        "bytes": 6340608
+      }
+    ],
+    [
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          192,
+          192,
+          342
+        ],
+        "bytes": 50429952
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          384,
+          96,
+          171
+        ],
+        "bytes": 25214976
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          768,
+          48,
+          86
+        ],
+        "bytes": 12681216
+      },
+      {
+        "dtype": "torch.float32",
+        "shape": [
+          1,
+          1536,
+          24,
+          43
+        ],
+        "bytes": 6340608
+      }
+    ]
+  ],
+  "encoder_regions_autocast": "torch.bfloat16",
+  "memory_plan": {
+    "backbone_parameters": 195201204,
+    "backbone_param_bytes": 780804816,
+    "backbone_buffers_bytes": 3981312,
+    "trainable_parameters": 39625585,
+    "trainable_param_bytes": 158502340,
+    "trainable_param_tensors": 356,
+    "adamw_fp32_moment_bytes_analytical": 317004680,
+    "frozen_grad_and_two_moments_saved_bytes_analytical": 2342414448
+  },
+  "loaded_baseline": {
+    "peak_allocated": 947520000,
+    "peak_reserved": 966787072,
+    "current_allocated": 947520000,
+    "current_reserved": 966787072
+  },
+  "optimizer_state_bytes": 317006104,
+  "operators": {
+    "msda": 360,
+    "nms": 72,
+    "roi_align": 48,
+    "sigmoid_focal_loss_forward": 72,
+    "sigmoid_focal_loss_backward": 72
+  },
+  "peak_allocated": 7433633280,
+  "peak_reserved": 7811891200,
+  "current_allocated": 1284497408,
+  "current_reserved": 7698644992,
+  "msda_native_dispatch": {
+    "layout_new": 1,
+    "fused_forward": 360,
+    "layout_hits": 35,
+    "fused_backward": 288
+  }
+}

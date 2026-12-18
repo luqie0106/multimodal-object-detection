@@ -1,0 +1,578 @@
+[
+  {
+    "update": 1,
+    "phase": "warmup",
+    "elapsed": 5.8692603330127895,
+    "grad_norm": 208.7558135986328,
+    "updated_components": {
+      "neck": {
+        "count": 15,
+        "norm": 3.6059176921844482,
+        "witness_param": "neck.convs.2.conv.weight"
+      },
+      "encoder": {
+        "count": 96,
+        "norm": 88.31558990478516,
+        "witness_param": "query_head.transformer.encoder.layers.5.norms.1.bias"
+      },
+      "decoder": {
+        "count": 138,
+        "norm": 55.66120910644531,
+        "witness_param": "query_head.transformer.decoder.layers.0.attentions.0.attn.out_proj.weight"
+      },
+      "query_heads": {
+        "count": 14,
+        "norm": 54.62129592895508,
+        "witness_param": "query_head.cls_branches.4.weight"
+      },
+      "rpn": {
+        "count": 6,
+        "norm": 1.715611219406128,
+        "witness_param": "rpn_head.rpn_reg.weight"
+      },
+      "roi": {
+        "count": 8,
+        "norm": 114.6473617553711,
+        "witness_param": "roi_head.0.bbox_head.fc_cls.weight"
+      },
+      "atss": {
+        "count": 18,
+        "norm": 33.48760986328125,
+        "witness_param": "bbox_head.0.atss_cls.weight"
+      }
+    },
+    "steps": [
+      {
+        "image": 49,
+        "loss": 141.40304565429688,
+        "loss_parts": 82,
+        "shape": [
+          1,
+          3,
+          768,
+          1365
+        ],
+        "before_backward": {
+          "peak_allocated": 6935576064,
+          "peak_reserved": 7094665216,
+          "current_allocated": 6593448960,
+          "current_reserved": 7094665216
+        },
+        "native_fused_forward": 30,
+        "native_fused_backward": 24,
+        "peak_allocated": 6935576064,
+        "peak_reserved": 7811891200,
+        "current_allocated": 1139642368,
+        "current_reserved": 5406457856
+      },
+      {
+        "image": 76,
+        "loss": 140.2054901123047,
+        "loss_parts": 82,
+        "shape": [
+          1,
+          3,
+          768,
+          1365
+        ],
+        "before_backward": {
+          "peak_allocated": 7083380736,
+          "peak_reserved": 7811891200,
+          "current_allocated": 6742465024,
+          "current_reserved": 7254048768
+        },
+        "native_fused_forward": 30,
+        "native_fused_backward": 24,
+        "peak_allocated": 7083380736,
+        "peak_reserved": 7811891200,
+        "current_allocated": 1139642368,
+        "current_reserved": 7256145920
+      }
+    ],
+    "gpu_optimizer_state_bytes": 317006104,
+    "peak_allocated": 7083380736,
+    "peak_reserved": 7811891200,
+    "current_allocated": 1446047744,
+    "current_reserved": 7256145920
+  },
+  {
+    "update": 2,
+    "phase": "warmup",
+    "elapsed": 2.669229762046598,
+    "grad_norm": 185.09310913085938,
+    "updated_components": {
+      "neck": {
+        "count": 15,
+        "norm": 4.826188087463379,
+        "witness_param": "neck.convs.2.conv.weight"
+      },
+      "encoder": {
+        "count": 96,
+        "norm": 98.39274597167969,
+        "witness_param": "query_head.transformer.encoder.layers.5.norms.1.bias"
+      },
+      "decoder": {
+        "count": 138,
+        "norm": 61.91879653930664,
+        "witness_param": "query_head.transformer.decoder.ref_point_head.0.weight"
+      },
+      "query_heads": {
+        "count": 14,
+        "norm": 38.73826599121094,
+        "witness_param": "query_head.cls_branches.4.weight"
+      },
+      "rpn": {
+        "count": 6,
+        "norm": 1.1670798063278198,
+        "witness_param": "rpn_head.rpn_reg.weight"
+      },
+      "roi": {
+        "count": 8,
+        "norm": 131.3593292236328,
+        "witness_param": "roi_head.0.bbox_head.fc_cls.weight"
+      },
+      "atss": {
+        "count": 18,
+        "norm": 23.223928451538086,
+        "witness_param": "bbox_head.0.atss_cls.weight"
+      }
+    },
+    "steps": [
+      {
+        "image": 77,
+        "loss": 146.39645385742188,
+        "loss_parts": 82,
+        "shape": [
+          1,
+          3,
+          768,
+          1365
+        ],
+        "before_backward": {
+          "peak_allocated": 7247532032,
+          "peak_reserved": 7811891200,
+          "current_allocated": 6906349568,
+          "current_reserved": 7551844352
+        },
+        "native_fused_forward": 30,
+        "native_fused_backward": 24,
+        "peak_allocated": 7247532032,
+        "peak_reserved": 7811891200,
+        "current_allocated": 1460634624,
+        "current_reserved": 7558135808
+      },
+      {
+        "image": 79,
+        "loss": 155.94818115234375,
+        "loss_parts": 82,
+        "shape": [
+          1,
+          3,
+          768,
+          1365
+        ],
+        "before_backward": {
+          "peak_allocated": 7419688448,
+          "peak_reserved": 7811891200,
+          "current_allocated": 7078175232,
+          "current_reserved": 7675576320
+        },
+        "native_fused_forward": 30,
+        "native_fused_backward": 24,
+        "peak_allocated": 7419688448,
+        "peak_reserved": 7811891200,
+        "current_allocated": 1460634624,
+        "current_reserved": 7677673472
+      }
+    ],
+    "gpu_optimizer_state_bytes": 317006104,
+    "peak_allocated": 7419688448,
+    "peak_reserved": 7811891200,
+    "current_allocated": 1448011264,
+    "current_reserved": 7677673472
+  },
+  {
+    "update": 3,
+    "phase": "measured",
+    "elapsed": 2.6651247260160744,
+    "grad_norm": 243.10806274414062,
+    "updated_components": {
+      "neck": {
+        "count": 15,
+        "norm": 10.21779727935791,
+        "witness_param": "neck.convs.2.conv.weight"
+      },
+      "encoder": {
+        "count": 96,
+        "norm": 175.29571533203125,
+        "witness_param": "query_head.transformer.encoder.layers.5.norms.1.weight"
+      },
+      "decoder": {
+        "count": 138,
+        "norm": 67.88986206054688,
+        "witness_param": "query_head.transformer.decoder.layers.0.attentions.0.attn.out_proj.weight"
+      },
+      "query_heads": {
+        "count": 14,
+        "norm": 40.58776092529297,
+        "witness_param": "query_head.cls_branches.5.weight"
+      },
+      "rpn": {
+        "count": 6,
+        "norm": 1.0757514238357544,
+        "witness_param": "rpn_head.rpn_reg.weight"
+      },
+      "roi": {
+        "count": 8,
+        "norm": 139.9462127685547,
+        "witness_param": "roi_head.0.bbox_head.fc_cls.weight"
+      },
+      "atss": {
+        "count": 18,
+        "norm": 25.544313430786133,
+        "witness_param": "bbox_head.0.atss_cls.weight"
+      }
+    },
+    "steps": [
+      {
+        "image": 82,
+        "loss": 150.9705810546875,
+        "loss_parts": 82,
+        "shape": [
+          1,
+          3,
+          768,
+          1365
+        ],
+        "before_backward": {
+          "peak_allocated": 7419688448,
+          "peak_reserved": 7811891200,
+          "current_allocated": 6903562752,
+          "current_reserved": 7677673472
+        },
+        "native_fused_forward": 30,
+        "native_fused_backward": 24,
+        "peak_allocated": 7419688448,
+        "peak_reserved": 7811891200,
+        "current_allocated": 1460662272,
+        "current_reserved": 7677673472
+      },
+      {
+        "image": 100,
+        "loss": 162.54696655273438,
+        "loss_parts": 82,
+        "shape": [
+          1,
+          3,
+          768,
+          1365
+        ],
+        "before_backward": {
+          "peak_allocated": 7419688448,
+          "peak_reserved": 7811891200,
+          "current_allocated": 7069442560,
+          "current_reserved": 7677673472
+        },
+        "native_fused_forward": 30,
+        "native_fused_backward": 24,
+        "peak_allocated": 7419688448,
+        "peak_reserved": 7811891200,
+        "current_allocated": 1460662272,
+        "current_reserved": 7677673472
+      }
+    ],
+    "gpu_optimizer_state_bytes": 317006104,
+    "peak_allocated": 7419688448,
+    "peak_reserved": 7811891200,
+    "current_allocated": 1448038912,
+    "current_reserved": 7677673472
+  },
+  {
+    "update": 4,
+    "phase": "measured",
+    "elapsed": 2.669556464999914,
+    "grad_norm": 223.4611358642578,
+    "updated_components": {
+      "neck": {
+        "count": 15,
+        "norm": 9.17631721496582,
+        "witness_param": "neck.convs.2.conv.weight"
+      },
+      "encoder": {
+        "count": 96,
+        "norm": 129.74948120117188,
+        "witness_param": "query_head.transformer.encoder.layers.5.norms.1.bias"
+      },
+      "decoder": {
+        "count": 138,
+        "norm": 119.95164489746094,
+        "witness_param": "query_head.transformer.decoder.ref_point_head.0.weight"
+      },
+      "query_heads": {
+        "count": 14,
+        "norm": 40.035953521728516,
+        "witness_param": "query_head.cls_branches.5.weight"
+      },
+      "rpn": {
+        "count": 6,
+        "norm": 1.4726500511169434,
+        "witness_param": "rpn_head.rpn_reg.weight"
+      },
+      "roi": {
+        "count": 8,
+        "norm": 119.0492935180664,
+        "witness_param": "roi_head.0.bbox_head.fc_cls.weight"
+      },
+      "atss": {
+        "count": 18,
+        "norm": 26.456546783447266,
+        "witness_param": "bbox_head.0.atss_cls.weight"
+      }
+    },
+    "steps": [
+      {
+        "image": 101,
+        "loss": 148.2274627685547,
+        "loss_parts": 82,
+        "shape": [
+          1,
+          3,
+          768,
+          1365
+        ],
+        "before_backward": {
+          "peak_allocated": 7419688448,
+          "peak_reserved": 7811891200,
+          "current_allocated": 6930908672,
+          "current_reserved": 7677673472
+        },
+        "native_fused_forward": 30,
+        "native_fused_backward": 24,
+        "peak_allocated": 7419688448,
+        "peak_reserved": 7811891200,
+        "current_allocated": 1460487680,
+        "current_reserved": 7677673472
+      },
+      {
+        "image": 102,
+        "loss": 161.9322052001953,
+        "loss_parts": 82,
+        "shape": [
+          1,
+          3,
+          768,
+          1365
+        ],
+        "before_backward": {
+          "peak_allocated": 7419688448,
+          "peak_reserved": 7811891200,
+          "current_allocated": 7069027840,
+          "current_reserved": 7677673472
+        },
+        "native_fused_forward": 30,
+        "native_fused_backward": 24,
+        "peak_allocated": 7419688448,
+        "peak_reserved": 7811891200,
+        "current_allocated": 1460487680,
+        "current_reserved": 7677673472
+      }
+    ],
+    "gpu_optimizer_state_bytes": 317006104,
+    "peak_allocated": 7419688448,
+    "peak_reserved": 7811891200,
+    "current_allocated": 1447864320,
+    "current_reserved": 7677673472
+  },
+  {
+    "update": 5,
+    "phase": "measured",
+    "elapsed": 2.820213587023318,
+    "grad_norm": 938.7736206054688,
+    "updated_components": {
+      "neck": {
+        "count": 15,
+        "norm": 32.5005989074707,
+        "witness_param": "neck.convs.2.conv.weight"
+      },
+      "encoder": {
+        "count": 96,
+        "norm": 791.0776977539062,
+        "witness_param": "query_head.transformer.encoder.layers.5.norms.1.weight"
+      },
+      "decoder": {
+        "count": 138,
+        "norm": 481.63702392578125,
+        "witness_param": "query_head.transformer.decoder.ref_point_head.0.weight"
+      },
+      "query_heads": {
+        "count": 14,
+        "norm": 51.07810974121094,
+        "witness_param": "query_head.cls_branches.5.weight"
+      },
+      "rpn": {
+        "count": 6,
+        "norm": 1.5962878465652466,
+        "witness_param": "rpn_head.rpn_reg.weight"
+      },
+      "roi": {
+        "count": 8,
+        "norm": 123.1327896118164,
+        "witness_param": "roi_head.0.bbox_head.fc_cls.weight"
+      },
+      "atss": {
+        "count": 18,
+        "norm": 39.04692840576172,
+        "witness_param": "bbox_head.0.atss_cls.weight"
+      }
+    },
+    "steps": [
+      {
+        "image": 104,
+        "loss": 145.82093811035156,
+        "loss_parts": 82,
+        "shape": [
+          1,
+          3,
+          768,
+          1365
+        ],
+        "before_backward": {
+          "peak_allocated": 7419688448,
+          "peak_reserved": 7811891200,
+          "current_allocated": 6905721856,
+          "current_reserved": 7677673472
+        },
+        "native_fused_forward": 30,
+        "native_fused_backward": 24,
+        "peak_allocated": 7419688448,
+        "peak_reserved": 7811891200,
+        "current_allocated": 1460662272,
+        "current_reserved": 7677673472
+      },
+      {
+        "image": 105,
+        "loss": 145.94284057617188,
+        "loss_parts": 82,
+        "shape": [
+          1,
+          3,
+          768,
+          1365
+        ],
+        "before_backward": {
+          "peak_allocated": 7433633280,
+          "peak_reserved": 7811891200,
+          "current_allocated": 7093760512,
+          "current_reserved": 7698644992
+        },
+        "native_fused_forward": 30,
+        "native_fused_backward": 24,
+        "peak_allocated": 7433633280,
+        "peak_reserved": 7811891200,
+        "current_allocated": 1460662272,
+        "current_reserved": 7698644992
+      }
+    ],
+    "gpu_optimizer_state_bytes": 317006104,
+    "peak_allocated": 7433633280,
+    "peak_reserved": 7811891200,
+    "current_allocated": 1448038912,
+    "current_reserved": 7698644992
+  },
+  {
+    "update": 6,
+    "phase": "measured",
+    "elapsed": 3.0137529759667814,
+    "grad_norm": 357.92510986328125,
+    "updated_components": {
+      "neck": {
+        "count": 15,
+        "norm": 5.5102009773254395,
+        "witness_param": "neck.convs.0.conv.weight"
+      },
+      "encoder": {
+        "count": 96,
+        "norm": 303.0135498046875,
+        "witness_param": "query_head.transformer.encoder.layers.5.norms.1.weight"
+      },
+      "decoder": {
+        "count": 138,
+        "norm": 61.57966232299805,
+        "witness_param": "query_head.transformer.decoder.layers.0.attentions.0.attn.out_proj.weight"
+      },
+      "query_heads": {
+        "count": 14,
+        "norm": 24.329580307006836,
+        "witness_param": "query_head.cls_branches.5.weight"
+      },
+      "rpn": {
+        "count": 6,
+        "norm": 1.6789534091949463,
+        "witness_param": "rpn_head.rpn_reg.weight"
+      },
+      "roi": {
+        "count": 8,
+        "norm": 153.76182556152344,
+        "witness_param": "roi_head.0.bbox_head.fc_cls.weight"
+      },
+      "atss": {
+        "count": 18,
+        "norm": 27.373279571533203,
+        "witness_param": "bbox_head.0.atss_cls.weight"
+      }
+    },
+    "steps": [
+      {
+        "image": 106,
+        "loss": 141.3640899658203,
+        "loss_parts": 82,
+        "shape": [
+          1,
+          3,
+          768,
+          1365
+        ],
+        "before_backward": {
+          "peak_allocated": 7433633280,
+          "peak_reserved": 7811891200,
+          "current_allocated": 6916038144,
+          "current_reserved": 7698644992
+        },
+        "native_fused_forward": 30,
+        "native_fused_backward": 24,
+        "peak_allocated": 7433633280,
+        "peak_reserved": 7811891200,
+        "current_allocated": 1459407872,
+        "current_reserved": 7698644992
+      },
+      {
+        "image": 107,
+        "loss": 142.84095764160156,
+        "loss_parts": 82,
+        "shape": [
+          1,
+          3,
+          768,
+          1365
+        ],
+        "before_backward": {
+          "peak_allocated": 7433633280,
+          "peak_reserved": 7811891200,
+          "current_allocated": 7069123072,
+          "current_reserved": 7698644992
+        },
+        "native_fused_forward": 30,
+        "native_fused_backward": 24,
+        "peak_allocated": 7433633280,
+        "peak_reserved": 7811891200,
+        "current_allocated": 1459407872,
+        "current_reserved": 7698644992
+      }
+    ],
+    "gpu_optimizer_state_bytes": 317006104,
+    "peak_allocated": 7433633280,
+    "peak_reserved": 7811891200,
+    "current_allocated": 1446784512,
+    "current_reserved": 7698644992
+  }
+]

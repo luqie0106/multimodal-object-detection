@@ -18,3 +18,5 @@
 - Service resources, actual: build **0.215 core-s / 0.371 s / 100.1M**, first CPU operator check **1.323 core-s**, final operator **1.232 core-s / 1.252 s / 284.5M**; early Transformer CPU invocation with the wrong launcher prefix failed at `cv2` import (**1.726 core-s**), preserved; canonical project Python Transformer check **6.331 core-s / 9.818 s / ~1001.5M** per systemd. Each low-priority CPU unit had zero swap, total **10.827 core-s**, **0 GPU seconds**. No #141 controls/queue changes.
 
 [Hash manifest of staged files](STAGED-SHA256SUMS) · [overlay identities](overlay-identity.json) · [bounded GPU proposal, not authorization](GPU_PROPOSAL.md).
+
+**Subsequent separately approved GPU result:** [#142 native parity and exact-scope throughput](live_admission/RESULT.md). This verified real CUDA forward/three-gradient parity, two warm-up and four timed full-size updates; the CPU preparation record above remains unchanged.
