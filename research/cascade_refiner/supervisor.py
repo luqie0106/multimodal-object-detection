@@ -92,7 +92,7 @@ def dispatch():
     subprocess.run(['sha256sum','--check','--strict','SHA256SUMS'],cwd=SRC,check=True)
     active=sorted(os.sched_getaffinity(0))
     assert len(active)>=1
-    options=['MemoryMax='+str(RAM),'MemorySwapMax=0','CPUQuota=100%','RuntimeMaxSec='+str(WALL),'TimeoutStopSec=2','KillMode=control-group','Nice=19','IOSchedulingClass=idle','TasksMax=64']
+    options=['WorkingDirectory='+str(ROOT),'MemoryMax='+str(RAM),'MemorySwapMax=0','CPUQuota=100%','RuntimeMaxSec='+str(WALL),'TimeoutStopSec=2','KillMode=control-group','Nice=19','IOSchedulingClass=idle','TasksMax=64']
     cmd=['systemd-run','--user','--wait','--pipe','--unit='+UNIT]
     cmd += ['--property='+p for p in options]
     cmd += ['--setenv='+p for p in ('CUDA_VISIBLE_DEVICES=','OMP_NUM_THREADS=1','OPENBLAS_NUM_THREADS=1','MKL_NUM_THREADS=1','PYTHONUNBUFFERED=1')]
