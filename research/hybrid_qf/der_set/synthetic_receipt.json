@@ -1,0 +1,33 @@
+{
+  "mode": "synthetic CPU only",
+  "params": 85315,
+  "matched": 2,
+  "grads": {
+    "projections.0.weight": 1.2951686382293701,
+    "projections.1.weight": 0.24834194779396057,
+    "projections.2.weight": 0.1685185581445694,
+    "q.weight": 0.04261763393878937,
+    "kproj.weight": 0.043152377009391785,
+    "edge.0.weight": 0.0017938362434506416,
+    "delta.weight": 17.084087371826172,
+    "klass.weight": 5.320791244506836,
+    "iou_head.weight": 1.581627368927002
+  },
+  "native_exact": true,
+  "real_generated_coordinates": true,
+  "cross_mass": 0.6720446944236755,
+  "no_cross_logit_delta": 0.17237348854541779,
+  "first_loss": 4.101297855377197,
+  "empty_target_loss": 3.638385534286499,
+  "seconds": 2.1782770180143416,
+  "torch": "2.7.1+cu128",
+  "actual_systemd": {
+    "exit_code": 0,
+    "wall_s": 5.547,
+    "cpu_core_s": 1.98,
+    "peak_memory_mib": 357.6,
+    "swap_bytes": 0,
+    "gpu_s": 0,
+    "real_research_assets_read": false
+  }
+}
