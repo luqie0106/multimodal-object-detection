@@ -13,13 +13,13 @@
 | 2 | R28 XBest93 | 同轨 E93 原生 600 图缓存通过 SHA；现代 P13E2 固定替换 XFinal×4 未测；E93 有 H600 选轮偏差 | CPU8/主存5 GiB，零 GPU；原 NMS70 一次，REF 逐图验 |
 | 2 | R19-LF 原协议 A→B | 旧 G0 已测、原头未落盘、G1 未测；原训练切分与历史双池资产已核 | A CPU3/墙5/主存4；B CPU18/墙25/主存5；总盘≤256 MiB、零 GPU/swap。封存分数/掩码；双池身份验后做 L5/NATIVE/PERM/INS，不用旧门卡 AP |
 | 2 | C4 Train1400 E25/E50 #170 | 真实权重在，现代完整同口径原生银行未见；原轨 E100 有缓存 | 仅 GPU5，先固定16图 E100见证，早端点各600图一次；固定融合 CPU16，不重导 E100 全库 |
-| 3 | R31 无头 Cross | 旧 V12 代理 +0.364641 pp；现代同位、同信用口径全链未测；末端固定席位/换头不等价 | 建议冻结同母体仅去信用、重过原排序；H600 估 CPU12/墙15/主存3 GiB/零GPU；尚未批准 |
+| 3 | R31 无头 Cross | 旧 V12 代理 +0.364641 pp；现代同位、同信用口径全链未测；末端固定席位/换头不等价 | 建议冻结同母体仅去信用、重过原排序；H600 已批 CPU12/墙15/主存3 GiB/零GPU与swap；未启动 |
 | 3 | 主仓 R19 P3 纯 IR／同数 RGB | 队友聚合报告和原端点标识已找到，TX 未找到候选或权重原件；部分近邻机制实测，不是等价对照 | 先找原件，不用 R6/R7 替代，不重训。三尺度配对仍未做等价复验 |
 | 4 | R4-B；R4-C／D | B +0.0764 pp 被旧 +0.50 门淘汰，不是负值；C −0.0901 pp；D/Fold1 未测 | 候选与封存头存在，实际证据弱，不优先迁移 |
 | 4 | R11 IR-only | 实现和计划存在；未找到正式权重、候选或终态，不与 RGB+IR/Real–Zero 合并 | 若日后继续需另批约 GPU 1–1.54 小时；现不训练 |
 | 4 | R26-B / Kiro R18 E1 | R26-B 内部对照 STOP，H600 只有 Identity；E1 未执行，Oracle 不作 AP | 只保留机会；E1 旧估算约 GPU1.1h，不授权；不绕门伪作原实验 |
 | 4 | R42 C3 家族预算 | 两个历史池共 8 个新 AP + 4 个基线复验；留出 A/B/C +0.0653/−0.1166/−0.0377 pp；含 Full 池训练重叠 | 已验证，不复跑；W-LT 和 FamilyCap 不当作等价结论 |
-| 4 | R45 未出包的 13 个固定预案 | P6/8/9/10/14/15/17/18/19/20/21/25/26 已有 H600、未见同配方线上；13 个相对旧基线正向，但对所选 R45 对照仅 P18 +0.006107 pp | 与其余 17 已交配方无可证等价；P18 仍缺 L1024+B3 同配方 Test 资产，当前不补包 |
+| 4 | R45 未出包的 13 个固定预案 | P6/8/9/10/14/15/17/18/19/20/21/25/26 已有 H600、未见同配方线上；13 个相对旧基线正向，但对所选 R45 对照仅 P18 +0.006107 pp | 与其余 17 已交配方无可证等价；P18 仍缺 L1024+B3 同配方 Test 资产，用户确认封存，不补包 |
 | 封存 | R20 半量坐标 / P1 已完成九格 / DEIM 中间端点 | R20 Clean/Mixed −0.6682/−2.4270；九格已完成；DEIM E25/E50 在 P13E2 固定替换/追加均负 | 不再重跑。RF E25/E50 是工程身份失败，未算作科研负 AP |
 
 ## 固定上游证据
@@ -29,3 +29,5 @@
 - [Terra 入口与 R4/R11/R31](https://github.com/luqie0106/multimodal-object-detection/blob/02db02d10cadfa34594f87b24865d2454a767dc8/research/history_audit_20261218/terra_mean/README.md)；
   [R42 原报告](https://github.com/luqie0106/multimodal-object-detection/blob/fdb473301198d9e205d472fee64a493befe9e2ab/docs/MMD_R42_C3_family_budget.md)；
   [DEIM 固定评分](https://github.com/luqie0106/multimodal-object-detection/blob/57e96e93bc94c8fc735817d10ea66cd8b5b6389d/research/r15_maturity_e25_e50/deim_recovery/P13_MATCHED_RESULT.md)。
+
+- [C4 #170、R47 固定入口及 R45 十三项逐条证据](https://github.com/luqie0106/multimodal-object-detection/tree/5d01f1faf62e52bf431a3faf8aa86fbdde341cd6/research/history_followup_c4_r47)。
