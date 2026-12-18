@@ -1,0 +1,26 @@
+{
+  "mode": "NATIVE100_AND_FIXED_C3_X4_PENDING_REF_REPLAY",
+  "fit": false,
+  "c3_raw_sha256": "168e1c920eed4ef801ebb4ce8435debaf43f839ab4abf1fce173bd291466d9cc",
+  "replaced_slot": "C3 only \u00d74",
+  "references": {
+    "P2E2": [
+      "V38-dual22-control-ECDet2",
+      "bad2f3f74ac570b9d6f6c877d829e68394c411389bfee2fd4b675db6db89e52a",
+      2
+    ],
+    "P13E2": [
+      "V38-dual44-control-ECDet2",
+      "fc88e8a49c6ce3b41ea725a8a453f8d423f84f816babfd763a6b53c12d7986b1",
+      4
+    ]
+  },
+  "ingress": "old C3 class NMS0.70; WBF .75/.001; frozen RealCredit and budgets",
+  "strict_anchor": "all600 exact rows, point-by-point classes/coordinates/scores/order in both, no tolerance",
+  "bootstrap": {
+    "seed": 20261207,
+    "whole_scene": true,
+    "reps": 600
+  },
+  "test1000_read": false
+}

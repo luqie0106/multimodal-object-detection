@@ -1,0 +1,44 @@
+{
+  "number": 146,
+  "old_record": {
+    "spec": {
+      "id": "astra-codetr-swinb-last-stage-10e-20261218a",
+      "authorization": "Sentinel_c1474bf304c081919a74061fc23b554a",
+      "authorized": true,
+      "gpu": true,
+      "cwd": "/home/luqie/projects/mmd/runs/research/astra-codetr-swinb-last-stage-10e-20261218a/code",
+      "directory": "/home/luqie/projects/mmd/runs/research/astra-codetr-swinb-last-stage-10e-20261218a/fifo",
+      "stages": [
+        {
+          "name": "B-fit-7000",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "/home/luqie/projects/mmd/runs/research/astra-codetr-swinb-last-stage-10e-20261218a/code/dispatch_b10.py",
+            "fit",
+            "dd843222544c602b1a651411e42c189bcc82fef3b5306f9a8ab2a3210d298a62",
+            "0adc292e54d4a1fb1cb95e24083118602fecfb7b4455f1b6ef5abe2f3f1caf70"
+          ]
+        },
+        {
+          "name": "B-final-H600-export",
+          "argv": [
+            "/usr/bin/python3",
+            "-B",
+            "/home/luqie/projects/mmd/runs/research/astra-codetr-swinb-last-stage-10e-20261218a/code/dispatch_b10.py",
+            "export",
+            "dd843222544c602b1a651411e42c189bcc82fef3b5306f9a8ab2a3210d298a62",
+            "0adc292e54d4a1fb1cb95e24083118602fecfb7b4455f1b6ef5abe2f3f1caf70"
+          ]
+        }
+      ]
+    },
+    "status": "queued",
+    "stage": 0,
+    "added": 1797575409.0553577
+  },
+  "spec_sha256": "bd9033a569370968f536c9e87987c1459f9995bc044b384b6504c5573c47de19",
+  "predecessor_number": 145,
+  "predecessor_status": "running",
+  "authorization": "Sentinel_904082f1b8948191b8000f3eeac7df89"
+}
