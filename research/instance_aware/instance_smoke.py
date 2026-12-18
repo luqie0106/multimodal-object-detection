@@ -38,7 +38,7 @@ def iou(x,y):
     inter=d[...,0]*d[...,1];u=np.prod(x[...,2:]-x[...,:2],axis=-1)+np.prod(y[...,2:]-y[...,:2],axis=-1)-inter
     return inter/np.maximum(u,1.e-12)
 
-def setup():
+def setup(full=False):
     assert os.environ.get('CUDA_VISIBLE_DEVICES')=='' and not torch.cuda.is_initialized()
     torch.set_num_threads(1);torch.set_num_interop_threads(1)
     assert digest(GTS)=='3a5e334c61ebf374c2dd00e3213503171b71564f71c5ac66ea538074ce12a34a'
@@ -62,9 +62,9 @@ def setup():
     fit=[groups[c][0] for j,c in enumerate(chosen) if j%3!=0]
     hold=[groups[c][0] for j,c in enumerate(chosen) if j%3==0]
     assert not {scene[k] for k in fit}&{scene[k] for k in hold}
-    return inputs,truth,fit,hold
+    return (inputs,truth,{n:scene[n] for n in sorted(names)}) if full else (inputs,truth,fit,hold)
 
-def frame(parts, targets):
+def frame(parts, targets, *, record_identity=False):
     banks=[]; xy=[]; rows=[]; family=[]; feat=[]; refs=[]; owner=[]
     for j,p in enumerate(parts):
         ar=p['rows'].tolist(); h=p['native_feature'];qid=p['query_id'].flatten().tolist()
@@ -95,12 +95,12 @@ def frame(parts, targets):
                          np.minimum(x[:,-1],y[:,-1]),np.maximum(x[:,-1],y[:,-1]))).astype(np.float32)
     lab=np.where((ids[a]>=0)&(ids[b]>=0),(ids[a]==ids[b]).astype(np.int8),-1)
     feat=np.asarray(feat,np.float32);assert np.isfinite(feat).all()
-    return banks, xs, rows, fam, feat, refs, a, b, geom, lab
+    return banks, xs, rows, fam, feat, refs, a, b, geom, lab, (ids if record_identity else None)
 
 def pair_tensor(fs,labeled=True):
     out=[[] for _ in range(6)]
     for f in fs:
-        _,_,_,m,h,_,a,b,g,y=f
+        _,_,_,m,h,_,a,b,g,y,_=f
         take=y>=0 if labeled else np.ones(len(y),bool)
         a,b=a[take],b[take]
         for cell,z in zip(out,(m[a],m[b],h[a],h[b],g[take],y[take])): cell.append(z)
@@ -140,13 +140,15 @@ def train(x,visual):
 def final(boxes):
     return sorted((b for b in nms(boxes,.70) if b.confidence>=.001 and valid_box(b)),key=lambda b:-b.confidence)[:100]
 
-def merge(f, probabilities=None):
-    banks,_,rows,fam,_,refs,a,b,_,_=f
+def merge(f, probabilities=None, *, trace=None, forced=None, audit=None):
+    """Optional read-only stock offers or one exact forced event per class."""
+    banks,_,rows,fam,_,refs,a,b,_,_,_=f
     filtered=wbf.prefilter_boxes([[clipped(q) for q in bs] for bs in banks],
        [[q.confidence for q in bs] for bs in banks],[[q.category for q in bs] for bs in banks],np.ones(3),.001)
-    if probabilities is None:
+    if probabilities is None and trace is None and forced is None:
         return final(fuse(banks,.75,[1,1,1])),dict(veto_override=0,bridges=0)
-    p=dict(zip(zip(a.tolist(),b.tolist()),map(float,probabilities)))
+    p=dict(zip(zip(a.tolist(),b.tolist()),map(float,probabilities))) if probabilities is not None else {}
+    pair_keys=set(zip(a.tolist(),b.tolist()))
     def prob(i,j): return p.get((min(i,j),max(i,j)))
     keys=defaultdict(deque)
     for source,bs in enumerate(banks):
@@ -165,24 +167,38 @@ def merge(f, probabilities=None):
         for q in source_rows:
             key=(int(q[3]),int(q[0]),tuple(q[4:]),float(q[1]))
             i=keys[key].popleft();consumed.append(i)
-            k,_=wbf.find_matching_box_fast(weighted,q,.75)
-            # A contradiction may split only if one cross-source pair is confident
-            # and there is no confident same-object link anywhere in that cluster.
+            k,stock_overlap=wbf.find_matching_box_fast(weighted,q,.75)
+            c=int(q[0])
             if k>=0:
-                ps=[prob(i,j) for j in ids[k]]
-                ps=[x for x in ps if x is not None]
-                if ps and min(ps)<=.15 and max(ps)<.50:
-                    k=-1; actions['veto_override']+=1
+                partners=[j for j in ids[k] if fam[i]!=fam[j] and (min(i,j),max(i,j)) in pair_keys]
+                if partners:
+                    ps=[prob(i,j) for j in partners]
+                    event=('veto_override',i,ids[k][0])
+                    if trace is not None: trace.append((c,event,tuple(partners),float(stock_overlap)))
+                    if forced is not None:
+                        act=event==forced.get(c)
+                    else:
+                        act=trace is None and min(ps)<=.15 and max(ps)<.50
+                    if act:
+                        if audit is not None: audit.append((c,event,tuple(partners),float(stock_overlap)))
+                        k=-1; actions['veto_override']+=1
             else:
-                # Bridging conservatively requires complete cross-source support.
+                # Complete cross-source visual evidence, one vote per source on a bridge.
                 ovs=iou(weighted[:,4:],q[4:]) if len(weighted) else []
                 options=[]
                 for g,overlap in enumerate(ovs):
                     if not .55<=overlap<=.75 or any(fam[i]==fam[j] for j in ids[g]): continue
+                    if not all((min(i,j),max(i,j)) in pair_keys for j in ids[g]): continue
                     ps=[prob(i,j) for j in ids[g]]
-                    if ps and all(x is not None and x>=.90 for x in ps): options.append((min(ps),overlap,-g))
+                    event=('bridges',i,ids[g][0])
+                    if trace is not None: trace.append((c,event,tuple(ids[g]),float(overlap)))
+                    if forced is not None:
+                        if event==forced.get(c): options.append((1.,overlap,-g))
+                    elif trace is None and all(x>=.90 for x in ps):
+                        options.append((min(ps),overlap,-g))
                 if options:
                     k=-max(options)[2];actions['bridges']+=1
+                    if audit is not None: audit.append((c,('bridges',i,ids[k][0]),tuple(ids[k]),float(ovs[k])))
             if k<0:
                 groups.append([q]);weighted=np.vstack((weighted,q.copy()));ids.append([i])
             else:
@@ -190,6 +206,7 @@ def merge(f, probabilities=None):
         for j,g in enumerate(groups): weighted[j,1]=weighted[j,1]*min(3,len(g))/3.
         weighted_groups.extend(weighted)
     assert sorted(consumed)==list(range(len(rows))) and len(refs)==len(rows)
+    if forced is not None: assert sum(actions.values())==len(forced), 'matched force identity did not execute'
     if not any(actions.values()):
         reference=final(fuse(banks,.75,[1,1,1]))
     result=np.asarray(weighted_groups)
