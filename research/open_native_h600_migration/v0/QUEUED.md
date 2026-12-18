@@ -1,0 +1,7 @@
+# #151 authentic queue receipt, not an outcome
+
+Read back at **2026-12-18 16:36:42 Beijing**. Persistent FIFO accepted `vp12-v0-h600-owl-joint-20261218a` once as **#151 queued**. Active #145 untouched; #147 → #148 OWL → #149 W-LT → #150 1280+B2 stay in front. Original dispatcher continues, no disruptive restart or preemption.
+
+[Machine readback](queue-receipt.json) · [funded scope and implementation](README.md). Frozen source `c1f20bf05af9c5469d36e0f439d653ed4db01e71`. SHA CPU gate streamed 21 assets/71,765,124 B at 0.18 s wall, 0.07 core-s, zero GPU; *validation metadata only* confirmed all 600 RGB path/dimension identities and 12 classes without image forwarding or reading labels. The genuine first 32 V0 images are part of the same eventual single 600-frame export; resource deadline remains binding. No candidate score, AP, or GPU inference exists at enrollment.
+
+On actual host, the native service is `mmd-vp12-v0-h600-owl-joint-20261218a.service` and the separate CUDA-hidden CPU-only service is `mmd-vp12-v0-h600-owl-joint-20261218a-joint.service`. The CPU tail starts only with validated OWL #148 and V0 native seals, and then requires the existing shared replay guard to run. Runtime receipts: `export-complete.json` (native), `joint-complete.json` (separate CPU outcome), `native-v0.json`, and if it ran `joint-result.json` / `joint-e05.npz`. This is a locked two-pool S0 research exercise, not full RealHS production, no Test1000, no submission or transfer implied.

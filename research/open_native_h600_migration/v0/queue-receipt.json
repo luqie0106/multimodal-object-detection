@@ -1,0 +1,49 @@
+{
+  "position": 151,
+  "status": "queued",
+  "task": "vp12-v0-h600-owl-joint-20261218a",
+  "time": "2026-12-18T16:36:42.506078+08:00",
+  "fifo_paused": false,
+  "visible_sequence": [
+    [
+      145,
+      "running",
+      "astra-codino-swinl-train1400-20261218a"
+    ],
+    [
+      146,
+      "cancelled",
+      "astra-codetr-swinb-last-stage-10e-20261218a"
+    ],
+    [
+      147,
+      "queued",
+      "astra-codetr-swinb-last-stage-10e-dual-20261218a"
+    ],
+    [
+      148,
+      "queued",
+      "owlv2-h600-20261218a"
+    ],
+    [
+      149,
+      "queued",
+      "w-lt-realhs-20261218a"
+    ],
+    [
+      150,
+      "queued",
+      "complement-1280-b2-realhs-20261218a"
+    ],
+    [
+      151,
+      "queued",
+      "vp12-v0-h600-owl-joint-20261218a"
+    ]
+  ],
+  "sha_authorization": "48531b009e143a7532429f4d19fc9af58c26c222e936c58d24e182cfc63b4ccb",
+  "sha_spec": "d6a8390cc1a91803d96fee83d0169e6128272b8a0cebdf9770dfd79d87922f0d",
+  "cpu_gate": "PASS: 21 file(s), 71765124 bytes, manifest_sha256=e181299759032d718af597b78e9fe453256340077c628e09b2e4e32dc60d0be1",
+  "actual_GPU": 0,
+  "actual_AP": null
+}
