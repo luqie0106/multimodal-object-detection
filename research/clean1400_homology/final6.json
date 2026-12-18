@@ -1,0 +1,19 @@
+{
+  "approval":"Sentinel_e5a978af4dd88191be0ca798bd73c5c9",
+  "scope":"H600_TRAIN1400_FIXED_FINAL_YOLO_BANKS_ONLY",
+  "limits":{"gpu_lock_s":360,"cpu_s":720,"service_wall_s":900,"rss_gib":5,"reserved_gib":2,"new_disk_bytes":214748364},
+  "holdout_sha256":"eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+  "relative_image_list_sha256":"9355235334b4d26576fb35fa359e6d9db89136eebce4529e10d1a76cce4ed693",
+  "source_files":{
+    "r4b_collect_candidates.py":"ee934b728e996f95954413999ea80ed68c3163d432d5bff6b238221968d58a49",
+    "e05_competition_eval.py":"22e1ed8895aa9081875fd4385369caa3cf64fad89a6a3bbbd102f1f57ce728a2",
+    "e06_inference_eval.py":"a7d485b16c2163cd5218d2871c2ac798def4c167dbb41a2e6421f9f111502519",
+    "make_results_zip.py":"ad183443de7a75b204bdd3ef8673a4678dc3342df3e929be9f22926d693986b2",
+    "postproc_eval.py":"cdb6f6eef11ee59e5a4c010347c018ad7e7bd2529c7c76c9a3803f559675d702"
+  },
+  "parents":{
+    "b2long":{"path":"runs/rgbdt/mmd-r3-b2-rgb-1024-b4-150ep-seed1/weights/last.pt","sha256":"9ef4bf7774be7151b1d50c88a7805953f7973a48b5b19cb105246abaebdaf988"},
+    "r1":{"path":"runs/rgbdt/mmd-r3-r1-rgb-1280-b4-150ep-seed0/weights/last.pt","sha256":"33db787056cd59d069828a166dc773d94970f4523101460fc348206caa7f205f"}
+  },
+  "views":[["b2long_1024", "b2long",1024,false,0,30],["r1_1280","r1",1280,false,0,30],["r1_1280_flip","r1",1280,true,0,28.8],["r1_1536","r1",1536,false,0,28.54],["r1_tiles_2x2","r1",704,false,2,29.45],["b2long_1280","b2long",1280,false,0,24.81]]
+}
