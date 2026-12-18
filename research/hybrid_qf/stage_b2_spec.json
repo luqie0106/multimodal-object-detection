@@ -1,0 +1,40 @@
+{
+  "id": "hybrid-qf-b2-20261218a",
+  "directory": "/home/luqie/projects/mmd/runs/research/hybrid-qf-b2-20261218a/fifo",
+  "cwd": "/home/luqie/projects/mmd",
+  "gpu": false,
+  "authorized": true,
+  "terminal_receipt": "/home/luqie/projects/mmd/runs/research/hybrid-qf-b2-20261218a/complete.json",
+  "resource_envelope": {
+    "gpu_s": 900,
+    "cpu_s": 720,
+    "wall_s": 1200,
+    "memory": 6442450944,
+    "cuda_reserved": 4294967296,
+    "disk": 262144000,
+    "swap": 0
+  },
+  "stages": [
+    {
+      "name": "hybrid_qf_stage_b2",
+      "argv": [
+        "/usr/bin/python3",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/hybrid-qf-b2-20261218a/src/schedule_b2.py",
+        "dispatch",
+        "ecb0a588bcba3383dd48efe82270c0b1f4301f76db5942eaf8e4f1e7d09477f6"
+      ],
+      "resume_argv": [
+        "/usr/bin/python3",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/hybrid-qf-b2-20261218a/src/schedule_b2.py",
+        "dispatch",
+        "ecb0a588bcba3383dd48efe82270c0b1f4301f76db5942eaf8e4f1e7d09477f6"
+      ]
+    }
+  ],
+  "env": {
+    "CUDA_VISIBLE_DEVICES": ""
+  },
+  "shared_lock_held_by": "Task-local user systemd: train/export only"
+}
