@@ -25,6 +25,8 @@ class PreserveSet(SetFuse):
         self.link=nn.Sequential(nn.Linear(2*dim+5,32),nn.GELU(),nn.Linear(32,1))
 
     def forward(self, box, score, label, source, feature, valid, seen):
+        if box.dtype!=torch.float64:
+            raise ValueError('exact native coordinates must enter as float64')
         ss=source.clamp(0,SOURCES-1)
         geometry=box.float()
         m=torch.cat((geometry,score.float()[...,None],F.one_hot(label.clamp(0,CLASSES-1),CLASSES),
@@ -221,10 +223,12 @@ def assist(native, proposal, *, enabled=True, protect=92):
     learned, origin=proposal['rows'],proposal['kind']
     if not enabled or len(learned)==0:
         return dict(rows=native.clone(),added=[0,0],displaced=0,duplicates=0,passthrough=True)
+    if native.dtype!=torch.float64 or learned.dtype!=native.dtype:
+        raise ValueError('active assist requires float64 REF and exact source proposals')
     old=[r for r in native[:protect]]
     tags=[-1]*len(old)
     tail=native[protect:]
-    mids=torch.cat((tail,learned.to(native.dtype)),0)
+    mids=torch.cat((tail,learned),0)
     incoming=torch.cat((torch.full((len(tail),),-1,device=origin.device),origin))
     pair,_=pair_iou(torch.cat((native[:protect],mids),0)[:,1:5].float(),
                     torch.cat((native[:protect],mids),0)[:,1:5].float())

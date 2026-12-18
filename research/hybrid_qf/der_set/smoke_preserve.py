@@ -86,6 +86,13 @@ on=assist(orig,p,enabled=True)
 assert torch.equal(off['rows'].view(torch.int64),orig.view(torch.int64))
 assert torch.equal(on['rows'][0].view(torch.int64),orig[0].view(torch.int64))
 assert on['added']==[0,1] and on['displaced']==0 and on['duplicates']==1
+try:
+    assist(orig.float(),p)
+except ValueError:
+    pass
+else:
+    raise AssertionError('mixed float32 REF would silently downcast exact native boxes')
+assert torch.equal(orig.float(),assist(orig.float(),p,enabled=False)['rows'])
 
 # At actual 100-output capacity, learned rows compete only for tail seats;
 # a legitimate correction can displace a weak incumbent and duplicate rows
