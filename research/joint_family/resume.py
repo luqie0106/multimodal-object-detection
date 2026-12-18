@@ -2,6 +2,7 @@
 from collections import Counter
 import json,math,os,sys,time
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 import formal as f
 
 PREV=f.ROOT/'runs/research/joint-family-h600-20261218a'
@@ -15,9 +16,11 @@ HISTORY={
  'STOP.json':'6c72eff7731904d282a5a54665e1b85ec96b0044dce301c688f1080b573fc166',
  'service.receipt':'0cfa710d256c97994f2537d520fa17d382ea34ef9c8fab9dbe104dbcd078d103',
 }
-USED=1223.349624
+STARTUP_ONLY=f.ROOT/'runs/research/joint-family-h600-20261218b'
+STARTUP_RECEIPT='bee80228f939d82158b20a2f7fbb818ef17660b2fd5aa3a54fe49a32221ca1b9'
+USED=1223.459624 # 1223.349624 + 0.110 conservatively charged failed startup
 PRIOR_WALL=1222.034623019048
-PRIOR_DISK=119661892
+PRIOR_DISK=119754349
 f.MAXCPU=3000.-USED
 f.MAXDISK=int(.8*2**30)-PRIOR_DISK
 START=time.monotonic()
@@ -27,6 +30,9 @@ def main():
     assert os.sched_getaffinity(0)=={6} and (f.CG/'memory.swap.max').read_text().strip()=='0'
     f.check(f.CORE,f.CORE_SHA); f.check(f.CODE/'design.json',f.PLAN_SHA); f.check(f.CODE/'joint.py',f.ALGO_SHA)
     for p,h in HISTORY.items():f.check(PREV/p,h)
+    f.check(STARTUP_ONLY/'service.receipt',STARTUP_RECEIPT)
+    if any((STARTUP_ONLY/z).exists() for z in ('adopted-selection.json','reserve-seal.json','RESULT.json')):
+        raise ValueError('startup attempt completed or progressed unexpectedly')
     if (PREV/'reserve-seal.json').exists() or (PREV/'RESULT.json').exists():
         raise ValueError('reserve already produced a sealed or scored result')
     choice=f.load_json(PREV/'selection-lock.json')
@@ -56,7 +62,7 @@ def main():
     C=oldad['cost_s']['capture']; G=oldad['cost_s']['all_geometry']
     u=f.resources(); predicted=u+1.2*(550*(2*C+1.2*G)+30.)
     if predicted>f.MAXCPU:raise RuntimeError(('insufficient remaining CPU budget',predicted))
-    adopted=f.put('adopted-selection.json',dict(previous_hashes=HISTORY,frozen=f.FROZEN,choice=choice,
+    adopted=f.put('adopted-selection.json',dict(previous_hashes=HISTORY,failed_startup_receipt=STARTUP_RECEIPT,frozen=f.FROZEN,choice=choice,
       discarded_unsealed_previous_frames=True,finished_discovery_scores_reused=70,
       has_new_reserve_scores=False,used_prior_cpu_s=USED,exact_remaining_cpu_s=f.MAXCPU,
       prior_new_disk_bytes=PRIOR_DISK,remaining_new_disk_bytes=f.MAXDISK,
@@ -111,7 +117,7 @@ def main():
     f.put('RESULT.json',dict(outcome='COMPLETE_RESERVE_ONLY',locked_selection=choice,prior=HISTORY,
        adopted=adopted,seal=sr,holdout_exploratory=out,previous_new_formal_scores=70,
        this_new_formal_scores=out['actual_new_score_calls'],counts=results,
-       previous_cpu_s=USED,cpu_s=f.resources(),wall_s=time.monotonic()-START,gpu=0,production=0,sam=0,test1000=0))
+       failed_startup_receipt=STARTUP_RECEIPT,previous_cpu_s=USED,cpu_s=f.resources(),wall_s=time.monotonic()-START,gpu=0,production=0,sam=0,test1000=0))
     print('COMPLETE_RESERVE_ONLY',f.cpu(),use,flush=True)
 
 if __name__=='__main__':
