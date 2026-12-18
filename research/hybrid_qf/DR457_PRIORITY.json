@@ -1,0 +1,88 @@
+{
+  "operation": "atomically prioritize existing authorized DR457; no job/spec changes",
+  "time_beijing": "2026-12-18T11:04:03.224597+08:00",
+  "prior_position": 124,
+  "current_position": 122,
+  "anchor": "mtpd-native-20261217a-recovery",
+  "mtpd_current": true,
+  "preserved_others_order": true,
+  "prior_state_backup": "runs/ops/training-queue/pre-dr457-priority-1797563043208484242.json",
+  "spec_sha256": "de98b020187a92050addaf3153cf2f6bd80beb3506ff1f097d45121d105a0686",
+  "paused": false,
+  "before": [
+    {
+      "position": 121,
+      "id": "mtpd-native-20261217a-recovery",
+      "status": "running",
+      "stage": 0
+    },
+    {
+      "position": 122,
+      "id": "rp9-b700-20261217a-recovery",
+      "status": "queued",
+      "stage": 0
+    },
+    {
+      "position": 123,
+      "id": "astra-codino-rpn-recovery-20261218a",
+      "status": "queued",
+      "stage": 0
+    },
+    {
+      "position": 124,
+      "id": "hybrid-qf-a-dr457-20261218a",
+      "status": "queued",
+      "stage": 0
+    },
+    {
+      "position": 125,
+      "id": "hybrid-qf-b2-guidance-h600-20261218a",
+      "status": "queued",
+      "stage": 0
+    },
+    {
+      "position": 126,
+      "id": "native-detail-stage1-import-recovery-20261218a",
+      "status": "queued",
+      "stage": 0
+    }
+  ],
+  "after": [
+    {
+      "position": 121,
+      "id": "mtpd-native-20261217a-recovery",
+      "status": "running",
+      "stage": 0
+    },
+    {
+      "position": 122,
+      "id": "hybrid-qf-a-dr457-20261218a",
+      "status": "queued",
+      "stage": 0
+    },
+    {
+      "position": 123,
+      "id": "rp9-b700-20261217a-recovery",
+      "status": "queued",
+      "stage": 0
+    },
+    {
+      "position": 124,
+      "id": "astra-codino-rpn-recovery-20261218a",
+      "status": "queued",
+      "stage": 0
+    },
+    {
+      "position": 125,
+      "id": "hybrid-qf-b2-guidance-h600-20261218a",
+      "status": "queued",
+      "stage": 0
+    },
+    {
+      "position": 126,
+      "id": "native-detail-stage1-import-recovery-20261218a",
+      "status": "queued",
+      "stage": 0
+    }
+  ]
+}
