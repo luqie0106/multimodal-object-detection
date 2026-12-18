@@ -4,7 +4,7 @@
 
 ## Locked formal results
 
-All AP values below are percentages. CE = C4→ECDet; EC = ECDet→C4; EE = ECDet→ECDet. Each uses the same student, seed, image order, total 1,400 accepted optimizer/EMA updates, and frozen endpoint. Native mAP applies original Top300→class NMS70→.001→Top100. The two frozen pools each replace only the RGB ×2 slot; they use the same H600, so they are not independent confirmations.
+All AP values below are percentages. CE = C4→ECDet; EC = ECDet→C4; EE = ECDet→ECDet. Each uses the same student, seed, image order, total 1,400 accepted optimizer/EMA updates, and frozen endpoint. Native mAP applies original Top300→.001→class NMS70→Top100. The two frozen pools each replace only the RGB ×2 slot; they use the same H600, so they are not independent confirmations.
 
 | Arm / reference | Native mAP50–95 | Native AP50 | Native AP75 | Native AP90 | Native AP95 | V36-dual22-addRGB2 mAP | +ECDet2 mAP (prespecified larger pool) |
 |---|---:|---:|---:|---:|---:|---:|---:|
