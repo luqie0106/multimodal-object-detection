@@ -71,14 +71,16 @@ adaptation, subgroup selection or automatic promotion.
   `run_plan.json`. `prepare_open_set_v2_t.py` writes/validates source and plan
   bindings in `spec.json`, **does not enqueue**. Paths must be explicitly
   named from each admitted manifest. No runtime search for “latest”.
-- Producer manifest for A/H: `outcome=COMPLETE`, `files.{D,E,R}` with
-  `path`, `sha256`, `weights`, `native_forward_prec`, `size` and mature-only
-  `endpoint_id`. H additionally `native_E.{path,sha256,shares_feature_sha256}`
-  binds exact candidate rows to their same-forward E features. Pt banks are
-  dictionaries keyed by verified original stem: `rows` FP64/N×6,
-  `query_id` int64, `native_feature` N×256 (storage precision declared). E
-  B700 alone uses the approved same-forward R25 NPZ, widened to float64
-  without recomputing values. B457 must supply two normal certified exports.
+- Producer manifest A/H: `mmd-v2-same-forward-native-bank-v1`,
+  `sources.{D,E,R}` provides filename/SHA, checkpoint, exact view, precision,
+  candidate/hidden dtype, and explicit same-forward geometry path/SHA.
+  Its adjacent COMPLETE service receipt binds the manifest SHA. Mature D/R
+  require exact historical geometry across all images; mature E's FP32
+  geometry SHA is the one used by both the E bank and REF* replay. PT banks
+  are keyed by verified stem with `rows` FP64/N×6, `query_id` int64 and
+  `native_feature` N×256. B700 E alone uses the signed R25 NPZ with no
+  recomputation of stored geometry. B457 requires both normal certified
+  exports from the existing job, and will not be repeated.
 - Under queue claim the dispatcher starts a single low-priority, no-restart
   service, no substitute scheduler. It performs exact mature CPU replay
   with the existing replay guard and physical-core placement, obtains the

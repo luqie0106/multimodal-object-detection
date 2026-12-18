@@ -31,7 +31,8 @@ def _file(entry, base):
 
 
 def assemble(job, a, b, h):
-    path={"A700":a.resolve(),"B700":b.resolve(),"H600":h.resolve()}
+    path={"A700":a.resolve().parent.parent/"complete.json","B700":b.resolve(),
+          "H600":h.resolve().parent.parent/"complete.json"}
     receipt={k:_read(v) for k,v in path.items()}
     if not all(x["outcome"]=="COMPLETE" for x in receipt.values()):
         raise ValueError("three completely admitted native data cohorts required")
@@ -54,26 +55,31 @@ def assemble(job, a, b, h):
                          size=p.stat().st_size,sha256=hash_value,endpoint_id=identity)
         planned[s]["banks"][k].append(dict(path=named,sha256=hash_value))
 
-    for s,k0 in (("A","A700"),("H","H600")):
-        doc=receipt[k0]
-        if set(doc["files"])!=set(PRE):
-            raise ValueError(f"{s}: all real families must be sealed")
-        for k,x in doc["files"].items():
-            expected=W[k] if s=="A" else x["weights"]
+    for s,k0,manifest in (("A","A700",a.resolve()),("H","H600",h.resolve())):
+        doc=_read(manifest)
+        rr=receipt[k0]
+        if rr["manifest_sha256"]!=_sha(manifest) or rr["exit_code"]!=0:
+            raise ValueError(f"{s}: manifest not bound by actual terminal")
+        if doc["schema"]!="mmd-v2-same-forward-native-bank-v1" or doc["split"]!=s \
+           or doc["images"]!=(700 if s=="A" else 600) or doc["protocol"]!=PROTOCOL \
+           or set(doc["sources"])!=set(PRE):
+            raise ValueError(f"{s}: changed same-forward export contract")
+        for k,x in doc["sources"].items():
+            expected=W[k] if s=="A" else x["checkpoint_sha256"]
             identity=None if s=="A" else MATURE[k]
-            if x["weights"]!=expected or x["native_forward_prec"]!=PRE[k] \
-               or (s=="H" and x["endpoint_id"]!=identity):
-                raise ValueError(f"{s}/{k}: altered model or precision")
-            add(s,k,_file(x["path"],path[k0].parent),x["sha256"],expected,identity,x["size"])
+            if x["checkpoint_sha256"]!=expected or x["precision"]!=PRE[k].lower()+"-native" \
+               or x["view"]!="native-whole-no-flip" or x["candidate_dtype"]!="float64" \
+               or x["split"]!=s or x["kind"]!=k or x["images"]!=doc["images"]:
+                raise ValueError(f"{s}/{k}: altered model, provenance or precision")
+            if k in "DR" and x["archive_exact_all_images"]!=doc["images"]:
+                raise ValueError(f"H/{k}: old mature native geometry not exact")
+            add(s,k,_file(x["filename"],manifest.parent),x["sha256"],expected,identity)
             if s=="H":
-                endpoint[k]=dict(weights=x["weights"],endpoint_id=identity,native_forward_prec=PRE[k])
+                endpoint[k]=dict(weights=x["checkpoint_sha256"],endpoint_id=identity,native_forward_prec=PRE[k])
         if s=="H":
-            e=doc["native_E"]
-            e_native=dict(path=str(_file(e["path"],path[k0].parent)),sha256=e["sha256"],
-                same_forward_feature_sealed=(e["shares_feature_sha256"]==doc["files"]["E"]["sha256"]),
-                weights=endpoint["E"]["weights"],native_forward_prec=PRE["E"])
-            if not e_native["same_forward_feature_sealed"]:
-                raise ValueError("mature production geometry is not the E feature bank's same forward")
+            e=doc["sources"]["E"]
+            e_native=dict(path=str(_file(e["geometry_file"],manifest.parent)),sha256=e["geometry_sha256"],
+                same_forward_feature_sealed=True,weights=endpoint["E"]["weights"],native_forward_prec=PRE["E"])
 
     for k in "DR":
         cert=B["certified_exports"][k]
