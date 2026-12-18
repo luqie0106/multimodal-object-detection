@@ -18,6 +18,17 @@ W={"D":"00659103c74f26b7fcf16f10e2eb4400d18f80350c67ce6c5664a345d13866a6",
    "R":"debae63b7ca21c4446818547ad22c0ec1416c63d9d2eefeb9bb5d59d4bdc43e0"}
 PRE={"D":"FP32","E":"FP32","R":"FP16"}
 MATURE={"D":"R28_XFinal","E":"IRX_Train1400_Real","R":"RF_Native_Final"}
+MATURE_W={
+    "D":"592ccd9ca0c2e9bb4d7418f5854584cef18e0416050490514aad0b9271c136ff",
+    "E":"1eb8c4543b8855915ea87bd4a901809acdcffc7fb95d0d6aa43d67ccb6ebb826",
+    "R":"ba464af687a5f6738c31817462f98e9d407ac4db3390b416a22be0232d313896",
+}
+B_BASE=RR/"hybrid-qf-a-dr457-prep-20261218a"
+B_REPAIR=RR/"hybrid-qf-dr457-r-only-recovery-20261218a"
+B_ADMISSION=RR/"v2-train1400-b700-admission-20261218a"
+RECOVERY="Sentinel_382906d35a9481919d21da1f91a08d52"
+SLOTS={"D":"XFinal","E":"ECDet","R":"RF-native-Final"}
+ENDPOINTS={"D":"D_current_FP32_same_weight","E":"E_FP32_same_weight","R":"locked_R_exact"}
 B243={"D":"b4c0d2248004e2d2283fe173f4ae51f9c5c5e49850468a0b70a2203c81aaed49",
       "R":"2fe6fe1e26837c173bf11fe2e230bf211cbe3b835218aef07a5c011d6db169ab"}
 E_R25="2ec3187e93e60dc80f1b5a9f586aec4c314714e7b600a6cc0531950ead0220ea"
@@ -37,11 +48,30 @@ def assemble(job, a, b, h):
     if not all(x["outcome"]=="COMPLETE" for x in receipt.values()):
         raise ValueError("three completely admitted native data cohorts required")
     B=receipt["B700"]
-    if B["exit_code"]!=0 or set(B["certified_exports"])!={"D","R"}:
-        raise ValueError("B457 did not terminally seal both real exports")
+    bp={k:job0/"complete.json" for k,job0 in (("D",B_BASE),("R",B_REPAIR))}
+    actual_exits={k:_read(v) for k,v in bp.items()}
+    b_id=path["B700"].parent/"identity.json"
+    witness=_read(b_id)
+    if path["B700"].parent!=B_ADMISSION or B["exit_code"]!=0 or B["identity_sha256"]!=_sha(b_id) \
+       or witness["outcome"]!="V2_NATIVE_PRECISION_BANKS_VERIFIED" or witness["official_B700_images"]!=700 \
+       or witness["F_A_E_FP32"]["fdr_rehashed_sha256"]!=E_R25:
+        raise ValueError("unified B700 true bank identity receipt mismatch")
+    if actual_exits["D"]["outcome"]!="ENGINEERING_STOP" or actual_exits["D"]["exit_code"]!=1 \
+       or actual_exits["R"]["outcome"]!="COMPLETE" or actual_exits["R"]["exit_code"]!=0 \
+       or actual_exits["R"]["original_receipt_sha256"]!=_sha(bp["D"]):
+        raise ValueError("B457 recovered export chain not exact")
+    b_source={}
+    for k,x in actual_exits.items():
+        cert=x["certified_exports"][k]
+        if set(x["certified_exports"])!={k} or witness["D_R"][k]["source_receipt_sha256"]!=_sha(bp[k]) \
+           or witness["D_R"][k]["B457_receipt_rows"]!=cert["rows"] or not witness["D_R"][k]["B457_available"]:
+            raise ValueError("B457 individual exact certified export receipt missing")
+        b_source[k]=cert
+    if b_source["D"]["cohort"]!=b_source["R"]["cohort"]:
+        raise ValueError("B457 certified sources differ in cohort")
     planned={k:dict(coco=str(v),banks={j:[] for j in "DER"}) for k,v in SPLIT.items()}
     seen={}
-    e_native=None
+    native_replacements={}
     endpoint={}
 
     def add(s,k,p,hash_value,weights,identity=None,size=None):
@@ -62,31 +92,37 @@ def assemble(job, a, b, h):
             raise ValueError(f"{s}: manifest not bound by actual terminal")
         if doc["schema"]!="mmd-v2-same-forward-native-bank-v1" or doc["split"]!=s \
            or doc["images"]!=(700 if s=="A" else 600) or doc["protocol"]!=PROTOCOL \
-           or set(doc["sources"])!=set(PRE):
+           or set(doc["sources"])!=set(PRE) or set(rr["qualified_sources"])!=set(PRE) \
+           or rr["seal"]!=doc["source_seal"] or doc["recovery_authorization"]!=RECOVERY \
+           or doc["native_D_endpoint"]!="same_weight_current_FP32_no_archive_join":
             raise ValueError(f"{s}: changed same-forward export contract")
         for k,x in doc["sources"].items():
-            expected=W[k] if s=="A" else x["checkpoint_sha256"]
+            expected=(W if s=="A" else MATURE_W)[k]
             identity=None if s=="A" else MATURE[k]
             if x["checkpoint_sha256"]!=expected or x["precision"]!=PRE[k].lower()+"-native" \
                or x["view"]!="native-whole-no-flip" or x["candidate_dtype"]!="float64" \
-               or x["split"]!=s or x["kind"]!=k or x["images"]!=doc["images"]:
+               or x["split"]!=s or x["kind"]!=k or x["images"]!=doc["images"] \
+               or x["slot"]!=(k+"_A" if s=="A" else SLOTS[k]) or x["endpoint_contract"]!=ENDPOINTS[k] \
+               or x["same_forward_query_row"] is not True:
                 raise ValueError(f"{s}/{k}: altered model, provenance or precision")
-            if k in "DR" and x["archive_exact_all_images"]!=doc["images"]:
-                raise ValueError(f"H/{k}: old mature native geometry not exact")
+            if k=="R":
+                if x["archive_exact_all_images"]!=doc["images"] or x["historical_archive_role"]!="unchanged-exact":
+                    raise ValueError(f"{s}/{k}: unchanged native geometry not exact")
+            elif x["archive_exact_all_images"] is not None or x["historical_archive_role"]!="separate_anchor_no_feature_join":
+                raise ValueError(f"{s}/{k}: old archive used as same-forward rows")
             add(s,k,_file(x["filename"],manifest.parent),x["sha256"],expected,identity)
             if s=="H":
                 endpoint[k]=dict(weights=x["checkpoint_sha256"],endpoint_id=identity,native_forward_prec=PRE[k])
-        if s=="H":
-            e=doc["sources"]["E"]
-            e_native=dict(path=str(_file(e["geometry_file"],manifest.parent)),sha256=e["geometry_sha256"],
-                same_forward_feature_sealed=True,weights=endpoint["E"]["weights"],native_forward_prec=PRE["E"])
+                if k in "DE":
+                    native_replacements[k]=dict(path=str(_file(x["geometry_file"],manifest.parent)),sha256=x["geometry_sha256"],
+                       same_forward_feature_sealed=True,weights=endpoint[k]["weights"],native_forward_prec=PRE[k],slot=SLOTS[k])
 
     for k in "DR":
-        cert=B["certified_exports"][k]
+        cert=b_source[k]
         if cert["images"]!=457 or cert["weights"]!=W[k]:
             raise ValueError("B457 export identity or count difference")
         add("B",k,RR/f"nrf-20261217a/features-{k}B.pt",B243[k],W[k])
-        add("B",k,path["B700"].parent/f"features-{k}B457.pt",cert["sha"],W[k])
+        add("B",k,bp[k].parent/f"features-{k}B457.pt",cert["sha"],W[k])
     add("B","E",RR/"r25-b-mh-20261215/fdr.npz",E_R25,W["E"])
 
     admission=job/"archive_admission.json"
@@ -96,13 +132,15 @@ def assemble(job, a, b, h):
     _write(admission,dict(archives=seen))
     source_files=["train_open_set_v2.py","replay_open_set_v2_mature.py","service_open_set_v2.py",
                   "open_set_v2.py","der_set/setfusion.py","prepare_open_set_v2_t.py"]
-    _write(plan,dict(authorization=APPROVAL,protocol=PROTOCOL,sealed=True,
+    receipts={k:dict(path=str(v),sha256=_sha(v),outcome=receipt[k]["outcome"]) for k,v in path.items()}
+    receipts.update({f"B457_{k}":dict(path=str(v),sha256=_sha(v),outcome=actual_exits[k]["outcome"]) for k,v in bp.items()})
+    _write(plan,dict(authorization=APPROVAL,recovery_authorization=RECOVERY,protocol=PROTOCOL,sealed=True,
         evaluation_scope="mature_dual_S0",gpu_lock=str(LOCK),service_limits=LIM,
         splits=planned,archive_admission=str(admission),archive_admission_sha256=_sha(admission),
-        prerequisite_receipts={k:dict(path=str(v),sha256=_sha(v),outcome="COMPLETE") for k,v in path.items()},
+        prerequisite_receipts=receipts,
         source_files={f:_sha(SRC/f) for f in source_files},
         scene_manifest=str(ROOT/"runs/val/mmd-r4a-scene-reviewed.json"),
-        mature_s0=dict(endpoint=endpoint,native_E=e_native,replay_receipt=str(job/"result/mature_s0_replay.json")),
+        mature_s0=dict(endpoint=endpoint,native_replacements=native_replacements,replay_receipt=str(job/"result/mature_s0_replay.json")),
         training=dict(seed=372,warm_passes=4,fine_passes=8,microbatch=4,warm_lr=3e-4,fine_lr=3e-4,wd=1e-4,clip=1.),
         limits={k:dict(gpu_s=LIM["gpu_s"],reserved_bytes=LIM["reserved"]) for k in ("train","eval")}))
     subprocess.run([sys.executable,"-Bu",str(SRC/"service_open_set_v2.py"),

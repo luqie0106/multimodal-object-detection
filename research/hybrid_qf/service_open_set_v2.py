@@ -10,10 +10,11 @@ import subprocess as sp
 import sys
 import time
 
-ID="v2-train1400-stage-t-20261218a"
+ID="v2-train1400-stage-t-dref-20261219a"
 UNIT="mmd-"+ID+".service"
 APPROVAL="Sentinel_8fd990d18804819188a45ae5178682cd"
 PROTOCOL="4b9661832a3a7ab127f1ee8f36c18a6ec0616a2d"
+RECOVERY="Sentinel_382906d35a9481919d21da1f91a08d52"
 LIM=dict(gpu_s=2700,cpu_core_s=3900,wall_s=4500,ram=7<<30,reserved=5<<30,swap=0,disk=int(.9*(1<<30)))
 ROOT=Path.cwd().resolve()
 QUEUE=ROOT/"runs/ops/training-queue"
@@ -59,7 +60,7 @@ def sealed(job,tag):
     for name,v in d["source_files"].items():
         if _sha(SRC/name)!=v:
             raise ValueError("source hash changed: "+name)
-    if set(d["prerequisite_receipts"])!={"A700","B700","H600"}:
+    if d["recovery_authorization"]!=RECOVERY or set(d["prerequisite_receipts"])!={"A700","B700","H600","B457_D","B457_R"}:
         raise ValueError("all 3 admitted cohorts required")
     for k,receipt in d["prerequisite_receipts"].items():
         q=Path(receipt["path"])

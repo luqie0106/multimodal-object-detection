@@ -63,21 +63,36 @@ def replay(plan, dest, plan_sha256):
         if e["endpoint_id"]!=eid or e["native_forward_prec"]!=prec \
            or not e["weights"].startswith(weight_pre) or len(e["weights"])!=64:
             raise ValueError(f"{k}: not the approved mature slot")
-    # E geometry JSON carries the same-forward export seal, not a second
-    # rewritten or independently computed candidate bank.
-    ef=upstream["native_E"]
-    if ef["weights"]!=endpoint["E"]["weights"] or ef["native_forward_prec"]!="FP32" \
-       or not ef["same_forward_feature_sealed"] or sha(ef["path"])!=ef["sha256"]:
-        raise ValueError("E is not the approved frame-identity-pinned FP32 capture")
+    # D/E geometry JSON carries the true same-forward export seals. Keep the
+    # old snapshots separately exact; neither lends features to new proposals.
+    slots={"D":"XFinal","E":"ECDet"}
+    replace=upstream["native_replacements"]
+    if set(replace)!=set(slots):
+        raise ValueError("the approved new mature endpoint changes D and E only")
+    for k,f in replace.items():
+        if f["weights"]!=endpoint[k]["weights"] or f["native_forward_prec"]!="FP32" \
+           or f["slot"]!=slots[k] or f["same_forward_feature_sealed"] is not True or sha(f["path"])!=f["sha256"]:
+            raise ValueError(f"{k} is not the approved same-forward FP32 slot")
     if sha(CORE)!=CORE_SHA:
         raise ValueError("pinned mature replay source changed")
     spec=importlib.util.spec_from_file_location("v2_exact_mature_core",CORE)
     core=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(core)
     from e05_competition_eval import valid_box
-    doc=_read(ef["path"])
-    e=core.take(doc,selector="rows" if "rows" in doc else "",thr=.7,minp=.001)
-    if set(e)!=set(core.stems) or len(e)!=600 or len(core.streams)!=25:
+    replacements={}
+    for k,f in replace.items():
+        doc=_read(f["path"])
+        if k=="D":
+            d=[r for r in core.records if r["name"]==slots["D"]]
+            if len(d)!=1 or d[0]["nms"]!=.7:
+                raise ValueError("original XFinal native ingress changed")
+            # Exact original XFinal bank ingress, not E's distinct prefilter.
+            replacements[k]=core.take(doc,thr=d[0]["nms"],minp=0.)
+        else:
+            replacements[k]=core.take(doc,thr=.7,minp=.001)
+        if set(replacements[k])!=set(core.stems) or len(replacements[k])!=600:
+            raise ValueError(f"{k} does not exactly cover H600")
+    if len(core.streams)!=25:
         raise ValueError("incomplete mature 25-stream H600 coverage")
     # Core has already verified the five files via Ev.checked. Record each
     # identity rather than treating a new head or new witness as compatible.
@@ -90,9 +105,10 @@ def replay(plan, dest, plan_sha256):
             raise ValueError(f"{pool}: changed old BF16 S0")
         core.switch(pool)
         pp_fixed=core.streams
-        idx=core.ix["ECDet"]
+        indices={k:core.ix[v] for k,v in slots.items()}
+        assert core.ww[indices["D"]]==4. and core.ww[indices["E"]]==2. and core.ww[core.ix["RF"]]==4.
         keep_fingerprint=hashlib.sha256((CORE_SHA+anchor+head+str([
-            (n,float(core.ww[i])) for i,(n,_,_) in enumerate(pp_fixed) if i!=idx
+            (n,float(core.ww[i])) for i,(n,_,_) in enumerate(pp_fixed) if i not in indices.values()
         ])).encode()).hexdigest()
         pred, changed = {},0
         for j,stem in enumerate(core.stems):
@@ -102,9 +118,9 @@ def replay(plan, dest, plan_sha256):
             old=core.compose(pp,stem,"REF")["REF"]
             if old!=core.refs[pool][stem]:
                 raise ValueError(f"{pool}/{stem}: old BF16 S0 exact replay failure")
-            # Replace only this object reference in the list. The 24 others
-            # (including original D/R) and all witness/credit inputs persist.
-            pp[idx]=e[stem]
+            # The other 23 candidates, including RF, and witnesses are untouched.
+            for k,i in indices.items():
+                pp[i]=replacements[k][stem]
             fixed=core.compose(pp,stem,"REF")["REF"]
             if len(fixed)>100 or not all(valid_box(b) and b.confidence>=.001 for b in fixed):
                 raise ValueError("unusable REF* S0 rows")
@@ -117,10 +133,10 @@ def replay(plan, dest, plan_sha256):
         result[pool]=dict(old_anchor_path=str(old_path),old_anchor_sha256=anchor,
             old_replayed_sha256=anchor,old_anchor_exact=True,exact_equality_images=600,
             same_endpoint_path=str(dest_path),same_endpoint_sha256=sha(dest_path),
-            actual_realcredit_sha256=head,realcredit_artifact_shas=rc,marked_E_changed_images=changed,
+            actual_realcredit_sha256=head,realcredit_artifact_shas=rc,marked_D_E_endpoint_changed_images=changed,
             nonreplaced_slots_digest=keep_fingerprint,slot_count=25,total_weight=float(core.ww.sum()))
     _seal_json(dest/"mature_s0_replay.json",dict(scope="mature_dual_S0",pools=result,endpoint=endpoint,
-               other_slots_and_credit_frozen=True,only_coordinate_endpoint_change="E_FP32",source_sha=CORE_SHA,
+               other_slots_and_credit_frozen=True,only_coordinate_endpoint_change="D_E_same_forward_FP32",source_sha=CORE_SHA,
                plan_sha256=plan_sha256,stems=sorted(core.stems)))
 
 
