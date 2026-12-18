@@ -502,7 +502,7 @@ def run_score(p,ident,out):
         scores[pool]={};ledger[pool]={}
         for group,cohort in groups.items():
             official={s:gt[s] for s in cohort}
-            scored={arm:{s:_boxes(pred[arm][s]) for s in cohort} for arm in members}
+            scored={arm:{s:_boxes(members[arm][s]) for s in cohort} for arm in members}
             scores[pool][group]={arm:score_competition(official,rows) for arm,rows in scored.items()}
             if pool in POOLS:
                 ref=_tp(official,scored["REF_endpoint"])

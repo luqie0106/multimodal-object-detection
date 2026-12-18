@@ -12,10 +12,11 @@ import time
 ROOT=Path.cwd()
 OLD=ROOT/"runs/research/v2-train1400-stage-t-dref-reader-20261219a"
 ME=Path(__file__).resolve().parent
-ID="v2-train1400-stage-t-score-only-affinity-20261219a"
+ID="v2-train1400-stage-t-score-only-index-20261219a"
 SOURCE_SHA="24edfc11c8fe51ce13d95462d478a7d930aff49441d8f8b0ce1626900cba4eb8"
 PLAN_SHA="d4be673beb9676b5b5cfcebbdc12e5f673792370b15d3c6de34bc85c99c6ea3b"
 TERMINAL_SHA="1a8fb3df831e1f06ace19bc6596a85288b107e829c8da5fe5a670ebfc519550a"
+INTERMEDIATE_STOP="34d09c7e26d5a6fea7d4f5b2127081f8175120cfd2d710e8863ae859b9440ab8"
 BEFORE=b"0c57974a0a4e56f102a8da8deffcb10e99875bccddc73449291133ade304d"
 CANONICAL=b"0c57974a0a4e56f102a8da8deffcb10e99875bccddc73449291139133ade304d"
 REPLAY_SHA="a074de6cf661f7af010f9d96f2587db69cc79f81fb1bb58ad88e511d317b9e8e"
@@ -63,7 +64,13 @@ def main():
     before=read(r);error=None;ret=None;new=ME/"result";new.mkdir(exist_ok=False)
     def on_term(n,_):raise InterruptedError(n)
     signal.signal(signal.SIGTERM,on_term)
-    ac=4.1;aw=11.0 # conservatively charge identity diagnosis and enrollment
+    interrupted=ROOT/"runs/research/v2-train1400-stage-t-score-only-affinity-20261219a"
+    intermediate=read(interrupted/"complete.json")
+    assert sha(interrupted/"complete.json")==INTERMEDIATE_STOP and intermediate["gpu_lock_s"]==0
+    assert intermediate["output_sha256"] is None and intermediate["score_exit_code"]==1
+    ac=intermediate["charged_cpu_core_s"]+3.0
+    aw=intermediate["charged_wall_s"]+7.0
+    disk_prev=intermediate["cumulative_T_disk_bytes"]
     record={}
     try:
         assert sha(p)==PLAN_SHA and sha(r)==TERMINAL_SHA
@@ -79,14 +86,16 @@ def main():
         assert asserted["H"]==CANONICAL.decode()
         orig=OLD/"source/train_open_set_v2.py";sc=ME/"train_open_set_v2_score.py"
         b=orig.read_bytes();assert sha(orig)==SOURCE_SHA and b.count(BEFORE)==1
-        assert sc.read_bytes()==b.replace(BEFORE,CANONICAL,1)
+        ord_old=b'scored={arm:{s:_boxes(pred[arm][s]) for s in cohort} for arm in members}'
+        ord_new=b'scored={arm:{s:_boxes(members[arm][s]) for s in cohort} for arm in members}'
+        assert b.count(ord_old)==1 and sc.read_bytes()==b.replace(BEFORE,CANONICAL,1).replace(ord_old,ord_new,1)
         for name,digest in INPUTS.items():
             src=OLD/"result"/name
             assert sha(src)==digest
             if name in ("H_eval.json","H_predictions.json.gz","H_selection.json.gz"):(new/name).symlink_to(src)
         assert read(OLD/"result/train_complete.json")["updates"]=={"A_to_B":2100,"B_only":2100}
         assert read(OLD/"result/H_eval.json")["plan_sha256"]==PLAN_SHA
-        record=dict(original_plan_sha256=PLAN_SHA,old_terminal_sha256=TERMINAL_SHA,
+        record=dict(original_plan_sha256=PLAN_SHA,old_terminal_sha256=TERMINAL_SHA,intermediate_score_stop_sha256=INTERMEDIATE_STOP,
            annotation_sha256=sha(truth),scorer_sha256=sha(sc),original_replay_receipt_sha256=REPLAY_SHA,inputs_sha256=INPUTS)
         write(ME/"score_admission.json",record)
         with (ROOT/"runs/ops/cpu-sidecar-guard-20261217a/replay-heavy.lock").open("r+") as lock:
@@ -124,7 +133,7 @@ def main():
             cumulative_T_gpu_s=before["cumulative_T_gpu_s"],full_chain_gpu_s=before["cumulative_gpu_s"],
             gpu_lock_s=0.,memory_peak=rss,swap_peak=int((g/"memory.swap.peak").read_text()),
             output_sha256=sha(new/"H_results.json") if (new/"H_results.json").is_file() else None,
-            cumulative_T_disk_bytes=before["cumulative_T_disk_bytes"]+ds)
+            cumulative_T_disk_bytes=disk_prev+ds)
         write(ME/"complete.json",d)
         print(json.dumps(d),flush=True)
     return int(error is not None)
