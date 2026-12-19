@@ -52,6 +52,7 @@ def checked_ready(tag):
     must(z['approval']==AUTH and z['budget']==LIMIT and SOURCE==OUT/'source','wrong approved scope or deployment')
     for name,h in z['files'].items():checked(SOURCE/name,h)
     for name,h in z['asset_checks'].items():checked(ROOT/name,h)
+    for name,h in z['cold_receipts'].items():checked(OUT/name,h)
     return z
 def live_gpu():
     q=rd(Q)
@@ -61,7 +62,9 @@ def live_gpu():
          z[0]['spec'].get('authorization')==AUTH,'not live approved exact native queue task')
     return z[0]
 def gpu_child(root,out):
-    must(root==ROOT and out==OUT and cg().name==GPUUNIT and os.getenv('CUDA_VISIBLE_DEVICES')=='0',
+    unit=os.environ.get('MMD_EXPERT_GPUUNIT')
+    must(root==ROOT and out==OUT and unit in (GPUUNIT,GPUUNIT.replace('.service','-r1.service'))
+         and cg().name==unit and os.getenv('CUDA_VISIBLE_DEVICES')=='0',
          'outside exact service/GPU')
     r=live_gpu()
     fd=int(os.environ['MMD_EXPERT_PARENT_FD']); p=Path(f"/proc/{r['pid']}/fd/{fd}")
@@ -145,6 +148,7 @@ def gpu(tag,resuming=False):
     fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
     pdeb=prep_debit()
     d=recover_debit() if resuming else dict(gpu=0.,cpu=0.,wall=0.)
+    unit=GPUUNIT.replace('.service','-r1.service') if resuming else GPUUNIT
     stop=begin+min(LIMIT['gpu_seconds']-d['gpu']-lock_seconds,LIMIT['wall_seconds']-d['wall']-pdeb['active_wall_s'])-12
     cpu_left=LIMIT['cpu_core_seconds']-pdeb['cpu_core_s']-d['cpu']
     rv=None;err=None
@@ -156,7 +160,7 @@ def gpu(tag,resuming=False):
                 receipt=lambda x:print('HOST',x,flush=True),timeout=15,memory_limit=9*G,minimum_memory=9*G,
                 minimum_available=10*G,swap_limit=0,requested_swap=0)
             left=int(stop-time.monotonic())
-            command=svc(GPUUNIT,dict(CUDA_VISIBLE_DEVICES=0,MMD_QUEUE_RUN_TOKEN=z['run_token'],
+            command=svc(unit,dict(CUDA_VISIBLE_DEVICES=0,MMD_QUEUE_RUN_TOKEN=z['run_token'],MMD_EXPERT_GPUUNIT=unit,
                 MMD_EXPERT_PARENT_FD=fd,MMD_EXPERT_CUMULATIVE_DEADLINE=stop,MMD_EXPERT_CPU_LEFT=cpu_left),
                 ['MemoryMax=9G','CPUQuota=200%','CPUAffinity=2 3',
                  'RuntimeMaxSec='+str(left),'LimitFSIZE='+str(2*G)],
@@ -164,10 +168,10 @@ def gpu(tag,resuming=False):
             rv=sp.run(command,timeout=left+4).returncode
     except Exception as e:err=repr(e)
     finally:
-        s=properties(GPUUNIT)
+        s=properties(unit)
         if not drained(s):
-            sp.run(['systemctl','--user','stop',GPUUNIT],timeout=7,check=False)
-            s=properties(GPUUNIT)
+            sp.run(['systemctl','--user','stop',unit],timeout=7,check=False)
+            s=properties(unit)
         safe=drained(s) and not driver()
         elapsed=time.monotonic()-begin+lock_seconds+d['gpu']
         cv=str(s.get('CPUUsageNSec',''))

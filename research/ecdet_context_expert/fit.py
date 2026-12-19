@@ -100,7 +100,8 @@ def fit(root,arm,out,permit):
         and 0<z['fit_seconds']<=c['proposed_hard_limit']['gpu_seconds'] and z['explicit_gpu_authorization'] is True)
     assert os.getenv('INVOCATION_ID') and os.getenv('CUDA_VISIBLE_DEVICES')=='0' and out.parent.is_dir()
     cg=Path('/sys/fs/cgroup')/next(s[3:].lstrip('/') for s in Path('/proc/self/cgroup').read_text().splitlines() if s.startswith('0::'))
-    assert cg.name==z['expected_unit'] and (cg/'memory.swap.max').read_text().strip()=='0'
+    assert cg.name==os.environ.get('MMD_EXPERT_GPUUNIT') and cg.name in (z['expected_unit'],z['expected_unit'].replace('.service','-r1.service'))
+    assert (cg/'memory.swap.max').read_text().strip()=='0'
     assert 0<int((cg/'memory.max').read_text())<=c['proposed_hard_limit']['memory_bytes']
     from runtime import gpu_child,parent_verified
     gpu_child(root,out.parent.parent)
