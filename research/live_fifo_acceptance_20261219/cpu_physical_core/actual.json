@@ -1,0 +1,1214 @@
+{
+  "begin": "2026-12-19T14:40:42.547517+08:00",
+  "units": {
+    "mmd-afternoon-native-follow-20261219a.service": {
+      "ActiveState": "active",
+      "InvocationID": "5fbf7ee395334430a9d39667a1d5f301",
+      "MainPID": "58888",
+      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-afternoon-native-follow-20261219a.service",
+      "CPUQuotaPerSecUSec": "50ms",
+      "AllowedCPUs": "7",
+      "CPUAffinity": "7",
+      "proc_mask": "7"
+    },
+    "mmd-cpu-sidecar-guard-20261217a.service": {
+      "ActiveState": "active",
+      "InvocationID": "b0d847eed78a46dfa5f7932b25f5147f",
+      "MainPID": "53330",
+      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-cpu-sidecar-guard-20261217a.service",
+      "CPUQuotaPerSecUSec": "100ms",
+      "AllowedCPUs": "",
+      "CPUAffinity": "",
+      "proc_mask": "0-15"
+    },
+    "mmd-training-queue.service": {
+      "ActiveState": "active",
+      "InvocationID": "e76a550bf5ee4c8391481f555f14f3cd",
+      "MainPID": "7908",
+      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-training-queue.service",
+      "CPUQuotaPerSecUSec": "infinity",
+      "AllowedCPUs": "",
+      "CPUAffinity": "",
+      "proc_mask": "0-15"
+    },
+    "tx-monitor-xray.service": {
+      "ActiveState": "active",
+      "InvocationID": "d992f39043e246b1893a82de0516b61b",
+      "MainPID": "7809",
+      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/tx-monitor-xray.service",
+      "CPUQuotaPerSecUSec": "infinity",
+      "AllowedCPUs": "",
+      "CPUAffinity": "",
+      "proc_mask": "0-15"
+    },
+    "mmd-astra-h2x-step52-e10-20261219a-train.service": {
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "MainPID": "0",
+      "ControlGroup": "",
+      "CPUQuotaPerSecUSec": "infinity",
+      "AllowedCPUs": "",
+      "CPUAffinity": ""
+    },
+    "mmd-swinl-e6-transfer-lineage-20261219a.service": {
+      "ActiveState": "failed",
+      "InvocationID": "835abe4116a9441ebbd020019ff3e03b",
+      "MainPID": "0",
+      "ControlGroup": "",
+      "CPUQuotaPerSecUSec": "1s",
+      "AllowedCPUs": "6",
+      "CPUAffinity": "6"
+    },
+    "mmd-ecdet-context-wbf-bypass-20261219a.service": {
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "MainPID": "0",
+      "ControlGroup": "",
+      "CPUQuotaPerSecUSec": "infinity",
+      "AllowedCPUs": "",
+      "CPUAffinity": ""
+    },
+    "mmd-swinl-e6-native-box-bypass-20261219a.service": {
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "MainPID": "0",
+      "ControlGroup": "",
+      "CPUQuotaPerSecUSec": "infinity",
+      "AllowedCPUs": "",
+      "CPUAffinity": ""
+    }
+  },
+  "topology": {
+    "0": "0,8",
+    "1": "1,9",
+    "2": "2,10",
+    "3": "3,11",
+    "4": "4,12",
+    "5": "5,13",
+    "6": "6,14",
+    "7": "7,15",
+    "8": "0,8",
+    "9": "1,9",
+    "10": "2,10",
+    "11": "3,11",
+    "12": "4,12",
+    "13": "5,13",
+    "14": "6,14",
+    "15": "7,15"
+  },
+  "intervals": [
+    {
+      "time": "2026-12-19T14:40:52.548364+08:00",
+      "dt": 10.000851409000461,
+      "busy": {
+        "cpu": 0.4379,
+        "cpu0": 0.1001,
+        "cpu1": 0.6018,
+        "cpu2": 0.501,
+        "cpu3": 2.8056,
+        "cpu4": 0.4012,
+        "cpu5": 0.8024,
+        "cpu6": 0.5005,
+        "cpu7": 0.2,
+        "cpu8": 0.1001,
+        "cpu9": 0.0,
+        "cpu10": 0.0,
+        "cpu11": 0.2002,
+        "cpu12": 0.0999,
+        "cpu13": 0.1998,
+        "cpu14": 0.1001,
+        "cpu15": 0.2997
+      },
+      "host": {
+        "cpu": {
+          "some": {
+            "avg10": 22.53,
+            "avg60": 11.51,
+            "avg300": 6.82,
+            "total": 388325789
+          },
+          "full": {
+            "avg10": 0.0,
+            "avg60": 0.0,
+            "avg300": 0.0,
+            "total": 0
+          }
+        },
+        "io": {
+          "some": {
+            "avg10": 0.08,
+            "avg60": 0.02,
+            "avg300": 0.0,
+            "total": 61919824
+          },
+          "full": {
+            "avg10": 0.0,
+            "avg60": 0.0,
+            "avg300": 0.0,
+            "total": 60121000
+          }
+        },
+        "memory": {
+          "some": {
+            "avg10": 0.0,
+            "avg60": 0.0,
+            "avg300": 0.0,
+            "total": 263403
+          },
+          "full": {
+            "avg10": 0.0,
+            "avg60": 0.0,
+            "avg300": 0.0,
+            "total": 258189
+          }
+        }
+      },
+      "host_cpu_some_pct_over_interval": 21.86996797124295,
+      "cgroup_delta": {
+        "mmd-afternoon-native-follow-20261219a.service": {
+          "mean_cores": 0.0,
+          "periods": 0,
+          "n_throttled": 0,
+          "throttled_usec": 0,
+          "psi": {
+            "some": {
+              "avg10": 0.0,
+              "avg60": 0.0,
+              "avg300": 0.0,
+              "total": 560190
+            },
+            "full": {
+              "avg10": 0.0,
+              "avg60": 0.0,
+              "avg300": 0.0,
+              "total": 560190
+            }
+          },
+          "cpu_max": "5000 100000",
+          "cpuset": null
+        },
+        "app_slice": {
+          "mean_cores": 0.010413,
+          "periods": 0,
+          "n_throttled": 0,
+          "throttled_usec": 0,
+          "psi": {
+            "some": {
+              "avg10": 26.66,
+              "avg60": 12.43,
+              "avg300": 7.16,
+              "total": 394491364
+            },
+            "full": {
+              "avg10": 26.58,
+              "avg60": 12.39,
+              "avg300": 7.15,
+              "total": 374594202
+            }
+          },
+          "cpu_max": "max 100000",
+          "cpuset": null
+        },
+        "service_manager": {
+          "mean_cores": 0.01513,
+          "periods": 0,
+          "n_throttled": 0,
+          "throttled_usec": 0,
+          "psi": {
+            "some": {
+              "avg10": 22.7,
+              "avg60": 12.1,
+              "avg300": 7.25,
+              "total": 408442429
+            },
+            "full": {
+              "avg10": 22.63,
+              "avg60": 12.06,
+              "avg300": 7.23,
+              "total": 387948043
+            }
+          },
+          "cpu_max": "max 100000",
+          "cpuset": null
+        },
+        "mmd-cpu-sidecar-guard-20261217a.service": {
+          "mean_cores": 0.002107,
+          "periods": 5,
+          "n_throttled": 1,
+          "throttled_usec": 50933,
+          "psi": {
+            "some": {
+              "avg10": 0.22,
+              "avg60": 0.05,
+              "avg300": 0.01,
+              "total": 2732837
+            },
+            "full": {
+              "avg10": 0.22,
+              "avg60": 0.05,
+              "avg300": 0.01,
+              "total": 2732791
+            }
+          },
+          "cpu_max": "10000 100000",
+          "cpuset": null
+        },
+        "mmd-training-queue.service": {
+          "mean_cores": 0.006879,
+          "periods": 0,
+          "n_throttled": 0,
+          "throttled_usec": 0,
+          "psi": {
+            "some": {
+              "avg10": 0.0,
+              "avg60": 0.0,
+              "avg300": 0.0,
+              "total": 379813
+            },
+            "full": {
+              "avg10": 0.0,
+              "avg60": 0.0,
+              "avg300": 0.0,
+              "total": 379813
+            }
+          },
+          "cpu_max": "max 100000",
+          "cpuset": null
+        },
+        "tx-monitor-xray.service": {
+          "mean_cores": 0.0,
+          "periods": 0,
+          "n_throttled": 0,
+          "throttled_usec": 0,
+          "psi": {
+            "some": {
+              "avg10": 0.0,
+              "avg60": 0.0,
+              "avg300": 0.0,
+              "total": 869
+            },
+            "full": {
+              "avg10": 0.0,
+              "avg60": 0.0,
+              "avg300": 0.0,
+              "total": 866
+            }
+          },
+          "cpu_max": "max 100000",
+          "cpuset": null
+        }
+      },
+      "memGiB": 12.546,
+      "swap_delta": [
+        0,
+        0
+      ],
+      "current_original_psi_gate": false
+    },
+    {
+      "time": "2026-12-19T14:41:02.548416+08:00",
+      "dt": 10.000052613000662,
+      "busy": {
+        "cpu": 0.5316,
+        "cpu0": 0.0,
+        "cpu1": 0.6018,
+        "cpu2": 0.1,
+        "cpu3": 0.7014,
+        "cpu4": 0.1001,
+        "cpu5": 0.5015,
+        "cpu6": 0.2002,
+        "cpu7": 0.1,
+        "cpu8": 0.0,
+        "cpu9": 5.7,
+        "cpu10": 0.0,
+        "cpu11": 0.1001,
+        "cpu12": 0.0,
+        "cpu13": 0.0,
+        "cpu14": 0.0,
+        "cpu15": 0.0
+      },
+      "host": {
+        "cpu": {
+          "some": {
+            "avg10": 8.37,
+            "avg60": 9.77,
+            "avg300": 6.6,
+            "total": 388338486
+          },
+          "full": {
+            "avg10": 0.0,
+            "avg60": 0.0,
+            "avg300": 0.0,
+            "total": 0
+          }
+        },
+        "io": {
+          "some": {
+            "avg10": 0.02,
+            "avg60": 0.02,
+            "avg300": 0.0,
+            "total": 61953283
+          },
+          "full": {
+            "avg10": 0.0,
+            "avg60": 0.0,
+            "avg300": 0.0,
+            "total": 60153772
+          }
+        },
+        "memory": {
+          "some": {
+            "avg10": 0.0,
+            "avg60": 0.0,
+            "avg300": 0.0,
+            "total": 263403
+          },
+          "full": {
+            "avg10": 0.0,
+            "avg60": 0.0,
+            "avg300": 0.0,
+            "total": 258189
+          }
+        }
+      },
+      "host_cpu_some_pct_over_interval": 0.12696933197624527,
+      "cgroup_delta": {
+        "mmd-afternoon-native-follow-20261219a.service": {
+          "mean_cores": 0.0,
+          "periods": 0,
+          "n_throttled": 0,
+          "throttled_usec": 0,
+          "psi": {
+            "some": {
+              "avg10": 0.0,
+              "avg60": 0.0,
+              "avg300": 0.0,
+              "total": 560190
+            },
+            "full": {
+              "avg10": 0.0,
+              "avg60": 0.0,
+              "avg300": 0.0,
+              "total": 560190
+            }
+          },
+          "cpu_max": "5000 100000",
+          "cpuset": null
+        },
+        "app_slice": {
+          "mean_cores": 0.009405,
+          "periods": 0,
+          "n_throttled": 0,
+          "throttled_usec": 0,
+          "psi": {
+            "some": {
+              "avg10": 9.89,
+              "avg60": 10.55,
+              "avg300": 6.93,
+              "total": 394491684
+            },
+            "full": {
+              "avg10": 9.86,
+              "avg60": 10.52,
+              "avg300": 6.91,
+              "total": 374594522
+            }
+          },
+          "cpu_max": "max 100000",
+          "cpuset": null
+        },
+        "service_manager": {
+          "mean_cores": 0.012568,
+          "periods": 0,
+          "n_throttled": 0,
+          "throttled_usec": 0,
+          "psi": {
+            "some": {
+              "avg10": 8.35,
+              "avg60": 10.25,
+              "avg300": 7.01,
+              "total": 408442836
+            },
+            "full": {
+              "avg10": 8.33,
+              "avg60": 10.21,
+              "avg300": 6.99,
+              "total": 387948450
+            }
+          },
+          "cpu_max": "max 100000",
+          "cpuset": null
+        },
+        "mmd-cpu-sidecar-guard-20261217a.service": {
+          "mean_cores": 0.00209,
+          "periods": 5,
+          "n_throttled": 1,
+          "throttled_usec": 0,
+          "psi": {
+            "some": {
+              "avg10": 0.08,
+              "avg60": 0.04,
+              "avg300": 0.0,
+              "total": 2732927
+            },
+            "full": {
+              "avg10": 0.08,
+              "avg60": 0.04,
+              "avg300": 0.0,
+              "total": 2732881
+            }
+          },
+          "cpu_max": "10000 100000",
+          "cpuset": null
+        },
+        "mmd-training-queue.service": {
+          "mean_cores": 0.007302,
+          "periods": 0,
+          "n_throttled": 0,
+          "throttled_usec": 0,
+          "psi": {
+            "some": {
+              "avg10": 0.0,
+              "avg60": 0.0,
+              "avg300": 0.0,
+              "total": 380138
+            },
+            "full": {
+              "avg10": 0.0,
+              "avg60": 0.0,
+              "avg300": 0.0,
+              "total": 380138
+            }
+          },
+          "cpu_max": "max 100000",
+          "cpuset": null
+        },
+        "tx-monitor-xray.service": {
+          "mean_cores": 0.0,
+          "periods": 0,
+          "n_throttled": 0,
+          "throttled_usec": 0,
+          "psi": {
+            "some": {
+              "avg10": 0.0,
+              "avg60": 0.0,
+              "avg300": 0.0,
+              "total": 869
+            },
+            "full": {
+              "avg10": 0.0,
+              "avg60": 0.0,
+              "avg300": 0.0,
+              "total": 866
+            }
+          },
+          "cpu_max": "max 100000",
+          "cpuset": null
+        }
+      },
+      "memGiB": 12.1733,
+      "swap_delta": [
+        0,
+        0
+      ],
+      "current_original_psi_gate": false
+    },
+    {
+      "time": "2026-12-19T14:41:12.548391+08:00",
+      "dt": 9.999973640999087,
+      "busy": {
+        "cpu": 0.3129,
+        "cpu0": 0.1,
+        "cpu1": 1.002,
+        "cpu2": 0.2006,
+        "cpu3": 0.8016,
+        "cpu4": 0.6,
+        "cpu5": 1.2048,
+        "cpu6": 0.4004,
+        "cpu7": 0.1001,
+        "cpu8": 0.1998,
+        "cpu9": 0.1002,
+        "cpu10": 0.1,
+        "cpu11": 0.2,
+        "cpu12": 0.0,
+        "cpu13": 0.0,
+        "cpu14": 0.2002,
+        "cpu15": 0.0
+      },
+      "host": {
+        "cpu": {
+          "some": {
+            "avg10": 3.2,
+            "avg60": 8.3,
+            "avg300": 6.38,
+            "total": 388373640
+          },
+          "full": {
+            "avg10": 0.0,
+            "avg60": 0.0,
+            "avg300": 0.0,
+            "total": 0
+          }
+        },
+        "io": {
+          "some": {
+            "avg10": 0.0,
+            "avg60": 0.01,
+            "avg300": 0.0,
+            "total": 61987628
+          },
+          "full": {
+            "avg10": 0.0,
+            "avg60": 0.0,
+            "avg300": 0.0,
+            "total": 60187665
+          }
+        },
+        "memory": {
+          "some": {
+            "avg10": 0.0,
+            "avg60": 0.0,
+            "avg300": 0.0,
+            "total": 263403
+          },
+          "full": {
+            "avg10": 0.0,
+            "avg60": 0.0,
+            "avg300": 0.0,
+            "total": 258189
+          }
+        }
+      },
+      "host_cpu_some_pct_over_interval": 0.35154092662676056,
+      "cgroup_delta": {
+        "mmd-afternoon-native-follow-20261219a.service": {
+          "mean_cores": 1.9e-05,
+          "periods": 0,
+          "n_throttled": 0,
+          "throttled_usec": 0,
+          "psi": {
+            "some": {
+              "avg10": 0.0,
+              "avg60": 0.0,
+              "avg300": 0.0,
+              "total": 560190
+            },
+            "full": {
+              "avg10": 0.0,
+              "avg60": 0.0,
+              "avg300": 0.0,
+              "total": 560190
+            }
+          },
+          "cpu_max": "5000 100000",
+          "cpuset": null
+        },
+        "app_slice": {
+          "mean_cores": 0.010097,
+          "periods": 0,
+          "n_throttled": 0,
+          "throttled_usec": 0,
+          "psi": {
+            "some": {
+              "avg10": 3.79,
+              "avg60": 8.97,
+              "avg300": 6.7,
+              "total": 394522333
+            },
+            "full": {
+              "avg10": 3.78,
+              "avg60": 8.94,
+              "avg300": 6.69,
+              "total": 374625170
+            }
+          },
+          "cpu_max": "max 100000",
+          "cpuset": null
+        },
+        "service_manager": {
+          "mean_cores": 0.013692,
+          "periods": 0,
+          "n_throttled": 0,
+          "throttled_usec": 0,
+          "psi": {
+            "some": {
+              "avg10": 3.17,
+              "avg60": 8.7,
+              "avg300": 6.78,
+              "total": 408471447
+            },
+            "full": {
+              "avg10": 3.16,
+              "avg60": 8.67,
+              "avg300": 6.76,
+              "total": 387977061
+            }
+          },
+          "cpu_max": "max 100000",
+          "cpuset": null
+        },
+        "mmd-cpu-sidecar-guard-20261217a.service": {
+          "mean_cores": 0.002206,
+          "periods": 5,
+          "n_throttled": 1,
+          "throttled_usec": 47232,
+          "psi": {
+            "some": {
+              "avg10": 0.47,
+              "avg60": 0.13,
+              "avg300": 0.02,
+              "total": 2774457
+            },
+            "full": {
+              "avg10": 0.47,
+              "avg60": 0.13,
+              "avg300": 0.02,
+              "total": 2774411
+            }
+          },
+          "cpu_max": "10000 100000",
+          "cpuset": null
+        },
+        "mmd-training-queue.service": {
+          "mean_cores": 0.007727,
+          "periods": 0,
+          "n_throttled": 0,
+          "throttled_usec": 0,
+          "psi": {
+            "some": {
+              "avg10": 0.0,
+              "avg60": 0.0,
+              "avg300": 0.0,
+              "total": 380442
+            },
+            "full": {
+              "avg10": 0.0,
+              "avg60": 0.0,
+              "avg300": 0.0,
+              "total": 380442
+            }
+          },
+          "cpu_max": "max 100000",
+          "cpuset": null
+        },
+        "tx-monitor-xray.service": {
+          "mean_cores": 0.0,
+          "periods": 0,
+          "n_throttled": 0,
+          "throttled_usec": 0,
+          "psi": {
+            "some": {
+              "avg10": 0.0,
+              "avg60": 0.0,
+              "avg300": 0.0,
+              "total": 869
+            },
+            "full": {
+              "avg10": 0.0,
+              "avg60": 0.0,
+              "avg300": 0.0,
+              "total": 866
+            }
+          },
+          "cpu_max": "max 100000",
+          "cpuset": null
+        }
+      },
+      "memGiB": 12.1763,
+      "swap_delta": [
+        0,
+        0
+      ],
+      "current_original_psi_gate": true
+    }
+  ],
+  "initial": {
+    "time": "2026-12-19T14:40:42.547517+08:00",
+    "mono": 9936.621670989,
+    "cores": {
+      "cpu": [
+        26433,
+        778732,
+        157150,
+        14895548,
+        23657,
+        0,
+        4460,
+        0
+      ],
+      "cpu0": [
+        602,
+        297,
+        1420,
+        986379,
+        260,
+        0,
+        3399,
+        0
+      ],
+      "cpu1": [
+        3633,
+        45391,
+        26838,
+        910731,
+        4387,
+        0,
+        607,
+        0
+      ],
+      "cpu2": [
+        971,
+        39454,
+        11455,
+        937520,
+        3309,
+        0,
+        97,
+        0
+      ],
+      "cpu3": [
+        2987,
+        174965,
+        54666,
+        754025,
+        5463,
+        0,
+        41,
+        0
+      ],
+      "cpu4": [
+        1426,
+        8165,
+        6182,
+        974513,
+        2176,
+        0,
+        27,
+        0
+      ],
+      "cpu5": [
+        721,
+        367,
+        4240,
+        985704,
+        797,
+        0,
+        267,
+        0
+      ],
+      "cpu6": [
+        7476,
+        406679,
+        10082,
+        565956,
+        2681,
+        0,
+        4,
+        0
+      ],
+      "cpu7": [
+        592,
+        1697,
+        1702,
+        988203,
+        984,
+        0,
+        8,
+        0
+      ],
+      "cpu8": [
+        468,
+        75,
+        898,
+        991543,
+        377,
+        0,
+        1,
+        0
+      ],
+      "cpu9": [
+        3163,
+        42240,
+        14433,
+        932588,
+        649,
+        0,
+        1,
+        0
+      ],
+      "cpu10": [
+        481,
+        197,
+        784,
+        991526,
+        356,
+        0,
+        0,
+        0
+      ],
+      "cpu11": [
+        1279,
+        38612,
+        14846,
+        937478,
+        978,
+        0,
+        0,
+        0
+      ],
+      "cpu12": [
+        511,
+        1304,
+        1302,
+        989758,
+        391,
+        0,
+        0,
+        0
+      ],
+      "cpu13": [
+        398,
+        89,
+        603,
+        991892,
+        425,
+        0,
+        0,
+        0
+      ],
+      "cpu14": [
+        1270,
+        19099,
+        6856,
+        965806,
+        294,
+        0,
+        0,
+        0
+      ],
+      "cpu15": [
+        449,
+        96,
+        836,
+        991919,
+        125,
+        0,
+        0,
+        0
+      ]
+    },
+    "host": {
+      "cpu": {
+        "some": {
+          "avg10": 25.84,
+          "avg60": 8.55,
+          "avg300": 6.05,
+          "total": 386138606
+        },
+        "full": {
+          "avg10": 0.0,
+          "avg60": 0.0,
+          "avg300": 0.0,
+          "total": 0
+        }
+      },
+      "io": {
+        "some": {
+          "avg10": 0.0,
+          "avg60": 0.0,
+          "avg300": 0.0,
+          "total": 61876677
+        },
+        "full": {
+          "avg10": 0.0,
+          "avg60": 0.0,
+          "avg300": 0.0,
+          "total": 60095447
+        }
+      },
+      "memory": {
+        "some": {
+          "avg10": 0.0,
+          "avg60": 0.0,
+          "avg300": 0.0,
+          "total": 263403
+        },
+        "full": {
+          "avg10": 0.0,
+          "avg60": 0.0,
+          "avg300": 0.0,
+          "total": 258189
+        }
+      }
+    },
+    "groups": {
+      "mmd-afternoon-native-follow-20261219a.service": {
+        "stats": {
+          "usage_usec": 45320,
+          "user_usec": 37334,
+          "system_usec": 7986,
+          "nice_usec": 36000,
+          "core_sched.force_idle_usec": 0,
+          "nr_periods": 23,
+          "nr_throttled": 6,
+          "throttled_usec": 561976,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "psi": {
+          "some": {
+            "avg10": 0.0,
+            "avg60": 0.0,
+            "avg300": 0.0,
+            "total": 560190
+          },
+          "full": {
+            "avg10": 0.0,
+            "avg60": 0.0,
+            "avg300": 0.0,
+            "total": 560190
+          }
+        },
+        "cpu_max": "5000 100000",
+        "cpuset": null
+      },
+      "app_slice": {
+        "stats": {
+          "usage_usec": 8338880950,
+          "user_usec": 7270808450,
+          "system_usec": 1068072500,
+          "nice_usec": 7123524000,
+          "core_sched.force_idle_usec": 0,
+          "nr_periods": 0,
+          "nr_throttled": 0,
+          "throttled_usec": 0,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "psi": {
+          "some": {
+            "avg10": 20.75,
+            "avg60": 7.55,
+            "avg300": 5.98,
+            "total": 392161224
+          },
+          "full": {
+            "avg10": 20.75,
+            "avg60": 7.54,
+            "avg300": 5.97,
+            "total": 372264156
+          }
+        },
+        "cpu_max": "max 100000",
+        "cpuset": null
+      },
+      "service_manager": {
+        "stats": {
+          "usage_usec": 8394006529,
+          "user_usec": 7312735058,
+          "system_usec": 1081271471,
+          "nice_usec": 7125272000,
+          "core_sched.force_idle_usec": 0,
+          "nr_periods": 0,
+          "nr_throttled": 0,
+          "throttled_usec": 0,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "psi": {
+          "some": {
+            "avg10": 32.95,
+            "avg60": 10.1,
+            "avg300": 6.66,
+            "total": 406142586
+          },
+          "full": {
+            "avg10": 32.77,
+            "avg60": 10.04,
+            "avg300": 6.64,
+            "total": 385649000
+          }
+        },
+        "cpu_max": "max 100000",
+        "cpuset": null
+      },
+      "mmd-cpu-sidecar-guard-20261217a.service": {
+        "stats": {
+          "usage_usec": 4908410,
+          "user_usec": 2589571,
+          "system_usec": 2318838,
+          "nice_usec": 2572000,
+          "core_sched.force_idle_usec": 0,
+          "nr_periods": 1146,
+          "nr_throttled": 164,
+          "throttled_usec": 3202918,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "psi": {
+          "some": {
+            "avg10": 0.12,
+            "avg60": 0.02,
+            "avg300": 0.0,
+            "total": 2686895
+          },
+          "full": {
+            "avg10": 0.12,
+            "avg60": 0.02,
+            "avg300": 0.0,
+            "total": 2686849
+          }
+        },
+        "cpu_max": "10000 100000",
+        "cpuset": null
+      },
+      "mmd-training-queue.service": {
+        "stats": {
+          "usage_usec": 62021210,
+          "user_usec": 52345316,
+          "system_usec": 9675894,
+          "nice_usec": 51858000,
+          "core_sched.force_idle_usec": 0,
+          "nr_periods": 0,
+          "nr_throttled": 0,
+          "throttled_usec": 0,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "psi": {
+          "some": {
+            "avg10": 0.0,
+            "avg60": 0.0,
+            "avg300": 0.0,
+            "total": 379531
+          },
+          "full": {
+            "avg10": 0.0,
+            "avg60": 0.0,
+            "avg300": 0.0,
+            "total": 379531
+          }
+        },
+        "cpu_max": "max 100000",
+        "cpuset": null
+      },
+      "tx-monitor-xray.service": {
+        "stats": {
+          "usage_usec": 323828,
+          "user_usec": 247840,
+          "system_usec": 75988,
+          "nice_usec": 0,
+          "core_sched.force_idle_usec": 0,
+          "nr_periods": 0,
+          "nr_throttled": 0,
+          "throttled_usec": 0,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        },
+        "psi": {
+          "some": {
+            "avg10": 0.0,
+            "avg60": 0.0,
+            "avg300": 0.0,
+            "total": 869
+          },
+          "full": {
+            "avg10": 0.0,
+            "avg60": 0.0,
+            "avg300": 0.0,
+            "total": 866
+          }
+        },
+        "cpu_max": "max 100000",
+        "cpuset": null
+      }
+    },
+    "memGiB": 12.5159,
+    "swap": [
+      2,
+      278
+    ]
+  },
+  "after_units": {
+    "mmd-afternoon-native-follow-20261219a.service": {
+      "ActiveState": "active",
+      "InvocationID": "5fbf7ee395334430a9d39667a1d5f301",
+      "MainPID": "58888",
+      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-afternoon-native-follow-20261219a.service",
+      "CPUQuotaPerSecUSec": "50ms",
+      "AllowedCPUs": "7",
+      "CPUAffinity": "7",
+      "proc_mask": "7"
+    },
+    "mmd-cpu-sidecar-guard-20261217a.service": {
+      "ActiveState": "active",
+      "InvocationID": "b0d847eed78a46dfa5f7932b25f5147f",
+      "MainPID": "53330",
+      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-cpu-sidecar-guard-20261217a.service",
+      "CPUQuotaPerSecUSec": "100ms",
+      "AllowedCPUs": "",
+      "CPUAffinity": "",
+      "proc_mask": "0-15"
+    },
+    "mmd-training-queue.service": {
+      "ActiveState": "active",
+      "InvocationID": "e76a550bf5ee4c8391481f555f14f3cd",
+      "MainPID": "7908",
+      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-training-queue.service",
+      "CPUQuotaPerSecUSec": "infinity",
+      "AllowedCPUs": "",
+      "CPUAffinity": "",
+      "proc_mask": "0-15"
+    },
+    "tx-monitor-xray.service": {
+      "ActiveState": "active",
+      "InvocationID": "d992f39043e246b1893a82de0516b61b",
+      "MainPID": "7809",
+      "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/tx-monitor-xray.service",
+      "CPUQuotaPerSecUSec": "infinity",
+      "AllowedCPUs": "",
+      "CPUAffinity": "",
+      "proc_mask": "0-15"
+    },
+    "mmd-astra-h2x-step52-e10-20261219a-train.service": {
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "MainPID": "0",
+      "ControlGroup": "",
+      "CPUQuotaPerSecUSec": "infinity",
+      "AllowedCPUs": "",
+      "CPUAffinity": ""
+    },
+    "mmd-swinl-e6-transfer-lineage-20261219a.service": {
+      "ActiveState": "failed",
+      "InvocationID": "835abe4116a9441ebbd020019ff3e03b",
+      "MainPID": "0",
+      "ControlGroup": "",
+      "CPUQuotaPerSecUSec": "1s",
+      "AllowedCPUs": "6",
+      "CPUAffinity": "6"
+    },
+    "mmd-ecdet-context-wbf-bypass-20261219a.service": {
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "MainPID": "0",
+      "ControlGroup": "",
+      "CPUQuotaPerSecUSec": "infinity",
+      "AllowedCPUs": "",
+      "CPUAffinity": ""
+    },
+    "mmd-swinl-e6-native-box-bypass-20261219a.service": {
+      "ActiveState": "inactive",
+      "InvocationID": "",
+      "MainPID": "0",
+      "ControlGroup": "",
+      "CPUQuotaPerSecUSec": "infinity",
+      "AllowedCPUs": "",
+      "CPUAffinity": ""
+    }
+  },
+  "final_queue_manual": {
+    "manual": true,
+    "system": null
+  }
+}
