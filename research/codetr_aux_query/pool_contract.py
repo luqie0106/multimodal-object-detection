@@ -57,7 +57,9 @@ def lineage_replay(core, per, stem, B, injected, q32, mode):
     if mode not in ('REF','SLOT','ADD','BYPASS'):
         raise ValueError('only the prereviewed comparison arms')
     inherited=list(core.ww)
-    q=lift([r for r in q32 if r.box.confidence>=.001],lambda b:core.nms(b,.7))
+    # Old Q32 ingress ran native .70 before the WBF-internal .001 floor.
+    # Keep even discarded-by-WBF source rows in the exact ingress comparison.
+    q=lift(q32,lambda b:core.nms(b,.7))
     if [v.box for v in pp[B]]!=[v.box for v in q]:
         raise ValueError('exact archived B Q32 pre-WBF anchor not reproduced')
     # Union of the two injected origins, but no duplicate WBF tickets.
