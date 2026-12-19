@@ -1,6 +1,7 @@
 """Independent continuation runner. No permit, queue launcher or CUDA work supplied."""
 import argparse,ctypes,fcntl,json,math,os,re,shutil,stat,sys,time,uuid
 from pathlib import Path
+from b50_vram_policy import MemoryPolicy
 from b50_guard import (B,ROOT,INITIAL,B_KERNEL,GPU_LOCK,check,read,sha,terminal,
                      use_original,clock,order_digest,rows_for_epoch,
                      STEPS_PER_EPOCH,END_STEP,legacy_state_contract,numeric_state_checks,check_rng_layout)
@@ -397,7 +398,7 @@ def resume_and_fit(a):
     torch.set_num_threads(1);torch.set_num_interop_threads(1);cv2.setNumThreads(1)
     if torch.cuda.get_device_capability()!=(12,0) or not torch.cuda.is_bf16_supported():
         raise ValueError('original RTX5050/SM120 BF16 required')
-    torch.cuda.set_per_process_memory_fraction(p['reserved_cap_bytes']/torch.cuda.get_device_properties(0).total_memory)
+    vram=MemoryPolicy(torch.cuda,'fit',p['reserved_cap_bytes'],p)
     epoch0=p['prior_epoch'];target=p['target_epoch']
     rows,labels=ft.legal_rows()
     native_src=sha(B/'code'/'formal_transfer.py')
@@ -435,8 +436,9 @@ def resume_and_fit(a):
                      pin_memory=True,shuffle=False,collate_fn=ft.singleton)
         feed=iter(d); start=time.monotonic()
         for j in range(STEPS_PER_EPOCH):
-            if time.monotonic()>dl-55 or torch.cuda.max_memory_reserved()>p['reserved_cap_bytes']:
-                raise TimeoutError('bounded RTX5050 segment resource stop')
+            if time.monotonic()>dl-55:
+                raise TimeoutError('bounded RTX5050 segment runtime stop')
+            vram.check()
             opt.zero_grad(set_to_none=True)
             for group in opt.param_groups:group['lr']=group['initial_lr']*fraction(step)
             for _ in range(2):

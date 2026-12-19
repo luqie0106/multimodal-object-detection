@@ -3,6 +3,7 @@ import fcntl
 import importlib.util
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -11,6 +12,7 @@ import time
 
 from b50_guard import ROOT,B,GPU_LOCK,check,read,sha
 from b50_continue import tick
+from b50_vram_policy import SOFT
 from e20_independent_reader import E10,E10N,E10_RELEASE,exact_base
 
 AUTH='Sentinel_47898b6db79c8191aedd2854f9e226e9'
@@ -40,6 +42,16 @@ def lease():
     fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
     return fd
 
+def vram_fields(q):
+    v=q.get('reserved_policy')
+    if v is None:return {}  # current frozen hard behavior; no scope expansion
+    if (v.get('reserved_mode')!=SOFT or set(v)!={'reserved_mode','reserved_mode_owner_confirmation'}
+        or not re.fullmatch(r'Sentinel_[0-9a-f]{32}',v['reserved_mode_owner_confirmation'])
+        or v['reserved_mode_owner_confirmation']==AUTH):
+        raise PermissionError('separate verified owner confirmation for telemetry-only behavior required')
+    return v
+
+
 def signed(pin):
     q=read(check(SOURCE/'owner-manifest.json',pin))
     if ((q.get('authorization'),q.get('run_id'),q.get('scope'))!=(AUTH,ID,SCIENTIFIC)
@@ -53,6 +65,7 @@ def signed(pin):
         if Path(n).name!=n:raise ValueError('independent pinned local source only')
         check(SOURCE/n,h)
     check(MEM_GUARD,q['memory_guard_sha256'])
+    vram_fields(q)
     return q
 
 def old_proofs():
@@ -81,13 +94,15 @@ def prepare(pin):
         prior_checkpoint=str(base/'final-resume.pth'),prior_checkpoint_sha256=E10,prior_manifest_sha256=E10_RELEASE,
         remaining_train_cpu_core_s=CPU,remaining_train_wall_s=WALL,formal_owner_release_sha256=pin,
         smoke_state_never_used=True)
+    plan.update(vram_fields(q))
     tick(BLOCK/'fit.permit.json',plan)
     e10p=read(B/'preflight.json')
     if e10p['h_manifest_sha256']!='1a6bf43a5483a918e96246600bc5beaadae40c9defa7779a2d517bf696ce7657':
         raise ValueError('unknown H600 image-only fixed set')
     tick(BLOCK/'export.template.json',dict(authorization=AUTH,scope='B50_LOCKED_MILESTONE_1_H600_FORWARD_DUAL',
         epoch=20,updates=14000,gpu_seconds=720,h600_manifest_sha256=e10p['h_manifest_sha256'],
-        epoch_directory=str(BLOCK/'fit/epoch-20'),checkpoint_pair_sha256=None,independent_reader_sha256=None))
+        epoch_directory=str(BLOCK/'fit/epoch-20'),checkpoint_pair_sha256=None,independent_reader_sha256=None,
+        **vram_fields(q)))
     h=lambda n:sha(BLOCK/n)
     tick(BLOCK/'release-contract.json',dict(owner=AUTH,run_id=ID,formal_manifest=pin,
          fit_permit_sha256=h('fit.permit.json'),export_template_sha256=h('export.template.json'),

@@ -9,6 +9,7 @@ import time
 
 from b50_guard import B, ROOT, INITIAL, GPU_LOCK, B_KERNEL, check, read, sha, use_original
 from b50_continue import tick
+from b50_vram_policy import MemoryPolicy
 
 LR_AUTH='Sentinel_47898b6db79c8191aedd2854f9e226e9'
 PRESERVED_SCORER='22e1ed8895aa9081875fd4385369caa3cf64fad89a6a3bbbd102f1f57ce728a2'
@@ -64,7 +65,7 @@ def launch(a,p):
     if torch.cuda.get_device_capability()!=(12,0) or not torch.cuda.is_bf16_supported():
         raise ValueError('wrong RTX5050/SM120 device')
     torch.set_num_threads(1);torch.set_num_interop_threads(1);cv2.setNumThreads(1)
-    torch.cuda.set_per_process_memory_fraction(R/torch.cuda.get_device_properties(0).total_memory)
+    vram=MemoryPolicy(torch.cuda,'H600_forward',R,p)
     sys.path.insert(0,str(ft.KERNEL));import fused_msda
     model,_,_=rb.build(INITIAL/'upstream',INITIAL/'input'/'official.pth','fused_msda')
     a.manifest=H;a.endpoint=cog/'native.pth';a.out.mkdir()
@@ -75,8 +76,9 @@ def launch(a,p):
     if len(v['rows'])!=600 or v['endpoint']!=rec['pth_sha256'] or w['outcome']!='RAW300_SEALED':
         raise ValueError('not a sealed milestone dual output; preserve native file, no automatic retry')
     check(a.out/'fusion-raw300.json',w['sha256'])
-    if torch.cuda.max_memory_reserved()>R or fused_msda.COUNTS.get('cpu_reference',0):
-        raise ValueError('resource or native fused kernel limit')
+    vram.check()
+    if fused_msda.COUNTS.get('cpu_reference',0):
+        raise ValueError('native fused kernel required; no CPU fallback')
     tick(a.out/'forward.json',dict(outcome='LOCKED_H600_NATIVE_AND_RAW300_SEALED',epoch=p['epoch'],
          permit_sha256=a.permit_sha,endpoint_sha256=rec['pth_sha256'],native_sha256=sha(n),
          raw_sha256=w['sha256'],manifest_sha256=p['h600_manifest_sha256'],gpu_peak=torch.cuda.max_memory_reserved(),

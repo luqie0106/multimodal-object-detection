@@ -1,0 +1,39 @@
+test_legacy_default_keeps_hard_ceiling (test_b50_vram_policy_cpu.PolicyTests) ... ok
+test_optional_needs_new_confirmation_and_no_implicit_hard_change (test_b50_vram_policy_cpu.PolicyTests) ... ok
+test_real_runtime_failure_never_swallowed (test_b50_vram_policy_cpu.PolicyTests) ... ok
+test_soft_logs_one_with_driver_and_pytorch_separate_and_does_not_cap (test_b50_vram_policy_cpu.PolicyTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+usr=0.01 sys=0.00 wall=0.03 rssKiB=12788 exit=0
+{
+  "outcome": "ACTUAL_E10_MMAP_NATIVE_SCHEMA_NO_WEIGHT_REHASH",
+  "e10_sha256": "e9d4e5d0e67c7fa5710a42e438696abe5dbf9229d83270cfc5f4c6ddeafb89d5",
+  "native_sha256": "8d6cbb8eecae731b3bd973aaf48d8919d8bc5a0ecdfb3900bc982f9bbc251ebc",
+  "cpu_only": true,
+  "tensor_count": 713,
+  "adam_states": 386,
+  "groups": 6,
+  "clock": {
+    "epoch": 11,
+    "global_updates": 7000,
+    "next_microbatch": 0,
+    "accumulation": 2,
+    "microbatches_per_epoch": 1400,
+    "max_updates": 7000
+  },
+  "saved_lr": [
+    1.0000000000000002e-06,
+    1.0000000000000002e-06,
+    2.5e-06,
+    2.5e-06,
+    1e-05,
+    1e-05
+  ],
+  "torch": "2.7.1+cu128",
+  "no_h600": true
+}
+usr=0.91 sys=0.16 wall=1.12 rssKiB=580380 exit=0
+ACTUAL_ARCHIVED_SCORER_METRIC_TYPES_PUBLISH_AND_REREAD_IDENTICAL; no H600 rescoring; missing explicit VRAM confirmation DENIED
