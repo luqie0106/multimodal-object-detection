@@ -23,6 +23,9 @@ UNIT='mmd-'+ID+'.service'
 CPU=ROOT/'runs/ops/r45-production-20261207/prodenv/bin/python'
 SAM=ROOT/'.sam-envs/g1-411f0f1/venv/bin/python'
 M=time.monotonic
+RECOVERY_OWNER='Sentinel_2c1ad6a8b63081918d6d3309501a269e'
+LOGICAL_SLOT=167
+ATTEMPT_ORDINAL=1
 # Charge both tiny synthetic probes to the owner envelope without resetting its cap.
 # Recorded prior CPU 3.033018895 s, wall 3.0015201568603516 s, GPU 0.
 # Round to 4 s each for the focused synthetic repair; actual occupied original disk
@@ -47,6 +50,7 @@ def ready():
 def make_spec():
     p=ready()
     spec=dict(id=ID,directory=str(RUN/'fifo'),cwd=str(ROOT),gpu=False,authorized=True,
+              authorization=RECOVERY_OWNER,
               terminal_receipt=str(RUN/'complete.json'),
               stages=[dict(name='p2_medoid_lb_realhs',argv=['/usr/bin/python3','-Bu',str(SOURCE/'run.py'),'dispatch'])],
               env=dict(CUDA_VISIBLE_DEVICES='',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1'))
@@ -107,16 +111,30 @@ def precedents(state=None,guard=None,our_spec=None,*,release_check=confirm_b_rel
     fence=read(RUN/'enrollment.json') if guard is None else guard
     spec=read(RUN/'fifo-spec.json') if our_spec is None else our_spec
     assert fence['approval']==APPROVAL and fence['order_reservation_verified']
-    assert fence['after_b_formal_queue_id']==B_ID and fence['recovers_exact_id']==ORIGINAL_ID
+    assert (fence['after_b_formal_queue_id'],fence['recovers_exact_id'])==(B_ID,ORIGINAL_ID)
+    assert (fence['recovery_owner'],fence['logical_slot'],fence['attempt_ordinal'])==(RECOVERY_OWNER,LOGICAL_SLOT,ATTEMPT_ORDINAL)
     ids=[r['spec']['id'] for r in q]
     assert len(set(ids))==len(ids)
-    our=ids.index(ID);j=ids.index(B_ID);prior=ids.index(ORIGINAL_ID)
-    assert j<prior<our
+    assert tuple(ids[165:167])==(B_ID,ORIGINAL_ID),'original #166/#167 were not preserved physically'
     assert [t['spec']['id'] for t in q if t['status']=='running']==[ID]
-    assert q[our]['spec']==spec and q[prior]['status']=='done' and q[prior].get('exit_code')==0
-    assert all(r['status'] in ('done','failed','cancelled') for r in q[j+1:our]), 'another registered predecessor is unfinished'
-    proof=release_check(q[j])
-    return dict(after_b_formal=B_ID,predecessor_release=proof,old_attempt_id=ORIGINAL_ID,fifo_index=our)
+    ours=q[ids.index(ID)]
+    assert ours['spec']==spec and (ours.get('recovery_of'),ours.get('logical_slot'),ours.get('attempt_ordinal'))==(
+        ORIGINAL_ID,LOGICAL_SLOT,ATTEMPT_ORDINAL), 'wrong actual logical recovery row'
+    old=q[166]
+    assert old['status']=='done' and old.get('exit_code')==0 and 'recovery_of' not in old
+    slots=[(r.get('logical_slot',i),r.get('attempt_ordinal',0)) for i,r in enumerate(q,1)]
+    assert len(set(slots))==len(slots) and slots[165:167]==[(166,0),(167,0)]
+    # v2 worker order: immutable physical ledger + lexicographic logical attempts.
+    # Future #168/#169/#170 remain queued behind us even though this row is appended.
+    view=[r for _,r in sorted(zip(slots,q),key=lambda t:t[0])]
+    decision=[r['spec']['id'] for r in view]
+    j,prior,our=(decision.index(x) for x in (B_ID,ORIGINAL_ID,ID))
+    assert j<prior and prior+1==our
+    assert all(r['status'] in ('done','failed','cancelled') for r in view[j+1:our])
+    proof=release_check(q[165])
+    return dict(after_b_formal=B_ID,predecessor_release=proof,old_attempt_id=ORIGINAL_ID,
+                physical_index=ids.index(ID)+1,logical_slot=LOGICAL_SLOT,attempt_ordinal=ATTEMPT_ORDINAL)
+
 
 def dispatch():
     p=ready()

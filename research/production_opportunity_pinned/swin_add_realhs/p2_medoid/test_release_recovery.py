@@ -44,18 +44,26 @@ def test_release():
 
     old={'spec':{'id':run.ORIGINAL_ID},'status':'done','exit_code':0}
     spec={'id':run.ID,'binding':'exact-spec'}
-    ours={'spec':spec,'status':'running'}
-    other={'spec':{'id':'next-task'},'status':'queued'}
+    ours={'spec':spec,'status':'running','recovery_of':run.ORIGINAL_ID,'logical_slot':167,'attempt_ordinal':1}
+    follower={'spec':{'id':'next-task-168'},'status':'failed'}
+    follower_retry={'spec':{'id':'next-task-168-R1'},'status':'queued',
+                    'recovery_of':'next-task-168','logical_slot':168,'attempt_ordinal':1}
+    after_169={'spec':{'id':'next-task-169'},'status':'queued'}
+    after_170={'spec':{'id':'next-task-170'},'status':'queued'}
+    head=[{'spec':{'id':f'historical_{i}'},'status':'done'} for i in range(165)]
     fence=dict(approval=run.APPROVAL,order_reservation_verified=True,after_b_formal_queue_id=run.B_ID,
-               recovers_exact_id=run.ORIGINAL_ID)
-    run_gate=lambda rows:run.precedents(rows,fence,spec,release_check=lambda z:run.validate_b_release(z,fit,authority))
-    assert run_gate([b,old,ours,other])['predecessor_release']==proof
-    deny(lambda:run_gate([old,b,ours,other]))
-    deny(lambda:run_gate([b,old,{**ours,'spec':{'id':run.ID}},other]))
-    deny(lambda:run_gate([b,old,ours,{**other,'status':'running'}]))
-    deny(lambda:run_gate([b,old,{**other,'status':'skipped'},ours]))
-    deny(lambda:run_gate([b,old,other,ours]))
-    deny(lambda:run_gate([{**b,'status':'queued'},old,ours,other]))
+               recovers_exact_id=run.ORIGINAL_ID,recovery_owner=run.RECOVERY_OWNER,logical_slot=167,attempt_ordinal=1)
+    run_gate=lambda rows:run.precedents(head+rows,fence,spec,release_check=lambda z:run.validate_b_release(z,fit,authority))
+    proof1=run_gate([b,old,follower,after_169,after_170,follower_retry,ours])
+    assert proof1['predecessor_release']==proof and proof1['physical_index']==172 and proof1['logical_slot']==167
+    deny(lambda:run_gate([old,b,follower,after_169,ours]))
+    deny(lambda:run_gate([b,old,follower,{**ours,'spec':{'id':run.ID}}]))
+    deny(lambda:run_gate([b,old,follower,ours,{**after_169,'status':'running'}]))
+    deny(lambda:run_gate([b,old,{**follower,'status':'running'},ours]))
+    deny(lambda:run_gate([b,old,follower,{**ours,'logical_slot':170}]))
+    deny(lambda:run_gate([b,old,follower,{**ours,'recovery_of':'different'}]))
+    deny(lambda:run_gate([b,old,follower,{**ours,'attempt_ordinal':2}]))
+    deny(lambda:run_gate([{**b,'status':'queued'},old,follower,ours]))
 
     assert run.terminal_exit({'outcome':'COMPLETE','exit_code':0,'accounting_complete':True})==0
     for d in (dict(outcome='ENGINEERING_STOP',exit_code=1,accounting_complete=True),
