@@ -1,0 +1,81 @@
+{
+  "outcome": "APPENDED_NATIVE_PAIR_NO_LEGACY_RELEASE",
+  "source_role": "approved one or hold",
+  "case": 0,
+  "submitted_at": 1797668885.788791,
+  "preferred_21": true,
+  "expected_next": [
+    201,
+    202
+  ],
+  "ids": [
+    "codetr-b10-aux-query-20261219a",
+    "owner-day-approved-postgpu-hold-0-20261219a"
+  ],
+  "prior": {
+    "id": "astra-h2x-step52-e10-20261219a",
+    "exit_code": 0,
+    "outcome": "COMPLETED",
+    "formal_terminal": {
+      "kind": "fresh",
+      "path": "/home/luqie/projects/mmd/runs/research/astra-h2x-step52-e10-20261219a/gpu-terminal.json",
+      "sha256": "05ad5b83cc4744663eee6207515b1284be1f12653893c7a53496ddcdbd36e74a",
+      "stamp": [
+        2049,
+        10502499,
+        7862,
+        1797667672613576350,
+        1797667672619517354
+      ]
+    },
+    "gpu": {
+      "devices_mib": {
+        "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+      },
+      "compute_apps": []
+    }
+  },
+  "prior_hold": {
+    "id": "h2x-step52-e10-post-gpu-manual-hold-20261219a",
+    "exit_code": 0,
+    "outcome": "COMPLETED",
+    "formal_terminal": {
+      "kind": "fresh",
+      "path": "/home/luqie/projects/mmd/runs/ops/training-queue/h2x-e10-15h-only-20261219a/hold/hold.json",
+      "sha256": "cf49d80be1781c70a08af3f6256be16cfc67bef6682ad09a3be7b0c6ab289c1b",
+      "stamp": [
+        2049,
+        17182567,
+        508,
+        1797667676010706145,
+        1797667676013544531
+      ]
+    },
+    "gpu": {
+      "devices_mib": {
+        "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+      },
+      "compute_apps": []
+    }
+  },
+  "proof": {
+    "driver": {
+      "devices_mib": {
+        "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+      },
+      "compute_apps": []
+    },
+    "host": {
+      "t": 16381.944352243,
+      "available": 13466677248,
+      "swap_free": 16320978944,
+      "swap_total": 16322121728,
+      "some": 0.0,
+      "full": 0.0,
+      "pswpin": 3,
+      "pswpout": 278,
+      "sidecar_memory_tail": 0,
+      "sidecar_swap_tail": 0
+    }
+  }
+}

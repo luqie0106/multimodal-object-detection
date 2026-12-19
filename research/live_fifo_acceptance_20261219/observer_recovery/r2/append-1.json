@@ -1,0 +1,81 @@
+{
+  "outcome": "APPENDED_NATIVE_PAIR_NO_LEGACY_RELEASE",
+  "source_role": "approved one or hold",
+  "case": 1,
+  "submitted_at": 1797669062.9216864,
+  "preferred_21": true,
+  "expected_next": [
+    203,
+    204
+  ],
+  "ids": [
+    "astra-swinl-lr-e7-e8-20261219a",
+    "owner-day-approved-postgpu-hold-1-20261219a"
+  ],
+  "prior": {
+    "id": "codetr-b10-aux-query-20261219a",
+    "exit_code": 0,
+    "outcome": "COMPLETED",
+    "formal_terminal": {
+      "kind": "fresh",
+      "path": "/home/luqie/projects/mmd/runs/research/codetr-b10-aux-query-20261219a-day-window-r2/gpu-terminal.json",
+      "sha256": "9cbc1298f619372182c30f5dc6170da9e1283b6f6d988f53221267dd9ca071f8",
+      "stamp": [
+        2049,
+        10503747,
+        905,
+        1797669058102465932,
+        1797669058108465978
+      ]
+    },
+    "gpu": {
+      "devices_mib": {
+        "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+      },
+      "compute_apps": []
+    }
+  },
+  "prior_hold": {
+    "id": "owner-day-approved-postgpu-hold-0-20261219a",
+    "exit_code": 0,
+    "outcome": "COMPLETED",
+    "formal_terminal": {
+      "kind": "fresh",
+      "path": "/home/luqie/projects/mmd/runs/ops/training-queue/day-approved-follow-20261219a-driver-quota-r2/hold-0/hold.json",
+      "sha256": "1413706da157b278950f5cd9e75171c154c46c234c954bdda64272c215da842f",
+      "stamp": [
+        2049,
+        17182595,
+        530,
+        1797669059508972033,
+        1797669059510476932
+      ]
+    },
+    "gpu": {
+      "devices_mib": {
+        "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+      },
+      "compute_apps": []
+    }
+  },
+  "proof": {
+    "driver": {
+      "devices_mib": {
+        "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+      },
+      "compute_apps": []
+    },
+    "host": {
+      "t": 16557.046161862,
+      "available": 13398302720,
+      "swap_free": 16320978944,
+      "swap_total": 16322121728,
+      "some": 0.0,
+      "full": 0.0,
+      "pswpin": 3,
+      "pswpout": 278,
+      "sidecar_memory_tail": 0,
+      "sidecar_swap_tail": 0
+    }
+  }
+}

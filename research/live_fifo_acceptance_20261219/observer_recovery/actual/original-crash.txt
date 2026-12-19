@@ -1,0 +1,33 @@
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]: Traceback (most recent call last):
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:   File "/home/luqie/projects/mmd/runs/ops/training-queue/day-approved-follow-20261219a/follow.py", line 239, in <module>
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:     elif sys.argv[1]=='watch':observer(n)
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:                               ~~~~~~~~^^^
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:   File "/home/luqie/projects/mmd/runs/ops/training-queue/day-approved-follow-20261219a/follow.py", line 227, in observer
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:     try:tax(n,'next',i)
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:         ~~~^^^^^^^^^^^^
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:   File "/home/luqie/projects/mmd/runs/ops/training-queue/day-approved-follow-20261219a/follow.py", line 179, in tax
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:     proof=ensure_gpu_host(n,i)
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:   File "/home/luqie/projects/mmd/runs/ops/training-queue/day-approved-follow-20261219a/follow.py", line 135, in ensure_gpu_host
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:     g=n.release.gpu_snapshot()
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:   File "/home/luqie/projects/mmd/runs/ops/training-queue/deploy-fault-isolation-20261219/release.py", line 37, in gpu_snapshot
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:     devices=command('nvidia-smi','--query-gpu=uuid,memory.used','--format=csv,noheader,nounits')
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:   File "/home/luqie/projects/mmd/runs/ops/training-queue/deploy-fault-isolation-20261219/release.py", line 10, in command
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:     return subprocess.run(a,check=True,capture_output=True,text=True,timeout=5).stdout
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:   File "/usr/lib/python3.14/subprocess.py", line 557, in run
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:     stdout, stderr = process.communicate(input, timeout=timeout)
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:   File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:     stdout, stderr = self._communicate(input, endtime, timeout)
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:   File "/usr/lib/python3.14/subprocess.py", line 2154, in _communicate
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:     self._check_timeout(endtime, orig_timeout, stdout, stderr)
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:   File "/usr/lib/python3.14/subprocess.py", line 1268, in _check_timeout
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:     raise TimeoutExpired(
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:     ...<2 lines>...
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]:             stderr=b''.join(stderr_seq) if stderr_seq else None)
+2026-12-19T16:08:38+08:00 luqie-TX-linux python3[58888]: subprocess.TimeoutExpired: Command '('nvidia-smi', '--query-gpu=uuid,memory.used', '--format=csv,noheader,nounits')' timed out after 5 seconds
+2026-12-19T16:08:38+08:00 luqie-TX-linux systemd[7502]: mmd-afternoon-native-follow-20261219a.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-19T16:08:38+08:00 luqie-TX-linux systemd[7502]: mmd-afternoon-native-follow-20261219a.service: Failed with result 'exit-code'.
+2026-12-19T16:08:38+08:00 luqie-TX-linux systemd[7502]: mmd-afternoon-native-follow-20261219a.service: Consumed 1.345s CPU time over 1h 53min 32.308s wall clock time, 34.6M memory peak.

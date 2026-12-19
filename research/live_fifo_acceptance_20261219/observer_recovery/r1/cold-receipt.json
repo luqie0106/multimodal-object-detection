@@ -1,0 +1,92 @@
+{
+  "outcome": "ACTUAL_R1_COLD_ZERO_GPU_FAIL_CLOSE_VERIFIED",
+  "base_q_sha256": "6230359b7ca957a71a7bc3f444db133df96a3f7ae99c5262a5aa2097d6766aa9",
+  "source_sha256": "ec64814bd85b51a2ba0cb670ddcf640d95131029520d0414b17b75f668c96f86",
+  "native_preview": {
+    "outcome": "ACTUAL_NATIVE_R1_PREVIEW_NO_QUEUE_WRITE",
+    "gpu_zero": true,
+    "prior": {
+      "id": "astra-h2x-step52-e10-20261219a",
+      "exit_code": 0,
+      "outcome": "COMPLETED",
+      "formal_terminal": {
+        "kind": "fresh",
+        "path": "/home/luqie/projects/mmd/runs/research/astra-h2x-step52-e10-20261219a/gpu-terminal.json",
+        "sha256": "05ad5b83cc4744663eee6207515b1284be1f12653893c7a53496ddcdbd36e74a",
+        "stamp": [
+          2049,
+          10502499,
+          7862,
+          1797667672613576350,
+          1797667672619517354
+        ]
+      },
+      "gpu": {
+        "devices_mib": {
+          "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+        },
+        "compute_apps": []
+      }
+    },
+    "prior_hold": {
+      "id": "h2x-step52-e10-post-gpu-manual-hold-20261219a",
+      "exit_code": 0,
+      "outcome": "COMPLETED",
+      "formal_terminal": {
+        "kind": "fresh",
+        "path": "/home/luqie/projects/mmd/runs/ops/training-queue/h2x-e10-15h-only-20261219a/hold/hold.json",
+        "sha256": "cf49d80be1781c70a08af3f6256be16cfc67bef6682ad09a3be7b0c6ab289c1b",
+        "stamp": [
+          2049,
+          17182567,
+          508,
+          1797667676010706145,
+          1797667676013544531
+        ]
+      },
+      "gpu": {
+        "devices_mib": {
+          "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+        },
+        "compute_apps": []
+      }
+    },
+    "base_sha": "6230359b7ca957a71a7bc3f444db133df96a3f7ae99c5262a5aa2097d6766aa9",
+    "ids": [
+      "codetr-b10-aux-query-20261219a",
+      "owner-day-approved-postgpu-hold-0-20261219a"
+    ],
+    "proof": {
+      "driver": {
+        "devices_mib": {
+          "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+        },
+        "compute_apps": []
+      },
+      "host": {
+        "t": 15708.838700367,
+        "available": 13475356672,
+        "swap_free": 16320978944,
+        "swap_total": 16322121728,
+        "some": 0.0,
+        "full": 0.0,
+        "pswpin": 3,
+        "pswpout": 278,
+        "sidecar_memory_tail": 0,
+        "sidecar_swap_tail": 0
+      }
+    },
+    "code_sha": "ec64814bd85b51a2ba0cb670ddcf640d95131029520d0414b17b75f668c96f86"
+  },
+  "no_live_queue_write": true,
+  "no_actual_requeue": true,
+  "checks": [
+    "injected_original_5s_timeout_no_queue_or_marker",
+    "same_two_original_kernel_locks_released_after_exception",
+    "injected_original_5s_timeout_no_queue_or_marker",
+    "same_two_original_kernel_locks_released_after_exception",
+    "injected_original_5s_timeout_no_queue_or_marker",
+    "same_two_original_kernel_locks_released_after_exception",
+    "cleanly_returning_driver_resets_streak_but_occupied_still_blocks"
+  ]
+}

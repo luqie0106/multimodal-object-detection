@@ -1,0 +1,16 @@
+Actual deadline skipped only never-started Aux; untouched existing research rows
+Actual deadline skipped only never-started Aux; untouched existing research rows
+
+{
+  "outcome": "AUX_CUTOFF_SCRATCH_NO_REAL_QUEUE_WRITE_PASS",
+  "cases": [
+    "before exact deadline, no skip file or Q write",
+    "actual original absent tail projects only Aux skipped + original administrative hold",
+    "untouched queued Aux original identity becomes explicitly skipped without deleting it",
+    "running or GPU fence cannot be touched",
+    "unexpected manual pause after enqueue must remain",
+    "queued transport with prior native attempt cannot be mislabeled never dispatched",
+    "unreadable driver no skip receipt or native state write"
+  ],
+  "sha_source": "f7afbdc14516ab4328a0c10ea38b44f3957bf926d89ebbf66f9f83ce1f78fd28"
+}
