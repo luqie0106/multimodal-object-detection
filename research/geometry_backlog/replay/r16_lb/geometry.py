@@ -9,7 +9,7 @@ import sys
 
 import numpy as np
 from PIL import Image
-from sealed import ROOT,RUN,LEFT,LB,LB_S0,BASE_ZIP,CONTRACTS as c,LIM,sha,atomic,verify
+from sealed import ROOT,RUN,LEFT,LB,LB_S0,BASE_ZIP,CONTRACTS as c,LIM,sha,atomic,verify,check
 g1=ROOT/"runs/research/sam-geometry-20261212/src/research/sam_geometry_20261212"
 strength=ROOT/"runs/research/sam-geometry-20261212/strength-47bb080/research/sam_geometry_20261212"
 hg=ROOT/"runs/production/kiro-hg1-20261213a/research/kiro/hedge"
@@ -82,6 +82,8 @@ def lb():
 def tr():
     info=read(RUN/"fusion.json")
     assert info["original_lb_s0_exact_images"]==1000 and info["lb_s0_sha"]==LB_S0
+    assert (info["exit_code"],info["audit_images"],info["audit_rows"])==(0,1000,100000)
+    check(RUN/"late-seat-lineage.jsonl.gz",info["audit_sha256"])
     return load_bank(RUN/"r16_s0.json.gz",info["prediction_sha256"])
 
 

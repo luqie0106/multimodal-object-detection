@@ -23,7 +23,7 @@ CPU=ROOT/'runs/ops/r45-production-20261207/prodenv/bin/python'
 SAM=ROOT/'.sam-envs/g1-411f0f1/venv/bin/python'
 M=time.monotonic
 # Charge both tiny synthetic probes to the owner envelope without resetting its cap.
-PREPARATION_DEBIT=dict(cpu_s=3.,wall_s=3.)
+PREPARATION_DEBIT=dict(cpu_s=7.,wall_s=7.)
 
 
 def module(p,name):
@@ -108,13 +108,16 @@ def dispatch():
         r=sp.run(['systemctl','--user','is-active',UNIT],capture_output=True,text=True,timeout=5)
         assert r.stdout.strip() not in ('active','activating','deactivating')
         note['ended']=time.time()
+        z=read(RUN/'complete.json')
+        note.update(dispatch_exit=terminal_exit(z),complete_sha=sha(RUN/'complete.json'))
         atomic(RUN/'service.json',note)
         print('TERMINAL',ARM,note['outcome'],flush=True)
-    # The FIFO acknowledges an accounted terminal receipt after clean release.
-    # The actual independent service/receipt still records an engineering exit 1.
-    # Unknown resource accounting is a real FIFO failure and may not be skipped.
-    z=read(RUN/'complete.json')
-    raise SystemExit(int(not z['accounting_complete']))
+    raise SystemExit(terminal_exit(z))
+
+
+def terminal_exit(receipt):
+    return 0 if (receipt.get('outcome')=='COMPLETE' and receipt.get('exit_code')==0 and
+                 receipt.get('accounting_complete') is True) else 1
 
 
 def service():

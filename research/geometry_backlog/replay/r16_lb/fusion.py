@@ -10,6 +10,7 @@ import sys
 SRC=Path(__file__).resolve().parent
 sys.path.insert(1,str(Path.cwd()))
 from sealed import ROOT,RUN,LB,LB_S0,BASE_ZIP,CONTRACTS,atomic,check,read,sha,verify
+from lineage_io import write_lineage
 from e05_competition_eval import Box,CLASSES,valid_box,top_predictions
 from postproc_eval import CUTOFF,submit
 from r9_cpu.d2_rt_duplicates_lib import nms
@@ -121,20 +122,21 @@ def main():
     assert sum(map(len,original.values()))==100000
     out={};C=Counter()
     audit=RUN/'late-seat-lineage.jsonl.gz'
-    with audit.open('xb') as f:
-        with gzip.GzipFile(fileobj=f,filename='',mtime=0,compresslevel=3) as z:
-            for s in stems:
-                out[s],origins=tail(original[s],{j:donor[j][s] for j in SLOTS},C)
-                assert len(out[s])==100 and len(origins)==len(out[s])
-                z.write((json.dumps([s,origins],separators=(',',':'))+'\n').encode())
-    if not C['changed_images']:raise ValueError('no new accepted output; no duplicate package')
+    with write_lineage(audit,stems,SLOTS) as emit:
+        for s in stems:
+            out[s],origins=tail(original[s],{j:donor[j][s] for j in SLOTS},C)
+            assert len(out[s])==100 and len(origins)==len(out[s])
+            emit(s,origins)
+        if not C['changed_images']:raise ValueError('no new accepted output; no duplicate package')
     from r24_data import write_predictions
     o=RUN/'r16_s0.json.gz'
     write_predictions(o,out)
     # Every archived incumbent retained through tail has the same object, while every tail
     # has a stable existing native ordinal, not a second source vote.
+    roundtrip=open_rows(o,stems,False)
+    assert all(roundtrip[s]==out[s] for s in stems),'sealed candidate rows changed during serialization'
     atomic(RUN/'fusion.json',dict(original_lb_s0_exact_images=1000,lb_s0_sha=LB_S0,prediction_sha256=sha(o),
-      audit_sha256=sha(audit),source_count=28,source_weight_total=50.5,donors=notes,counts=dict(C),
+      audit_sha256=sha(audit),audit_images=1000,audit_rows=100000,source_count=28,source_weight_total=50.5,donors=notes,counts=dict(C),
       rule=dict(native_nms=.70,multiplier=ALPHA,duplicate_max_iou_exclusive=DUP,no_refusion=True,recredit_tail=False),
       images=len(out),exit_code=0))
 
