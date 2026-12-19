@@ -72,3 +72,22 @@ are lightweight real CPU torch fixtures at synthetic epoch counters, not
 competition training. Remaining verification is the first approved GPU
 epoch and live guard metering; the previous real GPU E10 smoke is not
 relabeled as validation of this implementation.
+
+### Positive CPU-wrapper release regression
+
+An independent review found a new wrapper variable collision: the loop
+building systemd properties shadowed the signed permit mapping. After a
+successful child, the parent could not read the prior epoch or the phase
+budget and would reject a good read. The future-only patch uses separate
+`permit` and `prop` variables in the actual source, not just the test.
+
+The operational recovery lease on TX was held by live L, so the signed
+production wrapper attempted no new checkpoint IO. Instead the separately
+capped, isolated transport harness reused the genuine E10 acceptance receipt
+`77c36fe0…`. Both actual systemd transport children exited 0 (29/27 ms)
+and the **actual production parent wrapper** wrote digest-bound release
+receipts for both the prior and milestone success branches. Peak
+5.1/5.4 MiB; zero swap. The children were explicitly transport fixtures,
+not additional E10 state loads, actual E20 results, production admission,
+or a GPU run. See
+[B_OWNER_EPOCH_HOLD_READER_WRAPPER_RECEIPT.json](B_OWNER_EPOCH_HOLD_READER_WRAPPER_RECEIPT.json).

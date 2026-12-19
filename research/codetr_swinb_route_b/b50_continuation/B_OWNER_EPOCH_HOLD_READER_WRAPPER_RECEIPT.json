@@ -1,0 +1,28 @@
+{
+  "outcome": "BOTH_ACTUAL_SYSTEMD_READER_WRAPPER_RETURNS_VERIFIED_BY_CACHED_REAL_E10_TRANSPORT",
+  "real_e10_cpu_receipt_sha256": "77c36fe0dd06f771755704f220224ac8aa2c3be9a3ee21f824ef2604f9e8dc40",
+  "real_e10_weights_sha256": "e9d4e5d0e67c7fa5710a42e438696abe5dbf9229d83270cfc5f4c6ddeafb89d5",
+  "true_e20_checkpoint_load": false,
+  "cpu_fixture_only_for_wrappers": true,
+  "memory_cap_mib": 256,
+  "swap_mib": 0,
+  "gpu": false,
+  "updated_queue": false,
+  "actual_train_update_count": 0,
+  "native_admission_owned_by_L_not_overridden": true,
+  "wall": 0.07635790901258588,
+  "release": {
+    "prior": {
+      "systemd_success": true,
+      "closure_sha256": "c8e5fc3f518ad9b17bd47480da1d45c340b517b0fb1c909e8351b230f13a6189",
+      "invocation": "41fd4acc67114a66b9efd821803e424b",
+      "outcome": "E10_ACTUAL_INDEPENDENT_PRIOR_PASS"
+    },
+    "milestone": {
+      "systemd_success": true,
+      "closure_sha256": "2e85a6861723d7f6148dfa4bc67f38ba657b051777189d39dad20ed56316261d",
+      "invocation": "eb0ab8d9c0544bf79569e48bb6410784",
+      "outcome": "E20_INDEPENDENT_REAL_CPU_MODEL_AND_STATE_PASS"
+    }
+  }
+}
