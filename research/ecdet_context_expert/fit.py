@@ -13,6 +13,7 @@ import time
 
 from context import bind_train_dataset
 from preflight import ANN, ANN_SHA
+from checkpoint import announce,independent,publish,save
 
 HERE=Path(__file__).resolve().parent
 PARENT=Path('runs/research/ecdet_x_migration_20261209')
@@ -81,12 +82,12 @@ def check_assets(root):
         endpoint_hash_checked=False,native_source=receipt['source_commit'],gpu=0,forward=False,fit=False)))
 
 
-def cap_guard(remaining, torch, reserved, first_started=None, steps=None):
+def cap_guard(remaining, torch, reserved, first_started=None, steps=None, future_updates=0, export_reserve_s=0):
     if time.monotonic()>remaining-8:raise TimeoutError('fixed phase budget')
     if torch.cuda.max_memory_reserved()>reserved:raise MemoryError('approved CUDA reserved cap')
     if first_started is not None and steps==32:
         avg=(time.monotonic()-first_started)/steps
-        if time.monotonic()+avg*(STEPS-32)*1.2+35>remaining:
+        if time.monotonic()+avg*(future_updates)*1.15+export_reserve_s>remaining:
             raise TimeoutError('first32 projects above remaining fit allowance; do not change dose')
 
 
@@ -97,24 +98,23 @@ def fit(root,arm,out,permit):
         and z['context_source_sha256']==hash_file(HERE/'context.py') and z['fit_source_sha256']==hash_file(Path(__file__))
         and re.fullmatch(r'Sentinel_[a-f0-9]{32}',z['owner_approval']) and z['output']==str(out)
         and 0<z['fit_seconds']<=c['proposed_hard_limit']['gpu_seconds'] and z['explicit_gpu_authorization'] is True)
-    assert os.getenv('INVOCATION_ID') and os.getenv('CUDA_VISIBLE_DEVICES')=='0' and out.parent.is_dir() and not out.exists()
+    assert os.getenv('INVOCATION_ID') and os.getenv('CUDA_VISIBLE_DEVICES')=='0' and out.parent.is_dir()
     cg=Path('/sys/fs/cgroup')/next(s[3:].lstrip('/') for s in Path('/proc/self/cgroup').read_text().splitlines() if s.startswith('0::'))
     assert cg.name==z['expected_unit'] and (cg/'memory.swap.max').read_text().strip()=='0'
     assert 0<int((cg/'memory.max').read_text())<=c['proposed_hard_limit']['memory_bytes']
-    fd=int(os.environ['MMD_GPU_LOCK_FD'])
-    assert os.path.samestat((root/PROJECT_LOCK).stat(),os.fstat(fd))
-    fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    from runtime import gpu_child,parent_verified
+    gpu_child(root,out.parent.parent)
     check_assets(root)
     a=asset_files(root);sp=root/SCRIPTS
-    assert hash_file(a['initialization'])==c['initialization_file_sha256']
+    parent_verified(root,out.parent.parent)
     sys.path[:0]=[str(a['source']),str(sp),str(root)]
     import numpy as np
     import torch
     from engine.core import YAMLConfig
     from engine.solver.ec_engine import train_one_epoch
-    from formal_loop import TrainingGuard,atomic_torch_save
+    from formal_loop import TrainingGuard
     from pretrained_init import ema_updates_only_after_optimizer_step
-    from train_formal import capture_formal_rng, verify_raw_loss_guard
+    from train_formal import capture_formal_rng,restore_formal_rng,verify_raw_loss_guard
     proof=verify_raw_loss_guard(a['source'],root/PARENT/'source-guarded-04/prepare_source_receipt.json')
     assert proof['criterion_sha256']=='561e20b547f88937a875cd4553e517b20fbd558a826b7c0bf0edaa42af0d3e26'
     assert torch.cuda.is_available() and torch.cuda.get_device_capability(0)==PHYSICAL and torch.cuda.is_bf16_supported()
@@ -135,14 +135,26 @@ def fit(root,arm,out,permit):
     action=c['native_shared_transforms'];tr['ops']=[op for op in tr['ops'] if op['type'] in set(action)]
     assert [op['type'] for op in tr['ops']]==action
     tr['mosaic_prob']=0.;tr['mosaic_epoch']=0
+    out.mkdir(mode=0o700,exist_ok=True)
+    latest=out/'latest.pth'
+    e0=0; prior=None
+    if latest.exists():
+        prior=announce(out,arm,independent(latest,arm)); e0=prior['epoch']
+        if e0==2 and (out/'complete.json').exists():
+            done=json.loads((out/'complete.json').read_text())
+            assert done['checkpoint_sha256']==prior['checkpoint_sha256'] and done['updates']==STEPS
+            return
+    else:
+        assert not any(out.glob('epoch-*.pth')),'missing actual roll but historic endpoint exists; do not rerun'
     model=cfg.model
-    d=torch.load(a['initialization'],map_location='cpu',mmap=True,weights_only=True)
-    assert (d['last_epoch'],d['ema']['updates'],len(d['ema']['module']))==(49,35000,775)
-    model.load_state_dict(d['ema']['module'],strict=True)
-    del d
+    d=torch.load(latest if e0 else a['initialization'],map_location='cpu',mmap=True,weights_only=True)
+    if not e0:assert (d['last_epoch'],d['ema']['updates'],len(d['ema']['module']))==(49,35000,775)
+    model.load_state_dict(d['model'] if e0 else d['ema']['module'],strict=True)
+    if not e0:del d
     model.cuda()
     criterion=cfg.criterion.cuda();opt=cfg.optimizer;ema=cfg.ema.to('cuda')
-    assert not opt.state and int(ema.updates)==0 and len(opt.param_groups)==6 and all(a is b for a,b in zip(model.parameters(),cfg.model.parameters()))
+    assert not opt.state and int(ema.updates)==0 and [len(x['params']) for x in opt.param_groups]==[56,109,131,229,6,5]
+    assert all(a is b for a,b in zip(model.parameters(),cfg.model.parameters()))
     base=c['base_learning_rates'];orig=[float(x['lr']) for x in opt.param_groups]
     assert all(math.isclose(4*b,a,rel_tol=0,abs_tol=1e-15) for a,b in zip(orig,base))
     schedule=Schedule(base);schedule.install_first(opt)
@@ -154,34 +166,41 @@ def fit(root,arm,out,permit):
     loader.generator=torch.Generator().manual_seed(seed)
     if hasattr(loader.sampler,'generator'):loader.sampler.generator=loader.generator
     bind_train_dataset(ds,expert=(arm=='CONTEXT'))
-    out.mkdir(mode=0o700)
+    class R:
+        train_dataloader=loader
+    if e0:
+        opt.load_state_dict(d['optimizer']);ema.load_state_dict(d['ema'])
+        restore_formal_rng(d['rng'],R,torch)
+        assert loader.sampler.generator is loader.generator
+        assert ema.updates==e0*PER_EPOCH
+        assert [g['lr'] for g in opt.param_groups]==prior['next_lr']
+        del d
     guard=TrainingGuard(torch,model,criterion,opt,max_norm=.1,expect_loss_dtype=torch.float32).install()
     start_work=None
     def budget(*_):
-        cap_guard(end, torch, reserved, first_started=start_work, steps=guard.counts['optimizer_calls'])
+        updates_left=(2 if arm=='ORDINARY' else 1)*STEPS-e0*PER_EPOCH-32
+        export_reserve=630 if arm=='ORDINARY' else 615
+        cap_guard(end, torch, reserved, first_started=start_work, steps=guard.counts['optimizer_calls'],
+                  future_updates=updates_left,export_reserve_s=export_reserve)
     opt.register_step_pre_hook(budget)
-    class R:
-        train_dataloader=loader
     with ema_updates_only_after_optimizer_step(ema,opt) as cnt:
         start_work=time.monotonic()
-        for e in range(2):
+        for e in range(e0,2):
             loader.set_epoch(e)
             stats=train_one_epoch(True,schedule,model,criterion,loader,opt,torch.device('cuda'),e,
                   max_norm=.1,print_freq=100,ema=ema,scaler=torch.amp.GradScaler('cuda',enabled=False))
-            assert cnt['optimizer_steps']==cnt['ema_updates']==ema.updates==(e+1)*PER_EPOCH
-            chk=out/f'epoch-{e+1}.pth'
-            atomic_torch_save(dict(last_epoch=e,model=model.state_dict(),ema=ema.state_dict(),optimizer=opt.state_dict(),
-                 rng=capture_formal_rng(R,torch),next_update=(e+1)*PER_EPOCH,
-                 schedule='fixed: index equals next_update',base_learning_rates=base,arm=arm,
-                 contract_sha256=z['contract_sha256'],parent_sha256=c['initialization_file_sha256']),chk,torch)
-            reread=torch.load(chk,map_location='cpu',mmap=True,weights_only=True)
-            assert reread['next_update']==(e+1)*PER_EPOCH and reread['ema']['updates']==(e+1)*PER_EPOCH and len(reread['optimizer']['state'])>0
-            del reread
-            json_atomic(out/f'epoch-{e+1}.json',dict(epoch=e+1,train_metrics=stats,checkpoint_sha256=hash_file(chk),
-                lr=[g['lr'] for g in opt.param_groups],elapsed_s=time.monotonic()-seq,peak_reserved=torch.cuda.max_memory_reserved()))
+            assert cnt['optimizer_steps']==cnt['ema_updates']==(e+1-e0)*PER_EPOCH
+            assert ema.updates==(e+1)*PER_EPOCH
+            proof=save(torch,out,arm,e+1,dict(last_epoch=e,model=model.state_dict(),ema=ema.state_dict(),optimizer=opt.state_dict(),
+                       rng=capture_formal_rng(R,torch),next_update=(e+1)*PER_EPOCH,
+                       schedule='fixed: index equals next_update',base_learning_rates=base,arm=arm,
+                       contract_sha256=z['contract_sha256'],parent_sha256=c['initialization_file_sha256']))
+            announce(out,arm,proof,dict(stats=stats,elapsed_s=time.monotonic()-seq,
+                         peak_reserved=torch.cuda.max_memory_reserved(),first_steps=guard.first_step_records))
             cap_guard(end,torch,reserved)
-    json_atomic(out/'complete.json',dict(outcome='TWO_EPOCH_FINAL_EMA_COMPLETE_NO_H600_READ',
-              exit_code=0,checkpoint_sha256=hash_file(out/'epoch-2.pth'),updates=STEPS,ema=STEPS,
+    final=json.loads((out/'epoch-2.json').read_text())
+    publish(out/'complete.json',dict(outcome='TWO_EPOCH_FINAL_EMA_COMPLETE_NO_H600_READ',
+              exit_code=0,checkpoint_sha256=final['checkpoint_sha256'],updates=STEPS,ema=STEPS,
               test1000_read=False,fit_arm=arm,peak_reserved=torch.cuda.max_memory_reserved()))
 
 
