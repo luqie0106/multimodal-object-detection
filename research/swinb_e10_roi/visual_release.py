@@ -25,6 +25,8 @@ ENTRY={'bridge.py','heads.py','entry.py','visual.py','modal.py','visual_scores.p
        'm_certificate.py','pool_replay.py','visual_replay.py','score_backend.py'}
 FILES=ENTRY|{'visual_live.py','visual_release.py'}
 CAP={'base':900,'added':600,'total':1500,'ram':8<<30,'reserved':int(6.8*(1<<30)),'disk':3<<30,'swap':0}
+ABS_STOP_UTC=1797688800  # 2026-12-19 22:00 Beijing, original operator hard stop
+ABS_DRAIN=28
 E10='8d6cbb8eecae731b3bd973aaf48d8919d8bc5a0ecdfb3900bc982f9bbc251ebc'
 HM='1a6bf43a5483a918e96246600bc5beaadae40c9defa7779a2d517bf696ce7657'
 RAW='491ee7a1f0af96f96f8f1614319a32a28b3ad6b3adec666089ed0b7a9a59697a'
@@ -84,6 +86,7 @@ def freeze(rev,source):
     spec_id=BASE/'ready.json'
     put(spec_id,dict(scope='ONE_FROZEN_ROI_VISUAL_PLUS_SAME_FEATURE_PERTURB',authorization=AUTH,
           endpoint=E10,release_source=rev,source_files=source,cap=CAP,historical_manifest_sha256=sha(p),
+          hard_stop_utc=ABS_STOP_UTC,hard_stop_drain_s=ABS_DRAIN,
           no_labels=True,no_GPU=True,prefix_frames=len(old_frames)))
     signed=sha(spec_id)
     s=dict(id=RUN,authorized=True,authorization=AUTH,cwd=str(ROOT),gpu=True,directory=str(BASE/'fifo'),
@@ -93,10 +96,34 @@ def freeze(rev,source):
     put(BASE/'fifo-spec.json',s)
     print(signed,sha(BASE/'fifo-spec.json'))
 
+def own_running_row(expected):
+    token=os.environ['MMD_QUEUE_RUN_TOKEN'];pid=os.getpid()
+    until=time.monotonic()+1.5
+    while True:
+        state=rd(Q);f=state.get('release_fence') or {}
+        rows=[r for r in state['tasks'] if r['spec']['id']==RUN and r['status']=='running']
+        need(len(rows)==1 and rows[0]['spec']==expected and rows[0].get('run_token')==f.get('token')==token
+             and f.get('id')==RUN and f.get('gpu') is True,'actual native FIFO parent/spec/token')
+        process,group=rows[0].get('pid'),f.get('pgid')
+        if process is None and group is None:
+            # Popen can enter this CLI before the original worker writes the
+            # two IDs together. Only an already exact own-token claim may wait.
+            left=until-time.monotonic()
+            need(left>0,'native worker did not publish its Popen PID')
+            time.sleep(min(.12,left));continue
+        need(process==pid and group==pid,'actual native FIFO parent PID/PGID')
+        return rows[0]
+
+def remaining(deadline,begin):
+    return min(deadline-time.monotonic(),CAP['total']-(wall()-begin)-5,
+               ABS_STOP_UTC-time.time()-ABS_DRAIN)
+
+
 def bound(pin):
     a=rd(check(BASE/'ready.json',pin))
     need(a['authorization']==AUTH and a['scope']=='ONE_FROZEN_ROI_VISUAL_PLUS_SAME_FEATURE_PERTURB' and
-       a['cap']==CAP and set(a['source_files'])==FILES and a['endpoint']==E10,'exact frozen single supported scope')
+       a['cap']==CAP and set(a['source_files'])==FILES and a['endpoint']==E10
+       and a['hard_stop_utc']==ABS_STOP_UTC and a['hard_stop_drain_s']==ABS_DRAIN,'exact frozen single supported scope')
     for f,h in a['source_files'].items():check(SRC/f,h)
     check(BASE/'historical-prefix.json',a['historical_manifest_sha256'])
     r=BASE/'independent-review.json'
@@ -107,15 +134,11 @@ def bound(pin):
          n['source']==a['release_source'] and n['ready_sha256']==pin and
          n['fifo_sha256']==sha(BASE/'fifo-spec.json') and n['historical_manifest_sha256']==a['historical_manifest_sha256'] and
          n['source_files']=={k:a['source_files'][k] for k in ENTRY},'independent actual release identity')
-    state=rd(Q)
-    rows=[r for r in state['tasks'] if r['spec']['id']==RUN and r['status']=='running']
-    need(len(rows)==1 and rows[0]['pid']==os.getpid() and rows[0]['spec']==rd(BASE/'fifo-spec.json')
-         and state['release_fence']['pgid']==os.getpid() and rows[0]['run_token']==state['release_fence']['token']
-         and rows[0]['run_token']==os.environ['MMD_QUEUE_RUN_TOKEN'],'actual native FIFO parent/pid/token')
+    running=own_running_row(rd(BASE/'fifo-spec.json'))
     fd=int(os.environ['MMD_GPU_LOCK_FD'])
     need(os.path.samefile(f'/proc/self/fd/{fd}',LOCK),'original inherited physical GPU lock only')
     fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
-    return a,n,sha(r),rows[0],fd
+    return a,n,sha(r),running,fd
 
 def sysprops():
     j=sp.run(['systemctl','--user','show',UNIT,'-pActiveState','-pMainPID','-pControlPID','-pControlGroup','-pResult'],
@@ -135,6 +158,7 @@ def drained(p,observed):
 
 def run(pin):
     a,n,rh,t,fd=bound(pin)
+    need(ABS_STOP_UTC-time.time()>=CAP['total']+ABS_DRAIN,'no full 25-minute guarded window before 22:00 Beijing')
     before=gpu_state();need(not before['compute_apps'],'previous GPU process remains')
     host=importlib.util.spec_from_file_location('known_original_memory_guard',check(HOST,HOST_SHA))
     g=importlib.util.module_from_spec(host);host.loader.exec_module(g)
@@ -146,15 +170,16 @@ def run(pin):
        new_explicit_formal_approval=True,no_test1000=True,max_reserve_bytes=CAP['reserved'],incremental_disk_bytes=CAP['disk'],
        source_files=n['source_files'],release_files=a['source_files'],independent_review=str(BASE/'independent-review.json'),
        independent_review_sha256=rh,historical_manifest=str(BASE/'historical-prefix.json'),
-       historical_manifest_sha256=a['historical_manifest_sha256'],parent_lock_boottime=begin,output=str(BASE/'gpu')))
+       historical_manifest_sha256=a['historical_manifest_sha256'],parent_lock_boottime=begin,
+       hard_stop_utc=ABS_STOP_UTC,hard_stop_drain_s=ABS_DRAIN,output=str(BASE/'gpu')))
     cmd=['systemd-run','--user','--wait','--pipe','--service-type=exec','--unit='+UNIT.removesuffix('.service')]
     samples=[];status=None;err=None;observed='';child=None
     try:
         with g.one_recovery_lease():
-            mem=g.await_low_pressure(receipt=samples.append,check=lambda:None,timeout=15,memory_limit=CAP['ram'],
+            mem=g.await_low_pressure(receipt=samples.append,check=lambda:need(remaining(deadline,begin)>30,'outside approved time window'),timeout=15,memory_limit=CAP['ram'],
                  minimum_memory=CAP['ram'],minimum_available=10<<30,swap_limit=0,requested_swap=0)
             for prop in ('CPUAffinity=6','CPUQuota=100%','Nice=10','KillMode=control-group','OOMPolicy=kill','Restart=no','UMask=0077',
-              'RuntimeMaxSec='+str(max(1,int(deadline-time.monotonic()-2))), 'LimitCPU=1490','TimeoutStopSec=3s',
+              'RuntimeMaxSec='+str(max(1,int(remaining(deadline,begin)-2))), 'LimitCPU=1490','TimeoutStopSec=3s',
               'WorkingDirectory='+str(ROOT),*g.property_args(mem)):
                 cmd+=['-p',prop]
             for k,v in dict(CUDA_VISIBLE_DEVICES='0',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',
@@ -163,11 +188,11 @@ def run(pin):
                PYTHONPATH=str(ROOT/'runs/research/astra-codetr-swinb-frozen-20261218a/tx-pure'),
                PYTHONDONTWRITEBYTECODE='1').items():cmd+=['--setenv='+k+'='+v]
             cmd += [str(PY),'-Bu',str(SRC/'visual_live.py'),str(p),sha(p)]
-            need(wall()-begin<45,'too slow to start one new protected compute process')
+            need(wall()-begin<45 and remaining(deadline,begin)>30,'too slow or late to start the protected process')
             child=sp.Popen(cmd)
             meter=g.RuntimeGuard(samples.append,interval=8)
             while True:
-                left=min(deadline-time.monotonic(),CAP['total']-(wall()-begin)-5)
+                left=remaining(deadline,begin)
                 if left<=0:raise TimeoutError('actual outer Gpu budget cutoff')
                 zz=sysprops();observed=zz.get('ControlGroup') or observed
                 try:status=child.wait(timeout=min(left,4));break
@@ -187,11 +212,12 @@ def run(pin):
     compact=(hs.is_file() and brc.get('outcome')=='BASE_COMPLETE' and age<CAP['total']
           and cr0.get('base_active_seconds',10000)<=CAP['base'] and cr0.get('perturb_active_seconds',10000)<=CAP['added'])
     billed_base=age-cr0.get('perturb_active_seconds',0.)
-    ok=(err is None and status==0 and safe and age<=CAP['total'] and 0<billed_base<=CAP['base'] and
+    ok=(err is None and status==0 and safe and time.time()<ABS_STOP_UTC and age<=CAP['total'] and 0<billed_base<=CAP['base'] and
         cr0.get('perturb_active_seconds',CAP['total'])<=CAP['added'] and brc.get('outcome')=='BASE_COMPLETE')
     result='COMPLETE' if ok and compact else 'BASE_COMPLETE_PERTURB_INCOMPLETE' if ok else 'ENGINEERING_OR_RESOURCE_STOP'
     put(BASE/'gpu-terminal.json',dict(outcome=result,native_status=status,safe_release=safe,service=zz,driver=after,
-        gpu_lock_s=age,billed_base_gpu_lock_seconds=billed_base,child=cr0,base_sha256=sha(br) if br.is_file() else None,gpu_bank_sha256=sha(hs) if result=='COMPLETE' else None,
+        gpu_lock_s=age,hard_stop_utc=ABS_STOP_UTC,within_absolute_stop=time.time()<ABS_STOP_UTC,
+        billed_base_gpu_lock_seconds=billed_base,child=cr0,base_sha256=sha(br) if br.is_file() else None,gpu_bank_sha256=sha(hs) if result=='COMPLETE' else None,
         no_h600_truth=True,Test1000_read=False,training=False,no_automatic_retry=True,error=err))
     return 0 if ok else 1
 

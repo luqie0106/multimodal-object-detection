@@ -14,6 +14,7 @@ import bridge as B
 import entry as E
 import historical as H
 import visual as V
+from visual_release import ABS_STOP_UTC, ABS_DRAIN
 
 AUTH='Sentinel_669adfb96b308191b69d1c07732320a8'
 PATH=E.R/'swinb-e10-frozen-visual-20261219a'
@@ -32,7 +33,9 @@ def binding(permit,pin):
     B.require(base=='RoI_visual_single_and_perturb' and p['authorization']==AUTH and p['task_id']==PATH.name and
             E.j(PATH/'ready.json')['source_files']==p['release_files'] and
             p['block']=='E10_VISUAL_AND_FOUR_PERTURBATIONS_ONLY','scope excludes B train and M')
-    B.require(p['parent_lock_boottime']<=clock() and 0<clock()-p['parent_lock_boottime']<60,'original physical launch time')
+    B.require(p['parent_lock_boottime']<=clock() and 0<clock()-p['parent_lock_boottime']<60
+              and p['hard_stop_utc']==ABS_STOP_UTC and p['hard_stop_drain_s']==ABS_DRAIN
+              and time.time()<ABS_STOP_UTC-ABS_DRAIN,'original physical launch and absolute hard stop')
     return p
 
 def save(path,fields):
@@ -54,7 +57,7 @@ def export(permit,pin):
     def elapsed():return clock()-begin
     def protect():
         outer_guard()
-        B.require(elapsed()<=sum(GPU_CAPS)-8 and elapsed()-added<=GPU_CAPS[0]-5
+        B.require(time.time()<ABS_STOP_UTC-ABS_DRAIN and elapsed()<=sum(GPU_CAPS)-8 and elapsed()-added<=GPU_CAPS[0]-5
           and added<=GPU_CAPS[1] and sum(q.stat().st_size for q in full.rglob('*') if q.is_file())<DISK,
           'real B/C budget or sealed payload limit')
     try:

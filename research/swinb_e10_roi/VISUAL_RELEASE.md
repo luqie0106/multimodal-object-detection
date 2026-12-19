@@ -36,3 +36,9 @@ Full gpu/sealed-h600.json can pass existing visual_replay.py/E05 only
 after genuine outer release. If only base completes, preserve
 gpu/base/base-seal.json; do not send it to full visual C scorer or
 rerun backbone. This is not a claim that E10 checks or AP passed.
+
+The original 22:00 Beijing wall stop is bound in READY and the child
+release; admission needs the full 25 minutes plus 28 s cleanup before it.
+Running work follows the earliest of the signed UTC boundary and the
+original cumulative clocks. The native dispatcher waits at most 1.5 s
+only for its own already verified claim's initially absent PID/PGID.
