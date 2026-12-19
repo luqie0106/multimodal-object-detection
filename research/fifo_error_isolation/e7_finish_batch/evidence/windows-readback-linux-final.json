@@ -1,0 +1,105 @@
+{
+  "C4": {
+    "native": "ENGINEERING_STOP",
+    "native_sha256": "7bccc7b55bdb26738058a4930c6d00649d84431e2f5464f5a73a3b4af61029dd",
+    "score_outcome": null,
+    "score_sha256": null
+  },
+  "authorized_batch_terminal": true,
+  "cpu_replay_lock_reacquired": true,
+  "gpu": {
+    "compute_apps": [],
+    "exclusive_lock_reacquired": true,
+    "used_mib": [
+      12
+    ]
+  },
+  "medoid": {
+    "sha256": "2efe21a56f764ef3e8786a0804b1f32f2bae9c422022f75b610965170ac2a36e",
+    "state": "COMPLETE"
+  },
+  "pause": "manual",
+  "queue_worker_and_idle_guard_not_stopped": true,
+  "release_fence": null,
+  "sealed_B_E10": {
+    "bytes": 765323445,
+    "inode": 10498105,
+    "path": "/home/luqie/projects/mmd/runs/research/astra-codetr-swinb-last-stage-10e-dual-20261218a/fit/final-resume.pth",
+    "sha256_previously_verified": "e9d4e5d0e67c7fa5710a42e438696abe5dbf9229d83270cfc5f4c6ddeafb89d5"
+  },
+  "sealed_B_E10_native": {
+    "bytes": 504441400,
+    "inode": 10498104,
+    "path": "/home/luqie/projects/mmd/runs/research/astra-codetr-swinb-last-stage-10e-dual-20261218a/fit/final-native.pth",
+    "sha256_previously_verified": "8d6cbb8eecae731b3bd973aaf48d8919d8bc5a0ecdfb3900bc982f9bbc251ebc"
+  },
+  "sealed_L_E7": {
+    "bytes": 475925445,
+    "inode": 10499232,
+    "path": "/home/luqie/projects/mmd/runs/ops/training-queue/l-e7-boundary-stop-20261219a/preserved-e7-compact.ckpt",
+    "sha256_previously_verified": "ca266bd8e2ecabac1f527ab7ab0263ac40c1f0b4429a7cf480aed3a49fd99590"
+  },
+  "shutdown_or_windows_switch_performed": false,
+  "test_service_lifecycles": {
+    "mmd-astra-codetr-b50-e20-fit.service": {
+      "ActiveState": "failed",
+      "ControlGroup": "",
+      "ControlPID": "0",
+      "MainPID": "0"
+    },
+    "mmd-astra-codino-l-e24-continue-20261218a-order-r1-e10-a0-607324d6c4a5.service": {
+      "ActiveState": "inactive",
+      "ControlGroup": "",
+      "ControlPID": "0",
+      "MainPID": "0"
+    },
+    "mmd-c4-e25-e50-history-20261218a-score-v2-score.service": {
+      "ActiveState": "inactive",
+      "ControlGroup": "",
+      "ControlPID": "0",
+      "MainPID": "0"
+    },
+    "mmd-c4-e25-e50-history-20261218a.service": {
+      "ActiveState": "inactive",
+      "ControlGroup": "",
+      "ControlPID": "0",
+      "MainPID": "0"
+    },
+    "mmd-clean1400-crop-verifier-20261219a-score-v3.service": {
+      "ActiveState": "inactive",
+      "ControlGroup": "",
+      "ControlPID": "0",
+      "MainPID": "0"
+    },
+    "mmd-clean1400-edge320-20261219a-r1-gpu.service": {
+      "ActiveState": "inactive",
+      "ControlGroup": "",
+      "ControlPID": "0",
+      "MainPID": "0"
+    },
+    "mmd-clean1400-edge320-20261219a-r1-score.service": {
+      "ActiveState": "inactive",
+      "ControlGroup": "",
+      "ControlPID": "0",
+      "MainPID": "0"
+    },
+    "mmd-clean1400-image-presence-20261219a-score.service": {
+      "ActiveState": "inactive",
+      "ControlGroup": "",
+      "ControlPID": "0",
+      "MainPID": "0"
+    },
+    "mmd-p2-medoid-lb-realhs-20261218a-after-sam-cap-recovery-after-edge.service": {
+      "ActiveState": "inactive",
+      "ControlGroup": "",
+      "ControlPID": "0",
+      "MainPID": "0"
+    },
+    "mmd-r16-lb-realhs-20261218a.service": {
+      "ActiveState": "inactive",
+      "ControlGroup": "",
+      "ControlPID": "0",
+      "MainPID": "0"
+    }
+  }
+}

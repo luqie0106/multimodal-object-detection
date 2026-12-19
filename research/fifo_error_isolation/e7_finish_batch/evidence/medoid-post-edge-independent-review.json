@@ -1,0 +1,61 @@
+{
+  "caps": {
+    "cpu_core_s": 1440,
+    "gpu_debit_s": 10.586346213007346,
+    "gpu_total_s": 900,
+    "remaining_cpu_s": 914,
+    "remaining_gpu_s": 889.4136537869927,
+    "remaining_wall_s": 1372,
+    "swap_bytes": 0,
+    "wall_s": 1920
+  },
+  "dry_run": {
+    "cpu_s": 0.04,
+    "exact_real_queue_snapshot_synthetic_native_fence_passed": [
+      168,
+      15
+    ],
+    "fixture_sha256": "5f21c0174bd671827f4a3e13e8e3a054232a08c43f379d21f032be26ea992eae",
+    "log_sha256": "422d8e56584263ce82d3f46c295d8f9419cdf0cb1344d88683426f721002406a",
+    "negatives_rejected": 11,
+    "physical_expected_only": 186
+  },
+  "edge": {
+    "cpu_result_sha256": "0e2475ec48d00ae28b68eecda779bd82f0d993f3602541c0dd2e692eaf379586",
+    "cpu_score_sha256": "6ed7759834aee07b8a4a9974e5541c53b0fc6c0b86878724ac0a93a7c9e6e6e7",
+    "extract_sha256": "e8ab349ac3b2c4576595d2a1e68703a6f93d8285b4c58bf255736e7c2d1a5094",
+    "hold_sha256": "14f39c3562055e7bf80a69d97c6657200e93eeb561cdadea7eb52dee1e0584a1",
+    "observed_systemd_both_inactive_pids_0_empty_cgroups": true,
+    "physical_extract": 184,
+    "physical_hold": 185
+  },
+  "edge_close_sha256": "0c092338729cdd27e323a0faaddd9486d79479f7a2d78c7a9769d95eacd52c99",
+  "independent_source_commit": "8e209e7da2e04c10fe814b04828a4f20d7cc3163",
+  "no_live_registration_started_or_modified_by_reviewer": true,
+  "old_cache": {
+    "cache_files": 17,
+    "first_prefix_manifest_match": true,
+    "manifest_sha256": "e32c3d9d4189bf6d4d98fd88f1572ac667b6d7d0fb4386b8bfd0995dad645a44",
+    "original_cached_rows": 45,
+    "original_unique_prompts": 28,
+    "prompt_plan_sha256": "9d9b8af41491eba5962875dca0a3f83de7795c81702add6f930410c988f4d2f0",
+    "terminal_sha256": "1643196ec78bf4f53c445ffded8cc16cc2d9201a0a9e08f10513d7302cbfcb0d"
+  },
+  "operation_sha256": "0ab48cc7a589ab8af9025007d147ae7705a1c63abb53263d146d35855e8671f6",
+  "outcome": "INDEPENDENT_REVIEW_PASS_MEDOID_SAM_CAP_SINGLE_CONTINUATION",
+  "owner": "Sentinel_1af5c82a822c8191b03b4c31d0cabd77",
+  "plan_sha256": "a1ce71d61c5a4f57b98289ba486e64cdd10c7ee1109c0dd46109002f748499e7",
+  "ready_sha256": "683940ff4589b5e4d39b39c8ac91e93cd8b96316c589a1b55fa1d2165cebb06b",
+  "required_adjacent_native_hold": {
+    "atomic_with_subject": true,
+    "physical_expected_only": 187,
+    "rank": [
+      168,
+      16
+    ]
+  },
+  "reviewer": "independent Astra C",
+  "scope": "one continuation, exact old production recipe and candidate/cache identity; no authorization of additional tasks",
+  "source_authority_sha256": "88192e209c38afb33a91d076a18e4ec745d58941995cf0f041a83c7a86076ff2",
+  "spec_sha256": "4c9443fbba5abfb46dcfc77a41011e1c7b65d5a4ec2feb3c9ddf232c0c2c3fcd"
+}
