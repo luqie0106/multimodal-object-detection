@@ -4,9 +4,13 @@ from pathlib import Path
 import boundary
 
 R=Path.home()/'projects/mmd'
-OUT=R/'runs/research/clean1400-edge320-20261219a-v3'
+PRIOR=R/'runs/research/clean1400-edge320-20261219a-v3'
+OUT=R/'runs/research/clean1400-edge320-20261219a-r1'
+PRIORSHA='19e69198a4c727b26d5009107debe9d3d9bbd7b490e656fd938b8cf5aff31d0d'
+PRIOR_ID='clean1400-edge320-20261219a'
+PREDECESSOR='clean1400-image-presence-20261219a'
 D=Path(__file__).resolve().parent
-ID='clean1400-edge320-20261219a'
+ID='clean1400-edge320-20261219a-r1'
 AUTH='Sentinel_9b4f8afe789c81918a5214ba58dc457a'
 UNIT='mmd-'+ID+'-gpu.service'
 CPUUNIT='mmd-'+ID+'-score.service'
@@ -18,7 +22,12 @@ LOCK=R/'runs/ops/mmd-next-stage-20261209.gpu.lock'
 GP=R/'.r45-envs/ltdetr/bin/python'
 CP=R/'.sam-envs/g1-411f0f1/venv/bin/python'
 CAP=dict(gpu_s=1200,cpu_s=2100,wall_s=2400,ram=5<<30,reserved=4<<30,disk=int(.60*(1<<30)),swap=0)
-PREP=8.0  # observed earlier CPU plan, real-pixel and fixture tests, including failed type assertion
+# The #180 terminal already debits its first 8 sec of preparatory work.
+# Another 8 sec is charged here for this cold deployment/handoff, never refunded.
+PRIOR_CPU=8.045933
+PRIOR_WALL=29.05432860692963
+DEBIT_CPU=PRIOR_CPU+8
+DEBIT_WALL=PRIOR_WALL+8
 L='astra-codino-l-e24-continue-20261218a-order-r1'
 
 def j(p):return json.loads(Path(p).read_bytes())
@@ -53,6 +62,18 @@ def ready():
     if any(sha(R/k)!=v for k,v in z['support'].items()):raise ValueError('changed mature guard')
     if z['permit_sha256']!=sha(OUT/'permit.json') or j(OUT/'permit.json')['owner_approval']!=AUTH:
         raise ValueError('changed or unapproved exact extraction permit')
+    old=PRIOR/'extract-terminal.json'
+    if sha(old)!=PRIORSHA or z['prior_attempt_sha256']!=PRIORSHA:
+        raise ValueError('changed #180 terminal')
+    prior=j(old)
+    if (prior['outcome']!='ENGINEERING_STOP' or prior['gpu_lock_s']!=0 or
+        prior['feature_sha'] is not None or not prior['verified_gpu_release'] or
+        prior['cpu_s']!=PRIOR_CPU or prior['wall_s']!=PRIOR_WALL or
+        any((PRIOR/k).exists() for k in ('feature-started','feature.json','strips.npy','strips.partial.npy'))):
+        raise ValueError('not the known featureless pre-lock #180 stop')
+    if any(sha(OUT/k)!=sha(PRIOR/k) for k in
+           ('B.json','H-query.json','freeze.json','permit.json','boundary-authority.json','l-release-admission.json')):
+        raise ValueError('changed original plans, source scope or actual E7 lineage')
     return z
 
 def stat_group():
@@ -111,6 +132,22 @@ def enroll_check():
         raise ValueError('not dispatched by checked live FIFO')
     if q['release_fence']['id']!=ID or not os.environ.get('MMD_QUEUE_RUN_TOKEN'):
         raise ValueError('no existing FIFO resource fence')
+    def prior_row(id):
+        found=[x for x in q['tasks'] if x['spec']['id']==id]
+        if len(found)!=1:raise ValueError('prior FIFO row not unique')
+        return found[0]
+    previous=prior_row(PRIOR_ID)
+    preceding=prior_row(PREDECESSOR)
+    permit=j(OUT/'resume-owner-permit.json')
+    if (set(permit)!={'owner_approval','prior_attempt_sha256'} or
+        not isinstance(permit['owner_approval'],str) or not permit['owner_approval'].startswith('Sentinel_') or
+        permit['owner_approval']==AUTH or permit['prior_attempt_sha256']!=PRIORSHA):
+        raise ValueError('missing explicit continuation approval')
+    if (previous.get('status')!='failed' or not previous.get('release_proof',{}).get('safe') or
+        previous.get('formal_terminal',{}).get('sha256')!=PRIORSHA):
+        raise ValueError('missing #180 formal predecessor and release')
+    if preceding.get('status') not in ('done','completed','succeeded','failed','interrupted','cancelled','canceled','skipped') or not preceding.get('release_proof',{}).get('safe'):
+        raise ValueError('running §3 did not prove actual safe release')
     b=boundary.verify(R,OUT/'boundary-authority.json',OUT/'l-release-admission.json',q)
     save('l-boundary-verified.json',b)
 
@@ -121,14 +158,14 @@ def options():
 def status0():
     return dict(wall=time.monotonic(),cpu=cstat(stat_group()),group=stat_group())
 
-def guard(start,prior_cpu=PREP,prior_wall=PREP):
+def guard(start,prior_cpu=DEBIT_CPU,prior_wall=DEBIT_WALL):
     if time.monotonic()-start['wall']+prior_wall>=CAP['wall_s']-5 or cstat(start['group'])-start['cpu']+prior_cpu>=CAP['cpu_s']-5:
         raise TimeoutError('hard stage resources')
-    n=sum(f.stat().st_size for f in OUT.rglob('*') if f.is_file() and not f.is_symlink())
+    n=sum(f.stat().st_size for base in (PRIOR,OUT) for f in base.rglob('*') if f.is_file() and not f.is_symlink())
     if n>=CAP['disk']-(2<<20):raise TimeoutError('disk hard stage cap')
     if (start['group']/'memory.swap.current').read_text().strip()!='0':raise ValueError('swap must stay zero')
 
-def child(py,mode,fd,start,deadline=None,pc=PREP,pw=PREP):
+def child(py,mode,fd,start,deadline=None,pc=DEBIT_CPU,pw=DEBIT_WALL):
     lease=() if fd is None else (fd,)
     env=options()
     args=[str(py),'-Bu',str(D/'study.py'),mode,str(R),str(OUT)]
@@ -197,7 +234,9 @@ def gpu():
         save('extract-terminal.json',dict(outcome='COMPLETE' if ok else 'ENGINEERING_STOP',
           exit_code=int(not ok),stage='FEATURES_ONLY',verified_gpu_release=release,driver=idle,
           source=r['source'],feature_sha=sha(OUT/'feature.json') if (OUT/'feature.json').is_file() else None,
-          cpu_s=cstat(a['group'])-a['cpu']+PREP,wall_s=time.monotonic()-a['wall']+PREP,gpu_lock_s=held,
+          cpu_s=cstat(a['group'])-a['cpu']+DEBIT_CPU,
+          wall_s=time.monotonic()-a['wall']+DEBIT_WALL,gpu_lock_s=held,
+          prior_attempt_sha256=PRIORSHA,prior_cpu_s=PRIOR_CPU,prior_wall_s=PRIOR_WALL,
           ram_peak=int((a['group']/'memory.peak').read_text()),error=err))
     finally:raise SystemExit(int(not ok))
 
