@@ -3,6 +3,7 @@ import argparse,fcntl,hashlib,json,os,sys,time
 from pathlib import Path
 import numpy as np
 from edge import PLANS, SIZE, GRID, BINS, SEED, items_B,query_rows,read_pinned,coordinates,gather,decode,digest
+from placebo import placebo
 
 PLAN='320-original-RGB-1.5x-20261219'
 F='runs/research/align_next_p1_corrected_20261209/source/DEIMv2-f005f50ce565e63f6c298feccb51901a98c3d035'
@@ -32,7 +33,7 @@ def prep(root,out):
     if {v['stem'] for v in b}&{v['stem'] for v in h}:raise ValueError('B700/H600 image overlap')
     atomic(out/'B.json',b);atomic(out/'H-query.json',h)
     atomic(out/'freeze.json',dict(protocol=PLAN,B=digest(out/'B.json'),H=digest(out/'H-query.json'),truth_unopened=True,
-           input_sources=PLANS,code={p.name:digest(p) for p in (Path(__file__).resolve(),Path(__file__).with_name('edge.py'))},
+           input_sources=PLANS,code={p.name:digest(p) for p in (Path(__file__).resolve(),Path(__file__).with_name('edge.py'),Path(__file__).with_name('placebo.py'))},
            B_account=dict(bc),H_account=dict(hc),preparation_cpu_s=time.process_time(),wall_s=time.monotonic()-t))
     print(json.loads((out/'freeze.json').read_bytes()),flush=True)
 
@@ -40,7 +41,7 @@ def cache_plan(out):
     m=json.loads((out/'freeze.json').read_bytes())
     if m['protocol']!=PLAN or not m['truth_unopened'] or m['input_sources']!={k:list(v) for k,v in PLANS.items()}:
         raise ValueError('not the frozen target/slot table')
-    for k in ('edge.py','study.py'):check(Path(__file__).resolve().parent/k,m['code'][k])
+    for k in ('edge.py','study.py','placebo.py'):check(Path(__file__).resolve().parent/k,m['code'][k])
     return [json.loads(check(out/name,m[k]).read_bytes())
             for name,k in [('B.json','B'),('H-query.json','H')]]
 
@@ -70,6 +71,7 @@ def sealed_extract(root,out,permit):
     prefix='backbone.dinov3.'
     with safe_open(str(root/W),framework='pt',device='cpu') as f:
         trunk.load_state_dict({k[len(prefix):]:f.get_tensor(k) for k in f.keys() if k.startswith(prefix)},strict=True)
+    torch.set_num_threads(1);torch.set_num_interop_threads(1)
     trunk.eval().requires_grad_(False).cuda()
     torch.cuda.reset_peak_memory_stats()
     mean=torch.tensor([.485,.456,.406],device='cuda');std=torch.tensor([.229,.224,.225],device='cuda')
@@ -106,6 +108,7 @@ def sealed_extract(root,out,permit):
             uv,mask=coordinates(r['xyxy'],r['crop'])
             if mask.tolist()!=r['visible']:raise ValueError('geometry record changed')
             z[i+j]=gather(raw[j],uv,mask).astype(np.float16)
+        if torch.cuda.max_memory_reserved()>4*(1<<30):raise MemoryError('authorized CUDA reserved ceiling')
         if i+4==32:
             spent=time.monotonic()-t
             admission=dict(spent_s=spent,forecast_remaining_s=1.2*spent*(len(items)-32)/32,remaining_s=deadline-time.monotonic(),
@@ -174,37 +177,50 @@ def score(root,out):
         prop[:,ids]=(probability(q,w)@BINS).reshape(-1,2)
     tmp=out/'B-heads.part.npz';np.savez_compressed(tmp,heads=np.stack(heads));tmp.replace(out/'B-heads.npz')
     s0=read_pinned(root,'H')
-    alt={s:[list(x) for x in rows] for s,rows in s0.items()};edits={}
-    invalid_or_noop=0
-    for r,action in zip(h,prop):
-        z=decode(r,action)
-        if z is None:invalid_or_noop+=1;continue
-        q=alt[r['stem']][r['ordinal']]
-        if q[0]!=r['c']:raise ValueError('H600 row changed')
-        q[1:5]=z
-        edits.setdefault(r['stem'],[]).append(r['ordinal'])
-    for k,rr in alt.items():
-        if [(r[0],r[5]) for r in rr]!=[(r[0],r[5]) for r in s0[k]]:raise ValueError('class/score/seat order changed')
-    tmp=out/'H-geometry.partial.gz'
-    with gzip.open(tmp,'wt') as fo:json.dump(alt,fo,allow_nan=False,separators=(',',':'))
-    tmp.replace(out/'H-geometry.json.gz')
-    atomic(out/'actions.json',dict(prediction_sha=digest(out/'H-geometry.json.gz'),weights_sha=digest(out/'B-heads.npz'),
-       score_control='original Clean S0',actions_rows=sum(map(len,edits.values())),actions_images=len(edits),
-       invalid_or_noop=invalid_or_noop,no_H600_fit=True,no_test_read=True))
+    truth_action,placebo_action,perm=placebo(h,prop)
+    if any(decode(r,a)!=decode(r,b) for r,a,b in zip(h,prop,truth_action)):
+        raise ValueError('placebo helper changed actual visual arm coordinates')
+    labs={}
+    for name,q in [('EDGE',truth_action),('PERM',placebo_action)]:
+        alt={s:[list(x) for x in rows] for s,rows in s0.items()}
+        edits={}
+        for r,action in zip(h,q):
+            xyz=decode(r,action)
+            if xyz is None:continue
+            row=alt[r['stem']][r['ordinal']]
+            if row[0]!=r['c']:raise ValueError('H600 row changed')
+            row[1:5]=xyz
+            edits.setdefault(r['stem'],[]).append(r['ordinal'])
+        for k,rr in alt.items():
+            if [(r[0],r[5]) for r in rr]!=[(r[0],r[5]) for r in s0[k]]:raise ValueError('class/score/seat order changed')
+        dst=out/(name+'-geometry.json.gz')
+        tmp=out/(name+'-geometry.partial.gz')
+        with gzip.open(tmp,'wt') as fo:json.dump(alt,fo,allow_nan=False,separators=(',',':'))
+        tmp.replace(dst)
+        with gzip.open(dst,'rt') as fo:
+            if json.load(fo)!=alt:raise ValueError('action archive round-trip')
+        labs[name]=(alt,edits,digest(dst))
+    if labs['EDGE'][1]!=labs['PERM'][1]:raise ValueError('placebo changed true treatment coverage')
+    atomic(out/'actions.json',dict(predictions={k:v[2] for k,v in labs.items()},weights_sha=digest(out/'B-heads.npz'),
+       score_control='original Clean S0',actions_rows=sum(map(len,labs['EDGE'][1].values())),
+       actions_images=len(labs['EDGE'][1]),permutation=perm,no_H600_fit=True,no_test_read=True))
     # The first entry to H labels is after proposals, model and action sheets seal.
     with gzip.open(check(root/TRUTH[0],TRUTH[1]),'rt') as tf:
         gt=json.load(tf)['truth']
     if len(gt)!=600 or set(gt)!=set(s0) or sum(map(len,gt.values()))!=4028:
         raise ValueError('H600 label coverage')
     boxes=lambda bank:{k:[Box(int(r[0]),tuple(map(float,r[1:5])),float(r[5])) for r in v] for k,v in bank.items()}
-    g,b0,b1=boxes(gt),boxes(s0),boxes(alt)
-    if not all(valid_box(r) for rows in b1.values() for r in rows):raise ValueError('illegal revised box')
-    s={k:score_competition(g,p) for k,p in (('REF',b0),('EDGE',b1))}
+    g=boxes(gt)
+    banks={'REF':boxes(s0),**{k:boxes(v[0]) for k,v in labs.items()}}
+    if not all(valid_box(r) for p in banks.values() for rows in p.values() for r in rows):
+        raise ValueError('illegal revised box')
+    s={k:score_competition(g,p) for k,p in banks.items()}
     if abs(s['REF']['mAP50-95']-.604805634701648)>1e-9:raise ValueError('REF AP parity')
     rows={}
     for th in IOU_THRESHOLDS:
-        a=matched(b0,g,th,iou);b=matched(b1,g,th,iou)
-        rows[f'{th:.2f}']=dict(rescued=len(b-a),damaged=len(a-b))
+        a=matched(banks['REF'],g,th,iou)
+        q={k:matched(p,g,th,iou) for k,p in banks.items() if k!='REF'}
+        rows[f'{th:.2f}']={k:dict(rescued=len(v-a),damaged=len(a-v)) for k,v in q.items()}
     atomic(out/'result.json',dict(exit_code=0,status='COMPLETED',scope=ALLOW_READ_H_GT,scores=s,matching=rows,
        actions_sha=digest(out/'actions.json'),training='B700 only',no_Test1000=True))
 
