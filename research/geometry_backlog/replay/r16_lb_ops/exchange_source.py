@@ -12,7 +12,8 @@ ROOT=Path.home()/'projects/mmd'
 Q=ROOT/'runs/ops/training-queue'
 OLD=ROOT/'runs/production/r16-lb-realhs-20261218a'
 NEW=ROOT/'runs/production/r16-lb-realhs-20261218a-release-candidate'
-STOP=Q/'l-e10-boundary-stop-20261219a-v2/terminal.json'
+STOP=Q/'l-e10-boundary-stop-20261219a-v3/terminal.json'
+WATCHER='790d71306c192599d95f22cc389fd4360ab18e10743d2a221cb28a5d1cbecca8'
 ID=OLD.name
 SPEC='646bbe68fc7c7bb3783055ad32c589480d52f1b30f2aa1ba1a0205991ba2fe06'
 OLD_READY='87f492c5186eca1afc8fcccbe7f9029999e56c5a0188e417c50fa9a86029a71d'
@@ -90,8 +91,14 @@ def work(do,stop_sha):
         if not do:
             print(json.dumps(dict(outcome='DRY_RUN_NO_WRITE',**snap),indent=2));return
         if waits:raise ValueError(waits)
-        if not stop_sha or sha(STOP)!=stop_sha or json.loads(STOP.read_bytes())['outcome']!='E10_VERIFIED_ORIGINAL_PAUSE_REQUESTED_PENDING_ACTUAL_DRAIN':
-            raise ValueError('operator must supply pinned watcher proof of the genuine E10 boundary')
+        if not stop_sha or sha(STOP)!=stop_sha or sha(STOP.with_name('e10_boundary_watch_v3.py'))!=WATCHER:
+            raise ValueError('operator must supply pinned current watcher proof of the genuine E10 boundary')
+        proof=json.loads(STOP.read_bytes())
+        v=proof['verification']
+        if (proof['outcome']!='E10_VERIFIED_ORIGINAL_PAUSE_REQUESTED_PENDING_ACTUAL_DRAIN'
+            or proof['manual_paused_readback'] is not True or proof['no_e11_start_seen'] is not True
+            or (v['epoch'],v['absolute_updates'])!=(10,7000) or not v['sha256'] or v['bytes']<=0):
+            raise ValueError('not independently verified exact E10 pause')
         # Only now, while holding the original queue control lock without
         # changing its state file. Preserve the whole old source at NEW/source.
         exchange(a,b)
