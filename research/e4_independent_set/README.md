@@ -34,7 +34,7 @@ geometry is reported separately from real TP. Reuse existing compatible
 metric code and fixed WBF trace to report selected ORDs outside pre200 with
 unresolvable old identities separately. Candidate changes cannot alter
 the score sequence, class-capacity allocation, REF retained rows or paid
-seat count. The experimental average softmax and per-class scores are not
+seat count. The frozen source and per-class scores are not
 fit or changed.
 
 Formal cap GPU 0/CPU 1,080 core s/wall 1,440 s/RAM 4 GiB/disk 256 MiB/swap 0.

@@ -21,7 +21,7 @@ assert not q.get('release_fence') and not any(r['status']=='running' and r['spec
 PY
 N=mmd-e4-independent-set-20261219a.service
 /usr/bin/python3 -Bu "$PWD/runs/ops/cpu-sidecar-guard-20261217a/control.py" reserve "$N" 4 "$core" 4096 0
-systemd-run --user --wait --pipe --service-type=exec --unit="${N%.service}" \
+systemd-run --user --wait --pipe --service-type=exec --working-directory="$PWD" --unit="${N%.service}" \
   -p "CPUAffinity=$core" -p "AllowedCPUs=$core" -p CPUQuota=100% -p LimitCPU=1080 -p RuntimeMaxSec=1440 \
   -p MemoryAccounting=yes -p MemoryHigh=3584M -p MemoryMax=4096M -p MemorySwapMax=0 \
   -p Nice=19 -p IOSchedulingClass=idle -p IOWeight=15 -p KillMode=control-group -p TimeoutStopSec=3s -p UMask=0077 \

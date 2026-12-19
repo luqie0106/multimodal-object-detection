@@ -99,8 +99,12 @@ class Meter:
 
 def discover(stems,met,out):
     import numpy as np
+    from e05_competition_eval import Box
     from mechanism import decode,box,row
-    by=A.ec_inputs();pairs=A.actual_witnesses(stems,box,np)
+    # Historical witness ingress did not rerun a candidate geometry gate.
+    # Reproduce its exact Box cast before the same native NMS on RF only.
+    witness_box=lambda v:Box(int(v[0]),tuple(v[1:5]),float(v[5]))
+    by=A.ec_inputs();pairs=A.actual_witnesses(stems,witness_box,np)
     ref={k:A.read(A.verify(HIST/k/'predictions.json.gz',v)) for k,v in REF.items()}
     require(all(set(p)==set(stems) for p in ref.values()),'REF missing/mismatched H600')
     counts={p:Counter() for p in REF}
@@ -243,7 +247,10 @@ def main():
             spec,stems=A.canonical()
             sys.path[:0]=[str(A.ROOT)]
             seals,refs,counts=discover(stems,met,out)
-            require(sum(v['new_slots'] for v in counts.values())>0,'no effective eligible E4 seat')
+            if not sum(v['new_slots'] for v in counts.values()):
+                pub(out/'complete.json',dict(outcome='E4_NO_EFFECTIVE_ELIGIBLE_SEAT_NOT_SCIENTIFIC_STOP',protocol=DOC,
+                    scope=SCOPE,ready_sha256=a.ready,gpu=0,labels_read=False,predictions_sealed=True,resource=met()))
+                return 0
             d=score(spec,stems,out,seals,refs,counts,met)
             pub(out/'complete.json',dict(outcome='COMPLETE_E4_FROZEN_H600',protocol=DOC,scope=SCOPE,
                ready_sha256=a.ready,gpu=0,Test1000=False,training=False,production=False,
