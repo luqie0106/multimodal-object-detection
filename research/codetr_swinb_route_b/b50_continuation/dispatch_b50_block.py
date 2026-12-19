@@ -10,7 +10,9 @@ import time
 
 from b50_guard import ROOT, INITIAL, GPU_LOCK, check, read, sha
 from b50_continue import tick
-from b50_formal_preflight import BASE, MAXDISK
+from b50_e20_authority import BASE, BLOCK, LOCK, BOOT_SAFETY, AUTH, resolve_release, queue_lock_age
+from b50_continue import disk_bytes
+MAXDISK=(2<<30)+int(.35*(1<<30))+(4<<20)
 from dispatch_b_gpu_double_smoke import commands, MEM_GUARD
 
 G=1<<30
@@ -20,27 +22,38 @@ D=Path(__file__).resolve().parent
 
 
 def fscope(epoch,stage,block):
-    if epoch not in (20,30,40,50) or stage not in ('fit','forward') or block.resolve()!=BASE/f'block-{epoch}':
-        raise ValueError('wrong distinct approved block scope')
-    spec=read(block/'release-contract.json')
-    signed=read(check(D/'formal-owner-manifest.json',spec['formal_manifest']))
-    for name,h in signed['source'].items():check(D/name,h)
+    if epoch!=20 or stage not in ('fit','forward') or block.resolve()!=BLOCK:
+        raise ValueError('wrong separately authorized E20-only run')
+    spec=resolve_release()
     f=check(block/'fit.permit.json',spec['fit_permit_sha256'])
     fit=read(f)
-    if not 0<fit['segment_gpu_seconds']<=7500 or fit['target_epoch']!=epoch:
-        raise ValueError('wrong exact absolute continuation contract')
+    if fit['segment_gpu_seconds']!=7500 or fit['target_epoch']!=20 or fit['owner_approval']!=AUTH:
+        raise ValueError('wrong approved absolute continuation')
     if stage=='fit':
-        return (f,fit['segment_gpu_seconds'],9*G,fit['remaining_train_cpu_core_s'],fit['remaining_train_wall_s'])
+        rr=read(block/'prior-readback-release.json')
+        proof=read(check(block/'prior-readback.json',rr['reader_receipt_sha256']))
+        if (rr['outcome']!='E10_ACTUAL_INDEPENDENT_PRIOR_PASS' or proof['resume_sha256']!=fit['prior_checkpoint_sha256']
+            or proof['fit_permit_sha256']!=spec['fit_permit_sha256']):
+            raise ValueError('no independently checked actual E10')
+        cap=int(LOCK-queue_lock_age()-BOOT_SAFETY)
+        if cap<90:raise ValueError('insufficient lock after actual prior admission')
+        return f,cap,9*G,fit['remaining_train_cpu_core_s']-170,fit['remaining_train_wall_s']
     prev=read(block/'fit-release.json')
-    if prev['outcome']!='B50_EXACT_BLOCK_AND_SAFE_RELEASE' or not prev['gpu_released']:
-        raise ValueError('no verified same-block training endpoint')
-    d=block/'fit'/f'epoch-{epoch:02d}'
+    rd=read(block/'milestone-readback-release.json')
+    proof=read(check(block/'independent-e20-readback.json',rd['reader_receipt_sha256']))
+    if (prev['outcome']!='B50_EXACT_BLOCK_AND_SAFE_RELEASE' or not prev['gpu_released']
+        or rd['outcome']!='E20_INDEPENDENT_REAL_CPU_MODEL_AND_STATE_PASS'
+        or proof['fit_release_sha256']!=sha(block/'fit-release.json')
+        or proof['manifest_sha256']!=prev['milestone_sha256']
+        or proof['source_pin']!=spec['independent_reader_sha256'] or queue_lock_age()>=LOCK):
+        raise ValueError('missing exact E20 independently loaded model/optimizer witness or lock budget')
+    d=block/'fit/epoch-20'
     rec=read(check(d/'manifest.json',prev['milestone_sha256']))
-    if rec['completed_epoch']!=epoch or rec['updates']!=700*epoch:raise ValueError('milestone identity')
+    if rec['completed_epoch']!=20 or rec['updates']!=14000:raise ValueError('milestone identity')
     q=read(check(block/'export.template.json',spec['export_template_sha256']))
-    q['checkpoint_pair_sha256']=prev['milestone_sha256']
+    q.update(checkpoint_pair_sha256=prev['milestone_sha256'],independent_reader_sha256=rd['reader_receipt_sha256'])
     p=block/'h.permit.json';tick(p,q)
-    return p,720,8*G,1200,1800
+    return p,600,8*G,1200,1800
 
 
 def run(epoch,stage,block):
@@ -49,8 +62,9 @@ def run(epoch,stage,block):
     fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
     t=time.monotonic();c=time.process_time()
     p,cap,host,cpu_cap,wall_cap=fscope(epoch,stage,block)
+    if stage=='forward':tick(block/'h-forward-start.json',dict(start_unix=time.time(),hard_total_lease_s=720))
     d=(t+min(cap,wall_cap)-12)
-    unit=f'mmd-astra-codetr-b50-e{epoch}-{stage}.service'
+    unit=f'mmd-b-e20-roll-20261219-{stage}.service'
     unitinfo,receipt,call,gpu,populated,_=commands()
     mod=importlib.util.spec_from_file_location('b50_native_runtime_guard',MEM_GUARD)
     g=importlib.util.module_from_spec(mod);mod.loader.exec_module(g)
@@ -108,7 +122,7 @@ def run(epoch,stage,block):
     cpu=None if ac is None else ac['cpu_seconds']+(time.process_time()-c)
     wall=time.monotonic()-t
     fail= (er is not None or code!=0 or not after or ac is None or ac['swap_peak'] or ac['mem_peak']>host
-          or cpu>cpu_cap or wall>=cap or wall>=wall_cap or sum(q.stat().st_size for q in BASE.rglob('*') if q.is_file())>MAXDISK)
+          or cpu>cpu_cap or wall>=cap or wall>=wall_cap or disk_bytes(block)>MAXDISK)
     pair=None; forward=None
     if not fail:
         try:
@@ -122,6 +136,7 @@ def run(epoch,stage,block):
                 if m['updates']!=700*epoch or m['completed_epoch']!=epoch:raise ValueError('wrong completed dose')
                 pair=sha(mp)
             else:
+                if disk_bytes(block/'eval')>int(.35*G):raise ValueError('approved H600 disk boundary')
                 forward=read(block/'eval'/'forward.json')
                 if forward['outcome']!='LOCKED_H600_NATIVE_AND_RAW300_SEALED':raise ValueError('milestone output missing')
         except Exception as e:er=repr(e);fail=True
@@ -131,22 +146,6 @@ def run(epoch,stage,block):
         actual_gpu_lock_s=wall,actual_cpu_core_s=cpu,actual_wall_s=wall,host=memory,
         milestone_sha256=pair,forward=forward,H600_read=stage=='forward',test1000_read=False)
     tick(block/(stage+'-release.json'),rr)
-    if not fail and stage=='forward':
-        # Scoring is independent; a guard refusal keeps the sealed banks and does not rerun GPU.
-        try:
-            name=f'mmd-astra-codetr-b50-e{epoch}-native-score.service'
-            r=call('/usr/bin/python3','-B',str(SIDE),'reserve',name,'2','6','2048','0')
-            cmd=['systemd-run','--user','--no-block','--unit='+name.removesuffix('.service')]
-            lim=int(min(1200-cpu,1800-wall))
-            if lim<15:raise TimeoutError('CPU evaluation budget exhausted')
-            for k in ('CPUQuota=100%','AllowedCPUs=6','Nice=19','IOSchedulingClass=idle','NoNewPrivileges=yes',
-                      'MemoryMax=2G','MemorySwapMax=0','WorkingDirectory='+str(ROOT),
-                      'RuntimeMaxSec='+str(lim),'LimitCPU='+str(lim),'TimeoutStopSec=3','KillMode=control-group','UMask=0077'):
-                cmd+=['-p',k]
-            cmd+=['--setenv=CUDA_VISIBLE_DEVICES=','--setenv=PYTHONDONTWRITEBYTECODE=1','--setenv=OMP_NUM_THREADS=1',
-                  str(PY),'-Bu',str(D/'b50_milestone_export.py'),'score',str(p),sha(p),str(block/'eval')]
-            x=call(*cmd);tick(block/'score-handoff.json',dict(unit=name,reservation=r.stdout,submitted=x.stdout,exact_native_only=True))
-        except Exception as e:tick(block/'score-handoff.json',dict(outcome='SEALED_GPU_OUTPUT_ONLY_CPU_NOT_ADMITTED',reason=str(e)))
     return int(fail)
 
 

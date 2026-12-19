@@ -10,7 +10,7 @@ import time
 from b50_guard import B, ROOT, INITIAL, GPU_LOCK, B_KERNEL, check, read, sha, use_original
 from b50_continue import tick
 
-LR_AUTH='Sentinel_3795391389e48191bc0129586ef3b6da'
+LR_AUTH='Sentinel_47898b6db79c8191aedd2854f9e226e9'
 PRESERVED_SCORER='22e1ed8895aa9081875fd4385369caa3cf64fad89a6a3bbbd102f1f57ce728a2'
 PRESERVED_TRUTH='3594c504c0e639baf0ffa68aa3a1f0462392aa50733d4341759e8c129a2cc42d'
 TRUTH=ROOT/'runs/val/mmd-r9b/joint-v1/truth.json.gz'
@@ -22,7 +22,7 @@ def approved(p,pin):
     d=read(check(p,pin))
     if d['authorization']!=LR_AUTH or d['scope']!='B50_LOCKED_MILESTONE_1_H600_FORWARD_DUAL':
         raise ValueError('separate frozen H600 milestone required')
-    if d['epoch'] not in (20,30,40,50) or d['updates']!=700*d['epoch'] or not 0<d['gpu_seconds']<=720:
+    if d['epoch']!=20 or d['updates']!=700*d['epoch'] or not 0<d['gpu_seconds']<=720:
         raise ValueError('cannot re-export E10 or broaden any planned milestone')
     if not os.environ.get('INVOCATION_ID'):
         raise ValueError('persistent isolated phase required')
@@ -43,6 +43,10 @@ def launch(a,p):
     if a.out.exists():raise FileExistsError('no repeat H600 inference')
     cog=Path(p['epoch_directory']).resolve(strict=True)
     if not cog.is_relative_to(ROOT/'runs/research') or cog.is_relative_to(B):raise ValueError('invalid milestone path')
+    witness=read(check(cog.parent.parent/'independent-e20-readback.json',p['independent_reader_sha256']))
+    if (witness['outcome']!='E20_INDEPENDENT_REAL_CPU_MODEL_AND_STATE_PASS'
+        or witness['manifest_sha256']!=p['checkpoint_pair_sha256']):
+        raise ValueError('reader witness required even for direct child launch')
     rec=read(check(cog/'manifest.json',p['checkpoint_pair_sha256']))
     if rec['completed_epoch']!=p['epoch'] or rec['updates']!=p['updates']:
         raise ValueError('milestone identity differs')
