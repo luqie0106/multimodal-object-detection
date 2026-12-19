@@ -60,6 +60,19 @@ def early_medoid_rows(state,rows):
     s=edit(s,"    s['tasks'][172].update(logical_slot=168,attempt_ordinal=5,owner_visual_batch=plan_sha)",
                   "    s['tasks'][172].update(logical_slot=168,attempt_ordinal=5+len(extra),owner_visual_batch=plan_sha)")
     s=edit(s,"    for i,x in enumerate(ordered[1:],6):", "    for i,x in enumerate(ordered[1:],6+len(extra)):")
+    a="""            if not path.parent.name.startswith(CROP+'-') or item['sha256'] in (OLD_CROP_SHA,SYNCHRONOUS_CROP_SHA) or spec['id']!=CROP:
+                raise ValueError('wrong independent original-ID crop replacement (old synchronous entry forbidden)')"""
+    b="""            crop=ROOT/'runs/research/clean1400-crop-verifier-20261219a-async-v3/fifo-spec.json'
+            if (path!=crop or item['sha256']!='71a561219d798cc9eae284cae2398d4c02fb46e3b5972bb583c78a23082a8c4a'
+                or spec['id']!=CROP or signature[-2:]!=['dispatch-gpu','9de52183030941f272d7d9532ba6560e5ea74390195bffe81f013948b5201235']):
+                raise ValueError('only actual reviewed §1 asynchronous extraction; not old synchronous source')
+            t=spec['protected_cpu_tail']
+            if (t['entry']!=signature[-3] or t['gpu_lock']!=str(LEASE)
+                or t['sha256']!='44f8c4a49417b743d017f8fb90fe2cc422782a2fab1a291d449dd73c02525b3b'
+                or t['units']!=[item['cpu_unit']]):
+                raise ValueError('wrong scope or protected §1 CPU tail')
+            check(Path(t['entry']),t['sha256'])"""
+    s=edit(s,a,b)
     with out.open('x') as f:f.write(s)
     print(hashlib.sha256(s.encode()).hexdigest())
 
