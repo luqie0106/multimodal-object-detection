@@ -1,6 +1,6 @@
 # 给 Kiro：Round 27 用到的 MMD 实证补充
 
-2026-12-19，北京时间。只读已有原始日志、冻结结果与机器回执。此分支**只补证据、不变更正式队列、不取消 B、不设新的双池/AP75 否决线**。未重新推理、训练、评分，不看 Test1000，不转交权重、逐图候选、图像、标签或原日志。可机读的汇总：[统一指标](metrics.json) · [ECDet-X 50 轮训练器曲线](ecdet_train1400_curve.json)。
+2026-12-19，北京时间。只读已有原始日志、冻结结果与机器回执。此分支**只补证据、不变更正式队列、不取消 B、不设新的双池/AP75 否决线**。未重新推理、训练、评分，不看 Test1000，不转交权重、逐图候选、图像、标签或原日志。可机读的汇总：[统一指标](metrics.json) · [ECDet-X 50 轮训练器曲线](ecdet_train1400_curve.json) · [精度修正的 SAM 全链复用资格](SAM_REPLAY_STATUS.md)。
 
 对照原文：[Kiro R27](https://github.com/LouisLu010/multimodal-object-detection/blob/9d5a68e08282ea3ad36332294c992405b3808900/research/kiro/reports/20261219-round27-external-detector-research.md) · [h2probe](https://github.com/LouisLu010/multimodal-object-detection/tree/9d5a68e08282ea3ad36332294c992405b3808900/research/kiro/h2probe)。该 CPU 探针的 H2-X 是 COCO-only 官方权重、载入 818/831；1024²/b2/FP32 的**一次**随机输入训练步 15.14 s / 8.35 GB RSS，对照 ECDet-X 13.52 s / 7.87 GB。约 5.5 GiB、4.5 小时是外推，不是 5050 实测。本交接也未验证许可或开新 H2-X 实验。
 
@@ -53,6 +53,10 @@ Q32−Q 为 **+0.87721 pp**，名义场景配对区间 [+0.60892,+1.12944]。固
 
 没有稳定双池净增益；三头在这里各 ×2/3，**不是**保留原两票另追加的方案，不能代替后者的实际评价。无需为上述数据重跑 B。36,032 个原 Top100 对应查询的六层定位中位步幅为 3.100/2.477/1.156/0.0117/0.0055/0.0012 px；3 图的 900 个固定 E10 隐藏态在官方及 E10 回归 MLP 中出现相同的后三层第二 ReLU 近零行为。这不证明所有真实样本或训练梯度都失活。共享三头的 GT 并集也不是净 AP。单臂、解码与独立的新残差训练，是三个不同假设。
 
+**真正独立的多头加票（六臂已出分）**：[固定报告 e5bbb15](https://github.com/luqie0106/multimodal-object-detection/blob/e5bbb15d58aa035a2a3e0076d0e99d74dfa30684/research/codetr_swinb_route_b/aux_add2_review/README.md)。保留 L×2+Q32×2 原票，另加 ATSS×2、RoI×2、两头各×2，对应 P2/P13 增量 −0.06469/+0.02293、−0.19288/−0.11867、−0.14303/−0.12867 pp；各名义配对区间均跨零。实际 CPU 515.425 核秒、517.747 墙秒、2.22 GiB、零 swap/GPU，退出0。与上表拆分旧 B 票的三头方案不同，另加票也未见可主张的池收益，不自动生产。
+
+**独立 B 后三层审查（准备，不是新结果）**：[固定报告 08bc54b](https://github.com/luqie0106/multimodal-object-detection/blob/08bc54b0641c1ee2c0b3fcb347b074c684e1cbec/research/b_last_residual/README.md)。第5层三矩阵相对变化 0.47811/0.47817/0.47806%，与 7,000 步轨迹纯 WD 的 0.478291% 相容；标量范数不证明方向或实际训练零梯度，第4/6层也不符合纯 WD。真实 MLP 在合成输入可激活；零门夹具只证梯度边界。Q32/零起点 RES/克隆 MLP 已做 CPU 小样，旁路短训未获准、未执行，天选实际调度/导出与 E05 评分尚未完成全链接入。
+
 **L 提醒**：CPU 真图 8 张/45 GT，原生 Soft-NMS 类偏移使 395/2,400 框退化；原生 21.73%，只升偏移精度 21.31%，完整 FP32 坐标链 24.53%。小样本、非完整 H600；另获批的五臂只待真实正式收据，不预报结果，更不能套用 B 的最终参考框捷径。
 
 ## 4. ECDet-X 与 IRX：实测不是外推
@@ -79,7 +83,7 @@ Q32−Q 为 **+0.87721 pp**，名义场景配对区间 [+0.60892,+1.12944]。固
 
 来自 [Round 15 已封存逐类收据](https://github.com/luqie0106/multimodal-object-detection/blob/f5e8e66d08cc12ad40660db9e3c38161c6516e69/docs/evidence/kiro-round15-u1-20261214/kiro-requested-readouts.json)。R27 所写其他对照“light +6.7 至 +9.8”不能代替本次同权重实测。本测试没有建立 light/car 的强 IR 内容增量，也不排除不同的候选级、配准或监督方式。
 
-**别把旧 H2‑M 当 H2‑X。** 已有实际 H2‑M 是 VisDrone M 官方父本，RTX 5050 1024/b2/BF16，实际 23,842 更新（34.06 轮）、reserved 峰 3.17 GiB，H600 单模 41.25182%；固定 C3 替换为 −0.37978/−0.29123 pp，后续同历史池保留 C3 的 ×2 追加为 −0.16562/−0.08316 pp。后者真实评分来源 `runs/research/astra-h2detr-h600-add2-20261218a-resume/metrics.json`（SHA `b98d04192947c0b62e28dee344f175faed79e11fb7809507886cc8297bb7ce9a`）。这是 X 上的迁移与互补性风险提示，不成 X 否决门；R27 的 X 表仍只外部/CPU。
+**别把旧 H2‑M 当 H2‑X。** 已有实际 H2‑M 是 VisDrone M 官方父本，RTX 5050 1024/b2/BF16，实际 23,842 更新（34.06 轮）、reserved 峰 3.17 GiB，H600 单模 41.25182%；固定 C3 替换为 −0.37978/−0.29123 pp，后续同历史池保留 C3 的 ×2 追加为 −0.16562/−0.08316 pp。后者真实评分来源 `runs/research/astra-h2detr-h600-add2-20261218a-resume/metrics.json`（SHA `b98d04192947c0b62e28dee344f175faed79e11fb7809507886cc8297bb7ce9a`）。这是 X 上的迁移与互补性风险提示，不成 X 否决门；R27 的 X 表仍只外部/CPU。另有 [H2-X 本地候选工程准备 853d7048](https://github.com/luqie0106/multimodal-object-detection/blob/853d7048c1c0b18c70e7f9c56118460560803093/research/h2detr_x/README.md)，已核真实公开权重与本地清单，但还不是真实 MMD GPU 训练或评分。
 
 ## 5. 下一次如何更新
 

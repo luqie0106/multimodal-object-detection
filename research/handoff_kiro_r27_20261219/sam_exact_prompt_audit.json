@@ -1,0 +1,36 @@
+{
+  "scope": "H600 B E10 Q32 fixed-slot first-image exact prompt key negative witness, not a coverage estimate",
+  "results": {
+    "P2E2": {
+      "checked_first_images": 4,
+      "block_sha256": "9b644fbdd35e3cd91115e56a9a6539f12c98195c9e4166e65e2d1fb34bac5949",
+      "sums": {
+        "stored_target_rows": 400,
+        "exact_g1_rows": 113,
+        "exact_rows_when_optimistically_including_N2_keys": 113,
+        "absent_rows_when_optimistically_including_N2_keys": 287
+      }
+    },
+    "P13E2": {
+      "checked_first_images": 4,
+      "block_sha256": "297787c29f1506295183acbcee3e5a0f2f0b458b0fa65cd2fce5bce42ff1e718",
+      "sums": {
+        "stored_target_rows": 400,
+        "exact_g1_rows": 115,
+        "exact_rows_when_optimistically_including_N2_keys": 115,
+        "absent_rows_when_optimistically_including_N2_keys": 285
+      }
+    }
+  },
+  "old_candidate_scope": {
+    "G1": "ECDet + historical pre-Swin P2E2/P13E2",
+    "N2_full_orig": "pre-Swin historical aggregate; included only as optimistic key coverage, not validated donor"
+  },
+  "wall_s": 0.042173966000063956,
+  "gpu": 0,
+  "h600_gt_opened": false,
+  "test1000_opened": false,
+  "no_ap_recompute": true,
+  "sample_identity": "first four images of each preexisting 000 block; image identifiers intentionally omitted",
+  "no_fitting": true
+}
