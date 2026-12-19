@@ -53,18 +53,20 @@ def guarded(permit,out,stage):
     assert p['gpu_s']==3900 and p['prep_only'] is False and p['contract_sha256']==sha(BASE/'contract.json')
     assert p['batch']==1 and p['gpu_vendor']=='TX_RTX5050_ONLY'
     assert p['source_files']=={n:sha(BASE/n) for n in ('fit.py','geometry.py','rolling.py','export.py')}
-    fd=int(os.environ['MMD_GPU_LOCK_FD']);assert token and os.path.samestat(os.fstat(fd),GL.stat())
-    fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    fd=int(os.environ['MMD_GPU_LOCK_FD']);assert token
     q=json.loads(GQ.read_text());scope=q['release_fence']
     assert scope['id']==p['task_id'] and scope['token']==token and scope['gpu']
     job=next(x for x in q['tasks'] if x['spec']['id']==p['task_id'])
     assert job['status']=='running' and job['run_token']==token and job['spec']['authorization']==p['owner_approval']
-    assert p['parent_budget_s']>=0  # separately sealed cumulative recovery debit, never inferred from an epoch count
+    assert job['pid']==scope['pgid']==int(os.environ['W_NATIVE_PARENT_PID'])
+    assert os.path.samestat(Path(f"/proc/{scope['pgid']}/fd/{fd}").stat(),GL.stat())
+    assert p['parent_budget_s']==0  # this release is one run; recovery needs separate authority and debit
     wall=finite_wall_deadline(p)
     old=float(p['parent_budget_s']);start=float(job['started'])
     assert math.isfinite(old) and math.isfinite(start) and 0<=old<3900
     cursor=next(k[3:] for k in Path('/proc/self/cgroup').read_text().splitlines() if k.startswith('0::'))
     cg=Path('/sys/fs/cgroup')/cursor.lstrip('/')
+    assert cg.name==os.environ['W_NATIVE_LEAF_UNIT'] and os.getenv('INVOCATION_ID')
     assert int((cg/'memory.max').read_text())<=PLAN['max_host_gib']*(1<<30)
     assert int((cg/'memory.swap.max').read_text())==0
     hs=exact(RUN/'runs/ops/recovery-memory-v1-20261218a/admission.py',
@@ -72,7 +74,7 @@ def guarded(permit,out,stage):
     spec=importlib.util.spec_from_file_location('wide_existing_runtime_protection',hs)
     hm=importlib.util.module_from_spec(spec);spec.loader.exec_module(hm)
     host=hm.RuntimeGuard(lambda r:print(json.dumps(r),flush=True))
-    mon=time.monotonic()+3900.-old-max(0.,time.time()-start)
+    mon=float(os.environ['W_NATIVE_HARD_MONO']);assert math.isfinite(mon) and p['deadline_monotonic']==mon
     before=-1.
     def remain(reserve=10):
         nonlocal before
@@ -101,11 +103,11 @@ def legacy():
     sys.path[:0]=[str(OLD),str(DENSE),str(SRC)]
     return importlib.import_module('paired'),importlib.import_module('contract')
 
-def config(original,out):
+def config(original,out,device='cuda'):
     from engine.core import YAMLConfig
     from engine.edgecrafter.hybrid_encoder import HybridEncoder
     install_encoder(HybridEncoder,SRC/'engine/edgecrafter/hybrid_encoder.py')
-    c=YAMLConfig(str(CFG),device='cuda',output_dir=str(out),resume=None,tuning=None)
+    c=YAMLConfig(str(CFG),device=device,output_dir=str(out),resume=None,tuning=None)
     c.yaml_cfg=update_config(c.yaml_cfg,original.config_pair)
     c.reset_cfg()
     return c
@@ -115,6 +117,34 @@ def load_ids():
     raw=[json.loads(s) for s in p.read_text().splitlines()]
     assert len(raw)==PLAN['steps'] and all(q[0]==i for i,q in enumerate(raw,1))
     return [int(x[1]) for x in raw]
+
+def cpu_image_gate(out):
+    # Native legal Train1400 only. External sole admission already ensures exclusivity.
+    assert os.getenv('CUDA_VISIBLE_DEVICES')==''
+    old,origin=legacy()
+    import torch
+    torch.set_num_threads(1);torch.set_num_interop_threads(1)
+    before=time.monotonic()
+    parent,a=origin.final_from_receipt(DENSE/'train')
+    assert a['final_checkpoint_sha256']==PLAN['parent_sha256']
+    ident=a['identity']
+    assert ident['config_sha256']==sha(CFG) and ident['train_annotation_sha256']==PLAN['train_annotation_sha256']
+    c=config(origin,out,device='cpu');m=c.model
+    verify_layout(m)
+    m.load_state_dict(preload(old.fetch_parent(torch,parent,ident),m.state_dict()),strict=True)
+    dl=c.train_dataloader
+    assert len(dl.dataset)==1400
+    exact(Path(c.yaml_cfg['train_dataloader']['dataset']['ann_file']),PLAN['train_annotation_sha256'])
+    im,t=dl.dataset.load_item(0)
+    x,lab=c.val_dataloader.dataset._transforms(im,t)
+    assert tuple(x.shape)==(3,*HW) and lab['orig_size'].tolist()==list(im.size)
+    with torch.inference_mode():
+        prediction=decoded(torch,m.eval(),c.postprocessor.eval(),x[None],im.size,'cpu')
+    assert not torch.cuda.is_initialized() and len(prediction['scores'])==300
+    return dict(outcome='W_TRUE_WHOLE_MODEL_CPU_IMAGE_PASS',cpu_forward_s=time.monotonic()-before,
+        original_size=list(im.size),official_train_image_id=int(lab['image_id'].item()),input_shape=list(x.shape),
+        exact_parent_sha256=PLAN['parent_sha256'],train_manifest_sha256=PLAN['train_annotation_sha256'],
+        raw_top300=300,cuda_initialized=False,gpu_used=False,h600_labels_read=False,test1000_read=False)
 
 def fit(permit,out):
     assert out.is_absolute() and out.parent.is_relative_to(RUN/'runs/research')
@@ -218,8 +248,19 @@ def fit(permit,out):
         return image_id,float(loss.detach()),float(g)
     attempt=uuid4().hex
     log=out/f'updates-from-{first:05d}-{attempt}.jsonl'
+    pause=Path(os.environ['MMD_PAUSE_FILE'])
+    def boundary_hold(reason):
+        last=json.loads(ptr.read_bytes()) if ptr.is_file() else None
+        publish(out/'fit-terminal.json',dict(outcome='BOUNDARY_HOLD',reason=reason,checkpoint=last,
+             actual_steps=n,matched_1280_exposure_identity=True,h600_labels_read=False,exit_code=0))
     with log.open('x',buffering=1) as f:
         while n<PLAN['steps']:
+            if pause.is_file():boundary_hold('OWNER_PAUSE_BEFORE_NEW_EPOCH');return
+            if n:
+                last=sorted(ds[-128:] or [.363499]);cost=last[math.ceil(.9*len(last))-1]*1.2
+                left=min(x for x in ENDS if x>n)-n
+                if cost*left+16+480+10>remaining(0):
+                    boundary_hold('NEXT_COMPLETE_BOUNDARY_AND_EXPORT_TOO_CLOSE');return
             loader=iter(old.batches(torch,dl,n//1400))
             while n<PLAN['steps']:
                 remaining(14);t=time.monotonic();x,targets=next(loader);res=step(x,targets,n)
