@@ -12,7 +12,8 @@ import traceback
 from zipfile import ZipFile
 
 from sealed import (ROOT,RUN,SOURCE,ID,ARM,APPROVAL,DESIGN,LIM,G,LB_HASHES,LB,LEFT,
-                    BASE_ZIP,check,sha,read,atomic)
+                    BASE_ZIP,check,sha,read,atomic,ORIGINAL_ID,ORIGINAL,ORIGINAL_RECEIPTS,
+                    B_ID,B_FIT,B_RELEASE_SHA,B_SKIP_SHA,B_FAILED_STAGE,B_SKIP_OWNER)
 
 Q=ROOT/'runs/ops/training-queue'
 F=ROOT/'runs/research/ecdet_long_20261211/deploy-084103b/research/serial_queue/queue.py'
@@ -23,7 +24,11 @@ CPU=ROOT/'runs/ops/r45-production-20261207/prodenv/bin/python'
 SAM=ROOT/'.sam-envs/g1-411f0f1/venv/bin/python'
 M=time.monotonic
 # Charge both tiny synthetic probes to the owner envelope without resetting its cap.
-PREPARATION_DEBIT=dict(cpu_s=3.,wall_s=3.)
+# Recorded prior CPU 3.033018895 s, wall 3.0015201568603516 s, GPU 0.
+# Round to 4 s each for the focused synthetic repair; actual occupied original disk
+# was 122,880 B after all receipts were written. Keep a conservative 128 KiB debit.
+PREPARATION_DEBIT=dict(cpu_s=4.,wall_s=4.,disk_bytes=128<<10)
+DISK_REMAINING=LIM['disk']-PREPARATION_DEBIT['disk_bytes']
 
 
 def module(p,name):
@@ -51,20 +56,67 @@ def make_spec():
     atomic(RUN/'fifo-spec.json',spec)
 
 
-def precedents(state=None,guard=None,our_spec=None):
+def old_attempt():
+    for name,expected in ORIGINAL_RECEIPTS.items():check(ORIGINAL/name,expected)
+    term=read(ORIGINAL/'complete.json');srv=read(ORIGINAL/'service.json')
+    assert term['approval']==APPROVAL and term['arm']==ARM and term['accounting_complete']
+    assert (term['outcome'],term['exit_code'],term['gpu_lock_seconds'])==('ENGINEERING_STOP',1,0)
+    assert srv['outcome']=='ENGINEERING_STOP' and 'service_exit' not in srv
+    assert not any((ORIGINAL/f).exists() for f in ('attempt','stages.json','anchor.json','delivery','sam.json'))
+    assert 0<=term['cpu_core_seconds']<=PREPARATION_DEBIT['cpu_s']
+    assert 0<=term['wall_seconds']<=PREPARATION_DEBIT['wall_s']
+    occupied=sum(max(p.stat().st_size,512*p.stat().st_blocks)
+                 for p in ORIGINAL.rglob('*') if p.is_file() and not p.is_symlink())
+    assert occupied<=PREPARATION_DEBIT['disk_bytes'], 'prior disk debit is too small'
+    return dict(receipts=ORIGINAL_RECEIPTS,cpu_s=term['cpu_core_seconds'],wall_s=term['wall_seconds'],
+                disk_bytes=occupied,gpu_lock_s=0,prior_registered_done_not_success=True)
+
+
+def validate_b_release(row, release, authorization):
+    # This is only an order fence. The genuine weights/candidate bank remain B E10.
+    assert row['spec']['id']==B_ID and row['status']=='skipped' and row.get('pid') is None
+    assert row.get('failed_stage')==B_FAILED_STAGE and row.get('exit_code')==1
+    assert authorization['owner_message']==B_SKIP_OWNER and authorization['fit_release_sha256']==B_RELEASE_SHA
+    previous=authorization['failure']
+    assert previous['spec']==row['spec'] and (previous['status'],previous['exit_code'],previous['failed_stage'])==('failed',1,B_FAILED_STAGE)
+    assert release['outcome']=='ENGINEERING_OR_RESOURCE_STOP' and release['exit_code']==1 and release['epoch']==20
+    assert release['gpu_released'] is True and release['gpu_after']['apps']==[]
+    assert release['milestone_sha256'] is None and release['forward'] is None
+    return dict(id=B_ID,status='skipped_runnable_position_only',fit_exit=1,has_e20_asset=False,
+                b_fit_release_sha=B_RELEASE_SHA,b_skipped_failure_sha=B_SKIP_SHA)
+
+
+def confirm_b_release(row):
+    release=read(check(B_FIT/'fit-release.json',B_RELEASE_SHA))
+    auth=read(check(B_FIT/'fifo-failure-preserved-before-owner-skip.json',B_SKIP_SHA))
+    proof=validate_b_release(row,release,auth)
+    for n in ('fit','export'):
+        unit='mmd-astra-codetr-b50-e20-'+n+'.service'
+        txt=sp.check_output(['systemctl','--user','show','-p','MainPID','-p','ActiveState',unit],text=True,timeout=5)
+        status=dict(line.split('=',1) for line in txt.splitlines())
+        assert status['MainPID']=='0' and status['ActiveState'] not in ('active','activating','deactivating','reloading')
+    # Probe only; service uses original exclusive lock for the unchanged SAM stage.
+    with LOCK.open('r+b') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        fcntl.flock(lock,fcntl.LOCK_UN)
+    return proof
+
+
+def precedents(state=None,guard=None,our_spec=None,*,release_check=confirm_b_release):
     q=read(Q/'state.json')['tasks'] if state is None else state
     fence=read(RUN/'enrollment.json') if guard is None else guard
     spec=read(RUN/'fifo-spec.json') if our_spec is None else our_spec
     assert fence['approval']==APPROVAL and fence['order_reservation_verified']
+    assert fence['after_b_formal_queue_id']==B_ID and fence['recovers_exact_id']==ORIGINAL_ID
     ids=[r['spec']['id'] for r in q]
     assert len(set(ids))==len(ids)
-    our=ids.index(ID);j=ids.index(fence['after_b_formal_queue_id'])
-    assert j<our and q[j]['status'] in ('done','failed'), 'B formal predecessor was not released'
+    our=ids.index(ID);j=ids.index(B_ID);prior=ids.index(ORIGINAL_ID)
+    assert j<prior<our
     assert [t['spec']['id'] for t in q if t['status']=='running']==[ID]
-    assert q[our]['spec']==spec
-    assert all(r['status'] in ('done','failed','cancelled') for r in q[j:our])
-    return dict(after_b_formal=fence['after_b_formal_queue_id'],verified_predecessor_status=q[j]['status'],
-                fifo_index=our)
+    assert q[our]['spec']==spec and q[prior]['status']=='done' and q[prior].get('exit_code')==0
+    assert all(r['status'] in ('done','failed','cancelled') for r in q[j+1:our]), 'another registered predecessor is unfinished'
+    proof=release_check(q[j])
+    return dict(after_b_formal=B_ID,predecessor_release=proof,old_attempt_id=ORIGINAL_ID,fifo_index=our)
 
 def dispatch():
     p=ready()
@@ -73,13 +125,13 @@ def dispatch():
     try:
         with (RUN/'invoked').open('x') as file:file.write(p['source']+'\n')
         assert 'MMD_GPU_LOCK_FD' not in os.environ
-        pre=precedents()
-        atomic(RUN/'predecessor.json',dict(previous=pre,limits=LIM))
+        pre=precedents(); old=old_attempt()
+        atomic(RUN/'predecessor.json',dict(previous=pre,recovers=old,limits=LIM,charged_previous=PREPARATION_DEBIT))
         cols=sorted(os.sched_getaffinity(0))[:2]
         props=['Type=exec','RuntimeMaxSec='+str(int(LIM['wall_s']-PREPARATION_DEBIT['wall_s']-2)),'TimeoutStopSec=3s','MemoryAccounting=yes',
                'MemoryMax=9G','MemorySwapMax=0','CPUQuota=200%','CPUAffinity='+','.join(map(str,cols)),
                'Nice=19','IOSchedulingClass=idle','UMask=0077','TasksMax=20','KillMode=control-group',
-               'OOMPolicy=kill','Restart=no','LimitFSIZE='+str(LIM['disk']),
+               'OOMPolicy=kill','Restart=no','LimitFSIZE='+str(DISK_REMAINING),
                'StandardOutput=append:'+str(RUN/'service.log'),'StandardError=append:'+str(RUN/'service.log')]
         args=['systemd-run','--user','--wait','--unit='+UNIT,'--working-directory='+str(ROOT),
               *['--property='+x for x in props],'--setenv=CUDA_VISIBLE_DEVICES=','--setenv=PYTHONDONTWRITEBYTECODE=1',
@@ -100,19 +152,24 @@ def dispatch():
                 brief.update(cpu_core_seconds=time.process_time()+PREPARATION_DEBIT['cpu_s'],gpu_lock_seconds=0,
                              wall_seconds=time.time()-note['started']+PREPARATION_DEBIT['wall_s'],
                              preparation_debit=PREPARATION_DEBIT,
-                             disk_bytes=sum(x.stat().st_size for x in RUN.rglob('*') if x.is_file()))
+                             disk_bytes=PREPARATION_DEBIT['disk_bytes']+sum(x.stat().st_size for x in RUN.rglob('*') if x.is_file()))
             atomic(RUN/'complete.json',brief)
     finally:
         r=sp.run(['systemctl','--user','is-active',UNIT],capture_output=True,text=True,timeout=5)
         assert r.stdout.strip() not in ('active','activating','deactivating')
         note['ended']=time.time()
+        z=read(RUN/'complete.json')
+        note.update(dispatch_exit=terminal_exit(z),complete_sha=sha(RUN/'complete.json'))
         atomic(RUN/'service.json',note)
         print('TERMINAL',ARM,note['outcome'],flush=True)
-    # The FIFO acknowledges an accounted terminal receipt after clean release.
-    # The actual independent service/receipt still records an engineering exit 1.
-    # Unknown resource accounting is a real FIFO failure and may not be skipped.
-    z=read(RUN/'complete.json')
-    raise SystemExit(int(not z['accounting_complete']))
+    # Failure accounting is not a successful computation. The queue applies its
+    # own isolation/dependency policy to this real nonzero dispatch status.
+    raise SystemExit(terminal_exit(z))
+
+
+def terminal_exit(receipt):
+    return 0 if (receipt.get('outcome')=='COMPLETE' and receipt.get('exit_code')==0 and
+                 receipt.get('accounting_complete') is True) else 1
 
 
 def service():
@@ -126,7 +183,7 @@ def service():
     def guard():
         assert M()-t0+PREPARATION_DEBIT['wall_s']<LIM['wall_s']-5,'wall cap'
         assert cpu()-c0+PREPARATION_DEBIT['cpu_s']<LIM['cpu_s']-5,'CPU cap'
-        assert disk()<LIM['disk'],'disk cap'
+        assert disk()<DISK_REMAINING,'disk cap'
     def child(name,py,file,mode,fd=None,deadline=None):
         begin=M();bc=cpu();proc=None
         env=dict(os.environ,CUDA_VISIBLE_DEVICES='0' if fd is not None else '',PYTHONPATH=str(ROOT),
@@ -178,7 +235,7 @@ def service():
     try:
         assert os.environ['CUDA_VISIBLE_DEVICES']=='' and 'MMD_GPU_LOCK_FD' not in os.environ
         assert int((cg/'memory.max').read_text())==LIM['memory'] and int((cg/'memory.swap.max').read_text())==0
-        assert shutil.disk_usage(RUN).free>=LIM['disk']+512*2**20
+        assert shutil.disk_usage(RUN).free>=DISK_REMAINING+512*2**20
         assert sp.check_output(['loginctl','show-user',str(os.getuid()),'-p','Linger','--value'],text=True).strip()=='yes'
         host=module(check(HOST,'8eb2ff11951dd32dc4b09abfd09b5bae6a08848889b02f65f8711ec4a9d34042'),'frozen_host_admission')
         observed=[]
@@ -218,7 +275,7 @@ def service():
                service_wall_seconds=M()-t0,cpu_core_seconds=cpu()-c0+PREPARATION_DEBIT['cpu_s'],
                wall_seconds=M()-t0+PREPARATION_DEBIT['wall_s'],gpu_seconds_per_phase=locks,
                gpu_lock_seconds=sum(locks.values()),memory_peak=int((cg/'memory.peak').read_text()),swap_max=0,
-               disk_bytes=disk(),no_auto_submit=True,assets=sums))
+               disk_bytes=disk()+PREPARATION_DEBIT['disk_bytes'],no_auto_submit=True,assets=sums))
     raise SystemExit(int(outcome!='COMPLETE'))
 
 

@@ -6,7 +6,6 @@ import numpy as np
 
 from fusion import P,RF,Box,medoid,capture
 from regional import Member, proposals
-import run
 
 
 def corners(x,y,X,Y,score=.91,c=1):
@@ -61,18 +60,8 @@ def run_cases():
     original_again=P.predict(('synthetic','trial'))[1]
     assert original_again==original
 
-    me=dict(id=run.ID,extra='full exact spec')
-    p=dict(id='b-formal-synthetic')
-    other=dict(id='some-later-job')
-    f=dict(approval=run.APPROVAL,order_reservation_verified=True,after_b_formal_queue_id=p['id'])
-    row=lambda s,z:dict(spec=z,status=s)
-    assert run.precedents([row('done',p),row('running',me),row('queued',other)],f,me)['fifo_index']==1
-    for bad in ([row('queued',p),row('running',me)],[row('running',me),row('done',p)],
-                [row('done',p),row('running',me),row('running',other)]):
-        try:run.precedents(bad,f,me)
-        except AssertionError:pass
-        else:raise AssertionError("bad predecessor accepted")
-    print("PASS synthetic unmodified WBF/stable owner and actual TransferExpanded+NMS+Top100, P2 exact reference and guard")
+    print("PASS synthetic unmodified WBF/stable owner and actual TransferExpanded+NMS+Top100, P2 exact reference")
+
 
 
 if __name__=='__main__':

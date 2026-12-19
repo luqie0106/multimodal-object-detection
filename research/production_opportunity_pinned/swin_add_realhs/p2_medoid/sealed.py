@@ -5,7 +5,21 @@ from pathlib import Path
 ROOT=Path.cwd().resolve()
 SOURCE=Path(__file__).resolve().parent
 RUN=SOURCE.parent
-ID='p2-medoid-lb-realhs-20261218a'
+ORIGINAL_ID='p2-medoid-lb-realhs-20261218a'
+ID=ORIGINAL_ID+'-after-b-release'
+ORIGINAL=ROOT/'runs/production'/ORIGINAL_ID
+ORIGINAL_RECEIPTS={
+    'complete.json':'9ee8e70322aee7be2704ea6e38595af679faa09102b07e9071ca3e065b1e5adc',
+    'service.json':'635c365293bbc20951f4241b2649078dca0bde16aaa72d32b94dbcd0ae8503ef',
+    'fifo-spec.json':'e3a335f6477725b2bf0de3978a763c2f5838b11abc1b531ee0307a8c5924e95e',
+}
+B_ID='astra-codetr-b50-e20-20261218a'
+B_FIT=ROOT/'runs/research/astra-codetr-swinb-b50-continue-20261218a/block-20'
+B_RELEASE_SHA='bd5b7d4af3bbcaf693b1eda8cd8ea37da2be00530f82def0b1074411b82c41be'
+B_SKIP_SHA='313e96f9b8246d11160d6095083cca4035bc4353ff6a8461461d04df450dc906'
+B_FAILED_STAGE='B50-E20-resume-train'
+B_SKIP_OWNER='Sentinel_b3ba125b4b1881918d1916ddb4639c7b'
+
 ARM='P2-MEDOID'
 APPROVAL='Sentinel_54ebf6c2abb48191bde0ebb992a572d5'
 DESIGN='3ed40030beaffe304d09efa1075fdf1964012a57'
