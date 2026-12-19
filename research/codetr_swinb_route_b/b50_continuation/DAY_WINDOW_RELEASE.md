@@ -15,3 +15,18 @@
 The scored stage runs under the original separate CPU reserve and replay lock, never in the GPU FIFO and only after native fresh proof and safe release. Forward/export failure, or the external CPU scorer failing, cannot delete already sealed weights or label training as unexecuted. No implicit retries. The genuine terminal receipt is `block-20/complete.json`; independently loaded E20 and forward and score each have their own immutable receipts. The sole operator reads actual statuses and may spend the approved remaining evaluation budget later, never confounding status with scientific AP.
 
 Deployment first verifies exact source manifest and original seals, then produces `queue.ready.json` and `block-20/release-contract.json` without creating a FIFO entry. A second owner-authorized reviewer must place an exact `independent-review.json` tying reviewed Git, manifest, release and spec SHA. Missing or mismatching confirmation is fail closed before any child. Actual Linux CPU tests, genuine historical GPU and future awaited cold admission are explicitly separate.
+
+## Actual native CPU acceptance
+
+Latest tested source is `3505a16dc3c629ce6cea9aa1bef666143169fd18`. The
+[receipt](DAY_WINDOW_NATIVE_CPU_RECEIPT.json) records **32/32** inside the
+real TX Linux/ext4 systemd service, 4.516 seconds wall, 4.044 core-seconds,
+642.3 MiB peak cgroup RAM, zero swap, exit 0 and PID 0 after completion.
+The synthetic Torch numerical model is intentional: the test exercises the
+actual lifecycle and atomic production functions without GPU or E10 weight
+re-reads. The true original E10 model/optimizer CPU and two-process CUDA
+restore evidence remains separate and immutable. The first Mac test detected
+and corrected a missing timed-release outcome in the deeper restore before
+cold r1 staging; the prior preparation remained unregistered. No output
+from either preparation is an E20 weight, official AP, queue claim or GPU
+admission.
