@@ -1,0 +1,9 @@
+# E7 visual batch, after the independent production hold
+
+This code does not alter live queue, launch models, approve future work, or reuse E8/E10 proof. It stages the original-ID crop async extraction and exact approved Edge320/RGB+IR presence sequence only **after** actual E7 independent 4,900-step readback and the root-controlled production prefix (Medoid → R16) reached its real native pause. Both successful and safe-terminal unsuccessful production jobs are preserved. Unresolved GPU release or any eligible L/B/C4 work at the wrong place fails closed.
+
+The reviewed operator plan binds the exact earlier production plan SHA plus the final original-ID extraction-only crop spec. It inherits the current E7 proof and canonical actual L release from that already verified plan. Edge320 uses its exact separately issued v3 owner boundary, permits, frozen source, and four-field release ticket. Ticket is staged only while the real L terminal is bound; it is not an experiment or alternative admission. The RGB+IR presence original extraction-only spec and no-CPU-in-FIFO contract remain unchanged.
+
+Each visual extraction is followed by its own native administrative pause. Only the next exact stage can be explicitly activated. A GPU result is not AP: after the native hold, the original isolated CPU scorer must complete, or be recorded as unavailable only according to its approved wall clock and real source policy. None of the guards, resource scopes, scoring rules, detector weights, or existing FIFO operator policy is altered. Active-service budgets are never reclassified as consecutive elapsed wall. C4/B remain queued behind all of these scopes and cannot start as part of the batch.
+
+Actual installed worker fixture verified: no priority inversion after Medoid/R16, three per-study native pauses, no accidental C4/B advancement, no admission on a missing production release or production hold. No Test contents or formal GPU/AP was accessed.
