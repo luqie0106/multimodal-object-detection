@@ -1,0 +1,35 @@
+test_pid_start_identity_and_real_exit_wakes_before_timeout (test_e10_pidfd.NativeLifetime) ... ERROR
+test_simultaneous_file_and_exit_prioritizes_no_control (test_e10_pidfd.NativeLifetime) ... ERROR
+test_archived_success_or_attempt_never_repeats (test_decoupled.Orchestration) ... ok
+test_safe_export_failure_after_all_fit_and_full_verification (test_decoupled.Orchestration) ... ok
+test_unreleased_does_not_become_safe_partial (test_decoupled.Orchestration) ... ok
+test_actual_writers_and_independent_same_bytes_open (test_decoupled.RealCPUFiles) ... ok
+test_actual_pause_shape (test_e10_reopen.ReleaseContract) ... ok
+test_real_byte_readback_inspector_rejects_bad_payload (test_e10_reopen.ReleaseContract) ... ok
+
+======================================================================
+ERROR: test_pid_start_identity_and_real_exit_wakes_before_timeout (test_e10_pidfd.NativeLifetime)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/l-e10-pidfd.i7yOCW/test_e10_pidfd.py", line 15, in test_pid_start_identity_and_real_exit_wakes_before_timeout
+    with self.assertRaises(AssertionError):W.dispatcher_handle(p.pid,a,boot,q/'wrong.py')
+  File "/tmp/l-e10-pidfd.i7yOCW/e10_boundary_watch_v3.py", line 111, in dispatcher_handle
+    fd=os.pidfd_open(pid)
+AttributeError: module 'os' has no attribute 'pidfd_open'
+
+======================================================================
+ERROR: test_simultaneous_file_and_exit_prioritizes_no_control (test_e10_pidfd.NativeLifetime)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/l-e10-pidfd.i7yOCW/test_e10_pidfd.py", line 33, in test_simultaneous_file_and_exit_prioritizes_no_control
+    owner=W.dispatcher_handle(p.pid,W.proc_start(p.pid),Path('/proc/sys/kernel/random/boot_id').read_text().strip(),src)
+  File "/tmp/l-e10-pidfd.i7yOCW/e10_boundary_watch_v3.py", line 111, in dispatcher_handle
+    fd=os.pidfd_open(pid)
+AttributeError: module 'os' has no attribute 'pidfd_open'
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.248s
+
+FAILED (errors=2)
+Command exited with non-zero status 1
+elapsed=1.52 CPU=0.85+0.14 RSSkB=580476

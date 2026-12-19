@@ -1,0 +1,37 @@
+2026-12-19T10:25:30+08:00
+mmd-astra-l-e10-boundary-stop-20261219a-v3.service
+ActiveState=inactive
+InvocationID=
+RuntimeMaxUSec=infinity
+MainPID=0
+CPUQuotaPerSecUSec=infinity
+MemoryMax=infinity
+MemorySwapMax=infinity
+CPUAffinity=
+mmd-astra-l-e8-boundary-stop-20261219a.service
+ActiveState=inactive
+InvocationID=
+RuntimeMaxUSec=infinity
+MainPID=0
+CPUQuotaPerSecUSec=infinity
+MemoryMax=infinity
+MemorySwapMax=infinity
+CPUAffinity=
+mmd-astra-l-e7-boundary-stop-20261219a.service
+ActiveState=active
+InvocationID=fd4fc8ef2ea845838c4d22a9b3bb5bc6
+RuntimeMaxUSec=17min 51s
+MainPID=933456
+CPUQuotaPerSecUSec=250ms
+MemoryMax=268435456
+MemorySwapMax=0
+CPUAffinity=6
+{
+  "outcome": "ACTUALLY_ARMED_E7_NO_E10_ACTIVITY",
+  "pid": 933456,
+  "target_pid": 912457,
+  "checkpoint": 4900,
+  "signed_replacement": "Sentinel_bdab2ecef9708191bbb35d6c3a712ad2"
+}
+permit_sha256=7e1232f9d540c8c6e68e65aae05da6fd0ac810b7d4d00a750e21a6fef6fa62c0
+{"paused":false,"effective_order":[{"position":"168-R1","id":"astra-codino-l-e24-continue-20261218a-order-r1","status":"running"}]}

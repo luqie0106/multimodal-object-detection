@@ -3,9 +3,10 @@ import hashlib
 import shutil
 from pathlib import Path
 import json,sys
+from owner_epoch_integration import dispatch_wiring,wire_source
 
 SOURCE='18361cff83bd1bb24ef1b528f1c2c2898aaab14f01564ede3555399acec71e2b'
-ID='astra-codino-l-e24-continue-20261218a-decoupled-r2'
+PREFIX='astra-codino-l-e24-continue-20261218a-decoupled-r'
 PREVIOUS='astra-codino-l-e24-continue-20261218a-order-r1'
 BOUNDARY_AUTH='Sentinel_391a44af4cc081919e5c0918cad23e79'
 PREP_AUTH='Sentinel_47898b6db79c8191aedd2854f9e226e9'
@@ -13,7 +14,9 @@ HERE=Path(__file__).resolve().parent
 
 def h(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 
-def build(src,dst):
+def build(src,dst,ordinal=2):
+    assert type(ordinal) is int and 2<=ordinal<=999
+    ID=PREFIX+str(ordinal)
     assert h(src/'release.json')==SOURCE
     record=json.loads((src/'release.json').read_bytes())
     assert record['id']==PREVIOUS and all(h(src/'code'/p)==s for p,s in record['files'].items())
@@ -21,10 +24,10 @@ def build(src,dst):
     for p in record['files']:
         dest=dst/'code'/p;dest.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(src/'code'/p,dest)
-    for src_name in ('eval_policy.py','verify_full_milestone.py'):
+    for src_name in ('eval_policy.py','verify_full_milestone.py','owner_epoch_hold.py','owner_lctl.py'):
         shutil.copyfile(HERE/src_name,dst/'code'/src_name)
     q=dst/'code/dispatch.py';a=q.read_text().replace('import recovery as REC','import recovery as REC\nfrom eval_policy import ReleasedEvaluationError, dispatch_training_then_evals')
-    a=a.replace(f"ID='{PREVIOUS}'",f"ID='{ID}'\nPREVIOUS='{PREVIOUS}'\nPREVIOUS_SHA='{SOURCE}'\nBOUNDARY_AUTH='{BOUNDARY_AUTH}'\nPREP_AUTH='{PREP_AUTH}'")
+    a=a.replace(f"ID='{PREVIOUS}'",f"ID='{ID}'\nORDINAL={ordinal}\nPREVIOUS='{PREVIOUS}'\nPREVIOUS_SHA='{SOURCE}'\nBOUNDARY_AUTH='{BOUNDARY_AUTH}'\nPREP_AUTH='{PREP_AUTH}'")
     start=a.index("    assert a['recovery_auth']")
     stop=a.index("    assert a['scope']",start)
     a=a[:start]+'''    assert a['prepared_under']==PREP_AUTH and a['handoff_boundary_authorization']==BOUNDARY_AUTH
@@ -74,13 +77,15 @@ def build(src,dst):
         prior,seal=adoption(a)
         print(json.dumps(dict(outcome='BOUNDARY_HANDOFF_CPU_VERIFIED_NOT_GPU',old=PREVIOUS,epoch=seal['epoch'])))
         sys.exit(0)""")
+    a=dispatch_wiring(a)
+    wire_source(q)
     q.write_text(a)
     tail=dst/'code/score_tail.py'
     tail.write_text(tail.read_text().replace(PREVIOUS,ID))
-    record.update(id=ID,prepared_under=PREP_AUTH,handoff_boundary_authorization=BOUNDARY_AUTH,
+    record.update(id=ID,ordinal=ordinal,epoch_control='mmd-owner-epoch-hold-v1',prepared_under=PREP_AUTH,handoff_boundary_authorization=BOUNDARY_AUTH,
         owner_activation='NOT_AUTHORIZED_TO_START',handoff_permit_sha256=None,
         files={str(p.relative_to(dst/'code')):h(p) for p in (dst/'code').rglob('*') if p.is_file()})
     (dst/'release.INCOMPLETE.json').write_text(json.dumps(record,indent=2)+'\n')
-    print(dict(outcome='SOURCE_PREPARED_NOT_QUEUEABLE',code=h(q),pending='real E10 or E20 seal, cumulative receipts and separate activation'))
+    print(dict(outcome='SOURCE_PREPARED_NOT_QUEUEABLE',code=h(q),pending='actual selected complete boundary, cumulative receipts and separate activation'))
 
-if __name__=='__main__':build(Path(sys.argv[1]),Path(sys.argv[2]))
+if __name__=='__main__':build(Path(sys.argv[1]),Path(sys.argv[2]),int(sys.argv[3]) if len(sys.argv)>3 else 2)
