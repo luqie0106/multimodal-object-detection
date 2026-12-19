@@ -1,4 +1,5 @@
 """Purposefully narrow new Medoid dispatch authority. Never edits FIFO or starts work."""
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -9,6 +10,10 @@ E7_PLAN='a1ce71d61c5a4f57b98289ba486e64cdd10c7ee1109c0dd46109002f748499e7'
 E7_L='astra-codino-l-e24-continue-20261218a-order-r1'
 E7_HOLD='e7-priority-production-manual-hold-20261219a'
 R16='r16-lb-realhs-20261218a'
+R16_COMPLETED='d9a6ff24e93fdfe0c7a957346725c7c0100d96359c5e524637e99d1b6667d54d'
+R16_SYSTEMD='8d8d1c2a15d7151a1a40318605d69a5ddc54de91ace024ba22deaae78aac2d49'
+R16_FALSE_OBSERVATION='fbed85807bde661a1b1c56bb5e8bdf69a03a9e49d59440ec00fa72fd6884d9dd'
+R16_NATIVE_DRAINED='e3baf686799196eeebf09f4cc8cda09d4bdff1ae37458a1d112fe538d88154b1'
 FIX_SCOPE='ONE_EXPLICIT_MEDOID_R3_E7_LOGICAL_ORDER_REPAIR'
 FORBIDDEN_PAST={
  'Sentinel_54ebf6c2abb48191bde0ebb992a572d5', # baseline authorization before known failures
@@ -44,10 +49,27 @@ def logical_keys(q):
     return [(r.get('logical_slot',i),r.get('attempt_ordinal',0)) for i,r in enumerate(q,1)]
 
 
+def canonical(x):
+    return sha256(json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+
+
+def r16_exact_independent_release(row,state):
+    """Original probe kept false; native established the later real drain."""
+    a=row.get('release_proof',{});later=state.get('last_recovered_release',{})
+    term=row.get('formal_terminal',{})
+    return (row['status']=='interrupted' and row.get('task_outcome')=='RESOURCE_RELEASE_UNVERIFIED'
+            and row.get('exit_code')==0 and a.get('safe') is False
+            and canonical(a)==R16_FALSE_OBSERVATION and later.get('safe') is True
+            and canonical(later)==R16_NATIVE_DRAINED and term.get('kind')=='fresh'
+            and term.get('sha256')==R16_COMPLETED)
+
+
 def validate_order(state, own_spec, ticket, ticket_sha, env_token, dispatch_pid,
                    *,ident, old_id, r1_id, failed_id, failed_digest):
     """Read-only actual worker logic; allow this *new* distinct row exactly once."""
     t=authority(ticket,failed_digest)
+    req(state.get('paused') is False and state.get('pause_policy',{}).get('system') is None,
+        'native FIFO is still owner/system paused')
     rows=state['tasks'];ids=[r['spec']['id'] for r in rows];keys=logical_keys(rows)
     req(len(set(ids))==len(ids) and len(set(keys))==len(keys),'duplicate FIFO identity or effective key')
     req(ids[166]==old_id and ids[170]==r1_id and ids[173]==failed_id,'preserve all original Medoid positions')
@@ -77,7 +99,8 @@ def validate_order(state, own_spec, ticket, ticket_sha, env_token, dispatch_pid,
         req(name in ids,'missing actual approved E7 prefix dependency '+name)
         r=rows[ids.index(name)]
         req((r.get('logical_slot'),r.get('attempt_ordinal'))==(168,j) and r['status'] in TERMINAL
-            and r.get('pid') is None and r.get('release_proof',{}).get('safe') is True, 'unreleased E7 predecessor '+name)
+            and r.get('pid') is None and (r.get('release_proof',{}).get('safe') is True
+             or (name==R16 and r16_exact_independent_release(r,state))), 'unreleased E7 predecessor '+name)
         req(name not in (R16,E7_HOLD) or r.get('e7_owner_plan')==E7_PLAN,'earlier production prefix has wrong authorization metadata')
         req(name!=E7_HOLD or (r['status']=='done' and r.get('formal_terminal',{}).get('kind')=='fresh'),
             'did not reach the actual administrative hold')
@@ -85,7 +108,8 @@ def validate_order(state, own_spec, ticket, ticket_sha, env_token, dispatch_pid,
     earlier=view[:view.index(own)]
     req(all(r['status'] in TERMINAL for r in earlier),'effective native order still has an unfinished predecessor')
     return dict(e7_approval_plan_sha256=E7_PLAN,operator_authority_sha256=ticket_sha,rank=[t['logical_slot'],t['attempt_ordinal']],
-                physical_index=ids.index(ident)+1,previous_failed_dispatch=failed_id,verified_actual_native_fence=True)
+                physical_index=ids.index(ident)+1,previous_failed_dispatch=failed_id,verified_actual_native_fence=True,
+                r16_retrospective_native_drain=r16_exact_independent_release(rows[ids.index(R16)],state))
 
 
 def running_state(path, ident, *, timeout=1.5):

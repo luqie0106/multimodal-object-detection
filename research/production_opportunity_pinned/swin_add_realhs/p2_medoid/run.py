@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 from sealed import (ROOT,RUN,SOURCE,ID,ARM,APPROVAL,DESIGN,LIM,G,LB_HASHES,LB,LEFT,
                     BASE_ZIP,check,sha,read,atomic,ORIGINAL_ID,R1_ID,R1,R1_PINS,R1_SOURCE,R2_ID,R2,R2_PINS,R2_SOURCE)
-from order_admission import authority, validate_order, running_state
+from order_admission import authority, validate_order, running_state, R16, R16_COMPLETED, R16_SYSTEMD
 from resume_json import prior_receipts
 
 Q=ROOT/'runs/ops/training-queue'
@@ -97,7 +97,15 @@ def precedents(h,ticket):
         or end['wall_seconds']>PREPARATION_DEBIT['wall_s']):
         raise ValueError('prior cumulative debit exceeds the conservative reservation')
     statuses={}
-    for ident in (R1_ID,R2_ID):
+    if order['r16_retrospective_native_drain']:
+        d=ROOT/'runs/production'/R16
+        r=read(check(d/'complete.json',R16_COMPLETED))
+        x=read(check(d/'service.json',R16_SYSTEMD))
+        if (r['outcome']!='COMPLETE' or r['exit_code']!=0 or not r['accounting_complete']
+            or x['outcome']!='COMPLETE' or x['service_exit']!=0 or x['dispatch_exit']!=0
+            or x['complete_sha']!=R16_COMPLETED or x['unit']!='mmd-'+R16+'.service'):
+            raise ValueError('R16 actual terminal and native-reconciled release are not consistent')
+    for ident in (R1_ID,R2_ID,R16):
         u='mmd-'+ident+'.service'
         txt=sp.check_output(['systemctl','--user','show','-p','MainPID','-p','ControlPID','-p','ActiveState','-p','ControlGroup',u],
                             text=True,timeout=5)

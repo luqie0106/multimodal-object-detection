@@ -6,7 +6,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from order_admission import (E7_PLAN,E7_L,R16,E7_HOLD,FIX_SCOPE,authority,validate_order,running_state)
+from order_admission import (E7_PLAN,E7_L,R16,E7_HOLD,FIX_SCOPE,authority,validate_order,running_state,
+                             canonical,R16_COMPLETED,R16_FALSE_OBSERVATION,R16_NATIVE_DRAINED)
 
 FIRST='p2-medoid-lb-realhs-20261218a'
 FIRST_RECOVERY=FIRST+'-after-b-release'
@@ -49,7 +50,7 @@ def fixture():
     q.append(dict(spec=spec,status='running',logical_slot=168,attempt_ordinal=5,
                   medoid_order_authority_sha256=AUTH_SHA,recovers_medoid_dispatch_id=FAILED,e7_owner_plan=E7_PLAN,
                   pid=PID,run_token=TOKEN))
-    s=dict(tasks=q,release_fence=dict(id=ID,gpu=False,pgid=PID,token=TOKEN))
+    s=dict(paused=False,pause_policy={'manual':False,'system':None},tasks=q,release_fence=dict(id=ID,gpu=False,pgid=PID,token=TOKEN))
     return s,spec
 
 
@@ -67,6 +68,23 @@ def rejected(fn,needle):
 def main():
     s,spec=fixture();t=ticket()
     assert validate(s,spec,t)['rank']==[168,5]
+    # Reconstruct the exact passive native observer reprobe and show the
+    # archival interrupted row remains unchanged; stale/mutated observations
+    # cannot stand in for this one integration exception.
+    z=copy.deepcopy(s)
+    gpu={'devices_mib':{'GPU-a22b79e3-50e7-83ef-d560-d4635084a652':12},'compute_apps':[]}
+    before={'safe':False,'new_or_changed_populated_services':{'tx-monitor.service':['d571ea95bb2243f1b65aa18967200a51',
+           '/user.slice/user-1000.slice/user@1000.service/app.slice/tx-monitor.service','938534','0']},
+           'proved_cuda_hidden_cpu_tails':{},'gpu':gpu}
+    recovered={'safe':True,'new_or_changed_populated_services':{},'proved_cuda_hidden_cpu_tails':{},'gpu':gpu}
+    assert canonical(before)==R16_FALSE_OBSERVATION and canonical(recovered)==R16_NATIVE_DRAINED
+    z['tasks'][168].update(status='interrupted',task_outcome='RESOURCE_RELEASE_UNVERIFIED',exit_code=0,
+          formal_terminal={'kind':'fresh','sha256':R16_COMPLETED},release_proof=before)
+    z['last_recovered_release']=recovered
+    assert validate(z,spec,t)['r16_retrospective_native_drain']
+    z['last_recovered_release']={}
+    rejected(lambda:validate(z,spec,t),'unreleased E7 predecessor')
+
     rejected(lambda:validate(s,spec,tok='different',t=t),'token and PID')
     rejected(lambda:validate(s,spec,t,pid=500),'token and PID')
     rejected(lambda:validate(s,spec,dict(t,logical_slot=169)),'explicitly authorized E7 logical slot')
