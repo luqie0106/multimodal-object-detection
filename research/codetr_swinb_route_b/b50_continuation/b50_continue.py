@@ -1,5 +1,5 @@
 """Independent continuation runner. No permit, queue launcher or CUDA work supplied."""
-import argparse,ctypes,fcntl,json,math,os,re,shutil,stat,sys,time,uuid
+import argparse,ctypes,fcntl,json,math,os,re,shutil,stat,subprocess,sys,time,uuid
 from pathlib import Path
 from b50_guard import (B,ROOT,INITIAL,B_KERNEL,GPU_LOCK,check,read,sha,terminal,
                      use_original,clock,order_digest,rows_for_epoch,
@@ -24,7 +24,7 @@ def fraction(global_update):
 def tick(path,obj,*,replace=False):
     p=Path(path); q=p.with_name('.'+p.name+'.part')
     if p.exists() and not replace:raise FileExistsError(p)
-    with q.open('x') as f:
+    with os.fdopen(os.open(q,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600),'w') as f:
         json.dump(obj,f,indent=2,allow_nan=False);f.write('\n');f.flush();os.fsync(f.fileno())
     if replace:
         os.replace(q,p)  # progress.json is intentionally mutable
@@ -55,6 +55,9 @@ def segment_approval(path,digest,out):
         raise ValueError('need separate new output directory, never overwrite #147')
     start,target=p['prior_epoch'],p['target_epoch']
     rolling=p.get('prior_kind')=='sealed_rolling_resume'
+    from b_epoch_hold import EpochControl
+    EpochControl(out.parent/'epoch-control',p)  # pins the same one-attempt identity even at CUDA admission
+    check(here.with_name('b_epoch_readback.py'),p['boundary_reader_sha256'])
     exact_block=(start,target) in ((10,20),(20,30),(30,40),(40,50))
     in_block=(target in (20,30,40,50) and target-10<start<target)
     if (p.get('checkpoint_policy')!='B50_ATOMIC_EVERY_COMPLETED_EPOCH_V1'
@@ -62,7 +65,7 @@ def segment_approval(path,digest,out):
         or not ((in_block or (exact_block and start>10)) if rolling else exact_block) or p['max_updates']!=END_STEP):
         raise ValueError('fixed 10-epoch block or an explicitly signed partial-block rolling boundary')
     if rolling and not all(re.fullmatch('[a-f0-9]{64}',p.get(k,'')) for k in
-                           ('prior_checkpoint_sha256','prior_rolling_release_sha256')):
+                           ('prior_checkpoint_sha256','prior_rolling_release_sha256','prior_readback_sha256','prior_fit_permit_sha256')):
         raise ValueError('missing independent prior rolling file and stopped systemd release pins')
     if not 0<p['segment_gpu_seconds']<=TRAIN_GPU_LIMIT or not 0<=p['previous_total_gpu_seconds']<TRAIN_GPU_LIMIT:
         raise ValueError('bad cumulative training clock')
@@ -112,22 +115,42 @@ def latest_payload(p,b10,fp,signed_identity,rows,rs):
     if p.get('prior_kind')=='sealed_rolling_resume':
         if prior.name!='latest.ckpt' or prior.parent==Path(p['output']).resolve():
             raise ValueError('recovery must read the pinned prior latest in its own stopped run')
-        source=read(check(prior.parent.parent/'fit-release.json',p['prior_rolling_release_sha256']))
-        if (source.get('outcome') not in ('ENGINEERING_OR_RESOURCE_STOP','B50_EXACT_BLOCK_AND_SAFE_RELEASE')
+        block=prior.parent.parent
+        source=read(check(block/'fit-release.json',p['prior_rolling_release_sha256']))
+        from b_epoch_hold import STOP,released_hold
+        if (source.get('outcome') not in (STOP,'ENGINEERING_OR_RESOURCE_STOP','B50_EXACT_BLOCK_AND_SAFE_RELEASE')
             or source.get('gpu_released') is not True or type(source.get('exit_code')) is not int
-            or source.get('epoch',0)<p['prior_epoch']):
+            or not (source.get('invocation') or {}).get('invocation')):
             raise ValueError('prior rolling source lacks a pinned stopped systemd release')
+        prev=read(check(block/'fit.permit.json',p['prior_fit_permit_sha256']))
+        if (prev['task_id']==p['task_id'] or prev['run_token']==p['run_token']
+            or prev['recipe_sha256']!=p['recipe_sha256'] or prev['owner_approval']==p['owner_approval']
+            or prev['runner_sha256']!=p['runner_sha256'] or prev['boundary_reader_sha256']!=p['boundary_reader_sha256']
+            or p['previous_total_gpu_seconds']<source['actual_gpu_lock_s']):
+            raise ValueError('fresh authority with cumulative resource accounting required for continuation')
+        r=read(check(block/'epoch-control'/'verified'/f"epoch-{p['prior_epoch']:02d}.json",p['prior_readback_sha256']))
+        if (r['outcome']!='INDEPENDENT_EPOCH_CPU_LOAD_VERIFIED' or r['epoch']!=p['prior_epoch']
+            or r['absolute_update']!=p['prior_epoch']*STEPS_PER_EPOCH
+            or r['checkpoint_sha256']!=p['prior_checkpoint_sha256'] or r['fit_invocation']!=source['invocation']['invocation']
+            or r['task_id']!=prev['task_id'] or r['run_token']!=prev['run_token']
+            or r['reader_sha256']!=prev['boundary_reader_sha256']):
+            raise ValueError('need independently loaded exact last rolling checkpoint from that fit invocation')
+        if source.get('outcome')==STOP:
+            z=released_hold(block,prev)
+            if z is None or z['epoch']!=p['prior_epoch'] or z['compact_sha256']!=p['prior_checkpoint_sha256']:
+                raise ValueError('not the actual saved intentional boundary')
         q=check(prior,p['prior_checkpoint_sha256'])
+        i=q.lstat()
+        if [i.st_dev,i.st_ino,i.st_size,i.st_mtime_ns]!=r['stamp']:
+            raise ValueError('prior independently loaded checkpoint inode differs')
         st=torch.load(q,map_location='cpu',mmap=True,weights_only=True)
         validate_rolling(st,signed_identity,p['prior_epoch'],rows,sha(B/'code'/'formal_transfer.py'))
         if st['rolling']['kind']=='full_final_endpoint':
-            if source['epoch']!=p['prior_epoch']:
+            if p['prior_epoch']!=prev['target_epoch'] or source.get('epoch')!=p['prior_epoch']:
                 raise ValueError('full rolling checkpoint is not the prior block terminal')
             model_state=st.pop('model_full')
             st['active']={k:v for k,v in model_state.items() if k in {n for g in st['group_names'] for n in g}}
             st['buffers']={k:v for k,v in model_state.items() if k in st['buffer_names']}
-        elif source['epoch']==p['prior_epoch']:
-            raise ValueError('unexpected compact representation at a declared terminal epoch')
         return st,signed_identity,False
     rec=read(check(prior.parent/'manifest.json',p['prior_manifest_sha256']))
     if rec['completed_epoch']!=p['prior_epoch'] or rec['ckpt_sha256']!=p['prior_checkpoint_sha256']:
@@ -280,7 +303,7 @@ def _publish_latest(fd,pending,had_old):
         raise
 
 
-def save_rolling(out,epoch,model,opt,identity,rs,rows,previous_hash,guards,*,full,expected=None,cuda=True):
+def save_rolling(out,epoch,model,opt,identity,rs,rows,previous_hash,guards,*,full,expected=None,cuda=True,independent=None):
     import torch
     t0=time.monotonic()
     if not 0<guards['disk_cap'] or guards['deadline']-t0<45:
@@ -321,10 +344,27 @@ def save_rolling(out,epoch,model,opt,identity,rs,rows,previous_hash,guards,*,ful
             prior=current.lstat()
             if (prior.st_dev,prior.st_ino,prior.st_size,prior.st_mtime_ns)!=tuple(expected['stamp']):
                 raise ValueError('prior latest inode changed while writing')
-        _publish_latest(fd,name,expected is not None)
-        return dict(epoch=epoch,sha256=dg,bytes=now.st_size,wall_s=time.monotonic()-t0,
+        result=dict(epoch=epoch,sha256=dg,bytes=now.st_size,
                     stamp=[now.st_dev,now.st_ino,now.st_size,now.st_mtime_ns],
                     kind='full_final_endpoint' if full else 'compact_reconstructable')
+        if independent is not None:
+            v=independent(tmp,result)
+            if (v['outcome']!='INDEPENDENT_EPOCH_CPU_LOAD_VERIFIED' or v['epoch']!=epoch
+                or v['stamp']!=result['stamp'] or v['checkpoint_sha256']!=dg):
+                raise ValueError('independent boundary proof differs from candidate')
+            result['independent']=v
+            now=tmp.stat()
+            if [now.st_dev,now.st_ino,now.st_size,now.st_mtime_ns]!=result['stamp']:
+                raise ValueError('staged checkpoint changed after CPU reader')
+            if time.monotonic()>guards['deadline']-6:
+                raise TimeoutError('epoch independent readback exceeded remaining hard budget')
+            _checkpoint_slot_is_clear(fd,ignore=name,allow_latest=expected is not None)
+            if expected is not None:
+                z=current.lstat()
+                if [z.st_dev,z.st_ino,z.st_size,z.st_mtime_ns]!=expected['stamp']:
+                    raise ValueError('previous good latest changed during CPU readback')
+        _publish_latest(fd,name,expected is not None)
+        return dict(result,wall_s=time.monotonic()-t0)
     finally:os.close(fd)
 
 
@@ -380,8 +420,74 @@ def save_pair(out,epoch,model,opt,identity,ft,rs,rows,moment_digest,counters,gua
         os.close(fd)
 
 
+def load_fit_state(model,opt,state,signed_identity,rs,*,prior_epoch,legacy):
+    # Shared production and real CPU admission entry. No optimizer/schedule reset.
+    lo=.10 if legacy else fraction(prior_epoch*STEPS_PER_EPOCH-1)
+    checks=numeric_state_checks(state,opt,lo)
+    rs.restore_values(model,opt,state,signed_identity,lambda c,s,k:None)
+    return checks
+
+
+def real_cpu_entry(output):
+    # No fit, forwards, signed release, candidate access, or epoch simulation with real files.
+    if os.environ.get('CUDA_VISIBLE_DEVICES')!='' or Path(output).exists():
+        raise ValueError('require CUDA-hidden real read-only E10 preflight and fresh external receipt')
+    import torch
+    torch.set_num_threads(1);torch.set_num_interop_threads(1)
+    from b50_guard import verify_loaded_optimizer,tensor_bytes_equal
+    from e20_independent_reader import E10,E10N,E10_RELEASE,e10_meta
+    m,status=terminal()
+    if m is None:raise ValueError(status)
+    ft,rb,tp,rs=use_original()
+    d,native=e10_meta(torch,verify_bytes=False) # actual terminal() already checks exact pinned checkpoint bytes
+    rows,labels=ft.legal_rows()
+    st,ident,legacy=latest_payload({'prior_epoch':10,'prior_checkpoint_sha256':E10},m,ft,None,rows,rs)
+    if st['clock']!=d['clock'] or st['rng']['cuda'][0].ne(d['rng']['cuda'][0]).any().item():
+        raise ValueError('same exact checkpoint or authenticated CUDA RNG changed')
+    del d
+    model,_,_=rb.build(INITIAL/'upstream',INITIAL/'input'/'official.pth')
+    tp.set_profile(model,PROFILE)
+    opt,_=tp.optimizer(model,PROFILE,fused=False)
+    checked=load_fit_state(model,opt,st,ident,rs,prior_epoch=10,legacy=legacy)
+    actual=verify_loaded_optimizer(opt,st['optimizer'])
+    x=model.state_dict()
+    if set(x)!=set(native) or any(not tensor_bytes_equal(v,native[n]) for n,v in x.items()):
+        raise ValueError('CPU original E10 model weights are not exact native')
+    if set(st['rng'])!={'python','numpy','cpu','cuda'}:raise ValueError('incomplete restart')
+    c={**st,'rng':{**st['rng'],'cuda':[]}}
+    rs.restore_rng(c,cuda=False) # CPU real; original exact CUDA bytes were only validated above
+    from torch.utils.data import DataLoader
+    ordinal,flip=rows_for_epoch(rows,st['clock']['epoch'])
+    if order_digest(rows,11)!=st['sampler']['epoch_order_sha']:raise ValueError('not next actual sampler')
+    ds=ft.Samples(ordinal,labels,flip)
+    it=iter(DataLoader(ds,batch_size=1,num_workers=0,shuffle=False,collate_fn=ft.singleton))
+    item=next(it) # actual data loader/one authorized Train1400 image, no evaluator/forward
+    if item is None or torch.cuda.is_initialized():raise ValueError('expected only actual CPU input')
+    tick(output,dict(outcome='ACTUAL_E10_PRODUCTION_STATE_LOAD_AND_NEXT_TRAIN1400_INPUT_CPU_ONLY',
+       e10_checkpoint_sha256=E10,native_checkpoint_sha256=E10N,outer_sha256=E10_RELEASE,
+       model_tensors=len(x),optimizer=actual,rng=checked,sampler=st['sampler'],
+       official_images=len(rows),next_update=st['scheduler']['next_global_update'],
+       next_epoch=st['clock']['epoch'],cpu_loader_first_microbatch_present=True,
+       cuda_initialized=False,optimizer_updates_executed=0,gpu_forward=False,h600_read=False,test1000_read=False))
+
 def resume_and_fit(a):
     p,out,dl=segment_approval(a.permit,a.permit_sha256,a.out)
+    from b_epoch_hold import EpochControl
+    ctl=EpochControl(out.parent/'epoch-control',p)
+    reader=check(Path(__file__).with_name('b_epoch_readback.py'),p['boundary_reader_sha256'])
+    def independent(path,saved):
+        epoch=saved['epoch']
+        staged=ctl.dir/'verified'/f'epoch-{epoch:02d}-staged.json'
+        tick(staged,saved)
+        env={**os.environ,'CUDA_VISIBLE_DEVICES':'','OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1','MKL_NUM_THREADS':'1'}
+        timeout=min(30,deadline_left(dl)-6)
+        if timeout<4:raise TimeoutError('no approved time for independent epoch read')
+        subprocess.run([sys.executable,'-Bu',str(reader),str(a.permit),a.permit_sha256,str(path),str(epoch)],
+                       env=env,check=True,timeout=timeout)
+        q=read(ctl.dir/'verified'/f'epoch-{epoch:02d}.json')
+        if q['reader_sha256']!=p['boundary_reader_sha256'] or q['fit_invocation']!=os.environ['INVOCATION_ID']:
+            raise ValueError('independent readback came from another fit or source')
+        return q
     m,status=terminal()
     if m is None:raise ValueError('no immutable B10 to resume: '+status)
     ft,rb,tp,rs=use_original()
@@ -414,9 +520,7 @@ def resume_and_fit(a):
     # optimizer loading hooks cast CPU moments to its actual parameter devices.
     model.cuda()
     opt,mem=tp.optimizer(model,PROFILE,fused=True)
-    lo=.10 if old else fraction(epoch0*STEPS_PER_EPOCH-1)
-    state_meta=numeric_state_checks(state,opt,lo)
-    rs.restore_values(model,opt,state,earlier_identity,lambda c,s,k:None)
+    state_meta=load_fit_state(model,opt,state,earlier_identity,rs,prior_epoch=epoch0,legacy=old)
     frozen=ft.snapshots(model)
     hook,counts=rb.pin_precision(model)
     human_output_dir(out)
@@ -427,6 +531,7 @@ def resume_and_fit(a):
     rs.restore_rng(state,cuda=True)
     del state
     last_saved=None
+    ctl.first_epoch(epoch0+1)
     for epoch in range(epoch0+1,target+1):
         ordinal,flip=rows_for_epoch(rows,epoch)
         if len({r['id'] for r in ordinal})!=1400:
@@ -472,27 +577,33 @@ def resume_and_fit(a):
             raise ValueError('original real CUDA dispatch lost before epoch seal')
         del feed,d
         saved=save_rolling(out,epoch,model,opt,ident,rs,rows,p['prior_checkpoint_sha256'],
-              dict(deadline=dl,disk_cap=p['disk_cap_bytes']),full=epoch==target,expected=last_saved)
+              dict(deadline=dl,disk_cap=p['disk_cap_bytes']),full=epoch==target,expected=last_saved,independent=independent)
         last_saved=saved
         tick(out/f'epoch-{epoch:02d}-log.json',dict(epoch=epoch,global_updates=step,images=1400,
              epoch_wall=epoch_wall,sha_order=order_digest(rows,epoch),peak_reserved=torch.cuda.max_memory_reserved(),
              latest_sha256=saved['sha256'],latest_bytes=saved['bytes'],checkpoint_wall_s=saved['wall_s']))
+        end=None
+        if epoch==target:
+            ops=dict(fused_msda.COUNTS)
+            end=save_pair(out,target,model,opt,ident,ft,rs,rows,p['prior_checkpoint_sha256'],
+              dict(wall=time.monotonic()-t0,peak_reserved=torch.cuda.max_memory_reserved(),kernel=ops,adam=state_meta),
+              dict(deadline=dl,disk_cap=p['disk_cap_bytes']),rolling=last_saved)
+        stop=ctl.boundary(epoch,saved,saved['independent'],out/'latest.ckpt',
+                          final_pair=sha(out/f'epoch-{epoch:02d}'/'manifest.json') if end is not None else None)
+        if stop is not None:return  # intentional stop never rolls back or calls H600
+        if end is not None:
+            tick(out/'complete.json',end)
+            return
         if deadline_left(dl)<reserve+(target-epoch)*1.2*saved['wall_s']:
-            raise TimeoutError('empirical segment projection including epoch saves no longer fits hard cap')
-    torch.cuda.synchronize()
-    ops=dict(fused_msda.COUNTS)
-    if ops.get('cpu_reference',0) or not ops.get('fused_forward') or not ops.get('fused_backward'):
-        raise ValueError('true fused path lost')
-    result=save_pair(out,target,model,opt,ident,ft,rs,rows,p['prior_checkpoint_sha256'],
-          dict(wall=time.monotonic()-t0,peak_reserved=torch.cuda.max_memory_reserved(),kernel=ops,adam=state_meta),
-          dict(deadline=dl,disk_cap=p['disk_cap_bytes']),rolling=last_saved)
-    tick(out/'complete.json',result)
+            raise TimeoutError('empirical segment projection including independently verified epoch saves no longer fits hard cap')
 
 
 def deadline_left(deadline):return deadline-time.monotonic()
 
 
 if __name__=='__main__':
+    if len(sys.argv)==3 and sys.argv[1]=='cpu-acceptance':
+        real_cpu_entry(Path(sys.argv[2]));raise SystemExit(0)
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('mode',choices=['fit-approved-block'])
     p.add_argument('permit',type=Path);p.add_argument('permit_sha256');p.add_argument('out',type=Path)

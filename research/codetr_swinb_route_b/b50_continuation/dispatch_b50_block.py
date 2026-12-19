@@ -10,6 +10,7 @@ import time
 
 from b50_guard import ROOT, INITIAL, GPU_LOCK, check, read, sha
 from b50_continue import tick
+from b_epoch_hold import STOP, EpochControl, released_hold
 from b50_e20_authority import BASE, BLOCK, LOCK, BOOT_SAFETY, AUTH, resolve_release, queue_lock_age
 from b50_continue import disk_bytes
 MAXDISK=(2<<30)+int(.35*(1<<30))+(4<<20)
@@ -27,15 +28,15 @@ def fscope(epoch,stage,block):
     spec=resolve_release()
     f=check(block/'fit.permit.json',spec['fit_permit_sha256'])
     fit=read(f)
-    if fit['segment_gpu_seconds']!=7500 or fit['target_epoch']!=20 or fit['owner_approval']!=AUTH:
+    if not 0<fit['segment_gpu_seconds']<=7500 or fit['target_epoch']!=20 or fit['owner_approval']!=spec['owner']:
         raise ValueError('wrong approved absolute continuation')
     if stage=='fit':
         rr=read(block/'prior-readback-release.json')
         proof=read(check(block/'prior-readback.json',rr['reader_receipt_sha256']))
-        if (rr['outcome']!='E10_ACTUAL_INDEPENDENT_PRIOR_PASS' or proof['resume_sha256']!=fit['prior_checkpoint_sha256']
+        if (rr['outcome'] not in ('E10_ACTUAL_INDEPENDENT_PRIOR_PASS','SEALED_ROLLING_PRIOR_PASS') or proof['resume_sha256']!=fit['prior_checkpoint_sha256']
             or proof['fit_permit_sha256']!=spec['fit_permit_sha256']):
             raise ValueError('no independently checked actual E10')
-        cap=int(LOCK-queue_lock_age()-BOOT_SAFETY)
+        cap=int(fit['segment_gpu_seconds']-queue_lock_age()-BOOT_SAFETY)
         if cap<90:raise ValueError('insufficient lock after actual prior admission')
         return f,cap,9*G,fit['remaining_train_cpu_core_s']-170,fit['remaining_train_wall_s']
     prev=read(block/'fit-release.json')
@@ -45,7 +46,7 @@ def fscope(epoch,stage,block):
         or rd['outcome']!='E20_INDEPENDENT_REAL_CPU_MODEL_AND_STATE_PASS'
         or proof['fit_release_sha256']!=sha(block/'fit-release.json')
         or proof['manifest_sha256']!=prev['milestone_sha256']
-        or proof['source_pin']!=spec['independent_reader_sha256'] or queue_lock_age()>=LOCK):
+        or proof['source_pin']!=spec['independent_reader_sha256'] or queue_lock_age()>=fit['segment_gpu_seconds']):
         raise ValueError('missing exact E20 independently loaded model/optimizer witness or lock budget')
     d=block/'fit/epoch-20'
     rec=read(check(d/'manifest.json',prev['milestone_sha256']))
@@ -61,10 +62,14 @@ def run(epoch,stage,block):
     if not os.path.samefile(f'/proc/self/fd/{fd}',GPU_LOCK):raise ValueError('native FIFO owned GPU lease required')
     fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
     t=time.monotonic();c=time.process_time()
+    if epoch==20 and stage=='forward' and block.resolve()==BLOCK:
+        contract=resolve_release()
+        fp=check(block/'fit.permit.json',contract['fit_permit_sha256'])
+        if released_hold(block,read(fp)) is not None:return 0
     p,cap,host,cpu_cap,wall_cap=fscope(epoch,stage,block)
     if stage=='forward':tick(block/'h-forward-start.json',dict(start_unix=time.time(),hard_total_lease_s=720))
     d=(t+min(cap,wall_cap)-12)
-    unit=f'mmd-b-e20-roll-20261219-{stage}.service'
+    unit='mmd-b-e20-'+read(block/'fit.permit.json')['run_token'][:12]+'-'+stage+'.service'
     unitinfo,receipt,call,gpu,populated,_=commands()
     mod=importlib.util.spec_from_file_location('b50_native_runtime_guard',MEM_GUARD)
     g=importlib.util.module_from_spec(mod);mod.loader.exec_module(g)
@@ -123,28 +128,60 @@ def run(epoch,stage,block):
     wall=time.monotonic()-t
     fail= (er is not None or code!=0 or not after or ac is None or ac['swap_peak'] or ac['mem_peak']>host
           or cpu>cpu_cap or wall>=cap or wall>=wall_cap or disk_bytes(block)>MAXDISK)
-    pair=None; forward=None
+    pair=None; forward=None; stopped=None
     if not fail:
         try:
             if stage=='fit':
-                mp=block/'fit'/f'epoch-{epoch:02d}'/'manifest.json';m=read(mp)
-                for name,n,H in [('resume-full.ckpt','ckpt_bytes','ckpt_sha256'),('native.pth','pth_bytes','pth_sha256')]:
-                    p1=mp.with_name(name)
-                    # Pair was already checked on its official writer; stat/readback only here,
-                    # and full checkpoint SHA is reverified at next load.
-                    if p1.stat().st_size!=m[n] or len(m[H])!=64:raise ValueError('invalid checkpoint pair')
-                if m['updates']!=700*epoch or m['completed_epoch']!=epoch:raise ValueError('wrong completed dose')
-                pair=sha(mp)
+                ctl=EpochControl(block/'epoch-control',read(p))
+                if ctl.receipt.is_file():
+                    z=read(ctl.receipt); state=ctl._state()
+                    if (z['outcome']!=STOP or state['phase']!=STOP or state['completed_epoch']!=z['epoch']
+                        or state['active_epoch'] is not None or not z['no_next_update'] or z['H600_read']
+                        or z['absolute_update']!=z['epoch']*700 or not read(p)['prior_epoch']<z['epoch']<=20
+                        or z['checkpoint']!=str(block/'fit/latest.ckpt') or not Path(z['checkpoint']).is_file()):
+                        raise ValueError('invalid reported intentional epoch boundary')
+                    stopped=z
+                if stopped is None or stopped['epoch']==epoch:
+                    mp=block/'fit'/f'epoch-{epoch:02d}'/'manifest.json';m=read(mp)
+                    for name,n,H in [('resume-full.ckpt','ckpt_bytes','ckpt_sha256'),('native.pth','pth_bytes','pth_sha256')]:
+                        p1=mp.with_name(name)
+                        if p1.stat().st_size!=m[n] or len(m[H])!=64:raise ValueError('invalid checkpoint pair')
+                    if m['updates']!=700*epoch or m['completed_epoch']!=epoch:raise ValueError('wrong completed dose')
+                    pair=sha(mp)
+                    if stopped and pair!=stopped['e20_pair']:raise ValueError('held E20 immutable endpoint pair differs')
             else:
                 if disk_bytes(block/'eval')>int(.35*G):raise ValueError('approved H600 disk boundary')
                 forward=read(block/'eval'/'forward.json')
                 if forward['outcome']!='LOCKED_H600_NATIVE_AND_RAW300_SEALED':raise ValueError('milestone output missing')
         except Exception as e:er=repr(e);fail=True
-    label=('B50_EXACT_BLOCK_AND_SAFE_RELEASE' if stage=='fit' else 'B50_EXACT_H600_FORWARD_AND_SAFE_RELEASE')
-    rr=dict(outcome=('ENGINEERING_OR_RESOURCE_STOP' if fail else label),epoch=epoch,updates=700*epoch if not fail else None,
+    label=(STOP if stopped else 'B50_EXACT_BLOCK_AND_SAFE_RELEASE' if stage=='fit' else 'B50_EXACT_H600_FORWARD_AND_SAFE_RELEASE')
+    actual_epoch=stopped['epoch'] if not fail and stopped else epoch
+    actual_current=None
+    if stage=='fit' and ac and after:
+        # Engine failures stay failures; only identify the last eligible exact inode.
+        try:
+            ctl=EpochControl(block/'epoch-control',read(p))
+            cp=block/'fit/latest.ckpt'
+            st=cp.lstat()
+            for file in sorted((ctl.dir/'verified').glob('epoch-[0-9][0-9].json'),reverse=True):
+                v=read(file)
+                if (v.get('outcome')=='INDEPENDENT_EPOCH_CPU_LOAD_VERIFIED' and v.get('fit_invocation')==ac['invocation']
+                    and v.get('stamp')==[st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns]):
+                    actual_current=dict(epoch=v['epoch'],update=v['absolute_update'],sha256=v['checkpoint_sha256'],
+                                     reader_sha256=sha(file),file=str(cp),fit_permit_sha256=sha(p))
+                    break
+        except (OSError,ValueError,KeyError):pass
+    if stopped and (actual_current is None or actual_current['epoch']!=actual_epoch):
+        fail=True;er='intentional stop lacked exact independent released checkpoint evidence'
+
+    rr=dict(outcome=('ENGINEERING_OR_RESOURCE_STOP' if fail else label),epoch=actual_epoch,updates=700*actual_epoch if not fail else None,
         exit_code=code,error=er,gpu_released=after is not None,invocation=ac,gpu_after=after,
         actual_gpu_lock_s=wall,actual_cpu_core_s=cpu,actual_wall_s=wall,host=memory,
-        milestone_sha256=pair,forward=forward,H600_read=stage=='forward',test1000_read=False)
+        actual_train_slice_lease_s=queue_lock_age() if stage=='fit' else None,
+        conservative_training_cpu_debit_s=(cpu+50 if cpu is not None and stage=='fit' else None),
+        milestone_sha256=pair,forward=forward,H600_read=stage=='forward',test1000_read=False,
+        last_eligible_verified_rolling=actual_current,
+        intentional_stop_sha256=sha(block/'epoch-control'/'intentional-stop.json') if stopped and not fail else None)
     tick(block/(stage+'-release.json'),rr)
     return int(fail)
 

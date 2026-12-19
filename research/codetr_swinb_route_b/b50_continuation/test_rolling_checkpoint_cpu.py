@@ -79,29 +79,19 @@ class RollingTest(unittest.TestCase):
         self.assertEqual(two['sha256'],b.sha(self.out/'latest.ckpt'))
         self.assertFalse(torch.cuda.is_initialized())
 
-    def test_actual_partial_block_reader_uses_sealed_pin_and_original_absolute_clock(self):
+    def test_old_top_level_failure_receipt_alone_does_not_admit_a_partial_resume(self):
         one=self.save(11)
-        r=self.base/'runs/research/new-empty-output'
-        # Safe stop owns the actual block directory, whose only model state is fit/latest.ckpt.
+        out=self.base/'runs/research/new-empty-output'
         block=self.base/'runs/research/finished-block';block.mkdir()
         src=block/'fit';self.out.replace(src)
         rel=block/'fit-release.json'
         rel.write_text('{"outcome":"ENGINEERING_OR_RESOURCE_STOP","gpu_released":true,"exit_code":1,"epoch":20}')
         p=dict(prior_epoch=11,prior_kind='sealed_rolling_resume',prior_checkpoint=str(src/'latest.ckpt'),
-               prior_checkpoint_sha256=one['sha256'],prior_rolling_release_sha256=b.sha(rel),output=str(r))
-        validate=b.validate_rolling
-        def no_live_cuda(x,i,e,rows,t,**_):return validate(x,i,e,rows,t,require_cuda=False)
-        with patch.object(b,'validate_rolling',no_live_cuda):
-            state,i,legacy=b.latest_payload(p,None,None,self.ids,self.rows,rs)
-            self.assertFalse(legacy)
-            self.assertEqual(i,self.ids)
-            self.assertEqual(state['clock']['epoch'],12)
-            self.assertEqual(state['clock']['global_updates'],7700)
-            wrong=dict(p,prior_checkpoint_sha256='0'*64)
-            with self.assertRaises(ValueError):b.latest_payload(wrong,None,None,self.ids,self.rows,rs)
-            rel.write_text('{"outcome":"ENGINEERING_OR_RESOURCE_STOP","gpu_released":false,"exit_code":1,"epoch":20}')
-            wrong=dict(p,prior_rolling_release_sha256=b.sha(rel))
-            with self.assertRaisesRegex(ValueError,'stopped systemd'):b.latest_payload(wrong,None,None,self.ids,self.rows,rs)
+               prior_checkpoint_sha256=one['sha256'],prior_rolling_release_sha256=b.sha(rel),output=str(out))
+        with self.assertRaisesRegex(ValueError,'stopped systemd'):
+            b.latest_payload(p,None,None,self.ids,self.rows,rs)
+        # The full separate lifecycle suite proves real cold resume of a properly
+        # independently verified inode with an exact prior fit and release proof.
 
     def test_failed_write_cannot_replace_epoch_11(self):
         old=self.save(11)

@@ -1,0 +1,49 @@
+{
+  "outcome": "ACTUAL_E10_PRODUCTION_STATE_LOAD_AND_NEXT_TRAIN1400_INPUT_CPU_ONLY",
+  "e10_checkpoint_sha256": "e9d4e5d0e67c7fa5710a42e438696abe5dbf9229d83270cfc5f4c6ddeafb89d5",
+  "native_checkpoint_sha256": "8d6cbb8eecae731b3bd973aaf48d8919d8bc5a0ecdfb3900bc982f9bbc251ebc",
+  "outer_sha256": "c3aecdfa3622784bf5bd24a847d85c8f2c019ba77d8748e9100877288439e5a3",
+  "model_tensors": 713,
+  "optimizer": {
+    "restored_adam_state_bytes_equal": 386,
+    "restored_adam_group_count": 6,
+    "restored_group_parameter_counts": [
+      20,
+      8,
+      128,
+      210,
+      10,
+      10
+    ],
+    "restored_group_lrs": [
+      1.0000000000000002e-06,
+      1.0000000000000002e-06,
+      2.5e-06,
+      2.5e-06,
+      1e-05,
+      1e-05
+    ]
+  },
+  "rng": {
+    "active_adam_states": 386,
+    "adam_state_step_min": 7000,
+    "adam_state_step_max": 7000,
+    "cpu_rng_bytes": 5056,
+    "cuda_rng_bytes": 16,
+    "cuda_philox_offset_mod4": 0
+  },
+  "sampler": {
+    "seed": 46,
+    "epoch_order_sha": "fc5270ef13afa35ce629db2c66e6f19db296373643fad130103d7ece230a604f",
+    "transform_sha": "425a390bd9e6aff8f7ff9459702812aefa548bcc88e477c066e63d90df1909f6"
+  },
+  "official_images": 1400,
+  "next_update": 7000,
+  "next_epoch": 11,
+  "cpu_loader_first_microbatch_present": true,
+  "cuda_initialized": false,
+  "optimizer_updates_executed": 0,
+  "gpu_forward": false,
+  "h600_read": false,
+  "test1000_read": false
+}

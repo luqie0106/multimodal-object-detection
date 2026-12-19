@@ -66,9 +66,9 @@ def old_boundaries(torch, *, verify_bytes=True):
     return d,w,rows,rs
 
 def signed_fit_inputs(p):
-    from b50_e20_authority import BLOCK, AUTH, resolve_release
+    from b50_e20_authority import BLOCK, resolve_release
     q=resolve_release()
-    if p!=G.read(G.check(BLOCK/'fit.permit.json',q['fit_permit_sha256'])) or p['owner_approval']!=AUTH:
+    if p!=G.read(G.check(BLOCK/'fit.permit.json',q['fit_permit_sha256'])) or p['owner_approval']!=q['owner']:
         raise ValueError('reader requires exact separately prepared fit permit')
     return q
 
@@ -81,12 +81,21 @@ def audit(phase):
     ftpermit=G.read(BLOCK/'fit.permit.json')
     q=signed_fit_inputs(ftpermit)
     if phase=='prior':
-        d,w,rows,_=old_boundaries(torch,verify_bytes=True)
+        d,w,rows,rs=old_boundaries(torch,verify_bytes=True)
+        o='E10_ACTUAL_INDEPENDENT_PRIOR_PASS';resume=E10
+        epoch=ftpermit['prior_epoch']
+        if epoch>10:
+            from b50_continue import latest_payload
+            ident=dict(official_parent_sha=d['identity']['official_parent_sha'],training_labels_sha=d['identity']['training_labels_sha'],
+               spec_sha=ftpermit['continuation_protocol_sha256'],source_sha=q['runner_sha256'],kernel_sha=G.B_KERNEL)
+            d,_,legacy=latest_payload(ftpermit,None,None,ident,rows,rs)
+            if legacy:raise ValueError('no direct reset to E10 after a prior epoch')
+            o='SEALED_ROLLING_PRIOR_PASS';resume=ftpermit['prior_checkpoint_sha256']
         if torch.cuda.is_initialized():raise ValueError('unexpected CUDA initialization')
-        tick(BLOCK/'prior-readback.json',dict(outcome='E10_ACTUAL_INDEPENDENT_PRIOR_PASS',owner=q['owner'],
-            resume_sha256=E10,native_sha256=E10N,fit_permit_sha256=q['fit_permit_sha256'],
+        tick(BLOCK/'prior-readback.json',dict(outcome=o,owner=q['owner'],
+            resume_sha256=resume,native_sha256=E10N,fit_permit_sha256=q['fit_permit_sha256'],
             adam_states=len(d['optimizer']['state']),tensor_count=len(w),clock=d['clock'],
-            next_train_order_sha256=G.order_digest(rows,11),native_cpu_invocation=os.environ['INVOCATION_ID']))
+            next_train_order_sha256=G.order_digest(rows,epoch+1),native_cpu_invocation=os.environ['INVOCATION_ID']))
         return
     if phase!='milestone':raise ValueError('only E10 prior or actual E20 independent readback')
     t=time.monotonic()
@@ -95,7 +104,7 @@ def audit(phase):
         or outer['epoch']!=20 or outer['updates']!=14000 or outer['exit_code']!=0):
         raise ValueError('no real fit terminal and GPU release')
     case=BLOCK/'fit/epoch-20'; mp=G.check(case/'manifest.json',outer['milestone_sha256']); m=G.read(mp)
-    if (m['completed_epoch']!=20 or m['updates']!=14000 or m['previous_checkpoint']!=E10
+    if (m['completed_epoch']!=20 or m['updates']!=14000 or m['previous_checkpoint']!=ftpermit['prior_checkpoint_sha256']
         or m['scope']!='SAME_FROZEN_STAGES_REAL_RESUME'
         or m['ckpt_bytes']!=(case/'resume-full.ckpt').stat().st_size
         or m['pth_bytes']!=(case/'native.pth').stat().st_size):
@@ -112,7 +121,7 @@ def audit(phase):
     # In addition to digest readback, independently bind schema/weights to the
     # old known-good native E10, optimizer slots AND the fixed absolute clock.
     validate_rolling(st,ident,20,rows,G.sha(G.B/'code/formal_transfer.py'))
-    if (st['rolling']['kind']!='full_final_endpoint' or st['source_checkpoint_sha256']!=E10
+    if (st['rolling']['kind']!='full_final_endpoint' or st['source_checkpoint_sha256']!=ftpermit['prior_checkpoint_sha256']
         or st['frozen_fingerprint']!=d['frozen_fingerprint'] or st['group_names']!=d['group_names']
         or set(st['buffer_names'])!=set(d['buffers'])
         or set(st['model_full'])!=set(nw) or set(nw)!=set(old)):
