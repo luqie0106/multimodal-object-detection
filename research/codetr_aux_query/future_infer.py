@@ -8,6 +8,7 @@ import sys
 import time
 
 from seal_frame import digest,seal,publish
+from day_window import WINDOW,Deadline,wall_cutoff
 
 WEIGHT_SHA='8d6cbb8eecae731b3bd973aaf48d8919d8bc5a0ecdfb3900bc982f9bbc251ebc'
 IMAGES_SHA='1a6bf43a5483a918e96246600bc5beaadae40c9defa7779a2d517bf696ce7657'
@@ -48,13 +49,17 @@ def main():
     t0=time.monotonic()
     end=float(os.environ['MMD_AUX_QUERY_CUMULATIVE_DEADLINE'])
     assert 0<end-t0<=z['gpu_s']
+    if z.get('gpu_calendar_window')!=WINDOW or z.get('gpu_task_wall_cutoff')!=wall_cutoff(rows[0]['started']):
+        raise ValueError('exact absolute cutoff does not match signed day and native lease')
+    clock=Deadline(end,z['gpu_task_wall_cutoff'])
+    clock.require(8)
     base=root/'runs/research/astra-codetr-swinb-last-stage-10e-dual-20261218a'
     assets=root/'runs/research/astra-codetr-swinb-frozen-20261218a'
     checkpoint=base/'fit/final-native.pth'
     frames=base/'h-images-only.json'
     assert digest(checkpoint)==WEIGHT_SHA and digest(frames)==IMAGES_SHA
     parents={str(k):v for k,v in z['source_sha256'].items()}
-    required=('future_infer.py','inject.py','seal_frame.py')
+    required=('future_infer.py','inject.py','seal_frame.py','day_window.py')
     here=Path(__file__).resolve().parent
     assert all(digest(here/name)==parents[name] for name in required)
     assert all(digest(assets/'upstream/projects/models'/name)==pin for name,pin in PINS.items())
@@ -65,6 +70,7 @@ def main():
     from inject import one_image
     torch.set_num_threads(1);torch.set_num_interop_threads(1);cv2.setNumThreads(1)
     ft.seed_everywhere()
+    clock.require(8)
     assert torch.cuda.get_device_capability(0)==(12,0) and torch.cuda.is_bf16_supported()
     cap=int(z['reserved_bytes'])
     torch.cuda.set_per_process_memory_fraction(cap/torch.cuda.get_device_properties(0).total_memory)
@@ -74,6 +80,7 @@ def main():
     import fused_msda
     model,_,_=ft.build(assets/'upstream',assets/'input/official.pth','fused_msda')
     model.load_state_dict(torch.load(checkpoint,map_location='cpu',weights_only=True,mmap=True),strict=True)
+    clock.require(8)
     ft.set_profile(model,'last_stage');model.eval().cuda();ft.pin_precision(model)
     entries=json.loads(frames.read_bytes())['images']
     assert len(entries)==len({Path(v['file_name']).stem for v in entries})==600
@@ -85,11 +92,13 @@ def main():
     initial_calls=int(fused_msda.COUNTS.get('fused_forward',0))
     begin=time.monotonic()
     for i,r in enumerate(entries,1):
-        assert time.monotonic()+8<end and torch.cuda.max_memory_reserved()<=cap
+        clock.require(8)
+        assert torch.cuda.max_memory_reserved()<=cap
         stem=Path(r['file_name']).stem
         # The pinned pack path supplies exact real (unpadded for B) resize
         # dimensions; labels are not loaded in this process.
         image,meta,_,_=ft.pack_rgb(ft.read_rgb(r,ft.RGB),[],False)
+        clock.require(8)
         ev=one_image(model,image.cuda(),meta,raw300=raw300)
         if i<=32:
             with np.load(old/'gpu'/(stem+'.npz'),allow_pickle=False) as before:
@@ -106,14 +115,17 @@ def main():
         audits[stem]=a['archive_sha256'];total+=a['bytes']
         if i==32:
             projected=time.monotonic()+1.2*(time.monotonic()-begin)/32*568+12
+            effective_end=time.monotonic()+clock.require(8)
             proof=dict(first32=True,frames=32,source_exact=True,actual_elapsed_s=time.monotonic()-t0,
-                       all_600_projected_seconds=projected-t0,available_seconds=end-t0,
+                       all_600_projected_seconds=projected-t0,available_seconds=effective_end-t0,
                        projected_disk_bytes=total/32*600*1.10,reserved_peak_bytes=torch.cuda.max_memory_reserved(),
-                       passed=projected<=end and total/32*600*1.10<z['disk_bytes'])
+                       passed=projected<=effective_end and total/32*600*1.10<z['disk_bytes'])
             publish(out/'pilot.json',lambda f:f.write(json.dumps(proof,allow_nan=False).encode()))
             assert proof['passed'],'first32 full-budget projection fails'
         assert total<z['disk_bytes'] and torch.cuda.max_memory_reserved()<=cap
+    clock.require(8)
     torch.cuda.synchronize()
+    clock.require(4)
     assert len(audits)==600 and len(audited_ids)==32
     assert fused_msda.COUNTS.get('fused_forward',0)-initial_calls==expected_calls
     assert not fused_msda.COUNTS.get('cpu_reference',0)
@@ -126,6 +138,7 @@ def main():
                 actual_gpu_active_s=time.monotonic()-t0,reserved_bytes=torch.cuda.max_memory_reserved(),
                 feature_route='five native source maps/four encoded decoder levels; independent RoI=0 and ATSS=1',
                 audited_native_prefix_count=len(audited_ids),expected_fused_forward=expected_calls,actual_backward=0,updates=0,truth=False,test1000=False,ap=False,ops=dict(fused_msda.COUNTS))
+    clock.require(4)
     publish(out/'complete.json',lambda f:f.write(json.dumps(result,indent=1,allow_nan=False).encode()))
 if __name__=='__main__':
     main()

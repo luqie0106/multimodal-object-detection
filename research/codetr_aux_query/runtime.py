@@ -11,10 +11,11 @@ import sys
 import time
 
 from seal_frame import digest,publish
+from day_window import WINDOW, GPU_MAX, Deadline, admit, wall_cutoff
 
 ROOT=Path.home()/'projects/mmd'
 RUN='codetr-b10-aux-query-20261219a'
-OUT=ROOT/'runs/research'/RUN
+OUT=ROOT/'runs/research'/(RUN+'-day-window')
 SRC=OUT/'source'
 LIVE=ROOT/'runs/ops/training-queue/state.json'
 GUARD=ROOT/'runs/ops/cpu-sidecar-guard-20261217a'
@@ -23,11 +24,11 @@ LOCK=ROOT/'runs/ops/mmd-next-stage-20261209.gpu.lock'
 GPUENV=ROOT/'.r45-envs/ltdetr/bin/python'
 CPUENV=ROOT/'runs/ops/r45-production-20261207/prodenv/bin/python'
 AUTH='Sentinel_c601fdc7373c8191b6f61ccc970072c4'
-GPUUNIT='mmd-'+RUN+'-gpu.service'
-CPUUNIT='mmd-'+RUN+'-cpu.service'
-CAP=dict(gpu_s=480,cpu_s=1500,cpu_wall_s=2100,host_ram_bytes=8<<30,
+GPUUNIT='mmd-'+RUN+'-day-window-gpu.service'
+CPUUNIT='mmd-'+RUN+'-day-window-cpu.service'
+CAP=dict(gpu_s=GPU_MAX,cpu_s=1500,cpu_wall_s=2100,host_ram_bytes=8<<30,
          reserved_bytes=4<<30,cpu_ram_bytes=5<<30,gpu_disk_bytes=int(.65*(1<<30)),new_disk_bytes=int(1.0*(1<<30)),swap=0)
-FILES=('inject.py','seal_frame.py','future_infer.py','pool_contract.py','evaluate_pools.py','bind_mature.py','runtime.py','seal_deploy.py')
+FILES=('inject.py','seal_frame.py','future_infer.py','pool_contract.py','evaluate_pools.py','bind_mature.py','runtime.py','seal_deploy.py','day_window.py')
 
 def rd(p):return json.loads(Path(p).read_bytes())
 def need(ok,reason):
@@ -39,7 +40,7 @@ def write(path,x):
     publish(path,lambda f:f.write((json.dumps(x,indent=2,allow_nan=False,default=lambda a:a.tolist())+'\n').encode()))
 def ready(tag):
     p=rd(chk(OUT/'ready.json',tag))
-    need(p['approval']==AUTH and p['budget']==CAP and set(p['files'])==set(FILES),'approved authority/code/cap mismatch')
+    need(p['approval']==AUTH and p['budget']==CAP and p.get('gpu_calendar_window')==WINDOW and set(p['files'])==set(FILES),'approved authority/code/cap mismatch')
     for k,v in p['files'].items():chk(SRC/k,v)
     for k,v in p['dependencies'].items():chk(ROOT/k,v)
     pre=rd(chk(OUT/'cold-preflight.json',p['cold_preflight_sha256']))
@@ -103,35 +104,52 @@ def gpu(tag):
     need(z['spec']==spec(tag) and os.path.samestat(os.fstat(fd),LOCK.stat()) and not apps()
          and not (OUT/'gpu').exists(),'not fresh actual native approved GPU stage')
     fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
-    deadline=st+CAP['gpu_s']-prior_lock-8
-    rv=None; err=None
+    clock=None;rv=None;err=None;child=None
     try:
+        clock=Deadline(st+CAP['gpu_s']-prior_lock-8,wall_cutoff(z['started']))
+        # Real GPU-stage admission, after the shared FIFO lease but before any
+        # child or candidate work. No queued-time-only approval.
+        accepted_wall=admit()
+        clock.require(120)
+        write(OUT/'gpu-wall-admission.json',dict(window=WINDOW,admitted_unix=accepted_wall,
+             native_lease_started_unix=z['started'],actual_child_cutoff_unix=clock.wall))
         host=frozen_host()
         with host.one_recovery_lease():
-            host.await_low_pressure(check=lambda:need(time.monotonic()+120<deadline,'no available admitted GPU window'),
+            host.await_low_pressure(check=lambda:clock.require(120),
                 receipt=lambda s:print('HOST',s,flush=True),timeout=15,memory_limit=8<<30,
                 minimum_memory=8<<30,minimum_available=9<<30,swap_limit=0,requested_swap=0)
+            admit();clock.require(120)
             folder=OUT/'gpu';folder.mkdir(mode=0o700)
             permit=dict(scope='ONE_FROZEN_B_E10_AUX_FORWARD_NO_TRAIN_NO_PRODUCTION',out=str(folder),approval=AUTH,
                         task_id=RUN,new_explicit_gpu_authorization=True,unit=GPUUNIT,
                         gpu_s=CAP['gpu_s'],disk_bytes=CAP['gpu_disk_bytes'],
                         host_ram_bytes=CAP['host_ram_bytes'],reserved_bytes=CAP['reserved_bytes'],
-                        source_sha256=r['files'])
+                        source_sha256=r['files'],gpu_calendar_window=WINDOW,gpu_task_wall_cutoff=clock.wall)
             path=OUT/'gpu-permit.json';write(path,permit)
-            left=int(deadline-time.monotonic())
+            left=int(clock.require(120))
             args=command(GPUUNIT,dict(CUDA_VISIBLE_DEVICES=0,MMD_QUEUE_RUN_TOKEN=z['run_token'],
-                    MMD_AUX_PARENT_FD=fd,MMD_AUX_QUERY_CUMULATIVE_DEADLINE=deadline),
+                    MMD_AUX_PARENT_FD=fd,MMD_AUX_QUERY_CUMULATIVE_DEADLINE=clock.steady),
                     ['CPUAffinity=6','CPUQuota=100%','MemoryMax=8G',f'RuntimeMaxSec={left}','LimitCPU=480','LimitFSIZE=8M'],
                     GPUENV,'future_infer.py',['--project',str(ROOT),'--out',str(folder),'--permit',str(path),
                                             '--permit-sha',digest(path)],wait=True)
-            rv=sp.run(args,timeout=left+4).returncode
+            # Poll real wall as well as the relative budget. CLOCK_MONOTONIC
+            # alone does not detect a Linux suspend across the hard deadline.
+            admit();clock.require(120)
+            child=sp.Popen(args)
+            while True:
+                try:rv=child.wait(timeout=min(1.,clock.require()));break
+                except sp.TimeoutExpired:pass
     except BaseException as e:err=repr(e)
     finally:
         g=props(GPUUNIT)
-        if not drained(g):
+        if child is not None and not drained(g):
             sp.run(['systemctl','--user','stop',GPUUNIT],check=False,timeout=7)
             g=props(GPUUNIT)
-        safe=drained(g) and not apps()
+        if child is not None:
+            try:child.wait(timeout=2)
+            except sp.TimeoutExpired:
+                child.kill();child.wait(timeout=2)
+        safe=(drained(g) or child is None and not g.get('ActiveState')) and not apps()
         elapsed=time.monotonic()-st+prior_lock
         cpu_ns=g.get('CPUUsageNSec','')
         cpu=float(cpu_ns)/1e9 if cpu_ns.isdecimal() else None
@@ -142,10 +160,11 @@ def gpu(tag):
             # Preserve the child cgroup reading, plus a bound on final fsync/exit.
             cpu=max(cpu or 0.,b['actual_protected_cpu_s']+4.)
         ok=(rv==0 and safe and b.get('images')==600 and cpu is not None
-            and elapsed<=CAP['gpu_s'] and disk()<CAP['new_disk_bytes'])
+            and elapsed<=CAP['gpu_s'] and time.time()<=WINDOW['close_unix'] and disk()<CAP['new_disk_bytes'])
         write(OUT/'gpu-terminal.json',dict(outcome='COMPLETE' if ok else 'ENGINEERING_OR_RESOURCE_STOP',
               native_status=rv,error=err,resource=dict(gpu_lock_s=elapsed,gpu_child_cpu_s=cpu,prep_cpu_charged_s=12.,
-              active_wall_s=elapsed),safe_release=safe,service=g,gpu_bank_sha256=digest(native) if ok else None,
+              active_wall_s=elapsed),safe_release=safe,service=g,gpu_calendar_window=WINDOW,gpu_task_wall_cutoff_unix=None if clock is None else clock.wall,
+              gpu_child_spawned=child is not None,gpu_bank_sha256=digest(native) if ok else None,
               no_ap=True,no_training=True,automatic_restart=False))
     return 0 if ok else (1 if safe else 77)
 

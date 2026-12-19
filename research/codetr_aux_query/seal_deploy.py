@@ -9,6 +9,7 @@ from future_infer import IMAGES_SHA,PINS,WEIGHT_SHA
 from bind_mature import CORE,Q_BANK,L_LOADER
 from runtime import ROOT,RUN,OUT,SRC,FILES,CAP,AUTH,HOST,ready,spec,write,chk
 from seal_frame import digest
+from day_window import WINDOW
 
 B='runs/research/astra-codetr-swinb-last-stage-10e-dual-20261218a/'
 A='runs/research/astra-codetr-swinb-frozen-20261218a/'
@@ -44,7 +45,7 @@ def main():
         candidate_parent=dict(bytes=ep.stat().st_size,expected_fixed_sha256=WEIGHT_SHA,full_hash_checked=False),
         h600_images_only=len(ims),real_runtime_paths=True,wall_s=time.perf_counter()-t,cpu_s=a0.ru_utime+a0.ru_stime))
     write(OUT/'ready.json',dict(source=a.revision,approval=AUTH,budget=CAP,dependencies=dep,files=expected,
-        cold_preflight_sha256=digest(OUT/'cold-preflight.json')))
+        cold_preflight_sha256=digest(OUT/'cold-preflight.json'),gpu_calendar_window=WINDOW))
     tag=digest(OUT/'ready.json')
     ready(tag)
     write(OUT/'fifo-spec.json',spec(tag))
