@@ -1,0 +1,13 @@
+{
+  "live_properties": {
+    "ActiveState": "active",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-native-fifo-acceptance-20261219a-leak.service",
+    "ControlPID": "0",
+    "InvocationID": "1b6276610f6b405797ba23a6399d55fe",
+    "LoadState": "loaded",
+    "MainPID": "51902",
+    "Result": "success"
+  },
+  "returncode": 1,
+  "stderr": "Traceback (most recent call last):\n  File \"/home/luqie/projects/mmd/runs/ops/training-queue/deploy-fault-isolation-20261219/queue.py\", line 359, in <module>\n    if __name__=='__main__': main()\n                             ~~~~^^\n  File \"/home/luqie/projects/mmd/runs/ops/training-queue/deploy-fault-isolation-20261219/queue.py\", line 332, in main\n    if q.get('release_fence') and q['pause_policy']['system']:raise ValueError('resources remain unresolved; cannot resume')\n                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: resources remain unresolved; cannot resume\n"
+}

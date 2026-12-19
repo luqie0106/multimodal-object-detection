@@ -1,0 +1,37 @@
+{
+  "canonical_registry_sha_before_after": "76da953dd25767a2efa7c4bc523ac006dfca1c081e0b623109b99dd54c90518b",
+  "cases": {
+    "expired-inactive": {
+      "accepted": true,
+      "after_sha": "faae13478d6cf30706873022af5adc58de93002cab912c000a3150f6f92c9358",
+      "input_age_s": 123,
+      "prior_sha": "c128ed142b084fa1299d5a709c47f0956d3411f27de5e9827858dabd68bfa133",
+      "receipt": {
+        "active_reservations": [
+          "mmd-native-fifo-acceptance-20261219a-fixture-dummy-new.service"
+        ],
+        "at": 1797659866.8343823,
+        "projected_available": 13270388736,
+        "unit": "mmd-native-fifo-acceptance-20261219a-fixture-dummy-new.service"
+      }
+    },
+    "fresh-pending": {
+      "accepted": false,
+      "after_sha": "db4cec2b35b203bb1f97bf64ea55755022b823156996efc025c4f9a422e47427",
+      "input_age_s": 0,
+      "prior_sha": "db4cec2b35b203bb1f97bf64ea55755022b823156996efc025c4f9a422e47427",
+      "reason": "Sidecar physical CPU masks overlap or exceed three cores"
+    },
+    "old-but-live": {
+      "accepted": false,
+      "after_sha": "4b449f19b35c1be2ee25f2dde960217d468abe60ff2eea37353e265afc8cb1c8",
+      "input_age_s": 123,
+      "prior_sha": "4b449f19b35c1be2ee25f2dde960217d468abe60ff2eea37353e265afc8cb1c8",
+      "reason": "Sidecar physical CPU masks overlap or exceed three cores"
+    }
+  },
+  "production_code_sha256": "c95954c3611b23fb9f26b8d647768995d4439d166f13e00a2e12af9470adaf23",
+  "real_systemd_live_detected": true,
+  "scope": "scratch_registry_only",
+  "synthetic_timestamp_fixture": true
+}

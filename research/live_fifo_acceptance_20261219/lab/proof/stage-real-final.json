@@ -1,0 +1,995 @@
+{
+  "last_recovered_release": {
+    "gpu": {
+      "compute_apps": [],
+      "devices_mib": {
+        "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+      }
+    },
+    "new_or_changed_populated_services": {},
+    "proved_cuda_hidden_cpu_tails": {},
+    "safe": true
+  },
+  "pause_policy": {
+    "manual": true,
+    "system": null
+  },
+  "paused": true,
+  "tasks": [
+    {
+      "added": 1797659833.8981822,
+      "attempt_start_ns": 1797659836861562962,
+      "exit_code": 70,
+      "failed_stage": "actual",
+      "finished": 1797659837.0350204,
+      "formal_terminal": {
+        "kind": "missing",
+        "path": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/missing-launch/terminal.json"
+      },
+      "pid": null,
+      "release_proof": {
+        "gpu": {
+          "compute_apps": [],
+          "devices_mib": {
+            "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+          }
+        },
+        "new_or_changed_populated_services": {},
+        "proved_cuda_hidden_cpu_tails": {},
+        "safe": true
+      },
+      "run_token": "43b8d4f6d05c4391996467b65d7ea38d",
+      "spec": {
+        "authorization": "Sentinel_13eff4a5551c8191adfb26ca25ec96ef",
+        "authorized": true,
+        "cwd": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a",
+        "directory": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/missing-launch",
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "gpu": false,
+        "id": "missing-launch",
+        "stages": [
+          {
+            "argv": [
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/nonexistent-command"
+            ],
+            "name": "actual"
+          }
+        ],
+        "terminal_receipt": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/missing-launch/terminal.json"
+      },
+      "stage": 0,
+      "started": 1797659836.694284,
+      "status": "failed",
+      "task_outcome": "ENGINEERING_FAILURE",
+      "terminal_before": null
+    },
+    {
+      "added": 1797659833.9488034,
+      "attempt_start_ns": 1797659838224316802,
+      "exit_code": 37,
+      "failed_stage": "actual",
+      "finished": 1797659838.4190614,
+      "formal_terminal": {
+        "kind": "fresh",
+        "path": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/nonzero/terminal.json",
+        "sha256": "64f68cd3d40b072dbb62a250bc54e4e2726bfcf84117f100f34546612f888073",
+        "stamp": [
+          2049,
+          10502116,
+          68,
+          1797659838248341521,
+          1797659838248341521
+        ]
+      },
+      "pid": null,
+      "release_proof": {
+        "gpu": {
+          "compute_apps": [],
+          "devices_mib": {
+            "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+          }
+        },
+        "new_or_changed_populated_services": {},
+        "proved_cuda_hidden_cpu_tails": {},
+        "safe": true
+      },
+      "run_token": "90c9b317a7a14d66ac236fb9cb50b49b",
+      "spec": {
+        "authorization": "Sentinel_13eff4a5551c8191adfb26ca25ec96ef",
+        "authorized": true,
+        "cwd": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a",
+        "directory": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/nonzero",
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "gpu": false,
+        "id": "nonzero",
+        "stages": [
+          {
+            "argv": [
+              "/usr/bin/python3",
+              "-Bu",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/cases-v4.py",
+              "nonzero",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/nonzero"
+            ],
+            "name": "actual"
+          }
+        ],
+        "terminal_receipt": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/nonzero/terminal.json"
+      },
+      "stage": 0,
+      "started": 1797659838.0602143,
+      "status": "failed",
+      "task_outcome": "ENGINEERING_FAILURE",
+      "terminal_before": null
+    },
+    {
+      "added": 1797659833.9934685,
+      "blockers": [
+        {
+          "parent": "nonzero",
+          "path": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/known-asset.txt",
+          "reason": "no_fresh_accepted_parent_terminal"
+        }
+      ],
+      "finished": 1797659839.447698,
+      "spec": {
+        "authorization": "Sentinel_13eff4a5551c8191adfb26ca25ec96ef",
+        "authorized": true,
+        "cwd": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a",
+        "directory": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/blocked-artifact",
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "gpu": false,
+        "id": "blocked-artifact",
+        "requires_artifacts": [
+          {
+            "path": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/known-asset.txt",
+            "sha256": "fc99cc558a528c74a7f0457022d5a63b74b36ef3242917192c7a2884c2c5d9de",
+            "task_id": "nonzero"
+          }
+        ],
+        "stages": [
+          {
+            "argv": [
+              "/usr/bin/python3",
+              "-Bu",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/cases-v4.py",
+              "blocked-artifact",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/blocked-artifact"
+            ],
+            "name": "actual"
+          }
+        ],
+        "terminal_receipt": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/blocked-artifact/terminal.json"
+      },
+      "stage": 0,
+      "status": "blocked",
+      "task_outcome": "BLOCKED_ARTIFACT_OR_ORDER_DEPENDENCY"
+    },
+    {
+      "added": 1797659834.0367823,
+      "attempt_start_ns": 1797659840638985376,
+      "exit_code": 0,
+      "failed_stage": null,
+      "finished": 1797659840.8331842,
+      "formal_terminal": {
+        "kind": "fresh",
+        "path": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/after-only/terminal.json",
+        "sha256": "fb9aa5afa2ee57a24fbed67cf25d8da75237015fcfc6b501b54f390d9212b3fd",
+        "stamp": [
+          2049,
+          10502122,
+          62,
+          1797659840665784436,
+          1797659840665784436
+        ]
+      },
+      "pid": null,
+      "release_proof": {
+        "gpu": {
+          "compute_apps": [],
+          "devices_mib": {
+            "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+          }
+        },
+        "new_or_changed_populated_services": {},
+        "proved_cuda_hidden_cpu_tails": {},
+        "safe": true
+      },
+      "resume": false,
+      "run_token": "123067bb4eea49bba771232dc11b6347",
+      "spec": {
+        "after": [
+          "nonzero"
+        ],
+        "authorization": "Sentinel_13eff4a5551c8191adfb26ca25ec96ef",
+        "authorized": true,
+        "cwd": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a",
+        "directory": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/after-only",
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "gpu": false,
+        "id": "after-only",
+        "stages": [
+          {
+            "argv": [
+              "/usr/bin/python3",
+              "-Bu",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/cases-v4.py",
+              "after-only",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/after-only"
+            ],
+            "name": "actual"
+          }
+        ],
+        "terminal_receipt": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/after-only/terminal.json"
+      },
+      "stage": 1,
+      "started": 1797659840.4702964,
+      "status": "done",
+      "task_outcome": "COMPLETED",
+      "terminal_before": null
+    },
+    {
+      "added": 1797659834.0817397,
+      "attempt_start_ns": 1797659842021760030,
+      "exit_code": 1,
+      "failed_stage": "actual",
+      "finished": 1797659843.4808161,
+      "formal_terminal": {
+        "kind": "fresh",
+        "path": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/timeout/terminal.json",
+        "sha256": "ba6352c520ce2224c45774e34aa80a73661b5b3d43ab6f94a150f4429d2025d3",
+        "stamp": [
+          2049,
+          10502133,
+          67,
+          1797659843312387244,
+          1797659843312387244
+        ]
+      },
+      "pid": null,
+      "release_proof": {
+        "gpu": {
+          "compute_apps": [],
+          "devices_mib": {
+            "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+          }
+        },
+        "new_or_changed_populated_services": {},
+        "proved_cuda_hidden_cpu_tails": {},
+        "safe": true
+      },
+      "run_token": "1c10020a58c340b2a2f5f9c5b6cc9d30",
+      "spec": {
+        "authorization": "Sentinel_13eff4a5551c8191adfb26ca25ec96ef",
+        "authorized": true,
+        "cwd": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a",
+        "directory": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/timeout",
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "gpu": false,
+        "id": "timeout",
+        "stages": [
+          {
+            "argv": [
+              "/usr/bin/python3",
+              "-Bu",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/cases-v4.py",
+              "timeout",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/timeout"
+            ],
+            "name": "actual"
+          }
+        ],
+        "terminal_receipt": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/timeout/terminal.json"
+      },
+      "stage": 0,
+      "started": 1797659841.8580048,
+      "status": "failed",
+      "task_outcome": "ENGINEERING_FAILURE",
+      "terminal_before": null
+    },
+    {
+      "added": 1797659834.1278884,
+      "attempt_start_ns": 1797659844671241844,
+      "exit_code": 19,
+      "failed_stage": "actual",
+      "finished": 1797659844.8670251,
+      "formal_terminal": {
+        "kind": "fresh",
+        "path": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/optional-report/terminal.json",
+        "sha256": "9a92f594c7585838cf8e6acb7992c8e686b22eb35d64a814974eca0d3b423c31",
+        "stamp": [
+          2049,
+          10502132,
+          115,
+          1797659844697748608,
+          1797659844697748608
+        ]
+      },
+      "pid": null,
+      "release_proof": {
+        "gpu": {
+          "compute_apps": [],
+          "devices_mib": {
+            "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+          }
+        },
+        "new_or_changed_populated_services": {},
+        "proved_cuda_hidden_cpu_tails": {},
+        "safe": true
+      },
+      "run_token": "4e9004f07f27441dad121595371dc48d",
+      "spec": {
+        "authorization": "Sentinel_13eff4a5551c8191adfb26ca25ec96ef",
+        "authorized": true,
+        "cwd": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a",
+        "directory": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/optional-report",
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "gpu": false,
+        "id": "optional-report",
+        "stages": [
+          {
+            "argv": [
+              "/usr/bin/python3",
+              "-Bu",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/cases-v4.py",
+              "optional-report",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/optional-report"
+            ],
+            "name": "actual"
+          }
+        ],
+        "terminal_receipt": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/optional-report/terminal.json"
+      },
+      "stage": 0,
+      "started": 1797659844.5075567,
+      "status": "failed",
+      "task_outcome": "ENGINEERING_FAILURE",
+      "terminal_before": null
+    },
+    {
+      "added": 1797659834.175512,
+      "attempt_start_ns": 1797659846056735676,
+      "exit_code": 0,
+      "failed_stage": null,
+      "finished": 1797659846.2454443,
+      "formal_terminal": {
+        "kind": "fresh",
+        "path": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/after-report/terminal.json",
+        "sha256": "77be55518827d96087757eb0a8a91670fdbf7378ef825cba34cf3abe063f3914",
+        "stamp": [
+          2049,
+          10502138,
+          64,
+          1797659846082013125,
+          1797659846082013125
+        ]
+      },
+      "pid": null,
+      "release_proof": {
+        "gpu": {
+          "compute_apps": [],
+          "devices_mib": {
+            "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+          }
+        },
+        "new_or_changed_populated_services": {},
+        "proved_cuda_hidden_cpu_tails": {},
+        "safe": true
+      },
+      "resume": false,
+      "run_token": "70dfaafb78fb46fb969ca0970f933175",
+      "spec": {
+        "after": [
+          "optional-report"
+        ],
+        "authorization": "Sentinel_13eff4a5551c8191adfb26ca25ec96ef",
+        "authorized": true,
+        "cwd": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a",
+        "directory": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/after-report",
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "gpu": false,
+        "id": "after-report",
+        "stages": [
+          {
+            "argv": [
+              "/usr/bin/python3",
+              "-Bu",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/cases-v4.py",
+              "after-report",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/after-report"
+            ],
+            "name": "actual"
+          }
+        ],
+        "terminal_receipt": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/after-report/terminal.json"
+      },
+      "stage": 1,
+      "started": 1797659845.8936024,
+      "status": "done",
+      "task_outcome": "COMPLETED",
+      "terminal_before": null
+    },
+    {
+      "added": 1797659834.2784884,
+      "attempt_start_ns": 1797659847430847505,
+      "exit_code": 0,
+      "failed_stage": null,
+      "finished": 1797659847.6999612,
+      "formal_terminal": {
+        "kind": "fresh",
+        "path": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/registered-main-ok/terminal.json",
+        "sha256": "efb5a5f123a312ce15debaf7efa28f5f738326c54294319b0b2104a2788a1c02",
+        "stamp": [
+          2049,
+          10502149,
+          391,
+          1797659847530424458,
+          1797659847530424458
+        ]
+      },
+      "pid": null,
+      "release_proof": {
+        "gpu": {
+          "compute_apps": [],
+          "devices_mib": {
+            "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+          }
+        },
+        "new_or_changed_populated_services": {},
+        "proved_cuda_hidden_cpu_tails": {
+          "mmd-native-fifo-acceptance-20261219a-protected-tail.service": [
+            "a3b1e7012e3d4c4db51b59d48e3e5d7d",
+            "/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-native-fifo-acceptance-20261219a-protected-tail.service",
+            "51759",
+            "0"
+          ]
+        },
+        "safe": true
+      },
+      "resume": false,
+      "run_token": "b6de5fcd20d94c6284da438eb6eee186",
+      "spec": {
+        "authorization": "Sentinel_13eff4a5551c8191adfb26ca25ec96ef",
+        "authorized": true,
+        "cwd": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a",
+        "directory": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/registered-main-ok",
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "gpu": false,
+        "id": "registered-main-ok",
+        "protected_cpu_tail": {
+          "entry": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/tail_service.py",
+          "gpu_lock": "/home/luqie/projects/mmd/runs/ops/mmd-next-stage-20261209.gpu.lock",
+          "sha256": "9c285a3a24844b9dd262cfc2a8ef72acc2764c2d2eb0b2b02d9fce85a7cc0a05",
+          "units": [
+            "mmd-native-fifo-acceptance-20261219a-protected-tail.service"
+          ]
+        },
+        "stages": [
+          {
+            "argv": [
+              "/usr/bin/python3",
+              "-Bu",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/cases-v4.py",
+              "registered-main-ok",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/registered-main-ok"
+            ],
+            "name": "actual"
+          }
+        ],
+        "terminal_receipt": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/registered-main-ok/terminal.json"
+      },
+      "stage": 1,
+      "started": 1797659847.2679188,
+      "status": "done",
+      "task_outcome": "COMPLETED",
+      "terminal_before": null
+    },
+    {
+      "added": 1797659834.3233027,
+      "attempt_start_ns": 1797659848889909785,
+      "exit_code": 0,
+      "failed_stage": null,
+      "finished": 1797659849.0883887,
+      "formal_terminal": {
+        "kind": "fresh",
+        "path": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/registered-main-baseline-ok/terminal.json",
+        "sha256": "efb5a5f123a312ce15debaf7efa28f5f738326c54294319b0b2104a2788a1c02",
+        "stamp": [
+          2049,
+          10502148,
+          391,
+          1797659848924501977,
+          1797659848924501977
+        ]
+      },
+      "pid": null,
+      "release_proof": {
+        "gpu": {
+          "compute_apps": [],
+          "devices_mib": {
+            "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+          }
+        },
+        "new_or_changed_populated_services": {},
+        "proved_cuda_hidden_cpu_tails": {},
+        "safe": true
+      },
+      "resume": false,
+      "run_token": "b777fb2c1edb42618feefdd8e7c728c5",
+      "spec": {
+        "authorization": "Sentinel_13eff4a5551c8191adfb26ca25ec96ef",
+        "authorized": true,
+        "cwd": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a",
+        "directory": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/registered-main-baseline-ok",
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "gpu": false,
+        "id": "registered-main-baseline-ok",
+        "protected_cpu_tail": {
+          "entry": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/tail_service.py",
+          "gpu_lock": "/home/luqie/projects/mmd/runs/ops/mmd-next-stage-20261209.gpu.lock",
+          "sha256": "9c285a3a24844b9dd262cfc2a8ef72acc2764c2d2eb0b2b02d9fce85a7cc0a05",
+          "units": [
+            "mmd-native-fifo-acceptance-20261219a-protected-tail.service"
+          ]
+        },
+        "stages": [
+          {
+            "argv": [
+              "/usr/bin/python3",
+              "-Bu",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/cases-v4.py",
+              "registered-main-baseline-ok",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/registered-main-baseline-ok"
+            ],
+            "name": "actual"
+          }
+        ],
+        "terminal_receipt": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/registered-main-baseline-ok/terminal.json"
+      },
+      "stage": 1,
+      "started": 1797659848.7249181,
+      "status": "done",
+      "task_outcome": "COMPLETED",
+      "terminal_before": null
+    },
+    {
+      "added": 1797659834.3698926,
+      "attempt_start_ns": 1797659850282015577,
+      "exit_code": 37,
+      "failed_stage": "actual",
+      "finished": 1797659850.4831867,
+      "formal_terminal": {
+        "kind": "fresh",
+        "path": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/registered-main-nonzero/terminal.json",
+        "sha256": "fb1606069e90a7913a8829ee4d898745ad6c8aad687210f12fa7a3bcd10e9734",
+        "stamp": [
+          2049,
+          10502154,
+          400,
+          1797659850314062505,
+          1797659850314062505
+        ]
+      },
+      "pid": null,
+      "release_proof": {
+        "gpu": {
+          "compute_apps": [],
+          "devices_mib": {
+            "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+          }
+        },
+        "new_or_changed_populated_services": {},
+        "proved_cuda_hidden_cpu_tails": {},
+        "safe": true
+      },
+      "run_token": "862e3303f00a4cbfa613ad8cbb847536",
+      "spec": {
+        "authorization": "Sentinel_13eff4a5551c8191adfb26ca25ec96ef",
+        "authorized": true,
+        "cwd": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a",
+        "directory": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/registered-main-nonzero",
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "gpu": false,
+        "id": "registered-main-nonzero",
+        "protected_cpu_tail": {
+          "entry": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/tail_service.py",
+          "gpu_lock": "/home/luqie/projects/mmd/runs/ops/mmd-next-stage-20261209.gpu.lock",
+          "sha256": "9c285a3a24844b9dd262cfc2a8ef72acc2764c2d2eb0b2b02d9fce85a7cc0a05",
+          "units": [
+            "mmd-native-fifo-acceptance-20261219a-protected-tail.service"
+          ]
+        },
+        "stages": [
+          {
+            "argv": [
+              "/usr/bin/python3",
+              "-Bu",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/cases-v4.py",
+              "registered-main-nonzero",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/registered-main-nonzero"
+            ],
+            "name": "actual"
+          }
+        ],
+        "terminal_receipt": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/registered-main-nonzero/terminal.json"
+      },
+      "stage": 0,
+      "started": 1797659850.1164575,
+      "status": "failed",
+      "task_outcome": "ENGINEERING_FAILURE",
+      "terminal_before": null
+    },
+    {
+      "added": 1797659834.4175494,
+      "attempt_start_ns": 1797659851684558920,
+      "exit_code": 1,
+      "failed_stage": "actual",
+      "finished": 1797659852.9940329,
+      "formal_terminal": {
+        "kind": "fresh",
+        "path": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/registered-main-timeout/terminal.json",
+        "sha256": "6d044aed65444ca62e7665ef44c382cf923d8c6a8166f99965e36ae3388a02bc",
+        "stamp": [
+          2049,
+          10502165,
+          399,
+          1797659852822752877,
+          1797659852822752877
+        ]
+      },
+      "pid": null,
+      "release_proof": {
+        "gpu": {
+          "compute_apps": [],
+          "devices_mib": {
+            "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+          }
+        },
+        "new_or_changed_populated_services": {},
+        "proved_cuda_hidden_cpu_tails": {},
+        "safe": true
+      },
+      "run_token": "549699662665401085979aedbe3b2bb2",
+      "spec": {
+        "authorization": "Sentinel_13eff4a5551c8191adfb26ca25ec96ef",
+        "authorized": true,
+        "cwd": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a",
+        "directory": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/registered-main-timeout",
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "gpu": false,
+        "id": "registered-main-timeout",
+        "protected_cpu_tail": {
+          "entry": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/tail_service.py",
+          "gpu_lock": "/home/luqie/projects/mmd/runs/ops/mmd-next-stage-20261209.gpu.lock",
+          "sha256": "9c285a3a24844b9dd262cfc2a8ef72acc2764c2d2eb0b2b02d9fce85a7cc0a05",
+          "units": [
+            "mmd-native-fifo-acceptance-20261219a-protected-tail.service"
+          ]
+        },
+        "stages": [
+          {
+            "argv": [
+              "/usr/bin/python3",
+              "-Bu",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/cases-v4.py",
+              "registered-main-timeout",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/registered-main-timeout"
+            ],
+            "name": "actual"
+          }
+        ],
+        "terminal_receipt": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/registered-main-timeout/terminal.json"
+      },
+      "stage": 0,
+      "started": 1797659851.5158849,
+      "status": "failed",
+      "task_outcome": "ENGINEERING_FAILURE",
+      "terminal_before": null
+    },
+    {
+      "added": 1797659834.469147,
+      "attempt_start_ns": 1797659854201670460,
+      "exit_code": 0,
+      "failed_stage": null,
+      "finished": 1797659854.501317,
+      "formal_terminal": {
+        "kind": "fresh",
+        "path": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/tail-exit/terminal.json",
+        "sha256": "abcce6d02b3cdb80cdd225bba14324a1eae582475d853e7e3384f2ac4352aa75",
+        "stamp": [
+          2049,
+          10502172,
+          464,
+          1797659854334490985,
+          1797659854334490985
+        ]
+      },
+      "pid": null,
+      "release_proof": {
+        "gpu": {
+          "compute_apps": [],
+          "devices_mib": {
+            "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+          }
+        },
+        "new_or_changed_populated_services": {},
+        "proved_cuda_hidden_cpu_tails": {},
+        "safe": true
+      },
+      "resume": false,
+      "run_token": "ba3dc1e40af04980978af525d07e504b",
+      "spec": {
+        "authorization": "Sentinel_13eff4a5551c8191adfb26ca25ec96ef",
+        "authorized": true,
+        "cwd": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a",
+        "directory": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/tail-exit",
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "gpu": false,
+        "id": "tail-exit",
+        "protected_cpu_tail": {
+          "entry": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/tail_service.py",
+          "gpu_lock": "/home/luqie/projects/mmd/runs/ops/mmd-next-stage-20261209.gpu.lock",
+          "sha256": "9c285a3a24844b9dd262cfc2a8ef72acc2764c2d2eb0b2b02d9fce85a7cc0a05",
+          "units": [
+            "mmd-native-fifo-acceptance-20261219a-protected-tail.service"
+          ]
+        },
+        "stages": [
+          {
+            "argv": [
+              "/usr/bin/python3",
+              "-Bu",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/cases-v4.py",
+              "tail-exit",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/tail-exit"
+            ],
+            "name": "actual"
+          }
+        ],
+        "terminal_receipt": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/tail-exit/terminal.json"
+      },
+      "stage": 1,
+      "started": 1797659854.029331,
+      "status": "done",
+      "task_outcome": "COMPLETED",
+      "terminal_before": null
+    },
+    {
+      "added": 1797659834.512488,
+      "attempt_start_ns": 1797659855694262437,
+      "exit_code": 0,
+      "failed_stage": null,
+      "finished": 1797659855.889041,
+      "formal_terminal": {
+        "kind": "fresh",
+        "path": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/after-tail-exit/terminal.json",
+        "sha256": "2ab2c54a9fedce0ccc84d161fc7e6f86d1e0e90483e86558a6b3e2f4a60bc03e",
+        "stamp": [
+          2049,
+          10502170,
+          67,
+          1797659855721032363,
+          1797659855721032363
+        ]
+      },
+      "pid": null,
+      "release_proof": {
+        "gpu": {
+          "compute_apps": [],
+          "devices_mib": {
+            "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+          }
+        },
+        "new_or_changed_populated_services": {},
+        "proved_cuda_hidden_cpu_tails": {},
+        "safe": true
+      },
+      "resume": false,
+      "run_token": "253be535f9f34a0b9d18f072b4c44235",
+      "spec": {
+        "after": [
+          "tail-exit"
+        ],
+        "authorization": "Sentinel_13eff4a5551c8191adfb26ca25ec96ef",
+        "authorized": true,
+        "cwd": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a",
+        "directory": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/after-tail-exit",
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "gpu": false,
+        "id": "after-tail-exit",
+        "stages": [
+          {
+            "argv": [
+              "/usr/bin/python3",
+              "-Bu",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/cases-v4.py",
+              "after-tail-exit",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/after-tail-exit"
+            ],
+            "name": "actual"
+          }
+        ],
+        "terminal_receipt": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/after-tail-exit/terminal.json"
+      },
+      "stage": 1,
+      "started": 1797659855.5288582,
+      "status": "done",
+      "task_outcome": "COMPLETED",
+      "terminal_before": null
+    },
+    {
+      "added": 1797659834.557891,
+      "attempt_start_ns": 1797659857076764292,
+      "exit_code": 0,
+      "failed_stage": null,
+      "finished": 1797659859.2680848,
+      "formal_terminal": {
+        "kind": "fresh",
+        "path": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/leak/terminal.json",
+        "sha256": "5b2b5e776bca6646658bf023824a61f021f4c13f319fb06a29dbbdf5163aff9c",
+        "stamp": [
+          2049,
+          10502183,
+          101,
+          1797659857129199601,
+          1797659857129199601
+        ]
+      },
+      "pid": null,
+      "release_proof": {
+        "gpu": {
+          "compute_apps": [],
+          "devices_mib": {
+            "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+          }
+        },
+        "new_or_changed_populated_services": {
+          "mmd-native-fifo-acceptance-20261219a-leak.service": [
+            "1b6276610f6b405797ba23a6399d55fe",
+            "/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-native-fifo-acceptance-20261219a-leak.service",
+            "51902",
+            "0"
+          ]
+        },
+        "proved_cuda_hidden_cpu_tails": {},
+        "safe": false
+      },
+      "run_token": "14e64db2602c43a1a97a659a910a50e1",
+      "spec": {
+        "authorization": "Sentinel_13eff4a5551c8191adfb26ca25ec96ef",
+        "authorized": true,
+        "cwd": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a",
+        "directory": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/leak",
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "gpu": false,
+        "id": "leak",
+        "stages": [
+          {
+            "argv": [
+              "/usr/bin/python3",
+              "-Bu",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/cases-v4.py",
+              "leak",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/leak"
+            ],
+            "name": "actual"
+          }
+        ],
+        "terminal_receipt": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/leak/terminal.json"
+      },
+      "stage": 0,
+      "started": 1797659856.9144294,
+      "status": "interrupted",
+      "task_outcome": "RESOURCE_RELEASE_UNVERIFIED",
+      "terminal_before": null
+    },
+    {
+      "added": 1797659834.6039,
+      "attempt_start_ns": 1797659861622576906,
+      "exit_code": 0,
+      "failed_stage": null,
+      "finished": 1797659861.8196344,
+      "formal_terminal": {
+        "kind": "fresh",
+        "path": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/after-drain/terminal.json",
+        "sha256": "7dc21b0bad8dd22f3f09da37afead36d7e99bbfda02ffebb233702632e2abdee",
+        "stamp": [
+          2049,
+          10502190,
+          63,
+          1797659861653084621,
+          1797659861653084621
+        ]
+      },
+      "pid": null,
+      "release_proof": {
+        "gpu": {
+          "compute_apps": [],
+          "devices_mib": {
+            "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+          }
+        },
+        "new_or_changed_populated_services": {},
+        "proved_cuda_hidden_cpu_tails": {},
+        "safe": true
+      },
+      "resume": false,
+      "run_token": "a03b948cce9440798ff258e62685d4f2",
+      "spec": {
+        "after": [
+          "leak"
+        ],
+        "authorization": "Sentinel_13eff4a5551c8191adfb26ca25ec96ef",
+        "authorized": true,
+        "cwd": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a",
+        "directory": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/after-drain",
+        "env": {
+          "CUDA_VISIBLE_DEVICES": "",
+          "PYTHONDONTWRITEBYTECODE": "1"
+        },
+        "gpu": false,
+        "id": "after-drain",
+        "stages": [
+          {
+            "argv": [
+              "/usr/bin/python3",
+              "-Bu",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/cases-v4.py",
+              "after-drain",
+              "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/after-drain"
+            ],
+            "name": "actual"
+          }
+        ],
+        "terminal_receipt": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/after-drain/terminal.json"
+      },
+      "stage": 1,
+      "started": 1797659861.4575176,
+      "status": "done",
+      "task_outcome": "COMPLETED",
+      "terminal_before": null
+    }
+  ]
+}

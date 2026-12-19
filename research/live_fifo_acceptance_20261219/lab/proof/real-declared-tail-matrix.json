@@ -1,0 +1,187 @@
+{
+  "active_tail": {
+    "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-native-fifo-acceptance-20261219a-protected-tail.service",
+    "cpu": 6,
+    "device_hidden": true,
+    "invocation": "a3b1e7012e3d4c4db51b59d48e3e5d7d",
+    "pid": 51759,
+    "replay_flock_held": true,
+    "service": "mmd-native-fifo-acceptance-20261219a-protected-tail.service"
+  },
+  "actual_independent_tail_failure": {
+    "actual_cgroup_unpopulated": true,
+    "exit_code": 0,
+    "outcome": "COMPLETE",
+    "real_independent_tail_failure": {
+      "invocation": "a3b1e7012e3d4c4db51b59d48e3e5d7d",
+      "pid": 51759,
+      "real_exit_code": 23
+    },
+    "replay_released": true,
+    "unit_terminal": {
+      "ActiveState": "failed",
+      "ControlGroup": "",
+      "ControlPID": "0",
+      "ExecMainStatus": "23",
+      "InvocationID": "a3b1e7012e3d4c4db51b59d48e3e5d7d",
+      "LoadState": "loaded",
+      "MainPID": "0",
+      "Result": "exit-code",
+      "SubState": "failed"
+    }
+  },
+  "actual_timeout_main_unit": {
+    "ActiveState": "failed",
+    "ControlGroup": "",
+    "ControlPID": "0",
+    "ExecMainStatus": "15",
+    "InvocationID": "114f31aa28f74deb88303e61dfc97eba",
+    "LoadState": "loaded",
+    "MainPID": "0",
+    "Result": "timeout",
+    "SubState": "failed"
+  },
+  "native_proof": [
+    "a3b1e7012e3d4c4db51b59d48e3e5d7d",
+    "/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-native-fifo-acceptance-20261219a-protected-tail.service",
+    "51759",
+    "0"
+  ],
+  "primary": [
+    {
+      "exit_code": 0,
+      "formal_terminal": {
+        "kind": "fresh",
+        "path": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/registered-main-ok/terminal.json",
+        "sha256": "efb5a5f123a312ce15debaf7efa28f5f738326c54294319b0b2104a2788a1c02",
+        "stamp": [
+          2049,
+          10502149,
+          391,
+          1797659847530424458,
+          1797659847530424458
+        ]
+      },
+      "release_proof": {
+        "gpu": {
+          "compute_apps": [],
+          "devices_mib": {
+            "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+          }
+        },
+        "new_or_changed_populated_services": {},
+        "proved_cuda_hidden_cpu_tails": {
+          "mmd-native-fifo-acceptance-20261219a-protected-tail.service": [
+            "a3b1e7012e3d4c4db51b59d48e3e5d7d",
+            "/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-native-fifo-acceptance-20261219a-protected-tail.service",
+            "51759",
+            "0"
+          ]
+        },
+        "safe": true
+      },
+      "status": "done"
+    },
+    {
+      "exit_code": 0,
+      "formal_terminal": {
+        "kind": "fresh",
+        "path": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/registered-main-baseline-ok/terminal.json",
+        "sha256": "efb5a5f123a312ce15debaf7efa28f5f738326c54294319b0b2104a2788a1c02",
+        "stamp": [
+          2049,
+          10502148,
+          391,
+          1797659848924501977,
+          1797659848924501977
+        ]
+      },
+      "release_proof": {
+        "gpu": {
+          "compute_apps": [],
+          "devices_mib": {
+            "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+          }
+        },
+        "new_or_changed_populated_services": {},
+        "proved_cuda_hidden_cpu_tails": {},
+        "safe": true
+      },
+      "status": "done"
+    },
+    {
+      "exit_code": 37,
+      "formal_terminal": {
+        "kind": "fresh",
+        "path": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/registered-main-nonzero/terminal.json",
+        "sha256": "fb1606069e90a7913a8829ee4d898745ad6c8aad687210f12fa7a3bcd10e9734",
+        "stamp": [
+          2049,
+          10502154,
+          400,
+          1797659850314062505,
+          1797659850314062505
+        ]
+      },
+      "release_proof": {
+        "gpu": {
+          "compute_apps": [],
+          "devices_mib": {
+            "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+          }
+        },
+        "new_or_changed_populated_services": {},
+        "proved_cuda_hidden_cpu_tails": {},
+        "safe": true
+      },
+      "status": "failed"
+    },
+    {
+      "exit_code": 1,
+      "formal_terminal": {
+        "kind": "fresh",
+        "path": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/registered-main-timeout/terminal.json",
+        "sha256": "6d044aed65444ca62e7665ef44c382cf923d8c6a8166f99965e36ae3388a02bc",
+        "stamp": [
+          2049,
+          10502165,
+          399,
+          1797659852822752877,
+          1797659852822752877
+        ]
+      },
+      "release_proof": {
+        "gpu": {
+          "compute_apps": [],
+          "devices_mib": {
+            "GPU-a22b79e3-50e7-83ef-d560-d4635084a652": 12
+          }
+        },
+        "new_or_changed_populated_services": {},
+        "proved_cuda_hidden_cpu_tails": {},
+        "safe": true
+      },
+      "status": "failed"
+    }
+  ],
+  "scope": {
+    "entry": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/tail_service.py",
+    "gpu_lock": "/home/luqie/projects/mmd/runs/ops/mmd-next-stage-20261209.gpu.lock",
+    "sha256": "9c285a3a24844b9dd262cfc2a8ef72acc2764c2d2eb0b2b02d9fce85a7cc0a05",
+    "units": [
+      "mmd-native-fifo-acceptance-20261219a-protected-tail.service"
+    ]
+  },
+  "successor": {
+    "kind": "fresh",
+    "path": "/home/luqie/projects/mmd/runs/ops/fifo-isolation-live-proof-20261219a/job/after-tail-exit/terminal.json",
+    "sha256": "2ab2c54a9fedce0ccc84d161fc7e6f86d1e0e90483e86558a6b3e2f4a60bc03e",
+    "stamp": [
+      2049,
+      10502170,
+      67,
+      1797659855721032363,
+      1797659855721032363
+    ]
+  }
+}

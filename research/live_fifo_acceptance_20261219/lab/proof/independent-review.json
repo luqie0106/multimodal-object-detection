@@ -1,0 +1,53 @@
+{
+  "outcome": "INDEPENDENT_ACTUAL_NATIVE_QUEUE_CPU_TAIL_PASS",
+  "verified_lab_sha256": "da12a0278d5166e4cd598af040a23940c41e0a109fc328d5331ac1146ee9a131",
+  "scope": "Actual Tianxuan legacy native worker, isolated systemd/CPU scratch with original queue unchanged; zero-GPU; no production or numerical model resume",
+  "canonical_state_sha_before_after": "7d4e52cdd49e56791ace0c0e202757ce7091f8fc0b947a1612648cf9bb121009",
+  "verified_native_main": {
+    "lab_invocation": "c7d0cc550f084209b0af46680be71986",
+    "lab_pid": 51583,
+    "cpu_affinity": 7,
+    "memory_max_bytes": 1073741824,
+    "swap_max_bytes": 0,
+    "main_terminal_exit": 0,
+    "drained": true,
+    "lab_active_wall_s": 33.127882726
+  },
+  "verified_ordinary_main": [
+    "missing real command=70; no global stop",
+    "ordinary error=37; exact artifact dependency blocked; sequencing-only successor completed",
+    "systemd RuntimeMaxSec real timeout; unrelated successor continued",
+    "optional report error=19; unrelated successor completed"
+  ],
+  "verified_independent_cpu_tail": {
+    "pid": 51759,
+    "invocation": "a3b1e7012e3d4c4db51b59d48e3e5d7d",
+    "added_declared_tail_recognized": true,
+    "already_active_during_primary_success_failure_and_true_systemd_timeout": true,
+    "real_failure_exit": 23,
+    "released_replay_lease": true,
+    "independent_successor_completed": true
+  },
+  "unknown_cgroup": {
+    "real_detached_unregistered_populated_tripped_fence": true,
+    "resume_refused_while_live": true,
+    "automatic_safe_drain_kept_system_and_manual_pause": true,
+    "only_explicit_scratch_resume_advanced": true
+  },
+  "valid_checkpoint": {
+    "actual_interruption_signal": -25,
+    "old_sha256": "87623b975409934299e4f97d3fedf353b212529b37150039e66df0fdbb3fca3c",
+    "current_hardlink_inode": 10502197,
+    "bytes": 450436,
+    "independent_torch_cursor": 700,
+    "synthetic_payload_real_runtime": true,
+    "no_cuda": true
+  },
+  "real_guard_reserve_scratch": {
+    "fresh_pending_refused": true,
+    "expired_inactive_cleared": true,
+    "old_but_live_not_cleared": true
+  },
+  "native_gpu_compute_after": [],
+  "qualification": "Scoped runtime and persistence engineering proof; neither a real GPU training failure trial nor L-R/B detector numerical checkpoint admission."
+}
