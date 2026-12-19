@@ -1,0 +1,7 @@
+Mac M2 Pro, existing CPU Python with PyTorch 2.10.0; one numerical thread, CUDA hidden.
+CPU source files: read-only exact TX bytes for deployed HybridEncoder, utils, box_ops, and Decoder. Source hashes enforced.
+Real encoder construction, train/eval forward and decoder native method wall 0.220872 s after imports.
+Whole command: 0.90 s wall, 0.77 s user CPU, 0.10 s kernel CPU.
+macOS sysctl blocked the peak telemetry subquery, so no peak RSS is claimed.
+No full checkpoint, labels, images or GPU. Initial fixture used constructor's inactive default csp and failed;
+only the fixture was corrected to actual YAML csp2/sum; true upstream code untouched.

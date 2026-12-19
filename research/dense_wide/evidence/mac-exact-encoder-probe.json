@@ -1,0 +1,70 @@
+{
+  "outcome": "TRUE_DEPLOYED_ENCODER_RECT_CPU_CONTRACT_PASS",
+  "original_native_class": true,
+  "full_encoder_training_dynamic_forward": true,
+  "full_encoder_eval_cached_forward": true,
+  "feature_fixture_only": true,
+  "test_dim": 32,
+  "reference_position_dim": 256,
+  "square_40_exact": true,
+  "true_decoder_anchor_method_grids": [
+    [
+      120,
+      216
+    ],
+    [
+      60,
+      108
+    ],
+    [
+      30,
+      54
+    ]
+  ],
+  "true_decoder_anchor_count": 34020,
+  "probes": [
+    {
+      "flat": 53,
+      "expected_row_col": [
+        0,
+        53
+      ],
+      "sincos_first_channels": [
+        0.0,
+        1.0,
+        0.3959251642227173,
+        -0.9182828068733215
+      ]
+    },
+    {
+      "flat": 54,
+      "expected_row_col": [
+        1,
+        0
+      ],
+      "sincos_first_channels": [
+        0.8414709568023682,
+        0.5403023362159729,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "flat": 1619,
+      "expected_row_col": [
+        29,
+        53
+      ],
+      "sincos_first_channels": [
+        -0.6636338829994202,
+        -0.7480575442314148,
+        0.3959251642227173,
+        -0.9182828068733215
+      ]
+    }
+  ],
+  "wall_s": 0.22087166691198945,
+  "cuda_initialized": false,
+  "full_detector_weights_or_images_read": false,
+  "actual_optimizer_or_gpu_work": false
+}
