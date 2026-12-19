@@ -23,8 +23,10 @@ assert r['caps']==dict(cpu_s=int(c),wall_s=int(w),ram_bytes=4<<30,swap_bytes=0,g
 for f,h in r['files'].items():assert hashlib.sha256((d/'source'/f).read_bytes()).hexdigest()==h
 sign=json.loads((d/'independent-review.json').read_text())
 assert sign['outcome']=='INDEPENDENT_RANK_ARCHIVE_CPU_COLD_PASS' and sign['ready_sha256']==y and sign['study']==m
-q=json.loads(Path('runs/ops/training-queue/state.json').read_bytes())
-assert not q.get('release_fence') and not any(t['status']=='running' and t['spec'].get('gpu') for t in q['tasks'])
+import sys
+sys.path.insert(0,str(d/'source'))
+from queue_gate import read_and_require
+read_and_require(Path('runs/ops/training-queue/state.json'))
 for name in ('runs/ops/mmd-next-stage-20261209.gpu.lock','runs/ops/cpu-sidecar-guard-20261217a/replay-heavy.lock'):
  with open(name,'r+b') as f:fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
 assert not subprocess.check_output(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader,nounits'],text=True,timeout=5).strip()
@@ -32,10 +34,11 @@ print(r['core'])
 PY
 )
 /usr/bin/python3 -Bu "$g/control.py" reserve "$u" 1 "$core" 4096 0 > "$d/reservation.json"
+/usr/bin/python3 -Bu "$d/source/queue_gate.py" "$PWD/runs/ops/training-queue/state.json"
 systemd-run --user --unit="${u%.service}" --working-directory="$PWD" \
  -pType=exec -pNice=19 -pIOSchedulingClass=idle -pUMask=0077 -pMemoryAccounting=yes \
  -pMemoryMax=4G -pMemorySwapMax=0 -p"AllowedCPUs=$core" -p"CPUAffinity=$core" -pCPUQuota=100% -pOOMPolicy=kill \
- -p"RuntimeMaxSec=$wall" -pTimeoutStopSec=3s -pKillMode=control-group -pRestart=no -pTasksMax=24 \
+ -p"RuntimeMaxSec=$((wall-3))s" -pTimeoutStopSec=3s -pKillMode=control-group -pRestart=no -pTasksMax=24 \
  -pLimitFSIZE=268435456 -p"LimitCPU=$cpu" -p"StandardOutput=append:$d/stdout.log" -p"StandardError=append:$d/stderr.log" \
  --setenv=CUDA_VISIBLE_DEVICES= --setenv=PYTHONDONTWRITEBYTECODE=1 --setenv=OMP_NUM_THREADS=1 \
  --setenv=MKL_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=NUMBA_NUM_THREADS=1 --setenv="NUMBA_CACHE_DIR=$d/numba-cache" \

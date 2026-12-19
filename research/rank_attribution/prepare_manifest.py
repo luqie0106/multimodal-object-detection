@@ -7,4 +7,4 @@ assert len(a.commit)==40 and set(a.commit)<=set('0123456789abcdef')
 c,w=CAP[a.mode];src=Path(__file__).parent
 print(json.dumps(dict(approved=AUTH,priority=PRIORITY,protocol=PROTOCOL,study=a.mode,release_source=a.commit,core=a.core,
    unit=NAME[a.mode]+'.service',caps=dict(cpu_s=c,wall_s=w,ram_bytes=RAM,swap_bytes=0,gpu_s=0,disk_bytes=DISK),
-   files={x:sha(src/x) for x in ('launch.sh','rank_arms.py','run_archive.py')}),sort_keys=True,indent=2))
+   files={x:sha(src/x) for x in ('launch.sh','rank_arms.py','run_archive.py','queue_gate.py')}),sort_keys=True,indent=2))

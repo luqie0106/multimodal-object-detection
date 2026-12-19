@@ -4,6 +4,7 @@ from collections import Counter
 from pathlib import Path,PurePosixPath
 
 from rank_arms import construct,key,require,support
+from queue_gate import read_and_require
 
 AUTH='Sentinel_dba51491bce8819195aa2a487dfdc312'
 PRIORITY='Sentinel_f05f5cc9155c8191aab21eb43a5ecde7'
@@ -67,8 +68,7 @@ def domain():
     return spec,stems
 
 def gpu_priority():
-    q=rd(Q);require(not q.get('release_fence') and not any(t['status']=='running' and t['spec'].get('gpu') for t in q['tasks']),
-      'yield to native GPU/FIFO, do not compete with L-R/B or guarded transition')
+    return read_and_require(Q)
 
 def reopen_box_pickle(f,Box):
     # Pinned native WBF boxes really preserve binary64 NumPy scalar geometry.
@@ -208,7 +208,7 @@ def main(mode,job,tag):
        and 'MMD_GPU_LOCK_FD' not in os.environ and 'MMD_QUEUE_RUN_TOKEN' not in os.environ,
        'native independent CPU service, no GPU token')
     reg=rd(ck(job/'ready.json',tag)); require(reg['approved']==AUTH and reg['priority']==PRIORITY and reg['protocol']==PROTOCOL and reg['study']==mode and
-        reg['caps']==dict(cpu_s=CPU,wall_s=WALL,ram_bytes=RAM,swap_bytes=0,gpu_s=0,disk_bytes=DISK) and reg['unit']==NAME[mode]+'.service' and set(reg['files'])=={'run_archive.py','rank_arms.py','launch.sh'},'scope/limits/hash contract')
+        reg['caps']==dict(cpu_s=CPU,wall_s=WALL,ram_bytes=RAM,swap_bytes=0,gpu_s=0,disk_bytes=DISK) and reg['unit']==NAME[mode]+'.service' and set(reg['files'])=={'run_archive.py','rank_arms.py','launch.sh','queue_gate.py'},'scope/limits/hash contract')
     for f,h in reg['files'].items():ck(here/f,h)
     require(reg['core'] in (5,6) and os.sched_getaffinity(0)=={reg['core']} and resource.getrlimit(resource.RLIMIT_CPU)[0]<=CPU,'actual CPU isolation')
     cg=Path('/sys/fs/cgroup')/next(s[3:].lstrip('/') for s in Path('/proc/self/cgroup').read_text().splitlines() if s.startswith('0::'))
