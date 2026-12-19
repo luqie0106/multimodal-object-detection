@@ -1,0 +1,25 @@
+{
+  "authorization": "Sentinel_bc959b84259c8191a2c92e9bfba49621",
+  "authorized": true,
+  "cwd": "/home/luqie/projects/mmd",
+  "directory": "/home/luqie/projects/mmd/runs/research/astra-swinl-e6-h600-precision-20261219a-r1/fifo",
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "gpu": true,
+  "id": "astra-swinl-e6-h600-precision-20261219a-r1",
+  "stages": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/astra-swinl-e6-h600-precision-20261219a-r1/source/dispatch.py",
+        "gpu",
+        "9b66b57471333bce74650d5474fae189450c6303ff230172a2a9da2516a96a2b"
+      ],
+      "name": "one_L_E6_forward_per_H600_image_five_arms"
+    }
+  ],
+  "terminal_receipt": "/home/luqie/projects/mmd/runs/research/astra-swinl-e6-h600-precision-20261219a-r1/complete.json"
+}

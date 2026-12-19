@@ -1,0 +1,12 @@
+Running as unit: mmd-astra-swinl-e6-h600-precision-20261219a-gpu.service; invocation ID: 9b146618fb9244b3a0a7aa13b13d14f7
+Traceback (most recent call last):
+  File "/home/luqie/projects/mmd/runs/research/astra-swinl-e6-h600-precision-20261219a/source/gpu.py", line 194, in <module>
+    run(sys.argv[1],float(sys.argv[2]))
+  File "/home/luqie/projects/mmd/runs/research/astra-swinl-e6-h600-precision-20261219a/source/gpu.py", line 103, in run
+    from mmdet.structures import DetDataSample
+ModuleNotFoundError: No module named 'mmdet'
+          Finished with result: exit-code
+Main processes terminated with: code=exited, status=1/FAILURE
+               Service runtime: 1.422s
+             CPU time consumed: 1.292s
+                   Memory peak: 355.6M (swap: 0B)
