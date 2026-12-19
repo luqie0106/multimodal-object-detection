@@ -1,0 +1,59 @@
+{
+  "score_service": {
+    "ActiveState": "inactive",
+    "SubState": "dead",
+    "MainPID": "0",
+    "ControlPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "ControlGroup": ""
+  },
+  "guard_service": {
+    "ActiveState": "active",
+    "SubState": "running",
+    "MainPID": "28743",
+    "ControlPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-cpu-sidecar-guard-20261217a.service"
+  },
+  "score_terminal_sha": "e37ca1f92493bf1052fcc856d7874d452b2863ce283645766b42a5a4a4fb31c4",
+  "score_result_sha": "fe764b5b276d7586efa0cd101545171596628f0ec7a5f4f22559fb261e7c27ef",
+  "gpu_driver": "12",
+  "gpu_apps": [],
+  "locks_free": {
+    "runs/ops/mmd-next-stage-20261209.gpu.lock": true,
+    "runs/ops/cpu-sidecar-guard-20261217a/replay-heavy.lock": true,
+    "runs/ops/cpu-sidecar-guard-20261217a/reserve.lock": true
+  },
+  "manual": {
+    "manual": true,
+    "system": null
+  },
+  "running": [],
+  "fence": null,
+  "last_reservations": {
+    "units": {
+      "mmd-astra-swinl-e6-h600-precision-20261219a-r1-score.service": {
+        "cpus": [
+          6
+        ],
+        "memory_ceiling": 5368709120,
+        "priority": 4,
+        "reserved_at": 1797655795.401638,
+        "swap_ceiling": 0
+      }
+    }
+  },
+  "now": 1797656472.3680685,
+  "available_bytes": 13096210432,
+  "pressure": {
+    "cpu": "some avg10=0.10 avg60=2.81 avg300=3.35 total=134229426",
+    "io": "some avg10=0.14 avg60=0.03 avg300=0.00 total=23030191",
+    "memory": "some avg10=0.00 avg60=0.00 avg300=0.00 total=94944"
+  },
+  "counts": {
+    "signed_replay_blocks": 160,
+    "results": 8
+  }
+}
