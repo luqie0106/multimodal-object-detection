@@ -6,20 +6,19 @@ import json,os,shutil,signal,subprocess as sp,sys,time
 from pathlib import Path
 from checkpoint import publish,sha
 from fit import ARM,contract,PARENT,PROJECT_LOCK,check_assets
+from revised_budget import AUTH,BASE_ID,RUN_ID,APPROVED_TOTAL,DEBIT,PRIOR_TERMINAL,previous
 
 SOURCE=Path(__file__).resolve().parent
 ROOT=Path.home()/'projects/mmd'
-RUN_ID='ecdet-x-context-paired-20261219a'
 OUT=ROOT/'runs/research'/RUN_ID
 Q=ROOT/'runs/ops/training-queue/state.json'
 GUARD=ROOT/'runs/ops/cpu-sidecar-guard-20261217a'
 HOST=ROOT/'runs/ops/recovery-memory-v1-20261218a/admission.py'
 CPUENV=ROOT/'runs/ops/r45-production-20261207/prodenv/bin/python'
 GPUENV=ROOT/'.r45-envs/ltdetr/bin/python'
-AUTH='Sentinel_e7a7762dcd6c8191807674b0af9cf0a5'
 GPUUNIT='mmd-'+RUN_ID+'-gpu.service'
 SCOREUNIT='mmd-'+RUN_ID+'-score.service'
-LIMIT=contract()['proposed_hard_limit']
+LIMIT=APPROVED_TOTAL
 HIST=ROOT/'runs/research/astra-codetr-l6-b10-append-dual-20261218a'
 CORE=ROOT/'runs/research/mature-replay-20261217a/joint/core.py'
 G=1<<30
@@ -49,7 +48,9 @@ def size():
     return sum(seen.values())
 def checked_ready(tag):
     z=rd(checked(OUT/'ready.json',tag))
-    must(z['approval']==AUTH and z['budget']==LIMIT and SOURCE==OUT/'source','wrong approved scope or deployment')
+    must(z['approval']==AUTH and z['budget']==LIMIT and z['previous_terminal_sha256']==PRIOR_TERMINAL
+         and z['previous_debit']==DEBIT and SOURCE==OUT/'source','wrong approved scope or deployment')
+    previous(ROOT)
     for name,h in z['files'].items():checked(SOURCE/name,h)
     for name,h in z['asset_checks'].items():checked(ROOT/name,h)
     for name,h in z['cold_receipts'].items():checked(OUT/name,h)
@@ -88,7 +89,7 @@ def sha_init():
     return data
 def prep_debit():
     total=dict(active_wall_s=0.,cpu_core_s=0.)
-    for f in OUT.glob('predeploy-*.json'):
+    for f in OUT.glob('predeploy-carry*.json'):
         z=rd(f)
         total['active_wall_s']+=float(z['wall_s'])
         total['cpu_core_s']+=float(z['cpu_core_s'])
@@ -96,26 +97,11 @@ def prep_debit():
 def accounted_cpu(unit_props, fallback):
     v=str(unit_props.get('CPUUsageNSec',''))
     return max(fallback,float(v)/1e9) if v.isdecimal() else fallback
-def recover_debit():
-    approval=rd(OUT/'gpu-recovery-approved.json')
-    old=OUT/'gpu-terminal.json'
-    d=rd(checked(old,approval['prior_terminal_sha']))
-    # Native operator explicitly releases only a known recoverable software/IO
-    # fault. No authorization here for nonfinites, OOM, budget or data drift.
-    must(approval['authorization']==AUTH and approval['resume_scope']==RUN_ID
-         and approval['failure_class']=='REPAIRABLE_ENTRY_OR_EXPORT_NOT_DATA_OR_BUDGET'
-         and d['outcome']=='ENGINEERING_STOP' and d['gpu_release_safe']
-         and d.get('measured_cpu_s') is not None,'not a recoverable released and charged native attempt')
-    assert d['gpu_lock_s']>=0 and d['measured_cpu_s']>=0
-    prior=OUT/'gpu-terminal-prior.json'
-    os.link(old,prior);old.unlink()
-    return dict(gpu=d['gpu_lock_s'],cpu=d['measured_cpu_s'],wall=d['active_wall_s']-d.get('prep_wall_s',0.))
 def spec(tag):
     return dict(id=RUN_ID,directory=str(OUT/'fifo'),cwd=str(ROOT),gpu=True,authorized=True,authorization=AUTH,
         terminal_receipt=str(OUT/'gpu-terminal.json'),
         stages=[dict(name='paired_exact_ECDet_fit_and_native_exports',
-                     argv=['/usr/bin/python3','-Bu',str(SOURCE/'runtime.py'),'gpu',tag],
-                     resume_argv=['/usr/bin/python3','-Bu',str(SOURCE/'runtime.py'),'gpu-resume',tag])],
+                     argv=['/usr/bin/python3','-Bu',str(SOURCE/'runtime.py'),'gpu',tag])],
         env=dict(CUDA_VISIBLE_DEVICES='',PYTHONDONTWRITEBYTECODE='1'))
 def properties(unit):
     p=sp.run(['systemctl','--user','show',unit,'-pActiveState','-pMainPID','-pControlPID','-pControlGroup',
@@ -139,7 +125,7 @@ def svc(unit,env,props,python,action,args):
     return [*a,*['-p'+x for x in defaults+props],*['--setenv='+k+'='+str(v) for k,v in ee.items()],
             str(python),'-Bu',str(SOURCE/'runtime.py'),action,*args]
 
-def gpu(tag,resuming=False):
+def gpu(tag):
     begin=time.monotonic()
     z=live_gpu();lock_seconds=max(0.,time.time()-z['started'])
     fd=int(os.environ['MMD_GPU_LOCK_FD'])
@@ -152,8 +138,12 @@ def gpu(tag,resuming=False):
     must(audit['outcome']=='INDEPENDENT_PASS_ECDET_PAIRED_NATIVE_PRECHECK'
          and audit['source']==rd0['source'] and audit['ready_sha256']==tag
          and audit['fifo_spec_sha256']==sha(OUT/'fifo-spec.json'),'no independent exact precheck pass')
-    d=recover_debit() if resuming else dict(gpu=0.,cpu=0.,wall=0.)
-    unit=GPUUNIT.replace('.service','-r1.service') if resuming else GPUUNIT
+    old=[t for t in rd(Q)['tasks'] if t['spec']['id']==BASE_ID]
+    must(len(old)==1 and old[0]['status']=='failed' and old[0]['release_proof']['safe']
+         and old[0]['formal_terminal']['sha256']==PRIOR_TERMINAL and not (OUT/'arms').exists(),
+         'old #193 not independently released or the new task is not fresh Step0')
+    d=DEBIT
+    unit=GPUUNIT
     stop=begin+min(LIMIT['gpu_seconds']-d['gpu']-lock_seconds,LIMIT['wall_seconds']-d['wall']-pdeb['active_wall_s'])-12
     cpu_left=LIMIT['cpu_core_seconds']-pdeb['cpu_core_s']-d['cpu']
     rv=None;err=None
@@ -248,11 +238,11 @@ def gpu_inner(tag):
     return 0
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('mode',choices=('init-sha','spec','gpu','gpu-resume','gpu-inner','score-start','score-inner','score-resume','score-inner-resume'));p.add_argument('tag',nargs='?')
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=('init-sha','spec','gpu','gpu-inner','score-start','score-inner','score-resume','score-inner-resume'));p.add_argument('tag',nargs='?')
     a=p.parse_args()
     if a.mode=='init-sha':print(json.dumps(sha_init()));return 0
     if a.mode=='spec':checked_ready(a.tag); print(json.dumps(spec(a.tag),indent=2));return 0
-    if a.mode in ('gpu','gpu-resume'):return gpu(a.tag,a.mode=='gpu-resume')
+    if a.mode=='gpu':return gpu(a.tag)
     if a.mode=='gpu-inner':return gpu_inner(a.tag)
     from score import score_start,score_inner
     if a.mode in ('score-start','score-resume'):return score_start(a.tag,a.mode=='score-resume')

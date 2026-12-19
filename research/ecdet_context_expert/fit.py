@@ -82,28 +82,25 @@ def check_assets(root):
         endpoint_hash_checked=False,native_source=receipt['source_commit'],gpu=0,forward=False,fit=False)))
 
 
-def cap_guard(remaining, torch, reserved, first_started=None, steps=None, future_updates=0, export_reserve_s=0):
-    if time.monotonic()>remaining-8:raise TimeoutError('fixed phase budget')
+def cap_guard(deadline,torch,reserved):
+    if time.monotonic()>deadline-8:raise TimeoutError('fixed phase budget')
     if torch.cuda.max_memory_reserved()>reserved:raise MemoryError('approved CUDA reserved cap')
-    if first_started is not None and steps==32:
-        avg=(time.monotonic()-first_started)/steps
-        if time.monotonic()+avg*(future_updates)*1.15+export_reserve_s>remaining:
-            raise TimeoutError('first32 projects above remaining fit allowance; do not change dose')
 
 
 def fit(root,arm,out,permit):
+    from runtime import LIMIT,gpu_child,parent_verified
+    from revised_budget import bounded_projection
     c=contract()
     z=json.loads(permit.read_text())
     assert (arm in ARM and z['arm']==arm and z['scope']==c['scope'] and z['contract_sha256']==hash_file(HERE/'train_contract.json')
         and z['context_source_sha256']==hash_file(HERE/'context.py') and z['fit_source_sha256']==hash_file(Path(__file__))
         and re.fullmatch(r'Sentinel_[a-f0-9]{32}',z['owner_approval']) and z['output']==str(out)
-        and 0<z['fit_seconds']<=c['proposed_hard_limit']['gpu_seconds'] and z['explicit_gpu_authorization'] is True)
+        and 0<z['fit_seconds']<=LIMIT['gpu_seconds'] and z['explicit_gpu_authorization'] is True)
     assert os.getenv('INVOCATION_ID') and os.getenv('CUDA_VISIBLE_DEVICES')=='0' and out.parent.is_dir()
     cg=Path('/sys/fs/cgroup')/next(s[3:].lstrip('/') for s in Path('/proc/self/cgroup').read_text().splitlines() if s.startswith('0::'))
     assert cg.name==os.environ.get('MMD_EXPERT_GPUUNIT') and cg.name in (z['expected_unit'],z['expected_unit'].replace('.service','-r1.service'))
     assert (cg/'memory.swap.max').read_text().strip()=='0'
     assert 0<int((cg/'memory.max').read_text())<=c['proposed_hard_limit']['memory_bytes']
-    from runtime import gpu_child,parent_verified
     gpu_child(root,out.parent.parent)
     check_assets(root)
     a=asset_files(root);sp=root/SCRIPTS
@@ -177,13 +174,24 @@ def fit(root,arm,out,permit):
         assert [g['lr'] for g in opt.param_groups]==prior['next_lr']
         del d
     guard=TrainingGuard(torch,model,criterion,opt,max_norm=.1,expect_loss_dtype=torch.float32).install()
-    start_work=None
+    start_work=None; ticks=[]; projection_stop=False
     def budget(*_):
-        updates_left=(2 if arm=='ORDINARY' else 1)*STEPS-e0*PER_EPOCH-32
-        export_reserve=630 if arm=='ORDINARY' else 615
-        cap_guard(end, torch, reserved, first_started=start_work, steps=guard.counts['optimizer_calls'],
-                  future_updates=updates_left,export_reserve_s=export_reserve)
+        cap_guard(end,torch,reserved)
+        if projection_stop:
+            raise TimeoutError('measured warm intervals plus both frozen exports/saves exceed revised cumulative allowance')
     opt.register_step_pre_hook(budget)
+    def timed(*_):
+        nonlocal projection_stop
+        if len(ticks)>=32:return
+        # Post-AdamW: these are real updates in the frozen 1,400-step arm.
+        # The previous update's EMA work is included by the next timestamp.
+        ticks.append(time.monotonic())
+        if len(ticks)==32:
+            p=bounded_projection(ticks,start_work,arm,e0,end)
+            publish(out/f'projected-budget-epoch-{e0+1}.json',p)
+            print('FORMAL_PREFIX_BUDGET',json.dumps(p),flush=True)
+            projection_stop=p['outcome']!='WITHIN_PROJECTED_SCOPE'
+    opt.register_step_post_hook(timed)
     with ema_updates_only_after_optimizer_step(ema,opt) as cnt:
         start_work=time.monotonic()
         for e in range(e0,2):

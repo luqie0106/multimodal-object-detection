@@ -5,9 +5,10 @@ from checkpoint import publish,sha
 from export_native import IMAGES,IMAGES_SHA
 from preflight import ANN,ANN_SHA,H600,H600_SHA,SCENE,SCENE_SHA
 from runtime import (ROOT,OUT,SOURCE,AUTH,LIMIT,checked,checked_ready,rd,spec,parent_verified)
+from revised_budget import DEBIT,PRIOR_TERMINAL,previous
 
-CODE=('checkpoint.py','context.py','export_native.py','fit.py','predeploy.py','preflight.py',
-      'project_candidates.py','runtime.py','score.py','seal_deploy.py','train_contract.json')
+CODE=('carry_preflight.py','checkpoint.py','context.py','export_native.py','fit.py','predeploy.py','preflight.py',
+      'project_candidates.py','revised_budget.py','runtime.py','score.py','seal_deploy.py','train_contract.json')
 P='runs/research/ecdet_x_migration_20261209/'
 R='runs/research/astra-codetr-l6-b10-append-dual-20261218a/'
 A={ANN:ANN_SHA,H600:H600_SHA,SCENE:SCENE_SHA,IMAGES:IMAGES_SHA,
@@ -30,14 +31,20 @@ def seal(revision):
     assert re.fullmatch(r'[0-9a-f]{40}',revision) and SOURCE==OUT/'source'
     assert not (OUT/'gpu-terminal.json').exists() and not (OUT/'fifo').exists()
     h=parent_verified(ROOT,OUT)
-    rs={k:rd(OUT/k) for k in ('predeploy-parent.json','predeploy-shape.json')}
+    old,r=previous(ROOT)
+    rs={k:rd(old/k) for k in ('predeploy-parent.json','predeploy-shape.json')}
+    carry=rd(OUT/'predeploy-carry.json')
+    assert carry['old_terminal_sha256']==PRIOR_TERMINAL and carry['debit']==DEBIT
+    for n in ('initialization-check.json',*rs):
+        assert sha(OUT/n)==sha(old/n)==carry['retained'][n]
     for z in rs.values():
         assert z['initialization']==h and z['initialized_tensors']==775 and z['epoch']==50
         assert z['cuda_initialized'] is False and not z['real_forward'] and z['optimizer_updates']==0
     assert rs['predeploy-shape.json']['model_created'] and len(rs['predeploy-shape.json']['real_native_train_samples'])==2
     for p,d in A.items():checked(ROOT/p,d)
     z=dict(approval=AUTH,source=revision,budget=LIMIT,files={n:sha(SOURCE/n) for n in CODE},
-           asset_checks=A,cold_receipts={n:sha(OUT/n) for n in ('initialization-check.json',*rs)})
+           previous_terminal_sha256=PRIOR_TERMINAL,previous_debit=DEBIT,
+           asset_checks=A,cold_receipts={n:sha(OUT/n) for n in ('initialization-check.json','predeploy-carry.json',*rs)})
     publish(OUT/'ready.json',z)
     tag=sha(OUT/'ready.json');checked_ready(tag)
     publish(OUT/'fifo-spec.json',spec(tag))
