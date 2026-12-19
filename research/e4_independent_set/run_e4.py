@@ -9,7 +9,7 @@ AUTH='Sentinel_97e7ac7038fc81919e1b813712b63a56'
 SCOPE='E4_ORDINARY_ONLY_SAME_SEAT_INDEPENDENT_SET'
 DOC='fc44c011b562556168cecb81a8c274f406697782'
 C=1080;W=1440;M=4<<30;D=256<<20
-DATE='20261219a-r1'
+DATE='20261219a-r2'
 BASE=A.RUN/f'e4-independent-set-{DATE}';SRC=BASE/'source'
 LOCK=A.ROOT/'runs/ops/cpu-sidecar-guard-20261217a/replay-heavy.lock'
 LIVE=A.ROOT/'runs/ops/training-queue/state.json'
@@ -79,7 +79,7 @@ def prepare(args):
 
 class Meter:
     def __init__(self,out,core):
-        require(core in (5,6,13) and os.sched_getaffinity(0)=={core}
+        require(core in (5,6) and os.sched_getaffinity(0)=={core}
             and os.environ.get('CUDA_VISIBLE_DEVICES')=='' and os.environ.get('INVOCATION_ID')
             and resource.getrlimit(resource.RLIMIT_CPU)[0]<=C and Path.cwd()==A.ROOT,
             'requires actual native one-physical-core systemd, approved CPU ceiling, CUDA hidden')

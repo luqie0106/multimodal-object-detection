@@ -2,12 +2,12 @@
 set -euo pipefail
 umask 077
 cd "$HOME/projects/mmd"
-D="$PWD/runs/research/e4-independent-set-20261219a-r1"
+D="$PWD/runs/research/e4-independent-set-20261219a-r2"
 P="$PWD/runs/ops/r45-production-20261207/prodenv/bin/python"
 Q="$PWD/runs/ops/training-queue/state.json"
 tag="${1:?frozen ready SHA}"
 core="${2:?exact physical-core or explicitly verified exclusive sibling selected by sole operator}"
-[[ "$tag" =~ ^[0-9a-f]{64}$ ]] && [[ "$core" =~ ^(5|6|13)$ ]]
+[[ "$tag" =~ ^[0-9a-f]{64}$ ]] && [[ "$core" =~ ^(5|6)$ ]]
 test ! -e "$D/result"
 systemctl --user is-active --quiet mmd-cpu-sidecar-guard-20261217a.service
 /usr/bin/python3 -B - "$Q" "$D" "$tag" <<'PY'
@@ -19,7 +19,7 @@ a=json.loads((d/'independent-review.json').read_bytes())
 assert a['outcome']=='INDEPENDENT_PASS_E4_BODY_AND_SEAL' and a['ready_sha256']==t
 assert not q.get('release_fence') and not any(r['status']=='running' and r['spec'].get('gpu') for r in q['tasks'])
 PY
-N=mmd-e4-independent-set-20261219a-r1.service
+N=mmd-e4-independent-set-20261219a-r2.service
 /usr/bin/python3 -Bu "$PWD/runs/ops/cpu-sidecar-guard-20261217a/control.py" reserve "$N" 4 "$core" 4096 0
 systemd-run --user --wait --pipe --service-type=exec --working-directory="$PWD" --unit="${N%.service}" \
   -p "CPUAffinity=$core" -p "AllowedCPUs=$core" -p CPUQuota=100% -p LimitCPU=1080 -p RuntimeMaxSec=1440 \
