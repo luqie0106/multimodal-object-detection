@@ -19,7 +19,7 @@ class RollingTest(unittest.TestCase):
     def setUp(self):
         tmp=tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.base=Path(tmp.name)
+        self.base=Path(tmp.name).resolve()
         self.out=self.base/'runs/research/test-run-1';self.out.mkdir(parents=True)
         self.past=self.base/'historical-code'
         (self.past/'code').mkdir(parents=True)

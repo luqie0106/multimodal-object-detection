@@ -1,5 +1,5 @@
 """Independent continuation runner. No permit, queue launcher or CUDA work supplied."""
-import argparse,ctypes,fcntl,json,math,os,re,shutil,stat,subprocess,sys,time,uuid
+import argparse,ctypes,fcntl,hashlib,json,math,os,re,shutil,stat,subprocess,sys,time,uuid
 from pathlib import Path
 from b50_guard import (B,ROOT,INITIAL,B_KERNEL,GPU_LOCK,check,read,sha,terminal,
                      use_original,clock,order_digest,rows_for_epoch,
@@ -26,6 +26,7 @@ def tick(path,obj,*,replace=False):
     if p.exists() and not replace:raise FileExistsError(p)
     with os.fdopen(os.open(q,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600),'w') as f:
         json.dump(obj,f,indent=2,allow_nan=False);f.write('\n');f.flush();os.fsync(f.fileno())
+        created=os.fstat(f.fileno())
     if replace:
         os.replace(q,p)  # progress.json is intentionally mutable
     else:
@@ -34,6 +35,7 @@ def tick(path,obj,*,replace=False):
     fd=os.open(p.parent,os.O_DIRECTORY)
     try:os.fsync(fd)
     finally:os.close(fd)
+    return (created.st_dev,created.st_ino)
 
 
 def segment_approval(path,digest,out):
@@ -165,15 +167,72 @@ def latest_payload(p,b10,fp,signed_identity,rows,rs):
     return st,signed_identity,False
 
 
-def _checkpoint_slot_is_clear(fd, *, ignore=None,allow_latest=False):
+def _admission_stamp(fd,name):
+    # A checked record is a small, regular, single-link file. Bind both the
+    # observed inode and contents to this one driver's successful tick().
+    with os.fdopen(os.open(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK,dir_fd=fd),'rb') as f:
+        before=os.fstat(f.fileno())
+        if not stat.S_ISREG(before.st_mode) or before.st_nlink!=1 or not 0<before.st_size<=16384:
+            raise ValueError('unowned checkpoint admission sidecar: '+name)
+        r=f.read(16385)
+        after=os.fstat(f.fileno())
+        t=lambda q:(q.st_dev,q.st_ino,q.st_size,q.st_mtime_ns,q.st_ctime_ns,q.st_nlink)
+        if t(before)!=t(after) or len(r)!=before.st_size:
+            raise ValueError('checkpoint admission sidecar changed while reading: '+name)
+        return (*t(after),hashlib.sha256(r).hexdigest())
+
+
+def _write_day_admission(out,record,owned,*,completed_epoch=None):
+    if completed_epoch is None:
+        name='first-epoch-admission.json'
+    else:
+        if type(completed_epoch) is not int or not 11<=completed_epoch<20 or record['next_epoch']!=completed_epoch+1:
+            raise ValueError('not this real completed epoch admission')
+        name=f'epoch-{completed_epoch:02d}-next-admission.json'
+    if name in owned:raise FileExistsError('duplicate checkpoint admission receipt '+name)
+    written=tick(out/name,record)
+    digest=hashlib.sha256((json.dumps(record,indent=2,allow_nan=False)+'\n').encode()).hexdigest()
+    fd=os.open(out,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+    try:
+        observed=_admission_stamp(fd,name)
+        if observed[:2]!=written or observed[-1]!=digest:
+            raise ValueError('checkpoint admission file is not the sidecar just published: '+name)
+        owned[name]=observed
+    finally:os.close(fd)
+
+
+def _checkpoint_slot_is_clear(fd, *, ignore=None,allow_latest=False,day_admission=None):
     # Ignore only actual diagnostics (never symlinks or directories) and the
     # caller's own pending directory immediately before publishing.
+    owned={} if day_admission is None else day_admission
+    seen=set()
     for name in os.listdir(fd):
         if name==ignore:
+            continue
+        if name in owned:
+            if (name!='first-epoch-admission.json' and not re.fullmatch(r'epoch-1[1-9]-next-admission\.json',name)
+                    or _admission_stamp(fd,name)!=owned[name]):
+                raise FileExistsError('refuse replaced/foreign checkpoint admission sidecar: '+name)
+            seen.add(name)
             continue
         diagnostic=(allow_latest and name=='latest.ckpt') or name in ('restored.json','progress.json') or re.fullmatch(r'epoch-[0-9]{2}-log\.json',name)
         if not diagnostic or not stat.S_ISREG(os.stat(name,dir_fd=fd,follow_symlinks=False).st_mode):
             raise FileExistsError('refuse checkpoint write into occupied block: '+name)
+    if seen!=set(owned):raise FileNotFoundError('checkpoint admission sidecar disappeared')
+
+
+def _before_day_epoch(out,owned,*,previous=None):
+    # Stop immediately on a rogue fit-directory entry, not at the end of the
+    # next 700-update epoch. The writer also rechecks the exact same contract.
+    fd=os.open(out,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+    try:
+        fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        _checkpoint_slot_is_clear(fd,allow_latest=previous is not None,day_admission=owned)
+        if previous is not None:
+            p=os.stat('latest.ckpt',dir_fd=fd,follow_symlinks=False)
+            if [p.st_dev,p.st_ino,p.st_size,p.st_mtime_ns]!=previous['stamp']:
+                raise ValueError('existing latest changed before next epoch')
+    finally:os.close(fd)
 
 
 def _rename_flags(fd, staged, final, flag):
@@ -304,7 +363,7 @@ def _publish_latest(fd,pending,had_old):
         raise
 
 
-def save_rolling(out,epoch,model,opt,identity,rs,rows,previous_hash,guards,*,full,expected=None,cuda=True,independent=None):
+def save_rolling(out,epoch,model,opt,identity,rs,rows,previous_hash,guards,*,full,expected=None,cuda=True,independent=None,day_admission=None):
     import torch
     t0=time.monotonic()
     if not 0<guards['disk_cap'] or guards['deadline']-t0<45:
@@ -312,7 +371,7 @@ def save_rolling(out,epoch,model,opt,identity,rs,rows,previous_hash,guards,*,ful
     fd=os.open(out,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
     try:
         fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        _checkpoint_slot_is_clear(fd,allow_latest=expected is not None)
+        _checkpoint_slot_is_clear(fd,allow_latest=expected is not None,day_admission=day_admission)
         current=out/'latest.ckpt'
         if expected is not None:
             now=current.lstat()
@@ -340,7 +399,7 @@ def save_rolling(out,epoch,model,opt,identity,rs,rows,previous_hash,guards,*,ful
             raise ValueError('candidate rolling checkpoint changed while verifying')
         if time.monotonic()>guards['deadline']-6:
             raise TimeoutError('epoch save exceeded closure deadline; retain prior latest')
-        _checkpoint_slot_is_clear(fd,ignore=name,allow_latest=expected is not None)
+        _checkpoint_slot_is_clear(fd,ignore=name,allow_latest=expected is not None,day_admission=day_admission)
         if expected is not None:
             prior=current.lstat()
             if (prior.st_dev,prior.st_ino,prior.st_size,prior.st_mtime_ns)!=tuple(expected['stamp']):
@@ -359,7 +418,7 @@ def save_rolling(out,epoch,model,opt,identity,rs,rows,previous_hash,guards,*,ful
                 raise ValueError('staged checkpoint changed after CPU reader')
             if time.monotonic()>guards['deadline']-6:
                 raise TimeoutError('epoch independent readback exceeded remaining hard budget')
-            _checkpoint_slot_is_clear(fd,ignore=name,allow_latest=expected is not None)
+            _checkpoint_slot_is_clear(fd,ignore=name,allow_latest=expected is not None,day_admission=day_admission)
             if expected is not None:
                 z=current.lstat()
                 if [z.st_dev,z.st_ino,z.st_size,z.st_mtime_ns]!=expected['stamp']:
@@ -369,12 +428,12 @@ def save_rolling(out,epoch,model,opt,identity,rs,rows,previous_hash,guards,*,ful
     finally:os.close(fd)
 
 
-def save_pair(out,epoch,model,opt,identity,ft,rs,rows,moment_digest,counters,guards,*,rolling=None):
+def save_pair(out,epoch,model,opt,identity,ft,rs,rows,moment_digest,counters,guards,*,rolling=None,day_admission=None):
     import torch
     fd=os.open(out,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
     try:
         fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        _checkpoint_slot_is_clear(fd,allow_latest=rolling is not None)
+        _checkpoint_slot_is_clear(fd,allow_latest=rolling is not None,day_admission=day_admission)
         if guards['deadline']-time.monotonic()<45:
             raise TimeoutError('too near cap for safely sealed checkpoint pair')
         pending=f'.epoch-{epoch:02d}.pending-{uuid.uuid4().hex[:8]}'
@@ -413,7 +472,7 @@ def save_pair(out,epoch,model,opt,identity,ft,rs,rows,moment_digest,counters,gua
         final=f'epoch-{epoch:02d}'
         # Detect any other checkpoint artifact that arrived during the write.
         # Ignore only our own pending directory in this second check.
-        _checkpoint_slot_is_clear(fd,ignore=pending,allow_latest=rolling is not None)
+        _checkpoint_slot_is_clear(fd,ignore=pending,allow_latest=rolling is not None,day_admission=day_admission)
         _publish_checkpoint(fd,pending,final)
         os.fsync(fd)
         return manifest
@@ -533,11 +592,14 @@ def resume_and_fit(a):
     rs.restore_rng(state,cuda=True)
     del state
     last_saved=None
+    day_admission={}
     first=decision(p,epoch0+1,phase_remaining=deadline_left(dl))
-    tick(out/'first-epoch-admission.json',first)
+    _write_day_admission(out,first,day_admission)
     if not first['admitted']:raise TimeoutError('no complete first epoch after actual startup; zero additional updates')
+    _before_day_epoch(out,day_admission)
     ctl.first_epoch(epoch0+1)
     for epoch in range(epoch0+1,target+1):
+        if last_saved is not None:_before_day_epoch(out,day_admission,previous=last_saved)
         ordinal,flip=rows_for_epoch(rows,epoch)
         if len({r['id'] for r in ordinal})!=1400:
             raise ValueError('not exactly one legal Train1400 epoch')
@@ -581,7 +643,7 @@ def resume_and_fit(a):
             raise ValueError('original real CUDA dispatch lost before epoch seal')
         del feed,d
         saved=save_rolling(out,epoch,model,opt,ident,rs,rows,p['prior_checkpoint_sha256'],
-              dict(deadline=dl,disk_cap=p['disk_cap_bytes']),full=epoch==target,expected=last_saved,independent=independent)
+              dict(deadline=dl,disk_cap=p['disk_cap_bytes']),full=epoch==target,expected=last_saved,independent=independent,day_admission=day_admission)
         last_saved=saved
         tick(out/f'epoch-{epoch:02d}-log.json',dict(epoch=epoch,global_updates=step,images=1400,
              epoch_wall=epoch_wall,sha_order=order_digest(rows,epoch),peak_reserved=torch.cuda.max_memory_reserved(),
@@ -591,11 +653,11 @@ def resume_and_fit(a):
             ops=dict(fused_msda.COUNTS)
             end=save_pair(out,target,model,opt,ident,ft,rs,rows,p['prior_checkpoint_sha256'],
               dict(wall=time.monotonic()-t0,peak_reserved=torch.cuda.max_memory_reserved(),kernel=ops,adam=state_meta),
-              dict(deadline=dl,disk_cap=p['disk_cap_bytes']),rolling=last_saved)
+              dict(deadline=dl,disk_cap=p['disk_cap_bytes']),rolling=last_saved,day_admission=day_admission)
         next_window=None
         if epoch<target:
             admit=decision(p,epoch+1,time.monotonic()-start,deadline_left(dl))
-            tick(out/f'epoch-{epoch:02d}-next-admission.json',admit)
+            _write_day_admission(out,admit,day_admission,completed_epoch=epoch)
             if not admit['admitted']:next_window=admit
         stop=ctl.boundary(epoch,saved,saved['independent'],out/'latest.ckpt',
                           final_pair=sha(out/f'epoch-{epoch:02d}'/'manifest.json') if end is not None else None,
