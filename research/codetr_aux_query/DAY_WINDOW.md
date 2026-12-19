@@ -23,3 +23,25 @@ Actual cold CLI validates closed source and exact historical metadata only.
 Tests exercise stale real-runtime dispatch and resume-of-wall-time
 decisions using lightweight mock device facts; no CUDA process, H600
 pixels or scoring is started.
+
+## Native launch closure, r1
+
+Independent inspection found the formal worker's real `/usr/bin/python3`
+does not install NumPy. The outer wrapper had imported it transitively to
+get standard-library digest/publication helpers. The r1 repair only puts
+the import inside the frame functions in the scientific Python environment.
+The exact original and r1 frame writers produced byte-identical NPZ and
+JSON seals for a Torch frame fixture.
+
+On TX, the actual `/usr/bin/python3 -Bu …/source/runtime.py spec READY`
+reproduced the exact intended FIFO spec. The same system interpreter
+passed all six clock/lifecycle CPU fixture tests. The separate true cold
+execution checked source and historical identities, 600 image names, and
+required 0.01273 seconds wall / 0.07692 CPU-seconds. No GPU, native forward,
+H600 pixels/labels or FIFO mutation occurred.
+
+- Exact executable source: `a1192afd64d9e45604d5d8ff0f8a73a74e755135`.
+- Cold preflight: `0d902deab0cb4457e17e854eae85535fd9de6ac105279b96fa53d01824787398`.
+- READY: `bdb9b13432623ee9a08f2263fea98495dd4315ce1077c184397de54e2bc82d76`.
+- Exact native spec: `9688ddebd081df6ebdc06463b1e3334cc479f4f386ba16380b07ecc06e0bc854`.
+- Earlier staging `caa1cdc…` was not queued and is intentionally retired.
