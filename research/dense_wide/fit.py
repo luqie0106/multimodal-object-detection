@@ -60,7 +60,7 @@ def guarded(permit,out,stage):
     assert job['status']=='running' and job['run_token']==token and job['spec']['authorization']==p['owner_approval']
     assert job['pid']==scope['pgid']==int(os.environ['W_NATIVE_PARENT_PID'])
     assert os.path.samestat(Path(f"/proc/{scope['pgid']}/fd/{fd}").stat(),GL.stat())
-    assert p['parent_budget_s']==0  # this release is one run; recovery needs separate authority and debit
+    assert p['parent_budget_s']==11.809052327393147  # exact original W lease debit
     wall=finite_wall_deadline(p)
     old=float(p['parent_budget_s']);start=float(job['started'])
     assert math.isfinite(old) and math.isfinite(start) and 0<=old<3900
