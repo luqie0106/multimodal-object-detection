@@ -1,0 +1,284 @@
+{
+  "official_training_images": 1400,
+  "h600_ids_only": 600,
+  "shared_image_ids": 0,
+  "training_reviewed_scene_coverage": 1400,
+  "training_total_reviewed_scene_groups": 608,
+  "native_valid_training_boxes": 10389,
+  "training_mask_annotation_keys_with_payload": {},
+  "by_class": {
+    "person": {
+      "instance_count": 3957,
+      "image_count": 776,
+      "matched_reviewed_scenes": 345,
+      "scale_bins": {
+        "large_>=96": 875,
+        "small_<32": 1285,
+        "medium_32-96": 1797
+      },
+      "overlap_proxy_counts": {
+        "target_overlap_ge20pct_any": 1472,
+        "target_overlap_ge20pct_different_class": 534
+      },
+      "density_counts": {
+        "images_ge8_boxes": 3192,
+        "at_least_two_same_class_in_image": 3638
+      }
+    },
+    "boat": {
+      "instance_count": 95,
+      "image_count": 44,
+      "matched_reviewed_scenes": 24,
+      "scale_bins": {
+        "medium_32-96": 38,
+        "large_>=96": 40,
+        "small_<32": 17
+      },
+      "overlap_proxy_counts": {
+        "target_overlap_ge20pct_any": 32,
+        "target_overlap_ge20pct_different_class": 21
+      },
+      "density_counts": {
+        "images_ge8_boxes": 66,
+        "at_least_two_same_class_in_image": 75
+      }
+    },
+    "animal": {
+      "instance_count": 2228,
+      "image_count": 562,
+      "matched_reviewed_scenes": 245,
+      "scale_bins": {
+        "large_>=96": 653,
+        "small_<32": 320,
+        "medium_32-96": 1255
+      },
+      "overlap_proxy_counts": {
+        "target_overlap_ge20pct_any": 544,
+        "target_overlap_ge20pct_different_class": 58
+      },
+      "density_counts": {
+        "images_ge8_boxes": 1068,
+        "at_least_two_same_class_in_image": 2073
+      }
+    },
+    "seat": {
+      "instance_count": 460,
+      "image_count": 232,
+      "matched_reviewed_scenes": 95,
+      "scale_bins": {
+        "medium_32-96": 125,
+        "large_>=96": 307,
+        "small_<32": 28
+      },
+      "overlap_proxy_counts": {
+        "target_overlap_ge20pct_any": 208,
+        "target_overlap_ge20pct_different_class": 123
+      },
+      "density_counts": {
+        "images_ge8_boxes": 262,
+        "at_least_two_same_class_in_image": 300
+      }
+    },
+    "sign": {
+      "instance_count": 591,
+      "image_count": 316,
+      "matched_reviewed_scenes": 183,
+      "scale_bins": {
+        "medium_32-96": 266,
+        "small_<32": 175,
+        "large_>=96": 150
+      },
+      "overlap_proxy_counts": {
+        "target_overlap_ge20pct_any": 91,
+        "target_overlap_ge20pct_different_class": 80
+      },
+      "density_counts": {
+        "images_ge8_boxes": 322,
+        "at_least_two_same_class_in_image": 410
+      }
+    },
+    "bicycle": {
+      "instance_count": 463,
+      "image_count": 150,
+      "matched_reviewed_scenes": 91,
+      "scale_bins": {
+        "medium_32-96": 174,
+        "large_>=96": 97,
+        "small_<32": 192
+      },
+      "overlap_proxy_counts": {
+        "target_overlap_ge20pct_any": 213,
+        "target_overlap_ge20pct_different_class": 156
+      },
+      "density_counts": {
+        "images_ge8_boxes": 404,
+        "at_least_two_same_class_in_image": 390
+      }
+    },
+    "car": {
+      "instance_count": 1132,
+      "image_count": 293,
+      "matched_reviewed_scenes": 118,
+      "scale_bins": {
+        "medium_32-96": 828,
+        "small_<32": 92,
+        "large_>=96": 212
+      },
+      "overlap_proxy_counts": {
+        "target_overlap_ge20pct_any": 583,
+        "target_overlap_ge20pct_different_class": 378
+      },
+      "density_counts": {
+        "at_least_two_same_class_in_image": 1073,
+        "images_ge8_boxes": 967
+      }
+    },
+    "ball": {
+      "instance_count": 64,
+      "image_count": 55,
+      "matched_reviewed_scenes": 22,
+      "scale_bins": {
+        "small_<32": 36,
+        "medium_32-96": 28
+      },
+      "overlap_proxy_counts": {
+        "target_overlap_ge20pct_any": 34,
+        "target_overlap_ge20pct_different_class": 34
+      },
+      "density_counts": {
+        "images_ge8_boxes": 34,
+        "at_least_two_same_class_in_image": 15
+      }
+    },
+    "light": {
+      "instance_count": 1043,
+      "image_count": 330,
+      "matched_reviewed_scenes": 136,
+      "scale_bins": {
+        "large_>=96": 207,
+        "medium_32-96": 724,
+        "small_<32": 112
+      },
+      "overlap_proxy_counts": {
+        "target_overlap_ge20pct_any": 108,
+        "target_overlap_ge20pct_different_class": 72
+      },
+      "density_counts": {
+        "images_ge8_boxes": 876,
+        "at_least_two_same_class_in_image": 934
+      }
+    },
+    "garbage can": {
+      "instance_count": 208,
+      "image_count": 173,
+      "matched_reviewed_scenes": 117,
+      "scale_bins": {
+        "small_<32": 56,
+        "large_>=96": 41,
+        "medium_32-96": 111
+      },
+      "overlap_proxy_counts": {
+        "target_overlap_ge20pct_any": 32,
+        "target_overlap_ge20pct_different_class": 32
+      },
+      "density_counts": {
+        "images_ge8_boxes": 114,
+        "at_least_two_same_class_in_image": 57
+      }
+    },
+    "uav": {
+      "instance_count": 133,
+      "image_count": 97,
+      "matched_reviewed_scenes": 17,
+      "scale_bins": {
+        "medium_32-96": 97,
+        "small_<32": 15,
+        "large_>=96": 21
+      },
+      "overlap_proxy_counts": {
+        "target_overlap_ge20pct_any": 5,
+        "target_overlap_ge20pct_different_class": 5
+      },
+      "density_counts": {
+        "at_least_two_same_class_in_image": 63,
+        "images_ge8_boxes": 27
+      }
+    },
+    "tricycle": {
+      "instance_count": 15,
+      "image_count": 14,
+      "matched_reviewed_scenes": 9,
+      "scale_bins": {
+        "large_>=96": 12,
+        "medium_32-96": 3
+      },
+      "overlap_proxy_counts": {
+        "target_overlap_ge20pct_any": 8,
+        "target_overlap_ge20pct_different_class": 7
+      },
+      "density_counts": {
+        "images_ge8_boxes": 5,
+        "at_least_two_same_class_in_image": 2
+      }
+    }
+  },
+  "actual_metadata_transform_audit": [
+    {
+      "epoch": 1,
+      "reasons": {
+        "no_eligible_small_target": 471,
+        "same_full_image": 686,
+        "neighbor_cut_fallback": 99,
+        "context_crop": 144
+      },
+      "crop_anchor_class": {
+        "sign": 58,
+        "bicycle": 33,
+        "light": 53
+      },
+      "retained_target_instances": {
+        "sign": 151,
+        "light": 193,
+        "bicycle": 112
+      },
+      "other": {
+        "wholly_outside_instances_removed": 193,
+        "inside_instances_preserved": 1379
+      }
+    },
+    {
+      "epoch": 2,
+      "reasons": {
+        "same_full_image": 693,
+        "no_eligible_small_target": 454,
+        "neighbor_cut_fallback": 95,
+        "context_crop": 158
+      },
+      "crop_anchor_class": {
+        "sign": 75,
+        "light": 56,
+        "bicycle": 27
+      },
+      "retained_target_instances": {
+        "sign": 174,
+        "light": 206,
+        "bicycle": 100
+      },
+      "other": {
+        "wholly_outside_instances_removed": 153,
+        "inside_instances_preserved": 1350
+      }
+    }
+  ],
+  "coverage_limit": "Scene groups when present only; XYXY overlap is ambiguity proxy, not confirmed occlusion.",
+  "targets": [
+    4,
+    5,
+    8
+  ],
+  "gpu": 0,
+  "feature_forward": false,
+  "h600_labels_opened": false,
+  "wall_s": 0.16137147800009188,
+  "rss_kib": 29480
+}

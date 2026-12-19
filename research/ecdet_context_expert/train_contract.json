@@ -1,0 +1,55 @@
+{
+  "scope": "ECDET_X_E50_CONTEXT_PAIRED_TRAIN1400",
+  "initialization": "strict mature Train1400 ECDet-X Final50 EMA 12-class, not Full and not the historical official non-head loader",
+  "initialization_file_sha256": "3359122db844dfe45df396a72304b51831f56e6c7722b888bd6e5a176f0ece4b",
+  "checkpoint_ema_fingerprint": "12c676fbce504041d27ac1698cd7c58d3fbd0c0bb1a18ce7341589dda3fdf21a",
+  "annotation_sha256": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+  "original_config_sha256": "463f51b9594cc0219f8716073aa8e43952607d4ef0b70699556942928fd779f0",
+  "source_commit": "d8752b75c9beaecfcdd0e5cd207bae3b6946ae23",
+  "epochs": 2,
+  "effective_updates_per_arm": 1400,
+  "batch": 2,
+  "workers": 2,
+  "accumulation": 1,
+  "seed": 20261219,
+  "model": "12 classes RGB resize 1024 x 1024, BF16 model and FP32 loss",
+  "variants": [
+    "ORDINARY",
+    "CONTEXT"
+  ],
+  "native_shared_transforms": [
+    "SanitizeBoundingBoxes",
+    "RandomHorizontalFlip",
+    "Resize",
+    "SanitizeBoundingBoxes",
+    "ConvertPILImage",
+    "Normalize",
+    "ConvertBoxes"
+  ],
+  "base_learning_rates": [
+    6.25e-07,
+    6.25e-07,
+    1.25e-05,
+    1.25e-05,
+    0.000125,
+    0.000125
+  ],
+  "schedule": "100 updates 0.20 to 1.0 times base; cosine to 0.50 by update 1400, first update nonzero; no H600 selection",
+  "optimizer": "fresh original six semantic AdamW groups from strict mature EMA, betas 0.9/0.999, wd 0.000125/no-decay exact original grouping, global clip 0.1",
+  "ema": "initialize from the same strict 12-class model with a fresh counter, native decay 0.9999 and warmups 1000",
+  "mosaic": false,
+  "mixup": false,
+  "copypaste": false,
+  "h600_selection": false,
+  "test1000": false,
+  "automatic_production": false,
+  "proposed_hard_limit": {
+    "gpu_seconds": 2160,
+    "cpu_core_seconds": 3300,
+    "wall_seconds": 3600,
+    "memory_bytes": 9663676416,
+    "max_reserved_cuda_bytes": 6442450944,
+    "swap": 0,
+    "new_disk_bytes": 5368709120
+  }
+}
