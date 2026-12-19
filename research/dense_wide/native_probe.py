@@ -1,5 +1,5 @@
 """Local bounded dispatcher contract test; no real service/queue/GPU or model."""
-import json, tempfile, unittest
+import json, os, tempfile, unittest
 from unittest import mock
 from pathlib import Path
 import native as N
@@ -33,6 +33,30 @@ class NativeCold(unittest.TestCase):
                 with self.assertRaises(RuntimeError):N.actual_b({**q,'pause_policy':{'system':'system-fault'}})
                 with mock.patch.object(N,'bind',return_value={**r,'preceding_task_outcome':'COMPLETED'}):
                     with self.assertRaises(RuntimeError):N.actual_b(q)
+
+    def test_only_native_dispatcher_can_bridge_own_Popen_claim_gap(self):
+        tag='a'*64; token='b'*32
+        def snap(pid=None,pgid=None,fence_token=token):
+            return dict(tasks=[dict(spec=N.spec(tag),status='running',run_token=token,pid=pid)],
+                        release_fence=dict(id=N.TASK,gpu=True,token=fence_token,pgid=pgid))
+        e={'MMD_QUEUE_RUN_TOKEN':token,'MMD_GPU_LOCK_FD':'9'}
+        with mock.patch.dict(os.environ,e),mock.patch.object(N.time,'sleep') as sl,             mock.patch.object(Path,'stat'),mock.patch.object(N.os.path,'samestat',return_value=True):
+            with mock.patch.object(N,'read',side_effect=[snap(),snap(812,812)]):
+                self.assertEqual(N.genuine_row(tag,dispatcher_pid=812)['pid'],812)
+                sl.assert_called_once()
+            sl.reset_mock()
+            for bad,dispatcher in ((snap(),None),(snap(812,None),812),(snap(813,813),812),(snap(fence_token='wrong'),812)):
+                with mock.patch.object(N,'read',return_value=bad),self.assertRaises(RuntimeError):
+                    N.genuine_row(tag,dispatcher_pid=dispatcher)
+            sl.assert_not_called()
+            with mock.patch.object(N,'read',return_value=snap()),                 mock.patch.object(N.time,'monotonic',side_effect=[0.,1.5]),self.assertRaises(RuntimeError):
+                N.genuine_row(tag,dispatcher_pid=812)
+
+    def test_never_started_export_is_physically_drained_not_complete(self):
+        self.assertTrue(N.drained(dict(LoadState='not-found',ActiveState='inactive',MainPID='0',
+                                       ControlPID='0',ControlGroup='',Result='success')))
+        self.assertFalse(N.drained(dict(LoadState='loaded',ActiveState='active',MainPID='100',
+                                        ControlPID='0',ControlGroup='')))
 
     def test_no_GPU_path_from_ready_none(self):
         with self.assertRaises((FileNotFoundError,RuntimeError)):

@@ -170,7 +170,7 @@ def driver():
     return dict(idle=not apps and len(mem.splitlines())==1 and int(mem)<=172,used_mib=mem,compute_apps=apps)
 
 def status(unit):
-    s=cmd('systemctl','--user','show',unit,'-pActiveState','-pMainPID','-pControlPID',
+    s=cmd('systemctl','--user','show',unit,'-pLoadState','-pActiveState','-pMainPID','-pControlPID',
           '-pControlGroup','-pExecMainStatus','-pResult','-pCPUUsageNSec')
     return dict(x.split('=',1) for x in s.splitlines() if '=' in x)
 def drained(d):
@@ -185,14 +185,26 @@ def stop(unit):
         d=status(unit)
     return d
 
-def genuine_row(tag):
-    q=read(Q);f=q.get('release_fence') or {};r=row(q,TASK)
+def genuine_row(tag,dispatcher_pid=None):
     token=os.environ['MMD_QUEUE_RUN_TOKEN'];fd=int(os.environ['MMD_GPU_LOCK_FD'])
-    must(r['status']=='running' and r['spec']==spec(tag) and r['run_token']==f['token']==token
-         and f['id']==TASK and f['gpu'] and r['pid']==f['pgid'] and r['pid']>0,
-         'not exact native FIFO lease')
-    must(os.path.samestat(Path(f"/proc/{r['pid']}/fd/{fd}").stat(),LOCK.stat()),'native GPU lock absent')
-    return r
+    until=time.monotonic()+1.5
+    while True:
+        q=read(Q);f=q.get('release_fence') or {};r=row(q,TASK)
+        must(r['status']=='running' and r['spec']==spec(tag) and r.get('run_token')==f.get('token')==token
+             and f.get('id')==TASK and f.get('gpu') is True,'not exact native FIFO lease')
+        pid,pgid=r.get('pid'),f.get('pgid')
+        if dispatcher_pid is not None and pid is None and pgid is None:
+            # Official worker spawns precisely our argv then atomically
+            # publishes both IDs. Only the actual dispatcher may bridge this gap.
+            left=until-time.monotonic()
+            must(left>0,'native worker did not publish its own Popen PID')
+            time.sleep(min(.12,left))
+            continue
+        must(type(pid) is int and pid>0 and pgid==pid and (dispatcher_pid is None or pid==dispatcher_pid),
+             'recorded native PID/PGID differs')
+        must(os.path.samestat(Path(f"/proc/{pid}/fd/{fd}").stat(),LOCK.stat()),'native GPU lock absent')
+        return r
+
 
 def stage_permit(stage,tag,deadline):
     c=read(SRC/'contract.json')
@@ -257,7 +269,7 @@ def dispatch(tag):
     began=time.monotonic();lag=0.; safe=False; errors=[]; codes={}; fit={}; ex={}; stats={}; dr={}
     try:
         must(os.getenv('CUDA_VISIBLE_DEVICES')=='' and enough_wall(),'late or nonisolated native launch')
-        r=genuine_row(tag)
+        r=genuine_row(tag,dispatcher_pid=os.getpid())
         fd=int(os.environ['MMD_GPU_LOCK_FD'])
         must(os.path.samestat(os.fstat(fd),LOCK.stat()),'parent inherited lock differs')
         fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
