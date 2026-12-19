@@ -16,7 +16,7 @@ R2_PINS={
  'fifo/p2_medoid_lb_realhs.result.json':'4439c6a92beeedfefe68070073eb0a3df7b52f8d54b54d43c14db6f830fe19bd',
 }
 R2_SOURCE='b1a51c27478c0e21a0dc15b58e66a55f0732d24e'
-ID=ORIGINAL_ID+'-after-sam-cap-recovery'
+ID=ORIGINAL_ID+'-after-sam-cap-recovery-after-edge'
 R1=ROOT/'runs/production'/R1_ID
 R1_PINS={
  'complete.json':'b698aeef0e398b47b99446a79e6a2272f723c50c1db40b17a51e39d6e313770d',

@@ -40,3 +40,15 @@ Native E7 independent authorization retains the three short lanes plus holds,
 protects the unfinished B job and permits only the operator’s exact new rank
 and native fence. An extraction-only hold is not a scoring success; actual
 sidecar CPU terminal/drain remains the queue operator’s handoff prerequisite.
+
+### Order-only re-seal after EDGE recovery
+
+The independently completed EDGE R1 now occupies native physical #184 / rank
+`(168,13)`, followed by actual manual hold #185 / rank `(168,14)`. This new
+isolated runtime ID uses only reviewed rank `(168,15)`; it binds both native
+release/proof hashes, exact EDGE CPU terminal and sealed score, and requires
+original #170 C4 plus the long B job to remain unstarted. The previous cold
+rank-13 bundle remains on disk and must not be run. Using a distinct directory
+does not change the prior #177 failure, 17 verified NPZ banks, models, math,
+resource limits, accounting debits, or stage runner. No detector or old S0
+replay is allowed.
