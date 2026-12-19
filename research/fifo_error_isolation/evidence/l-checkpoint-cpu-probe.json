@@ -1,0 +1,25 @@
+{
+  "status": "PASS_REAL_DEPLOYED_SAVE_AND_REOPEN_WITH_SYNTHETIC_TENSORS",
+  "real_deployed_release_sha256": "18361cff83bd1bb24ef1b528f1c2c2898aaab14f01564ede3555399acec71e2b",
+  "cpu_only": true,
+  "real_gpu_training": false,
+  "real_e6_rewritten": false,
+  "normal": {
+    "two_generation_publish_counts": [1, 2, 2, 2],
+    "retained_steady": 1,
+    "milestone_separate_hardlink": true,
+    "latest_boundary": 7000
+  },
+  "simulated_interruption_before_seal": {
+    "old_boundary_reopened": 5600,
+    "unpublished_data_ignored": true,
+    "preserved_previous": true,
+    "two_generation_publish_counts": [1, 2]
+  },
+  "measured_cpu_core_s": 1.87,
+  "measured_wall_s": 1.88,
+  "peak_rss_kib": 588308,
+  "physical_cpu": 6,
+  "isolated_temporary_test_output": true,
+  "initial_harness_error": "Harness called recovery.digest instead of formal.digest after synthetic healthy saves; corrected harness only, no deployed training change."
+}
