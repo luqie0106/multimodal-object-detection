@@ -173,9 +173,9 @@ def medoid(b,cluster):
     x,y,X,Y=winner.box
     new=replace(b,xywh=((x+X)*.5,(y+Y)*.5,X-x,Y-y))
     assert valid_box(new) and (new.category,new.confidence)==(b.category,b.confidence)
-    return new,dict(medoid_member=[winner.slot,winner.ordinal],trajectory=winner.trajectory,
-                    old_representatives=[[m.slot,m.ordinal,m.trajectory] for m in old],
-                    witnesses=[[m.slot,m.ordinal] for m in witness],agreement=[before,after]),'changed'
+    return new,dict(medoid_member=[int(winner.slot),int(winner.ordinal)],trajectory=winner.trajectory,
+                    old_representatives=[[int(m.slot),int(m.ordinal),m.trajectory] for m in old],
+                    witnesses=[[int(m.slot),int(m.ordinal)] for m in witness],agreement=[int(before),int(after)]),'changed'
 
 
 def treatment():
@@ -223,7 +223,8 @@ def treatment():
         if i%250==0:print('LB_EXACT_S0_MEDOID',i,dict(counts),flush=True)
     assert counts['changed']>0,'No distinct frozen-coordinate change; no package'
     out=RUN/'p2_s0.json.gz';write_predictions(out,result)
-    with gzip.open(RUN/'fixed-seat-audit.json.gz','wt') as f:json.dump(delta,f,separators=(',',':'))
+    from audit_io import write_audit
+    write_audit(RUN/'fixed-seat-audit.json.gz',delta)
     atomic(RUN/'fusion.json',dict(exit_code=0,images=1000,rows=ref_rows,lb_s0_sha=LB_S0,source_weights=ww+[2,2],
      sources=28,total_weight=50.5,realcredit_sha=head['sha256'],original_lb_s0_exact_images=1000,original_lb_s0_exact_rows=ref_rows,
      first_32_vendor_wbf_exact=True,prediction_sha256=sha(out),changed_s0_images=len(delta),selection=dict(counts),

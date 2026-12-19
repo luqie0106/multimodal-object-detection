@@ -12,8 +12,8 @@ import traceback
 from zipfile import ZipFile
 
 from sealed import (ROOT,RUN,SOURCE,ID,ARM,APPROVAL,DESIGN,LIM,G,LB_HASHES,LB,LEFT,
-                    BASE_ZIP,check,sha,read,atomic,ORIGINAL_ID,ORIGINAL,ORIGINAL_RECEIPTS,
-                    B_ID,B_FIT,B_RELEASE_SHA,B_SKIP_SHA,B_FAILED_STAGE,B_SKIP_OWNER)
+                    BASE_ZIP,check,sha,read,atomic,ORIGINAL_ID,R1_ID,R1,R1_PINS,R1_SOURCE)
+from resume_json import prior_receipts
 
 Q=ROOT/'runs/ops/training-queue'
 F=ROOT/'runs/research/ecdet_long_20261211/deploy-084103b/research/serial_queue/queue.py'
@@ -23,14 +23,11 @@ UNIT='mmd-'+ID+'.service'
 CPU=ROOT/'runs/ops/r45-production-20261207/prodenv/bin/python'
 SAM=ROOT/'.sam-envs/g1-411f0f1/venv/bin/python'
 M=time.monotonic
-RECOVERY_OWNER='Sentinel_2c1ad6a8b63081918d6d3309501a269e'
-LOGICAL_SLOT=167
-ATTEMPT_ORDINAL=1
-# Charge both tiny synthetic probes to the owner envelope without resetting its cap.
-# Recorded prior CPU 3.033018895 s, wall 3.0015201568603516 s, GPU 0.
-# Round to 4 s each for the focused synthetic repair; actual occupied original disk
-# was 122,880 B after all receipts were written. Keep a conservative 128 KiB debit.
-PREPARATION_DEBIT=dict(cpu_s=4.,wall_s=4.,disk_bytes=128<<10)
+RECOVERY_OWNER='Sentinel_47898b6db79c8191aedd2854f9e226e9'
+# R1 already charged the original attempt: 322.168062 CPU s / 332.252337 wall s,
+# GPU 0, measured incremental disk 5,906,432 B. Include this recovery's focused
+# preparation and receipt checks in a conservative 328 / 338 s / 6 MiB debit.
+PREPARATION_DEBIT=dict(cpu_s=328.,wall_s=338.,disk_bytes=6<<20)
 DISK_REMAINING=LIM['disk']-PREPARATION_DEBIT['disk_bytes']
 
 
@@ -60,80 +57,38 @@ def make_spec():
     atomic(RUN/'fifo-spec.json',spec)
 
 
-def old_attempt():
-    for name,expected in ORIGINAL_RECEIPTS.items():check(ORIGINAL/name,expected)
-    term=read(ORIGINAL/'complete.json');srv=read(ORIGINAL/'service.json')
-    assert term['approval']==APPROVAL and term['arm']==ARM and term['accounting_complete']
-    assert (term['outcome'],term['exit_code'],term['gpu_lock_seconds'])==('ENGINEERING_STOP',1,0)
-    assert srv['outcome']=='ENGINEERING_STOP' and 'service_exit' not in srv
-    assert not any((ORIGINAL/f).exists() for f in ('attempt','stages.json','anchor.json','delivery','sam.json'))
-    assert 0<=term['cpu_core_seconds']<=PREPARATION_DEBIT['cpu_s']
-    assert 0<=term['wall_seconds']<=PREPARATION_DEBIT['wall_s']
-    occupied=sum(max(p.stat().st_size,512*p.stat().st_blocks)
-                 for p in ORIGINAL.rglob('*') if p.is_file() and not p.is_symlink())
-    assert occupied<=PREPARATION_DEBIT['disk_bytes'], 'prior disk debit is too small'
-    return dict(receipts=ORIGINAL_RECEIPTS,cpu_s=term['cpu_core_seconds'],wall_s=term['wall_seconds'],
-                disk_bytes=occupied,gpu_lock_s=0,prior_registered_done_not_success=True)
-
-
-def validate_b_release(row, release, authorization):
-    # This is only an order fence. The genuine weights/candidate bank remain B E10.
-    assert row['spec']['id']==B_ID and row['status']=='skipped' and row.get('pid') is None
-    assert row.get('failed_stage')==B_FAILED_STAGE and row.get('exit_code')==1
-    assert authorization['owner_message']==B_SKIP_OWNER and authorization['fit_release_sha256']==B_RELEASE_SHA
-    previous=authorization['failure']
-    assert previous['spec']==row['spec'] and (previous['status'],previous['exit_code'],previous['failed_stage'])==('failed',1,B_FAILED_STAGE)
-    assert release['outcome']=='ENGINEERING_OR_RESOURCE_STOP' and release['exit_code']==1 and release['epoch']==20
-    assert release['gpu_released'] is True and release['gpu_after']['apps']==[]
-    assert release['milestone_sha256'] is None and release['forward'] is None
-    return dict(id=B_ID,status='skipped_runnable_position_only',fit_exit=1,has_e20_asset=False,
-                b_fit_release_sha=B_RELEASE_SHA,b_skipped_failure_sha=B_SKIP_SHA)
-
-
-def confirm_b_release(row):
-    release=read(check(B_FIT/'fit-release.json',B_RELEASE_SHA))
-    auth=read(check(B_FIT/'fifo-failure-preserved-before-owner-skip.json',B_SKIP_SHA))
-    proof=validate_b_release(row,release,auth)
-    for n in ('fit','export'):
-        unit='mmd-astra-codetr-b50-e20-'+n+'.service'
-        txt=sp.check_output(['systemctl','--user','show','-p','MainPID','-p','ActiveState',unit],text=True,timeout=5)
-        status=dict(line.split('=',1) for line in txt.splitlines())
-        assert status['MainPID']=='0' and status['ActiveState'] not in ('active','activating','deactivating','reloading')
-    # Probe only; service uses original exclusive lock for the unchanged SAM stage.
-    with LOCK.open('r+b') as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        fcntl.flock(lock,fcntl.LOCK_UN)
-    return proof
-
-
-def precedents(state=None,guard=None,our_spec=None,*,release_check=confirm_b_release):
-    q=read(Q/'state.json')['tasks'] if state is None else state
-    fence=read(RUN/'enrollment.json') if guard is None else guard
-    spec=read(RUN/'fifo-spec.json') if our_spec is None else our_spec
-    assert fence['approval']==APPROVAL and fence['order_reservation_verified']
-    assert (fence['after_b_formal_queue_id'],fence['recovers_exact_id'])==(B_ID,ORIGINAL_ID)
-    assert (fence['recovery_owner'],fence['logical_slot'],fence['attempt_ordinal'])==(RECOVERY_OWNER,LOGICAL_SLOT,ATTEMPT_ORDINAL)
+def precedents():
+    q=read(Q/'state.json')['tasks']
+    spec=read(RUN/'fifo-spec.json')
     ids=[r['spec']['id'] for r in q]
-    assert len(set(ids))==len(ids)
-    assert tuple(ids[165:167])==(B_ID,ORIGINAL_ID),'original #166/#167 were not preserved physically'
+    assert len(set(ids))==len(ids) and ids[166]==ORIGINAL_ID
     assert [t['spec']['id'] for t in q if t['status']=='running']==[ID]
     ours=q[ids.index(ID)]
-    assert ours['spec']==spec and (ours.get('recovery_of'),ours.get('logical_slot'),ours.get('attempt_ordinal'))==(
-        ORIGINAL_ID,LOGICAL_SLOT,ATTEMPT_ORDINAL), 'wrong actual logical recovery row'
-    old=q[166]
-    assert old['status']=='done' and old.get('exit_code')==0 and 'recovery_of' not in old
+    assert ours['spec']==spec and all(k not in ours for k in ('recovery_of','logical_slot','attempt_ordinal'))
+    prior=q[ids.index(R1_ID)]
+    assert (prior.get('recovery_of'),prior.get('logical_slot'),prior.get('attempt_ordinal'))==(ORIGINAL_ID,167,1)
+    assert prior['status'] in ('failed','skipped') and prior.get('exit_code')==1
     slots=[(r.get('logical_slot',i),r.get('attempt_ordinal',0)) for i,r in enumerate(q,1)]
-    assert len(set(slots))==len(slots) and slots[165:167]==[(166,0),(167,0)]
-    # v2 worker order: immutable physical ledger + lexicographic logical attempts.
-    # Future #168/#169/#170 remain queued behind us even though this row is appended.
+    assert len(set(slots))==len(slots)
     view=[r for _,r in sorted(zip(slots,q),key=lambda t:t[0])]
-    decision=[r['spec']['id'] for r in view]
-    j,prior,our=(decision.index(x) for x in (B_ID,ORIGINAL_ID,ID))
-    assert j<prior and prior+1==our
-    assert all(r['status'] in ('done','failed','cancelled') for r in view[j+1:our])
-    proof=release_check(q[165])
-    return dict(after_b_formal=B_ID,predecessor_release=proof,old_attempt_id=ORIGINAL_ID,
-                physical_index=ids.index(ID)+1,logical_slot=LOGICAL_SLOT,attempt_ordinal=ATTEMPT_ORDINAL)
+    i=view.index(ours)
+    assert view.index(prior)<i
+    assert all(r['status'] in ('done','failed','skipped','cancelled') for r in view[:i])
+    stats=sp.check_output(['systemctl','--user','show','-p','MainPID','-p','ActiveState',
+                           'mmd-'+R1_ID+'.service'],text=True,timeout=5)
+    states=dict(row.split('=',1) for row in stats.splitlines())
+    assert states['MainPID']=='0' and states['ActiveState'] not in ('active','activating','deactivating','reloading')
+    end,_=prior_receipts()
+    observed_disk=sum(max(p.stat().st_size,512*p.stat().st_blocks)
+                      for p in R1.rglob('*') if p.is_file() and not p.is_symlink())
+    assert end['gpu_lock_seconds']==0 and end['cpu_core_seconds']<=PREPARATION_DEBIT['cpu_s']
+    assert end['wall_seconds']<=PREPARATION_DEBIT['wall_s']
+    assert observed_disk+131072<=PREPARATION_DEBIT['disk_bytes']
+    return dict(previous_id=R1_ID,physical_index=ids.index(ID)+1,verified_actual_old_failed=True,
+                predecessor_release=states,prior_cumulative_cpu_s=end['cpu_core_seconds'],
+                prior_cumulative_wall_s=end['wall_seconds'],prior_gpu_s=0,prior_r1_disk_bytes=observed_disk,
+                prior_source=R1_SOURCE,prior_complete_sha=R1_PINS['complete.json'],retained_original_rows=True,
+                retained_queued_order=True,limits=LIM,charged_previous=PREPARATION_DEBIT)
 
 
 def dispatch():
@@ -143,8 +98,7 @@ def dispatch():
     try:
         with (RUN/'invoked').open('x') as file:file.write(p['source']+'\n')
         assert 'MMD_GPU_LOCK_FD' not in os.environ
-        pre=precedents(); old=old_attempt()
-        atomic(RUN/'predecessor.json',dict(previous=pre,recovers=old,limits=LIM,charged_previous=PREPARATION_DEBIT))
+        atomic(RUN/'predecessor.json',precedents())
         cols=sorted(os.sched_getaffinity(0))[:2]
         props=['Type=exec','RuntimeMaxSec='+str(int(LIM['wall_s']-PREPARATION_DEBIT['wall_s']-2)),'TimeoutStopSec=3s','MemoryAccounting=yes',
                'MemoryMax=9G','MemorySwapMax=0','CPUQuota=200%','CPUAffinity='+','.join(map(str,cols)),
@@ -262,8 +216,7 @@ def service():
                                     minimum_memory=int(7.5*G),minimum_available=9*G,swap_limit=0,requested_swap=0)
         finally:
             atomic(RUN/'host-admission.json',observed)
-        child('anchor_txt',SAM,'geometry.py','anchor')
-        child('exact_lb_trace',CPU,'fusion.py','overlay')
+        child('restore_audit_and_s0',CPU,'resume_json.py','audit')
         child('sam_prompt_plan',SAM,'geometry.py','plan')
         if read(RUN/'prompt-plan.json')['new_unique_prompts']>0:
             gpu('sam',SAM,'geometry.py','sam',LIM['gpu_total_s'])

@@ -6,7 +6,19 @@ ROOT=Path.cwd().resolve()
 SOURCE=Path(__file__).resolve().parent
 RUN=SOURCE.parent
 ORIGINAL_ID='p2-medoid-lb-realhs-20261218a'
-ID=ORIGINAL_ID+'-after-b-release'
+R1_ID=ORIGINAL_ID+'-after-b-release'
+ID=ORIGINAL_ID+'-after-json-recovery'
+R1=ROOT/'runs/production'/R1_ID
+R1_PINS={
+ 'complete.json':'b698aeef0e398b47b99446a79e6a2272f723c50c1db40b17a51e39d6e313770d',
+ 'service.json':'118f4869ed5d91129e99765c0b7be2048ecb111858477d2568d6a4be7431e155',
+ 'anchor.json':'0efc526ecf91deaefa0d537f6af952adc538ddb77ee8473271a73af86fd71916',
+ 'predecessor.json':'b6b3c977322c1b2fd0afc67fd3d9f343d9fb295c96c213f066b40d3bd0e59c6d',
+ 'exact_lb_trace.log':'d82cdcb9fc752185ebdce017b1bb9fa1fec5167981d32327bce4fcf63ac22680',
+ 'p2_s0.json.gz':'2c55ab48be545b5c42ed875726e5fd9400ac75b45c0b830119bd1e22b98c4358',
+ 'fixed-seat-audit.json.gz':'23a5ac799f386e57e82d19264b5ed95d51a4f105e9415757d681d02b8ef684ff',
+}
+R1_SOURCE='8eff195847afdcff036535745badae6f86b7feb6'
 ORIGINAL=ROOT/'runs/production'/ORIGINAL_ID
 ORIGINAL_RECEIPTS={
     'complete.json':'9ee8e70322aee7be2704ea6e38595af679faa09102b07e9071ca3e065b1e5adc',
