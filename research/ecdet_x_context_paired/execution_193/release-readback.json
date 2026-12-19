@@ -1,0 +1,54 @@
+{
+  "q_manual": {
+    "manual": true,
+    "system": null
+  },
+  "q_fence": null,
+  "q_parent_L": {
+    "id": "astra-codino-l-e24-continue-20261218a-order-r1",
+    "status": "failed",
+    "outcome": "INTERRUPTED_BY_PAUSE",
+    "terminal_sha": "32b2f11bae5804f9a2b2005c4f3edb0fef9e92ea6c39587ec1c4dc46dfb83793",
+    "released": true,
+    "exit": 77,
+    "start": 1797645592.8581135,
+    "finish": 1797647506.6223373
+  },
+  "q_held_B": {
+    "id": "astra-codetr-b50-e20-rolling-20261219a",
+    "status": "queued",
+    "outcome": null,
+    "terminal_sha": null,
+    "released": null,
+    "exit": null,
+    "start": null,
+    "finish": null
+  },
+  "q_run": {
+    "id": "ecdet-x-context-paired-20261219a",
+    "status": "failed",
+    "outcome": "ENGINEERING_FAILURE",
+    "terminal_sha": "ac0aab60996d0277606613f8ad2be180dc42d589aa964586d28754eef768670d",
+    "released": true,
+    "exit": 1,
+    "start": 1797656722.0685384,
+    "finish": 1797656751.7502165
+  },
+  "q_hold": {
+    "id": "ecdet-x-context-only-post-gpu-manual-hold-20261219a",
+    "status": "done",
+    "outcome": "COMPLETED",
+    "terminal_sha": "97635d33873c59456e6a8438ee2915b500610a7226870c809ed1f57082e03f2e",
+    "released": true,
+    "exit": 0,
+    "start": 1797656752.7960541,
+    "finish": 1797656753.1762893
+  },
+  "observed_at": 1797656833.2096334,
+  "gpu_free": true,
+  "gpu_mib": 12,
+  "gpu_apps": [],
+  "output_files": [],
+  "stdout_sha": "6d55c61dc5fe99b3188dee32336cdffe088984682c89132b69d09a2cc9174e66",
+  "stderr_sha": "8123d2ff85c8925945774b63c65e0848e25484eea198692a032ffd11eda70dc6"
+}
