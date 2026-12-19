@@ -1,0 +1,72 @@
+{
+ "pins": {
+  "gpu_end.json": "3e49106a3d7359bedd1e30184d369bbc09757dfe55a843c08c8d0c8595a044b4",
+  "gpu.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "pool2.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "full/converted.json": "56b579e10add9ee3df147075bb52e4c490a95a96ecf3b5086331303680a88c60",
+  "full/Q32raw.json.gz": "99022842a959f7b7c10bb333bfa3d2cd57d340168bfc22f13e204d0e308aeb70",
+  "full/ATSS.json.gz": "9bb27bd7a16a48934577555b2cc8e6484c3fe830e3afb5de56165bfc75a70ccd",
+  "full/ROI.json.gz": "f02d80ef683f4ad7c6d75540c47a31a9c902bdc5ad322fa9cf5c8e721bca318d",
+  "pool/P2E2-precision.json": "89de2e1ad468d9203d9ab7b183cb19c36ac12785b7343652f4f14195469f44ff",
+  "pool/P2E2-precision.npz": "00620e3393f70c831f4da9a5cfb6d985064169287f50e266e2e91039ce3642da",
+  "pool/P13E2-precision.json": "c2dcff062b93e70bd64caea5f793d1f1381d544460b3429fcc8d78946258f24f",
+  "pool/P13E2-precision.npz": "184df40450a8373bf120ea6b5a2d708c44988cf165629dfb24ae1e2ea6b7b9de"
+ },
+ "core_sha256": "59890746152df9d25786f367b4cd44c51ad08b572ca02e684729448d17a5ebea",
+ "external_l_sha256": "fc86d96b6903b4c12002ed015e428f8f7cac228bfd7678486efa94aff857ad77",
+ "scorer": "existing mature S0 E05/scene bootstrap",
+ "baseline": {
+  "P13E2": {
+   "base": [
+    60.54834948189926,
+    85.19170884550441,
+    84.4931190118374,
+    81.923283722654,
+    78.70554073935634,
+    73.95863051428152,
+    66.28944686833383,
+    55.15226579697846,
+    41.13474051643137,
+    28.65550537434531,
+    9.979253429270107,
+    60.83497215204158
+   ],
+   "slots": 27,
+   "wbf_weight": 46.5,
+   "spot_checks": 16
+  },
+  "P2E2": {
+   "base": [
+    60.531859255825275,
+    85.29482733401734,
+    84.69252098396979,
+    81.92110880971309,
+    78.92566532250486,
+    74.10787294430942,
+    65.57299386284575,
+    54.659047906103716,
+    41.10975793756034,
+    29.049791332307652,
+    9.985006124920824,
+    60.898744737136184
+   ],
+   "slots": 27,
+   "wbf_weight": 42.5,
+   "spot_checks": 16
+  }
+ },
+ "arms": {
+  "ATSS_add2": [
+   "ATSS"
+  ],
+  "ROI_add2": [
+   "ROI"
+  ],
+  "ATSS_ROI_add2_each": [
+   "ATSS",
+   "ROI"
+  ]
+ },
+ "weight_each_independent_head": 2.0,
+ "no_repeated_control_or_inference": true
+}
