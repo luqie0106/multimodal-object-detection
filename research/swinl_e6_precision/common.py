@@ -5,7 +5,12 @@ from pathlib import Path
 ROOT=Path.home()/'projects/mmd'
 D=Path(__file__).resolve().parent
 OUT=D.parent
-RUN_ID='astra-swinl-e6-h600-precision-20261219a'
+PRIOR_ID='astra-swinl-e6-h600-precision-20261219a'
+RUN_ID=PRIOR_ID+'-r1'
+PRIOR_ROOT=ROOT/'runs/research'/PRIOR_ID
+PRIOR_TERM='0f654f5bbf771a7330d6060f9cc422cbc456ec9731beb2d90a7c16394a624751'
+PRIOR_LOG='20e85b8086a066de76c1871f44551cfa87a49e66c194d78d423d5233e9e7f39d'
+GPU_DEBIT=12.211689546755679
 Q=ROOT/'runs/ops/training-queue'
 QUEUE=Q/'state.json'
 LEASE=ROOT/'runs/ops/mmd-next-stage-20261209.gpu.lock'
@@ -22,10 +27,12 @@ CP='6df1872d992d8e647f1d124ba408d2cdd7c09d65110f301afbbc673c39364482'
 OLD_NATIVE='fc86d96b6903b4c12002ed015e428f8f7cac228bfd7678486efa94aff857ad77'
 IMAGES='25ae90124ff7b9f7b794fb091f2a3c9aa35ddcec39c391f603f30f0c6692c589'
 AUTH='Sentinel_68a8abaf45d8819194132409feba0b5f'
+RECOVERY_AUTH='Sentinel_bc959b84259c8191a2c92e9bfba49621'
 GPUUNIT='mmd-'+RUN_ID+'-gpu.service'
 SCOREUNIT='mmd-'+RUN_ID+'-score.service'
 G=1<<30
-GPU_S=480
+GPU_TOTAL=480
+GPU_S=GPU_TOTAL-GPU_DEBIT
 RAM=8*G
 VRAM=5*G
 DISK=768*(1<<20)
@@ -95,12 +102,30 @@ def source_ck(p,h):
 def ready(tag):
     req(Path.cwd()==ROOT and OUT.name==RUN_ID,'wrong isolated work tree')
     p=rd(ck(OUT/'ready.json',tag))
-    req(p['auth']==AUTH and p['gpu_hard_s']==GPU_S and p['dataset']=='H600 only inference+paired post-S0 score'
+    req(p['auth']==AUTH and p['gpu_hard_s']==GPU_TOTAL and p['remaining_gpu_s']==GPU_S and p['dataset']=='H600 only inference+paired post-S0 score'
         and p['old_e6']==CP and p['cpu_s']==CPU_S and p['cpu_wall_s']==CPU_WALL and p['disk']==DISK,
         'not exact owner-authorized release')
     for n,h in p['files'].items():ck(D/n,h)
     for f,h in ASSET.items():source_ck(f,h)
     return p
+def old_release(q):
+    a,b=q['tasks'][188:190]
+    g=rd(ck(PRIOR_ROOT/'complete.json',PRIOR_TERM))
+    gz=ck(PRIOR_ROOT/'gpu.log',PRIOR_LOG)
+    req(a['spec']['id']==PRIOR_ID and a['status']=='failed'
+      and a['formal_terminal']['sha256']==PRIOR_TERM and a['release_proof']['safe']
+      and b['spec']['id']=='swinl-e6-precision-admin-manual-hold-20261219a' and b['status']=='done'
+      and b['release_proof']['safe'] and g['export_seal_sha'] is None and g['gpu_lock_s']==GPU_DEBIT
+      and g['verified_gpu_release'] and 'ModuleNotFoundError: No module named' in gz.read_text()
+      and not any((PRIOR_ROOT/x).exists() for x in ('prefix32.json','five-arms.jsonl.gz','five-arms.jsonl.gz.part','export-seal.json')),
+      'not the fresh exact, no-image original import-only terminal')
+def recovery_owner():
+    p=rd(OUT/'resume-owner-permit.json')
+    u=p.get('new_owner_approval','')
+    req(set(p)=={'new_owner_approval','old_terminal_sha256','old_lock_s'} and
+       u==RECOVERY_AUTH and p['old_terminal_sha256']==PRIOR_TERM
+       and p['old_lock_s']==GPU_DEBIT,'no explicit one-time owner authorization tied to the previous debit')
+    return u
 def live_row():
     q=rd(QUEUE)
     z=[x for x in q['tasks'] if x['status']=='running']
@@ -108,6 +133,9 @@ def live_row():
     token=os.environ.get('MMD_QUEUE_RUN_TOKEN')
     req(len(z)==1 and z[0]['spec']['id']==f['id']==RUN_ID and token and token==z[0]['run_token']==f['token']
         and q['paused'] is False and z[0]['spec']['gpu'] is True,'no unique actual original FIFO GPU fence')
+    old_release(q)
+    rec=recovery_owner()
+    req(z[0]['owner_e6_precision_resume']==rec,'fresh native task not bound to scope approval')
     return z[0],f
 def size():
     return sum(k.stat().st_size for k in OUT.rglob('*') if k.is_file() and not k.is_symlink())

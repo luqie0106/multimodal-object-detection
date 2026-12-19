@@ -15,7 +15,7 @@ def gpu():
     return dict(apps=call('nvidia-smi','--query-compute-apps=pid','--format=csv,noheader,nounits').splitlines(),
        used=[int(x) for x in call('nvidia-smi','--query-gpu=memory.used','--format=csv,noheader,nounits').splitlines()])
 def expected(tag):
-    return dict(id=RUN_ID,directory=str(OUT/'fifo'),cwd=str(ROOT),gpu=True,authorized=True,authorization=AUTH,
+    return dict(id=RUN_ID,directory=str(OUT/'fifo'),cwd=str(ROOT),gpu=True,authorized=True,authorization=RECOVERY_AUTH,
         terminal_receipt=str(OUT/'complete.json'),stages=[dict(name='one_L_E6_forward_per_H600_image_five_arms',
            argv=['/usr/bin/python3','-Bu',str(D/'dispatch.py'),'gpu',tag])],
         env=dict(CUDA_VISIBLE_DEVICES='',PYTHONDONTWRITEBYTECODE='1'))
@@ -74,7 +74,7 @@ def do_gpu(tag):
         good=rc==0 and not err and seal.is_file() and real is not None and g<=GPU_S and size()<DISK
         publish(OUT/'complete.json',dict(outcome='COMPLETE' if good else 'ENGINEERING_STOP',
            exit_code=0 if good else 1,error=err,service_exit=rc,systemd_terminal=check,
-           gpu_lock_s=g,verified_gpu_release=real is not None,driver=real,scope=RUN_ID,
+           gpu_lock_s=g,old_gpu_lock_s=GPU_DEBIT,cumulative_gpu_lock_s=GPU_DEBIT+g,verified_gpu_release=real is not None,driver=real,scope=RUN_ID,
            export_seal_sha=sha(seal) if good else None,labels_opened_in_GPU=False))
     raise SystemExit((0 if good else 1) if real is not None else 77)
 

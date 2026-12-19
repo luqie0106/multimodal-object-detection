@@ -67,3 +67,20 @@ RAM/0 swap, with original runtime PSI protections. Shared output ceiling
 480 s for 4 mature scoring arms, with guarded first30 uptake. The CPU tail
 cannot consume GPU time and may wait for an actual safe CPU reservation;
 a repaired scoring stage may only use sealed candidates, no reinference.
+
+## One exact import recovery (owner bc959b84)
+
+Original #189 created a real isolated service but exited at a vendored
+import before CUDA initialization and before any image. The original
+model startup calls freeze.build → fit.deps, which installs the pinned
+project path; the new first reviewed entry had imported vendored names
+before that. #189's private terminal and log are pinned verbatim. Its
+12.211689546755679 lock seconds are charged against the original 480:
+remaining at most 467.7883104532443 seconds, including all startup and
+confirmation. #190 preserved manual hold with real GPU release. This
+version aligns dependency sequencing with the original CLI, with a true
+CUDA-hidden prior check executing the same runtime and real lazy
+vendored imports after fit.deps (no model run). No experiment/math
+changes; fresh #191 with #192 safeguard only, only on the owner-approved
+one-time resume. A subsequent engineering failure is terminal and does
+not trigger another attempt.

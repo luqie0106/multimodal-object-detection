@@ -84,6 +84,34 @@ def decode_one(torch,tap,x,meta,ref,delta):
     bad=((b[:,2:] > b[:,:2]).all(1) & (shift[:,2:] <= shift[:,:2]).any(1)).sum().item()
     return dict(NATIVE=native,OFFSET=offset,FULL=fp),bad
 
+def runtime():
+    sys.path[:0]=[str(E6/'code'),str(CODE)]
+    import cv2,torch,formal,fit,freeze
+    return cv2,torch,formal,fit,freeze
+
+def post_imports():
+    # On actual GPU path freeze.build has already called fit.deps(), as
+    # the original E6 export did. That inserts the hash-pinned vendored
+    # MMDetection and mmcv runtime before those names are importable.
+    from mmdet.structures import DetDataSample
+    from mmcv.ops import batched_nms
+    from fused_msda import COUNTS
+    from ops_bridge import CALLS
+    return DetDataSample,batched_nms,COUNTS,CALLS
+
+def import_only(tag):
+    r=ready(tag)
+    req(os.environ.get('CUDA_VISIBLE_DEVICES')=='','import-only must not see CUDA')
+    cv2,torch,formal,fit,freeze=runtime()
+    req(not torch.cuda.is_initialized(),'CUDA must not be initialized by imports')
+    cfg=fit.deps() # Same source/bootstrap called by freeze.build on GPU.
+    Det,batch,calls,ops=post_imports()
+    req(not torch.cuda.is_initialized() and cfg.model.query_head.num_classes==12
+        and cfg.model.query_head.num_query==900,'wrong runtime closure, no CUDA context allowed')
+    print(json.dumps(dict(outcome='ACTUAL_L_E6_GPU_CLI_IMPORT_CLOSURE_VERIFIED_CUDA_HIDDEN',
+         source=r['source'],mmdet_module=Det.__module__,nms_module=batch.__module__,
+         original_classes=12,original_queries=900,cuda_initialized=False,model_forward=False,labels_read=False)))
+
 def run(tag,deadline):
     started=time.monotonic()
     seal=ready(tag);_,fence=live_row()
@@ -98,12 +126,7 @@ def run(tag,deadline):
     req(shutil.disk_usage(OUT).free>=DISK+512*(1<<20),'SSD safety margin')
     req(time.monotonic()+25<deadline,'insufficient original GPU window')
     ck(ENDPOINT,CP)
-    sys.path[:0]=[str(E6/'code'),str(CODE)]
-    import cv2, torch, formal, fit, freeze
-    from mmdet.structures import DetDataSample
-    from mmcv.ops import batched_nms
-    from fused_msda import COUNTS
-    from ops_bridge import CALLS
+    cv2,torch,formal,fit,freeze=runtime()
     torch.set_num_threads(1);cv2.setNumThreads(1)
     p=formal.config();torch.manual_seed(p['seed'])
     req(torch.__version__=='2.7.1+cu128' and torch.version.cuda=='12.8' and torch.cuda.get_device_capability()==(12,0)
@@ -111,6 +134,7 @@ def run(tag,deadline):
     torch.cuda.set_per_process_memory_fraction(VRAM/torch.cuda.get_device_properties(0).total_memory,0)
     torch.cuda.reset_peak_memory_stats()
     m,official=freeze.build(p['weights_sha256'])
+    DetDataSample,batched_nms,COUNTS,CALLS=post_imports()
     req(p['weights_sha256']==official['weights_sha256'],'frozen parent differs')
     formal.read_endpoint(m,torch,ENDPOINT,p,p['weights_sha256'])
     m.cuda().eval()
@@ -191,4 +215,5 @@ def run(tag,deadline):
          peak_reserved=torch.cuda.max_memory_reserved(),peak_allocated=torch.cuda.max_memory_allocated(),
          resources=resources(cg0),elapsed_s=time.monotonic()-started))
 if __name__=='__main__':
-    run(sys.argv[1],float(sys.argv[2]))
+    if sys.argv[1]=='--check-imports':import_only(sys.argv[2])
+    else:run(sys.argv[1],float(sys.argv[2]))
