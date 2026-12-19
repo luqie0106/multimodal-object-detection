@@ -1,0 +1,61 @@
+{
+  "state": "NATIVE_CPU_ENGINEERING_WIRING",
+  "scope": "actual native modules on artificial feature maps, not B E10 or actual labels",
+  "original_source": "56b80502c1b57cd8ffe272c66fb005158d4a25243102dd1a4396d98d5af7b2ba",
+  "encoder_inputs": 4,
+  "explicit_image_space": [
+    103,
+    151,
+    127,
+    193
+  ],
+  "batch_padding": [
+    112,
+    160
+  ],
+  "feature_maps": [
+    [
+      14,
+      20
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "query_count": 300,
+  "native_heads": {
+    "Q_native": 100,
+    "Q32": 100,
+    "ATSS_native": 100,
+    "RoI_native": 100
+  },
+  "injected": {
+    "J_ATSS": 103,
+    "J_RoI": 159
+  },
+  "ops": {
+    "msda_cpu_reference": 24,
+    "rpn_nms_fp32_boundary": 1,
+    "nms": 5,
+    "roi_align": 1
+  },
+  "synthetic_feature_maps": true,
+  "real_pixels": false,
+  "cpu_s": 6.31978,
+  "gpu": false,
+  "train": false,
+  "ap": false
+}
