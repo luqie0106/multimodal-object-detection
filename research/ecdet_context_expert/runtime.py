@@ -147,7 +147,11 @@ def gpu(tag,resuming=False):
          'unexpected spec or device occupied')
     fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
     pdeb=prep_debit()
-    checked_ready(tag);parent_verified(ROOT,OUT)
+    rd0=checked_ready(tag);parent_verified(ROOT,OUT)
+    audit=rd(OUT/'independent-review.json')
+    must(audit['outcome']=='INDEPENDENT_PASS_ECDET_PAIRED_NATIVE_PRECHECK'
+         and audit['source']==rd0['source'] and audit['ready_sha256']==tag
+         and audit['fifo_spec_sha256']==sha(OUT/'fifo-spec.json'),'no independent exact precheck pass')
     d=recover_debit() if resuming else dict(gpu=0.,cpu=0.,wall=0.)
     unit=GPUUNIT.replace('.service','-r1.service') if resuming else GPUUNIT
     stop=begin+min(LIMIT['gpu_seconds']-d['gpu']-lock_seconds,LIMIT['wall_seconds']-d['wall']-pdeb['active_wall_s'])-12
