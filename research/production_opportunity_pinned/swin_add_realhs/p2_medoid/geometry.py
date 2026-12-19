@@ -9,7 +9,8 @@ import sys
 
 import numpy as np
 from PIL import Image
-from sealed import ROOT,RUN,LEFT,LB,LB_S0,BASE_ZIP,CONTRACTS as c,LIM,sha,atomic,verify
+from sealed import ROOT,RUN,LEFT,LB,LB_S0,BASE_ZIP,CONTRACTS as c,LIM,sha,atomic,verify,R1_PINS,check
+from audit_io import verify_restored_audit
 g1=ROOT/"runs/research/sam-geometry-20261212/src/research/sam_geometry_20261212"
 strength=ROOT/"runs/research/sam-geometry-20261212/strength-47bb080/research/sam_geometry_20261212"
 hg=ROOT/"runs/production/kiro-hg1-20261213a/research/kiro/hedge"
@@ -81,7 +82,13 @@ def lb():
 
 def tr():
     info=read(RUN/"fusion.json")
-    assert info["original_lb_s0_exact_images"]==1000 and info["lb_s0_sha"]==LB_S0
+    assert (info["exit_code"],info["original_lb_s0_exact_images"],info["original_lb_s0_exact_rows"],
+            info["changed_s0_images"],info["reconstructed_changed_rows"],info["selection"]["changed"])==(0,1000,100000,844,3662,3662)
+    assert info["lb_s0_sha"]==LB_S0 and info["first_32_vendor_wbf_exact"] is True
+    assert info["prior_receipt_sha"]==R1_PINS["complete.json"]
+    assert info["prediction_sha256"]==info["prior_s0_sha"]==R1_PINS["p2_s0.json.gz"]
+    z=check(RUN/"fixed-seat-audit.json.gz",info["audit_sha"])
+    verify_restored_audit(z,ids,want_images=844,want_rows=3662)
     return load_bank(RUN/"p2_s0.json.gz",info["prediction_sha256"])
 
 

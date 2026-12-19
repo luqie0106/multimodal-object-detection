@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 import fusion as F
-from audit_io import write_audit
+from audit_io import write_audit, verify_restored_audit
 from resume_json import prior_receipts, targeted_trace
 from sealed import ROOT,R1,R1_PINS,check
 
@@ -38,8 +38,14 @@ def main():
         except TypeError:pass
         else:raise AssertionError('broken row unexpectedly succeeded')
         assert not out.exists() and not any(Path(directory).iterdir())
-        write_audit(out,fixed)
-        with gzip.open(out,'rt') as f:assert json.load(f)==fixed
+        test=dict(first=[dict(seat=4,**fixed)])
+        write_audit(out,test)
+        with gzip.open(out,'rt') as f:assert json.load(f)==test
+        assert verify_restored_audit(out,['first','other'],want_images=1,want_rows=1)==1
+        for small in ('row','image'):
+            try:verify_restored_audit(out,['first'],want_images=1+(small=='image'),want_rows=1+(small=='row'))
+            except ValueError:pass
+            else:raise AssertionError('complete gzip with missing rows was wrongly admitted')
 
     # Actual production source assembly + same per-class WBF trace. This uses
     # only synthetic rows; terminal admission tests the first actual production
