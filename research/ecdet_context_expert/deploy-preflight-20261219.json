@@ -1,0 +1,30 @@
+{
+  "outcome": "TX_CUDA_HIDDEN_REAL_COLD_PRECHECK_PASSED_AWAIT_INDEPENDENT_REVIEW",
+  "authorized_source": "bf44fe02fb1f2dc05cf0354c46fe357ec6764238",
+  "ready_sha256": "19a9c538a7cda0449a8f646596b5cb84e9f0b4b8d7e815e39ee36bb2cb0c5e27",
+  "native_fifo_spec_sha256": "eaada431165ed35fd2b078363fe13ec23a7d6f09a00bdc0cb1de719a565faf80",
+  "parent": {
+    "strict_state_entries": 775,
+    "previous_ema_updates": 35000,
+    "full_real_sha256": "3359122db844dfe45df396a72304b51831f56e6c7722b888bd6e5a176f0ece4b",
+    "bytes": 799575106,
+    "name": "mature ECDet-X Final50 Train1400 RGB EMA"
+  },
+  "same_real_train_frame": {
+    "ORDINARY": {"before_resize_wh": [640, 360], "input_chw": [3, 1024, 1024], "intact_labels": 7},
+    "CONTEXT": {"before_resize_wh": [480, 270], "input_chw": [3, 1024, 1024], "intact_labels": 6}
+  },
+  "cuda_hidden_torch_version": "2.7.1+cu128",
+  "cuda_initialized": false,
+  "actual_formal_steps": 0,
+  "formal_inference_or_scoring": false,
+  "H600_image_only_metadata_exact_id_count": 600,
+  "Test1000_read": false,
+  "crop_and_schedule_tests": "5/5 in actual TX fusion environment",
+  "checkpoint_CPU_fixture": "5 checks passed on Mac with real Torch serialization, subprocess mmap, broken Adam, E1/E2 independence and wrong-arm refusal; synthetic state, not actual new trained checkpoints",
+  "real_predeploy_wall_s": 5.612277474000621,
+  "real_predeploy_cpu_core_s": 4.610513,
+  "real_predeploy_maxrss_kib": 1259320,
+  "gpu_seconds": 0,
+  "queue_modified_by_author": false
+}
