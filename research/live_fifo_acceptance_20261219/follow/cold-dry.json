@@ -1,0 +1,29 @@
+{
+  "outcome": "FROZEN_NATIVE_ROUTE_COLD_FIXTURE_NOT_DEPLOYMENT_OR_GPU",
+  "real_prior_queue": "7d4e52cdd49e56791ace0c0e202757ce7091f8fc0b947a1612648cf9bb121009",
+  "native_code_hashes": {
+    "queue.py": "51cf28acbe48942329974f8a24f0ea7d54fefb5f5efbf426831c1922a3609419",
+    "release.py": "d37a6d94042fe36ed4f20e60e9e5cf29888ab1c2c7817206ff0d8a56fc293799",
+    "outcome.py": "9ba373dfb65d2ac6d957011bfb3be81c4e6355a516b0e10dc3843c4fab9a0b15",
+    "terminal_status.py": "e1ff91c1493b637dbbb88612e1519bef8ca0e58c994ed633f1a66dfe16662728"
+  },
+  "source_sha": "d25f8b5ff3988e5a77b6c0aa11175e9dc5fca994641b7c80b00de75319a044ac",
+  "no_queue_write": true,
+  "checks": [
+    "case0-order-transport-False-missing-False",
+    "case0-order-transport-True-missing-False",
+    "case0-order-transport-True-missing-True",
+    "case1-order-transport-False-missing-False",
+    "case1-order-transport-True-missing-False",
+    "case1-order-transport-True-missing-True",
+    "case2-order-transport-False-missing-False",
+    "case2-order-transport-True-missing-False",
+    "case2-order-transport-True-missing-True",
+    "system pause rejects",
+    "resource fence rejects",
+    "unauthorized running rejects",
+    "actual still-owned receipt rejected",
+    "changed terminal rejected",
+    "old B mark failed rejected"
+  ]
+}
