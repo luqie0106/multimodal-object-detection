@@ -36,6 +36,7 @@ def write_new(path, record):
 
 
 def portable_protected_phase(folder,ready_sha):
+    active_started=time.monotonic()
     ready=folder/'ready.json'
     require(not ready.is_symlink() and sha(ready)==ready_sha and
             os.environ.get('CUDA_VISIBLE_DEVICES')=='' and os.environ.get('INVOCATION_ID')
@@ -70,9 +71,11 @@ def portable_protected_phase(folder,ready_sha):
         stat=dict(x.split() for x in (cg/'cpu.stat').read_text().splitlines())
         result=out/'complete.json'
         measured=dict(cpu_s=int(stat['usage_usec'])/1e6,active_wall_child_s=time.monotonic()-start,
+                 active_wall_s=time.monotonic()-active_started,
                  memory_peak_bytes=int((cg/'memory.peak').read_text()),
                  swap_peak_bytes=int((cg/'memory.swap.peak').read_text()))
-        ok=ret==0 and result.is_file() and measured['cpu_s']<=1080 and not measured['swap_peak_bytes']
+        ok=(ret==0 and result.is_file() and measured['cpu_s']<=1080
+            and measured['active_wall_s']<=1500 and not measured['swap_peak_bytes'])
         write_new(folder/'terminal.json',dict(outcome='COMPLETE' if ok else 'ENGINEERING_OR_RESOURCE_STOP',
             measurement=measured,child_exit=ret,results_sha256=sha(result) if ok else None,
             engineering_stop=(out/'stop.json').is_file(),no_auto_retry=True,gpu_s=0,formal_ap_not_recomputed=True))
@@ -81,4 +84,13 @@ def portable_protected_phase(folder,ready_sha):
 
 if __name__=='__main__':
     if len(sys.argv)!=3:raise SystemExit('need frozen job root and ready SHA')
-    raise SystemExit(portable_protected_phase(Path(sys.argv[1]),sys.argv[2]))
+    folder=Path(sys.argv[1]);tag=sys.argv[2]
+    try:
+        code=portable_protected_phase(folder,tag)
+    except Exception as exc:
+        p=folder/'ready.json'
+        if p.is_file() and not p.is_symlink() and sha(p)==tag and not (folder/'terminal.json').exists():
+            write_new(folder/'terminal.json',dict(outcome='PROTECTED_CPU_STOP_NO_VERIFIED_OUTCOME',
+                reason=repr(exc),no_auto_retry=True,scientific_result=False,gpu_s=0))
+        raise
+    raise SystemExit(code)
