@@ -83,7 +83,8 @@ def work(do,stop_sha):
         if before_a.st_dev!=before_b.st_dev or a.samefile(b):
             raise ValueError('both staging trees must be distinct and on the same filesystem')
         attempt=any((OLD/k).exists() for k in ('invoked','attempt','runclaim','service.json','complete.json'))
-        claimed=any((OLD/'fifo').iterdir())
+        logs=OLD/'fifo'
+        claimed=logs.is_symlink() or (logs.exists() and (not logs.is_dir() or any(logs.iterdir())))
         waits=guard(q,spec,attempt=attempt,claimed=claimed)
         snap=dict(id=ID,slot=174,no_write=not do,blocked=waits,source_inode=before_a.st_ino,
                   staged_inode=before_b.st_ino,old_ready=OLD_READY,new_ready=NEW_READY,spec=SPEC)
