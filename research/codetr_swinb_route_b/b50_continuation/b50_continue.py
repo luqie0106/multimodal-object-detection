@@ -1,5 +1,5 @@
 """Independent continuation runner. No permit, queue launcher or CUDA work supplied."""
-import argparse,fcntl,json,math,os,re,shutil,sys,time,uuid
+import argparse,ctypes,fcntl,json,math,os,re,shutil,stat,sys,time,uuid
 from pathlib import Path
 from b50_guard import (B,ROOT,INITIAL,B_KERNEL,GPU_LOCK,check,read,sha,terminal,
                      use_original,clock,order_digest,rows_for_epoch,
@@ -26,7 +26,11 @@ def tick(path,obj,*,replace=False):
     if p.exists() and not replace:raise FileExistsError(p)
     with q.open('x') as f:
         json.dump(obj,f,indent=2,allow_nan=False);f.write('\n');f.flush();os.fsync(f.fileno())
-    os.replace(q,p)
+    if replace:
+        os.replace(q,p)  # progress.json is intentionally mutable
+    else:
+        os.link(q,p)  # no overwrite, including a collision after the check
+        q.unlink()
     fd=os.open(p.parent,os.O_DIRECTORY)
     try:os.fsync(fd)
     finally:os.close(fd)
@@ -106,40 +110,81 @@ def latest_payload(p,b10,fp,signed_identity,rows,rs):
     return st,signed_identity,False
 
 
+def _checkpoint_slot_is_clear(fd, *, ignore=None):
+    # Ignore only actual diagnostics (never symlinks or directories) and the
+    # caller's own pending directory immediately before publishing.
+    for name in os.listdir(fd):
+        if name==ignore:
+            continue
+        diagnostic=name in ('restored.json','progress.json') or re.fullmatch(r'epoch-[0-9]{2}-log\.json',name)
+        if not diagnostic or not stat.S_ISREG(os.stat(name,dir_fd=fd,follow_symlinks=False).st_mode):
+            raise FileExistsError('refuse checkpoint write into occupied block: '+name)
+
+
+def _publish_checkpoint(fd, staged, final):
+    # os.rename() is unsafe here: on Linux, it replaces an existing empty
+    # directory. All real releases are on Linux; unsupported filesystems or
+    # libc fail closed, with no overwrite-capable fallback.
+    rename=getattr(ctypes.CDLL(None,use_errno=True),'renameat2',None)
+    if rename is None:
+        raise OSError('checkpoint publishing needs renameat2(RENAME_NOREPLACE)')
+    rename.argtypes=(ctypes.c_int,ctypes.c_char_p,ctypes.c_int,ctypes.c_char_p,ctypes.c_uint)
+    rename.restype=ctypes.c_int
+    if rename(fd,os.fsencode(staged),fd,os.fsencode(final),1):  # RENAME_NOREPLACE
+        e=ctypes.get_errno()
+        raise OSError(e,os.strerror(e),final)
+
+
+def _write_private_torch_file(torch, obj, p):
+    # The enclosing directory is still unpublished. O_EXCL avoids replacing
+    # even a stray artifact inside it, and a partial write stays unsealed.
+    with p.open('xb') as f:
+        torch.save(obj,f);f.flush();os.fsync(f.fileno())
+
+
 def save_pair(out,epoch,model,opt,identity,ft,rs,rows,moment_digest,counters,guards):
     import torch
-    if any(f.name.startswith('epoch-') for f in out.iterdir()):raise ValueError('one output pair per authorized block')
-    if guards['deadline']-time.monotonic()<45:
-        raise TimeoutError('too near cap for safely sealed checkpoint pair')
-    d=out/f'.epoch-{epoch:02d}.pending-{uuid.uuid4().hex[:8]}'; d.mkdir()
-    grad_clock=clock(epoch)
-    src=sha(B/'code'/'formal_transfer.py')
-    s=dict(seed=46,epoch_order_sha=order_digest(rows,epoch+1),transform_sha=src)
-    lr=dict(policy_sha=sha(Path(__file__)),next_global_update=grad_clock['global_updates'],last_group_lrs=[x['lr'] for x in opt.param_groups])
-    state=rs.pack(model,opt,identity,grad_clock,s,lr,cuda=True)
-    state['buffer_names']=list(state.pop('buffers'));state.pop('active')
-    state['model_full']={k:v.detach().cpu() for k,v in model.state_dict().items()}
-    state['completed_epoch']=epoch
-    state['source_checkpoint_sha256']=moment_digest
-    state['scheduler_expression']='B50 absolute continuous rate(.10→.50 over 700 then cosine .10 at 34999)'
-    ck=d/'resume-full.ckpt'; native=d/'native.pth'
-    rs.atomic_save(state,ck)
-    rs.atomic_save(state['model_full'],native)
-    total=sum(x.stat().st_size for x in out.rglob('*') if x.is_file())
-    if total>guards['disk_cap'] or time.monotonic()>guards['deadline']-6:
-        raise TimeoutError('phase exceeded resource envelope; do not publish pending checkpoint')
-    manifest=dict(completed_epoch=epoch,updates=epoch*STEPS_PER_EPOCH,ckpt_sha256=sha(ck),pth_sha256=sha(native),
-                  ckpt_bytes=ck.stat().st_size,pth_bytes=native.stat().st_size,original_b10_native_immutable=True,
-                  single_endpoint_only=True,scope='SAME_FROZEN_STAGES_REAL_RESUME',previous_checkpoint=moment_digest,
-                  monitor=counters,test1000_read=False,h600_read=False)
-    tick(d/'manifest.json',manifest)
-    final=out/f'epoch-{epoch:02d}'
-    if final.exists():raise FileExistsError(final)
-    os.rename(d,final)
-    fd=os.open(out,os.O_DIRECTORY)
-    try:os.fsync(fd)
-    finally:os.close(fd)
-    return manifest
+    fd=os.open(out,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+    try:
+        fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        _checkpoint_slot_is_clear(fd)
+        if guards['deadline']-time.monotonic()<45:
+            raise TimeoutError('too near cap for safely sealed checkpoint pair')
+        pending=f'.epoch-{epoch:02d}.pending-{uuid.uuid4().hex[:8]}'
+        os.mkdir(pending,mode=0o700,dir_fd=fd)
+        d=out/pending
+        grad_clock=clock(epoch)
+        src=sha(B/'code'/'formal_transfer.py')
+        s=dict(seed=46,epoch_order_sha=order_digest(rows,epoch+1),transform_sha=src)
+        lr=dict(policy_sha=sha(Path(__file__)),next_global_update=grad_clock['global_updates'],last_group_lrs=[x['lr'] for x in opt.param_groups])
+        state=rs.pack(model,opt,identity,grad_clock,s,lr,cuda=True)
+        state['buffer_names']=list(state.pop('buffers'));state.pop('active')
+        state['model_full']={k:v.detach().cpu() for k,v in model.state_dict().items()}
+        state['completed_epoch']=epoch
+        state['source_checkpoint_sha256']=moment_digest
+        state['scheduler_expression']='B50 absolute continuous rate(.10→.50 over 700 then cosine .10 at 34999)'
+        ck=d/'resume-full.ckpt'; native=d/'native.pth'
+        _write_private_torch_file(torch,state,ck)
+        _write_private_torch_file(torch,state['model_full'],native)
+        total=sum(x.stat().st_size for x in out.rglob('*') if x.is_file())
+        if total>guards['disk_cap'] or time.monotonic()>guards['deadline']-6:
+            raise TimeoutError('phase exceeded resource envelope; do not publish pending checkpoint')
+        manifest=dict(completed_epoch=epoch,updates=epoch*STEPS_PER_EPOCH,ckpt_sha256=sha(ck),pth_sha256=sha(native),
+                      ckpt_bytes=ck.stat().st_size,pth_bytes=native.stat().st_size,original_b10_native_immutable=True,
+                      single_endpoint_only=True,scope='SAME_FROZEN_STAGES_REAL_RESUME',previous_checkpoint=moment_digest,
+                      monitor=counters,test1000_read=False,h600_read=False)
+        tick(d/'manifest.json',manifest)  # fsyncs manifest and staged directory
+        if time.monotonic()>guards['deadline']-6:
+            raise TimeoutError('phase deadline crossed while hashing; retain unpublished checkpoint')
+        final=f'epoch-{epoch:02d}'
+        # Detect any other checkpoint artifact that arrived during the write.
+        # Ignore only our own pending directory in this second check.
+        _checkpoint_slot_is_clear(fd,ignore=pending)
+        _publish_checkpoint(fd,pending,final)
+        os.fsync(fd)
+        return manifest
+    finally:
+        os.close(fd)
 
 
 def resume_and_fit(a):
