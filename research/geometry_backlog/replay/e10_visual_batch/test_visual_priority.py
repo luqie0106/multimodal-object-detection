@@ -17,7 +17,10 @@ def main():
     real=P.rd(P.Q/'state.json')
     raw=deepcopy(real)
     old=P.rd(P.check(P.BEFORE_CROP,P.OLD_CROP_SHA))
-    crop=P.rd(P.check(P.CORRECTED_CROP,P.NEW_CROP_SHA))
+    crop=P.rd(P.check(P.SYNCHRONOUS_CROP,P.SYNCHRONOUS_CROP_SHA))  # only logical fixture; forbidden as an actual staged extraction
+    presence=P.rd(P.check(P.KNOWN3,P.KNOWN3_SHA))
+    assert P.gpu_seconds(presence)==900 and presence['audit']['formal_score_separate'] is True
+    refuses(lambda:P.gpu_seconds({'resource_envelope':{'gpu_s':900,'gpu_cap_s':899}}))
     # Original operational state is never changed. Stable historical metadata
     # are read from the real approved queue. Train exit is synthetic here.
     s=deepcopy(real)

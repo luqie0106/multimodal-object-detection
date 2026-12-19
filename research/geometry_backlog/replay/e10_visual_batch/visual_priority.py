@@ -28,9 +28,11 @@ CODE={'queue.py':'51cf28acbe48942329974f8a24f0ea7d54fefb5f5efbf426831c1922a36094
 L='astra-codino-l-e24-continue-20261218a-order-r1'
 CROP='clean1400-crop-verifier-20261219a'
 BEFORE_CROP=ROOT/'runs/research'/CROP/'fifo-spec.json'
-CORRECTED_CROP=ROOT/'runs/research'/(CROP+'-split-v2')/'fifo-spec.json'
+SYNCHRONOUS_CROP=ROOT/'runs/research'/(CROP+'-split-v2')/'fifo-spec.json'
 OLD_CROP_SHA='1937b4c93ec0958410589443e41d906c359e4b47f5658f7970d20200f1da5cf1'
-NEW_CROP_SHA='8a4e81597596cb04d167abac479a364e98b0d7bf7a9c0dcea5e02e70f63ea924'
+SYNCHRONOUS_CROP_SHA='8a4e81597596cb04d167abac479a364e98b0d7bf7a9c0dcea5e02e70f63ea924'
+KNOWN3=ROOT/'runs/research/clean1400-image-presence-20261219a/fifo-spec.json'
+KNOWN3_SHA='4c67e976dca2ab7e9538cfbf4b4af8975e06b056af0e47437d991b82520f6300'
 KEEP={169:'r16-lb-realhs-20261218a',170:'c4-e25-e50-history-20261218a',
       174:'p2-medoid-lb-realhs-20261218a-after-json-recovery',175:'astra-codetr-b50-e20-rolling-20261219a'}
 END='e10-visual-short-batch-owner-hold-20261219a'
@@ -94,6 +96,14 @@ def state_safe(s):
         raise ValueError('original L has not reached verifiable drained terminal; no E11 eligible')
 
 
+def gpu_seconds(spec):
+    r=spec['resource_envelope']
+    values=[r[k] for k in ('gpu_s','gpu_cap_s') if k in r]
+    if not values or any(type(x) is not int or not 0<x for x in values) or min(values)!=max(values):
+        raise ValueError('ambiguous/invalid reviewed GPU cap')
+    return values[0]
+
+
 def reviewed_plan(path,digest,m):
     check(path,digest)
     plan=rd(path)
@@ -112,15 +122,21 @@ def reviewed_plan(path,digest,m):
         path=check(source,item['sha256'])
         spec=rd(path)
         m.validate(spec)
-        if spec['cwd']!=str(ROOT) or not spec.get('terminal_receipt') or len(spec['stages'])!=1:
-            raise ValueError('expects one reviewed guarded compute stage and exact terminal path')
-        if spec['resource_envelope']['gpu_s']!=item['gpu_s'] or not 0<item['gpu_s']<=cap:
+        if spec['cwd']!=str(ROOT) or not spec.get('terminal_receipt') or len(spec['stages'])!=1 or spec.get('gpu') is not False:
+            raise ValueError('one protected extraction-only wrapper exercising its own lock, exact terminal path required')
+        if gpu_seconds(spec)!=item['gpu_s'] or not 0<item['gpu_s']<=cap:
             raise ValueError('no budget widening or unsigned GPU envelope')
+        signature=item['extraction_argv']
+        if (not isinstance(signature,list) or signature!=spec['stages'][0]['argv']
+            or not any(isinstance(x,str) and x in ('dispatch-gpu','dispatch-extract','extract-only') for x in signature)):
+            raise ValueError('root must pin a reviewed extraction-only argv; no synchronous scoring path')
         if item['section']==1:
-            if path!=CORRECTED_CROP or item['sha256']!=NEW_CROP_SHA or spec['id']!=CROP:
-                raise ValueError('wrong independent original-ID crop replacement')
+            if not path.parent.name.startswith(CROP+'-') or item['sha256'] in (OLD_CROP_SHA,SYNCHRONOUS_CROP_SHA) or spec['id']!=CROP:
+                raise ValueError('wrong independent original-ID crop replacement (old synchronous entry forbidden)')
         elif spec.get('authorization')!=AUTH:
             raise ValueError('new independent spec authorization must match the current instruction')
+        if item['section']==3 and (path!=KNOWN3 or item['sha256']!=KNOWN3_SHA):
+            raise ValueError('outside explicitly reviewed §3 image-presence extraction')
         specs.append(spec)
     if len({s['id'] for s in specs})!=3 or len({s['directory'] for s in specs})!=3:
         raise ValueError('owners must supply independent run/spec identities')
