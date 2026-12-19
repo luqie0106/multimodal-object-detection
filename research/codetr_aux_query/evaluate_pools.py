@@ -76,3 +76,30 @@ def evaluate_matching(core, ref_bank, treatment, expected_ref, release, guard):
                      per_class=v['per_class'].tolist(),
                      **(dict(paired=core.delta(v,all_ap['REF'])) if a!='REF' else {}))
                      for a,v in all_ap.items()})
+
+
+def evaluate_native(core, treatment, guard):
+    """Signs and formal whole strict AP from the same immutable candidate bank."""
+    from e05_competition_eval import Box,top_predictions,score_competition
+    if set(treatment)!=set(core.stems):raise ValueError('incomplete same native AP universe')
+    _,gt,*_=core.evaluation()
+    banks={k:{} for k in ('Q_native','Q32','ATSS_native','RoI_native','J_ATSS','J_RoI','U')}
+    for i,s in enumerate(core.stems):
+        if i%30==0:guard()
+        z=treatment[s];h,w,*_=z['valid_and_original_hw']
+        def box(raw,c,p):
+            x,y,X,Y=map(float,raw[:4])
+            return Box(int(c),((x+X)/(2*w),(y+Y)/(2*h),(X-x)/w,(Y-y)/h),float(p))
+        for k in ('Q_native','Q32','ATSS_native','RoI_native'):
+            d=z[k+'__xyxy_score']
+            banks[k][s]=top_predictions([box(v,c,v[-1]) for v,c in zip(d,z[k+'__labels'])])
+        q,j=packet_rows(z,Box)
+        for k in ('J_ATSS','J_RoI'):
+            vals=[r.box for r in j if r.ids[0].startswith(k+':')]
+            banks[k][s]=top_predictions(core.nms(vals,.7))
+        banks['U'][s]=top_predictions(core.nms([r.box for r in q if r.box.confidence>=.001]+[r.box for r in j],.7))
+    result={}
+    for k,b in banks.items():
+        guard()
+        result[k]=score_competition(gt,b)
+    return result
