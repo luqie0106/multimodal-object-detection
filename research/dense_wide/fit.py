@@ -48,6 +48,8 @@ def guarded(permit,out,stage):
     if not permit or not permit.is_file():raise PermissionError('await separate owner GPU approval and exact native enrollment')
     os.chdir(RUN)
     p=json.loads(permit.read_text()); token=os.getenv('MMD_QUEUE_RUN_TOKEN')
+    fusion=Path.home()/'miniconda3/envs/fusion'
+    assert Path(sys.executable)==fusion/'bin/python' and Path(sys.prefix)==fusion and p['fusion_python']==sys.executable
     assert p['scope']==PLAN['scope'] and p['mode']==stage and p['out']==str(out)
     assert p['owner_gpu_authorized'] is True and p['owner_approval'].startswith('Sentinel_')
     assert p['gpu_s']==3900 and p['prep_only'] is False and p['contract_sha256']==sha(BASE/'contract.json')

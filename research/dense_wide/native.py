@@ -1,4 +1,4 @@
-"""One sealed W job after true B/hold, no queue writes or generic resume."""
+"""One W night retry inside the existing fail-forward worker. Never writes its queue."""
 from __future__ import annotations
 import fcntl, importlib.util, json, math, os, re, shutil, subprocess as sp, sys, time
 from pathlib import Path
@@ -9,7 +9,7 @@ from rolling import publish, attempt_stem, ENDS
 ROOT=Path.home()/'projects/mmd'
 OLD_TASK='astra-dense1400-wide-960x1728-7569-20261219a'
 OLD_HOLD=OLD_TASK+'-owner-hold'
-TASK=OLD_TASK+'-import-r1'
+TASK=OLD_TASK+'-night-fusion-r1'
 OUT=ROOT/'runs/research'/TASK
 SRC=OUT/'source'
 RESULT=OUT/'result'
@@ -18,13 +18,12 @@ LOCK=ROOT/'runs/ops/mmd-next-stage-20261209.gpu.lock'
 CPU_GUARD=ROOT/'runs/ops/cpu-sidecar-guard-20261217a'
 HOST=ROOT/'runs/ops/recovery-memory-v1-20261218a/admission.py'
 HOST_SHA='8eb2ff11951dd32dc4b09abfd09b5bae6a08848889b02f65f8711ec4a9d34042'
-PY=ROOT/'.r45-envs/ltdetr/bin/python'
+FUSION=Path.home()/'miniconda3/envs/fusion'
+PY=FUSION/'bin/python'
+NIGHT=ROOT/'runs/ops/training-queue/deploy-night-minimal-20261219a-r1/queue.py'
+NIGHT_SHA='323a37eb7db20d27d6a0082b4ae55895afcf929dd867ca5b059f76a0d92cbffe'
+AUTH='Sentinel_e21ebeb436d0819180e26975c8660b95'
 OLD_APPROVAL='Sentinel_348afa3cefbc8191807b5ae7365966a8'
-B='astra-codetr-b50-e20-hold-day-20261219a-r1'
-B_HOLD='owner-day-approved-postgpu-hold-2-20261219a'
-FOLLOW=ROOT/'runs/ops/training-queue/day-approved-follow-20261219a-driver-quota-r2/follow.py'
-FOLLOW_SHA='f7afbdc14516ab4328a0c10ea38b44f3957bf926d89ebbf66f9f83ce1f78fd28'
-CPU_UNIT='mmd-'+TASK+'-qualify.service'
 UNIT={k:'mmd-'+TASK+'-'+k+'.service' for k in ('fit','export')}
 FILES=('native.py','fit.py','geometry.py','rolling.py','export.py','contract.json')
 GPU_S=3900
@@ -36,14 +35,11 @@ OLD_READY='ea46e9cf0995b08085c7266f75c18e7512a9d40872e731de9e1b9b688aacca22'
 OLD_CPU='062e6b7ff76290f717b2be95f4e9fccf85e4ad91437c9af8939928e96cdf3d74'
 OLD_TERM='c6d4d60ff96bdce62ec500ee95b7440cbf6a3e4ec19d569d41065e9ca978b92b'
 HOLD_TERM='9c002cc1535f2deb21789b190506add603959ed422b0056010c684f7fd46576b'
-Q208_SHA='bf7d4d58a6a8edc381af2cf9a6e803aa3c6d47ccff1e6bcdfab95ed54eb93ed7'
 LEAVES={'fit':'e228af9d5ff6eaf8d376ac4bca60593a23e87ba5cb46d84b583f1fc3f5899338',
         'export':'d81a00c3f4428673ba1cfe3347f2392cbe817868329659dda5348fc0906ebda2'}
 DRAIN=28
-ABS_STOP=1797688800
 G=1<<30
-CPU_MAX=2560<<20
-EXPECTED=dict(gpu_seconds=GPU_S,hard_stop_utc=ABS_STOP,steps=7569,cuda_reserved_bytes=int(6.8*G),
+EXPECTED=dict(gpu_seconds=GPU_S,steps=7569,cuda_reserved_bytes=int(6.8*G),
               host_cap_bytes=9*G,new_disk_bytes=2*G,swap_bytes=0)
 
 def must(x,msg):
@@ -59,49 +55,22 @@ def row(q,id):
     must(len(choices)==1,'wrong exact prior/native task '+id)
     return choices[0]
 
-FOLLOW_NATIVE=None
-def native_comparator():
-    global FOLLOW_NATIVE
-    if FOLLOW_NATIVE is None:
-        exact(FOLLOW,FOLLOW_SHA)
-        s=importlib.util.spec_from_file_location('w_original_native_follow_proof',FOLLOW)
-        f=importlib.util.module_from_spec(s);s.loader.exec_module(f)
-        # Native follow imports its verified queue.py as "queue". Torch's CPU
-        # entry needs Python's actual stdlib module, not the live queue module.
-        old_path=sys.path[:]; old_stdlib=sys.modules.pop('queue',None)
-        try:n=f.native()
-        finally:
-            sys.path[:]=old_path
-            sys.modules.pop('queue',None)
-            if old_stdlib is not None:sys.modules['queue']=old_stdlib
-        FOLLOW_NATIVE=(f,n)
-    return FOLLOW_NATIVE
-
-def actual_b(q):
-    """Latest owner contract: true clean B/native manual hold, no B fitness/AP gate."""
-    b=row(q,B); h=row(q,B_HOLD)
-    must(q['pause_policy']['system'] is None,'native system hold has not resolved')
-    f,n=native_comparator()
-    b_proof=f.terminal(n,b)
-    h_proof=f.terminal(n,h,hold=True)
-    hp=Path(h['spec']['terminal_receipt'])
-    ht=bind(hp,h_proof['formal_terminal']['sha256'])
-    must(ht['outcome']=='COMPLETE' and ht['reason']=='SCOPED_OWNER_BARRIER_ONLY' and ht['preceding']==B
-         and ht['preceding_formal_terminal']==b_proof['formal_terminal']
-         and ht['preceding_task_outcome']==b_proof['outcome'],'wrong exact B hold ancestry')
-    return dict(b=b_proof,hold=h_proof)
+def fusion():
+    # The base Conda prefix is the approved runtime for parent and all leaves.
+    must(Path(sys.executable)==PY and Path(sys.prefix)==FUSION and sys.version_info[:2]==(3,10),
+         'fusion must be invoked by exact absolute Python, never an old alias')
 
 
-def idle(q):
-    return (q['paused'] is True and q['pause_policy']['manual'] is True and q['pause_policy']['system'] is None
-            and not q.get('release_fence') and not any(x['status']=='running' for x in q['tasks']))
+def window(policy, now=None):
+    now=time.time() if now is None else now
+    return policy['not_before_utc']<=now and policy['hard_stop_utc']-now>=REMAINING_GPU_S+DRAIN
+
 
 def cgroup():
     return Path('/sys/fs/cgroup')/next(x[3:].lstrip('/') for x in Path('/proc/self/cgroup').read_text().splitlines() if x.startswith('0::'))
 
 def sha_files():return {k:sha(SRC/k) for k in FILES}
-def enough_wall(now=None):
-    return ABS_STOP-(time.time() if now is None else now)>=REMAINING_GPU_S+DRAIN
+
 def host():
     exact(HOST,HOST_SHA)
     m=importlib.util.spec_from_file_location('w_native_existing_host_guard',HOST)
@@ -112,81 +81,96 @@ def resource(c):
     return dict(cpu_s=int(cpu['usage_usec'])/1e6,memory_peak=p('memory.peak'),swap=p('memory.swap.current'))
 
 def prior_w(q):
-    f,n=native_comparator()
+    # Historical released rows are provenance, not night dependencies.
     x,h=row(q,OLD_TASK),row(q,OLD_HOLD)
-    must(len(q['tasks']) in (208,210) and q['tasks'][206:208]==[x,h]
-         and x['status']=='failed' and x['task_outcome']=='ENGINEERING_FAILURE','wrong original W native outcome')
-    xp=f.terminal(n,x); hp=f.terminal(n,h,hold=True)
-    must(xp['formal_terminal']['sha256']==OLD_TERM and hp['formal_terminal']['sha256']==HOLD_TERM,
-         'wrong original terminal/hold bytes')
+    must(x['status']=='failed' and x['task_outcome']=='ENGINEERING_FAILURE' and h['status']=='done'
+         and x.get('release_proof',{}).get('safe') is True and h.get('release_proof',{}).get('safe') is True
+         and not x.get('pid') and not h.get('pid'),'wrong original W native outcome/release')
+    xf,hf=x['formal_terminal'],h['formal_terminal']
+    must(xf['kind']==hf['kind']=='fresh' and xf['sha256']==OLD_TERM and hf['sha256']==HOLD_TERM
+         and Path(xf['path'])==OLD/'gpu-terminal.json','wrong original W terminal/hold bytes')
     t=bind(OLD/'gpu-terminal.json',OLD_TERM)
-    z=bind(Path(hp['formal_terminal']['path']),HOLD_TERM)
+    z=bind(Path(hf['path']),HOLD_TERM)
     must(t['verified_gpu_release'] is True and t['gpu_lock_seconds']==PARENT_GPU_S
          and t['outcome']=='ENGINEERING_OR_BUDGET_STOP' and t['fit']=={'terminal_sha256':None}
          and t['export']=={} and t['returncodes']=={'fit':1}
-         and z['preceding']==OLD_TASK and z['preceding_formal_terminal']==xp['formal_terminal']
+         and z['preceding']==OLD_TASK and z['preceding_formal_terminal']==xf
          and z['preceding_task_outcome']=='ENGINEERING_FAILURE','bad cumulative debit/release or hold ancestry')
     must((OLD/'result').is_dir() and not any((OLD/'result').iterdir())
-         and sha(OLD/'fit.log')=='ba9fb6557871ab53c29210706313a67763a1778bfd862135c3ede5ede70d61c2'
-         and 'AttributeError: module \'importlib\' has no attribute \'util\'' in (OLD/'fit.log').read_text(),
+         and sha(OLD/'fit.log')=='ba9fb6557871ab53c29210706313a67763a1778bfd862135c3ede5ede70d61c2',
          'original execution not proven before first update')
-    return dict(w=xp,hold=hp)
+    return dict(w=xf,hold=hf)
 
 def approval(digest):
     a=bind(OUT/'approval.json',digest)
-    must(set(a)=={'authorization','scope','task_id','queue208_sha256','prior_gpu_lock_s'}
-         and re.fullmatch(r'Sentinel_[0-9a-f]{32}',a['authorization'])
-         and a['authorization']!=OLD_APPROVAL and a['scope']=='ONE_W_IMPORT_RETRY'
-         and a['task_id']==TASK and a['queue208_sha256']==Q208_SHA
-         and a['prior_gpu_lock_s']==PARENT_GPU_S,'missing exact separately approved retry')
+    must(set(a)=={'authorization','scope','task_id','after','prior_gpu_lock_s','window_unix','fusion_python','night_worker_sha256'}
+         and a['authorization']==AUTH and a['scope']=='W_NIGHT_FUSION_FROM_ORIGINAL_EMA'
+         and a['task_id']==TASK and a['prior_gpu_lock_s']==PARENT_GPU_S
+         and a['fusion_python']==str(PY) and a['night_worker_sha256']==NIGHT_SHA,
+         'missing exact W component of owner-approved night plan')
+    w=a['window_unix'];chain=a['after']
+    must(set(w)=={'not_before_utc','hard_stop_utc'}
+         and all(type(v) in (int,float) and math.isfinite(v) for v in w.values())
+         and w['not_before_utc']<w['hard_stop_utc']
+         and isinstance(chain,list) and 1<=len(chain)<=2 and len(set(chain))==len(chain)
+         and all(isinstance(x,str) and re.fullmatch(r'[A-Za-z0-9_.-]+',x) for x in chain)
+         and TASK not in chain,'night window or ordered actual predecessors absent')
+    exact(NIGHT,NIGHT_SHA)
     return a
 
 def assets(q):
     old=bind(OLD/'ready.json',OLD_READY)
     c=bind(OLD/'whole-image-cpu-preflight.json',OLD_CPU)
     must(old['authorization']==OLD_APPROVAL and old['whole_image_cpu_preflight_sha256']==OLD_CPU
-         and old['scope']==EXPECTED and old['b_release']==actual_b(q)
          and c['outcome']=='W_TRUE_WHOLE_MODEL_CPU_IMAGE_PASS' and c['gpu_used'] is False
-         and c['source']==old['source'],'wrong original W parent')
+         and c['input_shape']==[3,960,1728] and c['raw_top300']==300 and c['source']==old['source'],
+         'wrong independently witnessed original W architecture/data')
     for stage,h in LEAVES.items():
         d=bind(COLD/f'{stage}.linux.jsonl',h)
         must(d['outcome']=='W_TRUE_CUDA_HIDDEN_CHILD_IMPORT_PASS' and d['stage']==stage
-             and d['cuda_initialized'] is False and d['weights_or_images_read'] is False,'wrong actual leaf cold receipt')
+             and d['cuda_initialized'] is False and d['weights_or_images_read'] is False,'wrong archived clean-leaf proof')
     return prior_w(q)
 
 def plan(commit,auth_sha):
+    fusion()
     must(Path(__file__).resolve().parent==SRC and os.getenv('CUDA_VISIBLE_DEVICES')==''
          and re.fullmatch(r'[0-9a-f]{40}',commit),'wrong deployed snapshot')
-    q=bind(Q,Q208_SHA);must(idle(q) and enough_wall(),'requires exact manual safe Q208 and sufficient wall')
-    a=approval(auth_sha); old=assets(q)
-    publish(OUT/'ready.json',dict(outcome='W_TRUE_CPU_READY_ONLY',commit=commit,source=sha_files(),
-      prior_w=old,old_ready_sha256=OLD_READY,parent_budget_s=PARENT_GPU_S,scope=EXPECTED,
-      whole_image_cpu_preflight_sha256=OLD_CPU,authorization=a['authorization'],approval_sha256=auth_sha))
+    q=read(Q);a=approval(auth_sha)
+    must(not any(x['spec']['id']==TASK for x in q['tasks'])
+         and time.time()+REMAINING_GPU_S+DRAIN<a['window_unix']['hard_stop_utc'],'already attempted or stale night window')
+    old=assets(q)  # read-only audit of small prior evidence; never waits for H or L outcome
+    publish(OUT/'ready.json',dict(outcome='W_NIGHT_COLD_SEALED_FOR_INDEPENDENT_REVIEW',commit=commit,
+      source=sha_files(),prior_w=old,old_ready_sha256=OLD_READY,parent_budget_s=PARENT_GPU_S,scope=EXPECTED,
+      whole_image_cpu_preflight_sha256=OLD_CPU,original_linux_leaf_receipts=LEAVES,
+      authorization=a['authorization'],approval_sha256=auth_sha,fusion_python=str(PY),window_unix=a['window_unix']))
 
 def ready(tag):
+    fusion()
     must(Path(__file__).resolve().parent==SRC,'incorrect source deployment')
-    y=bind(OUT/'ready.json',tag)
-    a=approval(y['approval_sha256'])
-    must(y['scope']==EXPECTED and y['authorization']==a['authorization'] and y['source']==sha_files()
+    y=bind(OUT/'ready.json',tag);a=approval(y['approval_sha256'])
+    must(y['scope']==EXPECTED and y['authorization']==AUTH and y['source']==sha_files()
          and y['prior_w']==assets(read(Q)) and y['old_ready_sha256']==OLD_READY
-         and y['parent_budget_s']==PARENT_GPU_S and y['whole_image_cpu_preflight_sha256']==OLD_CPU,
-         'wrong frozen W retry/authority/parent')
+         and y['parent_budget_s']==PARENT_GPU_S and y['whole_image_cpu_preflight_sha256']==OLD_CPU
+         and y['fusion_python']==str(PY) and y['window_unix']==a['window_unix'],
+         'wrong exact night retry/authority/parent')
     return y
 
 def spec(tag):
     y=bind(OUT/'ready.json',tag)
     a=approval(y['approval_sha256'])
     return dict(id=TASK,directory=str(OUT/'fifo'),cwd=str(ROOT),gpu=True,authorized=True,
-        authorization=a['authorization'],after=[OLD_HOLD],terminal_receipt=str(OUT/'gpu-terminal.json'),
+        authorization=AUTH,after=a['after'],terminal_receipt=str(OUT/'gpu-terminal.json'),
         complete_outcomes=['BOUNDARY_HOLD','W_FIT_SEALED_EXPORT_DEPENDENCY_BLOCKED'],
         stages=[dict(name='wide_dense1400_fit_and_detached_h600_export',
-          argv=['/usr/bin/python3','-Bu',str(SRC/'native.py'),'gpu',tag])],
-        env=dict(CUDA_VISIBLE_DEVICES='',PYTHONDONTWRITEBYTECODE='1'))
+          argv=[str(PY),'-Bu',str(SRC/'native.py'),'gpu',tag])],
+        env=dict(CUDA_VISIBLE_DEVICES='',PYTHONDONTWRITEBYTECODE='1',PYTHONNOUSERSITE='1',PYTHONPATH=''))
 
 def signed_spec(tag):
-    ready(tag); q=bind(Q,Q208_SHA)
-    must(idle(q) and enough_wall(),'stale or nonexclusive W dispatch window')
+    y=ready(tag);q=read(Q)
+    must(not any(x['spec']['id']==TASK for x in q['tasks'])
+         and time.time()+REMAINING_GPU_S+DRAIN<y['window_unix']['hard_stop_utc'],'stale or previously scheduled W')
     publish(OUT/'fifo-spec.json',spec(tag))
+
 
 def driver():
     mem=cmd('nvidia-smi','--query-gpu=memory.used','--format=csv,noheader,nounits',time_s=5)
@@ -230,12 +214,12 @@ def genuine_row(tag,dispatcher_pid=None):
         return r
 
 
-def stage_permit(stage,tag,deadline):
+def stage_permit(stage,tag,deadline,hard_stop):
     c=read(SRC/'contract.json')
     publish(OUT/f'{stage}-permit.json',dict(scope=c['scope'],mode=stage,out=str(RESULT),owner_gpu_authorized=True,
         owner_approval=spec(tag)['authorization'],gpu_s=GPU_S,prep_only=False,contract_sha256=sha(SRC/'contract.json'),
         source_files={k:sha(SRC/k) for k in ('fit.py','geometry.py','rolling.py','export.py')},
-        batch=1,gpu_vendor='TX_RTX5050_ONLY',task_id=TASK,parent_budget_s=PARENT_GPU_S,wall_deadline_utc_s=ABS_STOP-DRAIN,
+        batch=1,gpu_vendor='TX_RTX5050_ONLY',task_id=TASK,parent_budget_s=PARENT_GPU_S,wall_deadline_utc_s=hard_stop-DRAIN,fusion_python=str(PY),
         deadline_monotonic=deadline,ready_sha256=tag))
 
 def fit_assets():
@@ -261,25 +245,27 @@ def verify_h600(fit):
     return dict(sha256=sha(s),**{'bank':v})
 
 def service(stage,tag):
+    fusion()
     r=genuine_row(tag)
     if stage not in UNIT:raise RuntimeError('wrong child role')
     must(cgroup().name==UNIT[stage] and os.getenv('INVOCATION_ID'),'no exact persistent systemd leaf')
-    ready(tag)
+    y=ready(tag);hard_stop=y['window_unix']['hard_stop_utc']
     stop_mono=float(os.environ['W_NATIVE_HARD_MONO'])
     must(math.isfinite(stop_mono) and time.monotonic()<stop_mono,'native budget expired')
     permit=OUT/f'{stage}-permit.json'
     a=read(permit)
-    must(a['deadline_monotonic']==stop_mono and a['ready_sha256']==tag,'wrong exact child permit')
+    must(a['deadline_monotonic']==stop_mono and a['ready_sha256']==tag and
+         a['wall_deadline_utc_s']==hard_stop-DRAIN and a['fusion_python']==str(PY),'wrong exact child permit')
     guard=host().RuntimeGuard(lambda m:print(m,flush=True))
     script={'fit':'fit.py','export':'export.py'}[stage]
     with (OUT/f'{stage}.log').open('x') as lf:
-        with sp.Popen([sys.executable,'-Bu',str(SRC/script),'--permit',str(permit),'--out',str(RESULT)],
+        with sp.Popen([str(PY),'-Bu',str(SRC/script),'--permit',str(permit),'--out',str(RESULT)],
                stdout=lf,stderr=sp.STDOUT,env={**os.environ,'CUDA_VISIBLE_DEVICES':'0',
                      'W_NATIVE_PARENT_PID':str(r['pid']),'W_NATIVE_LEAF_UNIT':UNIT[stage]}) as child:
             try:
                 while child.poll() is None:
                     guard.check()
-                    must(min(stop_mono-time.monotonic(),ABS_STOP-DRAIN-time.time())>3,'W lease expired')
+                    must(min(stop_mono-time.monotonic(),hard_stop-DRAIN-time.time())>3,'W lease expired')
                     if stage=='export':must(not Path(os.environ['MMD_PAUSE_FILE']).is_file(),'owner paused native export')
                     time.sleep(1)
                 return child.returncode
@@ -290,21 +276,24 @@ def service(stage,tag):
                     except sp.TimeoutExpired:child.kill();child.wait(timeout=2)
 
 def dispatch(tag):
-    began=time.monotonic();lag=0.; safe=False; errors=[]; codes={}; fit={}; ex={}; stats={}; dr={}
+    began=time.monotonic();lag=0.; safe=False; errors=[]; codes={}; fit={}; ex={}; stats={}; dr={}; hard_stop=0.
     try:
-        must(os.getenv('CUDA_VISIBLE_DEVICES')=='' and enough_wall(),'late or nonisolated native launch')
+        fusion()
+        y=ready(tag);hard_stop=y['window_unix']['hard_stop_utc']
+        must(os.getenv('CUDA_VISIBLE_DEVICES')=='' and window(y['window_unix']),'late or nonisolated native launch')
         r=genuine_row(tag,dispatcher_pid=os.getpid())
         fd=int(os.environ['MMD_GPU_LOCK_FD'])
         must(os.path.samestat(os.fstat(fd),LOCK.stat()),'parent inherited lock differs')
         fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
         lag=max(0.,time.time()-r['started'])
-        stop_mono=began+min(REMAINING_GPU_S-lag,ABS_STOP-time.time())-DRAIN
-        left=lambda:min(stop_mono-time.monotonic(),ABS_STOP-DRAIN-time.time())
-        y=ready(tag); fs=OUT/'fifo-spec.json'
+        stop_mono=began+min(REMAINING_GPU_S-lag,hard_stop-time.time())-DRAIN
+        left=lambda:min(stop_mono-time.monotonic(),hard_stop-DRAIN-time.time())
+        fs=OUT/'fifo-spec.json'
         review=read(OUT/'independent-review.json')
         must(review['outcome']=='INDEPENDENT_PASS_W_NATIVE_PRECHECK' and review['source_commit']==y['commit']
             and review['ready_sha256']==tag and review['fifo_spec_sha256']==sha(fs)
-            and review['whole_image_cpu_preflight_sha256']==y['whole_image_cpu_preflight_sha256'] and read(fs)==spec(tag),
+            and review['whole_image_cpu_preflight_sha256']==y['whole_image_cpu_preflight_sha256']
+            and review['fusion_python']==str(PY) and read(fs)==spec(tag),
             'independent seal or exact spec missing')
         must(driver()['idle'] and shutil.disk_usage(OUT).free>=EXPECTED['new_disk_bytes'],
              'driver busy/resources not released or storage short')
@@ -317,10 +306,10 @@ def dispatch(tag):
                 memory_limit=9*G,minimum_memory=9*G,swap_limit=0,requested_swap=0)
             ttl=int(left())
             deadline(20,'too late after host qualification')
-            stage_permit(stage,tag,stop_mono)
+            stage_permit(stage,tag,stop_mono,hard_stop)
             env={k:os.environ[k] for k in ('MMD_QUEUE_RUN_TOKEN','MMD_GPU_LOCK_FD','MMD_PAUSE_FILE')}
             env.update(CUDA_VISIBLE_DEVICES='',PYTHONDONTWRITEBYTECODE='1',PYTHONNOUSERSITE='1',
-                HF_HUB_OFFLINE='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',
+                HF_HUB_OFFLINE='1',PYTHONPATH='',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',
                 W_NATIVE_HARD_MONO=str(stop_mono))
             opt=['Type=exec','Nice=19','IOSchedulingClass=idle','UMask=0077','CPUAccounting=yes','CPUQuota=200%',
                  'CPUAffinity=2 3','KillMode=control-group','TimeoutStopSec=4s','OOMPolicy=kill','Restart=no',
@@ -350,7 +339,7 @@ def dispatch(tag):
             try:fit=fit_assets()
             except Exception as e:errors.append('fit status '+repr(e))
         elapsed=lag+time.monotonic()-began
-        valid=safe and elapsed+PARENT_GPU_S<=GPU_S and time.time()<ABS_STOP
+        valid=safe and elapsed+PARENT_GPU_S<=GPU_S and time.time()<hard_stop
         def state():
             if not valid:return 'RESOURCES_UNVERIFIED_OR_BUDGET_STOP'
             if ex and codes.get('export')==0:return 'COMPLETE'
@@ -361,7 +350,7 @@ def dispatch(tag):
         outcome=state()
         rc=0 if outcome in ('COMPLETE','BOUNDARY_HOLD','W_FIT_SEALED_EXPORT_DEPENDENCY_BLOCKED') else (1 if safe else 77)
         publish(OUT/'gpu-terminal.json',dict(outcome=outcome,exit_code=rc,gpu_lock_seconds=elapsed,gpu_seconds_cap=GPU_S,parent_budget_s=PARENT_GPU_S,cumulative_gpu_lock_seconds=elapsed+PARENT_GPU_S,
-                verified_gpu_release=safe,hard_stop_utc=ABS_STOP,fit=fit,export=ex,services=stats,driver=dr,
+                verified_gpu_release=safe,hard_stop_utc=hard_stop,fusion_python=str(PY),fit=fit,export=ex,services=stats,driver=dr,
                 returncodes=codes,errors=errors,scoring_started=False,h600_labels_read=False,test1000_read=False))
     return rc
 
