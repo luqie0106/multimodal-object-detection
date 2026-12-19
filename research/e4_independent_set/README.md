@@ -47,16 +47,20 @@ separately reviewed 61.8-parent candidate and practical production budget.
 
 ## Cold deployment and remaining gate
 
-The exact executable TX release is `5e877eb54628170839538f164510eab84b003d2d`,
-READY `fa1b0184057c23347a56d1ff19bd698941134ead43e5b5457079c9e93764cc92`.
+The exact executable TX release is `aef72086863b82e36d0fb93ab915f71d7c2793ab`,
+READY `4bcacccafca3886640c74ac8ef70e33fce69710ac179d43e38b187b3c070d621`.
 On TX, the exact planned production Python imported the genuine official
 historical matched scorer and its legacy source namespace. A Python audit
 hook denied prediction archives, label files, evaluation images, model
 weights and other payload opens during that cold command. Receipt
-`2510bf4c22b14b20acd4855be2a2a20fc615aea4cd40696e513aff785abe2e77`.
+`cd52fb686ddc0bf05fa19428b35883163c0a698ab1dfcd635196a23290d60a8b`.
 Three Mac fixture tests pass; no real images, weights or AP represented.
 A prior unregistered preparation was retired rather than overwrite the
 staged folder after discovering a legacy module-name collision.
+
+The original CPU reserve accepts only its declared logical core range.
+E4 admits only CPU 5 or 6 as the sole operator measures; CPU 13 is not a
+valid reservation, even though it may be the SMT sibling of CPU 5.
 
 Mac-local is missing 82.34 MB of exact ORD ledger, 16.08 MB of prepared
 R45Final LT, 5.54 MB of exact mature REF and the original guarded TX scoring
