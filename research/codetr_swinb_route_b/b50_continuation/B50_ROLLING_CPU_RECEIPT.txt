@@ -1,0 +1,30 @@
+/ /dev/sda1 ext4
+1f809f497a81eb886f4e6abdac032099a95270f82939a65e1e06079cb117959b  b50_continue.py
+696eaab81ef0aaf5156023f292da8a502b065bc607256e983d7514856b44929a  test_rolling_checkpoint_cpu.py
+test_budget_failure_before_and_after_write_does_not_publish (test_atomic_checkpoint_cpu.BTests) ... ok
+test_complete_receipt_is_non_overwriting_but_progress_updates (test_atomic_checkpoint_cpu.BTests) ... ok
+test_directory_guard_blocks_two_writers_without_a_file_claim (test_atomic_checkpoint_cpu.BTests) ... ok
+test_directory_or_symlink_named_log_is_not_diagnostic (test_atomic_checkpoint_cpu.BTests) ... ok
+test_linux_publish_never_replaces_new_empty_directory (test_atomic_checkpoint_cpu.BTests) ... ok
+test_no_renameat2_is_fail_closed (test_atomic_checkpoint_cpu.BTests) ... ok
+test_non_diagnostics_block_reuse_before_pending (test_atomic_checkpoint_cpu.BTests) ... ok
+test_real_cpu_pair_with_all_original_logs (test_atomic_checkpoint_cpu.BTests) ... ok
+test_write_failure_leaves_only_pending_and_refuses_auto_retry (test_atomic_checkpoint_cpu.BTests) ... ok
+test_actual_epoch_end_link_refuses_preoccupied_destination (test_atomic_checkpoint_cpu.LTests) ... ok
+test_actual_publisher_and_dispatch_reject_incomplete_normal_failure (test_atomic_checkpoint_cpu.LTests) ... ok
+test_actual_worker_inner_save_does_not_scan_logs_or_clobber (test_atomic_checkpoint_cpu.LTests) ... ok
+test_record_existing_weakness_forged_l_receipt_is_only_marker_check (test_atomic_checkpoint_cpu.LTests) ... ok
+test_actual_partial_block_reader_uses_sealed_pin_and_original_absolute_clock (test_rolling_checkpoint_cpu.RollingTest) ... ok
+test_directory_fsync_error_atomic_exchange_rolls_back (test_rolling_checkpoint_cpu.RollingTest) ... ok
+test_disk_budget_prevents_touching_prior_latest (test_rolling_checkpoint_cpu.RollingTest) ... ok
+test_failed_write_cannot_replace_epoch_11 (test_rolling_checkpoint_cpu.RollingTest) ... ok
+test_invalid_deserialized_state_leaves_old_checkpoint (test_rolling_checkpoint_cpu.RollingTest) ... ok
+test_old_latest_inode_mutation_and_overlapping_writer_refuse (test_rolling_checkpoint_cpu.RollingTest) ... ok
+test_real_epoch_11_then_12_overwrite_and_restore_full_contract (test_rolling_checkpoint_cpu.RollingTest) ... ok
+test_terminal_archive_real_hardlink_and_immutable (test_rolling_checkpoint_cpu.RollingTest) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.844s
+
+OK
+user=1.73, sys=0.27, wall=2.01, RSS_KiB=716996, exit=0

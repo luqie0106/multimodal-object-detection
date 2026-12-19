@@ -140,7 +140,7 @@ class BTests(unittest.TestCase):
         with self.assertRaisesRegex(TimeoutError,'too near cap'):self.save()
         self.assertFalse(self.pending())
         self.clock.update(deadline=time.monotonic()+120,disk_cap=1)
-        with self.assertRaisesRegex(TimeoutError,'resource envelope'):self.save()
+        with self.assertRaisesRegex(OSError,'disk envelope'):self.save()
         self.assertEqual(len(self.pending()),1)
         self.assertFalse((self.out/'epoch-20').exists())
         self.assertFalse((self.pending()[0]/'manifest.json').exists())

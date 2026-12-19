@@ -3,7 +3,7 @@ import argparse,ctypes,fcntl,json,math,os,re,shutil,stat,sys,time,uuid
 from pathlib import Path
 from b50_guard import (B,ROOT,INITIAL,B_KERNEL,GPU_LOCK,check,read,sha,terminal,
                      use_original,clock,order_digest,rows_for_epoch,
-                     STEPS_PER_EPOCH,END_STEP,legacy_state_contract,numeric_state_checks)
+                     STEPS_PER_EPOCH,END_STEP,legacy_state_contract,numeric_state_checks,check_rng_layout)
 
 TODAY_B_APPROVALS={
     'Sentinel_bcdaffc3f99c81918487e4563cc89e9d','Sentinel_f6f84dffc7088191a5074f0ba501a7d0',
@@ -50,11 +50,20 @@ def segment_approval(path,digest,out):
         raise ValueError('independent frozen continuation code differs')
     out=out.resolve()
     if (str(out)!=p['output'] or not out.is_relative_to(ROOT/'runs/research')
-        or out.is_relative_to(B) or out.is_relative_to(INITIAL)):
+        or out.is_relative_to(B) or out.is_relative_to(INITIAL)
+        or out.is_relative_to(ROOT/'runs/research/astra-codetr-swinb-b50-continue-20261218a')):
         raise ValueError('need separate new output directory, never overwrite #147')
     start,target=p['prior_epoch'],p['target_epoch']
-    if (start,target) not in ((10,20),(20,30),(30,40),(40,50)) or p['max_updates']!=END_STEP:
-        raise ValueError('one fixed 10-epoch segment of planned 28,000 extra updates')
+    rolling=p.get('prior_kind')=='sealed_rolling_resume'
+    exact_block=(start,target) in ((10,20),(20,30),(30,40),(40,50))
+    in_block=(target in (20,30,40,50) and target-10<start<target)
+    if (p.get('checkpoint_policy')!='B50_ATOMIC_EVERY_COMPLETED_EPOCH_V1'
+        or p.get('prior_kind') not in ('sealed_rolling_resume','sealed_ordinary_boundary')
+        or not ((in_block or (exact_block and start>10)) if rolling else exact_block) or p['max_updates']!=END_STEP):
+        raise ValueError('fixed 10-epoch block or an explicitly signed partial-block rolling boundary')
+    if rolling and not all(re.fullmatch('[a-f0-9]{64}',p.get(k,'')) for k in
+                           ('prior_checkpoint_sha256','prior_rolling_release_sha256')):
+        raise ValueError('missing independent prior rolling file and stopped systemd release pins')
     if not 0<p['segment_gpu_seconds']<=TRAIN_GPU_LIMIT or not 0<=p['previous_total_gpu_seconds']<TRAIN_GPU_LIMIT:
         raise ValueError('bad cumulative training clock')
     if p['segment_gpu_seconds']+p['previous_total_gpu_seconds']>TRAIN_GPU_LIMIT:
@@ -95,9 +104,31 @@ def latest_payload(p,b10,fp,signed_identity,rows,rs):
             raise ValueError('does not consume exact B10 actual resume state')
         st=torch.load(b10.resume,map_location='cpu',mmap=True,weights_only=True)
         return st,legacy_state_contract(b10,st,rows),True
-    prior=Path(p['prior_checkpoint']).resolve(strict=True)
+    prior=Path(p['prior_checkpoint'])
+    if not prior.is_absolute() or prior.is_symlink():raise ValueError('require independently pinned regular prior checkpoint')
+    prior=prior.resolve(strict=True)
     if not prior.is_relative_to(ROOT/'runs/research') or prior.is_relative_to(B):
         raise ValueError('prior milestone must belong to proved isolated continuation')
+    if p.get('prior_kind')=='sealed_rolling_resume':
+        if prior.name!='latest.ckpt' or prior.parent==Path(p['output']).resolve():
+            raise ValueError('recovery must read the pinned prior latest in its own stopped run')
+        source=read(check(prior.parent.parent/'fit-release.json',p['prior_rolling_release_sha256']))
+        if (source.get('outcome') not in ('ENGINEERING_OR_RESOURCE_STOP','B50_EXACT_BLOCK_AND_SAFE_RELEASE')
+            or source.get('gpu_released') is not True or type(source.get('exit_code')) is not int
+            or source.get('epoch',0)<p['prior_epoch']):
+            raise ValueError('prior rolling source lacks a pinned stopped systemd release')
+        q=check(prior,p['prior_checkpoint_sha256'])
+        st=torch.load(q,map_location='cpu',mmap=True,weights_only=True)
+        validate_rolling(st,signed_identity,p['prior_epoch'],rows,sha(B/'code'/'formal_transfer.py'))
+        if st['rolling']['kind']=='full_final_endpoint':
+            if source['epoch']!=p['prior_epoch']:
+                raise ValueError('full rolling checkpoint is not the prior block terminal')
+            model_state=st.pop('model_full')
+            st['active']={k:v for k,v in model_state.items() if k in {n for g in st['group_names'] for n in g}}
+            st['buffers']={k:v for k,v in model_state.items() if k in st['buffer_names']}
+        elif source['epoch']==p['prior_epoch']:
+            raise ValueError('unexpected compact representation at a declared terminal epoch')
+        return st,signed_identity,False
     rec=read(check(prior.parent/'manifest.json',p['prior_manifest_sha256']))
     if rec['completed_epoch']!=p['prior_epoch'] or rec['ckpt_sha256']!=p['prior_checkpoint_sha256']:
         raise ValueError('prior approved milestone contract differs')
@@ -110,63 +141,225 @@ def latest_payload(p,b10,fp,signed_identity,rows,rs):
     return st,signed_identity,False
 
 
-def _checkpoint_slot_is_clear(fd, *, ignore=None):
+def _checkpoint_slot_is_clear(fd, *, ignore=None,allow_latest=False):
     # Ignore only actual diagnostics (never symlinks or directories) and the
     # caller's own pending directory immediately before publishing.
     for name in os.listdir(fd):
         if name==ignore:
             continue
-        diagnostic=name in ('restored.json','progress.json') or re.fullmatch(r'epoch-[0-9]{2}-log\.json',name)
+        diagnostic=(allow_latest and name=='latest.ckpt') or name in ('restored.json','progress.json') or re.fullmatch(r'epoch-[0-9]{2}-log\.json',name)
         if not diagnostic or not stat.S_ISREG(os.stat(name,dir_fd=fd,follow_symlinks=False).st_mode):
             raise FileExistsError('refuse checkpoint write into occupied block: '+name)
 
 
-def _publish_checkpoint(fd, staged, final):
+def _rename_flags(fd, staged, final, flag):
     # os.rename() is unsafe here: on Linux, it replaces an existing empty
     # directory. All real releases are on Linux; unsupported filesystems or
     # libc fail closed, with no overwrite-capable fallback.
     rename=getattr(ctypes.CDLL(None,use_errno=True),'renameat2',None)
     if rename is None:
-        raise OSError('checkpoint publishing needs renameat2(RENAME_NOREPLACE)')
+        raise OSError('checkpoint publishing needs renameat2(RENAME_NOREPLACE/RENAME_EXCHANGE)')
     rename.argtypes=(ctypes.c_int,ctypes.c_char_p,ctypes.c_int,ctypes.c_char_p,ctypes.c_uint)
     rename.restype=ctypes.c_int
-    if rename(fd,os.fsencode(staged),fd,os.fsencode(final),1):  # RENAME_NOREPLACE
+    if rename(fd,os.fsencode(staged),fd,os.fsencode(final),flag):
         e=ctypes.get_errno()
         raise OSError(e,os.strerror(e),final)
 
 
-def _write_private_torch_file(torch, obj, p):
+def _publish_checkpoint(fd, staged, final):
+    _rename_flags(fd,staged,final,1)  # RENAME_NOREPLACE
+
+
+def disk_bytes(path):
+    # Hard links to the final full resume do not occupy a second copy.
+    unique={}
+    for p in path.rglob('*'):
+        x=p.lstat()
+        if stat.S_ISREG(x.st_mode):unique[(x.st_dev,x.st_ino)]=x.st_size
+    return sum(unique.values())
+
+
+def _write_private_torch_file(torch, obj, p, *, headroom=None):
     # The enclosing directory is still unpublished. O_EXCL avoids replacing
     # even a stray artifact inside it, and a partial write stays unsealed.
+    class Bounded:
+        def __init__(self,f,cap):self.f=f;self.left=cap;self.name=f.name
+        def write(self,buf):
+            if len(buf)>self.left:raise OSError('checkpoint serialization would exceed remaining disk envelope')
+            n=self.f.write(buf)
+            if n!=len(buf):raise OSError('checkpoint short write')
+            self.left-=n
+            return n
+        def flush(self):return self.f.flush()
+    if headroom is not None and headroom<=0:raise OSError('no remaining checkpoint disk envelope')
     with p.open('xb') as f:
-        torch.save(obj,f);f.flush();os.fsync(f.fileno())
+        torch.save(obj,f if headroom is None else Bounded(f,headroom))
+        f.flush();os.fsync(f.fileno())
 
 
-def save_pair(out,epoch,model,opt,identity,ft,rs,rows,moment_digest,counters,guards):
+def _roll_context(epoch, rows, transform, opt):
+    grad_clock=clock(epoch)
+    sampler=dict(seed=46,epoch_order_sha=order_digest(rows,epoch+1),transform_sha=transform)
+    lr=dict(policy_sha=sha(Path(__file__)),next_global_update=grad_clock['global_updates'],
+            last_group_lrs=[g['lr'] for g in opt.param_groups])
+    return grad_clock,sampler,lr
+
+
+def validate_rolling(st, ident, epoch, rows, transform, *, require_cuda=True):
+    import torch
+    a=st['rolling']; r=st['rng']; lr=st['scheduler']
+    groups=st['optimizer']['param_groups']
+    if (st['schema']!='b10-compact-resume-v1' or st['identity']!=ident
+        or st['clock']!=clock(epoch) or st['completed_epoch']!=epoch
+        or st['sampler']!={'seed':46,'epoch_order_sha':order_digest(rows,epoch+1),'transform_sha':transform}
+        or lr['policy_sha']!=sha(Path(__file__)) or lr['next_global_update']!=epoch*STEPS_PER_EPOCH
+        or lr['last_group_lrs']!=[g['lr'] for g in groups]
+        or a.get('epoch')!=epoch or a.get('ema')!='DISABLED_ORIGINAL'
+        or a.get('scaler')!='DISABLED_ORIGINAL_BF16' or a.get('pending_accumulation')!=0
+        or not re.fullmatch('[a-f0-9]{64}',st['source_checkpoint_sha256'])
+        or not re.fullmatch('[a-f0-9]{64}',st['frozen_fingerprint'])):
+        raise ValueError('rolling epoch, identity or absolute training-state contract differs')
+    if not all(g['lr']==g['initial_lr']*fraction(epoch*STEPS_PER_EPOCH-1) for g in groups):
+        raise ValueError('serialized AdamW group scheduler is not the fixed continuity point')
+    if require_cuda:check_rng_layout(r)
+    if (not isinstance(r['python'],tuple) or len(r['python'])!=3
+        or len(r['numpy'])!=5 or r['numpy'][0]!='MT19937' or len(r['numpy'][1])!=624
+        or not torch.is_tensor(r['cpu']) or r['cpu'].dtype!=torch.uint8
+        or r['cpu'].device.type!='cpu'):
+        raise ValueError('incomplete Python/NumPy/Torch RNG state')
+    names=st['group_names']
+    if len(names)!=len(groups) or any(len(g['params'])!=len(n) for g,n in zip(groups,names)):
+        raise ValueError('AdamW groups do not bind original live parameter identities')
+    table={i:n for g,nn in zip(groups,names) for i,n in zip(g['params'],nn)}
+    if len(table)!=sum(len(n) for n in names) or len(set(table.values()))!=len(table):
+        raise ValueError('non-bijective optimizer parameter mapping')
+    if a['kind']=='compact_reconstructable':
+        model=st['active']
+        if 'model_full' in st or set(model)!=set(table.values()) or set(model)&set(st['buffers']):
+            raise ValueError('rolling active/buffer state not complete')
+        tensors={**model,**st['buffers']}
+    elif a['kind']=='full_final_endpoint':
+        model=st['model_full']
+        if not set(table.values())<=set(model) or not set(st['buffer_names'])<=set(model):
+            raise ValueError('rolling final full model state not complete')
+        tensors=dict(model)
+    else:raise ValueError('unknown rolling checkpoint representation')
+    mo=st['optimizer']['state']
+    if not mo or not set(mo)<=set(table):raise ValueError('no real AdamW moments')
+    for i,v in mo.items():
+        if set(v)!={'step','exp_avg','exp_avg_sq'} or v['step'].numel()!=1:
+            raise ValueError('incomplete AdamW step/moments')
+        u=v['step'].item()
+        if not 1<=u<=st['clock']['global_updates'] or int(u)!=u:
+            raise ValueError('AdamW step out of range')
+        for key in ('exp_avg','exp_avg_sq'):
+            t=v[key]
+            if t.shape!=model[table[i]].shape or t.dtype!=torch.float32:
+                raise ValueError('AdamW shape/dtype drift')
+            tensors[(i,key)]=t
+    for v in tensors.values():
+        if not torch.is_tensor(v) or v.device.type!='cpu':
+            raise ValueError('checkpoint includes a non-CPU tensor entry')
+        if v.is_floating_point() and not torch.isfinite(v).all().item():
+            raise ValueError('checkpoint includes non-finite tensor values')
+    return a
+
+
+def _publish_latest(fd,pending,had_old):
+    # Exchange atomically so the old inode remains at the private pending name
+    # until the directory fsync establishes new durability.
+    if had_old:_rename_flags(fd,pending,'latest.ckpt',2)  # RENAME_EXCHANGE
+    else:_publish_checkpoint(fd,pending,'latest.ckpt')
+    try:
+        os.fsync(fd)
+        if had_old:os.unlink(pending,dir_fd=fd)
+    except OSError:
+        if had_old:_rename_flags(fd,pending,'latest.ckpt',2)
+        else:_rename_flags(fd,'latest.ckpt',pending,1)
+        os.fsync(fd)
+        raise
+
+
+def save_rolling(out,epoch,model,opt,identity,rs,rows,previous_hash,guards,*,full,expected=None,cuda=True):
+    import torch
+    t0=time.monotonic()
+    if not 0<guards['disk_cap'] or guards['deadline']-t0<45:
+        raise TimeoutError('insufficient existing rolling save envelope')
+    fd=os.open(out,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+    try:
+        fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        _checkpoint_slot_is_clear(fd,allow_latest=expected is not None)
+        current=out/'latest.ckpt'
+        if expected is not None:
+            now=current.lstat()
+            if (now.st_dev,now.st_ino,now.st_size,now.st_mtime_ns)!=tuple(expected['stamp']) or expected['epoch']!=epoch-1:
+                raise ValueError('latest checkpoint inode or monotonic epoch changed')
+        name=f'.latest-{epoch:02d}-{uuid.uuid4().hex}.part';tmp=out/name
+        transform=sha(B/'code'/'formal_transfer.py')
+        g,s,lr=_roll_context(epoch,rows,transform,opt)
+        state=rs.pack(model,opt,identity,g,s,lr,cuda=cuda)
+        state.update(completed_epoch=epoch,source_checkpoint_sha256=previous_hash,
+                     scheduler_expression='B50 absolute continuous rate(.10→.50 over 700 then cosine .10 at 34999)',
+                     rolling=dict(kind='full_final_endpoint' if full else 'compact_reconstructable',epoch=epoch,
+                                  ema='DISABLED_ORIGINAL',scaler='DISABLED_ORIGINAL_BF16',pending_accumulation=0))
+        if full:
+            state['buffer_names']=list(state.pop('buffers'));state.pop('active')
+            state['model_full']={k:v.detach().cpu() for k,v in model.state_dict().items()}
+        _write_private_torch_file(torch,state,tmp,headroom=guards['disk_cap']-disk_bytes(out)-1_048_576)
+        del state
+        before=tmp.stat()
+        st=torch.load(tmp,map_location='cpu',weights_only=True,mmap=True)
+        validate_rolling(st,identity,epoch,rows,transform,require_cuda=cuda)
+        del st
+        dg=sha(tmp);now=tmp.stat()
+        if (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns)!=(now.st_dev,now.st_ino,now.st_size,now.st_mtime_ns):
+            raise ValueError('candidate rolling checkpoint changed while verifying')
+        if time.monotonic()>guards['deadline']-6:
+            raise TimeoutError('epoch save exceeded closure deadline; retain prior latest')
+        _checkpoint_slot_is_clear(fd,ignore=name,allow_latest=expected is not None)
+        if expected is not None:
+            prior=current.lstat()
+            if (prior.st_dev,prior.st_ino,prior.st_size,prior.st_mtime_ns)!=tuple(expected['stamp']):
+                raise ValueError('prior latest inode changed while writing')
+        _publish_latest(fd,name,expected is not None)
+        return dict(epoch=epoch,sha256=dg,bytes=now.st_size,wall_s=time.monotonic()-t0,
+                    stamp=[now.st_dev,now.st_ino,now.st_size,now.st_mtime_ns],
+                    kind='full_final_endpoint' if full else 'compact_reconstructable')
+    finally:os.close(fd)
+
+
+def save_pair(out,epoch,model,opt,identity,ft,rs,rows,moment_digest,counters,guards,*,rolling=None):
     import torch
     fd=os.open(out,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
     try:
         fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        _checkpoint_slot_is_clear(fd)
+        _checkpoint_slot_is_clear(fd,allow_latest=rolling is not None)
         if guards['deadline']-time.monotonic()<45:
             raise TimeoutError('too near cap for safely sealed checkpoint pair')
         pending=f'.epoch-{epoch:02d}.pending-{uuid.uuid4().hex[:8]}'
         os.mkdir(pending,mode=0o700,dir_fd=fd)
         d=out/pending
-        grad_clock=clock(epoch)
-        src=sha(B/'code'/'formal_transfer.py')
-        s=dict(seed=46,epoch_order_sha=order_digest(rows,epoch+1),transform_sha=src)
-        lr=dict(policy_sha=sha(Path(__file__)),next_global_update=grad_clock['global_updates'],last_group_lrs=[x['lr'] for x in opt.param_groups])
-        state=rs.pack(model,opt,identity,grad_clock,s,lr,cuda=True)
-        state['buffer_names']=list(state.pop('buffers'));state.pop('active')
-        state['model_full']={k:v.detach().cpu() for k,v in model.state_dict().items()}
-        state['completed_epoch']=epoch
-        state['source_checkpoint_sha256']=moment_digest
-        state['scheduler_expression']='B50 absolute continuous rate(.10→.50 over 700 then cosine .10 at 34999)'
         ck=d/'resume-full.ckpt'; native=d/'native.pth'
-        _write_private_torch_file(torch,state,ck)
-        _write_private_torch_file(torch,state['model_full'],native)
-        total=sum(x.stat().st_size for x in out.rglob('*') if x.is_file())
+        if rolling is None:
+            grad_clock,s,lr=_roll_context(epoch,rows,sha(B/'code'/'formal_transfer.py'),opt)
+            state=rs.pack(model,opt,identity,grad_clock,s,lr,cuda=True)
+            state['buffer_names']=list(state.pop('buffers'));state.pop('active')
+            state['model_full']={k:v.detach().cpu() for k,v in model.state_dict().items()}
+            state['completed_epoch']=epoch
+            state['source_checkpoint_sha256']=moment_digest
+            state['scheduler_expression']='B50 absolute continuous rate(.10→.50 over 700 then cosine .10 at 34999)'
+            _write_private_torch_file(torch,state,ck,headroom=guards['disk_cap']-disk_bytes(out)-1_048_576)
+        else:
+            latest=check(out/'latest.ckpt',rolling['sha256'])
+            if rolling['epoch']!=epoch or rolling['kind']!='full_final_endpoint':
+                raise ValueError('only the verified terminal rolling file can be archived as endpoint')
+            now=latest.lstat()
+            if (now.st_dev,now.st_ino,now.st_size,now.st_mtime_ns)!=tuple(rolling['stamp']):
+                raise ValueError('terminal rolling inode changed')
+            state=torch.load(latest,weights_only=True,map_location='cpu',mmap=True)
+            os.link(latest,ck)  # unique immutable alias; future latest replacements never touch its bytes
+        _write_private_torch_file(torch,state['model_full'],native,headroom=guards['disk_cap']-disk_bytes(out)-1_048_576)
+        total=disk_bytes(out)
         if total>guards['disk_cap'] or time.monotonic()>guards['deadline']-6:
             raise TimeoutError('phase exceeded resource envelope; do not publish pending checkpoint')
         manifest=dict(completed_epoch=epoch,updates=epoch*STEPS_PER_EPOCH,ckpt_sha256=sha(ck),pth_sha256=sha(native),
@@ -179,7 +372,7 @@ def save_pair(out,epoch,model,opt,identity,ft,rs,rows,moment_digest,counters,gua
         final=f'epoch-{epoch:02d}'
         # Detect any other checkpoint artifact that arrived during the write.
         # Ignore only our own pending directory in this second check.
-        _checkpoint_slot_is_clear(fd,ignore=pending)
+        _checkpoint_slot_is_clear(fd,ignore=pending,allow_latest=rolling is not None)
         _publish_checkpoint(fd,pending,final)
         os.fsync(fd)
         return manifest
@@ -233,6 +426,7 @@ def resume_and_fit(a):
                  exact_model_profile=PROFILE,diagnostic='restored_without_optimizer_reset'))
     rs.restore_rng(state,cuda=True)
     del state
+    last_saved=None
     for epoch in range(epoch0+1,target+1):
         ordinal,flip=rows_for_epoch(rows,epoch)
         if len({r['id'] for r in ordinal})!=1400:
@@ -272,16 +466,26 @@ def resume_and_fit(a):
                      dispatch=dict(fused_msda.COUNTS)),replace=True)
         if step!=epoch*STEPS_PER_EPOCH:raise ValueError('wrong continuous optimizer clock')
         reserve=1.15*(time.monotonic()-start)/STEPS_PER_EPOCH*((target-epoch)*STEPS_PER_EPOCH)+45
-        if deadline_left(dl)<reserve:raise TimeoutError('empirical segment projection no longer fits hard cap')
+        epoch_wall=time.monotonic()-start
+        if (fused_msda.COUNTS.get('cpu_reference',0) or not fused_msda.COUNTS.get('fused_forward')
+            or not fused_msda.COUNTS.get('fused_backward')):
+            raise ValueError('original real CUDA dispatch lost before epoch seal')
+        del feed,d
+        saved=save_rolling(out,epoch,model,opt,ident,rs,rows,p['prior_checkpoint_sha256'],
+              dict(deadline=dl,disk_cap=p['disk_cap_bytes']),full=epoch==target,expected=last_saved)
+        last_saved=saved
         tick(out/f'epoch-{epoch:02d}-log.json',dict(epoch=epoch,global_updates=step,images=1400,
-             epoch_wall=time.monotonic()-start,sha_order=order_digest(rows,epoch),peak_reserved=torch.cuda.max_memory_reserved()))
+             epoch_wall=epoch_wall,sha_order=order_digest(rows,epoch),peak_reserved=torch.cuda.max_memory_reserved(),
+             latest_sha256=saved['sha256'],latest_bytes=saved['bytes'],checkpoint_wall_s=saved['wall_s']))
+        if deadline_left(dl)<reserve+(target-epoch)*1.2*saved['wall_s']:
+            raise TimeoutError('empirical segment projection including epoch saves no longer fits hard cap')
     torch.cuda.synchronize()
     ops=dict(fused_msda.COUNTS)
     if ops.get('cpu_reference',0) or not ops.get('fused_forward') or not ops.get('fused_backward'):
         raise ValueError('true fused path lost')
     result=save_pair(out,target,model,opt,ident,ft,rs,rows,p['prior_checkpoint_sha256'],
           dict(wall=time.monotonic()-t0,peak_reserved=torch.cuda.max_memory_reserved(),kernel=ops,adam=state_meta),
-          dict(deadline=dl,disk_cap=p['disk_cap_bytes']))
+          dict(deadline=dl,disk_cap=p['disk_cap_bytes']),rolling=last_saved)
     tick(out/'complete.json',result)
 
 
