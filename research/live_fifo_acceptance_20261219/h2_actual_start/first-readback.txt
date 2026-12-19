@@ -1,0 +1,15 @@
+2026-12-19T15:00:25+08:00
+mmd-h2x-e10-15h-gate-20261219a.timer ActiveState=inactive	SubState=dead	InvocationID=	LastTriggerUSec=	Result=success	
+mmd-h2x-e10-15h-gate-20261219a.service ActiveState=inactive	SubState=dead	InvocationID=	MainPID=0	Result=success	ExecMainStatus=0	
+mmd-training-queue.service ActiveState=active	SubState=running	InvocationID=e76a550bf5ee4c8391481f555f14f3cd	MainPID=7908	Result=success	ExecMainStatus=0	
+mmd-afternoon-native-follow-20261219a.service ActiveState=active	SubState=running	InvocationID=5fbf7ee395334430a9d39667a1d5f301	MainPID=58888	Result=success	ExecMainStatus=0	
+mmd-astra-h2x-step52-e10-20261219a-train.service ActiveState=active	SubState=running	InvocationID=b1111a4face245acbab6a48b9abd7878	MainPID=65244	Result=success	ExecMainStatus=0	
+mmd-astra-h2x-step52-e10-20261219a-export.service ActiveState=inactive	SubState=dead	InvocationID=	MainPID=0	Result=success	ExecMainStatus=0	
+Q 200 {'manual': False, 'system': None} fence {'id': 'astra-h2x-step52-e10-20261219a', 'gpu': True, 'pgid': 65226}
+199 astra-h2x-step52-e10-20261219a {'status': 'running', 'pid': 65226, 'started': 1797663603.8648283, 'stage': 0, 'exit_code': None, 'task_outcome': None, 'formal_terminal': None}
+200 h2x-step52-e10-post-gpu-manual-hold-20261219a {'status': 'queued', 'pid': None, 'started': None, 'stage': 0, 'exit_code': None, 'task_outcome': None, 'formal_terminal': None}
+generated [('restore.json', 496), ('cpu-restore-service.log', 343), ('cpu-restore-reserve.json', 200), ('train.log', 0), ('train-resource.jsonl', 1006), ('updates.jsonl', 2168)]
+event updates.jsonl first {"step": 53, "loss": 47.48838806152344, "grad_before_clip": 844.427001953125, "wall_s": 3.265712455000539, "lrs": [6.625000000000001e-07, 6.625000000000001e-07, 2.6500000000000004e-05, 2.6500000000000004e-05, 7.95e-05, 7.95e-05]} last {"step": 62, "loss": 47.60886001586914, "grad_before_clip": 960.9470825195312, "wall_s": 0.5441780260007363, "lrs": [7.750000000000001e-07, 7.750000000000001e-07, 3.1e-05, 3.1e-05, 9.3e-05, 9.3e-05]}
+2026-12-19T13:59:26+08:00 luqie-TX-linux systemd[7502]: mmd-h2x-e10-15h-gate-20261219a.service: RuntimeMaxSec= has no effect in combination with Type=oneshot. Ignoring.
+2026-12-19T15:00:00+08:00 luqie-TX-linux systemd[7502]: Starting mmd-h2x-e10-15h-gate-20261219a.service - [systemd-run] /bin/bash /home/luqie/projects/mmd/runs/ops/training-queue/h2x-e10-15h-only-20261219a/fire.sh...
+2026-12-19T15:00:03+08:00 luqie-TX-linux systemd[7502]: Finished mmd-h2x-e10-15h-gate-20261219a.service - [systemd-run] /bin/bash /home/luqie/projects/mmd/runs/ops/training-queue/h2x-e10-15h-only-20261219a/fire.sh.
