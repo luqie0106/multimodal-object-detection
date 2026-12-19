@@ -1,7 +1,7 @@
 """Frozen W full training, no entry without a future separately signed native scope."""
 from pathlib import Path
 from uuid import uuid4
-import argparse, fcntl, importlib, json, math, os, sys, time
+import argparse, fcntl, importlib, importlib.util, json, math, os, sys, time
 from geometry import HW, exact, install_encoder, update_config, verify_layout, verify_batch, preload, decoded, sha
 from rolling import ENDS,attempt_stem,check_room,publish,seal
 
@@ -69,11 +69,7 @@ def guarded(permit,out,stage):
     assert cg.name==os.environ['W_NATIVE_LEAF_UNIT'] and os.getenv('INVOCATION_ID')
     assert int((cg/'memory.max').read_text())<=PLAN['max_host_gib']*(1<<30)
     assert int((cg/'memory.swap.max').read_text())==0
-    hs=exact(RUN/'runs/ops/recovery-memory-v1-20261218a/admission.py',
-             '8eb2ff11951dd32dc4b09abfd09b5bae6a08848889b02f65f8711ec4a9d34042')
-    spec=importlib.util.spec_from_file_location('wide_existing_runtime_protection',hs)
-    hm=importlib.util.module_from_spec(spec);spec.loader.exec_module(hm)
-    host=hm.RuntimeGuard(lambda r:print(json.dumps(r),flush=True))
+    host=load_runtime_guard()(lambda r:print(json.dumps(r),flush=True))
     mon=float(os.environ['W_NATIVE_HARD_MONO']);assert math.isfinite(mon) and p['deadline_monotonic']==mon
     before=-1.
     def remain(reserve=10):
@@ -95,6 +91,15 @@ def guarded(permit,out,stage):
     remain(30)
     return remain
 
+def load_runtime_guard(path=None):
+    # Both real native leaves call this loader in a fresh Linux interpreter.
+    if path is None:path=RUN/'runs/ops/recovery-memory-v1-20261218a/admission.py'
+    hs=exact(path,'8eb2ff11951dd32dc4b09abfd09b5bae6a08848889b02f65f8711ec4a9d34042')
+    spec=importlib.util.spec_from_file_location('wide_existing_runtime_protection',hs)
+    hm=importlib.util.module_from_spec(spec);spec.loader.exec_module(hm)
+    return hm.RuntimeGuard
+
+
 def legacy():
     for p,digest in DEPENDENCY_SHA.items():exact(p,digest)
     exact(OLD/'paired.py','e5ef64b2a15cdc75f16f85c3736263859a675d2b216373a7a0be032a655299eb')
@@ -102,6 +107,39 @@ def legacy():
     exact(OLD/'border_resize.py','081cb0ed3c9c3f182cbfc102630e8a2422960e37cd53dad744e582400abf19f9')
     sys.path[:0]=[str(OLD),str(DENSE),str(SRC)]
     return importlib.import_module('paired'),importlib.import_module('contract')
+
+def cpu_import_check(stage):
+    # Diagnostic argv only: exercises the actual child loader/imports, not
+    # admission, any training or GPU permission. No image or weight is loaded.
+    if os.getenv('CUDA_VISIBLE_DEVICES')!='' or 'MMD_QUEUE_RUN_TOKEN' in os.environ:
+        raise PermissionError('use a separately CUDA-hidden cold CPU process without a native token')
+    t=time.monotonic()
+    cls=load_runtime_guard()
+    runtime=cls(lambda m:None)
+    if not callable(runtime.check) or runtime.last is not None:raise RuntimeError('wrong guard import')
+    old,origin=legacy()
+    import torch
+    from engine.core import YAMLConfig
+    from engine.edgecrafter.hybrid_encoder import HybridEncoder
+    if stage=='fit':
+        from admission_core import capture_rng_state,restore_rng_state
+        from train_admission import verify_raw_loss_guard,seed_all
+        from formal_loop import TrainingGuard
+        from border_resize import install
+        syms=(YAMLConfig,HybridEncoder,old.batches,origin.final_from_receipt,capture_rng_state,
+              restore_rng_state,verify_raw_loss_guard,seed_all,TrainingGuard,install)
+    elif stage=='export':
+        from ecdet_adapter import native_to_rows,nms_top100
+        from engine.edgecrafter.postprocessor import PostProcessor
+        syms=(YAMLConfig,HybridEncoder,PostProcessor,native_to_rows,nms_top100)
+    else:raise ValueError(stage)
+    if torch.cuda.is_initialized() or not all(map(callable,syms)):
+        raise RuntimeError('invalid CUDA-hidden child import closure')
+    print(json.dumps(dict(outcome='W_TRUE_CUDA_HIDDEN_CHILD_IMPORT_PASS',stage=stage,
+        clean_python=sys.version.split()[0],exe=sys.executable,guard=cls.__module__,
+        interface=[x.__name__ for x in syms],cuda_initialized=False,weights_or_images_read=False,
+        state_written=False,wall_s=time.monotonic()-t)),flush=True)
+
 
 def config(original,out,device='cuda'):
     from engine.core import YAMLConfig
@@ -291,5 +329,7 @@ def fit(permit,out):
         matched_1280_exposure_identity=True,fit_mode_ema=PLAN['steps'],exit_code=0))
 
 if __name__=='__main__':
+    if sys.argv[1:]==['--cpu-import-check']:
+        cpu_import_check('fit');raise SystemExit(0)
     p=argparse.ArgumentParser();p.add_argument('--permit',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
     a=p.parse_args();fit(a.permit,a.out)

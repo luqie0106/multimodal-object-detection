@@ -1,7 +1,7 @@
 """W native H600 bank; no GT here, no production path."""
-import argparse, gzip, hashlib, json, os, time
+import argparse, gzip, hashlib, json, os, sys, time
 from pathlib import Path,PurePosixPath
-from fit import RUN,PLAN,legacy,guarded,config
+from fit import RUN,PLAN,legacy,guarded,config,cpu_import_check
 from geometry import HW,exact,sha,verify_layout,verify_batch,decoded
 from rolling import publish,fsync_dir
 
@@ -105,5 +105,7 @@ def export(permit,out):
         canvas=list(HW),raw_rows=sum(map(len,merged['raw'].values())),native_rows=sum(map(len,merged['native'].values())),
         reserved_bytes=torch.cuda.max_memory_reserved(),h600_labels_opened=False,test1000_read=False))
 if __name__=='__main__':
+    if sys.argv[1:]==['--cpu-import-check']:
+        cpu_import_check('export');raise SystemExit(0)
     p=argparse.ArgumentParser();p.add_argument('--permit',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
     a=p.parse_args();export(a.permit,a.out)

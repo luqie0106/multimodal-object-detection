@@ -51,3 +51,18 @@ hard window edges, clean B-failure admissibility through the legacy comparator
 boundary, hold/label mismatch rejection, and fail-closed undeployed READY.
 Original real CPU encoder and rolling receipts are in README. There is no
 true TX CPU qualification, GPU task, or production outcome in this archive.
+
+## #207 engineering correction (no automatic retry)
+
+The actual native fit subprocess exited before its first update because
+`importlib.util` had not been explicitly loaded by its clean Python process.
+The earlier full-image CPU check took a different path. Both real children
+now share the explicitly imported, byte-pinned existing host guard loader.
+In the original TX interpreter, independently run `fit.py
+--cpu-import-check` and `export.py --cpu-import-check` with CUDA hidden,
+PYTHONNOUSERSITE=1, without a native queue token or any model/image inputs.
+These exercise the actual CLI and same loader plus real first-stage
+dependency interfaces; they do not start training, export or GPU. A successful
+isolated Mac `python -S` guard-load probe is not a TX receipt. Preserve #207
+and its 11.809 leased seconds; this change creates neither a native recovery
+release nor an authorization to retry.
