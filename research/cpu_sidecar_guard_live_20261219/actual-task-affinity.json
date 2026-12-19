@@ -1,0 +1,34 @@
+{
+  "real_ns": 1797658048891195285,
+  "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-ecdet-x-context-paired-20261219a-r1-gpu.service",
+  "actual_task_affinity": {
+    "41256": {
+      "Name": "python",
+      "State": "S (sleeping)",
+      "PPid": "7502",
+      "Cpus_allowed_list": "2-3",
+      "Threads": "1"
+    },
+    "45027": {
+      "Name": "python",
+      "State": "R (running)",
+      "PPid": "41256",
+      "Cpus_allowed_list": "2-3",
+      "Threads": "8"
+    },
+    "45079": {
+      "Name": "pt_data_worker",
+      "State": "S (sleeping)",
+      "PPid": "45027",
+      "Cpus_allowed_list": "2-3",
+      "Threads": "3"
+    },
+    "45080": {
+      "Name": "pt_data_worker",
+      "State": "S (sleeping)",
+      "PPid": "45027",
+      "Cpus_allowed_list": "2-3",
+      "Threads": "3"
+    }
+  }
+}

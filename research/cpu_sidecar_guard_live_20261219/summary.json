@@ -1,0 +1,1184 @@
+{
+  "window_local": [
+    "2026-12-19T13:27:00+08:00",
+    "2026-12-19T13:28:00+08:00"
+  ],
+  "status_invocation": {
+    "ActiveState": "active",
+    "InvocationID": "ac72469ba4b941a8a69c4884d20a7036",
+    "MainPID": "41256",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/mmd-ecdet-x-context-paired-20261219a-r1-gpu.service",
+    "CPUQuotaPerSecUSec": "2s",
+    "CPUQuotaPeriodUSec": "infinity",
+    "AllowedCPUs": ""
+  },
+  "result_class": "ACTUAL_READ_ONLY_WINDOW_SAME_ACTIVE_TRAIN_IDENTITY",
+  "interval_counters": [
+    {
+      "seconds": 9.996899553,
+      "cpu": {
+        "cpu": [
+          8.510105750578813,
+          0.0688317376885051
+        ],
+        "cpu0": [
+          0.6993006993006993,
+          0.0
+        ],
+        "cpu1": [
+          1.9057171514543632,
+          0.10030090270812438
+        ],
+        "cpu2": [
+          33.4,
+          0.7
+        ],
+        "cpu3": [
+          96.28140703517587,
+          0.3015075376884422
+        ],
+        "cpu4": [
+          1.6032064128256514,
+          0.0
+        ],
+        "cpu5": [
+          0.40080160320641284,
+          0.0
+        ],
+        "cpu6": [
+          0.5015045135406219,
+          0.0
+        ],
+        "cpu7": [
+          0.4995004995004995,
+          0.0999000999000999
+        ],
+        "cpu8": [
+          0.10020040080160321,
+          0.0
+        ],
+        "cpu9": [
+          0.1001001001001001,
+          0.0
+        ],
+        "cpu10": [
+          0.2,
+          0.0
+        ],
+        "cpu11": [
+          0.1,
+          0.0
+        ],
+        "cpu12": [
+          0.20040080160320642,
+          0.0
+        ],
+        "cpu13": [
+          0.2002002002002002,
+          0.0
+        ],
+        "cpu14": [
+          0.1001001001001001,
+          0.0
+        ],
+        "cpu15": [
+          0.1001001001001001,
+          0.0
+        ]
+      },
+      "cgroups": [
+        {
+          "path": "user.slice/user-1000.slice/user@1000.service/app.slice/mmd-ecdet-x-context-paired-20261219a-r1-gpu.service",
+          "actual_cores": 1.2929730794505263,
+          "quota": "200000 100000",
+          "cpuset": "",
+          "periods": 100,
+          "throttled": 1,
+          "throttled_usec": 981,
+          "psi_delta_pct": 0.22988127347046874
+        },
+        {
+          "path": "user.slice/user-1000.slice/user@1000.service/app.slice",
+          "actual_cores": 1.2955107662468677,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.22961118973243722
+        },
+        {
+          "path": "user.slice/user-1000.slice/user@1000.service",
+          "actual_cores": 1.2984684832713551,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.23148176969584078
+        },
+        {
+          "path": "user.slice/user-1000.slice",
+          "actual_cores": 1.3136254826186708,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.22802069660847377
+        },
+        {
+          "path": "user.slice",
+          "actual_cores": 1.31364088739484,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.22964119903666297
+        }
+      ],
+      "sys_cpu_psi_interval_pct": 0.2549690518031756,
+      "pswp": {
+        "pswpin": 0,
+        "pswpout": 0
+      },
+      "disk_sector_diff": {
+        "read": 261064,
+        "write": 448
+      }
+    },
+    {
+      "seconds": 10.000001316,
+      "cpu": {
+        "cpu": [
+          8.52781079897391,
+          0.06882312456985547
+        ],
+        "cpu0": [
+          0.40080160320641284,
+          0.0
+        ],
+        "cpu1": [
+          2.1042084168336674,
+          0.10020040080160321
+        ],
+        "cpu2": [
+          33.6,
+          0.8
+        ],
+        "cpu3": [
+          96.99097291875627,
+          0.30090270812437314
+        ],
+        "cpu4": [
+          0.7014028056112225,
+          0.0
+        ],
+        "cpu5": [
+          0.5994005994005994,
+          0.0
+        ],
+        "cpu6": [
+          0.7021063189568706,
+          0.0
+        ],
+        "cpu7": [
+          0.3003003003003003,
+          0.0
+        ],
+        "cpu8": [
+          0.3003003003003003,
+          0.0
+        ],
+        "cpu9": [
+          0.3,
+          0.0
+        ],
+        "cpu10": [
+          0.0,
+          0.0
+        ],
+        "cpu11": [
+          0.1001001001001001,
+          0.0
+        ],
+        "cpu12": [
+          0.1998001998001998,
+          0.0
+        ],
+        "cpu13": [
+          0.0999000999000999,
+          0.0
+        ],
+        "cpu14": [
+          0.2,
+          0.0
+        ],
+        "cpu15": [
+          0.0,
+          0.0
+        ]
+      },
+      "cgroups": [
+        {
+          "path": "user.slice/user-1000.slice/user@1000.service/app.slice/mmd-ecdet-x-context-paired-20261219a-r1-gpu.service",
+          "actual_cores": 1.3023323286130655,
+          "quota": "200000 100000",
+          "cpuset": "",
+          "periods": 100,
+          "throttled": 1,
+          "throttled_usec": 1001,
+          "psi_delta_pct": 0.3781499502354665
+        },
+        {
+          "path": "user.slice/user-1000.slice/user@1000.service/app.slice",
+          "actual_cores": 1.3051760282388347,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.38033994994726256
+        },
+        {
+          "path": "user.slice/user-1000.slice/user@1000.service",
+          "actual_cores": 1.308504527800804,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.38163994977618254
+        },
+        {
+          "path": "user.slice/user-1000.slice",
+          "actual_cores": 1.3248263256528554,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.3730799509026784
+        },
+        {
+          "path": "user.slice",
+          "actual_cores": 1.3248108256548954,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.37420995075397046
+        }
+      ],
+      "sys_cpu_psi_interval_pct": 0.3943999480969668,
+      "pswp": {
+        "pswpin": 0,
+        "pswpout": 0
+      },
+      "disk_sector_diff": {
+        "read": 115816,
+        "write": 288
+      }
+    },
+    {
+      "seconds": 10.000001477,
+      "cpu": {
+        "cpu": [
+          8.469911172275742,
+          0.018766420618040784
+        ],
+        "cpu0": [
+          0.4004004004004004,
+          0.0
+        ],
+        "cpu1": [
+          2.004008016032064,
+          0.10020040080160321
+        ],
+        "cpu2": [
+          32.7,
+          0.0
+        ],
+        "cpu3": [
+          96.5863453815261,
+          0.0
+        ],
+        "cpu4": [
+          0.6006006006006006,
+          0.2002002002002002
+        ],
+        "cpu5": [
+          0.7028112449799196,
+          0.0
+        ],
+        "cpu6": [
+          1.2,
+          0.0
+        ],
+        "cpu7": [
+          0.3003003003003003,
+          0.0
+        ],
+        "cpu8": [
+          0.2002002002002002,
+          0.0
+        ],
+        "cpu9": [
+          0.4,
+          0.0
+        ],
+        "cpu10": [
+          0.1998001998001998,
+          0.0
+        ],
+        "cpu11": [
+          0.1,
+          0.0
+        ],
+        "cpu12": [
+          0.1,
+          0.0
+        ],
+        "cpu13": [
+          0.0,
+          0.0
+        ],
+        "cpu14": [
+          0.1,
+          0.0
+        ],
+        "cpu15": [
+          0.2,
+          0.0
+        ]
+      },
+      "cgroups": [
+        {
+          "path": "user.slice/user-1000.slice/user@1000.service/app.slice/mmd-ecdet-x-context-paired-20261219a-r1-gpu.service",
+          "actual_cores": 1.2897891094981486,
+          "quota": "200000 100000",
+          "cpuset": "",
+          "periods": 100,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.821249878701393
+        },
+        {
+          "path": "user.slice/user-1000.slice/user@1000.service/app.slice",
+          "actual_cores": 1.2918174091985688,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.8058798809715416
+        },
+        {
+          "path": "user.slice/user-1000.slice/user@1000.service",
+          "actual_cores": 1.294887108745174,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.816129879457617
+        },
+        {
+          "path": "user.slice/user-1000.slice",
+          "actual_cores": 1.311045106358638,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.8158998794915879
+        },
+        {
+          "path": "user.slice",
+          "actual_cores": 1.311045106358638,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.8090698805003786
+        }
+      ],
+      "sys_cpu_psi_interval_pct": 0.8337898768492351,
+      "pswp": {
+        "pswpin": 0,
+        "pswpout": 0
+      },
+      "disk_sector_diff": {
+        "read": 0,
+        "write": 5464
+      }
+    },
+    {
+      "seconds": 10.000002398,
+      "cpu": {
+        "cpu": [
+          8.425068801601201,
+          0.018764073054791094
+        ],
+        "cpu0": [
+          0.4,
+          0.0
+        ],
+        "cpu1": [
+          2.9,
+          0.2
+        ],
+        "cpu2": [
+          32.7,
+          0.0
+        ],
+        "cpu3": [
+          96.4859437751004,
+          0.0
+        ],
+        "cpu4": [
+          0.5,
+          0.0
+        ],
+        "cpu5": [
+          0.5005005005005005,
+          0.0
+        ],
+        "cpu6": [
+          0.6012024048096193,
+          0.0
+        ],
+        "cpu7": [
+          0.30090270812437314,
+          0.0
+        ],
+        "cpu8": [
+          0.1,
+          0.0
+        ],
+        "cpu9": [
+          0.4004004004004004,
+          0.0
+        ],
+        "cpu10": [
+          0.0,
+          0.0
+        ],
+        "cpu11": [
+          0.0,
+          0.0
+        ],
+        "cpu12": [
+          0.0,
+          0.0
+        ],
+        "cpu13": [
+          0.0,
+          0.0
+        ],
+        "cpu14": [
+          0.0999000999000999,
+          0.0999000999000999
+        ],
+        "cpu15": [
+          0.1,
+          0.0
+        ]
+      },
+      "cgroups": [
+        {
+          "path": "user.slice/user-1000.slice/user@1000.service/app.slice/mmd-ecdet-x-context-paired-20261219a-r1-gpu.service",
+          "actual_cores": 1.2853241917792588,
+          "quota": "200000 100000",
+          "cpuset": "",
+          "periods": 100,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.5061398786276571
+        },
+        {
+          "path": "user.slice/user-1000.slice/user@1000.service/app.slice",
+          "actual_cores": 1.2952382894018584,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 1.389229666862726
+        },
+        {
+          "path": "user.slice/user-1000.slice/user@1000.service",
+          "actual_cores": 1.2989724885063973,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 1.2253997061491504
+        },
+        {
+          "path": "user.slice/user-1000.slice",
+          "actual_cores": 1.3080268863351527,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 1.0476297487783863
+        },
+        {
+          "path": "user.slice",
+          "actual_cores": 1.3080268863351527,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 1.319059683689488
+        }
+      ],
+      "sys_cpu_psi_interval_pct": 1.1580397223020746,
+      "pswp": {
+        "pswpin": 0,
+        "pswpout": 0
+      },
+      "disk_sector_diff": {
+        "read": 1272,
+        "write": 208
+      }
+    },
+    {
+      "seconds": 9.999991428,
+      "cpu": {
+        "cpu": [
+          8.62521891418564,
+          0.018764073054791094
+        ],
+        "cpu0": [
+          0.5015045135406219,
+          0.0
+        ],
+        "cpu1": [
+          2.1021021021021022,
+          0.0
+        ],
+        "cpu2": [
+          35.264735264735265,
+          0.0
+        ],
+        "cpu3": [
+          96.89067201604814,
+          0.0
+        ],
+        "cpu4": [
+          1.1022044088176353,
+          0.0
+        ],
+        "cpu5": [
+          0.30060120240480964,
+          0.10020040080160321
+        ],
+        "cpu6": [
+          0.5005005005005005,
+          0.0
+        ],
+        "cpu7": [
+          0.3,
+          0.0
+        ],
+        "cpu8": [
+          0.1001001001001001,
+          0.0
+        ],
+        "cpu9": [
+          0.2002002002002002,
+          0.0
+        ],
+        "cpu10": [
+          0.1,
+          0.0
+        ],
+        "cpu11": [
+          0.1,
+          0.0
+        ],
+        "cpu12": [
+          0.2,
+          0.0
+        ],
+        "cpu13": [
+          0.1,
+          0.0
+        ],
+        "cpu14": [
+          0.1001001001001001,
+          0.0
+        ],
+        "cpu15": [
+          0.1001001001001001,
+          0.0
+        ]
+      },
+      "cgroups": [
+        {
+          "path": "user.slice/user-1000.slice/user@1000.service/app.slice/mmd-ecdet-x-context-paired-20261219a-r1-gpu.service",
+          "actual_cores": 1.3161030281635158,
+          "quota": "200000 100000",
+          "cpuset": "",
+          "periods": 100,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.37868032460477424
+        },
+        {
+          "path": "user.slice/user-1000.slice/user@1000.service/app.slice",
+          "actual_cores": 1.3188549305224464,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.3758303221617522
+        },
+        {
+          "path": "user.slice/user-1000.slice/user@1000.service",
+          "actual_cores": 1.3217270329844129,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.3811903267563481
+        },
+        {
+          "path": "user.slice/user-1000.slice",
+          "actual_cores": 1.3362468454307959,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.37454032105596324
+        },
+        {
+          "path": "user.slice",
+          "actual_cores": 1.336262545444254,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.3731403198558822
+        }
+      ],
+      "sys_cpu_psi_interval_pct": 0.3898203341539905,
+      "pswp": {
+        "pswpin": 0,
+        "pswpout": 0
+      },
+      "disk_sector_diff": {
+        "read": 272,
+        "write": 344
+      }
+    },
+    {
+      "seconds": 10.000010884,
+      "cpu": {
+        "cpu": [
+          8.350012509382037,
+          0.018764073054791094
+        ],
+        "cpu0": [
+          0.1001001001001001,
+          0.0
+        ],
+        "cpu1": [
+          2.50501002004008,
+          0.0
+        ],
+        "cpu2": [
+          33.6,
+          0.0
+        ],
+        "cpu3": [
+          96.28886659979939,
+          0.0
+        ],
+        "cpu4": [
+          0.5005005005005005,
+          0.3003003003003003
+        ],
+        "cpu5": [
+          0.3,
+          0.1
+        ],
+        "cpu6": [
+          0.2,
+          0.0
+        ],
+        "cpu7": [
+          0.0,
+          0.0
+        ],
+        "cpu8": [
+          0.0999000999000999,
+          0.0
+        ],
+        "cpu9": [
+          0.1,
+          0.0
+        ],
+        "cpu10": [
+          0.0,
+          0.0
+        ],
+        "cpu11": [
+          0.0,
+          0.0
+        ],
+        "cpu12": [
+          0.0,
+          0.0
+        ],
+        "cpu13": [
+          0.1,
+          0.0
+        ],
+        "cpu14": [
+          0.2,
+          0.0
+        ],
+        "cpu15": [
+          0.0,
+          0.0
+        ]
+      },
+      "cgroups": [
+        {
+          "path": "user.slice/user-1000.slice/user@1000.service/app.slice/mmd-ecdet-x-context-paired-20261219a-r1-gpu.service",
+          "actual_cores": 1.2960447893848512,
+          "quota": "200000 100000",
+          "cpuset": "",
+          "periods": 100,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.3208896507437041
+        },
+        {
+          "path": "user.slice/user-1000.slice/user@1000.service/app.slice",
+          "actual_cores": 1.2987609864285423,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.323279648142431
+        },
+        {
+          "path": "user.slice/user-1000.slice/user@1000.service",
+          "actual_cores": 1.3005027845327692,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.3208996507328202
+        },
+        {
+          "path": "user.slice/user-1000.slice",
+          "actual_cores": 1.3025475823072115,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.31974965198447874
+        },
+        {
+          "path": "user.slice",
+          "actual_cores": 1.3025318823242993,
+          "quota": "max 100000",
+          "cpuset": "",
+          "periods": 0,
+          "throttled": 0,
+          "throttled_usec": 0,
+          "psi_delta_pct": 0.3162196558265266
+        }
+      ],
+      "sys_cpu_psi_interval_pct": 0.36843959899034046,
+      "pswp": {
+        "pswpin": 0,
+        "pswpout": 0
+      },
+      "disk_sector_diff": {
+        "read": 0,
+        "write": 6008
+      }
+    }
+  ],
+  "cpu_busy_min_mean_max": {
+    "cpu": [
+      8.350012509382037,
+      8.484687991166224,
+      8.62521891418564
+    ],
+    "cpu0": [
+      0.1001001001001001,
+      0.4170178860913724,
+      0.6993006993006993
+    ],
+    "cpu1": [
+      1.9057171514543632,
+      2.253507617743713,
+      2.9
+    ],
+    "cpu2": [
+      32.7,
+      33.544122544122544,
+      35.264735264735265
+    ],
+    "cpu3": [
+      96.28140703517587,
+      96.58736795440103,
+      96.99097291875627
+    ],
+    "cpu4": [
+      0.5,
+      0.8346524547259351,
+      1.6032064128256514
+    ],
+    "cpu5": [
+      0.3,
+      0.46735252508204034,
+      0.7028112449799196
+    ],
+    "cpu6": [
+      0.2,
+      0.6175522896346021,
+      1.2
+    ],
+    "cpu7": [
+      0.0,
+      0.2835006347042455,
+      0.4995004995004995
+    ],
+    "cpu8": [
+      0.0999000999000999,
+      0.15011685021705062,
+      0.3003003003003003
+    ],
+    "cpu9": [
+      0.1,
+      0.2501167834501168,
+      0.4004004004004004
+    ],
+    "cpu10": [
+      0.0,
+      0.0833000333000333,
+      0.2
+    ],
+    "cpu11": [
+      0.0,
+      0.06668335001668335,
+      0.1001001001001001
+    ],
+    "cpu12": [
+      0.0,
+      0.11670016690056771,
+      0.20040080160320642
+    ],
+    "cpu13": [
+      0.0,
+      0.08335005001671669,
+      0.2002002002002002
+    ],
+    "cpu14": [
+      0.0999000999000999,
+      0.13335005001671668,
+      0.2
+    ],
+    "cpu15": [
+      0.0,
+      0.0833667000333667,
+      0.2
+    ]
+  },
+  "system_psi_avg10": {
+    "cpu": {
+      "some": [
+        0.01,
+        0.12142857142857143,
+        0.32
+      ],
+      "full": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "io": {
+      "some": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "full": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "memory": {
+      "some": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "full": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "gpu_driver_samples": [
+    "60, 19, 5060, 69.14",
+    "100, 32, 5060, 68.45",
+    "87, 29, 5060, 69.05",
+    "72, 22, 5060, 69.35",
+    "88, 27, 5060, 68.94",
+    "89, 27, 5060, 68.28",
+    "100, 30, 5060, 69.62"
+  ],
+  "memory_gib": [
+    10.054756164550781,
+    10.083675384521484,
+    10.123939514160156
+  ],
+  "pswp_total": {
+    "pswpin": 0,
+    "pswpout": 0
+  },
+  "original_registry_first": {
+    "mmd-swinlr-e7-real-cpu-preflight-20261219a.service": {
+      "cpu": [
+        6
+      ],
+      "mib": 4096.0,
+      "age_s": 1198.5513670444489
+    }
+  },
+  "emitted_log": [
+    {
+      "recent": [
+        {
+          "epoch": 1,
+          "iter0": 0,
+          "batch_count": 700,
+          "logged_time_s": 3.4435,
+          "logged_data_s": 0.2232,
+          "max_memory_MiB": 4214
+        },
+        {
+          "epoch": 1,
+          "iter0": 100,
+          "batch_count": 700,
+          "logged_time_s": 0.3882,
+          "logged_data_s": 0.0025,
+          "max_memory_MiB": 4643
+        },
+        {
+          "epoch": 1,
+          "iter0": 200,
+          "batch_count": 700,
+          "logged_time_s": 0.3903,
+          "logged_data_s": 0.0024,
+          "max_memory_MiB": 4643
+        }
+      ],
+      "file_time": "2026-12-19T13:26:32+08:00"
+    },
+    {
+      "recent": [
+        {
+          "epoch": 1,
+          "iter0": 0,
+          "batch_count": 700,
+          "logged_time_s": 3.4435,
+          "logged_data_s": 0.2232,
+          "max_memory_MiB": 4214
+        },
+        {
+          "epoch": 1,
+          "iter0": 100,
+          "batch_count": 700,
+          "logged_time_s": 0.3882,
+          "logged_data_s": 0.0025,
+          "max_memory_MiB": 4643
+        },
+        {
+          "epoch": 1,
+          "iter0": 200,
+          "batch_count": 700,
+          "logged_time_s": 0.3903,
+          "logged_data_s": 0.0024,
+          "max_memory_MiB": 4643
+        }
+      ],
+      "file_time": "2026-12-19T13:26:32+08:00"
+    },
+    {
+      "recent": [
+        {
+          "epoch": 1,
+          "iter0": 100,
+          "batch_count": 700,
+          "logged_time_s": 0.3882,
+          "logged_data_s": 0.0025,
+          "max_memory_MiB": 4643
+        },
+        {
+          "epoch": 1,
+          "iter0": 200,
+          "batch_count": 700,
+          "logged_time_s": 0.3903,
+          "logged_data_s": 0.0024,
+          "max_memory_MiB": 4643
+        },
+        {
+          "epoch": 1,
+          "iter0": 300,
+          "batch_count": 700,
+          "logged_time_s": 0.3952,
+          "logged_data_s": 0.0024,
+          "max_memory_MiB": 4643
+        }
+      ],
+      "file_time": "2026-12-19T13:27:11+08:00"
+    },
+    {
+      "recent": [
+        {
+          "epoch": 1,
+          "iter0": 100,
+          "batch_count": 700,
+          "logged_time_s": 0.3882,
+          "logged_data_s": 0.0025,
+          "max_memory_MiB": 4643
+        },
+        {
+          "epoch": 1,
+          "iter0": 200,
+          "batch_count": 700,
+          "logged_time_s": 0.3903,
+          "logged_data_s": 0.0024,
+          "max_memory_MiB": 4643
+        },
+        {
+          "epoch": 1,
+          "iter0": 300,
+          "batch_count": 700,
+          "logged_time_s": 0.3952,
+          "logged_data_s": 0.0024,
+          "max_memory_MiB": 4643
+        }
+      ],
+      "file_time": "2026-12-19T13:27:11+08:00"
+    },
+    {
+      "recent": [
+        {
+          "epoch": 1,
+          "iter0": 100,
+          "batch_count": 700,
+          "logged_time_s": 0.3882,
+          "logged_data_s": 0.0025,
+          "max_memory_MiB": 4643
+        },
+        {
+          "epoch": 1,
+          "iter0": 200,
+          "batch_count": 700,
+          "logged_time_s": 0.3903,
+          "logged_data_s": 0.0024,
+          "max_memory_MiB": 4643
+        },
+        {
+          "epoch": 1,
+          "iter0": 300,
+          "batch_count": 700,
+          "logged_time_s": 0.3952,
+          "logged_data_s": 0.0024,
+          "max_memory_MiB": 4643
+        }
+      ],
+      "file_time": "2026-12-19T13:27:11+08:00"
+    },
+    {
+      "recent": [
+        {
+          "epoch": 1,
+          "iter0": 100,
+          "batch_count": 700,
+          "logged_time_s": 0.3882,
+          "logged_data_s": 0.0025,
+          "max_memory_MiB": 4643
+        },
+        {
+          "epoch": 1,
+          "iter0": 200,
+          "batch_count": 700,
+          "logged_time_s": 0.3903,
+          "logged_data_s": 0.0024,
+          "max_memory_MiB": 4643
+        },
+        {
+          "epoch": 1,
+          "iter0": 300,
+          "batch_count": 700,
+          "logged_time_s": 0.3952,
+          "logged_data_s": 0.0024,
+          "max_memory_MiB": 4643
+        }
+      ],
+      "file_time": "2026-12-19T13:27:11+08:00"
+    },
+    {
+      "recent": [
+        {
+          "epoch": 1,
+          "iter0": 200,
+          "batch_count": 700,
+          "logged_time_s": 0.3903,
+          "logged_data_s": 0.0024,
+          "max_memory_MiB": 4643
+        },
+        {
+          "epoch": 1,
+          "iter0": 300,
+          "batch_count": 700,
+          "logged_time_s": 0.3952,
+          "logged_data_s": 0.0024,
+          "max_memory_MiB": 4643
+        },
+        {
+          "epoch": 1,
+          "iter0": 400,
+          "batch_count": 700,
+          "logged_time_s": 0.3898,
+          "logged_data_s": 0.0024,
+          "max_memory_MiB": 4643
+        }
+      ],
+      "file_time": "2026-12-19T13:27:50+08:00"
+    }
+  ],
+  "sample_overhead_ms": [
+    25.276057,
+    27.413915285714285,
+    29.407049
+  ]
+}
