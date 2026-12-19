@@ -36,7 +36,11 @@ def save(name,d):
 
 def module(name,p):
     a=importlib.util.spec_from_file_location(name,p)
-    m=importlib.util.module_from_spec(a);a.loader.exec_module(m);return m
+    m=importlib.util.module_from_spec(a)
+    sys.path.insert(0,str(Path(p).resolve().parent))
+    try:a.loader.exec_module(m)
+    finally:sys.path.pop(0)
+    return m
 
 def ready():
     if D!=OUT/'source' or Path.cwd()!=R:raise ValueError('wrong isolated source/root')
