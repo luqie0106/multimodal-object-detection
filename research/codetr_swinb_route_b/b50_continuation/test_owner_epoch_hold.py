@@ -89,7 +89,7 @@ class OwnerEpochTests(unittest.TestCase):
         self.assertNotEqual(f.stat().st_ino,ctl.request.stat().st_ino)
         return result
 
-    def end(self,ctl,p,out,epoch,previous=None,*,fail=None):
+    def end(self,ctl,p,out,epoch,previous=None,*,fail=None,window=None):
         for v in self.opt.state.values():v['step'].fill_(epoch*700-1)  # advance one real CPU step at the end clock
         step(self.model,self.opt,epoch*700-1)
         def independent(x,w):
@@ -100,16 +100,17 @@ class OwnerEpochTests(unittest.TestCase):
             return rv
         ans=b.save_rolling(out,epoch,self.model,self.opt,self.ident,rs,self.rows,p['prior_checkpoint_sha256'],
                   self.check,full=epoch==20,expected=previous,cuda=False,independent=independent)
-        return ans,ctl.boundary(epoch,ans,ans['independent'],out/'latest.ckpt',final_pair='e'*64 if epoch==20 else None)
+        return ans,ctl.boundary(epoch,ans,ans['independent'],out/'latest.ckpt',final_pair='e'*64 if epoch==20 else None,window=window)
 
     def close(self, ctl,p,out,saved,status):
-        from dispatch_b50_block import STOP as ACTUAL_STOP
+        from b_day_window import WINDOW_STOP
+        safe=status in (STOP,WINDOW_STOP)
         v=ctl.dir/'verified'/f"epoch-{saved['epoch']:02d}.json"
         rr=dict(epoch=saved['epoch'],update=saved['epoch']*700,sha256=saved['sha256'],reader_sha256=G.sha(v),
                 file=str(out/'latest.ckpt'),fit_permit_sha256=G.sha(out.parent/'fit.permit.json'))
-        z=dict(outcome=status,exit_code=int(status!=ACTUAL_STOP),gpu_released=True,
-             epoch=saved['epoch'] if status==ACTUAL_STOP else 20,updates=saved['epoch']*700 if status==ACTUAL_STOP else None,
-             intentional_stop_sha256=G.sha(ctl.receipt) if status==ACTUAL_STOP else None,
+        z=dict(outcome=status,exit_code=int(not safe),gpu_released=True,
+             epoch=saved['epoch'] if safe else 20,updates=saved['epoch']*700 if safe else None,
+             intentional_stop_sha256=G.sha(ctl.receipt) if safe else None,
              invocation={'invocation':'lab-cpu-'+p['run_token']},
              actual_gpu_lock_s=1.,actual_cpu_core_s=1.,actual_wall_s=1.,actual_train_slice_lease_s=2.,
              conservative_training_cpu_debit_s=2.,last_eligible_verified_rolling=rr)
@@ -161,33 +162,73 @@ class OwnerEpochTests(unittest.TestCase):
         self.assertEqual(len(list(ctl.dir.glob('expired-*-original.json'))),1)
         self.request(ctl,12)
 
-    def test_actual_downstream_entry_skips_all_eval_on_verified_hold(self):
+    def parent_exit(self,ctl,p,out,*,observed_unix,expect):
+        # Actual staged day_run, only mock physical GPU child receipt and actual systemd E10 gate.
+        # Verify route/release ordering: no E20 reader, forward, or scorer is called on a safe stop.
         import dispatch_b50_block as dispatch
         import b50_e20_authority as auth
         from contextlib import ExitStack
-        ctl,p,out=self.job()
-        self.request(ctl,11);a,h=self.end(ctl,p,out,11)
-        self.close(ctl,p,out,a,STOP)
+        from b_day_window import decision
         block=out.parent
         release=dict(fit_permit_sha256=G.sha(block/'fit.permit.json'))
-        lock=self.home/'gpu.lock';lock.touch()
-        with lock.open('rb') as lk, ExitStack() as stack:
-            for mod,k,v in [(dispatch,'BLOCK',block),(dispatch,'GPU_LOCK',lock),
-                            (dispatch,'resolve_release',lambda *a:release),
-                            (auth,'BLOCK',block),(auth,'lease',lambda:None),(auth,'old_proofs',lambda:None),
-                            (auth,'resolve_release',lambda *a:release)]:
+        state=self.home/'queue.json'
+        b.tick(state,dict(tasks=[dict(spec=dict(id=auth.AFTER),status='done',release_proof=dict(safe=True))]))
+        calls=[]
+        def actual_saved_fit(epoch,phase,directory):
+            calls.append(phase)
+            if (epoch,phase,directory)!=(20,'fit',block):raise AssertionError('must not do forward')
+            return 0
+        with ExitStack() as stack:
+            for mod,k,v in [(dispatch,'run',actual_saved_fit),
+                            (auth,'BLOCK',block),(auth,'STATE',state),(auth,'lease',lambda:None),
+                            (auth,'resolve_release',lambda *a:release),(auth,'signed',lambda *a:{}),
+                            (auth,'independent_ready',lambda *a:{}),(auth,'queue_lock_age',lambda:0.0),
+                            (auth,'decision',lambda *a,**kw:decision(*a,now=observed_unix,**kw)),
+                            (auth,'gated_reader',lambda stage,pin:calls.append(stage))]:
                 stack.enter_context(patch.object(mod,k,v))
-            stack.enter_context(patch.dict(os.environ,MMD_GPU_LOCK_FD=str(lk.fileno())))
-            self.assertEqual(dispatch.run(20,'forward',block),0)
-            auth.gated_reader('milestone','f'*64)
-            auth.gated_score('f'*64)
+            self.assertEqual(auth.day_run('f'*64),0)
         r=G.read(block/'complete.json')
-        self.assertEqual(r['outcome'],STOP)
+        self.assertEqual(r['outcome'],expect)
         self.assertFalse(r['H600_read'])
-        self.assertTrue(r['verified_gpu_release'])
         self.assertFalse((block/'eval').exists())
         self.assertFalse((block/'h-forward-start.json').exists())
         self.assertFalse((block/'milestone-readback-release.json').exists())
+        return calls
+
+    def test_actual_downstream_entry_skips_all_eval_on_verified_hold(self):
+        from b_day_window import FROZEN_WINDOW,ts
+        ctl,p,out=self.job(day_window=FROZEN_WINDOW)
+        self.request(ctl,11);a,h=self.end(ctl,p,out,11)
+        self.close(ctl,p,out,a,STOP)
+        self.assertEqual(self.parent_exit(ctl,p,out,observed_unix=ts(15),expect=STOP),['prior','fit'])
+        self.assertTrue(G.read(out.parent/'complete.json')['verified_gpu_release'])
+
+    def test_actual_deadline_hold_secure_save_then_cpu_resume_no_eval(self):
+        from b_day_window import FROZEN_WINDOW,WINDOW_STOP,decision,ts
+        from b_epoch_hold import released_window
+        ctl,p,out=self.job(day_window=FROZEN_WINDOW)
+        gate=decision(p,12,600,1399,ts(22)-60)
+        a,h=self.end(ctl,p,out,11,window=gate)
+        self.assertEqual(h['outcome'],WINDOW_STOP)
+        self.assertEqual(h['epoch'],11)
+        ref=self.close(ctl,p,out,a,WINDOW_STOP)
+        self.assertEqual(released_window(out.parent,p),h)
+        self.assertEqual(self.parent_exit(ctl,p,out,observed_unix=ts(15),expect=WINDOW_STOP),['prior','fit'])
+        c2,p2,o2=self.job(11,'exact-day-resume',day_window=FROZEN_WINDOW)
+        data,m,o=self.restore(c2,p2,ref)
+        self.assertEqual(data['scheduler']['next_global_update'],7700)
+        self.assertEqual(data['sampler']['epoch_order_sha'],G.order_digest(self.rows,12))
+        self.assertEqual({v['step'].item() for v in o.state.values()},{7700})
+        # Unsafe GPU lifecycle denial using real release verifier, not a faked positive.
+        bad=G.read(out.parent/'fit-release.json');bad['gpu_released']=False
+        (out.parent/'fit-release.json').write_text(json.dumps(bad))
+        with self.assertRaises(ValueError):released_window(out.parent,p)
+
+    def test_actual_parent_clock_no_admission_no_reader_no_gpu(self):
+        from b_day_window import FROZEN_WINDOW,NO_START,ts
+        ctl,p,out=self.job(day_window=FROZEN_WINDOW)
+        self.assertEqual(self.parent_exit(ctl,p,out,observed_unix=ts(22)-12,expect=NO_START),[])
+        self.assertFalse((out/'latest.ckpt').exists())
 
     def test_two_distinct_normal_holds_and_restore_absolute_cpu_state(self):
         ctl,p,out=self.job(prep=lambda c,p:self.request(c,11))

@@ -10,7 +10,8 @@ import time
 
 from b50_guard import ROOT, INITIAL, GPU_LOCK, check, read, sha
 from b50_continue import tick
-from b_epoch_hold import STOP, EpochControl, released_hold
+from b_epoch_hold import STOP, EpochControl, released_hold, released_window
+from b_day_window import WINDOW_STOP,remaining_wall
 from b50_e20_authority import BASE, BLOCK, LOCK, BOOT_SAFETY, AUTH, resolve_release, queue_lock_age
 from b50_continue import disk_bytes
 MAXDISK=(2<<30)+int(.35*(1<<30))+(4<<20)
@@ -36,7 +37,7 @@ def fscope(epoch,stage,block):
         if (rr['outcome'] not in ('E10_ACTUAL_INDEPENDENT_PRIOR_PASS','SEALED_ROLLING_PRIOR_PASS') or proof['resume_sha256']!=fit['prior_checkpoint_sha256']
             or proof['fit_permit_sha256']!=spec['fit_permit_sha256']):
             raise ValueError('no independently checked actual E10')
-        cap=int(fit['segment_gpu_seconds']-queue_lock_age()-BOOT_SAFETY)
+        cap=int(min(fit['segment_gpu_seconds']-queue_lock_age()-BOOT_SAFETY,remaining_wall(fit)-8))
         if cap<90:raise ValueError('insufficient lock after actual prior admission')
         return f,cap,9*G,fit['remaining_train_cpu_core_s']-170,fit['remaining_train_wall_s']
     prev=read(block/'fit-release.json')
@@ -54,7 +55,7 @@ def fscope(epoch,stage,block):
     q=read(check(block/'export.template.json',spec['export_template_sha256']))
     q.update(checkpoint_pair_sha256=prev['milestone_sha256'],independent_reader_sha256=rd['reader_receipt_sha256'])
     p=block/'h.permit.json';tick(p,q)
-    return p,600,8*G,1200,1800
+    return p,int(min(600,remaining_wall(fit)-8)),8*G,1200,1800
 
 
 def run(epoch,stage,block):
@@ -65,7 +66,7 @@ def run(epoch,stage,block):
     if epoch==20 and stage=='forward' and block.resolve()==BLOCK:
         contract=resolve_release()
         fp=check(block/'fit.permit.json',contract['fit_permit_sha256'])
-        if released_hold(block,read(fp)) is not None:return 0
+        if released_hold(block,read(fp)) is not None or released_window(block,read(fp)) is not None:return 0
     p,cap,host,cpu_cap,wall_cap=fscope(epoch,stage,block)
     if stage=='forward':tick(block/'h-forward-start.json',dict(start_unix=time.time(),hard_total_lease_s=720))
     d=(t+min(cap,wall_cap)-12)
@@ -135,7 +136,7 @@ def run(epoch,stage,block):
                 ctl=EpochControl(block/'epoch-control',read(p))
                 if ctl.receipt.is_file():
                     z=read(ctl.receipt); state=ctl._state()
-                    if (z['outcome']!=STOP or state['phase']!=STOP or state['completed_epoch']!=z['epoch']
+                    if (z['outcome'] not in (STOP,WINDOW_STOP) or state['phase']!=z['outcome'] or state['completed_epoch']!=z['epoch']
                         or state['active_epoch'] is not None or not z['no_next_update'] or z['H600_read']
                         or z['absolute_update']!=z['epoch']*700 or not read(p)['prior_epoch']<z['epoch']<=20
                         or z['checkpoint']!=str(block/'fit/latest.ckpt') or not Path(z['checkpoint']).is_file()):
@@ -154,7 +155,7 @@ def run(epoch,stage,block):
                 forward=read(block/'eval'/'forward.json')
                 if forward['outcome']!='LOCKED_H600_NATIVE_AND_RAW300_SEALED':raise ValueError('milestone output missing')
         except Exception as e:er=repr(e);fail=True
-    label=(STOP if stopped else 'B50_EXACT_BLOCK_AND_SAFE_RELEASE' if stage=='fit' else 'B50_EXACT_H600_FORWARD_AND_SAFE_RELEASE')
+    label=(stopped['outcome'] if stopped else 'B50_EXACT_BLOCK_AND_SAFE_RELEASE' if stage=='fit' else 'B50_EXACT_H600_FORWARD_AND_SAFE_RELEASE')
     actual_epoch=stopped['epoch'] if not fail and stopped else epoch
     actual_current=None
     if stage=='fit' and ac and after:

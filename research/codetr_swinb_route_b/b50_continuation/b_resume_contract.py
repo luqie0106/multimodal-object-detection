@@ -2,7 +2,8 @@
 from pathlib import Path
 import math
 from b50_guard import ROOT,check,read
-from b_epoch_hold import STOP,released_hold
+from b_epoch_hold import STOP,released_hold,released_window
+from b_day_window import WINDOW_STOP
 
 def prior_rolling(q,block,lock,cpu,wall):
     src=q['prior_rolling']
@@ -18,11 +19,13 @@ def prior_rolling(q,block,lock,cpu,wall):
     rpath=check(d/'epoch-control'/'verified'/f'epoch-{start:02d}.json',src['readback_sha256'])
     if (not v or v['epoch']!=start or v['sha256']!=src['checkpoint_sha256'] or v['reader_sha256']!=src['readback_sha256']
         or v['fit_permit_sha256']!=src['fit_permit_sha256'] or prev['run_token']==q['run_token']
-        or z['outcome'] not in (STOP,'ENGINEERING_OR_RESOURCE_STOP') or z['gpu_released'] is not True
+        or z['outcome'] not in (STOP,WINDOW_STOP,'ENGINEERING_OR_RESOURCE_STOP') or z['gpu_released'] is not True
         or (d/'fit/latest.ckpt').is_symlink() or read(rpath)['epoch']!=start
         or v['file']!=str(d/'fit/latest.ckpt')):
         raise ValueError('not the actual latest complete epoch from a released prior run')
     if z['outcome']==STOP and released_hold(d,prev) is None:raise ValueError('prior hold not physically released')
+    if z['outcome']==WINDOW_STOP and released_window(d,prev) is None:
+        raise ValueError('prior day-window hold not physically released')
     def used(metric,key,limit):
         m=z[metric];g=prev[key]
         if not isinstance(m,(float,int)) or not 0<m<=limit or not 0<=g<limit:

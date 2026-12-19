@@ -473,6 +473,7 @@ def real_cpu_entry(output):
 def resume_and_fit(a):
     p,out,dl=segment_approval(a.permit,a.permit_sha256,a.out)
     from b_epoch_hold import EpochControl
+    from b_day_window import decision
     ctl=EpochControl(out.parent/'epoch-control',p)
     reader=check(Path(__file__).with_name('b_epoch_readback.py'),p['boundary_reader_sha256'])
     def independent(path,saved):
@@ -531,6 +532,9 @@ def resume_and_fit(a):
     rs.restore_rng(state,cuda=True)
     del state
     last_saved=None
+    first=decision(p,epoch0+1,phase_remaining=deadline_left(dl))
+    tick(out/'first-epoch-admission.json',first)
+    if not first['admitted']:raise TimeoutError('no complete first epoch after actual startup; zero additional updates')
     ctl.first_epoch(epoch0+1)
     for epoch in range(epoch0+1,target+1):
         ordinal,flip=rows_for_epoch(rows,epoch)
@@ -570,7 +574,6 @@ def resume_and_fit(a):
                      peak_allocated=torch.cuda.max_memory_allocated(),peak_reserved=torch.cuda.max_memory_reserved(),
                      dispatch=dict(fused_msda.COUNTS)),replace=True)
         if step!=epoch*STEPS_PER_EPOCH:raise ValueError('wrong continuous optimizer clock')
-        reserve=1.15*(time.monotonic()-start)/STEPS_PER_EPOCH*((target-epoch)*STEPS_PER_EPOCH)+45
         epoch_wall=time.monotonic()-start
         if (fused_msda.COUNTS.get('cpu_reference',0) or not fused_msda.COUNTS.get('fused_forward')
             or not fused_msda.COUNTS.get('fused_backward')):
@@ -588,14 +591,19 @@ def resume_and_fit(a):
             end=save_pair(out,target,model,opt,ident,ft,rs,rows,p['prior_checkpoint_sha256'],
               dict(wall=time.monotonic()-t0,peak_reserved=torch.cuda.max_memory_reserved(),kernel=ops,adam=state_meta),
               dict(deadline=dl,disk_cap=p['disk_cap_bytes']),rolling=last_saved)
+        next_window=None
+        if epoch<target:
+            admit=decision(p,epoch+1,time.monotonic()-start,deadline_left(dl))
+            tick(out/f'epoch-{epoch:02d}-next-admission.json',admit)
+            if not admit['admitted']:next_window=admit
         stop=ctl.boundary(epoch,saved,saved['independent'],out/'latest.ckpt',
-                          final_pair=sha(out/f'epoch-{epoch:02d}'/'manifest.json') if end is not None else None)
+                          final_pair=sha(out/f'epoch-{epoch:02d}'/'manifest.json') if end is not None else None,
+                          window=next_window)
         if stop is not None:return  # intentional stop never rolls back or calls H600
         if end is not None:
             tick(out/'complete.json',end)
             return
-        if deadline_left(dl)<reserve+(target-epoch)*1.2*saved['wall_s']:
-            raise TimeoutError('empirical segment projection including independently verified epoch saves no longer fits hard cap')
+
 
 
 def deadline_left(deadline):return deadline-time.monotonic()
