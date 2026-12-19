@@ -16,15 +16,16 @@
         (block/'train').symlink_to(native)
         return block,path,d,s
 
-    def verify_full(e,block,digest,source=None):
+    def verify_full(e,block,compact,digest,source=None):
         d=source or block/'published'
         proof=block/'independent-weights-verification.json'
         def argv(s):
-            return [PY,'-Bu',D/'verify_full_milestone.py',d,e,E6SHA,digest,proof]
+            return [PY,'-Bu',D/'verify_full_milestone.py',d,e,E6SHA,compact,digest,proof]
         def ok(z):
             v=read(proof)
             return (v['outcome']=='INDEPENDENT_MILESTONE_BYTES_AND_CPU_OPEN_VERIFIED' and
                  v['epoch']==e and v['source_sha256']==digest and v['parent_e6']==E6SHA and
+                 v['full_vs_inference_bits_equal'] is v['full_vs_compact_active_bits_equal'] is True and
                  all((d/r['name']).stat().st_size==r['bytes'] for r in v['files'].values()))
         t=phase(f'mmd-{ID}-e{e}-verify.service',min(150,BUDGET['train_s']-train_s-12),argv,ok,cuda=False,mode='publish')
         if not t['completion_artifact_verified']:raise REC.Blocked('independent publish bytes/open not verified')
@@ -36,9 +37,9 @@
             try:p=read_last(old_pub/'progress.jsonl')
             except (IndexError,ValueError):p={}
             if p.get('kind')=='CPU_MILESTONE_PUBLISH_COMPLETE':
-                return verify_full(e,block,d,old_pub)
+                return verify_full(e,block,path,d,old_pub)
         publish_epoch(e,block,path,d)
-        return verify_full(e,block,d)
+        return verify_full(e,block,path,d)
 
     def old_eval(e,block,digest):
         p=prior/f'epoch-{e:02d}'
