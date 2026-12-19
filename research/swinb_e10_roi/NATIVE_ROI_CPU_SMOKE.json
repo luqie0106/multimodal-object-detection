@@ -1,0 +1,94 @@
+{
+  "outcome": "ACTUAL_PINNED_UPSTREAM_NATIVE_ROI_CPU_FIXTURE_NO_E10",
+  "ops": {
+    "roi_align": 9,
+    "nms": 5
+  },
+  "class_train_updates_per_arm": 1,
+  "native_shapes": [
+    [
+      48,
+      5
+    ],
+    [
+      48
+    ]
+  ],
+  "cloned_routes": {
+    "R": {
+      "native": [
+        48,
+        6
+      ],
+      "pool": [
+        48,
+        6
+      ]
+    },
+    "U": {
+      "native": [
+        60,
+        6
+      ],
+      "pool": [
+        60,
+        6
+      ]
+    }
+  },
+  "visual_rows": 2,
+  "cross_pool_geometry_ids": {
+    "P2E2": [
+      0
+    ],
+    "P13E2": [
+      0,
+      1
+    ]
+  },
+  "positive_negative": {
+    "micro": [
+      {
+        "R": {
+          "loss": 31.20669937133789,
+          "proposals": 4,
+          "positive": 4,
+          "negative": 2,
+          "gt_added": 2
+        },
+        "U": {
+          "loss": 41.70071029663086,
+          "proposals": 8,
+          "positive": 7,
+          "negative": 3,
+          "gt_added": 2
+        }
+      },
+      {
+        "R": {
+          "loss": 31.20669937133789,
+          "proposals": 4,
+          "positive": 4,
+          "negative": 2,
+          "gt_added": 2
+        },
+        "U": {
+          "loss": 41.70071029663086,
+          "proposals": 8,
+          "positive": 7,
+          "negative": 3,
+          "gt_added": 2
+        }
+      }
+    ],
+    "grad_norm": {
+      "R": 265.9924621582031,
+      "U": 201.3151092529297
+    },
+    "update": 1
+  },
+  "real_e10_checkpoint_loaded": false,
+  "actual_gpu": false,
+  "dataset_rows": 0,
+  "wall": 4.014776958
+}
