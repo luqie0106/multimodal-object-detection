@@ -2,7 +2,8 @@
 import argparse
 import fcntl
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+import re
 import sys
 import time
 from append_s0 import (ROOT, RES, P, CHECKPOINT, TEST_ID, DIMS, LIM, HARD_UNIX,
@@ -19,6 +20,30 @@ E2_H600_SHA='92173fb09ed4e8c794cd68669a717b54742292c1a2f72045b5b3b922353db992'
 BASE_EX=ROOT/'runs/research/ecdet-x-context-paired-20261219a-r1/source/export_native.py'
 BASE_EX_SHA='78cb998eb59928ccd3fac4bd3447782fa6bcd41bda11492d26c0d3f69e7d880c'
 LOCK=ROOT/'runs/ops/mmd-next-stage-20261209.gpu.lock'
+
+
+def official_visible_rows(allow,dims):
+    # The hash-pinned official manifest contains paths relative to Test1000,
+    # including the visible/ segment; validate without flattening or rewriting.
+    names=allow['official_visible_ids'];files=allow['files']
+    ensure(isinstance(names,list) and len(names)==1000 and isinstance(files,dict)
+           and isinstance(dims,dict),'fixed official Test1000 manifest schema/count')
+    def canonical(n):
+        if not isinstance(n,str) or any(ord(c)<32 or ord(c)==127 or c=='\\' for c in n):
+            return False
+        p=PurePosixPath(n)
+        return p.as_posix()==n and p.parts==('visible',p.name) and p.suffix in ('.jpg','.png')
+    ensure(all(canonical(n) for n in names),'exact canonical visible/ official file paths')
+    stems=[PurePosixPath(n).stem for n in names]
+    ensure(len(set(stems))==1000 and set(stems)==set(dims),'fixed official image identities and dimensions')
+    for n,s in zip(names,stems,strict=True):
+        q=files.get(n);d=dims[s]
+        ensure(isinstance(q,dict) and type(q.get('bytes')) is int and q['bytes']>0
+               and isinstance(q.get('sha256'),str) and re.fullmatch('[0-9a-f]{64}',q['sha256']) is not None
+               and isinstance(d,list) and len(d)==2 and all(type(x) is int and x>0 for x in d),
+               'official visible file certificate and dimensions')
+    return [dict(id=i+1,file_name=n,width=dims[s][0],height=dims[s][1])
+            for i,(n,s) in enumerate(zip(names,stems,strict=True))]
 
 def run(a):
     z=approved(a.permit,a.permit_sha)
@@ -43,12 +68,10 @@ def run(a):
     cp=checked(P/'epoch-2.pth',CHECKPOINT)
     allow=read(checked(ROOT/'runs/data/mmd-test1000-identity/identity.json',TEST_ID))
     dims=read(checked(ROOT/'runs/production/full-inference-20261213a/ECDetFull/report.json',DIMS))['dimensions']
-    names=allow['official_visible_ids'];stems=[Path(n).stem for n in names]
-    ensure(len(stems)==len(set(stems))==1000 and set(stems)==set(dims) and
-           all(Path(n).name==n and n in allow['files'] for n in names),'fixed manifest, shapes and identity')
+    ids=official_visible_rows(allow,dims)
+    stems=[PurePosixPath(im['file_name']).stem for im in ids]
     categories=read(checked(ROOT/'runs/data/mmd-r11-coco/train.json',ANN_SHA))['categories']
     ensure(len(categories)==12,'original official category mapping')
-    ids=[dict(id=i+1,file_name=n,width=dims[s][0],height=dims[s][1]) for i,(n,s) in enumerate(zip(names,stems,strict=True))]
     ann=RES/'test-images-only.json'
     put(ann,dict(images=ids,annotations=[],categories=categories))
     checked(CFG,CFG_SHA);checked(SCRIPTS/'ecdet_adapter.py',ADAPTER_SHA);checked(BASE_EX,BASE_EX_SHA)

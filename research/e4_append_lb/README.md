@@ -70,3 +70,31 @@ CPU resource accounting includes GPU-child host CPU. Previous task failures
 or fresh signatures cannot reset this candidate's 720/1080/1560 limits.
 If an essential provenance, lease or output invariant fails, hard stop;
 do not try a different end point/parameter/historical recipe.
+
+## #213 pre-forward engineering stop / narrowly prepared correction
+
+The original strict identity predicate compared each official relative path to
+its basename. All 1,000 official visible paths originally contain the
+`visible/` prefix. The signed manifests agree exactly on 1,000 unique stems
+and positive integer dimensions; the official visible set is 845 PNG and
+155 JPEG, with several stem shapes. The historic LB final 1,000-TXT anchor
+already reproduced under #213. No ORD model forward, new raw bank, SAM, or ZIP
+was produced. Conservatively account for 1.551163 s GPU-lock, 10.141573 CPU s,
+and 20.281578 wall s already consumed; reuse the signed byte-identical anchor
+if a separately authorized recovery is registered, never rerun it.
+
+The correction validates unchanged full canonical POSIX paths, exact stem-set
+and dimensions, and every manifest byte count and SHA format. The official
+hashed manifest is still authoritative; there are no filename guesses or
+substitutes. Original per-image observed size and byte SHA comparisons remain
+unchanged. The actual native dataset inherits the torchvision COCO loader,
+which joins dataset root and the supplied relative filename and opens RGB;
+the original 1024 evaluation configuration and `orig_size=[w,h]` are unchanged.
+
+On Mac CPU the corrected function consumed both actual SHA-pinned metadata
+files (no Test image pixels) and returned all 1,000 exact ordered official
+identities. Nine negative copies were rejected: basename-only, other modality,
+absolute path, traversal, doubled separator, duplicate, missing certificate,
+malformed SHA, and noninteger dimension. This is a metadata regression, not an
+end-to-end production result. It does not authorize retry or modify the
+historical result or run directory.
