@@ -1,12 +1,13 @@
 """Owner-approved preparatory CPU checks, strictly no forward or model update."""
 import argparse
+from collections import defaultdict
 import json,os,resource,sys,time
 from pathlib import Path
 from checkpoint import publish,sha
 from runtime import ROOT,OUT,SOURCE,ARM,contract,sha_init,checked,checked_ready
 from fit import CFG,ORIG_SOURCE,SCRIPTS,check_assets
 from export_native import images
-from context import bind_train_dataset
+from context import area,bind_train_dataset,cap_box,crop_plan
 from preflight import ANN,ANN_SHA,read_exact
 
 def runtime_path():
@@ -54,6 +55,24 @@ def validate(mode):
             em=c.ema
             assert em.decay==.9999 and em.warmups==1000 and em.updates==0
             del old,m,optimizer,em,c
+            # Pick the first deterministically eligible real Train1400 crop
+            # in original native COCO ID order; no sampling from H600.
+            j=json.loads(read_exact(ROOT/ANN,ANN_SHA)); labels=defaultdict(list)
+            for x in j['annotations']:
+                if not x.get('iscrowd',0):labels[x['image_id']].append(x)
+            selected=None
+            for i,im in enumerate(sorted(j['images'],key=lambda x:x['id'])):
+                available=[]
+                for x in labels[im['id']]:
+                    a,b,w,h=x['bbox']
+                    box=cap_box((a,b,a+w,b+h),im['width'],im['height'])
+                    if area(box):available.append((box,x['category_id']))
+                p=crop_plan([x[0] for x in available],[x[1] for x in available],
+                            im['width'],im['height'],im['id'],0,expert=True)
+                if p.rect is not None:
+                    selected=(i,im,p);break
+            assert selected is not None
+            i,im,plan=selected
             # Real native loader entry end-to-end, no accelerator/labels from H600.
             for arm in ARM:
                 c=YAMLConfig(str(ROOT/CFG)); tr=c.yaml_cfg['train_dataloader']; ds=tr['dataset']
@@ -63,11 +82,15 @@ def validate(mode):
                 f['mosaic_epoch']=0;f['mosaic_prob']=0.
                 loader=c.train_dataloader; loader.set_epoch(0)
                 bind_train_dataset(loader.dataset,expert=arm=='CONTEXT')
-                ids={x['file_name']:i for i,x in enumerate(
-                    sorted(json.loads(read_exact(ROOT/ANN,ANN_SHA))['images'],key=lambda x:x['id']))}
-                xx,y=loader.dataset[ids['004256.png']] if '004256.png' in ids else loader.dataset[0]
+                raw,rawt=loader.dataset.load_item(i)
+                xx,y=loader.dataset[i]
+                assert int(rawt['image_id'].item())==int(y['image_id'].item())==im['id']
                 assert tuple(xx.shape)==(3,1024,1024) and y['boxes'].shape[-1]==4
-                proof.setdefault('real_native_train_samples',{})[arm]=dict(id=int(y['image_id'].item()),rows=len(y['boxes']),shape=list(xx.shape))
+                a,b,u,v=plan.rect
+                assert raw.size==((u-a,v-b) if arm=='CONTEXT' else (im['width'],im['height']))
+                if arm=='CONTEXT':assert len(rawt['labels'])==len(plan.kept)
+                proof.setdefault('real_native_train_samples',{})[arm]=dict(id=im['id'],
+                     rows=len(y['boxes']),raw_wh=list(raw.size),shape=list(xx.shape))
             proof.update(model_created=True,optimizer_group_lrs=lrs)
         proof.update(outcome='COLD_CUDA_HIDDEN_'+mode.upper()+'_PASS',images_only_h600=len(ims),
                      torch=torch.__version__,cuda_initialized=torch.cuda.is_initialized())
