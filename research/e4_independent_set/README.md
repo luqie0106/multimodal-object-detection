@@ -44,3 +44,22 @@ watcher, original replay-heavy lock, independent signed source/READY.
 No Test1000, SAM or production. Favor whichever simple or set mechanism
 is supported by formal mAP50–95; a positive result only warrants a
 separately reviewed 61.8-parent candidate and practical production budget.
+
+## Cold deployment and remaining gate
+
+The exact executable TX release is `5e877eb54628170839538f164510eab84b003d2d`,
+READY `fa1b0184057c23347a56d1ff19bd698941134ead43e5b5457079c9e93764cc92`.
+On TX, the exact planned production Python imported the genuine official
+historical matched scorer and its legacy source namespace. A Python audit
+hook denied prediction archives, label files, evaluation images, model
+weights and other payload opens during that cold command. Receipt
+`2510bf4c22b14b20acd4855be2a2a20fc615aea4cd40696e513aff785abe2e77`.
+Three Mac fixture tests pass; no real images, weights or AP represented.
+A prior unregistered preparation was retired rather than overwrite the
+staged folder after discovering a legacy module-name collision.
+
+Mac-local is missing 82.34 MB of exact ORD ledger, 16.08 MB of prepared
+R45Final LT, 5.54 MB of exact mature REF and the original guarded TX scoring
+contract. No transfer was made from the training SSD. Only a genuinely free
+and reviewed TX resource window may run the official H600 job; it is not a
+dependency or a concurrent sidecar of H2 or any active approved GPU job.
