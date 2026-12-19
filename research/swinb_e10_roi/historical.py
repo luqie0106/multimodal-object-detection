@@ -45,14 +45,19 @@ def fingerprint(candidate):
                             q.detach().cpu().numpy().astype('d')))
 
 class Ref:
-    def __init__(self,old,hist,authority,expected_sha,stems):
+    def __init__(self,old,hist,authority,expected_sha,stems,*,prefix_only=False):
         self.authority=expected_sha
         self.h=json.loads(pinned(authority,expected_sha).read_bytes())
         require(self.h['scope']==HIST_SCOPE and self.h['parent']==E10_SHA and
             self.h['h600_images_sha256']==H600_SHA and self.h['ap_npz']==REFS and
-            len(stems)==len(set(stems))==600 and set(self.h['q_q32_rpn_roi_frame_sha256'])==set(stems),
+            len(stems)==len(set(stems))==600 and set(self.h['q_q32_rpn_roi_frame_sha256'])==set(stems[:32] if prefix_only else stems),
             'reviewed existing Q/Q32/RPN->RoI plus two scored references')
         self.hist=hist; asset=self.h['raw300_sha256']
+        if prefix_only:
+            evidence=json.loads(pinned(hist/'gpu_end.json',self.h['original_multihead_receipt_sha256']).read_bytes())
+            require(evidence['images']==600 and evidence['updates']==0 and evidence['ops']['fused_forward']==7200 and
+                    pinned(hist/'gpu.exit',self.h['original_gpu_exit_sha256']).read_text().strip()=='0',
+                    'trusted prior native GPU H600 historical archive')
         pub=json.loads(pinned(old/'export/raw300-release.json',self.h['raw300_release_sha256']).read_bytes())
         require(pub['outcome']=='RAW300_SEALED' and pub['sha256']==asset and pub['same_forward'] is True
                 and (pub['images'],pub['per_image'])==(600,300),'not original B E10 same-forward raw300')

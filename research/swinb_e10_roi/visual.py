@@ -59,7 +59,7 @@ def one_roi_row(roi,packet,boxes,labels):
     return torch.cat(P),torch.cat(B)
 
 @torch.no_grad()
-def read_both_pools(roi,packet,pools,*,do_perturb=True):
+def read_both_pools(roi,packet,pools,*,do_perturb=True,carry=False):
     """Takes a Packet made once by feature_once. No repeated backbone for B/C."""
     names=tuple(pools)
     keys,idx=union_rows(names,pools)
@@ -79,18 +79,24 @@ def read_both_pools(roi,packet,pools,*,do_perturb=True):
              class_regressed_xyxy=orig_xyxy(p,packet.meta),
              class_regression_d=1-_paired_iou(b,p),
              normalized_edge_movement=(p-b)/(b[:,2:]-b[:,:2]).repeat(1,2))
-    if do_perturb:
-        pp,ok,clip=four_perturb(b,packet.meta);i,k=torch.where(ok)
-        _,z=one_roi_row(roi,packet,pp[ok],labels[i])
-        full=torch.zeros_like(pp);full[i,k]=z
-        n=ok.sum(1)
-        mu=full.sum(1)/n.clamp_min(1)[:,None]
-        eps=(full-mu[:,None]).square()*ok[...,None]
-        sd=(eps.sum(1)/n.clamp_min(1)[:,None]).sqrt()
-        ratio=(sd/(b[:,2:]-b[:,:2]).repeat(1,2)).mean(1)
-        known=n>=2
-        out.update(perturb_present=ok,perturb_clip=clip,perturb_count=n,stability_known=known,
-                   U=torch.where(known,ratio,torch.zeros_like(ratio)),
-                   D=torch.where(known,1-_paired_iou(b,mu),torch.zeros_like(ratio)),
-                   mean_regressed_xyxy=orig_xyxy(torch.where(known[:,None],mu,b),packet.meta))
-    return out,idx
+    if do_perturb:out.update(perturb_from_same_roi(roi,packet,b,labels))
+    return (out,idx,(b,labels)) if carry else (out,idx)
+
+
+@torch.no_grad()
+def perturb_from_same_roi(roi,packet,b,labels):
+    out={}
+    pp,ok,clip=four_perturb(b,packet.meta);i,k=torch.where(ok)
+    _,z=one_roi_row(roi,packet,pp[ok],labels[i])
+    full=torch.zeros_like(pp);full[i,k]=z
+    n=ok.sum(1)
+    mu=full.sum(1)/n.clamp_min(1)[:,None]
+    eps=(full-mu[:,None]).square()*ok[...,None]
+    sd=(eps.sum(1)/n.clamp_min(1)[:,None]).sqrt()
+    ratio=(sd/(b[:,2:]-b[:,:2]).repeat(1,2)).mean(1)
+    known=n>=2
+    out.update(perturb_present=ok,perturb_clip=clip,perturb_count=n,stability_known=known,
+               U=torch.where(known,ratio,torch.zeros_like(ratio)),
+               D=torch.where(known,1-_paired_iou(b,mu),torch.zeros_like(ratio)),
+               mean_regressed_xyxy=orig_xyxy(torch.where(known[:,None],mu,b),packet.meta))
+    return out
