@@ -144,7 +144,9 @@ def run(out,check,started):
         print(name,'mAP',v['ap'][0],flush=True)
     resources=check()
     R.publish(out/'metrics.json',dict(status='FORMAL_H600_H2X_E10_AND_MATURE_POOLS',images=600,steps=7000,
-      ap_fields=['mAP50-95','AP50','AP75','AP90','AP95'],references={q:x[0].tolist() for q,x in ledger.items()},
+      ap_index={'mAP50-95':0,'AP50':1,'AP75':6,'AP90':9,'AP95':10},
+      raw_e05_ap_fields=['mAP50-95',*[f'AP{x}' for x in range(50,100,5)],'E05_auxiliary_column'],
+      references={q:x[0].tolist() for q,x in ledger.items()},
       metrics=metrics,contrast=contrast,bank_sha256=bank,arms_sha256=R.sha(p),no_ref_replay=True,
       runtime_s=time.monotonic()-started,resources=resources,gpu_s=0,test1000_read=False))
 
