@@ -1,5 +1,6 @@
 """Linux stdlib: verify launcher process group, adopted children, extra services, and GPU."""
 import os
+import hashlib
 from pathlib import Path
 import subprocess
 import time
@@ -71,6 +72,28 @@ def worker_children(token):
         except ProcessLookupError:continue
     return sorted(found)
 
+def safe_declared_cpu_tail(n,v,proof):
+    """Only the sealed L score sidecar counts; GPU and unknown changes still block."""
+    if not proof or n not in proof.get('units',[]):return False
+    try:
+        code=Path(proof['entry'])
+        if hashlib.sha256(code.read_bytes()).hexdigest()!=proof['sha256']:return False
+        if not v[1] or int(v[2])<=0:return False
+        cg=Path('/sys/fs/cgroup')/v[1].lstrip('/')
+        rel=cg/'cgroup.procs'
+        if int((cg/'memory.max').read_text())>5*(1<<30) or int((cg/'memory.swap.max').read_text())!=0:return False
+        limit,period=(cg/'cpu.max').read_text().split()
+        if limit=='max' or int(limit)>int(period):return False
+        p=Path('/proc')/v[2]
+        if os.fsencode(code) not in (p/'cmdline').read_bytes().split(b'\x00'):return False
+        lock=Path(proof['gpu_lock']).resolve()
+        for k in rel.read_text().split():
+            proc=Path('/proc')/k
+            if b'CUDA_VISIBLE_DEVICES=' not in (proc/'environ').read_bytes().split(b'\x00'):return False
+            if any(os.readlink(f)==str(lock) for f in (proc/'fd').iterdir()):return False
+        return True
+    except (ValueError,OSError,KeyError,IndexError):return False
+
 def after(s,pgid,token):
     if not s:return {'safe':False,'error':'no pre-dispatch proof (legacy or system-level)'}
     if pgid:
@@ -79,7 +102,9 @@ def after(s,pgid,token):
         else:return {'safe':False,'error':'stage process group still exists','pgid':pgid}
     orphan=worker_children(token)
     if orphan:return {'safe':False,'orphan_pids':orphan}
-    present=units();unknown={n:v for n,v in present.items() if s['active_services'].get(n)!=v}
+    present=units();diff={n:v for n,v in present.items() if s['active_services'].get(n)!=v}
+    known={n:v for n,v in diff.items() if safe_declared_cpu_tail(n,v,s.get('protected_cpu_tail'))}
+    unknown={n:v for n,v in diff.items() if n not in known}
     now=gpu_snapshot()
     # New detached user services that may own task resources are never
     # cleared with launcher status alone. A GPU task must return the device
@@ -90,7 +115,7 @@ def after(s,pgid,token):
                        all(p in base['compute_apps'] for p in now['compute_apps'])))
     if in_gpu and same:
         gpu_ok &= all(v<=base['devices_mib'][d]+160 for d,v in now['devices_mib'].items())
-    return {'safe':not unknown and bool(gpu_ok),'new_or_changed_populated_services':unknown,'gpu':now}
+    return {'safe':not unknown and bool(gpu_ok),'new_or_changed_populated_services':unknown,'proved_cuda_hidden_cpu_tails':known,'gpu':now}
 
 def probe(s,pgid,token,tries=4):
     for q in range(tries):

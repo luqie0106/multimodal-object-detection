@@ -1,0 +1,52 @@
+{
+  "paused": false,
+  "pause_policy": {
+    "manual": false,
+    "system": null
+  },
+  "effective_order": [
+    {
+      "position": "166",
+      "id": "astra-codetr-b50-e20-20261218a",
+      "status": "skipped"
+    },
+    {
+      "position": "167",
+      "id": "p2-medoid-lb-realhs-20261218a",
+      "status": "done"
+    },
+    {
+      "position": "167-R1",
+      "id": "p2-medoid-lb-realhs-20261218a-after-b-release",
+      "status": "running"
+    },
+    {
+      "position": "168",
+      "id": "astra-codino-l-e24-continue-20261218a",
+      "status": "failed"
+    },
+    {
+      "position": "168-R1",
+      "id": "astra-codino-l-e24-continue-20261218a-order-r1",
+      "status": "queued"
+    },
+    {
+      "position": "169",
+      "id": "r16-lb-realhs-20261218a",
+      "status": "queued"
+    },
+    {
+      "position": "170",
+      "id": "c4-e25-e50-history-20261218a",
+      "status": "queued"
+    }
+  ],
+  "current": [
+    {
+      "id": "p2-medoid-lb-realhs-20261218a-after-b-release",
+      "pid": 910818,
+      "started": 1797645262.8827055,
+      "stage": 0
+    }
+  ]
+}

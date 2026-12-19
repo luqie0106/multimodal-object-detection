@@ -82,12 +82,48 @@ def failure(q,reason):
 
 def find(q,ident):return next(t for t in q['tasks'] if t['spec']['id']==ident)
 
+def logical_rows(q):
+    return [r for _,r in sorted((( (r.get('logical_slot',i),r.get('attempt_ordinal',0)),r)
+                                 for i,r in enumerate(q['tasks'],1)),key=lambda pair:pair[0])]
+
+def add_recovery_batch(q,packet):
+    if not q['paused'] or not q['pause_policy']['manual'] or q.get('release_fence') or any(t['status']=='running' for t in q['tasks']):
+        raise ValueError('requires preserved explicit manual pause and no running or fenced task')
+    originals=q['tasks']
+    pairs=packet['attempts']
+    if [x['logical_slot'] for x in pairs]!=[167,168] or not re.fullmatch(r'Sentinel_[0-9a-f]+',packet['approval']):
+        raise ValueError('exact owner-approved 167/168 single batch')
+    if len(originals)!=packet['expected_physical_count'] or len(originals)<170:
+        raise ValueError('concurrent queue edit; restage against actual state')
+    past=[(x['spec']['id'],x['status']) for x in originals[165:170]]
+    if past!=[tuple(y) for y in packet['historical_tail']]:
+        raise ValueError('historical task identity/state mismatch')
+    ids={t['spec']['id'] for t in originals};dirs={t['spec']['directory'] for t in originals}
+    new=[]
+    for row,expected in zip(pairs,('p2-medoid-lb-realhs-20261218a','astra-codino-l-e24-continue-20261218a')):
+        slot=row['logical_slot'];old=originals[slot-1];spec=row['spec']
+        validate(spec)
+        if old['spec']['id']!=expected or row['recovery_of']!=expected or old['status'] not in outcome.TERMINAL:
+            raise ValueError('recovery historical row does not match')
+        if any(t.get('logical_slot')==slot for t in originals):
+            raise ValueError('one recovery per original logical slot')
+        if spec['id'] in ids or spec['directory'] in dirs or spec.get('gpu') is not (slot==168):
+            raise ValueError('independent original lease mode and new directory required')
+        p=outcome.terminal_path(spec)
+        if p is None or p.exists() or Path(spec['directory']).exists():
+            raise ValueError('clean new attempt required; no recycling previous outputs')
+        new.append(dict(spec=spec,status='queued',stage=0,added=time.time(),logical_slot=slot,attempt_ordinal=1,
+                        recovery_of=expected,recovery_approval=packet['approval']))
+        ids.add(spec['id']);dirs.add(spec['directory'])
+    originals.extend(new)
+
 def eligible(q):
     if q.get('paused') or q.get('release_fence'):return None
-    for i,t in enumerate(q['tasks']):
+    ordered=logical_rows(q)
+    for i,t in enumerate(ordered):
         if t['status'] in outcome.TERMINAL:continue
         if t['status']!='queued':raise RuntimeError('unknown/unreconciled FIFO state '+repr(t['status']))
-        return t,q['tasks'][:i]
+        return t,ordered[:i]
     return None
 
 def stage_finished(q,t,proof,code,last=False,value=None,terminal=None,pause_requested=False):
@@ -172,6 +208,8 @@ def run_task(root,ident,gpu,lock_start):
         stage=spec['stages'][i];last=(i==len(spec['stages'])-1)
         # If passive resource inventory is unavailable, stop before spawning.
         baseline=release.before(bool(gpu))
+        if 'protected_cpu_tail' in spec:
+            baseline['protected_cpu_tail']=spec['protected_cpu_tail']
         token=uuid.uuid4().hex;ns=time.time_ns()
         with state(root) as q:
             t=find(q,ident)
@@ -272,11 +310,12 @@ def worker(root):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root',type=Path,default=Path(DEFAULT))
-    p.add_argument('command',choices=['worker','status','add','cancel','pause','resume','retry','skip','pause-current'])
+    p.add_argument('command',choices=['worker','status','add','add-recovery-batch','cancel','pause','resume','retry','skip','pause-current'])
     p.add_argument('value',nargs='?'); a=p.parse_args();root=a.root
     if a.command == 'worker': return worker(root)
     if a.command == 'add':
         spec=json.loads(Path(a.value).read_text());validate(spec)
+    if a.command=='add-recovery-batch':packet=json.loads(Path(a.value).read_text())
     with state(root) as q:
         init_policy(q)
         if a.command == 'status': print(json.dumps(q,indent=2));return
@@ -287,6 +326,7 @@ def main():
             refs=set(spec.get('after',()))|{a['task_id'] for a in spec.get('requires_artifacts',())}
             if not refs<=before:raise ValueError('references must already precede task')
             q['tasks'].append({'spec':spec,'status':'queued','stage':0,'added':time.time()})
+        elif a.command=='add-recovery-batch': add_recovery_batch(q,packet)
         elif a.command == 'pause': q['pause_policy']['manual']=True
         elif a.command == 'resume':
             if q.get('release_fence') and q['pause_policy']['system']:raise ValueError('resources remain unresolved; cannot resume')

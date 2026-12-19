@@ -18,5 +18,9 @@ def decorate(q):
                 t['display_outcome']='LEGACY_'+assess(r,t.get('exit_code',0))
             else:t['display_outcome']='LEGACY_UNVERIFIED'
             t['dependency_grade']=False
+    q['effective_order']=[{'position':n,'id':t['spec']['id'],'status':t['status']} for _,n,t in sorted(
+        (((t.get('logical_slot',i),t.get('attempt_ordinal',0)),
+          f"{t['logical_slot']}-R{t['attempt_ordinal']}" if 'recovery_of' in t else str(i),t)
+         for i,t in enumerate(q.get('tasks',[]),1)),key=lambda a:a[0])]
     return q
 if __name__=='__main__':print(json.dumps(decorate(json.loads(Path(sys.argv[1]).read_bytes())),indent=2))
