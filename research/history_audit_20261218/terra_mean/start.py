@@ -1,5 +1,6 @@
 """Register one existing-systemd CPU sidecar only after higher-priority terminal receipts."""
 import fcntl
+from live_guard import current
 from hashlib import sha256
 import json
 import os
@@ -18,8 +19,8 @@ CORE=6
 MEM=3*G
 DISK=int(.15*G)
 # Formal 10/12 includes the one synthetic test and all phase/child accounting.
-CPU=595
-WALL=715
+CPU=592
+WALL=712
 
 
 def command(*args,timeout=5):
@@ -43,9 +44,13 @@ def guard_ready(plan):
     for k,x in q['after'].items():
         p=ROOT/x['terminal']
         assert sh(p)==x['sha256'] and x['verified_terminal_and_release'],k
-        u=command('systemctl','--user','show','-p','MainPID','-p','ActiveState',x['unit'])
+        u=command('systemctl','--user','show','-p','MainPID','-p','ControlPID','-p','ControlGroup','-p','ActiveState',x['unit'])
         u=dict(z.split('=',1) for z in u.splitlines())
-        assert u['MainPID']=='0' and u['ActiveState'] not in ('activating','active','deactivating'),(k,u)
+        assert u['MainPID']==u['ControlPID']=='0' and u['ActiveState'] in ('inactive','failed'),(k,u)
+        cg=u['ControlGroup']
+        if cg:
+            v=Path('/sys/fs/cgroup')/cg.lstrip('/')/'cgroup.events'
+            assert not v.is_file() or 'populated 0' in v.read_text().splitlines(),(k,'predecessor cgroup populated')
     return q
 
 
@@ -67,21 +72,13 @@ def dispatch(digest,plan):
     for x in ready['after'].values():
         assert x['unit'] not in s['units'],'higher priority reservation not released'
     observe=[]
-    b='mmd-astra-codetr-b50-e20-fit.service'
     for _ in range(3):
         q=command('/usr/bin/python3',str(GUARD/'control.py'),'snapshot')
         h=json.loads(q)
         assert h['memory_psi']['some']<1 and h['io_psi']['full']<1 and h['cpu_psi']['some']<4
-        bd=command('systemctl','--user','show',b,'-p','ActiveState','-p','ControlGroup','-p','MemoryMax')
-        bp=dict(x.split('=',1) for x in bd.splitlines())
-        held=0
-        if bp['ActiveState']=='active':
-            bc=Path('/sys/fs/cgroup')/bp['ControlGroup'].lstrip('/')
-            held=max(0,int(bp['MemoryMax'])-int((bc/'memory.current').read_text()))
-        tail=sum(max(0,s['units'][u]['memory_ceiling']-p.get('memory',0))
-                 for u,p in h['jobs'].items() if u in s['units'])
-        assert h['available']-held-tail-MEM>=3*G,'protected memory tail'
-        observe.append(dict(at=h['at'],available=h['available'],b_tail=held,peer_tail=tail,
+        live=current(ROOT,GUARD,h)
+        assert h['available']-live['gpu_committed_remainder']-live['peer_committed_remainder']-MEM>=3*G,'protected memory tail'
+        observe.append(dict(at=h['at'],available=h['available'],attribution=live,
                        psi=[h['cpu_psi']['some'],h['memory_psi']['some'],h['io_psi']['full']]))
         time.sleep(.55)
     res=json.loads(command('/usr/bin/python3',str(GUARD/'control.py'),'reserve',UNIT,'4',str(CORE),'3072','0'))
@@ -91,6 +88,7 @@ def dispatch(digest,plan):
               'MemoryMax=3G','MemorySwapMax=0',f'RuntimeMaxSec={WALL}',f'LimitCPU={CPU}',
               'Nice=19','IOSchedulingClass=idle','UMask=0077','TasksMax=12','KillMode=control-group',
               'TimeoutStopSec=2s','Restart=no',f'LimitFSIZE={DISK}',
+              f'ExecStopPost=/usr/bin/python3 -Bu {D}/stop_post.py {D}',
               'StandardOutput=append:'+str(D/'service.log'),'StandardError=append:'+str(D/'service.log')):
         args+=['-p',p]
     args+=['/usr/bin/env','CUDA_VISIBLE_DEVICES=',f'MMD_TERRA_CORE={CORE}','PYTHONDONTWRITEBYTECODE=1',
