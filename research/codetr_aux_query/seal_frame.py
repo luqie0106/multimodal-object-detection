@@ -5,8 +5,6 @@ import os
 from pathlib import Path
 import tempfile
 
-import numpy as np
-
 
 def digest(p):
     with Path(p).open('rb') as f:
@@ -20,6 +18,7 @@ def cpu(t):
 
 
 def as_arrays(out):
+    import numpy as np
     flat={}
     for k in ('Q_native','Q32','ATSS_native','RoI_native'):
         det,labels=out[k]
@@ -58,6 +57,7 @@ def publish(path,write):
 
 
 def seal(path,out,*,frame_sha256,weight_sha256,stem,source_sha256):
+    import numpy as np
     path=Path(path)
     srcs=(frame_sha256,weight_sha256,source_sha256)
     if not all(len(h)==64 and set(h)<=set('0123456789abcdef') for h in srcs):

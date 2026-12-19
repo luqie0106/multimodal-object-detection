@@ -15,7 +15,7 @@ from day_window import WINDOW, GPU_MAX, Deadline, admit, wall_cutoff
 
 ROOT=Path.home()/'projects/mmd'
 RUN='codetr-b10-aux-query-20261219a'
-OUT=ROOT/'runs/research'/(RUN+'-day-window')
+OUT=ROOT/'runs/research'/(RUN+'-day-window-r1')
 SRC=OUT/'source'
 LIVE=ROOT/'runs/ops/training-queue/state.json'
 GUARD=ROOT/'runs/ops/cpu-sidecar-guard-20261217a'
@@ -24,8 +24,8 @@ LOCK=ROOT/'runs/ops/mmd-next-stage-20261209.gpu.lock'
 GPUENV=ROOT/'.r45-envs/ltdetr/bin/python'
 CPUENV=ROOT/'runs/ops/r45-production-20261207/prodenv/bin/python'
 AUTH='Sentinel_c601fdc7373c8191b6f61ccc970072c4'
-GPUUNIT='mmd-'+RUN+'-day-window-gpu.service'
-CPUUNIT='mmd-'+RUN+'-day-window-cpu.service'
+GPUUNIT='mmd-'+RUN+'-day-window-r1-gpu.service'
+CPUUNIT='mmd-'+RUN+'-day-window-r1-cpu.service'
 CAP=dict(gpu_s=GPU_MAX,cpu_s=1500,cpu_wall_s=2100,host_ram_bytes=8<<30,
          reserved_bytes=4<<30,cpu_ram_bytes=5<<30,gpu_disk_bytes=int(.65*(1<<30)),new_disk_bytes=int(1.0*(1<<30)),swap=0)
 FILES=('inject.py','seal_frame.py','future_infer.py','pool_contract.py','evaluate_pools.py','bind_mature.py','runtime.py','seal_deploy.py','day_window.py')
