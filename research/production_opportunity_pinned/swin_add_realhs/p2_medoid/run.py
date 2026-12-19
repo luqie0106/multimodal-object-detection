@@ -13,8 +13,10 @@ from zipfile import ZipFile
 
 from sealed import (ROOT,RUN,SOURCE,ID,ARM,APPROVAL,DESIGN,LIM,G,LB_HASHES,LB,LEFT,
                     BASE_ZIP,check,sha,read,atomic,ORIGINAL_ID,R1_ID,R1,R1_PINS,R1_SOURCE,R2_ID,R2,R2_PINS,R2_SOURCE)
-from order_admission import authority, validate_order, running_state, R16, R16_COMPLETED, R16_SYSTEMD
-from resume_json import prior_receipts
+from order_admission import running_state
+from cap_order import authority, validate_cap_order
+from cap_recovery import (PRIOR, PRIOR_ID, PRIOR_HASHES, NEW_APPROVAL, DEBIT,
+                          CAP, check_prior, verify_metadata_in_tree)
 
 Q=ROOT/'runs/ops/training-queue'
 F=ROOT/'runs/research/ecdet_long_20261211/deploy-084103b/research/serial_queue/queue.py'
@@ -24,10 +26,7 @@ UNIT='mmd-'+ID+'.service'
 CPU=ROOT/'runs/ops/r45-production-20261207/prodenv/bin/python'
 SAM=ROOT/'.sam-envs/g1-411f0f1/venv/bin/python'
 M=time.monotonic
-# R2 booked the previous cumulative attempts exactly once: 328.036489703
-# CPU s, 338.0012514591217 wall s, no GPU, 6,383,746 bytes. Round up
-# to include this fix/fixture: do not add either earlier attempt all over again.
-PREPARATION_DEBIT=dict(cpu_s=330.,wall_s=340.,disk_bytes=7<<20)
+PREPARATION_DEBIT=DEBIT
 DISK_REMAINING=LIM['disk']-PREPARATION_DEBIT['disk_bytes']
 
 
@@ -45,13 +44,13 @@ def ready():
 
 
 def ticket_at(h):
-    return authority(read(check(RUN/'owner-recovery-authority.json',h)),R2_PINS['complete.json'])
+    return authority(read(check(RUN/'owner-recovery-authority.json',h)))
 
 
 def trusted_spec(h,ticket):
     return dict(id=ID,directory=str(RUN/'fifo'),cwd=str(ROOT),gpu=False,authorized=True,
               authorization=ticket['new_owner_approval'],terminal_receipt=str(RUN/'complete.json'),
-              stages=[dict(name='p2_medoid_lb_realhs_e7_order_retry',
+              stages=[dict(name='p2_medoid_lb_realhs_sam_cap_resume',
                        argv=['/usr/bin/python3','-Bu',str(SOURCE/'run.py'),'dispatch',h])],
               env=dict(CUDA_VISIBLE_DEVICES='',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1'))
 
@@ -67,59 +66,27 @@ def make_spec(h):
     atomic(RUN/'fifo-spec.json',spec)
 
 
-def verify_failed_dispatch():
-    for n,z in R2_PINS.items():check(R2/n,z)
-    p=read(R2/'complete.json');ss=read(R2/'service.json')
-    if (p['source']!=R2_SOURCE or p['outcome']!='ENGINEERING_STOP' or p['exit_code']!=1
-        or p['accounting_complete'] is not True or p['gpu_lock_seconds']!=0
-        or (p['cpu_core_seconds'],p['wall_seconds'],p['disk_bytes'])!=(328.036489703,338.0012514591217,6383746)
-        or ss['complete_sha']!=R2_PINS['complete.json'] or ss['dispatch_exit']!=1 or 'service_exit' in ss
-        or any((R2/n).exists() for n in ('attempt','predecessor.json','fusion.json','sam.json','delivery'))):
-        raise ValueError('previous #174 was not the verified no-compute admission failure')
-    return p
-
-
 def precedents(h,ticket):
     q,token=running_state(Q/'state.json',ID)
     spec=read(RUN/'fifo-spec.json')
     if spec!=trusted_spec(h,ticket):
-        raise ValueError('new FIFO spec differs from exact authorized dispatch')
-    order=validate_order(q,spec,ticket,h,token,os.getpid(),ident=ID,old_id=ORIGINAL_ID,r1_id=R1_ID,
-                         failed_id=R2_ID,failed_digest=R2_PINS['complete.json'])
-    prior_row=next(r for r in q['tasks'] if r['spec']['id']==R2_ID)
-    if prior_row['spec']!=read(check(R2/'fifo-spec.json',R2_PINS['fifo-spec.json'])):
-        raise ValueError('actual older failure row has a different frozen spec')
-    end=verify_failed_dispatch()
-    original,_=prior_receipts()
-    observed_disk=sum(max(p.stat().st_size,p.stat().st_blocks*512) for old in (R1,R2) for p in old.rglob('*')
-                     if p.is_file() and not p.is_symlink())
-    if (observed_disk+131072>PREPARATION_DEBIT['disk_bytes'] or end['cpu_core_seconds']>PREPARATION_DEBIT['cpu_s']
-        or end['wall_seconds']>PREPARATION_DEBIT['wall_s']):
-        raise ValueError('prior cumulative debit exceeds the conservative reservation')
-    statuses={}
-    if order['r16_retrospective_native_drain']:
-        d=ROOT/'runs/production'/R16
-        r=read(check(d/'complete.json',R16_COMPLETED))
-        x=read(check(d/'service.json',R16_SYSTEMD))
-        if (r['outcome']!='COMPLETE' or r['exit_code']!=0 or not r['accounting_complete']
-            or x['outcome']!='COMPLETE' or x['service_exit']!=0 or x['dispatch_exit']!=0
-            or x['complete_sha']!=R16_COMPLETED or x['unit']!='mmd-'+R16+'.service'):
-            raise ValueError('R16 actual terminal and native-reconciled release are not consistent')
-    for ident in (R1_ID,R2_ID,R16):
-        u='mmd-'+ident+'.service'
-        txt=sp.check_output(['systemctl','--user','show','-p','MainPID','-p','ControlPID','-p','ActiveState','-p','ControlGroup',u],
-                            text=True,timeout=5)
-        s=dict(row.split('=',1) for row in txt.splitlines())
-        cg=s['ControlGroup']
-        ev=Path('/sys/fs/cgroup')/cg.lstrip('/')/'cgroup.events'
-        if (s['MainPID']!=s['ControlPID'] or s['MainPID']!='0' or s['ActiveState'] not in ('inactive','failed')
-            or (cg and ev.is_file() and 'populated 0' not in ev.read_text().splitlines())):
-            raise ValueError('previous attempt is not actually drained: '+ident)
-        statuses[u]=s
-    return dict(**order,previous_invocations=statuses,previous_cumulative=PREPARATION_DEBIT,
-                last_failure_receipts=R2_PINS,prior_s0_sha=R1_PINS['p2_s0.json.gz'],
-                prior_diagnostic_failure_sha=R1_PINS['complete.json'],prior_runtime_cpu_s=original['cpu_core_seconds'])
-
+        raise ValueError('new FIFO spec differs from exact reviewed dispatch')
+    order=validate_cap_order(q,spec,ticket,h,token,os.getpid())
+    r=q['tasks'][176]
+    if r['spec']!=read(check(PRIOR/'fifo-spec.json',PRIOR_HASHES['fifo-spec.json'])):
+        raise ValueError('actual #177 previous resource stop spec differs')
+    prev=verify_metadata_in_tree()
+    unit='mmd-'+PRIOR_ID+'.service'
+    txt=sp.check_output(['systemctl','--user','show','-p','MainPID','-p','ControlPID','-p','ActiveState','-p','ControlGroup',unit],
+                        text=True,timeout=5)
+    f=dict(row.split('=',1) for row in txt.splitlines())
+    cg=f['ControlGroup']
+    ev=Path('/sys/fs/cgroup')/cg.lstrip('/')/'cgroup.events'
+    if (f['MainPID']!=f['ControlPID'] or f['MainPID']!='0' or f['ActiveState'] not in ('inactive','failed')
+        or (cg and ev.is_file() and 'populated 0' not in ev.read_text().splitlines())):
+        raise ValueError('previous #177 lacks true systemd drain')
+    return dict(**order,prior=f,checked_cached_plans=prev,previous_cumulative=PREPARATION_DEBIT,
+                prior_s0_sha=R1_PINS['p2_s0.json.gz'])
 
 def dispatch(h):
     p=ready()
@@ -152,7 +119,7 @@ def dispatch(h):
             brief=dict(source=p['source'],approval=APPROVAL,arm=ARM,exit_code=1,outcome='ENGINEERING_STOP',
                        error=repr(e),accounting_complete=not submitted,no_auto_submit=True)
             if not submitted:
-                brief.update(cpu_core_seconds=time.process_time()+PREPARATION_DEBIT['cpu_s'],gpu_lock_seconds=0,
+                brief.update(cpu_core_seconds=time.process_time()+PREPARATION_DEBIT['cpu_s'],gpu_lock_seconds=PREPARATION_DEBIT['gpu_s'],
                              wall_seconds=time.time()-note['started']+PREPARATION_DEBIT['wall_s'],
                              preparation_debit=PREPARATION_DEBIT,
                              disk_bytes=PREPARATION_DEBIT['disk_bytes']+sum(x.stat().st_size for x in RUN.rglob('*') if x.is_file()))
@@ -235,7 +202,7 @@ def service():
             finally:
                 locks[name]=M()-begin
                 fcntl.flock(f,fcntl.LOCK_UN)
-        assert locks[name]<=cap and sum(locks.values())<=LIM['gpu_total_s']
+        assert locks[name]<=cap and sum(locks.values())+PREPARATION_DEBIT['gpu_s']<=LIM['gpu_total_s']
     def stop(sig,_):raise InterruptedError(sig)
     signal.signal(signal.SIGTERM,stop)
     try:
@@ -250,12 +217,8 @@ def service():
                                     minimum_memory=int(7.5*G),minimum_available=9*G,swap_limit=0,requested_swap=0)
         finally:
             atomic(RUN/'host-admission.json',observed)
-        child('restore_audit_and_s0',CPU,'resume_json.py','audit')
-        child('sam_prompt_plan',SAM,'geometry.py','plan')
-        if read(RUN/'prompt-plan.json')['new_unique_prompts']>0:
-            gpu('sam',SAM,'geometry.py','sam',LIM['gpu_total_s'])
-        else:
-            child('sam_exact_reuse',SAM,'geometry.py','sam')
+        child('verify_copy_sealed_s0_audit_prompts_and_masks',SAM,'geometry.py','reuse')
+        gpu('sam',SAM,'geometry.py','sam',CAP)
         child('emit_and_validate',SAM,'geometry.py','emit')
         k=read(RUN/'package.json');z=RUN/'delivery/results.zip'
         assert k['zip_sha256']==sha(z) and k['images']==1000 and k['classes']==12 and k['max_rows']<=100
@@ -269,17 +232,17 @@ def service():
         error=repr(e);traceback.print_exc()
     finally:
         names=('anchor.json','predecessor.json','fusion.json','p2_s0.json.gz','fixed-seat-audit.json.gz',
-               'prompt-plan.json','sam_admission.json','sam.json','package.json','delivery/results.zip')
+               'prompt-plan.json','partial-reuse.json','sam_admission.json','sam.json','package.json','delivery/results.zip')
         sums={k:sha(RUN/k) for k in names if (RUN/k).is_file()}
         if outcome=='COMPLETE':
             try:guard()
             except AssertionError as e:outcome='ENGINEERING_STOP';part=None;error=repr(e)
         atomic(RUN/'complete.json',dict(arm=ARM,approval=APPROVAL,design=DESIGN,source=p['source'],outcome=outcome,
-               error=error,exit_code=int(outcome!='COMPLETE'),limits=LIM,reserved_cuda_is_telemetry=True,stages=stages,package=part,
+               error=error,exit_code=int(outcome!='COMPLETE'),limits=LIM,expanded_gpu_owner_approval=NEW_APPROVAL,reserved_cuda_is_telemetry=True,stages=stages,package=part,
                accounting_complete=True,preparation_debit=PREPARATION_DEBIT,service_cpu_core_seconds=cpu()-c0,
                service_wall_seconds=M()-t0,cpu_core_seconds=cpu()-c0+PREPARATION_DEBIT['cpu_s'],
                wall_seconds=M()-t0+PREPARATION_DEBIT['wall_s'],gpu_seconds_per_phase=locks,
-               gpu_lock_seconds=sum(locks.values()),memory_peak=int((cg/'memory.peak').read_text()),swap_max=0,
+               gpu_lock_seconds=sum(locks.values())+PREPARATION_DEBIT['gpu_s'],new_gpu_lock_seconds=sum(locks.values()),memory_peak=int((cg/'memory.peak').read_text()),swap_max=0,
                disk_bytes=disk()+PREPARATION_DEBIT['disk_bytes'],no_auto_submit=True,assets=sums))
     raise SystemExit(int(outcome!='COMPLETE'))
 

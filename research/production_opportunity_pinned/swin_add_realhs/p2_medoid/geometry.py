@@ -11,6 +11,8 @@ import numpy as np
 from PIL import Image
 from sealed import ROOT,RUN,LEFT,LB,LB_S0,BASE_ZIP,CONTRACTS as c,LIM,sha,atomic,verify,R1_PINS,check
 from audit_io import verify_restored_audit
+from cap_recovery import (PRIOR, PRIOR_HASHES, FIRST, FUTURE, PREFIX, CACHE_DIGEST, CAP,
+                          check_prior, cache_manifest, atomic_copy, COPY, PRIOR_PROJECTION)
 g1=ROOT/"runs/research/sam-geometry-20261212/src/research/sam_geometry_20261212"
 strength=ROOT/"runs/research/sam-geometry-20261212/strength-47bb080/research/sam_geometry_20261212"
 hg=ROOT/"runs/production/kiro-hg1-20261213a/research/kiro/hedge"
@@ -122,6 +124,55 @@ def plan_sam():
                  new_unique_prompts=sum(x["new_unique"] for x in result.values()),per_image=result))
 
 
+def checked_prefix(prior_directory,parent,treated,plan):
+    files=cache_manifest(prior_directory,ids,plan)
+    for stem in files:
+        size=dims[stem]
+        v=C.read_evidence(prior_directory,stem,{"base":treated},size)["base"]
+        old=C.read_evidence(DONOR,stem,{"base":parent},size)["base"]
+        lookup={}
+        for j,xy in enumerate(old["prompt"]):lookup.setdefault(tuple(xy),j)
+        new={}
+        assert all(v[k].shape==old[k].shape and v[k].dtype==old[k].dtype and np.isfinite(v[k]).all()
+                   for k in C.FIELDS), ('prefix SAM field contract',stem)
+        for j,xy in enumerate(v["prompt"]):
+            x=tuple(xy)
+            if x in lookup:
+                i=j if j<len(old["prompt"]) and tuple(old["prompt"][j])==x else lookup[x]
+                assert all(np.array_equal(v[k][j],old[k][i]) for k in C.FIELDS), ('exact donor mismatch in retained partial mask',stem,j)
+            elif x in new:
+                assert all(np.array_equal(v[k][j],v[k][new[x]]) for k in C.FIELDS), ('inconsistent duplicate SAM prompt',stem,j)
+            else:
+                new[x]=j
+        assert len(new)==plan["per_image"][stem]["new_unique"], ('partial SAM prompt identity',stem)
+    return files
+
+
+def restore_complete_inputs(pref_only=False):
+    _,admission,plan=check_prior()
+    verify()  # verifies original frozen 61.8 ZIP, 61.7 and signed L/B banks
+    if pref_only:
+        # Independent same-path QA without any new scoring, model or writing.
+        victim=load_bank(PRIOR/"p2_s0.json.gz",PRIOR_HASHES["p2_s0.json.gz"])
+        verify_restored_audit(PRIOR/"fixed-seat-audit.json.gz",ids,want_images=844,want_rows=3662)
+    else:
+        for name in COPY:atomic_copy(PRIOR/name,RUN/name,PRIOR_HASHES[name])
+        victim=tr()
+    p=checked_prefix(PRIOR/"geometry-cache",lb(),victim,plan)
+    result=dict(exit_code=0,full_cpu_assets=PRIOR_HASHES["fusion.json"],prefix_sha256=CACHE_DIGEST,
+                prefix_counts=FIRST,needed=FUTURE,prior_projection_s=admission["projected_s"],
+                cap_s=CAP,formal_complete_sam=False)
+    if not pref_only:
+        (CACHE/"images").mkdir(parents=True,exist_ok=False)
+        for stem,h in p.items():
+            a=C.evidence_path(PRIOR/"geometry-cache",stem)
+            atomic_copy(a,C.evidence_path(CACHE,stem),h)
+        assert cache_manifest(CACHE,ids,plan)==p
+        atomic(RUN/"partial-reuse.json",result)
+    else:
+        print(json.dumps(result,sort_keys=True),flush=True)
+
+
 def sam():
     import time
     assert read(RUN/"anchor.json")["original_lb_final_txt_exact_images"]==1000
@@ -145,15 +196,19 @@ def sam():
         assert free >= max(ext["min_free_gib"],LIM['reserved']/2**30)*2**30
         # Owner's reserved 4.6 GiB is telemetry only; no allocator cap or synthetic OOM.
         torch.cuda.reset_peak_memory_stats()
-    CACHE.mkdir(exist_ok=False)
+    reuse=read(RUN/"partial-reuse.json")
+    assert reuse["exit_code"]==0 and reuse["prefix_sha256"]==CACHE_DIGEST and not reuse["formal_complete_sam"]
+    assert cache_manifest(CACHE,ids,p) and use_gpu
+    assert float(os.environ["K_SAM_DEADLINE"])-time.monotonic()>PRIOR_PROJECTION+30
     predictor=None
     structure=np.ones((3,3),int) if ext["component_connectivity"]==8 else None
-    counts=Counter()
+    counts=Counter(FIRST)
     start=time.monotonic()
     work_elapsed=0.
     started_warning=False
     reserve=0
     for idx,(s,name) in enumerate(ids.items(),1):
+        if idx<=PREFIX:continue  # all old prefix rows/masks already checked; no second attempt
         size=dims[s]
         if not use_gpu:break  # direct physical donor reuse at emit if ALL prompts already exist
         prior=C.read_evidence(DONOR,s,{"base":parent},size)["base"]
@@ -194,16 +249,19 @@ def sam():
         counts.update("rows_"+src for _,_,src in aligned)
         if missing:
             C.save_evidence(C.evidence_path(CACHE,s),size,{"base":ev},{})
-        if idx==32:
-            seen_i=counts["images_encoded"];seen_u=counts["new_unique_prompts"]
-            left_i=p["images_encoded"]-seen_i;left_u=p["new_unique_prompts"]-seen_u
+        if idx==2*PREFIX:
+            seen_i=counts["images_encoded"]-FIRST["images_encoded"]
+            seen_u=counts["new_unique_prompts"]-FIRST["new_unique_prompts"]
+            left_i=p["images_encoded"]-counts["images_encoded"]
+            left_u=p["new_unique_prompts"]-counts["new_unique_prompts"]
             # Extrapolate the larger measured image/prompt load ratio, not mask-hit row count.
             # A prefix with no misses has no measured throughput; retain conservative cold-SAM receipt bounds.
             measured=work_elapsed*max(left_i/max(seen_i,1),left_u/max(seen_u,1)) if seen_i else 0.
             cold_floor=413.84*max(left_i/1000,left_u/99336)
-            projected=1.2*(max(measured,cold_floor)+(time.monotonic()-start-work_elapsed)*(1000-idx)/idx)+15.
+            projected=1.2*(max(measured,cold_floor)+(time.monotonic()-start-work_elapsed)*(1000-idx)/(idx-PREFIX))+15.
             rem=float(os.environ["K_SAM_DEADLINE"])-time.monotonic()
-            pr=dict(images=idx,remaining_s=rem,projected_s=projected,counts=dict(counts),passed=projected<rem)
+            pr=dict(images=idx,previous_prefix_images=PREFIX,fresh_images=idx-PREFIX,remaining_s=rem,
+                    projected_s=projected,counts=dict(counts),passed=projected<rem)
             atomic(RUN/"sam_admission.json",pr)
             assert pr["passed"],"SAM projected beyond fixed hard budget"
         if idx%250==0:print("SAM",idx,dict(counts),flush=True)
@@ -211,7 +269,11 @@ def sam():
         assert (counts["images_encoded"],counts["new_unique_prompts"],counts["rows_new"])==(p["images_encoded"],p["new_unique_prompts"],p["new_rows"])
     else:
         counts["rows_lb_cache"]=100000
-    atomic(RUN/"sam.json",dict(counts=dict(counts),peak_reserved_bytes=reserve,reserved_warning=started_warning,
+    assert {x.stem for x in (CACHE/"images").iterdir() if x.suffix==".npz"}==set(p["per_image"])
+    assert not any(x.name.endswith(".tmp.npz") for x in (CACHE/"images").iterdir())
+    assert counts["rows_lb_cache"]+counts["rows_new"]==100000
+    atomic(RUN/"sam.json",dict(counts=dict(counts),newly_evaluated=FUTURE,reused_verified_prefix=FIRST,
+           partial_prefix_sha256=CACHE_DIGEST,peak_reserved_bytes=reserve,reserved_warning=started_warning,
            reserved_is_telemetry=True,wall_s=time.monotonic()-start,exit_code=0,model_commit=params["model"]["commit"]))
 
 
@@ -230,6 +292,10 @@ def emit():
     global read_plan
     read_plan=read(RUN/"prompt-plan.json")
     b,parent=tr(),lb()
+    k=read(RUN/"sam.json")
+    assert k["exit_code"]==0 and k["model_commit"]==params["model"]["commit"]
+    assert k["newly_evaluated"]==FUTURE and k["reused_verified_prefix"]==FIRST
+    assert set(read_plan["per_image"])=={p.stem for p in (CACHE/"images").glob("*.npz")}
     result={}
     counts=Counter()
     for s,boxes in b.items():
@@ -263,4 +329,4 @@ def emit():
             boxes=sum(map(len,parsed.values())),max_rows=max(map(len,parsed.values())),submitted=False))
 
 if __name__=='__main__':
-    {"anchor":replay,"plan":plan_sam,"sam":sam,"emit":emit}[sys.argv[1]]()
+    {"reuse":restore_complete_inputs,"preflight_prefix":lambda:restore_complete_inputs(True),"sam":sam,"emit":emit}[sys.argv[1]]()

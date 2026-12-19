@@ -16,7 +16,7 @@ R2_PINS={
  'fifo/p2_medoid_lb_realhs.result.json':'4439c6a92beeedfefe68070073eb0a3df7b52f8d54b54d43c14db6f830fe19bd',
 }
 R2_SOURCE='b1a51c27478c0e21a0dc15b58e66a55f0732d24e'
-ID=ORIGINAL_ID+'-after-e7-order-repair'
+ID=ORIGINAL_ID+'-after-sam-cap-recovery'
 R1=ROOT/'runs/production'/R1_ID
 R1_PINS={
  'complete.json':'b698aeef0e398b47b99446a79e6a2272f723c50c1db40b17a51e39d6e313770d',
@@ -45,7 +45,7 @@ ARM='P2-MEDOID'
 APPROVAL='Sentinel_54ebf6c2abb48191bde0ebb992a572d5'
 DESIGN='3ed40030beaffe304d09efa1075fdf1964012a57'
 G=1<<30
-LIM=dict(gpu_total_s=600,cpu_s=1440,wall_s=1920,disk=int(.4*G),memory=9*G,reserved=int(4.6*G))
+LIM=dict(gpu_total_s=900,cpu_s=1440,wall_s=1920,disk=int(.4*G),memory=9*G,reserved=int(4.6*G))
 LB=ROOT/'runs/production/swin-lb-add2-realhs-20261218a-after-sidecar'
 BASE_ZIP='93e61055458002464ec169f6b578605fa28f8463283ed17598a7977846deb507'
 LB_S0='53a7673491b362c43a4f708767203aa4e7b63feab5f8d73690bcc353ac83d5a0'
