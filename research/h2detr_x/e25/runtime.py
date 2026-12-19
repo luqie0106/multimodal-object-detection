@@ -46,6 +46,7 @@ G=1<<30
 LIMIT=dict(proposed_gpu_seconds=8100, memory_bytes=8*G, swap_bytes=0,
            new_disk_bytes=5*G, initial_optimizer_steps=START_STEP, target_optimizer_steps=TARGET)
 ACT=None
+DRAIN_SECONDS=24
 
 
 def must(x,s):
@@ -78,7 +79,10 @@ def publish(p,z):
 def dead():return float(os.environ['H2X_DEADLINE'])
 
 
-def remaining():return dead()-time.monotonic()
+def remaining():
+    # Both clocks are required: a suspended machine or a wall clock step may
+    # expire the signed absolute window before the monotonic work allowance.
+    return min(dead()-time.monotonic(),ACT['window_unix']['stop']-time.time()-DRAIN_SECONDS)
 
 
 def preferred_remaining():return ACT['window_unix']['prefer']-time.time()
@@ -258,7 +262,7 @@ def dispatch(tag, permit_hash):
         fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
         wall=time.time()
         must(W['start']<=wall<W['prefer'],'outside the approved new-work window')
-        stage_stop=t0+min(budget-lag,W['stop']-wall)-24
+        stage_stop=t0+min(budget-lag,W['stop']-wall)-DRAIN_SECONDS
         r=ready(tag)
         self_review=read(OUT/'independent-review.json')
         must(self_review['outcome']=='INDEPENDENT_PASS_H2X_E25_PRECHECK' and self_review['ready_sha256']==tag
@@ -267,12 +271,13 @@ def dispatch(tag, permit_hash):
         must(drv()[0] and shutil.disk_usage(OUT).free>=LIMIT['new_disk_bytes'],'device not idle or storage shortage')
         guard=module(HOST,'h2_e10_host_guard')
         def launch(phase,unit):
-            must(time.monotonic()+30<stage_stop,'insufficient hard time left for '+phase)
+            left=lambda:min(stage_stop-time.monotonic(),W['stop']-time.time()-DRAIN_SECONDS)
+            must(left()>30,'insufficient hard time left for '+phase)
             p=guard.await_low_pressure(
-                check=lambda:must(time.monotonic()+22<stage_stop,'insufficient native lock budget'),
+                check=lambda:must(left()>22,'insufficient native lock budget'),
                 receipt=lambda x:print(phase,'HOST',x,flush=True),timeout=15,minimum_available=10*G,
                 memory_limit=8*G,minimum_memory=8*G,swap_limit=0,requested_swap=0)
-            active=int(stage_stop-time.monotonic())
+            active=int(left())
             e=dict(CUDA_VISIBLE_DEVICES='',PYTHONDONTWRITEBYTECODE='1',PYTHONNOUSERSITE='1',
                    HF_HUB_OFFLINE='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',
                    MMD_QUEUE_RUN_TOKEN=row['run_token'],H2X_DEADLINE=str(stage_stop),H2X_LOCK_FD=str(fd),

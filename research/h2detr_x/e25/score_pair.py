@@ -1,12 +1,16 @@
 """Independent CPU replay from existing E10 and E25 H600 banks. Not a GPU stage."""
 from __future__ import annotations
 from dataclasses import replace
+import fcntl
 import gzip
 import json
 import math
 import os
 from pathlib import Path
 import pickle
+import re
+import resource
+import subprocess as sp
 import sys
 import time
 
@@ -20,6 +24,51 @@ WBF=.75
 BACKEND_NMS=.90
 POOLS=dict(P2E2=38.5,P13E2=42.5)
 MODES=('id','hflip')
+CPU_LIMIT=1500
+CPU_RAM=5<<30
+CPU_UNIT='mmd-'+R.RUN+'-score.service'
+CPU_GUARD=R.ROOT/'runs/ops/cpu-sidecar-guard-20261217a'
+OLD_AUTH={'Sentinel_13eff4a5551c8191adfb26ca25ec96ef','Sentinel_6538151e5ff08191b90974ecf67cb332'}
+
+
+def score_cap(out,end_receipt_sha,permit_sha):
+    R.must(os.getenv('CUDA_VISIBLE_DEVICES')=='' and os.sched_getaffinity(0)=={6}
+           and out.parent==R.OUT and not out.exists() and
+           'MMD_GPU_LOCK_FD' not in os.environ and 'MMD_QUEUE_RUN_TOKEN' not in os.environ,
+           'use original CPU6 guard; GPU authority is not inherited')
+    c=R.cg()
+    R.must(c.name==CPU_UNIT and bool(os.environ.get('INVOCATION_ID'))
+           and int((c/'memory.max').read_text())<=CPU_RAM
+           and int((c/'memory.swap.max').read_text())==0
+           and 0<resource.getrlimit(resource.RLIMIT_CPU)[0]<=CPU_LIMIT,'unprotected score cgroup/CPU budget')
+    pp=R.OUT/'cpu-score-permit.json'
+    z=R.read(pp)
+    R.must(R.sha(pp)==permit_sha and re.fullmatch(r'Sentinel_[0-9a-f]{32}',z['approval'])
+           and z['approval'] not in OLD_AUTH and z['unit']==CPU_UNIT and z['core']==6
+           and z['e10_candidate_sha256']==R.PREVIOUS_BANK and z['e25_native_receipt_sha256']==end_receipt_sha
+           and z['cpu_core_seconds']==CPU_LIMIT
+           and z['wall_seconds']<=CPU_LIMIT and z['wall_seconds']>30,
+           'missing distinct actual 25-core-minute paired score approval')
+    R.ready(z['ready_sha256'])
+    a=sp.run(['systemctl','--user','is-active','--quiet','mmd-cpu-sidecar-guard-20261217a.service'],timeout=5)
+    R.must(a.returncode==0,'native CPU guard not active')
+    lease=R.read(CPU_GUARD/'state.json')['units'][CPU_UNIT]
+    R.must(lease['cpus']==[6] and lease['swap_ceiling']==0 and
+           int((c/'memory.max').read_text())<=lease['memory_ceiling']<=CPU_RAM,
+           'no exact CPU6 low-priority reservation')
+    guard=R.module(R.HOST,'h2x_e25_cpu_score_host').RuntimeGuard(lambda d:print(d,flush=True))
+    started=time.monotonic()
+    def check():
+        q=R.read(R.Q)
+        R.must(q['paused'] and q['pause_policy']['manual'] and q['pause_policy']['system'] is None
+            and not q.get('release_fence') and not any(x['status']=='running' and x['spec'].get('gpu',True) for x in q['tasks']),
+            'CPU score needs a genuine idle/held queue, do not interrupt active work')
+        guard.check()
+        m=R.mem(c)
+        R.must(m['cpu_s']<CPU_LIMIT-5 and time.monotonic()-started<z['wall_seconds']-5
+            and m['memory.peak']<=CPU_RAM and m['memory.swap.current']==0, 'paired score budget reached')
+    check()
+    return check
 
 
 def read_bank(p,receipt_sha,endpoint,steps,stems):
@@ -39,10 +88,8 @@ def read_bank(p,receipt_sha,endpoint,steps,stems):
     return x,r['raw_sha256']
 
 
-def run(out,end_receipt_sha):
-    R.must(os.getenv('CUDA_VISIBLE_DEVICES')=='' and len(os.sched_getaffinity(0))==1
-           and out.parent==R.OUT and not out.exists(),'use original CPU guard, single core, new output')
-    start=time.monotonic()
+def run(out,end_receipt_sha,check):
+    check();start=time.monotonic()
     out.mkdir(mode=0o700)
     import numpy as np
     train,_,s=M.dataset_contract(R.ROOT)
@@ -76,7 +123,8 @@ def run(out,end_receipt_sha):
         O.switch(pool);w=O.ww.tolist()
         R.must(w[slot]==4 and sum(w)==total,'fixed mature reference membership changed')
         block={k:{} for k in ('REF','E10-C3','E25-C3','E10-add2','E25-add2')}
-        for s in O.stems:
+        for i,s in enumerate(O.stems):
+            if i%32==0:check()
             per=[b[s] for _,b,_ in O.streams]
             witnesses=[per[O.ix[k]] for k in ('R6','R7')]
             def call(inputs,weights,tw):
@@ -103,7 +151,7 @@ def run(out,end_receipt_sha):
     policy={}
     pairs={}
     for k,v in arms.items():
-        z=S.assess_arm(v,gt,O.stems,ws,cnt,keys,None,k)
+        check();z=S.assess_arm(v,gt,O.stems,ws,cnt,keys,None,k)
         policy[k]=dict(ap=z['ap'][0].tolist(),scene_disjoint_ap=z['ap'][-1].tolist(),
             per_class=np.asarray(z['per_class']).mean(1).tolist(),rows=int(z['lengths'].sum()))
         pairs[k]=z['ap']
@@ -117,11 +165,15 @@ def run(out,end_receipt_sha):
             contrast[k+' minus '+ref]=dict(ap_delta=delta[0].tolist(),
                 paired_scene_ci95=np.quantile(delta[1:601],[.025,.975],axis=0).tolist(),
                 folds=delta[601:606].tolist(),scene_disjoint_delta=delta[-1].tolist())
-    R.publish(out/'metrics.json',dict(status='FORMAL_H600_PAIRED_E10_E25_S0',stems=600,
+    check();R.publish(out/'metrics.json',dict(status='FORMAL_H600_PAIRED_E10_E25_S0',stems=600,
         train_image_overlap=0,scene_disjoint_images=int(fresh.sum()),e10_bank=b10,e25_bank=b25,
         exact_refs={k:600 for k in POOLS},arms_sha256=R.sha(path),metrics=policy,contrast=contrast,
         wall_s=time.monotonic()-start,cpu_s=time.process_time(),test1000_read=False))
 
 
 if __name__=='__main__':
-    run(Path(sys.argv[1]).resolve(),sys.argv[2])
+    out,sha,permit=Path(sys.argv[1]).resolve(),sys.argv[2],sys.argv[3]
+    check=score_cap(out,sha,permit)
+    with (CPU_GUARD/'replay-heavy.lock').open('r+b') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        run(out,sha,check)

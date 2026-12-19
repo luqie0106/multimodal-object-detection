@@ -74,6 +74,17 @@ class ColdSafety(unittest.TestCase):
         self.assertAlmostEqual(sum(C.A.lr_scale(x)*.0003 for x in range(R.START_STEP,R.TARGET)),
                                2.453549862,9)
 
+    def test_elapsed_and_absolute_window_each_cap_remaining(self):
+        with mock.patch.object(R,'ACT',{'window_unix':{'stop':1200}}), \
+             mock.patch.object(R,'dead',return_value=520), \
+             mock.patch.object(R.time,'monotonic',return_value=400), \
+             mock.patch.object(R.time,'time',return_value=1000) as wall:
+            self.assertEqual(R.remaining(),120)
+            wall.return_value=1167
+            self.assertEqual(R.remaining(),9)
+            wall.return_value=1201
+            self.assertLess(R.remaining(),0)
+
     def test_cold_only_has_no_gpu_spec_and_old_release_invalid(self):
         with self.assertRaises(RuntimeError):R.spec('a'*64)
         with self.assertRaises(FileNotFoundError):R.activate('a'*64,'b'*64)

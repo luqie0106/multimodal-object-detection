@@ -12,11 +12,11 @@
 
 1. `continuation.py` 沿用已经实现真实 #199 的训练、typed EMA、原采样和每轮读验语义，另开新运行目录，不写 E10。每满 700 个成功步先独立 CUDA-hidden mmap/逐文件哈希/真训练字段检查，再原子更新 `latest.ckpt`。留最近两个已验完整轮和 E25 单独路径；只清理新运行自己拥有、已经被更新的老轮负载，永远不清理 E10。以真实轮钟及留给 H600 的 410 秒核算下一整轮；不够就停在已验轮末。父权重和科学结果无自动重跑，评估失败不会否定已保存训练。
 2. `export_h600.py` 只对验证过的 E25 EMA 做一次原 600 图 FP32 id/hflip；32 张一密封，异常保留已完成块及 E25。两 GPU 服务以真实 driver/cgroup 释放隔离，既不读 Test1000，也不改变任何已在运行的队列任务。
-3. `score_pair.py` 是单独 CPU 入口，不在 GPU FIFO。只用两个同评价 H600 银行，单模 id 和 id+hflip 独列；P2E2/P13E2 保留真实 REF、独立追加一源 ×2、同槽替 C3 ×4 两路对照。报告总体、置信区间/五折、场景与 per-class，不调参，不把单模升幅直接归于入池。E10 单独已有可复用正式结果时不要为交付而重复评价；若确需 E10/E25 同一次严格配对，由评分负责人在 CPU 安全窗口确认成本后运行。
+3. `score_pair.py` 是单独 CPU 入口，不在 GPU FIFO。只用两个同评价 H600 银行，单模 id 和 id+hflip 独列；P2E2/P13E2 保留真实 REF、独立追加一源 ×2、同槽替 C3 ×4 两路对照。报告总体、置信区间/五折、场景与 per-class，不调参，不把单模升幅直接归于入池。E10 单独已有可复用正式结果时不要为交付而重复评价；若确需 E10/E25 同一次严格配对，由评分负责人在 CPU 安全窗口确认成本后运行。评分直接调用不放行：必须实际原 CPU6 预约、5 GiB 内存上限／0 swap、CPUQuota 及 25 核分保护、真实闲置且原本手动 hold、独立评分许可与原 replay 锁；不要为了评分停训练。
 4. 依据 #199 实际训练 62.24 分、导出 5.14 分、持锁 67.81 分，末窗 0.5133s/update、E2–E10 单轮总耗 362.9–386.7 秒、保存/独立读验 4.82–7.81 秒。E10→E25 净训练约 90–95 分，按真实轮钟外推 91–97 分含滚动保存，另计冷启动、守卫及一遍导出。粗估完整约 100–113 GPU 分，原提案请求硬限 **135 GPU 分钟**（含一遍 H600）、另评上限 **25 CPU 核分**、增盘 **5 GiB**、主存 **8 GiB**、swap **0**。实时决定能否再开整轮，不按合成 FLOPs 或计算名义上限排期。
 
 ## 冷验证与部署边界
 
-- Mac 上运行 `CUDA_VISIBLE_DEVICES='' python3 -B research/h2detr_x/e25/test_cold.py`：实际 #199 已验的 checkpoint/候选终态、绝对 step7001 学习率/采样游标核对；附独立验读否决、最新指针写失败保旧、滚动和禁止使用旧授权的实际文件操作回归。五项通过；不冒称取得额外 TX/CUDA readback。
+- Mac 上运行 `CUDA_VISIBLE_DEVICES='' python3 -B research/h2detr_x/e25/test_cold.py`：实际 #199 已验的 checkpoint/候选终态、绝对 step7001 学习率/采样游标核对；附独立验读否决、最新指针写失败保旧、滚动和禁止使用旧授权的实际文件操作回归。六项通过，含绝对窗和累计钟各自先到的拒绝；不冒称取得额外 TX/CUDA readback。
 - Sole 在无扰、原 CPU guard 下将 `runtime.py continuation.py export_h600.py score_pair.py prepare_ready.py` 放到独立 `runs/research/astra-h2x-e10-e25-prepared-20261219a/source/`；唯一补充的真 CPU 预验是此新入口从 **实际 E10** strict 模型/AdamW/RNG/采样恢复，无前向，建议 1 核/3 GiB/45 秒/0 swap、CVD 空及实际退场。当前只是方案，不争原在跑资源、不创建服务。位置不变时命令的 Python 是 TX 原 `.r45-envs/ltdetr/bin/python`，依次接 `-Bu source/continuation.py cpu-restore`、`-Bu source/prepare_ready.py <E25准备代码完整SHA>`、`-Bu source/runtime.py precheck <ready.json的SHA>`。记录严格验读和 CUDA 未初始化；不重复训练或搬运权重。
 - 实际 GPU 启动还缺：E10 正式科学判读、明确新 GPU 授权及精确窗、原宿主内存/IO资源、真 CPU 前置及独立复核。Sole 拿到授权后才可封 `owner-release.json`：用户新授权 ID、当前 `ready_sha256`、原初始 ckpt SHA、目标步 17500、获批 `gpu_seconds`（不超 8100）、`window_unix.{start,prefer,stop}`。`spec` 接 ready 和 release 文件哈希；旧 #195/#199 授权被拒。真正 GPU 还要求原 FIFO 真实行、原锁、release fence、独立 exact review 与 cgroup，任何一环不符都不能启动。**这里不生成发布单、不保存新授权、不碰 afternoon FIFO。**
