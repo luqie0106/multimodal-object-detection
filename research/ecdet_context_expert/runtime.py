@@ -109,7 +109,7 @@ def recover_debit():
     assert d['gpu_lock_s']>=0 and d['measured_cpu_s']>=0
     prior=OUT/'gpu-terminal-prior.json'
     os.link(old,prior);old.unlink()
-    return dict(gpu=d['gpu_lock_s'],cpu=d['measured_cpu_s'],wall=d['active_wall_s'])
+    return dict(gpu=d['gpu_lock_s'],cpu=d['measured_cpu_s'],wall=d['active_wall_s']-d.get('prep_wall_s',0.))
 def spec(tag):
     return dict(id=RUN_ID,directory=str(OUT/'fifo'),cwd=str(ROOT),gpu=True,authorized=True,authorization=AUTH,
         terminal_receipt=str(OUT/'gpu-terminal.json'),
@@ -147,13 +147,13 @@ def gpu(tag,resuming=False):
          'unexpected spec or device occupied')
     fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
     pdeb=prep_debit()
+    checked_ready(tag);parent_verified(ROOT,OUT)
     d=recover_debit() if resuming else dict(gpu=0.,cpu=0.,wall=0.)
     unit=GPUUNIT.replace('.service','-r1.service') if resuming else GPUUNIT
     stop=begin+min(LIMIT['gpu_seconds']-d['gpu']-lock_seconds,LIMIT['wall_seconds']-d['wall']-pdeb['active_wall_s'])-12
     cpu_left=LIMIT['cpu_core_seconds']-pdeb['cpu_core_s']-d['cpu']
     rv=None;err=None
     try:
-        checked_ready(tag);parent_verified(ROOT,OUT)
         host=mod(HOST,'same_recovery_host')
         with host.one_recovery_lease():
             host.await_low_pressure(check=lambda:must(time.monotonic()+120<stop,'no safe lease left'),
@@ -183,7 +183,7 @@ def gpu(tag,resuming=False):
         publish(p,dict(outcome='COMPLETE' if rc==0 else 'ENGINEERING_STOP',exit_code=rc,service_exit=rv,
             error=err,gpu_lock_s=elapsed,gpu_release_safe=safe,cpu_service_properties=s,
             seal_sha=sha(OUT/'export-seal.json') if rc==0 else None,measured_cpu_s=actual_cpu,
-            prior_cpu_s=d['cpu'],prep_cpu_s=pdeb['cpu_core_s'],
+            prior_cpu_s=d['cpu'],prep_cpu_s=pdeb['cpu_core_s'],prep_wall_s=pdeb['active_wall_s'],
             active_wall_s=elapsed-d['gpu']+d['wall']+pdeb['active_wall_s']))
     return rc if safe else 77
 
