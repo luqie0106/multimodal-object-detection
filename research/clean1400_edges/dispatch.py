@@ -1,9 +1,10 @@
 """Native FIFO stage; retain original GPU lock through child exit + driver drain; detached CPU only."""
 import ast,fcntl,hashlib,importlib.util,json,os,shutil,signal,struct,subprocess as sp,sys,time
 from pathlib import Path
+import boundary
 
 R=Path.home()/'projects/mmd'
-OUT=R/'runs/research/clean1400-edge320-20261219a-v2'
+OUT=R/'runs/research/clean1400-edge320-20261219a-v3'
 D=Path(__file__).resolve().parent
 ID='clean1400-edge320-20261219a'
 AUTH='Sentinel_9b4f8afe789c81918a5214ba58dc457a'
@@ -45,7 +46,8 @@ def module(name,p):
 def ready():
     if D!=OUT/'source' or Path.cwd()!=R:raise ValueError('wrong isolated source/root')
     z=j(OUT/'ready.json');f=OUT/'freeze.json'
-    if z['approval']!=AUTH or z['limits']!=CAP or z['freeze_sha256']!=sha(f):
+    if (z['approval']!=AUTH or z['limits']!=CAP or z['freeze_sha256']!=sha(f) or
+        z['boundary_authority_sha256']!=sha(OUT/'boundary-authority.json')):
         raise ValueError('not the fixed authorized manifest')
     if any(sha(D/k)!=v for k,v in z['files'].items()):raise ValueError('changed source')
     if any(sha(R/k)!=v for k,v in z['support'].items()):raise ValueError('changed mature guard')
@@ -109,11 +111,8 @@ def enroll_check():
         raise ValueError('not dispatched by checked live FIFO')
     if q['release_fence']['id']!=ID or not os.environ.get('MMD_QUEUE_RUN_TOKEN'):
         raise ValueError('no existing FIFO resource fence')
-    # The coordinator adds the job only after the safe, verified E10 pause.
-    e=j(OUT/'l-release-admission.json')
-    if (e['approval']!=AUTH or e['prior_task']!=L or e['paused_after_verified_e10'] is not True or
-        sha(e['verification_receipt'])!=e['verification_receipt_sha256']):
-        raise ValueError('no verified E10 safe-pause handoff')
+    b=boundary.verify(R,OUT/'boundary-authority.json',OUT/'l-release-admission.json',q)
+    save('l-boundary-verified.json',b)
 
 def options():
     return dict(os.environ,CUDA_VISIBLE_DEVICES='',PYTHONNOUSERSITE='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',
