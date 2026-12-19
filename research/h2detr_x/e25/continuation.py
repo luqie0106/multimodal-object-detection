@@ -64,6 +64,7 @@ def actual_read(path,digest,step,out,restore_cpu=False):
     import torch
     R.must(os.getenv('CUDA_VISIBLE_DEVICES')=='','independent readback must not see CUDA')
     torch.set_num_threads(1);torch.set_num_interop_threads(1)
+    stamp=R.checkpoint_stamp(path,with_change=True)
     z,s=load_verified(torch,path,digest,step)
     evidence=dict(model_loaded=False,optimizer_loaded=False,rng_restored_cpu=False)
     if restore_cpu:
@@ -85,8 +86,9 @@ def actual_read(path,digest,step,out,restore_cpu=False):
         evidence=dict(model_loaded=True,optimizer_loaded=True,rng_restored_cpu=True,
                       checked_model=identities,cursor_actual_ids=[v['id'] for v,_ in rows])
     R.must(not torch.cuda.is_initialized(),'unexpected CUDA in readback')
-    R.publish(out,dict(status='PASS',scope='FULL_STATE_COLD_READBACK',pid=os.getpid(),bytes=path.stat().st_size,
-        checkpoint_sha256=digest,optimizer_steps=step,optimizer_slots=len(z['optimizer']['state']),
+    R.must(R.checkpoint_stamp(path,with_change=True)==stamp,'readback checkpoint inode or bytes changed')
+    R.publish(out,dict(status='PASS',scope='FULL_STATE_COLD_READBACK',pid=os.getpid(),bytes=stamp[2],
+        checkpoint_stamp=stamp,checkpoint_sha256=digest,optimizer_steps=step,optimizer_slots=len(z['optimizer']['state']),
         scheduler=z['scheduler'],next_lr=[v*A.lr_scale(step) for v in z['scheduler']['base_lrs']],
         sampler=z['sampler'],rng_fields=sorted(z['rng']),cuda_initialized=False,sha_and_load_s=s,**evidence))
 
@@ -103,43 +105,85 @@ def save_checkpoint(torch,np,fit,model,opt,ema,step):
              base_lrs=[g['base_lr'] for g in opt.param_groups],last_lrs=[g['lr'] for g in opt.param_groups]))
 
 
-def promote_verified(path, proof, step, digest):
-    ep=step//700
-    check=R.read(proof)
-    R.must(check['status']=='PASS' and check['checkpoint_sha256']==digest and check['pid']!=os.getpid()
-           and check['optimizer_steps']==step,'independent scope mismatch')
-    R.must(path.stat().st_size==check['bytes'],'checkpoint size changed before publish')
-    durable=R.ART/f'epoch-{ep:02d}.ckpt'
-    os.link(path,durable);R.fsync_dir(R.ART)
-    # The previous verified inode survives until the new file's positive independent readback.
-    latest_next=R.ART/'latest.ckpt.new'
-    os.link(durable,latest_next)
-    os.replace(latest_next,R.ART/'latest.ckpt')
-    R.fsync_dir(R.ART)
-    path.unlink()
-    # Keep the previous two accepted boundary identities until the latest is durable.
-    # Only remove our own older payload, not its readback or any admission/landmark path.
+def prior_slots(ep,owned):
+    first=R.START_STEP//700+1
+    latest=R.ART/'latest.ckpt'
+    if ep==first:
+        R.must(not os.path.lexists(latest),'foreign first latest.ckpt; do not overwrite')
+    else:
+        previous=R.ART/f'epoch-{ep-1:02d}.ckpt'
+        R.must(ep-1 in owned and R.checkpoint_stamp(previous)==R.checkpoint_stamp(latest)==owned[ep-1],
+               'latest.ckpt is not this invocation’s preceding independently verified checkpoint')
     old=R.ART/f'epoch-{ep-2:02d}.ckpt'
-    if ep-2>R.START_STEP//700 and old.is_file():old.unlink();R.fsync_dir(R.ART)
+    if ep-2>=first:
+        R.must(ep-2 in owned and R.checkpoint_stamp(old)==owned[ep-2],
+               'historical checkpoint is not this invocation’s file; do not prune')
+    return latest,old
+
+
+def checkpoint_paths(ep):
+    return tuple(R.ART/f'epoch-{ep:02d}{s}' for s in ('.pending','.reader.json','.ckpt'))
+
+
+def check_next_slots(ep,owned):
+    prior_slots(ep,owned)
+    pending,proof,durable=checkpoint_paths(ep)
+    for p in (pending,proof,proof.with_name(proof.name+'.tmp'),durable,R.ART/'latest.ckpt.new'):
+        R.must(not os.path.lexists(p),'occupied new checkpoint slot: '+str(p))
+
+
+def promote_verified(path,proof,step,digest,owned):
+    ep=step//700
+    R.must(step==ep*700 and (path,proof)==checkpoint_paths(ep)[:2],
+           'not the actual checkpoint slot for a completed epoch')
+    R.checkpoint_stamp(proof)
+    check=R.read(proof)
+    stamp=R.checkpoint_stamp(path,with_change=True)
+    R.must(check['status']=='PASS' and check['checkpoint_sha256']==digest and check['pid']!=os.getpid()
+           and check['optimizer_steps']==step and check['cuda_initialized'] is False
+           and check['bytes']==stamp[2] and check['checkpoint_stamp']==stamp,
+           'independent scope or staged checkpoint inode mismatch')
+    latest,old=prior_slots(ep,owned)
+    durable=checkpoint_paths(ep)[2]
+    os.link(path,durable,follow_symlinks=False);R.fsync_dir(R.ART)
+    # Positive independent readback always precedes a visible latest update.
+    if ep==R.START_STEP//700+1:
+        os.link(durable,latest,follow_symlinks=False)  # atomic NOREPLACE for first publication
+    else:
+        latest_next=R.ART/'latest.ckpt.new'
+        os.link(durable,latest_next,follow_symlinks=False)
+        prior_slots(ep,owned)  # single native writer; recheck immediately before atomic replacement
+        os.replace(latest_next,latest)
+    R.fsync_dir(R.ART)
+    R.must(R.checkpoint_stamp(durable)==R.checkpoint_stamp(latest)==stamp[:4],
+           'published latest does not point to the independently verified file')
+    owned[ep]=stamp[:4]
+    R.must(R.checkpoint_stamp(path)==owned[ep],'do not remove a changed staged file')
+    path.unlink()
+    if ep-2 in owned:
+        R.must(R.checkpoint_stamp(old)==owned[ep-2],'changed historical file; do not prune')
+        old.unlink()
+        del owned[ep-2]
+    R.fsync_dir(R.ART)
     return durable
 
 
-def save_epoch(torch,np,fit,model,opt,ema,step):
+def save_epoch(torch,np,fit,model,opt,ema,step,owned):
     ep=step//700
     # Finalization is deliberately independent of reports and score exports.
     start=time.monotonic()
-    path=R.ART/f'epoch-{ep:02d}.pending'
+    check_next_slots(ep,owned)
+    path,proof,_=checkpoint_paths(ep)
     with path.open('xb') as f:
         torch.save(save_checkpoint(torch,np,fit,model,opt,ema,step),f)
         f.flush();os.fsync(f.fileno())
     digest=R.sha(path)
-    proof=R.ART/f'epoch-{ep:02d}.reader.json'
     keep=R.remaining()-6
     R.must(keep>=5,'insufficient stage budget for readback; pending and prior retained')
     r=sp.run([sys.executable,'-Bu',str(R.SRC/'continuation.py'),'verify',str(path),digest,str(step),str(proof)],
         env={**os.environ,'CUDA_VISIBLE_DEVICES':''},timeout=min(65,keep))
     R.must(r.returncode==0,'independent epoch readback rejected; prior retained')
-    durable=promote_verified(path,proof,step,digest)
+    durable=promote_verified(path,proof,step,digest,owned)
     result=dict(epoch=ep,optimizer_steps=step,checkpoint=durable.name,bytes=durable.stat().st_size,
                 sha256=digest,readback_sha256=R.sha(proof),checkpoint_s=time.monotonic()-start)
     try:R.publish(R.ART/f'epoch-{ep:02d}.complete.json',result)
@@ -174,6 +218,7 @@ def train(tag):
                 first_step=R.START_STEP+1,sampler=A.sampler(None,R.START_STEP),optimizer_slots=len(opt.state),rng_restored=True,
                 previous_lrs=[g['lr'] for g in opt.param_groups],load_s=time.monotonic()-t0))
     current=R.START_STEP; boundary=None; series=[]; checkpoint_times=[]; reason='E25'
+    owned={}
     with (R.OUT/'updates.jsonl').open('x',buffering=1) as j:
         while current<R.TARGET:
             next_boundary=min(R.TARGET,(current//700+1)*700)
@@ -188,6 +233,7 @@ def train(tag):
                 reason='REQUESTED_BOUNDARY_PAUSE';break
             if pred+export_margin+10>min(R.remaining(),R.preferred_remaining()):
                 reason='NEXT_EPOCH_WOULD_EXCEED_BUDGET_OR_TARGET_WINDOW';break
+            check_next_slots(next_boundary//700,owned)
             epoch_started=time.monotonic()
             epoch_norm=[];epoch_loss=[]
             for i in range(current,next_boundary):
@@ -203,7 +249,7 @@ def train(tag):
                 j.write(json.dumps(dict(step=i+1,loss=float(loss),grad_before_clip=float(gn),wall_s=elapsed,
                      lrs=[g['lr'] for g in opt.param_groups]),allow_nan=False)+'\n')
             current=next_boundary
-            boundary=save_epoch(torch,np,fit,model,opt,ema,current)
+            boundary=save_epoch(torch,np,fit,model,opt,ema,current,owned)
             checkpoint_times.append(boundary['checkpoint_s'])
             # Milestone is already sealed independently; reporting cannot roll it back.
             try:

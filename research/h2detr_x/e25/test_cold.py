@@ -18,6 +18,7 @@ class ColdSafety(unittest.TestCase):
         self.tmp=tempfile.TemporaryDirectory(prefix='h2x-e25-cold-test-')
         self.addCleanup(self.tmp.cleanup)
         self.root=Path(self.tmp.name)
+        self.owned={}
         for name,value in (('ART',self.root),('OUT',self.root),('ACT',None)):
             m=mock.patch.object(R,name,value);m.start();self.addCleanup(m.stop)
 
@@ -27,24 +28,25 @@ class ColdSafety(unittest.TestCase):
         dg=R.sha(ck)
         r=R.ART/f'epoch-{epoch:02d}.reader.json'
         R.publish(r,dict(status='PASS',checkpoint_sha256=dg,pid=os.getpid()+1,
-            optimizer_steps=epoch*700,bytes=len(blob),cuda_initialized=False))
+            optimizer_steps=epoch*700,bytes=len(blob),cuda_initialized=False,
+            checkpoint_stamp=R.checkpoint_stamp(ck,with_change=True)))
         return ck,r,dg
 
     def test_checkpoint_latest_only_after_independent_readback(self):
         a,r,d=self.prepare(11,b'certified first')
-        C.promote_verified(a,r,7700,d)
+        C.promote_verified(a,r,7700,d,self.owned)
         prev=(R.ART/'latest.ckpt').stat().st_ino
         a,r,d=self.prepare(12,b'next pending')
-        with self.assertRaises(RuntimeError):C.promote_verified(a,r,8400,'f'*64)
+        with self.assertRaises(RuntimeError):C.promote_verified(a,r,8400,'f'*64,self.owned)
         self.assertEqual((R.ART/'latest.ckpt').stat().st_ino,prev)
         self.assertEqual((R.ART/'latest.ckpt').read_bytes(),b'certified first')
         self.assertNotIn('epoch-12.ckpt',[p.name for p in R.ART.glob('*.ckpt')])
 
     def test_failed_pointer_replace_preserves_prior_and_validated_epoch(self):
-        a,r,d=self.prepare(11,b'durable old');C.promote_verified(a,r,7700,d)
+        a,r,d=self.prepare(11,b'durable old');C.promote_verified(a,r,7700,d,self.owned)
         a,r,d=self.prepare(12,b'durable sealed')
         with mock.patch.object(C.os,'replace',side_effect=OSError('fixture power loss')):
-            with self.assertRaises(OSError):C.promote_verified(a,r,8400,d)
+            with self.assertRaises(OSError):C.promote_verified(a,r,8400,d,self.owned)
         self.assertEqual((R.ART/'latest.ckpt').read_bytes(),b'durable old')
         self.assertEqual((R.ART/'epoch-12.ckpt').read_bytes(),b'durable sealed')
         self.assertEqual([x['optimizer_steps'] for x in R.evidence()],[7700,8400])
@@ -52,12 +54,64 @@ class ColdSafety(unittest.TestCase):
     def test_three_commits_roll_only_own_prior_boundaries(self):
         (R.ART/'epoch-10.ckpt').write_bytes(b'fixed parent fixture')
         for ep in (11,12,13):
-            a,r,d=self.prepare(ep,bytes([ep]));C.promote_verified(a,r,ep*700,d)
+            a,r,d=self.prepare(ep,bytes([ep]));C.promote_verified(a,r,ep*700,d,self.owned)
         self.assertEqual((R.ART/'latest.ckpt').stat().st_ino,(R.ART/'epoch-13.ckpt').stat().st_ino)
         self.assertTrue((R.ART/'epoch-10.ckpt').is_file())
         self.assertTrue((R.ART/'epoch-12.ckpt').is_file())
         self.assertFalse((R.ART/'epoch-11.ckpt').is_file())
         self.assertTrue((R.ART/'epoch-11.reader.json').is_file())
+
+    def test_first_or_replaced_latest_remains_foreign(self):
+        p=R.ART/'latest.ckpt';p.write_bytes(b'foreign first')
+        with self.assertRaisesRegex(RuntimeError,'foreign first'):
+            C.check_next_slots(11,self.owned)
+        a,r,d=self.prepare(11,b'fresh')
+        with self.assertRaisesRegex(RuntimeError,'foreign first'):
+            C.promote_verified(a,r,7700,d,self.owned)
+        self.assertEqual(p.read_bytes(),b'foreign first')
+        p.unlink()
+        C.promote_verified(a,r,7700,d,self.owned)
+        # Same bytes and name on another inode are still foreign.
+        swap=R.ART/'external-replacement'
+        swap.write_bytes(p.read_bytes());os.replace(swap,p)
+        self.assertNotEqual(p.stat().st_ino,(R.ART/'epoch-11.ckpt').stat().st_ino)
+        with self.assertRaisesRegex(RuntimeError,'preceding independently verified'):
+            C.check_next_slots(12,self.owned)
+        self.assertEqual(p.read_bytes(),b'fresh')
+
+    def test_prune_stops_on_same_name_historical_injection(self):
+        for ep in (11,12):
+            a,r,d=self.prepare(ep,bytes([ep]));C.promote_verified(a,r,ep*700,d,self.owned)
+        old=R.ART/'epoch-11.ckpt'
+        temp=R.ART/'external-older';temp.write_bytes(old.read_bytes());os.replace(temp,old)
+        outsider=old.stat().st_ino
+        with self.assertRaisesRegex(RuntimeError,'historical checkpoint'):
+            C.check_next_slots(13,self.owned)
+        self.assertEqual(old.stat().st_ino,outsider)
+        self.assertEqual((R.ART/'latest.ckpt').read_bytes(),bytes([12]))
+        self.assertEqual([p['epoch'] for p in R.evidence()],[12])
+
+    def test_pending_copy_and_symlink_never_gain_owned_identity(self):
+        a,r,d=self.prepare(11,b'original staged bytes')
+        swap=R.ART/'same-bytes';swap.write_bytes(a.read_bytes());os.replace(swap,a)
+        with self.assertRaisesRegex(RuntimeError,'staged checkpoint inode'):
+            C.promote_verified(a,r,7700,d,self.owned)
+        a.unlink();a.symlink_to('outside')
+        with self.assertRaisesRegex(RuntimeError,'regular checkpoint'):
+            C.promote_verified(a,r,7700,d,self.owned)
+        self.assertFalse((R.ART/'latest.ckpt').exists())
+
+    def test_diagnostics_are_not_a_namespace_scan_and_future_slots_stay_exclusive(self):
+        (R.OUT/'updates.jsonl').write_text('diagnostic outside the checkpoint tree')
+        (R.OUT/'epochs.jsonl').write_text('diagnostic outside the checkpoint tree')
+        C.check_next_slots(11,self.owned)
+        a,r,d=self.prepare(11,b'first');C.promote_verified(a,r,7700,d,self.owned)
+        (R.ART/'epoch-11.complete.json').write_text('nonauthority report')
+        C.check_next_slots(12,self.owned)
+        pending=R.ART/'latest.ckpt.new';pending.symlink_to('outside')
+        with self.assertRaisesRegex(RuntimeError,'occupied new checkpoint slot'):
+            C.check_next_slots(12,self.owned)
+        self.assertEqual((R.ART/'latest.ckpt').read_bytes(),b'first')
 
     def test_actual_h600_and_e10_scheduler_receipt(self):
         p=HERE/'e10-final-reader.json';t=HERE/'e10-terminal.json'

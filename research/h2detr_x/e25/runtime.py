@@ -9,6 +9,7 @@ import os
 import re
 from pathlib import Path
 import shutil
+import stat
 import subprocess as sp
 import sys
 import time
@@ -58,6 +59,14 @@ def sha(p):
     with p.open('rb') as f:
         for b in iter(lambda:f.read(1<<20),b''):h.update(b)
     return h.hexdigest()
+
+
+def checkpoint_stamp(p,with_change=False):
+    # lstat, not stat, so a same-name link never grants file ownership.
+    s=p.lstat()
+    must(stat.S_ISREG(s.st_mode) and s.st_size>0,'not a regular checkpoint asset: '+str(p))
+    f=[s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns]
+    return f+[s.st_ctime_ns] if with_change else f
 
 
 def read(p):return json.loads(p.read_text())
@@ -238,10 +247,14 @@ def evidence():
         g=re.fullmatch(r'epoch-(\d{2})\.ckpt',p.name)
         if not g:continue
         ep=int(g[1]);v=ART/f'epoch-{ep:02d}.reader.json'
-        if not v.is_file():continue
-        e=read(v)
-        if (e['status']!='PASS' or e['optimizer_steps']!=700*ep or
-                p.stat().st_size!=e['bytes'] or e['cuda_initialized']):continue
+        try:
+            checkpoint_stamp(v)
+            e=read(v)
+            if (e['status']!='PASS' or e['optimizer_steps']!=700*ep or e['cuda_initialized']
+                    or checkpoint_stamp(p)!=e['checkpoint_stamp'][:4]
+                    or e['checkpoint_stamp'][2]!=e['bytes']):continue
+        except (OSError,ValueError,RuntimeError,KeyError,TypeError,IndexError):
+            continue  # unrelated/incomplete paths cannot shadow a prior accepted boundary
         # This commit does not depend on the optional epoch timing report.
         j=dict(epoch=ep,optimizer_steps=700*ep,checkpoint=p.name,bytes=e['bytes'],
                sha256=e['checkpoint_sha256'],readback_sha256=sha(v))

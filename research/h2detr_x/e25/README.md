@@ -17,6 +17,7 @@
 
 ## 冷验证与部署边界
 
+- 2026-12-19 横查 B #205 后，只补 H 的 checkpoint 路径归属：H 仍不扫描外层合法日志或 sidecars；首次 latest 以不覆盖的硬链接发布，后续仅可替换本次训练已独验的前一轮 inode/大小/mtime，且只可裁剪本次训练已读验的前两轮旧文件。独立 CPU 验读绑定暂存 inode 和签名，末态发现过程同样拒绝只匹配名称/体积的外来文件。复跑 3 个直接受影响回归，并新增 4 个真实本机文件系统冲突用例（7/7），不重复 E10/H600 或训练。此分支只冷修，待非作者独立复审；未改实机。
 - Mac 上运行 `CUDA_VISIBLE_DEVICES='' python3 -B research/h2detr_x/e25/test_cold.py`：实际 #199 已验的 checkpoint/候选终态、绝对 step7001 学习率/采样游标核对；附独立验读否决、最新指针写失败保旧、滚动和禁止使用旧授权的实际文件操作回归。六项通过，含绝对窗和累计钟各自先到的拒绝；不冒称取得额外 TX/CUDA readback。
 - Sole 在无扰、原 CPU guard 下将 `runtime.py continuation.py export_h600.py score_pair.py prepare_ready.py` 放到独立 `runs/research/astra-h2x-e10-e25-prepared-20261219a/source/`；唯一补充的真 CPU 预验是此新入口从 **实际 E10** strict 模型/AdamW/RNG/采样恢复，无前向，建议 1 核/3 GiB/45 秒/0 swap、CVD 空及实际退场。当前只是方案，不争原在跑资源、不创建服务。位置不变时命令的 Python 是 TX 原 `.r45-envs/ltdetr/bin/python`，依次接 `-Bu source/continuation.py cpu-restore`、`-Bu source/prepare_ready.py <E25准备代码完整SHA>`、`-Bu source/runtime.py precheck <ready.json的SHA>`。记录严格验读和 CUDA 未初始化；不重复训练或搬运权重。
 - 实际 GPU 启动还缺：E10 正式科学判读、明确新 GPU 授权及精确窗、原宿主内存/IO资源、真 CPU 前置及独立复核。Sole 拿到授权后才可封 `owner-release.json`：用户新授权 ID、当前 `ready_sha256`、原初始 ckpt SHA、目标步 17500、获批 `gpu_seconds`（不超 8100）、`window_unix.{start,prefer,stop}`。`spec` 接 ready 和 release 文件哈希；旧 #195/#199 授权被拒。真正 GPU 还要求原 FIFO 真实行、原锁、release fence、独立 exact review 与 cgroup，任何一环不符都不能启动。**这里不生成发布单、不保存新授权、不碰 afternoon FIFO。**
