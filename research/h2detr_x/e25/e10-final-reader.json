@@ -1,0 +1,60 @@
+{
+  "bytes": 857406040,
+  "checkpoint_sha256": "d1b09466a0a45869d58207b8bed6b16cdfb24825b40d18a2c9e20390d52906fc",
+  "cuda_initialized": false,
+  "model_loaded": false,
+  "next_lr": [
+    2.3174223385588918e-06,
+    2.3174223385588918e-06,
+    9.269689354235566e-05,
+    9.269689354235566e-05,
+    0.00027809068062706696,
+    0.00027809068062706696
+  ],
+  "optimizer_loaded": false,
+  "optimizer_slots": 543,
+  "optimizer_steps": 7000,
+  "pid": 67423,
+  "rng_fields": [
+    "cpu",
+    "cuda",
+    "numpy",
+    "python"
+  ],
+  "rng_restored_cpu": false,
+  "sampler": {
+    "batch_in_epoch": 0,
+    "epoch": 10,
+    "grad_accum": 0,
+    "next_indices": [
+      850,
+      941
+    ],
+    "seed": 46
+  },
+  "scheduler": {
+    "base_lrs": [
+      2.5e-06,
+      2.5e-06,
+      0.0001,
+      0.0001,
+      0.0003,
+      0.0003
+    ],
+    "floor_multiplier": 0.2,
+    "global_step": 7000,
+    "last_lrs": [
+      2.3174743375072726e-06,
+      2.3174743375072726e-06,
+      9.26989735002909e-05,
+      9.26989735002909e-05,
+      0.0002780969205008727,
+      0.0002780969205008727
+    ],
+    "planned_cosine_steps": 35000,
+    "warmup_steps": 200
+  },
+  "scope": "FULL_STATE_COLD_READBACK",
+  "sha_and_load_s": 0.5629318239989516,
+  "status": "PASS"
+}
