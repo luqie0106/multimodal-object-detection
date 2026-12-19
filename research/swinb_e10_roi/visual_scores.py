@@ -19,7 +19,7 @@ def groups(records):
     for i,q in enumerate(records):
         a=float(q['row'][3])*float(q['row'][4])
         require(a>0 and isfinite(a),'real fixed row')
-        z[int(q['row'][0]),int(log2(a)//1),min(9,int(q['row'][5]*10))].append(
+        z[int(q['row'][0]),int(log2(a)//1),min(9,int(q['row'][5]*10)),bool(q['metrics']['stability_known'])].append(
                (str(q['scene']),str(q['stem']),int(q['position']),i))
     out=list(range(len(records)))
     for v in z.values():
@@ -29,8 +29,10 @@ def groups(records):
         freq=defaultdict(int)
         for a in v:freq[a[0]]+=1
         step=max(freq.values())
+        if 2*step>n:continue  # No valid all-row cross-scene rotation; leave the bin intact.
         for j,a in enumerate(v):
             b=v[(j+step)%n]
+            require(a[0]!=b[0],'never reassign within scene')
             out[a[3]]=b[3]
     require(len(set(out))==len(out),
             'invalid scope mapping')
@@ -42,6 +44,7 @@ def pure_rank(records):
     out={k:[] for k in ('REF','C','C_PERM','D','C_D','C_D_U','C_D_U_PERM')}
     for i,q in enumerate(records):
         b=q['row'];r=q['metrics'];v=records[perm[i]]['metrics']
+        require(r['stability_known']==v['stability_known'],'true/U perm same support mask')
         def C(a):return signed_margin(min(a['cls_margin_bg'],a['cls_margin_other']))
         def D(a):return -max(0.,min(1.,a['D'])) if a['stability_known'] else 0.
         def U(a):return -max(0.,min(1.,a['U'])) if a['stability_known'] else 0.

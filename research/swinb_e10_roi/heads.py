@@ -130,28 +130,33 @@ class Pair:
         return {'micro':audit,'grad_norm':norms,'update':index+1}
 
 @torch.no_grad()
-def decoded(roi,head,packet,menu):
-    r,x=roi_features(roi,packet,menu.boxes)
+def decode_logits(roi,head,packet,r,c,b):
+    """One score tensor, identical native NMS and two explicit capacities."""
     m=packet.meta
-    with torch.autocast(x.device.type,enabled=False):
-        c,b=head(x)
+    with torch.autocast(c.device.type,enabled=False):
         det,labels=head.get_bboxes(r,c.float(),b.float(),m['img_shape'],m['scale_factor'],
                                rescale=False,cfg=roi.test_cfg)
-        # Distinguish native single-model and same native NMS for fusion ingress.
-        # No GT, operator/ranking/threshold changes; only the existing pool cap.
         cfg=copy.deepcopy(roi.test_cfg);cfg.max_per_img=300
         p300,l300=head.get_bboxes(r,c.float(),b.float(),m['img_shape'],m['scale_factor'],rescale=False,cfg=cfg)
         require(torch.equal(det,p300[:len(det)]) and torch.equal(labels,l300[:len(labels)]),
                 'same native sorting and ROI NMS prefix')
-    return {'native':exported_rows(det,labels,m),'pool':exported_rows(p300,l300,m)}
+    from historical import np64_native
+    return {'native':np64_native(det,labels,m),'pool':np64_native(p300,l300,m)}
 
 @torch.no_grad()
-def four_eval(pair,packet):
+def decoded(roi,head,packet,menu):
+    r,x=roi_features(roi,packet,menu.boxes)
+    with torch.autocast(x.device.type,enabled=False):
+        c,b=head(x)
+    return decode_logits(roi,head,packet,r,c,b)
+
+@torch.no_grad()
+def four_eval(pair,packet,q32rows):
     roi=pair.model.roi_head[0]
     r,u=packet.menus
-    p,q,c=packet.query_pool
-    require(not packet.meta['flip'],'locked H600 orientation')
-    return {'Q32':dict(native=exported_rows(*packet.native_q32,packet.meta),pool=torch.cat((c[:,None].float(),p),dim=1)),
+    from historical import np64_native
+    require(not packet.meta['flip'] and q32rows.shape==(300,7),'locked H600 orientation and exact old Q32 rows')
+    return {'Q32':dict(native=np64_native(*packet.native_q32,packet.meta),pool=q32rows),
             'R_RPN':decoded(roi,pair.heads['R'],packet,r),
             'R_Mix':decoded(roi,pair.heads['R'],packet,u),
             'U_Mix':decoded(roi,pair.heads['U'],packet,u)}

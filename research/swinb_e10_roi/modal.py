@@ -10,14 +10,6 @@ PATCH=64
 RATIO=1.5
 NCLS=13
 
-def metadata_gate(authorization,ready_b):
-    """Do not arm M off an assumed, incomplete, in-domain or unapproved B."""
-    require(authorization['independently_approved'] is True and
-      ready_b['scope']=='B_FORMAL_H600_SEALED_HYBRID_U' and ready_b['U_head_sha256']==authorization['U_head_sha256']
-      and ready_b['mixed_candidates_exact'] is True and ready_b['held_out_success'] is True and
-      authorization['paired_pixel_registration_verified'] is True and
-      ready_b['produced_source']=='Swin-B_E10_Q32_ATSS_RPN','M requires reviewed usable held-out B and registered ROI data')
-
 def same_crop(raw,boxes,meta):
     """One shared sampling grid, nearest image identity in normalized edge convention."""
     h,w,oh,ow=ensure_meta(meta)

@@ -9,8 +9,9 @@ import re
 import torch
 
 from bridge import require,digest,roi_features,exported_rows
-from heads import sample_native
-from modal import metadata_gate,same_crop,paired_branches,loss_same_samples
+from heads import sample_native,decode_logits
+from modal import same_crop,paired_branches,loss_same_samples
+from m_certificate import BCertificate,require_m_authority,load as load_exact
 
 CROP_BATCH=96
 TERM_STEPS=1400
@@ -18,19 +19,32 @@ TERM_STEPS=1400
 def validate_pair_id(row,record,metadata_sha):
     """Dimensions alone are never proof of per-sample pixel alignment."""
     require(record['scope']=='IR_RGB_NATIVE_PIXEL_REGISTRATION_CERTIFICATE' and
-        record['verified_exact_pixel_affine'] is True and record['rgb_to_ir_2x3']==[[1,0,0],[0,1,0]]
+        record['rgb_to_ir_2x3']==[[1,0,0],[0,1,0]] and record['calibration_evidence_id']
         and record['metadata_sha256']==metadata_sha and record['stem']==Path(row['file_name']).stem
         and record['width']==row['width'] and record['height']==row['height']
         and all(re.fullmatch('[a-f0-9]{64}',record[k]) for k in ('rgb_file_sha256','ir_file_sha256')),
         'missing authoritative alignment; never substitute IR or silently drop images')
 
 class RegisteredPairs:
-    def __init__(self,path,expected_sha,rgb_root,ir_root):
+    def __init__(self,path,expected_sha,independent_audit,audit_sha,rgb_root,ir_root):
         require(digest(path)==expected_sha,'approved immutable registration manifest')
         d=json.loads(Path(path).read_bytes())
         require(d['scope']=='VERIFIED_PER_IMAGE_RGB_IR_REGISTRATION_WITH_ORIGINAL_SHA256','one reviewed paired registration provenance')
-        self.rows=d['by_stem'];self.proof_sha=d['aligned_audit_sha256']
-        require(re.fullmatch('[a-f0-9]{64}',self.proof_sha) is not None,'authoritative paired alignment receipt')
+        self.rows=d['by_stem'];self.sha=expected_sha;self.audit_sha=audit_sha
+        proof=load_exact(independent_audit,audit_sha)
+        require(proof['scope']=='INDEPENDENT_VERIFIED_NATIVE_PIXEL_REGISTRATION' and
+            proof['approved_manifest_sha256']==self.sha and proof['calibration_source'] and
+            proof['authority_document_sha256']==d['authority_document_sha256'] and
+            re.fullmatch('[a-f0-9]{64}',proof['authority_document_sha256']) is not None and
+            set(proof['verified_by_stem'])==set(self.rows),'reviewed real calibration proof bound to each paired frame')
+        self.proof_sha=proof['authority_document_sha256']
+        for s,r in self.rows.items():
+            v=proof['verified_by_stem'][s]
+            require(v['calibration_evidence_id']==r['calibration_evidence_id'] and
+                v['rgb_to_ir_2x3']==r['rgb_to_ir_2x3'] and v['rgb_file_sha256']==r['rgb_file_sha256']
+                and v['ir_file_sha256']==r['ir_file_sha256'] and
+                [v['width'],v['height']]==[r['width'],r['height']],
+                'different authority calibration/byte IDs; neither asserted bool nor equal dimensions suffices')
         self.roots=(Path(rgb_root).resolve(strict=True),Path(ir_root).resolve(strict=True))
 
     def load(self,row):
@@ -69,8 +83,11 @@ def _frozen_head(roi,head,packet,boxes):
     return r,c.float().detach(),b.float().detach()
 
 class MatchedM:
-    def __init__(self,roi,frozen_u,ready_b,approval,seed,device):
-        metadata_gate(approval,ready_b)
+    def __init__(self,roi,frozen_u,certificate: BCertificate,registered: RegisteredPairs,
+                 approval_path,approval_sha,seed,device):
+        require_m_authority(approval_path,approval_sha,certificate,registered)
+        certificate.authenticate_head(frozen_u)
+        self.registered=registered
         require(not frozen_u.training and not any(p.requires_grad for p in frozen_u.parameters()),'M cannot train original U/RGB regression')
         self.roi=roi;self.u=frozen_u;self.seed=seed
         self.models=paired_branches(seed,device)
@@ -94,7 +111,7 @@ class MatchedM:
             require(len(y)>0,'no actual sampled proposal, no simulated modal update')
             # Do not present inserted GT boxes to either auxiliary branch.
             r,c,b=_frozen_head(self.roi,self.u,packet,xy)
-            patch=crop_batches(pair,xy,packet.meta)
+            patch=crop_batches(pair.to(device=xy.device),xy,packet.meta)
             out=loss_same_samples(self.models,patch,c,y)
             for v in out.values():
                 require(bool(torch.isfinite(v)),'finite matched modality loss')
@@ -110,12 +127,10 @@ def read_modal_logits(matched,packet,pair,isp):
     """No extra feature extraction call; cached permuted patches are explicit input."""
     xy=packet.menus[1].boxes
     r,c,b=_frozen_head(matched.roi,matched.u,packet,xy)
-    patch=crop_batches(pair,xy,packet.meta)
+    patch=crop_batches(pair.to(device=xy.device),xy,packet.meta)
     require(isp.shape==patch[1].shape and isp.dtype==patch[1].dtype and
         isp.device==patch[1].device,'one independently sealed same-shape IR perturbation')
     z={'U':c,'RGB-luma':matched.models['RGB'](patch[0],c)[1],
        'IR':matched.models['IR'](patch[1],c)[1],
        'IR_permuted':matched.models['IR'](isp,c)[1]}
-    m=packet.meta
-    return {name:exported_rows(*matched.u.get_bboxes(r,v,b,m['img_shape'],m['scale_factor'],
-        rescale=False,cfg=matched.roi.test_cfg),m) for name,v in z.items()}
+    return {name:decode_logits(matched.roi,matched.u,packet,r,v,b) for name,v in z.items()}

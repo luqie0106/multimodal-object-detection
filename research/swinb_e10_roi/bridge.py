@@ -127,12 +127,14 @@ class Packet:
     menus:tuple
     atss:tuple
     query_pool:tuple=()
+    raw_parent:tuple=()
+    raw_q32:torch.Tensor=None
 
 def ampctx(dev,amp):
     return torch.autocast(dev.type,dtype=torch.bfloat16) if amp else nullcontext()
 
 @torch.no_grad()
-def feature_once(model,image,meta,*,amp=True,need_proposals=True):
+def feature_once(model,image,meta,*,amp=True,need_proposals=True,capture_historical=True):
     """Exact original readout: promote final residual sum only; do not replay encoder."""
     check_pack(image,meta)
     q=model.query_head
@@ -155,13 +157,19 @@ def feature_once(model,image,meta,*,amp=True,need_proposals=True):
     require(tuple(q32.shape)==(1,300,4) and bool(torch.isfinite(q32).all()),'300 actual Q32 queries required')
     logits,boxes,_,_,feats=out
     def native(v):return q.get_bboxes(logits,v,None,None,None,[meta],rescale=False,with_nms=False)[0]
-    qq=native(boxes); rr=native(q32[None])
-    require(torch.equal(qq[1],rr[1]) and torch.equal(qq[0][:,-1],rr[0][:,-1]),'Q32 adds precision only')
-    from dual_decode import raw300
-    b,qid,cid=raw300(logits[-1,0],q32[0],meta['img_shape'][:2])
+    qq,rr=(),()
+    raw32,raw_parent=(),()
+    if capture_historical:
+        # Original export_b.py native Q is still inside BF16 autocast; Q32 decode is distinct.
+        with ampctx(image.device,amp):qq=native(boxes)
+        rr=native(q32[None])
+        require(torch.equal(qq[1],rr[1]) and torch.equal(qq[0][:,-1],rr[0][:,-1]),'Q32 adds precision only')
+        from dual_decode import raw300
+        raw32=raw300(logits[-1,0],q32[0],meta['img_shape'][:2])
+        raw_parent=raw300(logits[-1,0],boxes[-1,0],meta['img_shape'][:2])
     x=tuple(v.detach().float() for v in feats)
     if not need_proposals:
-        return Packet(x,meta,qq,rr,image.new_empty(0,5),(),(),(b,qid,cid))
+        return Packet(x,meta,qq,rr,image.new_empty(0,5),(),(),raw32,raw_parent,q32[0])
     with ampctx(image.device,amp):
         rpn=model.rpn_head.simple_test_rpn(feats,[meta])[0]
     atss=model.bbox_head[0].simple_test(list(x),[meta],rescale=False)[0]
@@ -171,7 +179,7 @@ def feature_once(model,image,meta,*,amp=True,need_proposals=True):
     xy=torch.cat((c-wh/2,c+wh/2),-1)*c.new_tensor([w,h,w,h])
     qmen=torch.cat((xy,score[:,None]),1)
     menus=freeze_sources(rpn,qmen,atss[0],meta)
-    return Packet(x,meta,qq,rr,rpn,menus,atss,(b,qid,cid))
+    return Packet(x,meta,qq,rr,rpn,menus,atss,raw32,raw_parent,q32[0])
 
 def roi_features(roi,packet,boxes):
     r=native_rois(boxes)

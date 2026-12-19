@@ -83,3 +83,8 @@ positive/negative samples and nonzero gradients, native and pool-cap
 prefix checks, shared dual-list visual/perturb reads. Wall 4.01 seconds.
 This was not an E10-weight or GPU admission, had no dataset samples or
 AP. No large checkpoint was copied from TX.
+
+**Latest cold review revision:** [ADMISSION_REVIEW.md](ADMISSION_REVIEW.md)
+has the exact pre-training historical identity gate, frozen E05 score-only
+bridge and conditional B→M certificate. The 55d45ba planning snapshot and
+CPU fixture are not a formal readiness receipt.
