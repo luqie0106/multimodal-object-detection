@@ -12,7 +12,8 @@ import traceback
 from zipfile import ZipFile
 
 from sealed import (ROOT,RUN,SOURCE,ID,ARM,APPROVAL,DESIGN,LIM,G,LB_HASHES,LB,LEFT,
-                    BASE_ZIP,check,sha,read,atomic,ORIGINAL_ID,R1_ID,R1,R1_PINS,R1_SOURCE)
+                    BASE_ZIP,check,sha,read,atomic,ORIGINAL_ID,R1_ID,R1,R1_PINS,R1_SOURCE,R2_ID,R2,R2_PINS,R2_SOURCE)
+from order_admission import authority, validate_order, running_state
 from resume_json import prior_receipts
 
 Q=ROOT/'runs/ops/training-queue'
@@ -23,11 +24,10 @@ UNIT='mmd-'+ID+'.service'
 CPU=ROOT/'runs/ops/r45-production-20261207/prodenv/bin/python'
 SAM=ROOT/'.sam-envs/g1-411f0f1/venv/bin/python'
 M=time.monotonic
-RECOVERY_OWNER='Sentinel_47898b6db79c8191aedd2854f9e226e9'
-# R1 already charged the original attempt: 322.168062 CPU s / 332.252337 wall s,
-# GPU 0, measured incremental disk 5,906,432 B. Include this recovery's focused
-# preparation and receipt checks in a conservative 328 / 338 s / 6 MiB debit.
-PREPARATION_DEBIT=dict(cpu_s=328.,wall_s=338.,disk_bytes=6<<20)
+# R2 booked the previous cumulative attempts exactly once: 328.036489703
+# CPU s, 338.0012514591217 wall s, no GPU, 6,383,746 bytes. Round up
+# to include this fix/fixture: do not add either earlier attempt all over again.
+PREPARATION_DEBIT=dict(cpu_s=330.,wall_s=340.,disk_bytes=7<<20)
 DISK_REMAINING=LIM['disk']-PREPARATION_DEBIT['disk_bytes']
 
 
@@ -44,61 +44,84 @@ def ready():
     return p
 
 
-def make_spec():
-    p=ready()
-    spec=dict(id=ID,directory=str(RUN/'fifo'),cwd=str(ROOT),gpu=False,authorized=True,
-              authorization=RECOVERY_OWNER,
-              terminal_receipt=str(RUN/'complete.json'),
-              stages=[dict(name='p2_medoid_lb_realhs',argv=['/usr/bin/python3','-Bu',str(SOURCE/'run.py'),'dispatch'])],
+def ticket_at(h):
+    return authority(read(check(RUN/'owner-recovery-authority.json',h)),R2_PINS['complete.json'])
+
+
+def trusted_spec(h,ticket):
+    return dict(id=ID,directory=str(RUN/'fifo'),cwd=str(ROOT),gpu=False,authorized=True,
+              authorization=ticket['new_owner_approval'],terminal_receipt=str(RUN/'complete.json'),
+              stages=[dict(name='p2_medoid_lb_realhs_e7_order_retry',
+                       argv=['/usr/bin/python3','-Bu',str(SOURCE/'run.py'),'dispatch',h])],
               env=dict(CUDA_VISIBLE_DEVICES='',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1'))
+
+
+def make_spec(h):
+    ready()
+    if (RUN/'invoked').exists() or (RUN/'fifo-spec.json').exists():
+        raise ValueError('new isolated attempt/spec already claimed')
+    spec=trusted_spec(h,ticket_at(h))
     m=module(F,'queue_spec')
     assert m.DEFAULT==str(Q)
     m.validate(spec)
     atomic(RUN/'fifo-spec.json',spec)
 
 
-def precedents():
-    q=read(Q/'state.json')['tasks']
+def verify_failed_dispatch():
+    for n,z in R2_PINS.items():check(R2/n,z)
+    p=read(R2/'complete.json');ss=read(R2/'service.json')
+    if (p['source']!=R2_SOURCE or p['outcome']!='ENGINEERING_STOP' or p['exit_code']!=1
+        or p['accounting_complete'] is not True or p['gpu_lock_seconds']!=0
+        or (p['cpu_core_seconds'],p['wall_seconds'],p['disk_bytes'])!=(328.036489703,338.0012514591217,6383746)
+        or ss['complete_sha']!=R2_PINS['complete.json'] or ss['dispatch_exit']!=1 or 'service_exit' in ss
+        or any((R2/n).exists() for n in ('attempt','predecessor.json','fusion.json','sam.json','delivery'))):
+        raise ValueError('previous #174 was not the verified no-compute admission failure')
+    return p
+
+
+def precedents(h,ticket):
+    q,token=running_state(Q/'state.json',ID)
     spec=read(RUN/'fifo-spec.json')
-    ids=[r['spec']['id'] for r in q]
-    assert len(set(ids))==len(ids) and ids[166]==ORIGINAL_ID
-    assert [t['spec']['id'] for t in q if t['status']=='running']==[ID]
-    ours=q[ids.index(ID)]
-    assert ours['spec']==spec and all(k not in ours for k in ('recovery_of','logical_slot','attempt_ordinal'))
-    prior=q[ids.index(R1_ID)]
-    assert (prior.get('recovery_of'),prior.get('logical_slot'),prior.get('attempt_ordinal'))==(ORIGINAL_ID,167,1)
-    assert prior['status'] in ('failed','skipped') and prior.get('exit_code')==1
-    slots=[(r.get('logical_slot',i),r.get('attempt_ordinal',0)) for i,r in enumerate(q,1)]
-    assert len(set(slots))==len(slots)
-    view=[r for _,r in sorted(zip(slots,q),key=lambda t:t[0])]
-    i=view.index(ours)
-    assert view.index(prior)<i
-    assert all(r['status'] in ('done','failed','skipped','cancelled') for r in view[:i])
-    stats=sp.check_output(['systemctl','--user','show','-p','MainPID','-p','ActiveState',
-                           'mmd-'+R1_ID+'.service'],text=True,timeout=5)
-    states=dict(row.split('=',1) for row in stats.splitlines())
-    assert states['MainPID']=='0' and states['ActiveState'] not in ('active','activating','deactivating','reloading')
-    end,_=prior_receipts()
-    observed_disk=sum(max(p.stat().st_size,512*p.stat().st_blocks)
-                      for p in R1.rglob('*') if p.is_file() and not p.is_symlink())
-    assert end['gpu_lock_seconds']==0 and end['cpu_core_seconds']<=PREPARATION_DEBIT['cpu_s']
-    assert end['wall_seconds']<=PREPARATION_DEBIT['wall_s']
-    assert observed_disk+131072<=PREPARATION_DEBIT['disk_bytes']
-    return dict(previous_id=R1_ID,physical_index=ids.index(ID)+1,verified_actual_old_failed=True,
-                predecessor_release=states,prior_cumulative_cpu_s=end['cpu_core_seconds'],
-                prior_cumulative_wall_s=end['wall_seconds'],prior_gpu_s=0,prior_r1_disk_bytes=observed_disk,
-                prior_source=R1_SOURCE,prior_complete_sha=R1_PINS['complete.json'],retained_original_rows=True,
-                retained_queued_order=True,limits=LIM,charged_previous=PREPARATION_DEBIT)
+    if spec!=trusted_spec(h,ticket):
+        raise ValueError('new FIFO spec differs from exact authorized dispatch')
+    order=validate_order(q,spec,ticket,h,token,os.getpid(),ident=ID,old_id=ORIGINAL_ID,r1_id=R1_ID,
+                         failed_id=R2_ID,failed_digest=R2_PINS['complete.json'])
+    prior_row=next(r for r in q['tasks'] if r['spec']['id']==R2_ID)
+    if prior_row['spec']!=read(check(R2/'fifo-spec.json',R2_PINS['fifo-spec.json'])):
+        raise ValueError('actual older failure row has a different frozen spec')
+    end=verify_failed_dispatch()
+    original,_=prior_receipts()
+    observed_disk=sum(max(p.stat().st_size,p.stat().st_blocks*512) for old in (R1,R2) for p in old.rglob('*')
+                     if p.is_file() and not p.is_symlink())
+    if (observed_disk+131072>PREPARATION_DEBIT['disk_bytes'] or end['cpu_core_seconds']>PREPARATION_DEBIT['cpu_s']
+        or end['wall_seconds']>PREPARATION_DEBIT['wall_s']):
+        raise ValueError('prior cumulative debit exceeds the conservative reservation')
+    statuses={}
+    for ident in (R1_ID,R2_ID):
+        u='mmd-'+ident+'.service'
+        txt=sp.check_output(['systemctl','--user','show','-p','MainPID','-p','ControlPID','-p','ActiveState','-p','ControlGroup',u],
+                            text=True,timeout=5)
+        s=dict(row.split('=',1) for row in txt.splitlines())
+        cg=s['ControlGroup']
+        ev=Path('/sys/fs/cgroup')/cg.lstrip('/')/'cgroup.events'
+        if (s['MainPID']!=s['ControlPID'] or s['MainPID']!='0' or s['ActiveState'] not in ('inactive','failed')
+            or (cg and ev.is_file() and 'populated 0' not in ev.read_text().splitlines())):
+            raise ValueError('previous attempt is not actually drained: '+ident)
+        statuses[u]=s
+    return dict(**order,previous_invocations=statuses,previous_cumulative=PREPARATION_DEBIT,
+                last_failure_receipts=R2_PINS,prior_s0_sha=R1_PINS['p2_s0.json.gz'],
+                prior_diagnostic_failure_sha=R1_PINS['complete.json'],prior_runtime_cpu_s=original['cpu_core_seconds'])
 
 
-def dispatch():
+def dispatch(h):
     p=ready()
     note=dict(arm=ARM,source=p['source'],unit=UNIT,started=time.time())
     submitted=False
     try:
         with (RUN/'invoked').open('x') as file:file.write(p['source']+'\n')
         assert 'MMD_GPU_LOCK_FD' not in os.environ
-        atomic(RUN/'predecessor.json',precedents())
+        ticket=ticket_at(h)
+        atomic(RUN/'predecessor.json',precedents(h,ticket))
         cols=sorted(os.sched_getaffinity(0))[:2]
         props=['Type=exec','RuntimeMaxSec='+str(int(LIM['wall_s']-PREPARATION_DEBIT['wall_s']-2)),'TimeoutStopSec=3s','MemoryAccounting=yes',
                'MemoryMax=9G','MemorySwapMax=0','CPUQuota=200%','CPUAffinity='+','.join(map(str,cols)),
@@ -116,7 +139,7 @@ def dispatch():
         assert z['source']==p['source'] and z['exit_code']==out.returncode
         note.update(outcome=z['outcome'],complete_sha=sha(RUN/'complete.json'))
     except BaseException as e:
-        note.update(outcome='ENGINEERING_STOP',error=repr(e))
+        note.update(outcome='ENGINEERING_STOP',error=repr(e),traceback=traceback.format_exc())
         if not (RUN/'complete.json').exists():
             brief=dict(source=p['source'],approval=APPROVAL,arm=ARM,exit_code=1,outcome='ENGINEERING_STOP',
                        error=repr(e),accounting_complete=not submitted,no_auto_submit=True)
@@ -146,6 +169,9 @@ def terminal_exit(receipt):
 
 def service():
     p=ready()
+    proof=read(RUN/'predecessor.json')
+    if proof.get('verified_actual_native_fence') is not True or proof.get('prior_s0_sha')!=R1_PINS['p2_s0.json.gz']:
+        raise ValueError('missing validated separate native-dispatch receipt')
     with (RUN/'attempt').open('x') as f:f.write(p['source']+'\n')
     t0=M();outcome='ENGINEERING_STOP';error=None;stages={};locks={};part=None
     cg=Path('/sys/fs/cgroup')/next(x[3:].lstrip('/') for x in Path('/proc/self/cgroup').read_text().splitlines() if x.startswith('0::'))
@@ -251,4 +277,7 @@ def service():
 
 
 if __name__=='__main__':
-    {'spec':make_spec,'dispatch':dispatch,'service':service}[sys.argv[1]]()
+    if sys.argv[1:] == ['service']:service()
+    elif len(sys.argv)==3 and sys.argv[1] in ('spec','dispatch'):
+        {'spec':make_spec,'dispatch':dispatch}[sys.argv[1]](sys.argv[2])
+    else:raise SystemExit('explicit fresh operator authority SHA required')

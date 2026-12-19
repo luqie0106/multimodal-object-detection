@@ -7,7 +7,16 @@ SOURCE=Path(__file__).resolve().parent
 RUN=SOURCE.parent
 ORIGINAL_ID='p2-medoid-lb-realhs-20261218a'
 R1_ID=ORIGINAL_ID+'-after-b-release'
-ID=ORIGINAL_ID+'-after-json-recovery'
+R2_ID=ORIGINAL_ID+'-after-json-recovery'
+R2=ROOT/'runs/production'/R2_ID
+R2_PINS={
+ 'complete.json':'30dc2028dc7ab45292efc6cd7f6e4b82304c3de7d417fe333076266d530b564d',
+ 'service.json':'48971581fd936a88b1237cd690c1690aa1329fe29f92dde6b42d83436a98d10b',
+ 'fifo-spec.json':'59f1136e9e80f6aadcfc1ca9d148595e1585764e047e95de2495b3ebdbd3ee73',
+ 'fifo/p2_medoid_lb_realhs.result.json':'4439c6a92beeedfefe68070073eb0a3df7b52f8d54b54d43c14db6f830fe19bd',
+}
+R2_SOURCE='b1a51c27478c0e21a0dc15b58e66a55f0732d24e'
+ID=ORIGINAL_ID+'-after-e7-order-repair'
 R1=ROOT/'runs/production'/R1_ID
 R1_PINS={
  'complete.json':'b698aeef0e398b47b99446a79e6a2272f723c50c1db40b17a51e39d6e313770d',
