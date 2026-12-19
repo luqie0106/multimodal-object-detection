@@ -23,7 +23,7 @@ CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS
   --weights "$P/h2detr_x.pth" --micro 1 --output "$P/cpu-new.json"
 ```
 
-入口校验实际源代码和公开 checkpoint，再经原 `fit.make/batch/exact_step` 使用真实 Train1400 两图完成 1024²、12 类、300 queries、DN、SciPy matcher、原生定位损失、FP32 反向与 AdamW 一次真实更新。仅重置 11 个分类/DN 张量和 2 个分辨率几何缓存。CPU micro1 为两次累积，不代表已测 GPU b2。先把仓库 `preflight.py` 放到上述独立目录（现已放为 `preflight-v2.py`）。TX 已通过 `--verify-only` 的真实权重、Train1400 清单、源码和依赖身份核对，见 [轻量回执](verify-receipt.json)。该回执的 `model_built=false`，不是模型真实前反向验收；原保护下等待 L E6 H600 GPU 候选封存与资源释放后，再由原 CPU 守卫运行一次不含 `--verify-only` 的真实两图试验。计划 CPU 1 核、RAM 5 GiB、主动墙钟≤100s、零 swap，保护拒绝即继续等，不放宽门槛。复用当前已封存的 X 权重。
+入口校验实际源代码和公开 checkpoint，再经原 `fit.make/batch/exact_step` 使用真实 Train1400 两图完成 1024²、12 类、300 queries、DN、SciPy matcher、原生定位损失、FP32 反向与 AdamW 一次真实更新。仅重置 11 个分类/DN 张量和 2 个分辨率几何缓存。CPU micro1 为两次累积，不代表已测 GPU b2。TX 先通过 [文件与依赖核验](verify-receipt.json)，随后通过 [真实 Train1400 CPU 回执](cpu-receipt.json)：53,497,658 参数，官权 818/831 张量保留；有效 b2（micro1×2），FP32 loss **43.5288868**、clip 前梯度范数 **2075.3877**，543 个 AdamW 状态，backbone、encoder、新分类头均实际更新。52.07 核秒，服务墙钟 53.59 秒，cgroup 峰值约 4.2 GiB、swap 0；进程峰值 RSS 4,886,417,408 B 是另一统计口径。服务退出 0，CPU cgroup 与重放锁已释放；CUDA 未初始化。**此为一次 CPU 更新，不是 BF16/GPU 通过，也未持久化 CPU 临时训练状态或实测冷恢复**。后续复用已封权重且无需重跑此 CPU 单步。
 
 ## 等 GPU 调度授权：先准入，再定训练剂量
 

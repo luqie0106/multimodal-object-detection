@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "variant": "X",
+  "source_commit": "decdc730f7b0a711d5f36fcd1bb0b4713b73b694",
+  "model": {
+    "variant": "X",
+    "source_parent_sha256": "131805924e34e666f7262be01dd7b433e58540f00996fe2e7a3d222d7b7f9777",
+    "source_parent_bytes": 215074240,
+    "tensors": 831,
+    "reset": [
+      "decoder.anchors",
+      "decoder.valid_mask",
+      "decoder.denoising_class_embed.weight",
+      "decoder.enc_score_head.weight",
+      "decoder.enc_score_head.bias",
+      "decoder.dec_score_head.0.weight",
+      "decoder.dec_score_head.0.bias",
+      "decoder.dec_score_head.1.weight",
+      "decoder.dec_score_head.1.bias",
+      "decoder.dec_score_head.2.weight",
+      "decoder.dec_score_head.2.bias",
+      "decoder.dec_score_head.3.weight",
+      "decoder.dec_score_head.3.bias"
+    ],
+    "parameters": 53497658,
+    "trainable": 53497656
+  },
+  "data_manifest_sha256": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+  "dataset": "Train1400",
+  "h600_read": false,
+  "test1000_read": false,
+  "resolution": 1024,
+  "batch": 2,
+  "microbatch": 1,
+  "train_rows": 2,
+  "precision": "CPU FP32",
+  "matcher": "scipy",
+  "optimizer_steps": 1,
+  "optimizer_states": 543,
+  "checked_params": {
+    "backbone.backbone.stem.convs.0.conv.weight": true,
+    "encoder.lateral_convs.0.conv.weight": true,
+    "decoder.dec_score_head.0.weight": true
+  },
+  "loss": 43.528886795043945,
+  "grad_norm": 2075.3876953125,
+  "torch_cuda_initialized": false,
+  "packages": {
+    "torch": "2.7.1+cu128",
+    "torchvision": "0.22.1+cu128",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pycocotools": "2.0.11",
+    "PyYAML": "6.0.4",
+    "tensorboard": "2.21.0",
+    "opencv-python-headless": "5.1.0.95",
+    "Pillow": "12.3.0"
+  },
+  "peak_rss_bytes": 4886417408,
+  "update_wall_s": 50.77080919199989,
+  "wall_s": 52.928860859
+}
