@@ -7,7 +7,7 @@ from pathlib import Path
 import resource
 import sys
 import time
-from bridge import E10_SHA,digest,require
+from b_night_score_common import E10_SHA,digest,require
 
 ROOT=Path.home()/'projects/mmd'
 RUN=ROOT/'runs/research'
@@ -38,8 +38,8 @@ def approval(path,pin,phase):
             'actual guarded systemd CPU-only stage')
     here=Path(__file__).resolve().parent
     files=p['reviewed_source_sha256']
-    needed={'bridge.py','score_backend.py','entry.py','historical.py'}
-    needed.update({'pool_replay.py'} if phase=='B_HYBRID' else {'visual_replay.py','visual_scores.py','visual.py'})
+    require(phase=='B_HYBRID','independent B night score only; no frozen visual or M')
+    needed={'b_night_score_common.py','score_backend.py','pool_replay.py'}
     require(set(files)==needed,'guarded scorer source allowlist')
     for n,h in files.items():trusted(here/n,h)
     return p

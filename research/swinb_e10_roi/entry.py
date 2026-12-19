@@ -106,7 +106,12 @@ def admission(permit,pin):
     B.require(0<p['max_reserve_bytes']<=VRAM and 0<p['incremental_disk_bytes']<=disk,'no allowance inflation')
     out.mkdir(mode=0o700)
     def guard():
-        v=(time.monotonic(),torch.cuda.max_memory_reserved(),sum(q.stat().st_size for q in out.iterdir()))
+        v=(time.monotonic(),torch.cuda.max_memory_reserved(),sum(q.stat().st_size for q in out.rglob('*') if q.is_file()))
+        if p.get('b_night_real_prefix'):
+            # Explicit standalone user night cap; no synthetic allocator failure.
+            B.require(time.time()+4<float(os.environ['MMD_B_NIGHT_HARD_UTC']) and
+                      time.clock_gettime(time.CLOCK_BOOTTIME)+4<float(os.environ['MMD_B_NIGHT_HARD_BOOTTIME']),
+                      'owner absolute/lease hard cutoff')
         B.require(v[0]<cutoff-4 and v[1]<=p['max_reserve_bytes'] and v[2]<=p['incremental_disk_bytes'],'resource stop')
         return cutoff-v[0]
     return p,out,guard
@@ -145,7 +150,7 @@ def prepared_history(ft,p):
     names={Path(v['file_name']).stem:v for v in rows}
     path=Path(p['historical_manifest']).resolve(strict=True)
     B.require(path.is_relative_to(R),'only separately pinned original history proof')
-    hist=HI.Ref(OLD,HIST,path,p['historical_manifest_sha256'],list(names))
+    hist=HI.Ref(OLD,HIST,path,p['historical_manifest_sha256'],list(names),prefix_only=p.get('b_night_real_prefix',False))
     return names,root,hist
 
 def actual_feature(ft,m,row,root,need_proposals=True,capture_historical=True):

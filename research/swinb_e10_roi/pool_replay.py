@@ -3,7 +3,7 @@ import argparse,gzip,importlib,json,os,sys
 from collections import Counter
 from pathlib import Path
 import numpy as np
-import bridge as B
+import b_night_score_common as B
 
 OLD=Path.home()/'projects/mmd/runs/research/astra-detector-cpu-20261219a'
 PIN={'P2E2':'00620e3393f70c831f4da9a5cfb6d985064169287f50e266e2e91039ce3642da',
@@ -21,7 +21,7 @@ def boxes(z,Box,valid):
 
 def one_fixed_slot(root,bank,out,guard,requested_after_gpu_digest,*,permit,seal):
     """Caller supplies separate approved release+guard; official E05 is downstream of all hashes."""
-    import entry as E
+    import b_night_score_common as E
     B.require(os.environ.get('CUDA_VISIBLE_DEVICES')=='' and os.sched_getaffinity(0)=={6}
         and not out.exists(),'original one-core CUDA-hidden mature scorer')
     B.require(seal==E.j(E.pinned(bank/'sealed-h600.json',requested_after_gpu_digest)) and
@@ -36,7 +36,7 @@ def one_fixed_slot(root,bank,out,guard,requested_after_gpu_digest,*,permit,seal)
         raise
 
 def _proper_replay(root,bank,out,guard,permit,seal,requested_after_gpu_digest):
-    import entry as E
+    import b_night_score_common as E
     fit=E.j(E.pinned(bank/'fit-seal.json',seal['fit_seal_sha256']))
     u=fit['independent_u']
     B.require(u['name']=='U-final-raw.pth' and u['parent_sha256']==B.E10_SHA and u['updates']==1400
