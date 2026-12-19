@@ -1,6 +1,5 @@
 """Unarmed one-forward GPU entry. Only an independently approved future unit can arm it."""
 import argparse
-import fcntl
 import json
 import os
 from pathlib import Path
@@ -39,9 +38,13 @@ def main():
     cg=Path('/sys/fs/cgroup')/next(x[3:].lstrip('/') for x in Path('/proc/self/cgroup').read_text().splitlines() if x.startswith('0::'))
     assert cg.name==z['unit'] and (cg/'memory.swap.max').read_text().strip()=='0'
     assert 0<int((cg/'memory.max').read_text())<=int(z['host_ram_bytes'])
-    fd=int(os.environ['MMD_GPU_LOCK_FD'])
-    assert os.path.samestat(os.fstat(fd),lock.stat())
-    fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    state=json.loads((root/'runs/ops/training-queue/state.json').read_text())
+    fence=state.get('release_fence') or {}
+    rows=[x for x in state['tasks'] if x['spec']['id']==z['task_id'] and x['status']=='running'
+          and x['run_token']==os.environ.get('MMD_QUEUE_RUN_TOKEN')]
+    assert len(rows)==1 and fence.get('id')==z['task_id'] and fence.get('token')==rows[0]['run_token']
+    fd=int(os.environ['MMD_AUX_PARENT_FD'])
+    assert os.path.samestat(Path(f"/proc/{rows[0]['pid']}/fd/{fd}").stat(),lock.stat())
     t0=time.monotonic()
     end=float(os.environ['MMD_AUX_QUERY_CUMULATIVE_DEADLINE'])
     assert 0<end-t0<=z['gpu_s']
@@ -103,13 +106,23 @@ def main():
         audits[stem]=a['archive_sha256'];total+=a['bytes']
         if i==32:
             projected=time.monotonic()+1.2*(time.monotonic()-begin)/32*568+12
-            assert projected<=end and total/32*600*1.10<z['disk_bytes'],'first32 full-budget projection fails'
+            proof=dict(first32=True,frames=32,source_exact=True,actual_elapsed_s=time.monotonic()-t0,
+                       all_600_projected_seconds=projected-t0,available_seconds=end-t0,
+                       projected_disk_bytes=total/32*600*1.10,reserved_peak_bytes=torch.cuda.max_memory_reserved(),
+                       passed=projected<=end and total/32*600*1.10<z['disk_bytes'])
+            publish(out/'pilot.json',lambda f:f.write(json.dumps(proof,allow_nan=False).encode()))
+            assert proof['passed'],'first32 full-budget projection fails'
         assert total<z['disk_bytes'] and torch.cuda.max_memory_reserved()<=cap
     torch.cuda.synchronize()
     assert len(audits)==600 and len(audited_ids)==32
     assert fused_msda.COUNTS.get('fused_forward',0)-initial_calls==expected_calls
     assert not fused_msda.COUNTS.get('cpu_reference',0)
-    result=dict(state='COMPLETE_NATIVE_AND_BOTH_AUX_CANDIDATE_BANKS',images=600,frame_sha256=audits,
+    counters=dict(x.split() for x in (cg/'cpu.stat').read_text().splitlines())
+    exact_cpu_s=int(counters['usage_usec'])/1e6
+    exact_swap=int((cg/'memory.swap.peak').read_text())
+    assert not exact_swap and exact_cpu_s<=480
+    result=dict(actual_protected_cpu_s=exact_cpu_s,actual_swap_peak_bytes=exact_swap,
+                invocation=os.environ['INVOCATION_ID'],state='COMPLETE_NATIVE_AND_BOTH_AUX_CANDIDATE_BANKS',images=600,frame_sha256=audits,
                 actual_gpu_active_s=time.monotonic()-t0,reserved_bytes=torch.cuda.max_memory_reserved(),
                 feature_route='five native source maps/four encoded decoder levels; independent RoI=0 and ATSS=1',
                 audited_native_prefix_count=len(audited_ids),expected_fused_forward=expected_calls,actual_backward=0,updates=0,truth=False,test1000=False,ap=False,ops=dict(fused_msda.COUNTS))

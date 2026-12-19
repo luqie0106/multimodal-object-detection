@@ -48,13 +48,13 @@ def packet_rows(z,box):
     return q,joint
 
 
-def lineage_replay(core, per, stem, B, injected, q32, mode):
+def lineage_replay(core,per,stem,B,injected,q32,mode,*,shared=None,verify=True):
     """Use archived core .trace/.make_pool/credit/nms; assert baseline externally."""
     need=tuple(core.labels.index(k) for k in ('R6','R7'))
     pp=[list(v) for v in per]
     if not all(isinstance(v,Row) for bank in pp for v in bank):
         raise ValueError('raw source IDs required before WBF')
-    if mode not in ('REF','SLOT','ADD','BYPASS'):
+    if mode not in ('REF','SLOT','ADD','BYPASS','SLOT_ATSS'):
         raise ValueError('only the prereviewed comparison arms')
     inherited=list(core.ww)
     # Old Q32 ingress ran native .70 before the WBF-internal .001 floor.
@@ -62,11 +62,13 @@ def lineage_replay(core, per, stem, B, injected, q32, mode):
     q=lift(q32,lambda b:core.nms(b,.7))
     if [v.box for v in pp[B]]!=[v.box for v in q]:
         raise ValueError('exact archived B Q32 pre-WBF anchor not reproduced')
+    if mode=='SLOT_ATSS':
+        injected=[r for r in injected if r.ids[0].startswith('J_ATSS:')]
     # Union of the two injected origins, but no duplicate WBF tickets.
     j=lift(injected,lambda b:core.nms(b,.7))
     j=sorted(j,key=lambda r:-r.box.confidence)[:300]
     w=list(inherited)
-    if mode=='SLOT':
+    if mode in ('SLOT','SLOT_ATSS'):
         pp[B]=lift(q32+injected,lambda b:core.nms(b,.7))
         pp[B]=sorted(pp[B],key=lambda r:-r.box.confidence)[:300]
     elif mode=='ADD':
@@ -74,10 +76,13 @@ def lineage_replay(core, per, stem, B, injected, q32, mode):
     core.ww=np.asarray(w)
     try:
         inputs=[[r.box for r in bank] for bank in pp]
-        fused,members=core.trace(inputs,.75)
-        exact=core.fuse(inputs,.75,w)
-        if fused!=exact:
-            raise ValueError('actual WBF trace disagrees with native frozen WBF')
+        if shared is not None and mode=='BYPASS':
+            fused,members,existing_clusters=shared['BASE']
+        else:
+            fused,members=core.trace(inputs,.75)
+            existing_clusters=None
+            if verify and fused!=core.fuse(inputs,.75,w):
+                raise ValueError('actual WBF trace disagrees with native frozen WBF')
         raw=defaultdict(set)
         def xy(b):
             return tuple(min(1.,max(0.,float(v))) for v in b.xyxy)
@@ -85,9 +90,8 @@ def lineage_replay(core, per, stem, B, injected, q32, mode):
             for r in bank:
                 if r.box.confidence>=.001:
                     raw[k,r.box.category,xy(r.box),float(r.box.confidence)*w[k]].update(r.ids)
-        clusters=[]
-        ambiguous=0
-        for b,children in zip(fused,members):
+        clusters=[]; ambiguous=0
+        for b,children in (() if existing_clusters is not None else zip(fused,members)):
             ids=set()
             for child in children:
                 sub=(int(child[3]),int(child[0]),tuple(map(float,child[4:])),float(child[1]))
@@ -97,6 +101,10 @@ def lineage_replay(core, per, stem, B, injected, q32, mode):
                 ambiguous+=len(v)>1
                 ids.update(v)
             clusters.append(Row(b,tuple(sorted(ids)),0))
+        if existing_clusters is not None:
+            clusters,ambiguous=existing_clusters
+        elif shared is not None and mode=='REF':
+            shared['BASE']=(fused,members,(clusters,ambiguous))
         lookup={id(r.box):r for r in clusters}
         old,kind=core.make_pool(fused,core.c4[stem],core.best[stem],sum(w),core.cfg['best_weight'])
         old=[replace(lookup[id(b)],kind=int(k)) if int(k)==0 else Row(b,(f'LEGACY_SIDE:{int(k)}:{i}',),int(k))
@@ -126,7 +134,7 @@ def lineage_replay(core, per, stem, B, injected, q32, mode):
         top=lift(kept,lambda b:core.submit(b,0))
         # For the original path all ranked endpoints must be indistinguishable from
         # the uninstrumented production path, not merely equal AP or box counts.
-        if mode=='REF' and [r.box for r in top]!=core.compose(inputs,stem,'REF')['REF']:
+        if mode=='REF' and verify and [r.box for r in top]!=core.compose(inputs,stem,'REF')['REF']:
             raise ValueError('original fixed-score route changed')
         return dict(before_wbf=[r for bank in pp for r in bank],wbf_or_native=clusters,
                     before_credit=contenders,credit_rank=sorted(ranked,key=lambda r:-r.box.confidence),nms90=kept,top100=top,
