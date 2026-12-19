@@ -37,9 +37,10 @@ def adoption(a):
     s=read(prev/'complete.json')
     assert F.digest(prev/'complete.json')==h['old_terminal_sha256']
     assert s['source_e6_sha256']==E6SHA and s['release_sha256']==psha and s['verified_gpu_release'] is True
-    for k in ('charged_wall_s','charged_train_and_publisher_gpu_lock_s','charged_cpu_s'):
-        assert 0<s[k]<=(BUDGET['cpu_s'] if k=='charged_cpu_s' else BUDGET['wall_s'])
-        assert s[k]==h['previous_cumulative'][k]
+    old_debit=HOLD.prior_debit(s,h['scope'])
+    for k,value in old_debit.items():
+        assert 0<value<=(BUDGET['cpu_s'] if k=='charged_cpu_s' else BUDGET['wall_s'])
+        assert value==h['previous_cumulative'][k]
     q=read(QUEUE); stop=[t for t in q['tasks'] if t['spec']['id']==parent]
     assert len(stop)==1 and stop[0]['status'] in OLD_TERMINAL and stop[0]['release_proof']['safe'] is True
     if h['scope']=='L_OWNER_AUTHORIZED_EXACT_E6_NEW_CONTINUATION':
@@ -53,6 +54,8 @@ def adoption(a):
         source=E6.resolve(strict=True)
     elif h['scope']=='L_OWNER_AUTHORIZED_RESUME_FROM_RELEASED_R1_E7':
         assert parent==PREVIOUS and psha==PREVIOUS_SHA and h['epoch']==7
+        assert stop[0]['task_outcome']=='INTERRUPTED_BY_PAUSE'
+        assert h['prior_accounting_policy']=='E7_OWNER_STOP_CHARGE_ALL_MEASURED_GPU_LEASE_TO_TRAIN'
         assert h['owner_activation']!='Sentinel_bdab2ecef9708191bbb35d6c3a712ad2'
         rsha=h['owner_boundary_check_sha256'];assert HOLD.HEX64.fullmatch(rsha)
         source,official=verified_r1_e7(rsha)

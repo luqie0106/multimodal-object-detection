@@ -166,3 +166,28 @@ def recoverable_epoch(*,base,epoch,source,source_sha,checkpoint_directory,inspec
     return dict(disposition='VERIFIED_LAST_COMPLETE_NOT_RESTARTED',epoch=step,absolute_update=u,
         checkpoint=str(origin),compact_sha256=opened['sha256'],checkpoint_bytes=opened['bytes'],
         witness=opened['witness'],no_next_update_claim=False,no_auto_resume=True)
+
+def prior_debit(closed,scope):
+    normal={k:closed[k] for k in ('charged_wall_s','charged_train_and_publisher_gpu_lock_s','charged_cpu_s')}
+    if scope=='L_OWNER_AUTHORIZED_RESUME_FROM_RELEASED_R1_E7':
+        need(closed['outcome']=='EXTENSION_STOP' and closed['verified_gpu_release'] is True,
+             'old explicit sidecar stop requires real safe native outer terminal')
+        # R1's inner phase accounting exits early on an externally requested
+        # stop. Debit the entire measured native GPU lease as training; retain
+        # conservative outer CPU charge. Never carry the ~0.3 s submeter.
+        normal['charged_train_and_publisher_gpu_lock_s']=max(normal['charged_train_and_publisher_gpu_lock_s'],
+                                                           normal['charged_wall_s'])
+    return normal
+
+def reached_before_typed_retry(path,*,task_id,recipe_sha256,run_token,source_epoch,selected_epoch):
+    """Never enter the next unsealed step when a valid owner request has
+    already reached its durable goal at the automatic typed-retry boundary."""
+    try:
+        d=read_request(path)
+        if d is None:return False
+        e=d[0].get('target_epoch')
+        if type(e) is not int or e>selected_epoch:return False
+        return decision(path,task_id=task_id,recipe_sha256=recipe_sha256,run_token=run_token,
+                        source_epoch=source_epoch,completed_epoch=e) is not None
+    except (ValueError,OSError):
+        return False

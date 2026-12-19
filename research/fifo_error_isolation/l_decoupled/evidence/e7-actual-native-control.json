@@ -1,0 +1,51 @@
+{
+  "outcome": "E7_COMPACT_VERIFIED_NATIVE_PAUSE_REQUESTED_PENDING_DRAIN",
+  "controls": {
+    "pause": "pause recorded atomically",
+    "pause_current": "pause-current recorded atomically"
+  },
+  "verification": {
+    "step": 4900,
+    "epoch": 7,
+    "next_epoch": 8,
+    "witness": {
+      "cursor": {
+        "next_epoch": 8,
+        "next_microbatch": 0,
+        "update": 4900
+      },
+      "identity": {
+        "recipe_sha256": "18361cff83bd1bb24ef1b528f1c2c2898aaab14f01564ede3555399acec71e2b",
+        "run": "astra-codino-l-e24-continue-20261218a-order-r1-e10",
+        "updates": 7000
+      },
+      "lrs": [
+        4.984035735918556e-06
+      ],
+      "next_lrs": [
+        4.983971772465601e-06
+      ],
+      "pending_accumulation": 0,
+      "state_sha256": {
+        "ema": "DISABLED_ORIGINAL",
+        "model": "f6c9f623212f28eb39bbcfcdced958e150ce6ab3ede7e1d1bbe1ba35a554a499",
+        "optimizer": "72b9ac80c927fc16a7cf174db201d120bbef848b0d496dc108a3ec46b381e9f3",
+        "rng": "b038ea30ca72afcfae73865f1a3b2e68a8d1cc0df3ce36807a200a6dc61fbdf9",
+        "sampler": "335caa86b8258893496ee9c87d772faf24d672572a2259efd0b80c0df70e649f",
+        "scaler": "DISABLED_ORIGINAL",
+        "scheduler": "fc1a1d62133c5985c41ff2a6961f9dfbf6028574e37f2c42d5f05918dabe70ad"
+      }
+    },
+    "inode": 10499232,
+    "checkpoint": "/home/luqie/projects/mmd/runs/ops/training-queue/l-e7-boundary-stop-20261219a/preserved-e7-compact.ckpt",
+    "bytes": 475925445,
+    "sha256": "ca266bd8e2ecabac1f527ab7ab0263ac40c1f0b4429a7cf480aed3a49fd99590",
+    "source_marker": "/home/luqie/projects/mmd/runs/research/astra-codino-l-e24-continue-20261218a-order-r1/epoch-10/recovery-rolling/update-000000004900.seal.json",
+    "source_marker_sha256": "86e5050f5c9c3e6ebb32a468d5dae12a87a70cf15e99793d264ab4e306da9012",
+    "approval": "Sentinel_bdab2ecef9708191bbb35d6c3a712ad2",
+    "allowed_max_discarded_unsealed_updates": 20,
+    "actual_stop_pending": true
+  },
+  "observed_update_at_request": 4900,
+  "no_auto_resume": true
+}

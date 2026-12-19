@@ -1,0 +1,78 @@
+{
+  "outcome": "E7_OWNER_STOP_AND_INDEPENDENT_CPU_TORCH_REOPEN_VERIFIED",
+  "worker": {
+    "status": "failed",
+    "task_outcome": "INTERRUPTED_BY_PAUSE",
+    "actual_queue_release": true,
+    "fitter": {
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "InvocationID": "",
+      "MainPID": "0",
+      "ControlPID": "0",
+      "ControlGroup": ""
+    },
+    "driver_idle_mib": 12
+  },
+  "final_drained": {
+    "status": "failed",
+    "task_outcome": "INTERRUPTED_BY_PAUSE",
+    "actual_queue_release": true,
+    "fitter": {
+      "ActiveState": "inactive",
+      "SubState": "dead",
+      "InvocationID": "",
+      "MainPID": "0",
+      "ControlPID": "0",
+      "ControlGroup": ""
+    },
+    "driver_idle_mib": 12
+  },
+  "checkpoint": "/home/luqie/projects/mmd/runs/ops/training-queue/l-e7-boundary-stop-20261219a/preserved-e7-compact.ckpt",
+  "sha256": "ca266bd8e2ecabac1f527ab7ab0263ac40c1f0b4429a7cf480aed3a49fd99590",
+  "bytes": 475925445,
+  "inode": 10499232,
+  "source_e6_sha256": "7dc2828e49b02b8b8f5b84956855b2d6fa438336fb0aee130a0dfd3054986b09",
+  "old_run_release_sha256": "18361cff83bd1bb24ef1b528f1c2c2898aaab14f01564ede3555399acec71e2b",
+  "expected_fitter_invocation": "e72ebb87c02f4f8cb6600c1ddfe5c4d5",
+  "native_open_no_cuda": true,
+  "optimizer_slots_verified": 356,
+  "checkpoint_validation": {
+    "sha256": "ca266bd8e2ecabac1f527ab7ab0263ac40c1f0b4429a7cf480aed3a49fd99590",
+    "bytes": 475925445,
+    "witness": {
+      "identity": {
+        "run": "astra-codino-l-e24-continue-20261218a-order-r1-e10",
+        "recipe_sha256": "18361cff83bd1bb24ef1b528f1c2c2898aaab14f01564ede3555399acec71e2b",
+        "updates": 7000
+      },
+      "cursor": {
+        "update": 4900,
+        "next_epoch": 8,
+        "next_microbatch": 0
+      },
+      "pending_accumulation": 0,
+      "state_sha256": {
+        "model": "f6c9f623212f28eb39bbcfcdced958e150ce6ab3ede7e1d1bbe1ba35a554a499",
+        "optimizer": "72b9ac80c927fc16a7cf174db201d120bbef848b0d496dc108a3ec46b381e9f3",
+        "scheduler": "fc1a1d62133c5985c41ff2a6961f9dfbf6028574e37f2c42d5f05918dabe70ad",
+        "sampler": "335caa86b8258893496ee9c87d772faf24d672572a2259efd0b80c0df70e649f",
+        "rng": "b038ea30ca72afcfae73865f1a3b2e68a8d1cc0df3ce36807a200a6dc61fbdf9",
+        "scaler": "DISABLED_ORIGINAL",
+        "ema": "DISABLED_ORIGINAL"
+      },
+      "lrs": [
+        4.984035735918556e-06
+      ],
+      "next_lrs": [
+        4.983971772465601e-06
+      ]
+    }
+  },
+  "last_durable_progress_update": 4900,
+  "unsealed_E8_completed_updates_seen_in_log": 0,
+  "between_step_and_log_one_more_update_cannot_be_excluded": true,
+  "found_complete_E8_checkpoint": false,
+  "no_auto_resume": true,
+  "elapsed_s": 1.4909893721342087
+}

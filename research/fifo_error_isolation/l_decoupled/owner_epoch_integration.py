@@ -81,6 +81,11 @@ def dispatch_wiring(s):
        """        lo,end=CT.SEGS[seg]; begin=max(lo,retained['epoch']+1)
         assert begin<=end
         block=RUN/f'epoch-{end:02d}'; block.mkdir(mode=0o700)""")
+    s=replace_once(s,"                s=retry['witness']['cursor']['update']",'''                s=retry['witness']['cursor']['update']
+                if HOLD.reached_before_typed_retry(RUN/'owner-epoch-hold.json',task_id=ID,
+                     recipe_sha256=expected,run_token=me['run_token'],source_epoch=retained['epoch'],
+                     selected_epoch=s//700):
+                    raise REC.Blocked('owner goal is already sealed; no automatic restart into the next epoch')''')
     s=replace_once(s,"                    typed_retry_checkpoint_sha256=sh if retry else None))",
        """                    controlled_boundary_resume_sha256=sh if begin>lo and not retry else None,
                     typed_retry_checkpoint_sha256=sh if retry else None))""")

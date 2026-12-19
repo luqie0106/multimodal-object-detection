@@ -234,6 +234,22 @@ class OwnerEpoch(unittest.TestCase):
    x.unlink();x.write_text('{"target_epoch":NaN}');x.chmod(0o600)
    self.assertRaises(H.RejectedRequest,H.read_request,x)
 
+ def test_external_e7_budget_uses_all_actual_lease_and_typed_retry_never_oversteps_hold(self):
+  base=dict(outcome='EXTENSION_STOP',verified_gpu_release=True,charged_wall_s=1913.507,
+       charged_train_and_publisher_gpu_lock_s=0.308,charged_cpu_s=3801.1828)
+  self.assertEqual(H.prior_debit(base,'L_OWNER_AUTHORIZED_RESUME_FROM_RELEASED_R1_E7'),
+       dict(charged_wall_s=1913.507,charged_train_and_publisher_gpu_lock_s=1913.507,charged_cpu_s=3801.1828))
+  self.assertEqual(H.prior_debit(base,'L_OTHER')['charged_train_and_publisher_gpu_lock_s'],0.308)
+  with tempfile.TemporaryDirectory() as d:
+   d=Path(d);p=d/'owner-epoch-hold.json'
+   r=dict(scope=H.SCOPE,owner_authorization=APP,task_id='fixture',recipe_sha256='a'*64,
+           run_token='b'*32,request_nonce='c'*32,target_epoch=8)
+   R.publish(p,r)
+   args=dict(task_id='fixture',recipe_sha256='a'*64,run_token='b'*32,source_epoch=7)
+   self.assertTrue(H.reached_before_typed_retry(p,**args,selected_epoch=8))
+   self.assertFalse(H.reached_before_typed_retry(p,**args,selected_epoch=7))
+   self.assertFalse(H.reached_before_typed_retry(p,**(args|{'run_token':'d'*32}),selected_epoch=8))
+
  def test_generic_enqueue_actual_native_cli_isolated_preserves_manual_pause(self):
   # The test wrapper calls the same current native queue CLI with a throwaway
   # --root. No actual queue, GPU worker, or systemd service is started.
