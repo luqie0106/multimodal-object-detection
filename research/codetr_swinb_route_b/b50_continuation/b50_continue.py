@@ -117,8 +117,9 @@ def latest_payload(p,b10,fp,signed_identity,rows,rs):
             raise ValueError('recovery must read the pinned prior latest in its own stopped run')
         block=prior.parent.parent
         source=read(check(block/'fit-release.json',p['prior_rolling_release_sha256']))
-        from b_epoch_hold import STOP,released_hold
-        if (source.get('outcome') not in (STOP,'ENGINEERING_OR_RESOURCE_STOP','B50_EXACT_BLOCK_AND_SAFE_RELEASE')
+        from b_epoch_hold import STOP,released_hold,released_window
+        from b_day_window import WINDOW_STOP
+        if (source.get('outcome') not in (STOP,WINDOW_STOP,'ENGINEERING_OR_RESOURCE_STOP','B50_EXACT_BLOCK_AND_SAFE_RELEASE')
             or source.get('gpu_released') is not True or type(source.get('exit_code')) is not int
             or not (source.get('invocation') or {}).get('invocation')):
             raise ValueError('prior rolling source lacks a pinned stopped systemd release')
@@ -135,8 +136,8 @@ def latest_payload(p,b10,fp,signed_identity,rows,rs):
             or r['task_id']!=prev['task_id'] or r['run_token']!=prev['run_token']
             or r['reader_sha256']!=prev['boundary_reader_sha256']):
             raise ValueError('need independently loaded exact last rolling checkpoint from that fit invocation')
-        if source.get('outcome')==STOP:
-            z=released_hold(block,prev)
+        if source.get('outcome') in (STOP,WINDOW_STOP):
+            z=released_hold(block,prev) if source['outcome']==STOP else released_window(block,prev)
             if z is None or z['epoch']!=p['prior_epoch'] or z['compact_sha256']!=p['prior_checkpoint_sha256']:
                 raise ValueError('not the actual saved intentional boundary')
         q=check(prior,p['prior_checkpoint_sha256'])

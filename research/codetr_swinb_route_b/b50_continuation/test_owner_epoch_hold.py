@@ -38,7 +38,7 @@ class OwnerEpochTests(unittest.TestCase):
     def setUp(self):
         self.t=tempfile.TemporaryDirectory()
         self.addCleanup(self.t.cleanup)
-        self.home=Path(self.t.name)
+        self.home=Path(self.t.name).resolve()
         self.r=self.home/'runs/research'
         self.r.mkdir(parents=True)
         self.base=self.home/'base/code';self.base.mkdir(parents=True)
@@ -68,7 +68,7 @@ class OwnerEpochTests(unittest.TestCase):
         permit=dict(task_id='b-test-'+name,run_token=uuid.uuid4().hex,recipe_sha256=self.ident['spec_sha'],
             continuation_protocol_sha256=self.ident['spec_sha'],runner_sha256=self.ident['source_sha'],
             boundary_reader_sha256=G.sha(Path(R.__file__)),epoch_hold_feature_authorization=AUTH,prior_epoch=prior,
-            target_epoch=20,previous_total_gpu_seconds=0,previous_total_cpu_core_s=0,previous_total_wall_s=0,
+            target_epoch=20,segment_gpu_seconds=7500,previous_total_gpu_seconds=0,previous_total_cpu_core_s=0,previous_total_wall_s=0,
             prior_kind='sealed_rolling_resume' if prior>10 else 'sealed_ordinary_boundary',
             owner_approval='Sentinel_'+uuid.uuid4().hex,prior_checkpoint_sha256='f'*64,output=str(out),**extras)
         ctl=EpochControl(block/'epoch-control',permit);ctl.prepare()

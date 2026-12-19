@@ -163,7 +163,7 @@ def gated_reader(phase,pin):
     if os.environ.get('CUDA_VISIBLE_DEVICES')!='':raise ValueError('reader wrapper never sees CUDA')
     r=resolve_release(pin);old_proofs()
     permit=read(BLOCK/'fit.permit.json')
-    if phase=='milestone' and released_hold(BLOCK,permit) is not None:return
+    if phase=='milestone' and (released_hold(BLOCK,permit) is not None or released_window(BLOCK,permit) is not None):return
     name='mmd-b-e20-'+permit['run_token'][:12]+'-'+phase
     mod=importlib.util.spec_from_file_location('native_cpu_guard',MEM_GUARD)
     guard=importlib.util.module_from_spec(mod);mod.loader.exec_module(guard)
