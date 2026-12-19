@@ -3,13 +3,13 @@ from collections import Counter
 import argparse, contextlib, fcntl, gzip, hashlib, json, os, resource, sys, time
 from pathlib import Path
 
-import assets as A
+import e4_assets as A
 
 AUTH='Sentinel_97e7ac7038fc81919e1b813712b63a56'
 SCOPE='E4_ORDINARY_ONLY_SAME_SEAT_INDEPENDENT_SET'
 DOC='fc44c011b562556168cecb81a8c274f406697782'
 C=1080;W=1440;M=4<<30;D=256<<20
-DATE='20261219a'
+DATE='20261219a-r1'
 BASE=A.RUN/f'e4-independent-set-{DATE}';SRC=BASE/'source'
 LOCK=A.ROOT/'runs/ops/cpu-sidecar-guard-20261217a/replay-heavy.lock'
 LIVE=A.ROOT/'runs/ops/training-queue/state.json'
@@ -19,7 +19,7 @@ ORD=A.RUN/'ecdet-x-context-paired-20261219a-r1/score-result.json'
 REF={'P2E2':'144c048edc8a3fc6a792388f67d4cee9efaa34fa4108efcb5139acd34e402388',
      'P13E2':'21a645b25f94d324d23c1e4cb213c709d511d945eae00b23e01967a927876db2'}
 REFAP={'P2E2':60.3764695286062,'P13E2':60.46407914011248}
-FILES=('assets.py','mechanism.py','run_e4.py','launch.sh','test_mechanism.py')
+FILES=('e4_assets.py','mechanism.py','run_e4.py','launch.sh','test_mechanism.py')
 PINS={
  A.ROOT/'e05_competition_eval.py':A.E05_SHA,A.ROOT/'postproc_eval.py':A.SUBMIT_SHA,
  A.ROOT/'r9_cpu/util.py':'5bfadeed3aa9f94b0005b3cc026cba26840b723330c09bcccc5c044e73a92208',
@@ -153,6 +153,34 @@ def discover(stems,met,out):
         action={p:dict(c) for p,c in counts.items()},no_fold_or_labels_used=True,gpu=False))
     return hist,ref,counts
 
+def actual_score_import():
+    # Old assess/decode has its own module named assets; never shadow it.
+    sys.path[:0]=[str(AP),str(A.ROOT)]
+    import assess
+    legacy=sys.modules.get('assets')
+    historical=A.RUN/'r20-lgf-20261215a/src/assets.py'
+    require(Path(assess.__file__).resolve()==AP/'assess.py' and legacy and
+        Path(legacy.__file__).resolve()==historical,'wrong legacy evaluator dependency closure')
+    return assess
+
+def cold_import(tag):
+    require(os.environ.get('CUDA_VISIBLE_DEVICES')=='' and Path.cwd()==A.ROOT and
+         not (BASE/'result').is_dir(),'cold import route only')
+    q=manifest(tag)
+    # Cold test explicitly fails if assessment modules try to open candidate,
+    # annotations, image pixels or evaluator assets; safe read of source only.
+    def deny(event,args):
+        if event!='open' or not args or not isinstance(args[0],(str,bytes,os.PathLike)):return
+        p=os.fsdecode(args[0])
+        if p.endswith(('.gz','.npz','.npy','.pkl','.joblib','.pth','.jpg','.png')) or '/datasets/' in p or p.endswith('/train.json'):
+            raise RuntimeError('cold no-data import attempted to open payload '+p)
+    sys.addaudithook(deny)
+    fixed=actual_score_import()
+    from mechanism import PrefixMatching
+    print(json.dumps(dict(outcome='ACTUAL_TX_COLD_E05_SCORER_IMPORT_WITH_DATA_OPENS_DENIED',
+          source=q['release_source'],ready_sha256=tag,assessor=str(fixed.__file__),
+          formal_python=sys.executable,gpu=False,scored=False,no_candidates_read=True,no_labels_read=True)))
+
 def score(spec,stems,out,seals,refs,counts,met):
     import numpy as np
     from e05_competition_eval import Box,CLASSES,IOU_THRESHOLDS
@@ -161,8 +189,7 @@ def score(spec,stems,out,seals,refs,counts,met):
     import r38_r39_evaluate as E
     require(A.read(out/'predictions-seal.json')['hashes']==seals,'predictions must seal before truth')
     for p,h in seals.items():A.verify(out/(p+'-NO_GT.jsonl.gz'),h)
-    sys.path.insert(0,str(AP))
-    import assess as fixed
+    fixed=actual_score_import()
     g,dims=E.truth_inputs(A.ROOT,spec,stems)
     require(list(g)==stems and sum(map(len,g.values()))==4028,'new/mismatched truth')
     group,novel=A.subgroup_inputs(spec,stems)
@@ -230,9 +257,11 @@ def main():
     p=argparse.ArgumentParser()
     sub=p.add_subparsers(dest='mode',required=True)
     c=sub.add_parser('prepare');c.add_argument('revision');c.add_argument('sources')
+    c=sub.add_parser('cold-import');c.add_argument('ready')
     c=sub.add_parser('run');c.add_argument('ready');c.add_argument('--core',type=int,required=True)
     a=p.parse_args()
     if a.mode=='prepare':return prepare(a)
+    if a.mode=='cold-import':return cold_import(a.ready)
     q=manifest(a.ready);safe_host()
     v=A.read(BASE/'independent-review.json')
     require(v['outcome']=='INDEPENDENT_PASS_E4_BODY_AND_SEAL' and v['source']==q['release_source']
