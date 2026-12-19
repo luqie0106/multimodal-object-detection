@@ -322,9 +322,10 @@ def close_prior(s,j,plan,specs,bars,m,digest,evidence,evidence_sha):
     a=named(s,specs[j-1]['id']);b=named(s,bars[j-1]['id'])
     if b['status']!='done' or not b.get('release_proof',{}).get('safe'):
         raise ValueError('native pause barrier not terminal and truly released')
-    bp=b['formal_terminal']
+    bp=b.get('formal_terminal',{})
+    if bp.get('kind')!='fresh':raise ValueError('no actual fresh native pause receipt')
     actual=rd(check(Path(bp['path']),bp['sha256']))
-    if bp['kind']!='fresh' or (actual['section'],actual['plan_sha256'])!=(j,digest):
+    if (actual['section'],actual['plan_sha256'])!=(j,digest):
         raise ValueError('wrong native per-study hold proof')
     if a['status'] in ('blocked','failed','cancelled','interrupted'):
         if a['status']!='blocked' and not a.get('release_proof',{}).get('safe'):

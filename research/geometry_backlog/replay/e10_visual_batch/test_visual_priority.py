@@ -65,18 +65,26 @@ def main():
             mark=Path(bar['directory'])/'pause.request'
             m.stage_finished(current,t,{'safe':True},0,last=True,value={'outcome':'COMPLETE'},pause_requested=mark.is_file())
             assert current['paused'] and current['pause_policy']['manual'] and m.eligible(current) is None
+            path=Path(bar['terminal_receipt'])
+            P.atomic(path,dict(outcome='COMPLETE',section=j,plan_sha256=plan))
+            t['formal_terminal']=dict(path=str(path),sha256=P.sha(path),kind='fresh')
             if j==1:
-                path=Path(bar['terminal_receipt'])
-                P.atomic(path,dict(outcome='COMPLETE',section=j,plan_sha256=plan))
-                t['formal_terminal']=dict(path=str(path),sha256=P.sha(path),kind='fresh')
                 true_failure=P.close_prior(current,j,{},spec,bars,m,plan,None,None)
                 assert true_failure['disposition']=='GPU_NOT_ADMITTED_OR_NOT_COMPLETE'
                 t['release_proof']={'safe':False}
                 refuses(lambda:P.close_prior(current,j,{},spec,bars,m,plan,None,None))
                 t['release_proof']={'safe':True}
             elif j==2:
-                # A terminal GPU row alone cannot unlock the next stage.
-                refuses(lambda:P.close_prior(current,j,{},spec,bars,m,plan,None,None))
+                # A genuinely released/hashed successful GPU extraction alone
+                # still must not unlock the next study on a missing CPU closure.
+                a=P.named(current,edge['id'])
+                q=work/'actual-data-format-fixture-extract-terminal.json'
+                P.atomic(q,dict(outcome='COMPLETE',exit_code=0,verified_gpu_release=True))
+                a['formal_terminal']=dict(kind='fresh',path=str(q),sha256=P.sha(q))
+                local=deepcopy(spec);local[j-1]['terminal_receipt']=str(q)
+                try:P.close_prior(current,j,dict(items=[{},{},{}]),local,bars,m,plan,None,None)
+                except ValueError as error:assert 'pin prior CPU outcome' in str(error),str(error)
+                else:raise AssertionError('GPU-only completion illegally opened next task')
         assert [x['spec']['id'] for x in m.logical_rows(current) if x['status']=='queued']==list(P.KEEP.values())
         x=work/'durability.json';P.atomic(x,{'phase':1});P.atomic(x,{'phase':2},replace=True)
         assert json.loads(x.read_bytes())=={'phase':2} and not list(work.glob('*.pending'))
