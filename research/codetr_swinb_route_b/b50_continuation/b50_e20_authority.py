@@ -151,9 +151,9 @@ def gated_reader(phase,pin):
     lease()
     if os.environ.get('CUDA_VISIBLE_DEVICES')!='':raise ValueError('reader wrapper never sees CUDA')
     r=resolve_release(pin);old_proofs()
-    p=read(BLOCK/'fit.permit.json')
-    if phase=='milestone' and released_hold(BLOCK,p) is not None:return
-    name='mmd-b-e20-'+p['run_token'][:12]+'-'+phase
+    permit=read(BLOCK/'fit.permit.json')
+    if phase=='milestone' and released_hold(BLOCK,permit) is not None:return
+    name='mmd-b-e20-'+permit['run_token'][:12]+'-'+phase
     mod=importlib.util.spec_from_file_location('native_cpu_guard',MEM_GUARD)
     guard=importlib.util.module_from_spec(mod);mod.loader.exec_module(guard)
     with guard.one_recovery_lease():
@@ -161,13 +161,13 @@ def gated_reader(phase,pin):
               memory_limit=4*G,minimum_memory=4*G,minimum_available=7*G,
               swap_limit=0,requested_swap=0)
         aim=50 if phase=='prior' else 90
-        cap=int(min(aim,p['segment_gpu_seconds']-queue_lock_age()-8))
+        cap=int(min(aim,permit['segment_gpu_seconds']-queue_lock_age()-8))
         if cap<25:raise TimeoutError('not enough remaining contiguous training lock for CPU reader')
         cmd=['systemd-run','--user','--wait','--pipe','--service-type=exec','--unit='+name]
-        for p in ('CPUQuota=100%','Nice=19','IOSchedulingClass=idle','KillMode=control-group','UMask=0077',
+        for prop in ('CPUQuota=100%','Nice=19','IOSchedulingClass=idle','KillMode=control-group','UMask=0077',
                   'LimitCPU='+str(cap),'RuntimeMaxSec='+str(cap),'TimeoutStopSec=3s','MemoryAccounting=yes',
                   *guard.property_args(mem)):
-            cmd+=['-p',p]
+            cmd+=['-p',prop]
         for k,v in dict(CUDA_VISIBLE_DEVICES='',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',
             OPENBLAS_NUM_THREADS='1',PYTHONDONTWRITEBYTECODE='1',
             PYTHONPATH=str(ROOT/'runs/research/astra-codetr-swinb-frozen-20261218a/tx-pure')).items():
@@ -176,8 +176,8 @@ def gated_reader(phase,pin):
         subprocess.run(cmd,check=True)
     f=BLOCK/('prior-readback.json' if phase=='prior' else 'independent-e20-readback.json')
     d=read(f);a=queue_lock_age()
-    k=('E10_ACTUAL_INDEPENDENT_PRIOR_PASS' if p['prior_epoch']==10 else 'SEALED_ROLLING_PRIOR_PASS') if phase=='prior' else 'E20_INDEPENDENT_REAL_CPU_MODEL_AND_STATE_PASS'
-    if d['outcome']!=k or d['owner']!=r['owner'] or a>=p['segment_gpu_seconds']:
+    k=('E10_ACTUAL_INDEPENDENT_PRIOR_PASS' if permit['prior_epoch']==10 else 'SEALED_ROLLING_PRIOR_PASS') if phase=='prior' else 'E20_INDEPENDENT_REAL_CPU_MODEL_AND_STATE_PASS'
+    if d['outcome']!=k or d['owner']!=r['owner'] or a>=permit['segment_gpu_seconds']:
         raise ValueError('independent CPU reader did not close within original lock')
     tick(BLOCK/f'{phase}-readback-release.json',dict(outcome=k,reader_receipt_sha256=sha(f),
          cpu_upper_bound_s=cap,shared_lease_age_s=a,fit_permit_sha256=r['fit_permit_sha256'],
