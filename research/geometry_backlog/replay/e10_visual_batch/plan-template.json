@@ -1,6 +1,6 @@
 {
   "approval": "Sentinel_9b4f8afe789c81918a5214ba58dc457a",
-  "transaction_sha256": "c7d64e6211fc57c9f0eda5ab652fd90eb4bb2e0aa7cc7b19de5ad6c3c667c06b",
+  "transaction_sha256": "89abd6fcd51168b8e0142048b35079dbaa9cf7067546432a472eee9d4c772622",
   "e10_terminal_sha256": "REPLACE_WITH_VERIFIED_CURRENT_WATCHER_TERMINAL_SHA",
   "items": [
     {
@@ -10,16 +10,35 @@
       "gpu_s": 360,
       "extraction_argv": [
         "COPY_FULL_APPROVED_GPU_STAGE_ARGV_FROM_REVIEWED_SPEC"
-      ]
+      ],
+      "cpu_unit": "REPLACE_WITH_APPROVED_ACTUAL_CPU_UNIT",
+      "cpu_terminal_path": "REPLACE_WITH_ACTUAL_TERMINAL_PATH",
+      "cpu_outcome_key": "REPLACE_WITH_VERIFIED_SCHEMA_KEY",
+      "cpu_terminal_values": [
+        "REPLACE_WITH_VERIFIED_TERMINALS"
+      ],
+      "clock_kind": "REPLACE_WITH_REVIEWED_WALL_SEMANTICS"
     },
     {
       "section": 2,
-      "spec_path": "REPLACE_WITH_OWNER_FROZEN_NATIVE_BOX_SIDE_FEATURE_EXTRACTION_SPEC",
-      "sha256": "REPLACE_WITH_SHA256",
+      "spec_path": "/home/luqie/projects/mmd/runs/research/clean1400-edge320-20261219a-v2/fifo-spec.json",
+      "sha256": "9e2f166dd835817a663dbad20ac88155c2d453bba2c3eb0644e954d8b4db2c5b",
       "gpu_s": 1200,
       "extraction_argv": [
-        "COPY_FULL_APPROVED_GPU_STAGE_ARGV_FROM_REVIEWED_SPEC"
-      ]
+        "/usr/bin/python3",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/clean1400-edge320-20261219a-v2/source/dispatch.py",
+        "dispatch"
+      ],
+      "gpu_release_key": "verified_gpu_release",
+      "cpu_unit": "mmd-clean1400-edge320-20261219a-score.service",
+      "cpu_terminal_path": "/home/luqie/projects/mmd/runs/research/clean1400-edge320-20261219a-v2/score-terminal.json",
+      "cpu_outcome_key": "outcome",
+      "cpu_terminal_values": [
+        "COMPLETE",
+        "ENGINEERING_STOP"
+      ],
+      "clock_kind": "active-service"
     },
     {
       "section": 3,
@@ -32,7 +51,18 @@
         "/home/luqie/projects/mmd/runs/research/clean1400-image-presence-20261219a/dispatch.py",
         "dispatch-gpu",
         "6165e005ae34258ee091416abd492354e28a33e5b1e82cde5df1efc122097dd7"
-      ]
+      ],
+      "gpu_release_key": "verified_gpu_release",
+      "cpu_unit": "mmd-clean1400-image-presence-20261219a-score.service",
+      "cpu_terminal_path": "/home/luqie/projects/mmd/runs/research/clean1400-image-presence-20261219a/score-terminal.json",
+      "cpu_outcome_key": "outcome",
+      "cpu_terminal_values": [
+        "SCORED",
+        "STAGE_STOP",
+        "SCORE_SERVICE_ENDED_WITHOUT_RESULT"
+      ],
+      "clock_kind": "continuous-monotonic",
+      "extract_monotonic_origin_key": "monotonic"
     }
   ]
 }

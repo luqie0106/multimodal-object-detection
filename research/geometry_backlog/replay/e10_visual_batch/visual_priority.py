@@ -33,6 +33,10 @@ OLD_CROP_SHA='1937b4c93ec0958410589443e41d906c359e4b47f5658f7970d20200f1da5cf1'
 SYNCHRONOUS_CROP_SHA='8a4e81597596cb04d167abac479a364e98b0d7bf7a9c0dcea5e02e70f63ea924'
 KNOWN3=ROOT/'runs/research/clean1400-image-presence-20261219a/fifo-spec.json'
 KNOWN3_SHA='4c67e976dca2ab7e9538cfbf4b4af8975e06b056af0e47437d991b82520f6300'
+EDGE=ROOT/'runs/research/clean1400-edge320-20261219a-v2/fifo-spec.json'
+EDGE_SHA='9e2f166dd835817a663dbad20ac88155c2d453bba2c3eb0644e954d8b4db2c5b'
+EDGE_READY='d692078b187619e6d465dd37edb7fa13f513dcaf953779e5bbc15d7a99814000'
+EDGE_PERMIT='7c90efe90659148198039659087ed4bd7b031ac0acfd906afa878ff806d216aa'
 KEEP={169:'r16-lb-realhs-20261218a',170:'c4-e25-e50-history-20261218a',
       174:'p2-medoid-lb-realhs-20261218a-after-json-recovery',175:'astra-codetr-b50-e20-rolling-20261219a'}
 END='e10-visual-short-batch-owner-hold-20261219a'
@@ -124,16 +128,31 @@ def reviewed_plan(path,digest,m):
         m.validate(spec)
         if spec['cwd']!=str(ROOT) or not spec.get('terminal_receipt') or len(spec['stages'])!=1 or spec.get('gpu') is not False:
             raise ValueError('one protected extraction-only wrapper exercising its own lock, exact terminal path required')
-        if gpu_seconds(spec)!=item['gpu_s'] or not 0<item['gpu_s']<=cap:
+        section=item['section']
+        if section==2:
+            if path!=EDGE or item['sha256']!=EDGE_SHA:
+                raise ValueError('wrong authorized edge320 extraction/CPU protected boundary')
+            ready=rd(check(path.with_name('ready.json'),EDGE_READY))
+            permit=rd(check(path.with_name('permit.json'),EDGE_PERMIT))
+            x=spec['protected_cpu_tail']
+            check(Path(x['entry']),x['sha256'])
+            if (ready['approval']!=AUTH or permit['owner_approval']!=AUTH or not permit['approved_gpu']
+                or ready['limits']['gpu_s']!=permit['gpu_seconds'] or ready['permit_sha256']!=EDGE_PERMIT
+                or spec['stages'][0]['argv'][-2:]!=[x['entry'],'dispatch']):
+                raise ValueError('invalid exact edge320 source/owner/budget')
+            valid_cap=ready['limits']['gpu_s']
+        else:
+            valid_cap=gpu_seconds(spec)
+        if valid_cap!=item['gpu_s'] or not 0<item['gpu_s']<=cap:
             raise ValueError('no budget widening or unsigned GPU envelope')
         signature=item['extraction_argv']
         if (not isinstance(signature,list) or signature!=spec['stages'][0]['argv']
-            or not any(isinstance(x,str) and x in ('dispatch-gpu','dispatch-extract','extract-only') for x in signature)):
+            or (section!=2 and not any(isinstance(x,str) and x in ('dispatch-gpu','dispatch-extract','extract-only') for x in signature))):
             raise ValueError('root must pin a reviewed extraction-only argv; no synchronous scoring path')
         if item['section']==1:
             if not path.parent.name.startswith(CROP+'-') or item['sha256'] in (OLD_CROP_SHA,SYNCHRONOUS_CROP_SHA) or spec['id']!=CROP:
                 raise ValueError('wrong independent original-ID crop replacement (old synchronous entry forbidden)')
-        elif spec.get('authorization')!=AUTH:
+        elif section!=2 and spec.get('authorization')!=AUTH:
             raise ValueError('new independent spec authorization must match the current instruction')
         if item['section']==3 and (path!=KNOWN3 or item['sha256']!=KNOWN3_SHA):
             raise ValueError('outside explicitly reviewed §3 image-presence extraction')
@@ -143,15 +162,16 @@ def reviewed_plan(path,digest,m):
     return plan,specs
 
 
-def barrier_spec(planpath,digest):
-    d=OPS/END
-    return dict(id=END,cwd=str(ROOT),directory=str(d/'fifo'),authorized=True,authorization=AUTH,gpu=False,
+def barrier_spec(planpath,digest,section):
+    ident=END+'-section-'+str(section)
+    d=OPS/ident
+    return dict(id=ident,cwd=str(ROOT),directory=str(d/'fifo'),authorized=True,authorization=AUTH,gpu=False,
         env={'CUDA_VISIBLE_DEVICES':'','PYTHONDONTWRITEBYTECODE':'1'},
         terminal_receipt=str(d/'hold.json'),stages=[dict(name='hold_for_owner_after_three_short_exports',
-            argv=['/usr/bin/python3','-Bu',str(Path(__file__).resolve()),'barrier',str(planpath),digest])])
+            argv=['/usr/bin/python3','-Bu',str(Path(__file__).resolve()),'barrier',str(planpath),digest,'--section',str(section)])])
 
 
-def derive(old,m,previous_crop,specs,bar,plan_sha):
+def derive(old,m,previous_crop,specs,bars,plan_sha):
     state_safe(old)
     all_=old['tasks']
     if len(all_)!=175 or old.get('task_holds') or any((k in old) for k in (KEY,)):
@@ -172,7 +192,8 @@ def derive(old,m,previous_crop,specs,bar,plan_sha):
     s=copy.deepcopy(old)
     s['tasks'][172]['spec']=specs[0]
     s['tasks'][172].update(logical_slot=168,attempt_ordinal=2,owner_visual_batch=plan_sha)
-    for i,x in enumerate((*specs[1:],bar),3):
+    ordered=[y for pair in zip(specs,bars) for y in pair]
+    for i,x in enumerate(ordered[1:],3):
         s['tasks'].append(dict(spec=x,status='queued',stage=0,added=time.time(),
                                logical_slot=168,attempt_ordinal=i,owner_visual_batch=plan_sha))
     ids=[r['spec']['id'] for r in s['tasks']]
@@ -181,15 +202,15 @@ def derive(old,m,previous_crop,specs,bar,plan_sha):
     if len(set(ids))!=len(ids) or len(set(dirs))!=len(dirs) or len(set(axes))!=len(axes):
         raise ValueError('conflicted ID, directory or logical key')
     order=[r['spec']['id'] for r in m.logical_rows(s) if r['status'] not in TERMINAL]
-    if order!=[x['id'] for x in specs]+[bar['id']]+list(KEEP.values()):
+    if order!=[x['id'] for x in ordered]+list(KEEP.values()):
         raise ValueError('logical order is not the exact reviewed batch prefix')
-    for run in (*specs,bar):
+    for run in ordered:
         rows=m.logical_rows(s)
         idx=next(i for i,r in enumerate(rows) if r['spec']['id']==run['id'])
         previous={r['spec']['id'] for r in rows[:idx]}
         refs=set(run.get('after',()))|{r['task_id'] for r in run.get('requires_artifacts',())}
         if not refs<=previous:raise ValueError('elevated spec still depends on a later pending task')
-    s[KEY]=dict(approval=AUTH,plan_sha256=plan_sha,logical_order=order,status='STAGED_MANUAL_PAUSE_RETAINED')
+    s[KEY]=dict(approval=AUTH,plan_sha256=plan_sha,logical_order=order,status='HOLD_BETWEEN_STUDIES',active_section=0,closed=[])
     return s
 
 
@@ -258,33 +279,108 @@ def unopened(spec):
         raise ValueError('prepared study already has signs of dispatch or output: '+spec['id'])
 
 
-def barrier(plan_path,digest,bar,statefile):
+def barrier(digest,bar,section,statefile):
     with lock_state():
         s=rd(statefile)
         running=[x for x in s['tasks'] if x['status']=='running']
-        if len(running)!=1 or running[0]['spec']!=bar or s[KEY]['plan_sha256']!=digest:
-            raise ValueError('not the actively registered control-only barrier')
+        if (len(running)!=1 or running[0]['spec']!=bar or s[KEY]['plan_sha256']!=digest
+            or s[KEY]['active_section']!=section):
+            raise ValueError('not the one registered control-only pause marker for this study')
         if os.environ.get('MMD_PAUSE_FILE')!=str(Path(bar['directory'])/'pause.request') or not Path(os.environ['MMD_PAUSE_FILE']).is_file():
             raise ValueError('missing native pause marker')
         if os.environ.get('MMD_GPU_LOCK_FD') is not None:
             raise ValueError('control-only barrier must not take GPU')
-        prefix=s[KEY]['logical_order'][:3]
-        completed=[]
-        for name in prefix:
+        ids=s[KEY]['logical_order'][:section*2-1:2]
+        prior=[]
+        for name in ids:
             row=next(x for x in s['tasks'] if x['spec']['id']==name)
-            if row['status'] not in TERMINAL:raise ValueError('short task not terminal')
-            completed.append([name,row['status'],row.get('task_outcome')])
+            if row['status'] not in TERMINAL:raise ValueError('short extraction not terminal')
+            prior.append([name,row['status'],row.get('task_outcome')])
         atomic(Path(bar['terminal_receipt']),dict(outcome='COMPLETE',role='ADMINISTRATIVE_FIFO_HOLD_NO_COMPUTE',
-            trials=completed,gpu_compute=False,authorization=AUTH,plan_sha256=digest,
+            trials=prior,section=section,gpu_compute=False,authorization=AUTH,plan_sha256=digest,
             await_worker_manual_pause_and_actual_release=True))
 
 
-def transact(mode,plan_path,digest,m):
+def named(s,ident):
+    arr=[r for r in s['tasks'] if r['spec']['id']==ident]
+    if len(arr)!=1:raise ValueError('unique explicit owner identity missing: '+ident)
+    return arr[0]
+
+
+def drained(unit,m):
+    if not re.fullmatch(r'mmd-[A-Za-z0-9_.-]+[.]service',unit):
+        raise ValueError('CPU worker should be explicitly named')
+    r=dict(z.split('=',1) for z in call('systemctl','--user','show',unit,
+      '--property=MainPID,ControlPID,ActiveState,ControlGroup').splitlines())
+    if (r['MainPID']!='0' or r['ControlPID']!='0' or r['ActiveState'] not in ('inactive','failed')
+        or m.release.populated(r['ControlGroup'])):
+        raise ValueError('CPU process still running/draining')
+
+
+def close_prior(s,j,plan,specs,bars,m,digest,evidence,evidence_sha):
+    """Allow the next GPU only after the preceding study has closed its own CPU window."""
+    a=named(s,specs[j-1]['id']);b=named(s,bars[j-1]['id'])
+    if b['status']!='done' or not b.get('release_proof',{}).get('safe'):
+        raise ValueError('native pause barrier not terminal and truly released')
+    bp=b['formal_terminal']
+    actual=rd(check(Path(bp['path']),bp['sha256']))
+    if bp['kind']!='fresh' or (actual['section'],actual['plan_sha256'])!=(j,digest):
+        raise ValueError('wrong native per-study hold proof')
+    if a['status'] in ('blocked','failed','cancelled','interrupted'):
+        if a['status']!='blocked' and not a.get('release_proof',{}).get('safe'):
+            raise ValueError('preceding failure has no real release proof')
+        return dict(section=j,disposition='GPU_NOT_ADMITTED_OR_NOT_COMPLETE',gpu_status=a['status'],
+                    research_complete=False)
+    if a['status']!='done' or not a.get('release_proof',{}).get('safe') or a.get('formal_terminal',{}).get('kind')!='fresh':
+        raise ValueError('preceding extraction not known terminal')
+    g=a['formal_terminal']
+    pp=Path(specs[j-1]['terminal_receipt'])
+    if str(pp)!=g['path']:raise ValueError('wrong prior sealed extraction path')
+    ready=rd(check(pp,g['sha256']))
+    item=plan['items'][j-1]
+    if ready.get('exit_code')!=0 or ready.get(item.get('gpu_release_key','verified_gpu_release')) is not True:
+        raise ValueError('previous GPU receipt is not exact extraction with release')
+    if not evidence or not evidence_sha or evidence.is_symlink() or not evidence.resolve().is_relative_to(OPS):
+        raise ValueError('root must pin prior CPU outcome or genuine original elapsed-wall exhaustion')
+    v=rd(check(evidence,evidence_sha))
+    if (v['approval'],v['plan_sha256'],v['section'],v['extraction_sha256'])!=(AUTH,digest,j,g['sha256']):
+        raise ValueError('CPU handoff refers to different approval, study, or extraction')
+    drained(item['cpu_unit'],m)
+    with (ROOT/'runs/ops/cpu-sidecar-guard-20261217a/replay-heavy.lock').open('r+b') as f:
+        fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        fcntl.flock(f,fcntl.LOCK_UN)
+    term=Path(item['cpu_terminal_path'])
+    if not term.is_relative_to(Path(specs[j-1]['terminal_receipt']).parent):
+        raise ValueError('CPU closure not inside the correctly named prior study run')
+    if v['disposition']=='CPU_TERMINAL':
+        t=rd(check(term,v['terminal_sha256']))
+        key=item['cpu_outcome_key']
+        value=t.get(key)
+        if value not in item['cpu_terminal_values']:
+            raise ValueError('unrecognized actual CPU terminal schema')
+        return dict(section=j,disposition=v['disposition'],evidence_sha256=evidence_sha,
+                    cpu_terminal_sha256=v['terminal_sha256'],cpu_state=value)
+    if v['disposition']!='ORIGINAL_CONTINUOUS_WALL_EXPIRED' or term.exists():
+        raise ValueError('CPU result must be reported, not called an expiry')
+    boot=Path('/proc/sys/kernel/random/boot_id').read_text().strip()
+    if item.get('clock_kind')!='continuous-monotonic':
+        raise ValueError('original active-service wall is not a continuous elapsed-time expiry')
+    cap=specs[j-1]['resource_envelope']['wall_s']
+    origin=ready[item['extract_monotonic_origin_key']]
+    if (v.get('boot_id')!=boot or type(origin) not in (int,float) or not 0<origin<time.monotonic()
+        or time.monotonic()-origin<cap):
+        raise ValueError('original continuous wall budget still open or clock unverified')
+    return dict(section=j,disposition=v['disposition'],original_wall_cap_s=cap,
+                elapsed_monotonic_s=time.monotonic()-origin,evidence_sha256=evidence_sha,research_complete=False)
+
+
+def transact(mode,plan_path,digest,m,section=None,evidence=None,evidence_sha=None):
     plan,specs=reviewed_plan(plan_path,digest,m)
     p=Q/'state.json'
-    bar=barrier_spec(plan_path,digest)
+    bars=[barrier_spec(plan_path,digest,j) for j in (1,2,3)]
     if mode=='barrier':
-        barrier(plan_path,digest,bar,p);return
+        if section not in (1,2,3):raise ValueError('exact internal section required')
+        barrier(digest,bars[section-1],section,p);return
     key=OPS/(digest+'.before.json')
     with lock_state():
         s=rd(p)
@@ -294,51 +390,54 @@ def transact(mode,plan_path,digest,m):
             raise ValueError('different or concurrent batch enrolled')
         previous=rd(check(BEFORE_CROP,OLD_CROP_SHA))
         reference=rd(key) if already else s
-        n=derive(reference,m,previous,specs,bar,digest)
-        # Timestamp values may differ under reconstruction, compare persisted specs,
-        # order and all other physical historical rows without rebuilding their values.
+        n=derive(reference,m,previous,specs,bars,digest)
         if already:
-            if (already['status']!='STAGED_MANUAL_PAUSE_RETAINED'
-                or already['logical_order']!=n[KEY]['logical_order']
-                or len(s['tasks'])!=len(n['tasks'])
-                or s['tasks'][:175]!=n['tasks'][:175]
-                or any({k:v for k,v in x.items() if k!='added'}!={k:v for k,v in y.items() if k!='added'}
-                       for x,y in zip(s['tasks'][175:],n['tasks'][175:]))):
-                raise ValueError('staged records changed; cannot resume scope')
-        for spec in specs:unopened(spec)
+            visible={x['id'] for x in (*specs,*bars)}
+            def strip(row):
+                if row['spec']['id'] not in visible:return row
+                return {k:v for k,v in row.items() if k in ('spec','logical_slot','attempt_ordinal','owner_visual_batch')}
+            if (already['logical_order']!=n[KEY]['logical_order'] or len(s['tasks'])!=len(n['tasks'])
+                or any(strip(a)!=strip(b) for a,b in zip(s['tasks'],n['tasks']))):
+                raise ValueError('staged records changed or old work dispatched')
+        earliest=(already['active_section']+1) if already else 1
+        for item in specs[earliest-1:]:unopened(item)
         unopened(previous)
         with idle_lease():
             proof=e10(plan,m)
             if mode=='preview':
-                print(json.dumps(dict(state='DRY_RUN_NO_WRITE',order=n[KEY]['logical_order'],e10=proof)));return
+                print(json.dumps(dict(state='DRY_RUN_NO_WRITE',next_section=earliest,order=n[KEY]['logical_order'],e10=proof)));return
             if mode=='stage':
                 if already:
                     print(json.dumps(dict(state='ALREADY_STAGED_STILL_PAUSED',order=already['logical_order'])));return
                 if key.exists():
                     if rd(key)!=s:raise ValueError('different pre-transaction backup already exists')
                 else:atomic(key,s)
-                arm_barrier(bar)
+                for marker in bars:arm_barrier(marker)
                 atomic(p,n,replace=True)
                 if rd(p)!=n:raise ValueError('queue state readback differs; do not activate')
                 print(json.dumps(dict(state='STAGED_PAUSE_RETAINED',order=n[KEY]['logical_order'],e10=proof)));return
-            if mode!='activate' or not already:
-                raise ValueError('explicit exact stage-then-activate only')
-            arm_barrier(bar)
+            if mode!='activate' or not already or section!=earliest or section not in (1,2,3):
+                raise ValueError('explicit exact next study stage activation only')
+            if section>1:
+                already['closed'].append(close_prior(s,section-1,plan,specs,bars,m,digest,evidence,evidence_sha))
+            arm_barrier(bars[section-1])
             s['pause_policy']={'manual':False,'system':None};s['paused']=False
-            s[KEY]['status']='ACTIVATED_BATCH_ENDS_IN_MANUAL_PAUSE'
+            s[KEY]['active_section']=section
             t,_=m.eligible(s)
-            if t['spec']['id']!=CROP:
-                raise ValueError('would not start first authorized short trial')
+            if t['spec']['id']!=specs[section-1]['id']:
+                raise ValueError('wrong study would start; no old training released')
             atomic(p,s,replace=True)
             if rd(p)!=s:raise ValueError('activation readback differs')
-            print(json.dumps(dict(state='ONLY_SHORT_PREFIX_RELEASED',order=already['logical_order'],e10=proof)))
+            print(json.dumps(dict(state='ONE_SHORT_EXTRACTION_RELEASED',section=section,order=already['logical_order'],e10=proof)))
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('mode',choices=('preview','stage','activate','barrier'))
     p.add_argument('plan',type=Path);p.add_argument('digest')
+    p.add_argument('--section',type=int)
+    p.add_argument('--previous-close',type=Path);p.add_argument('--previous-close-sha')
     a=p.parse_args()
     if a.plan.is_symlink() or not a.plan.resolve().is_relative_to(OPS):
         raise SystemExit('exact local staged plan path within authorized ops folder required')
-    transact(a.mode,a.plan.resolve(),a.digest,load_worker(WORKER))
+    transact(a.mode,a.plan.resolve(),a.digest,load_worker(WORKER),a.section,a.previous_close,a.previous_close_sha)
