@@ -46,7 +46,9 @@ must be separately bound by the sole operator after approval. GPU worker
 child must inherit the original GPU lock and native task token. This branch
 does not issue that permit, register any job, or offer alternate GPU access.
 The fit and export interpreters run as bounded native lifecycle stages
-(or export recovery only after official release). Scoring is a detached
+(or export recovery only after official release). An unsealed export chunk
+requires operator review: the runner fails closed instead of skipping it or
+automatically repeating it; intact sealed chunks are never regenerated. Scoring is a detached
 CPU operation; no shared L-R or B scheduling changes.
 
 ## Dose, real operations, and later comparison
@@ -61,15 +63,29 @@ proof of pixel-for-pixel augmentation. Each complete 1,400-update epoch
 and final partial 7,569 endpoint independently CPU reopens the full
 raw/EMA/AdamW/RNG before rolling pointer changes. Stale or interrupted
 partial epochs never become resumable. Checkpoint identity is distinct from
-H600 export validity. No extra epochs or GPU launches authorized.
+H600 export validity. Every invocation has a unique attempt identifier for
+logs, candidates and receipts. A writer failure or verifier timeout cannot
+block a later authorized same-boundary attempt by filename collision; only
+the atomic latest pointer is resumable, and exact named AdamW groups are
+checked before restore. Old current state remains while the next artifact
+is verified. One bounded write is reserved up front (850,000,000 B, vs
+800,448,474 B actual old full checkpoint). If a large abandoned file makes a
+THIRD full payload infeasible under 2 GiB, stop before replay and leave it for
+the owner; there is no automatic cleanup or retry of failed files. The small
+[Mac Torch fixture](evidence/mac-rolling-cold-probe.json) used the actual
+writer/independent subprocess reader, tested timeout and interrupted
+publication, a subsequent same-boundary close, bound disk and a NaN/infinite
+hard-stop plus permuted optimizer membership. Not evidence of TX live or GPU
+restoration. No extra epochs or GPU launches authorized.
 
 The suggested 65 GPU-minute hard cap **includes** admission, checkpoint,
 recovery or failure charge and H600 export; 6.8 GiB reserved, 9 GiB RAM,
 zero swap, 2 GiB new storage, detached CPU 25 core-min. Historical same
 parent 1280 p90 .363499 s/step, peak 4,471,128,064 reserved bytes and
 45.00 actual minutes for 7,569. At 1.2× that p90, estimated 55.0 minutes
-plus eight for export and ~1.6 for six CPU readback boundaries. These are
-estimates; first32 within 7,569 forces stop rather than reducing shape or
+plus eight for export and ~1.6 for six CPU readback boundaries. The resulting
+3,877.59 s leaves only ~22.4 s before initial startup/hashes; feasibility
+is fragile and not established. These are estimates; first32 within 7,569 forces stop rather than reducing shape or
 dose. The currently approved scope is **preparation only** and has no
 permit or GPU enrollment. Future sole operator binds separately approved
 native job, current exact lock/token, actual scoped cgroup and monotonic

@@ -1,0 +1,18 @@
+{
+  "scope": "Mac CPU cold, real PyTorch writer and CUDA-hidden independent subprocess; synthetic 536-tensor optimizer state",
+  "python": "3.14",
+  "torch": "2.10.0",
+  "wall_s": 5.81,
+  "user_cpu_s": 5.16,
+  "system_cpu_s": 0.63,
+  "tests_passed": 4,
+  "real_artifact_io": true,
+  "tests": [
+    "independent reader timeout keeps prior exact digest; second same-boundary attempt succeeds without colliding with abandoned candidate and pointer temp",
+    "failed pointer replacement after real candidate read preserves exact prior; same-boundary recovery verifies and closes without claiming the orphan",
+    "near-bound disk extent and nonfinite/expired permit inputs refuse before new work",
+    "permuted optimizer members with same group shape must not be loaded"
+  ],
+  "tx_or_gpu_used": false,
+  "real_weights_images_or_pools_read": false
+}

@@ -44,7 +44,8 @@ def export(permit,out):
     import torch
     from ecdet_adapter import native_to_rows,nms_top100
     torch.set_num_threads(1);torch.set_num_interop_threads(1)
-    assert torch.cuda.get_device_capability()==(12,0) and torch.cuda.is_bf16_supported()
+    assert (torch.cuda.device_count()==1 and torch.cuda.get_device_capability()==(12,0)
+            and torch.cuda.is_bf16_supported() and '5050' in torch.cuda.get_device_name(0))
     cap=int(PLAN['max_reserved_gib']*(1<<30))
     torch.cuda.set_per_process_memory_fraction(cap/torch.cuda.get_device_properties(0).total_memory)
     c=config(origin,out); m=c.model; verify_layout(m)

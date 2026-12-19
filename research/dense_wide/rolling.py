@@ -1,11 +1,39 @@
 """One retained complete training checkpoint plus immutable final; validate before advancing."""
-import json,math,os,subprocess,sys
+import json,math,os,re,shutil,subprocess,sys
+from uuid import uuid4
 from pathlib import Path
 from geometry import HW,sha
 
 BASE=Path(__file__).resolve().parent
 SCOPE=json.loads((BASE/'contract.json').read_text())
 ENDS=tuple(range(1400,7001,1400))+(SCOPE['steps'],)
+# Actual older full state is 800,448,474 B; one candidate fits with its good
+# predecessor, not with two full files. Include extents left by failed attempts.
+FULL_FILE_MAX=850_000_000
+DISK_MARGIN=16<<20
+
+def attempt_stem(step,attempt):
+    assert re.fullmatch(r'[0-9a-f]{32}',attempt)
+    return f'step-{step:05d}-{attempt}'
+
+def check_room(root,cap=None,estimate=FULL_FILE_MAX):
+    if cap is None:cap=SCOPE['proposed_new_disk_bytes']
+    files={}
+    for p in root.rglob('*'):
+        if p.is_symlink() or not p.is_file():continue
+        st=p.stat();files[st.st_dev,st.st_ino]=st.st_size
+    used=sum(files.values())
+    if used+estimate+DISK_MARGIN>cap or shutil.disk_usage(root).free<estimate+DISK_MARGIN:
+        raise OSError(f'insufficient checkpoint space before any replay: {used=} {estimate=} {cap=}; retain current and abandoned evidence')
+    return used
+
+class BoundedWriter:
+    def __init__(self,f):self.f=f
+    def write(self,b):
+        if self.f.tell()+len(b)>FULL_FILE_MAX:
+            raise OSError('checkpoint exceeds reserved one-file extent')
+        return self.f.write(b)
+    def flush(self):self.f.flush()
 
 def fsync_dir(p):
     f=os.open(p,os.O_DIRECTORY|os.O_RDONLY)
@@ -13,7 +41,7 @@ def fsync_dir(p):
     finally:os.close(f)
 
 def publish(path,x,replace=False):
-    tmp=path.with_suffix(path.suffix+'.pending')
+    tmp=path.with_name(path.name+'.pending-'+uuid4().hex)
     with tmp.open('x') as f:
         json.dump(x,f,indent=2,allow_nan=False);f.write('\n');f.flush();os.fsync(f.fileno())
     if replace:os.replace(tmp,path)
@@ -53,28 +81,33 @@ def check(path,require_cuda_rng=True):
     return dict(next_update=n,sha256=sha(path),bytes=path.stat().st_size,adam_state_count=len(opt['state']),
                 cpu_load=True,cuda_initialized=False)
 
-def seal(torch,dest,payload,reader_timeout=90):
-    step=payload['next_update'];name=f'step-{step:05d}.pth'
-    file=dest/name;tmp=file.with_suffix('.candidate');latest=dest/'latest.json'
+def seal(torch,dest,payload,attempt,reader_timeout=90):
+    step=payload['next_update'];stem=attempt_stem(step,attempt);name=stem+'.pth'
+    file=dest/name;tmp=dest/(stem+'.candidate');latest=dest/'latest.json'
     prior=json.loads(latest.read_bytes()) if latest.is_file() else None
-    assert not file.exists() and (not prior or prior['next_update']<step)
+    old=None
+    if prior:
+        assert prior['next_update']<step
+        assert prior['path']==attempt_stem(prior['next_update'],prior['attempt'])+'.pth'
+        old=dest/prior['path']
+        assert old.is_file() and not old.is_symlink() and old.stat().st_size==prior['bytes']
+    assert not file.exists()
+    check_room(dest.parent)
     with tmp.open('xb') as f:
-        torch.save(payload,f);f.flush();os.fsync(f.fileno())
+        torch.save(payload,BoundedWriter(f));f.flush();os.fsync(f.fileno())
     env=os.environ.copy();env['CUDA_VISIBLE_DEVICES']='';env.pop('MMD_GPU_LOCK_FD',None)
     sub=subprocess.run([sys.executable,'-Bu',str(BASE/'rolling.py'),str(tmp)],env=env,
                        capture_output=True,text=True,timeout=reader_timeout,check=True)
     proof=json.loads(sub.stdout)
     assert proof['next_update']==step and proof['bytes']==tmp.stat().st_size
     os.link(tmp,file);tmp.unlink();fsync_dir(dest)
-    record={**proof,'path':name,'identity':'wide-Dense1400-no-replay'}
-    publish(dest/f'step-{step:05d}.json',record)
+    record={**proof,'path':name,'attempt':attempt,'identity':'wide-Dense1400-no-replay'}
+    publish(dest/(stem+'.json'),record)
     publish(latest,record,replace=True)
     assert json.loads(latest.read_bytes())==record and file.is_file()
-    # Previous full checkpoint survives ANY precommit/verify/pointer failure.
-    # Only its immutable digest receipt remains once the later durable current commits.
-    if prior:
-        old=dest/prior['path'];assert old.name==f"step-{prior['next_update']:05d}.pth" and old.stat().st_size==prior['bytes']
-        old.unlink();fsync_dir(dest)
+    # Reclaim only the previously referenced verified payload after replacement.
+    # Orphans/failed attempts are never mistaken for resume points or deleted.
+    if old is not None:old.unlink();fsync_dir(dest)
     return record
 
 if __name__=='__main__':
