@@ -1,0 +1,351 @@
+--- r1/queue.py
++++ r5/queue.py
+@@ -17,0 +18 @@
++import restart_checkpoint
+@@ -65,0 +67,3 @@
++        if 'restart_checkpoint' in s:
++            if not spec.get('terminal_receipt'):raise ValueError('restart requires a declared fresh terminal')
++            restart_checkpoint.validate(s)
+@@ -172 +176,3 @@
+-        elif pause_requested or q['pause_policy']['system']:
++        else:
++            t['verified_next_stage']=t['stage'] # safe stage boundary was persisted before next launch
++        if not last and (pause_requested or q['pause_policy']['system']):
+@@ -181 +187 @@
+-        if t['status']=='queued' and t.get('resume') and not t.get('explicit_retry_token'):
++        if t['status']=='queued' and t.get('resume') and not (t.get('explicit_retry_token') or t.get('restart_resume')):
+@@ -185,0 +192,8 @@
++        elif (t['status']=='interrupted' and t.get('task_outcome')=='INTERRUPTED_NO_AUTORETRY'
++              and q['pause_policy']['system']=='WORKER_RESTART_INTERRUPTED:'+t['spec']['id']):
++            # Reconcile the previous worker's exact stranded restart marker,
++            # without changing generic interrupted/manual/legacy rows.
++            fence=q.get('release_fence')
++            if (fence and fence['id']==t['spec']['id'] and fence.get('token')
++                and fence['token']==t.get('run_token') and (fence.get('baseline') or {}).get('kernel_gpu_lock')):
++                fence['restart_interrupted']=True
+@@ -186,0 +201,3 @@
++            if not q.get('release_fence') and t.get('verified_next_stage')==t['stage'] and t.get('release_proof',{}).get('safe'):
++                t.update(status='queued',pid=None,task_outcome='RECOVERED_SAFE_STAGE_BOUNDARY')
++                continue
+@@ -190 +207,2 @@
+-            if not q.get('release_fence'):
++            fence=q.get('release_fence')
++            if not fence:
+@@ -192 +210,33 @@
+-            failure(q,'WORKER_RESTART_INTERRUPTED:'+t['spec']['id'])
++            elif (fence['id']==t['spec']['id'] and fence.get('token') and
++                  fence['token']==t.get('run_token') and (fence.get('baseline') or {}).get('kernel_gpu_lock')):
++                fence['restart_interrupted']=True
++            if not q['pause_policy']['system']:
++                failure(q,'WORKER_RESTART_INTERRUPTED:'+t['spec']['id'])
++
++def plan_restart(t,token,trigger,code=None):
++    if trigger not in ('worker_restart','abnormal_exit'):
++        return None,'not a bound worker restart'
++    if str(t['stage']) in t.get('automatic_restart_stages',{}):
++        return None,'automatic retry already spent for this stage'
++    if (Path(t['spec']['directory'])/'pause.request').exists():
++        return None,'explicit pause-current request is present'
++    stage=t['spec']['stages'][t['stage']]
++    if 'restart_checkpoint' not in stage or not stage.get('resume_argv'):
++        return None,'no explicit validated restart contract'
++    if trigger=='abnormal_exit' and code not in stage['restart_checkpoint'].get('exit_codes',()):
++        return None,'exit status not opted in'
++    try:
++        _,m=outcome.fresh(t['spec'],t['attempt_start_ns'],t.get('terminal_before'))
++        if m['kind'] not in ('missing','stale_or_reused'):
++            return None,'fresh or unverifiable terminal may already own the result'
++        return restart_checkpoint.inspect(t,token,t['attempt_start_ns']),None
++    except (OSError,ValueError,KeyError,IndexError,TypeError) as e:
++        return None,repr(e)
++
++
++def schedule_restart(t,plan,trigger):
++    t.setdefault('automatic_restart_stages',{})[str(t['stage'])]={**plan,'trigger':trigger}
++    t.update(status='queued',resume=True,restart_resume=plan,task_outcome='CHECKPOINT_RESUME_READY')
++    t.pop('finished',None)
++    t.pop('explicit_retry_token',None)
++
+@@ -226 +276,4 @@
+-    r,gpu=physical_probe(fence.get('baseline'),fence.get('pgid'),fence.get('token'),gpu,1)
++    baseline=fence.get('baseline')
++    if fence.get('restart_interrupted') and baseline:
++        baseline={**baseline,'worker_restart_reprobe':True}
++    r,gpu=physical_probe(baseline,fence.get('pgid'),fence.get('token'),gpu,1)
+@@ -227,0 +281,10 @@
++        restart=bool(fence.get('restart_interrupted')); snapshot=None
++        if restart:
++            with state(root) as q:
++                if q.get('release_fence')==fence:snapshot=find(q,fence['id']).copy()
++        plan,why=plan_restart(snapshot,fence['token'],'worker_restart') if snapshot and snapshot['status']=='interrupted' else (None,None)
++        # Hash checkpoint outside state lock. Reconfirm custody after potentially
++        # lengthy I/O, and use the exact fence/row before publishing a transition.
++        if restart and snapshot:
++            r,gpu=physical_probe(baseline,fence.get('pgid'),fence.get('token'),gpu,1)
++            if not r['safe']:return gpu
+@@ -229,0 +293,2 @@
++                t=find(q,fence['id'])
++                if restart and t!=snapshot:return gpu
+@@ -231,4 +296,14 @@
+-                # Only clear the RELEASE_PENDING class written for this exact
+-                # still-matching fence. Manual pauses and unrelated system errors stay.
+-                if (q['pause_policy']['system']=='RESOURCE_RELEASE_UNVERIFIED:'+fence['id']
+-                   and (fence.get('baseline') or {}).get('kernel_gpu_lock')):
++                if restart:
++                    t.update(pid=None,late_verified_release=r)
++                    t.pop('explicit_retry_token',None)
++                    t.pop('restart_resume',None)
++                    t['restart_previous_terminal']=t.pop('formal_terminal',None)
++                    if plan:
++                        schedule_restart(t,plan,'worker_restart')
++                    else:
++                        t.update(status='interrupted',resume=False,task_outcome='INTERRUPTED_NO_AUTORETRY',
++                                 restart_unavailable_reason=why)
++                    if q['pause_policy']['system']=='WORKER_RESTART_INTERRUPTED:'+fence['id']:
++                        q['pause_policy']['system']=None
++                elif (q['pause_policy']['system']=='RESOURCE_RELEASE_UNVERIFIED:'+fence['id']
++                      and (fence.get('baseline') or {}).get('kernel_gpu_lock')):
+@@ -236 +310,0 @@
+-                    t=find(q,fence['id'])
+@@ -255 +329 @@
+-            i=t['stage'];recovery=t.get('resume',False)
++            i=t['stage'];recovery=t.get('resume',False);restart=t.get('restart_resume')
+@@ -258 +332 @@
+-        baseline=release.before(bool(gpu))
++        baseline=release.before(bool(gpu),defer_transient=True)
+@@ -262,0 +337,12 @@
++        if restart:
++            try:
++                current=restart_checkpoint.inspect(t,restart['old_token'],restart['old_started'])
++                if current!=restart:raise ValueError('verified checkpoint was replaced before dispatch')
++            except (OSError,ValueError,KeyError,IndexError,TypeError) as e:
++                with state(root) as q:
++                    row=find(q,ident)
++                    if row.get('restart_resume')==restart and row['status']=='queued':
++                        row.update(status='interrupted',resume=False,finished=time.time(),
++                                   task_outcome='INTERRUPTED_NO_AUTORETRY',restart_unavailable_reason=repr(e))
++                        row.pop('restart_resume',None)
++                return gpu
+@@ -275,0 +362,2 @@
++            t.pop('verified_next_stage',None)
++            if restart:t.pop('restart_resume',None)
+@@ -276,0 +365,3 @@
++            if q.get('pre_dispatch_driver_probe',{}).get('status') in ('TRANSIENT_RETRY','PERSISTENT_UNVERIFIED',
++                                                                       'EXTERNAL_CUDA_BUSY','EXTERNAL_CUDA_BUSY_PERSISTENT'):
++                q['pre_dispatch_driver_probe'].update(status='RECOVERED',recovered_at=time.time())
+@@ -289,0 +381,6 @@
++            for name in ('MMD_QUEUE_RESTART_CHECKPOINT','MMD_QUEUE_RESTART_CHECKPOINT_SHA256','MMD_QUEUE_RESTART_STEP'):
++                env.pop(name,None)
++            if restart:
++                env.update(MMD_QUEUE_RESTART_CHECKPOINT=restart['path'],
++                           MMD_QUEUE_RESTART_CHECKPOINT_SHA256=restart['sha256'],
++                           MMD_QUEUE_RESTART_STEP=str(restart['step']))
+@@ -291 +388,4 @@
+-            with (directory/(stage['name']+'.stdout.log')).open('ab') as stdout,(directory/(stage['name']+'.stderr.log')).open('ab') as stderr:
++            log_stem=stage['name'] if not restart else stage['name']+f'.resume-{ns}'
++            rec['stdout_path']=str(directory/(log_stem+'.stdout.log'))
++            rec['stderr_path']=str(directory/(log_stem+'.stderr.log'))
++            with open(rec['stdout_path'],'ab') as stdout,open(rec['stderr_path'],'ab') as stderr:
+@@ -318,0 +419,7 @@
++        plan=None;restart_why=None
++        if (proof['safe'] and child is not None and code in stage.get('restart_checkpoint',{}).get('exit_codes',())
++            and not reported_false and not pause_file.exists() and m['kind'] in ('missing','stale_or_reused')):
++            with state(root) as q:
++                interrupted_snapshot=find(q,ident).copy()
++            plan,restart_why=plan_restart(interrupted_snapshot,token,'abnormal_exit',code)
++            proof,gpu=physical_probe(baseline,child.pid,token,gpu)
+@@ -325,0 +433,3 @@
++            if restart_why:t['restart_unavailable_reason']=restart_why
++            if plan and proof['safe'] and t['status']=='failed' and not pause_file.exists():
++                schedule_restart(t,plan,'abnormal_exit')
+@@ -331 +441 @@
+-def tick(root,held):
++def tick(root,held,driver_retry):
+@@ -339,0 +450 @@
++    if time.monotonic()<driver_retry.get('retry_at',0):return None
+@@ -352 +463,25 @@
+-    try:gpu=run_task(root,ident,gpu,lock_start)
++    try:
++        gpu=run_task(root,ident,gpu,lock_start)
++        driver_retry.clear()
++    except release.BeforeDriverTransient as exc:
++        with state(root) as q:
++            t=find(q,ident)
++            boundary=(t['status']=='running' and t.get('verified_next_stage')==t['stage']
++                      and t.get('release_proof',{}).get('safe') and not t.get('pid'))
++            if q.get('release_fence') or not (t['status']=='queued' or boundary):
++                # Programming/state error, not a releasable pre-dispatch observation.
++                failure(q,'QUEUE_SYSTEM_ERROR:driver retry outside verified pre-dispatch state')
++            else:
++                if boundary:t['status']='queued'
++                n=min(driver_retry.get('failures',0)+1,1000000)
++                delay=(1,2,4,8,15)[min(n-1,4)]
++                changed_reason=driver_retry.get('reason')!=exc.reason
++                driver_retry.update(failures=n,retry_at=time.monotonic()+delay,reason=exc.reason)
++                now=time.time()
++                status=('EXTERNAL_CUDA_BUSY_PERSISTENT' if n>=5 else 'EXTERNAL_CUDA_BUSY') if exc.compute_apps else (
++                    'PERSISTENT_UNVERIFIED' if n>=5 else 'TRANSIENT_RETRY')
++                q['pre_dispatch_driver_probe']=dict(status=status,reason=exc.reason,compute_apps=exc.compute_apps,
++                    failures=n,task_id=ident,error=str(exc),last_failure=now,next_probe_after=now+delay,
++                    child_started=False,physical_release_assumed=False)
++                if changed_reason or n==5:
++                    print(f'{ident} before dispatch: {exc}; retrying in {delay}s',flush=True)
+@@ -370 +505 @@
+-        held=None
++        held=None;driver_retry={}
+@@ -372 +507 @@
+-            held=tick(root,held)
++            held=tick(root,held,driver_retry)
+--- r1/release.py
++++ r5/release.py
+@@ -57 +57,16 @@
+-def before(gpu):
++class BeforeDriverTransient(RuntimeError):
++    """This dispatch has neither started nor obtained a valid driver snapshot."""
++    reason='DRIVER_OBSERVATION_MISSING'
++    compute_apps=None
++
++
++class BeforeGPUOccupied(BeforeDriverTransient):
++    """Complete current sample shows an unrelated compute owner."""
++    reason='EXTERNAL_CUDA_BUSY'
++
++    def __init__(self,compute_apps):
++        self.compute_apps=compute_apps
++        super().__init__('current driver inventory reports GPU compute activity; no dispatch or preemption')
++
++
++def before(gpu,*,defer_transient=False):
+@@ -60 +75,3 @@
+-        except subprocess.TimeoutExpired:
++        except subprocess.TimeoutExpired as exc:
++            if defer_transient and exc.cmd and exc.cmd[0]=='nvidia-smi':
++                raise BeforeDriverTransient('nvidia-smi timed out') from exc
+@@ -63 +80,10 @@
+-    if gpu and g['compute_apps']:raise ValueError('GPU lock held, but pre-existing CUDA compute processes still present')
++        except subprocess.CalledProcessError as exc:
++            # nvidia-smi 2/4 are explicit invalid arguments/permission failures.
++            # Other nonzero statuses did not yield a complete trusted sample;
++            # do not infer idle, OOM, or persistent physical ownership.
++            if defer_transient and exc.cmd and exc.cmd[0]=='nvidia-smi' and exc.returncode not in (2,4):
++                raise BeforeDriverTransient(f'nvidia-smi incomplete driver observation (exit {exc.returncode})') from exc
++            raise
++    if gpu and g['compute_apps']:
++        if defer_transient:raise BeforeGPUOccupied(g['compute_apps'])
++        raise ValueError('GPU lock held, but pre-existing CUDA compute processes still present')
+@@ -158,0 +185,31 @@
++def replacement_worker(name,identity,old):
++    """Recognize the calling restarted systemd worker, not an arbitrary unit."""
++    try:
++        inv,cg,main,ctl=identity
++        if (not old or len(old)!=4 or cg!=old[1] or not re.fullmatch('[0-9a-f]{32}',inv)
++            or not re.fullmatch('[0-9a-f]{32}',old[0]) or inv==old[0]
++            or int(main)!=os.getpid() or int(ctl)!=0 or int(old[2])<=0
++            or '0::'+cg not in Path('/proc/self/cgroup').read_text().splitlines()):
++            return None
++        base=Path('/sys/fs/cgroup')
++        path=(base/cg.lstrip('/')).resolve(strict=True)
++        if not path.is_relative_to(base) or path.name!=name:return None
++        def inventory():
++            files=sorted(set(path.glob('**/cgroup.procs'))|{path/'cgroup.procs'})
++            return files,{int(p) for f in files for p in f.read_text().split()}
++        first=inventory()
++        if first[1]!={os.getpid()}:return None
++        a=Path('/proc/self/stat').read_text().rsplit(') ',1)[1].split()[19]
++        live=command('systemctl','--user','show','--no-pager','--property=InvocationID,ControlGroup,MainPID,ControlPID',name)
++        d=dict(row.split('=',1) for row in live.splitlines() if '=' in row)
++        if ([d[k] for k in ('InvocationID','ControlGroup','MainPID','ControlPID')]!=identity
++            or inventory()!=first
++            or Path('/proc/self/stat').read_text().rsplit(') ',1)[1].split()[19]!=a):return None
++        return {'invocation':inv,'previous_invocation':old[0],'pid':int(main),'pid_starttime':a,'cgroup':cg}
++    except (OSError,ValueError,KeyError,IndexError,subprocess.SubprocessError):return None
++
++def gpu_ok_before_worker_exclusion(s,now,lock):
++    base=s['gpu']['devices_mib'];current=now['devices_mib']
++    return (lock['safe'] and not now['compute_apps'] and current.keys()==base.keys()
++            and all(v<=base[d]+160 for d,v in current.items()))
++
+@@ -165,0 +223,5 @@
++    replacements={}
++    if s.get('worker_restart_reprobe') and gpu_ok_before_worker_exclusion(s,now,lock):
++        replacements={n:r for n,v in diff.items()
++                      if (r:=replacement_worker(n,v,s['active_services'].get(n))) is not None}
++    diff={n:v for n,v in diff.items() if n not in replacements}
+@@ -184 +246 @@
+-            'independent_cpu_evidence':dynamic,'kernel_gpu_lock':lock,'gpu':now}
++            'independent_cpu_evidence':dynamic,'restart_worker_self_proof':replacements,'kernel_gpu_lock':lock,'gpu':now}
+--- /dev/null
++++ r5/restart_checkpoint.py
+@@ -0,0 +1,72 @@
++"""Opt-in CPU-side validation for one native worker-restart continuation."""
++import hashlib
++import json
++import os
++from pathlib import Path
++import re
++import stat
++
++def rel(name):
++    return isinstance(name,str) and name not in ('','.','..') and re.fullmatch(r'[A-Za-z0-9_.-]+',name) is not None
++
++def validate(stage):
++    d=stage['restart_checkpoint']
++    if (type(d) is not dict or not {'receipt','generation_prefix'}<=set(d)
++        or set(d)-{'receipt','generation_prefix','exit_codes'}
++        or not rel(d['receipt']) or not rel(d['generation_prefix'])
++        or not d['generation_prefix'].endswith('-')
++        or not stage.get('resume_argv') or stage['argv']==stage['resume_argv']):
++        raise ValueError('restart requires a task-local atomic receipt and immutable generation prefix')
++    codes=d.get('exit_codes',[])
++    if (type(codes) is not list or any(type(x) is not int or not (-64<=x<=255) or x==0 for x in codes)
++        or len(set(codes))!=len(codes)):
++        raise ValueError('exit_codes must explicitly enumerate distinct nonzero process statuses')
++
++def inspect(t,token,started):
++    spec=t['spec'];stage=spec['stages'][t['stage']]
++    validate(stage)
++    if (type(started) is not int or not isinstance(token,str)
++        or not re.fullmatch(r'[a-f0-9]{32}',token)):
++        raise ValueError('invalid interrupted attempt binding')
++    d=stage['restart_checkpoint'];root=Path(spec['directory'])
++    if root.resolve(strict=True)!=root:raise ValueError('restart task directory must be canonical')
++    rootfd=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
++    try:
++        def open_regular(name):
++            fd=os.open(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK,dir_fd=rootfd)
++            with os.fdopen(fd,'rb') as f: # caller needs a separate retained descriptor
++                s=os.fstat(fd)
++                if not stat.S_ISREG(s.st_mode) or not s.st_size or s.st_nlink!=1 or min(s.st_mtime_ns,s.st_ctime_ns)<started:
++                    raise ValueError('checkpoint generation not a fresh regular singleton')
++                return os.dup(fd),s
++        def sig(s):return (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns,s.st_nlink)
++        def stable(f,s,n):
++            if sig(os.fstat(f.fileno()))!=sig(s) or sig(os.stat(n,dir_fd=rootfd,follow_symlinks=False))!=sig(s):
++                raise ValueError('checkpoint publication changed during validation')
++        fd,rs=open_regular(d['receipt'])
++        with os.fdopen(fd,'rb') as f:
++            if rs.st_size>65536:raise ValueError('checkpoint metadata oversized')
++            b=f.read(65537);stable(f,rs,d['receipt'])
++            r=json.loads(b)
++            if (type(r) is not dict or r.get('task_id')!=spec['id'] or r.get('stage')!=stage['name']
++                or r.get('run_token')!=token or r.get('outcome')!='CHECKPOINT_COMMITTED'
++                or not rel(r.get('checkpoint')) or r['checkpoint']==d['receipt']
++                or not re.fullmatch(re.escape(d['generation_prefix'])+r'[A-Za-z0-9][A-Za-z0-9_.-]{0,100}',r['checkpoint'])
++                or type(r.get('step')) is not int or r['step']<=0
++                or type(r.get('checkpoint_bytes')) is not int or r['checkpoint_bytes']<=0
++                or not re.fullmatch(r'[0-9a-f]{64}',str(r.get('checkpoint_sha256')))):
++                raise ValueError('checkpoint commit is not bound to interrupted attempt and exact stage')
++            fd,cs=open_regular(r['checkpoint'])
++            with os.fdopen(fd,'rb') as ck:
++                if cs.st_size!=r['checkpoint_bytes'] or rs.st_mtime_ns<cs.st_mtime_ns:
++                    raise ValueError('checkpoint receipt did not follow complete expected bytes')
++                h=hashlib.sha256()
++                for v in iter(lambda:ck.read(4<<20),b''):h.update(v)
++                stable(ck,cs,r['checkpoint'])
++                if h.hexdigest()!=r['checkpoint_sha256']:raise ValueError('checkpoint bytes do not match commit')
++            stable(f,rs,d['receipt'])
++    finally:
++        os.close(rootfd)
++    return dict(path=str(root/r['checkpoint']),sha256=h.hexdigest(),step=r['step'],
++                receipt_sha256=hashlib.sha256(b).hexdigest(),old_token=token,old_started=started,
++                checkpoint_signature=list(sig(cs)),receipt_signature=list(sig(rs)))

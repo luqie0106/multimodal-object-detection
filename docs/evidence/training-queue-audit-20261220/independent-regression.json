@@ -1,0 +1,572 @@
+{
+  "safety_scope": "TX native transient services, isolated state, zero real GPU jobs; R5 uses real NVML recheck after single fixture observation",
+  "cases": [
+    {
+      "code": "r1",
+      "test": "worker_restart",
+      "verdict": "FAIL (reproduced)",
+      "origin_raw_receipt_sha256": "0f22904b50ebd2b2fa13c88d6f752569a2c6b2e6801e83d2120a8d8fb29c4fa4",
+      "compact_state": {
+        "system": "WORKER_RESTART_INTERRUPTED:resume",
+        "paused": true,
+        "rows": [
+          {
+            "id": "failable",
+            "status": "failed",
+            "task_outcome": "ENGINEERING_FAILURE",
+            "exit_code": 54
+          },
+          {
+            "id": "resume",
+            "status": "interrupted",
+            "task_outcome": "INTERRUPTED_NO_AUTORETRY",
+            "exit_code": null
+          },
+          {
+            "id": "independent",
+            "status": "queued",
+            "task_outcome": null,
+            "exit_code": null
+          }
+        ]
+      },
+      "worker_actions": [
+        {
+          "utc_month_date_time": "Dec 20 15:02:48",
+          "event": "failable stage=cpu_probe pid=357852"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:02:49",
+          "event": "failable outcome=ENGINEERING_FAILURE safe=True"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:02:50",
+          "event": "resume stage=cpu_probe pid=357880"
+        }
+      ]
+    },
+    {
+      "code": "r2",
+      "test": "worker_restart",
+      "verdict": "PASS (prototype; superseded)",
+      "origin_raw_receipt_sha256": "7e9c71f58d6fdeb5dfcdb95bb7bc9a0d3fea25c5905a3575f06065182847d2de",
+      "compact_state": {
+        "system": null,
+        "paused": false,
+        "has_fence": false,
+        "rows": [
+          {
+            "id": "failable",
+            "status": "failed",
+            "task_outcome": "ENGINEERING_FAILURE",
+            "exit_code": 54,
+            "reason": null,
+            "resume_count": 0
+          },
+          {
+            "id": "fit",
+            "status": "done",
+            "task_outcome": "COMPLETED",
+            "exit_code": 0,
+            "reason": null,
+            "resume_count": 1
+          },
+          {
+            "id": "depends_on_failure",
+            "status": "failed",
+            "task_outcome": "ENGINEERING_FAILURE",
+            "exit_code": 1,
+            "reason": null,
+            "resume_count": 0
+          },
+          {
+            "id": "independent",
+            "status": "done",
+            "task_outcome": "COMPLETED",
+            "exit_code": 0,
+            "reason": null,
+            "resume_count": 0
+          }
+        ]
+      },
+      "worker_actions": [
+        {
+          "utc_month_date_time": "Dec 20 15:05:02",
+          "event": "failable stage=cpu_probe pid=359779"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:05:02",
+          "event": "failable outcome=ENGINEERING_FAILURE safe=True"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:05:03",
+          "event": "fit stage=cpu_probe pid=359831"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:05:05",
+          "event": "fit stage=cpu_probe pid=359903"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:05:05",
+          "event": "fit outcome=COMPLETED safe=True"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:05:06",
+          "event": "depends_on_failure stage=cpu_probe pid=359984"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:05:06",
+          "event": "depends_on_failure outcome=ENGINEERING_FAILURE safe=True"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:05:07",
+          "event": "independent stage=cpu_probe pid=360028"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:05:08",
+          "event": "independent outcome=COMPLETED safe=True"
+        }
+      ]
+    },
+    {
+      "code": "r2",
+      "test": "corrupt_checkpoint",
+      "verdict": "PASS (prototype; superseded)",
+      "origin_raw_receipt_sha256": "da9d80a7536f3da0f2ea748bb424f88ad3e1aa718582405b0dc31ffd7b37eff9",
+      "compact_state": {
+        "system": null,
+        "paused": false,
+        "has_fence": false,
+        "rows": [
+          {
+            "id": "failable",
+            "status": "failed",
+            "task_outcome": "ENGINEERING_FAILURE",
+            "exit_code": 54,
+            "reason": null,
+            "resume_count": 0
+          },
+          {
+            "id": "fit",
+            "status": "interrupted",
+            "task_outcome": "INTERRUPTED_NO_AUTORETRY",
+            "exit_code": null,
+            "reason": "ValueError('checkpoint receipt did not follow complete expected bytes')",
+            "resume_count": 0
+          },
+          {
+            "id": "depends_on_failure",
+            "status": "blocked",
+            "task_outcome": "BLOCKED_ARTIFACT_OR_ORDER_DEPENDENCY",
+            "exit_code": null,
+            "reason": null,
+            "resume_count": 0
+          },
+          {
+            "id": "independent",
+            "status": "done",
+            "task_outcome": "COMPLETED",
+            "exit_code": 0,
+            "reason": null,
+            "resume_count": 0
+          }
+        ]
+      },
+      "worker_actions": [
+        {
+          "utc_month_date_time": "Dec 20 15:05:23",
+          "event": "failable stage=cpu_probe pid=360241"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:05:23",
+          "event": "failable outcome=ENGINEERING_FAILURE safe=True"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:05:24",
+          "event": "fit stage=cpu_probe pid=360317"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:05:27",
+          "event": "independent stage=cpu_probe pid=360371"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:05:27",
+          "event": "independent outcome=COMPLETED safe=True"
+        }
+      ]
+    },
+    {
+      "code": "r3",
+      "test": "one sample exit75",
+      "verdict": "FAIL (reproduced)",
+      "origin_raw_receipt_sha256": "5d8fa1f1dd1612f9518ddfb928adbfbbae17151e1052da02fd953ee02f94608f",
+      "compact_state": {
+        "paused": true,
+        "system": "QUEUE_SYSTEM_ERROR:CalledProcessError(75, ('nvidia-smi', '--query-gpu=uuid,memory.used', '--format=csv,noheader,nounits'))",
+        "fenced": false,
+        "tasks": [
+          {
+            "id": "first",
+            "status": "queued",
+            "pid": null
+          },
+          {
+            "id": "next",
+            "status": "queued",
+            "pid": null
+          }
+        ]
+      },
+      "worker_actions": [
+        {
+          "utc_month_date_time": "Dec 20 15:06:40",
+          "event": "first queue system failure: CalledProcessError(75, ('nvidia-smi', '--query-gpu=uuid,memory.used', '--format=csv,noheader,nounits'))"
+        }
+      ]
+    },
+    {
+      "code": "r4",
+      "test": "busy-to-idle",
+      "verdict": "FAIL (reproduced)",
+      "origin_raw_receipt_sha256": "1178db9a18081f08bd7911096c142b8dc7730920386b9e96fca57c7d54d7f894",
+      "compact_state": {
+        "paused": true,
+        "system": "QUEUE_SYSTEM_ERROR:ValueError('GPU lock held, but pre-existing CUDA compute processes still present')",
+        "fenced": false,
+        "tasks": [
+          {
+            "id": "first",
+            "status": "queued",
+            "pid": null,
+            "release_safe": null
+          },
+          {
+            "id": "next",
+            "status": "queued",
+            "pid": null,
+            "release_safe": null
+          }
+        ]
+      },
+      "worker_actions": [
+        {
+          "utc_month_date_time": "Dec 20 15:09:53",
+          "event": "first queue system failure: ValueError('GPU lock held, but pre-existing CUDA compute processes still present')"
+        }
+      ]
+    },
+    {
+      "code": "r5",
+      "test": "busy-to-idle",
+      "verdict": "PASS",
+      "origin_raw_receipt_sha256": "15ae36d8ff4e194b6a631f678a5cfa5336a0bd3684f6d3816b299395a5ac4375",
+      "compact_state": {
+        "paused": false,
+        "system": null,
+        "fenced": false,
+        "tasks": [
+          {
+            "id": "first",
+            "status": "done",
+            "pid": null,
+            "release_safe": true
+          },
+          {
+            "id": "next",
+            "status": "done",
+            "pid": null,
+            "release_safe": true
+          }
+        ]
+      },
+      "worker_actions": [
+        {
+          "utc_month_date_time": "Dec 20 15:10:34",
+          "event": "first before dispatch: current driver inventory reports GPU compute activity; no dispatch or preemption; retrying in 1s"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:10:35",
+          "event": "first stage=demo pid=365125"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:10:35",
+          "event": "first outcome=EXECUTION_DONE_UNVERIFIED safe=True"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:10:36",
+          "event": "next stage=demo pid=365161"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:10:36",
+          "event": "next outcome=EXECUTION_DONE_UNVERIFIED safe=True"
+        }
+      ]
+    },
+    {
+      "code": "r5",
+      "test": "one sample exit42",
+      "verdict": "PASS",
+      "origin_raw_receipt_sha256": "7609631b9f7bb4cf3364085a0c6324f20f0bf8f42bba8dc71aaaa58559ec9c60",
+      "compact_state": {
+        "paused": false,
+        "system": null,
+        "fenced": false,
+        "tasks": [
+          {
+            "id": "first",
+            "status": "done",
+            "pid": null
+          },
+          {
+            "id": "next",
+            "status": "done",
+            "pid": null
+          }
+        ]
+      },
+      "worker_actions": [
+        {
+          "utc_month_date_time": "Dec 20 15:10:44",
+          "event": "first before dispatch: nvidia-smi incomplete driver observation (exit 42); retrying in 1s"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:10:45",
+          "event": "first stage=demo pid=365407"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:10:45",
+          "event": "first outcome=EXECUTION_DONE_UNVERIFIED safe=True"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:10:46",
+          "event": "next stage=demo pid=365422"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:10:46",
+          "event": "next outcome=EXECUTION_DONE_UNVERIFIED safe=True"
+        }
+      ]
+    },
+    {
+      "code": "r5",
+      "test": "half-written unpublished generation / worker restart",
+      "verdict": "PASS",
+      "origin_raw_receipt_sha256": "6f6e51fc32a7f53e6ac084df886b5f8b529e027bf048e2aa56eeff794388afdd",
+      "compact_state": {
+        "system": null,
+        "paused": false,
+        "has_fence": false,
+        "rows": [
+          {
+            "id": "failable",
+            "status": "failed",
+            "task_outcome": "ENGINEERING_FAILURE",
+            "exit_code": 54,
+            "reason": null,
+            "resume_count": 0
+          },
+          {
+            "id": "fit",
+            "status": "done",
+            "task_outcome": "COMPLETED",
+            "exit_code": 0,
+            "reason": null,
+            "resume_count": 1
+          },
+          {
+            "id": "real_dep",
+            "status": "blocked",
+            "task_outcome": "BLOCKED_ARTIFACT_OR_ORDER_DEPENDENCY",
+            "exit_code": null,
+            "reason": null,
+            "resume_count": 0
+          },
+          {
+            "id": "independent",
+            "status": "done",
+            "task_outcome": "COMPLETED",
+            "exit_code": 0,
+            "reason": null,
+            "resume_count": 0
+          }
+        ]
+      },
+      "worker_actions": [
+        {
+          "utc_month_date_time": "Dec 20 15:10:53",
+          "event": "failable stage=cpu_probe pid=365531"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:10:53",
+          "event": "failable outcome=ENGINEERING_FAILURE safe=True"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:10:54",
+          "event": "fit stage=cpu_probe pid=365557"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:10:57",
+          "event": "fit stage=cpu_probe pid=365627"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:10:59",
+          "event": "fit outcome=COMPLETED safe=True"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:11:01",
+          "event": "independent stage=cpu_probe pid=365681"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:11:01",
+          "event": "independent outcome=COMPLETED safe=True"
+        }
+      ]
+    },
+    {
+      "code": "r5",
+      "test": "real child SIGKILL, existing worker",
+      "verdict": "PASS",
+      "origin_raw_receipt_sha256": "6d0e646cf43ea9cbb5de50315039ae7dc13482b1a1a590ccdc8e8b5a5ba21f80",
+      "compact_state": {
+        "system": null,
+        "paused": false,
+        "has_fence": false,
+        "rows": [
+          {
+            "id": "failable",
+            "status": "failed",
+            "task_outcome": "ENGINEERING_FAILURE",
+            "exit_code": 54,
+            "reason": null,
+            "resume_count": 0
+          },
+          {
+            "id": "fit",
+            "status": "done",
+            "task_outcome": "COMPLETED",
+            "exit_code": 0,
+            "reason": null,
+            "resume_count": 1
+          },
+          {
+            "id": "real_dep",
+            "status": "blocked",
+            "task_outcome": "BLOCKED_ARTIFACT_OR_ORDER_DEPENDENCY",
+            "exit_code": null,
+            "reason": null,
+            "resume_count": 0
+          },
+          {
+            "id": "independent",
+            "status": "done",
+            "task_outcome": "COMPLETED",
+            "exit_code": 0,
+            "reason": null,
+            "resume_count": 0
+          }
+        ]
+      },
+      "worker_actions": [
+        {
+          "utc_month_date_time": "Dec 20 15:11:04",
+          "event": "failable stage=cpu_probe pid=365749"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:11:04",
+          "event": "failable outcome=ENGINEERING_FAILURE safe=True"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:11:05",
+          "event": "fit stage=cpu_probe pid=365770"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:11:07",
+          "event": "fit outcome=ENGINEERING_FAILURE safe=True"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:11:08",
+          "event": "fit stage=cpu_probe pid=365826"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:11:10",
+          "event": "fit outcome=COMPLETED safe=True"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:11:12",
+          "event": "independent stage=cpu_probe pid=365922"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:11:12",
+          "event": "independent outcome=COMPLETED safe=True"
+        }
+      ]
+    },
+    {
+      "code": "r5",
+      "test": "wrong token rejects / independent row continues",
+      "verdict": "PASS",
+      "origin_raw_receipt_sha256": "4c156d1b2ae57ab153bbfa45280d658b3fe8c61b37ca2aaf5cd8afc541c37eb8",
+      "compact_state": {
+        "system": null,
+        "paused": false,
+        "has_fence": false,
+        "rows": [
+          {
+            "id": "failable",
+            "status": "failed",
+            "task_outcome": "ENGINEERING_FAILURE",
+            "exit_code": 54,
+            "reason": null,
+            "resume_count": 0
+          },
+          {
+            "id": "fit",
+            "status": "interrupted",
+            "task_outcome": "INTERRUPTED_NO_AUTORETRY",
+            "exit_code": null,
+            "reason": "ValueError('checkpoint commit is not bound to interrupted attempt and exact stage')",
+            "resume_count": 0
+          },
+          {
+            "id": "real_dep",
+            "status": "blocked",
+            "task_outcome": "BLOCKED_ARTIFACT_OR_ORDER_DEPENDENCY",
+            "exit_code": null,
+            "reason": null,
+            "resume_count": 0
+          },
+          {
+            "id": "independent",
+            "status": "done",
+            "task_outcome": "COMPLETED",
+            "exit_code": 0,
+            "reason": null,
+            "resume_count": 0
+          }
+        ]
+      },
+      "worker_actions": [
+        {
+          "utc_month_date_time": "Dec 20 15:11:15",
+          "event": "failable stage=cpu_probe pid=366004"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:11:15",
+          "event": "failable outcome=ENGINEERING_FAILURE safe=True"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:11:17",
+          "event": "fit stage=cpu_probe pid=366025"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:11:21",
+          "event": "independent stage=cpu_probe pid=366096"
+        },
+        {
+          "utc_month_date_time": "Dec 20 15:11:21",
+          "event": "independent outcome=COMPLETED safe=True"
+        }
+      ]
+    }
+  ]
+}
