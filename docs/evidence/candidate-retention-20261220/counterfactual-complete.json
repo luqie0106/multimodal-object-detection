@@ -1,0 +1,995 @@
+{
+  "outcome": "H600_COUNTERFACTUAL_NOT_DEPLOYMENT",
+  "truth": "H600 only",
+  "scoring_IoU": [
+    0.5,
+    0.75,
+    0.9,
+    0.95
+  ],
+  "assets": {
+    "e05_competition_eval.py": "22e1ed8895aa9081875fd4385369caa3cf64fad89a6a3bbbd102f1f57ce728a2",
+    "runs/research/astra-e4-w-dual-backend-h600-sentinel-r2-20261220a/predictions-before-labels.json": "0de9f508144759b39caf1a93edf1be2bc69b62d6162f10a095dbacfb56065187",
+    "runs/research/astra-e4-w-dual-backend-h600-sentinel-r2-20261220a/science.json": "adb494b2dec8befffc3ba11e2ecd1f170931dca8d74a1654e17bdfd902e6bca9",
+    "runs/research/astra-e4-factorial-s0-four-20261220a/w/predictions-seal.json": "f10c05f6b317fe40dacf26c071da12da0b352557112e2d6138de6728c767b310",
+    "runs/research/astra-round4-t1-p13-20261220a/LB-lineage-noGT.json.gz": "01949474896f123dd8bc3cc340255ec7c47e1c9d2e8155c70fb019a00ba9fd61",
+    "runs/research/astra-round4-t1-p13-20261220a/LB-TXT8_FINAL-noGT.json.gz": "7083aef0a31cf78ef97a9791d5b4f433a4fd14e9355cd701c6ad25ad155945d9",
+    "runs/research/astra-round4-t1-p13-20261220a/LB-TXT8_PRIMARY-noGT.json.gz": "c4b7e0b30d6c595cd89170b11a2359200af00d30d61bae2afbe63af307f520fd",
+    "runs/research/astra-round4-t1-p13-20261220a/LB-SAM33-noGT.json.gz": "307e5e89764dbb911f5de808c3bc010ce614797a480e5dba0a10f7e7331163ef",
+    "runs/research/astra-codetr-l6-b10-append-dual-20261218a/ledger/P13E2-LB.json.gz": "f52e7eb6bec753ded463aac6bbc1779eb00c68fc16c48fe76c436fab5572e6d6",
+    "runs/research/astra-e4-w-dual-backend-h600-sentinel-r2-20261220a/P13E2-E4_W-lineage-noGT.json.gz": "9b751f972e5130c657599008c5e6471175657a303a32c53637927eac95125472",
+    "runs/research/astra-e4-w-dual-backend-h600-sentinel-r2-20261220a/P13E2-E4_W-TXT8_FINAL-noGT.json.gz": "52b01f375a733f9fced1fa06e6056669d5d481504631a27cb795fe22310843c5",
+    "runs/research/astra-e4-w-dual-backend-h600-sentinel-r2-20261220a/P13E2-E4_W-TXT8_PRIMARY-noGT.json.gz": "8d84b5a5c41972f2b9b296a4685832067445f69781802531e47ac683944fb88f",
+    "runs/research/astra-e4-w-dual-backend-h600-sentinel-r2-20261220a/P13E2-E4_W-SAM33-noGT.json.gz": "c9e4abe8733f96899a1c0f7f439d9b78c7d42d9bbb2b00747bd077b67d7fd72f",
+    "runs/research/astra-e4-factorial-s0-four-20261220a/w/P13E2-noGT.json.gz": "d0c18bbfa5e80ddfa16b590ae2cdac45af357c5d0be0c73e116946b89a74bef0",
+    "runs/research/astra-e4-w-dual-backend-h600-sentinel-r2-20261220a/P2E2-REF-lineage-noGT.json.gz": "17fe87bf0506b3ab68736c93b58e0a0ce16f3bd7fcac83685c1b30bd7f5cd1a1",
+    "runs/research/astra-e4-w-dual-backend-h600-sentinel-r2-20261220a/P2E2-REF-TXT8_FINAL-noGT.json.gz": "4a4d9e69822cc179fc0f862b3cba70cc3c1fe4f76baa9fa5fb1cf3c635dbf9a6",
+    "runs/research/astra-e4-w-dual-backend-h600-sentinel-r2-20261220a/P2E2-REF-TXT8_PRIMARY-noGT.json.gz": "c0490fd2049bf43911897b86f7ec8cfd3c5eda88b1d427cc52b5aac7cf84a12d",
+    "runs/research/astra-e4-w-dual-backend-h600-sentinel-r2-20261220a/P2E2-REF-SAM33-noGT.json.gz": "29b18fe3cc797d0cdf923d875890a7fa808641b02e3254aacf165ec1cedeac94",
+    "runs/research/astra-codetr-l6-b10-append-dual-20261218a/ledger/P2E2-LB.json.gz": "347d59a8ff459ea85279c3fbcf89ac8773d344006125120080ea180c64203b5b",
+    "runs/research/astra-e4-w-dual-backend-h600-sentinel-r2-20261220a/P2E2-E4_W-lineage-noGT.json.gz": "480ca46f1cbcbdcabed6ff7a88ce1afb0446f9fdee11b191ea233bc58a28d66b",
+    "runs/research/astra-e4-w-dual-backend-h600-sentinel-r2-20261220a/P2E2-E4_W-TXT8_FINAL-noGT.json.gz": "689cf76c26dea38cb5fa7ac65382360380f6533cd3488dc28c7b0b7c4baa445c",
+    "runs/research/astra-e4-w-dual-backend-h600-sentinel-r2-20261220a/P2E2-E4_W-TXT8_PRIMARY-noGT.json.gz": "3714a73b63586f1cc2a5b674b6cede0fcd095c55e82e8a5aa638246ec9296f82",
+    "runs/research/astra-e4-w-dual-backend-h600-sentinel-r2-20261220a/P2E2-E4_W-SAM33-noGT.json.gz": "c5828252fed4a29a8f5f8ae3d7b86288acaa2acb1bcbab92e33073ce8b1a4b7b",
+    "runs/research/astra-e4-factorial-s0-four-20261220a/w/P2E2-noGT.json.gz": "60d746e0c61ee9aabddc9264963a7e391aaac9436ab9581fde50be4e159378c4",
+    "runs/val/mmd-r9b/joint-v1/truth.json.gz": "3594c504c0e639baf0ffa68aa3a1f0462392aa50733d4341759e8c129a2cc42d"
+  },
+  "banks": {
+    "P13E2/REF": {
+      "rows_changed_original_G": 56126,
+      "rows_changed_original_R": 56126,
+      "returned_primary_seats": 3867,
+      "applicable_axes": "actual exact P/HS lineage, G/R are retrospective fixed policy, not label-tuned",
+      "official_crosscheck": true,
+      "results": {
+        "": {
+          "map_pct": 60.6347357271231,
+          "delta_pp": 0.0,
+          "hit": [
+            3907,
+            3256,
+            1463,
+            571
+          ],
+          "won": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "S": {
+          "map_pct": 60.51104559185937,
+          "delta_pp": -0.12369013526372896,
+          "hit": [
+            3899,
+            3226,
+            1370,
+            477
+          ],
+          "won": [
+            3,
+            10,
+            3,
+            2
+          ],
+          "lost": [
+            11,
+            40,
+            96,
+            96
+          ]
+        },
+        "R": {
+          "map_pct": 60.69549856173646,
+          "delta_pp": 0.06076283461335663,
+          "hit": [
+            3907,
+            3256,
+            1463,
+            571
+          ],
+          "won": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "RS": {
+          "map_pct": 60.57194579538133,
+          "delta_pp": -0.06278993174176861,
+          "hit": [
+            3899,
+            3226,
+            1370,
+            477
+          ],
+          "won": [
+            3,
+            10,
+            3,
+            2
+          ],
+          "lost": [
+            11,
+            40,
+            96,
+            96
+          ]
+        },
+        "G": {
+          "map_pct": 60.59172061278464,
+          "delta_pp": -0.04301511433845917,
+          "hit": [
+            3905,
+            3275,
+            1478,
+            595
+          ],
+          "won": [
+            1,
+            35,
+            74,
+            56
+          ],
+          "lost": [
+            3,
+            16,
+            59,
+            32
+          ]
+        },
+        "GS": {
+          "map_pct": 60.4471634590801,
+          "delta_pp": -0.18757226804299876,
+          "hit": [
+            3897,
+            3232,
+            1345,
+            477
+          ],
+          "won": [
+            4,
+            44,
+            77,
+            57
+          ],
+          "lost": [
+            14,
+            68,
+            195,
+            151
+          ]
+        },
+        "GR": {
+          "map_pct": 60.66808369082381,
+          "delta_pp": 0.033347963700713024,
+          "hit": [
+            3905,
+            3275,
+            1478,
+            595
+          ],
+          "won": [
+            1,
+            35,
+            74,
+            56
+          ],
+          "lost": [
+            3,
+            16,
+            59,
+            32
+          ]
+        },
+        "GRS": {
+          "map_pct": 60.523736461217204,
+          "delta_pp": -0.11099926590589604,
+          "hit": [
+            3897,
+            3232,
+            1345,
+            477
+          ],
+          "won": [
+            4,
+            44,
+            77,
+            57
+          ],
+          "lost": [
+            14,
+            68,
+            195,
+            151
+          ]
+        }
+      },
+      "overlap": [
+        {
+          "iou": 0.5,
+          "intersection_GR": 0,
+          "intersection_GS": 0,
+          "intersection_RS": 0,
+          "intersection_GRS": 0,
+          "singles_union": 4,
+          "joint_new": 4,
+          "joint_only_vs_singles_union": 0,
+          "singles_absent_joint": 0,
+          "exact_final_membership_oracle_extra": 0,
+          "frozen_geometry_membership_oracle_extra": 4
+        },
+        {
+          "iou": 0.75,
+          "intersection_GR": 0,
+          "intersection_GS": 1,
+          "intersection_RS": 0,
+          "intersection_GRS": 0,
+          "singles_union": 44,
+          "joint_new": 44,
+          "joint_only_vs_singles_union": 0,
+          "singles_absent_joint": 0,
+          "exact_final_membership_oracle_extra": 2,
+          "frozen_geometry_membership_oracle_extra": 46
+        },
+        {
+          "iou": 0.9,
+          "intersection_GR": 0,
+          "intersection_GS": 0,
+          "intersection_RS": 0,
+          "intersection_GRS": 0,
+          "singles_union": 77,
+          "joint_new": 77,
+          "joint_only_vs_singles_union": 0,
+          "singles_absent_joint": 0,
+          "exact_final_membership_oracle_extra": 1,
+          "frozen_geometry_membership_oracle_extra": 77
+        },
+        {
+          "iou": 0.95,
+          "intersection_GR": 0,
+          "intersection_GS": 0,
+          "intersection_RS": 0,
+          "intersection_GRS": 0,
+          "singles_union": 58,
+          "joint_new": 57,
+          "joint_only_vs_singles_union": 0,
+          "singles_absent_joint": 1,
+          "exact_final_membership_oracle_extra": 0,
+          "frozen_geometry_membership_oracle_extra": 58
+        }
+      ]
+    },
+    "P13E2/E4_W": {
+      "rows_changed_original_G": 56330,
+      "rows_changed_original_R": 56330,
+      "returned_primary_seats": 3659,
+      "applicable_axes": "actual exact P/HS lineage, G/R are retrospective fixed policy, not label-tuned",
+      "official_crosscheck": true,
+      "results": {
+        "": {
+          "map_pct": 60.87699800208962,
+          "delta_pp": 0.0,
+          "hit": [
+            3908,
+            3267,
+            1558,
+            647
+          ],
+          "won": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "S": {
+          "map_pct": 60.85995606708058,
+          "delta_pp": -0.017041935009039832,
+          "hit": [
+            3913,
+            3255,
+            1490,
+            578
+          ],
+          "won": [
+            7,
+            13,
+            5,
+            1
+          ],
+          "lost": [
+            2,
+            25,
+            73,
+            70
+          ]
+        },
+        "R": {
+          "map_pct": 60.94736378962538,
+          "delta_pp": 0.0703657875357564,
+          "hit": [
+            3908,
+            3267,
+            1558,
+            647
+          ],
+          "won": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "RS": {
+          "map_pct": 60.92690062098796,
+          "delta_pp": 0.04990261889833647,
+          "hit": [
+            3913,
+            3255,
+            1490,
+            578
+          ],
+          "won": [
+            7,
+            13,
+            5,
+            1
+          ],
+          "lost": [
+            2,
+            25,
+            73,
+            70
+          ]
+        },
+        "G": {
+          "map_pct": 60.87888912482531,
+          "delta_pp": 0.0018911227356852578,
+          "hit": [
+            3907,
+            3281,
+            1559,
+            668
+          ],
+          "won": [
+            2,
+            31,
+            67,
+            62
+          ],
+          "lost": [
+            3,
+            17,
+            66,
+            41
+          ]
+        },
+        "GS": {
+          "map_pct": 60.83309199331273,
+          "delta_pp": -0.04390600877689366,
+          "hit": [
+            3911,
+            3256,
+            1456,
+            578
+          ],
+          "won": [
+            8,
+            42,
+            70,
+            63
+          ],
+          "lost": [
+            5,
+            53,
+            172,
+            132
+          ]
+        },
+        "GR": {
+          "map_pct": 60.965344021881165,
+          "delta_pp": 0.088346019791544,
+          "hit": [
+            3907,
+            3281,
+            1559,
+            668
+          ],
+          "won": [
+            2,
+            31,
+            67,
+            62
+          ],
+          "lost": [
+            3,
+            17,
+            66,
+            41
+          ]
+        },
+        "GRS": {
+          "map_pct": 60.9163600209732,
+          "delta_pp": 0.03936201888357971,
+          "hit": [
+            3911,
+            3256,
+            1456,
+            578
+          ],
+          "won": [
+            8,
+            42,
+            70,
+            63
+          ],
+          "lost": [
+            5,
+            53,
+            172,
+            132
+          ]
+        }
+      },
+      "overlap": [
+        {
+          "iou": 0.5,
+          "intersection_GR": 0,
+          "intersection_GS": 1,
+          "intersection_RS": 0,
+          "intersection_GRS": 0,
+          "singles_union": 8,
+          "joint_new": 8,
+          "joint_only_vs_singles_union": 0,
+          "singles_absent_joint": 0,
+          "exact_final_membership_oracle_extra": 1,
+          "frozen_geometry_membership_oracle_extra": 9
+        },
+        {
+          "iou": 0.75,
+          "intersection_GR": 0,
+          "intersection_GS": 2,
+          "intersection_RS": 0,
+          "intersection_GRS": 0,
+          "singles_union": 42,
+          "joint_new": 42,
+          "joint_only_vs_singles_union": 0,
+          "singles_absent_joint": 0,
+          "exact_final_membership_oracle_extra": 2,
+          "frozen_geometry_membership_oracle_extra": 43
+        },
+        {
+          "iou": 0.9,
+          "intersection_GR": 0,
+          "intersection_GS": 1,
+          "intersection_RS": 0,
+          "intersection_GRS": 0,
+          "singles_union": 71,
+          "joint_new": 70,
+          "joint_only_vs_singles_union": 1,
+          "singles_absent_joint": 2,
+          "exact_final_membership_oracle_extra": 1,
+          "frozen_geometry_membership_oracle_extra": 72
+        },
+        {
+          "iou": 0.95,
+          "intersection_GR": 0,
+          "intersection_GS": 0,
+          "intersection_RS": 0,
+          "intersection_GRS": 0,
+          "singles_union": 63,
+          "joint_new": 63,
+          "joint_only_vs_singles_union": 0,
+          "singles_absent_joint": 0,
+          "exact_final_membership_oracle_extra": 0,
+          "frozen_geometry_membership_oracle_extra": 63
+        }
+      ]
+    },
+    "P2E2/REF": {
+      "rows_changed_original_G": 56137,
+      "rows_changed_original_R": 56137,
+      "returned_primary_seats": 3858,
+      "applicable_axes": "actual exact P/HS lineage, G/R are retrospective fixed policy, not label-tuned",
+      "official_crosscheck": true,
+      "results": {
+        "": {
+          "map_pct": 60.634219064006146,
+          "delta_pp": 0.0,
+          "hit": [
+            3911,
+            3256,
+            1462,
+            574
+          ],
+          "won": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "S": {
+          "map_pct": 60.50043167869978,
+          "delta_pp": -0.1337873853063627,
+          "hit": [
+            3905,
+            3223,
+            1367,
+            484
+          ],
+          "won": [
+            2,
+            9,
+            5,
+            1
+          ],
+          "lost": [
+            8,
+            42,
+            100,
+            91
+          ]
+        },
+        "R": {
+          "map_pct": 60.71095513403254,
+          "delta_pp": 0.07673607002639216,
+          "hit": [
+            3911,
+            3256,
+            1462,
+            574
+          ],
+          "won": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "RS": {
+          "map_pct": 60.57730914799203,
+          "delta_pp": -0.05690991601411355,
+          "hit": [
+            3905,
+            3223,
+            1367,
+            484
+          ],
+          "won": [
+            2,
+            9,
+            5,
+            1
+          ],
+          "lost": [
+            8,
+            42,
+            100,
+            91
+          ]
+        },
+        "G": {
+          "map_pct": 60.62599662636974,
+          "delta_pp": -0.008222437636405289,
+          "hit": [
+            3910,
+            3276,
+            1473,
+            600
+          ],
+          "won": [
+            1,
+            34,
+            75,
+            62
+          ],
+          "lost": [
+            2,
+            14,
+            64,
+            36
+          ]
+        },
+        "GS": {
+          "map_pct": 60.461249793274796,
+          "delta_pp": -0.17296927073135038,
+          "hit": [
+            3904,
+            3232,
+            1346,
+            486
+          ],
+          "won": [
+            3,
+            43,
+            80,
+            63
+          ],
+          "lost": [
+            10,
+            67,
+            196,
+            151
+          ]
+        },
+        "GR": {
+          "map_pct": 60.69801932912804,
+          "delta_pp": 0.06380026512189119,
+          "hit": [
+            3910,
+            3276,
+            1473,
+            600
+          ],
+          "won": [
+            1,
+            34,
+            75,
+            62
+          ],
+          "lost": [
+            2,
+            14,
+            64,
+            36
+          ]
+        },
+        "GRS": {
+          "map_pct": 60.534129255414605,
+          "delta_pp": -0.10008980859154093,
+          "hit": [
+            3904,
+            3232,
+            1346,
+            486
+          ],
+          "won": [
+            3,
+            43,
+            80,
+            63
+          ],
+          "lost": [
+            10,
+            67,
+            196,
+            151
+          ]
+        }
+      },
+      "overlap": [
+        {
+          "iou": 0.5,
+          "intersection_GR": 0,
+          "intersection_GS": 0,
+          "intersection_RS": 0,
+          "intersection_GRS": 0,
+          "singles_union": 3,
+          "joint_new": 3,
+          "joint_only_vs_singles_union": 0,
+          "singles_absent_joint": 0,
+          "exact_final_membership_oracle_extra": 0,
+          "frozen_geometry_membership_oracle_extra": 3
+        },
+        {
+          "iou": 0.75,
+          "intersection_GR": 0,
+          "intersection_GS": 0,
+          "intersection_RS": 0,
+          "intersection_GRS": 0,
+          "singles_union": 43,
+          "joint_new": 43,
+          "joint_only_vs_singles_union": 0,
+          "singles_absent_joint": 0,
+          "exact_final_membership_oracle_extra": 1,
+          "frozen_geometry_membership_oracle_extra": 44
+        },
+        {
+          "iou": 0.9,
+          "intersection_GR": 0,
+          "intersection_GS": 0,
+          "intersection_RS": 0,
+          "intersection_GRS": 0,
+          "singles_union": 80,
+          "joint_new": 80,
+          "joint_only_vs_singles_union": 0,
+          "singles_absent_joint": 0,
+          "exact_final_membership_oracle_extra": 1,
+          "frozen_geometry_membership_oracle_extra": 80
+        },
+        {
+          "iou": 0.95,
+          "intersection_GR": 0,
+          "intersection_GS": 0,
+          "intersection_RS": 0,
+          "intersection_GRS": 0,
+          "singles_union": 63,
+          "joint_new": 63,
+          "joint_only_vs_singles_union": 0,
+          "singles_absent_joint": 0,
+          "exact_final_membership_oracle_extra": 0,
+          "frozen_geometry_membership_oracle_extra": 63
+        }
+      ]
+    },
+    "P2E2/E4_W": {
+      "rows_changed_original_G": 56357,
+      "rows_changed_original_R": 56357,
+      "returned_primary_seats": 3634,
+      "applicable_axes": "actual exact P/HS lineage, G/R are retrospective fixed policy, not label-tuned",
+      "official_crosscheck": true,
+      "results": {
+        "": {
+          "map_pct": 60.83405399441777,
+          "delta_pp": 0.0,
+          "hit": [
+            3909,
+            3262,
+            1548,
+            649
+          ],
+          "won": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "S": {
+          "map_pct": 60.80267239660234,
+          "delta_pp": -0.03138159781543237,
+          "hit": [
+            3916,
+            3248,
+            1477,
+            581
+          ],
+          "won": [
+            9,
+            13,
+            6,
+            1
+          ],
+          "lost": [
+            2,
+            27,
+            77,
+            69
+          ]
+        },
+        "R": {
+          "map_pct": 60.890912050775135,
+          "delta_pp": 0.056858056357363296,
+          "hit": [
+            3909,
+            3262,
+            1548,
+            649
+          ],
+          "won": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "lost": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "RS": {
+          "map_pct": 60.85465030576069,
+          "delta_pp": 0.020596311342920615,
+          "hit": [
+            3916,
+            3248,
+            1477,
+            581
+          ],
+          "won": [
+            9,
+            13,
+            6,
+            1
+          ],
+          "lost": [
+            2,
+            27,
+            77,
+            69
+          ]
+        },
+        "G": {
+          "map_pct": 60.864167577268624,
+          "delta_pp": 0.030113582850852083,
+          "hit": [
+            3910,
+            3276,
+            1554,
+            676
+          ],
+          "won": [
+            3,
+            29,
+            77,
+            67
+          ],
+          "lost": [
+            2,
+            15,
+            71,
+            40
+          ]
+        },
+        "GS": {
+          "map_pct": 60.811853843323306,
+          "delta_pp": -0.02220015109446649,
+          "hit": [
+            3915,
+            3254,
+            1453,
+            585
+          ],
+          "won": [
+            10,
+            42,
+            80,
+            68
+          ],
+          "lost": [
+            4,
+            50,
+            175,
+            132
+          ]
+        },
+        "GR": {
+          "map_pct": 60.93136787876139,
+          "delta_pp": 0.09731388434362032,
+          "hit": [
+            3910,
+            3276,
+            1554,
+            676
+          ],
+          "won": [
+            3,
+            29,
+            77,
+            67
+          ],
+          "lost": [
+            2,
+            15,
+            71,
+            40
+          ]
+        },
+        "GRS": {
+          "map_pct": 60.8758573374633,
+          "delta_pp": 0.04180334304552957,
+          "hit": [
+            3915,
+            3254,
+            1453,
+            585
+          ],
+          "won": [
+            10,
+            42,
+            80,
+            68
+          ],
+          "lost": [
+            4,
+            50,
+            175,
+            132
+          ]
+        }
+      },
+      "overlap": [
+        {
+          "iou": 0.5,
+          "intersection_GR": 0,
+          "intersection_GS": 1,
+          "intersection_RS": 0,
+          "intersection_GRS": 0,
+          "singles_union": 11,
+          "joint_new": 10,
+          "joint_only_vs_singles_union": 0,
+          "singles_absent_joint": 1,
+          "exact_final_membership_oracle_extra": 1,
+          "frozen_geometry_membership_oracle_extra": 12
+        },
+        {
+          "iou": 0.75,
+          "intersection_GR": 0,
+          "intersection_GS": 0,
+          "intersection_RS": 0,
+          "intersection_GRS": 0,
+          "singles_union": 42,
+          "joint_new": 42,
+          "joint_only_vs_singles_union": 0,
+          "singles_absent_joint": 0,
+          "exact_final_membership_oracle_extra": 0,
+          "frozen_geometry_membership_oracle_extra": 42
+        },
+        {
+          "iou": 0.9,
+          "intersection_GR": 0,
+          "intersection_GS": 0,
+          "intersection_RS": 0,
+          "intersection_GRS": 0,
+          "singles_union": 83,
+          "joint_new": 80,
+          "joint_only_vs_singles_union": 0,
+          "singles_absent_joint": 3,
+          "exact_final_membership_oracle_extra": 1,
+          "frozen_geometry_membership_oracle_extra": 83
+        },
+        {
+          "iou": 0.95,
+          "intersection_GR": 0,
+          "intersection_GS": 0,
+          "intersection_RS": 0,
+          "intersection_GRS": 0,
+          "singles_union": 68,
+          "joint_new": 68,
+          "joint_only_vs_singles_union": 0,
+          "singles_absent_joint": 0,
+          "exact_final_membership_oracle_extra": 0,
+          "frozen_geometry_membership_oracle_extra": 68
+        }
+      ]
+    }
+  }
+}

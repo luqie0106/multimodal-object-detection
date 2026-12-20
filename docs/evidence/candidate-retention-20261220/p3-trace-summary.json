@@ -1,0 +1,65 @@
+{
+  "GTs": 4028,
+  "actual_only_current_A_S0_missing": [
+    "P3_HARD",
+    "DLA_NATIVE_S4/both corrected mature pools"
+  ],
+  "common_A_miss_iou75": 762,
+  "new_full_scorer_or_AP": false,
+  "new_inference_or_fusion": false,
+  "old25_matches_verified_against_sealed_scores": true,
+  "results": {
+    "A_bothmiss_COVERABLE_aux_NMS70_cap300": 90,
+    "A_bothmiss_COVERABLE_first_aux_NMS70_cap300": 44,
+    "A_bothmiss_COVERABLE_first_native_Top100": 34,
+    "A_bothmiss_COVERABLE_first_no_first_loss_before_native_Top100": 56,
+    "A_bothmiss_COVERABLE_first_stock_duplicate_rejected": 82,
+    "A_bothmiss_COVERABLE_native_aux_top100": 56,
+    "A_bothmiss_COVERABLE_native_aux_winner": 50,
+    "A_bothmiss_COVERABLE_raw_extra_floor": 216,
+    "A_bothmiss_COVERABLE_stock_duplicate_gate": 134,
+    "A_bothmiss_HARD_aux_NMS70_cap300": 92,
+    "A_bothmiss_HARD_first_aux_NMS70_cap300": 46,
+    "A_bothmiss_HARD_first_native_Top100": 35,
+    "A_bothmiss_HARD_first_no_first_loss_before_native_Top100": 57,
+    "A_bothmiss_HARD_first_stock_duplicate_rejected": 80,
+    "A_bothmiss_HARD_native_aux_top100": 57,
+    "A_bothmiss_HARD_native_aux_winner": 51,
+    "A_bothmiss_HARD_raw_extra_floor": 218,
+    "A_bothmiss_HARD_stock_duplicate_gate": 138,
+    "P13E2_COVERABLE_minus_E10_lost": 42,
+    "P13E2_COVERABLE_minus_E10_new": 52,
+    "P13E2_GUIDED_HARD_current_A_official_TP75_and_native_Top100_geometry": 5,
+    "P13E2_GUIDED_HARD_current_A_official_TP75_on_common_miss": 8,
+    "P13E2_HARD_minus_COVERABLE_lost": 1,
+    "P13E2_HARD_minus_COVERABLE_new": 2,
+    "P13E2_HARD_minus_E10_lost": 42,
+    "P13E2_HARD_minus_E10_new": 53,
+    "P13E2_YOLO_P2_E40_current_A_official_TP75_and_native_Top100_geometry": 4,
+    "P13E2_YOLO_P2_E40_current_A_official_TP75_on_common_miss": 6,
+    "P2E2_COVERABLE_minus_E10_lost": 42,
+    "P2E2_COVERABLE_minus_E10_new": 55,
+    "P2E2_GUIDED_HARD_current_A_official_TP75_and_native_Top100_geometry": 5,
+    "P2E2_GUIDED_HARD_current_A_official_TP75_on_common_miss": 8,
+    "P2E2_HARD_minus_COVERABLE_lost": 1,
+    "P2E2_HARD_minus_COVERABLE_new": 1,
+    "P2E2_HARD_minus_E10_lost": 42,
+    "P2E2_HARD_minus_E10_new": 55,
+    "P2E2_YOLO_P2_E40_current_A_official_TP75_and_native_Top100_geometry": 3,
+    "P2E2_YOLO_P2_E40_current_A_official_TP75_on_common_miss": 6
+  },
+  "source_anchors": {
+    "GUIDED_HARD": [
+      "runs/research/astra-r7-guided-c2-paired-20261220a-temp-off-r2/candidate-export/complete.json",
+      "bbb3684dcb6d4e069c5a7ea4928e5b167baffeabfa44191a39e4135e8c861c7a"
+    ],
+    "P3_HARD": [
+      "runs/research/astra-r7-gap-p3-paired-20261220a-temp-off-r1/export/HARD.json.gz",
+      "ba5cf0f560eff09cd8a74fec6d2537fd3d9de1b698ba79699fc07b083e967309"
+    ],
+    "YOLO_P2_E40": [
+      "runs/research/astra-round7-yolo26m-p2-stock-e40-20261220a/h600/p2/e40/candidates.jsonl.gz",
+      "b1450a96e98b1474ee7b6c67ed4e8d97bdd27629540877c2b329824dcc6a9259"
+    ]
+  }
+}

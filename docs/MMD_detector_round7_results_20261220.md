@@ -1,6 +1,6 @@
 # MMD 第七轮实测与互补性复核
 
-> **重要勘误：撤回 DLA 评分和所有纳入 DLA 的覆盖结论。** 旧离线 reader 把 DLA 九列封存行的 `level` 读成类别；正确布局为 `[level, cell, source_class, export_class, cx, cy, w, h, score]`，必须使用零基第 3 列，并核对第 2 列一致。旧版据此得出的“只输出 person”、单模 AP、成熟双池增量、DLA 逐 GT 和四路并集 **308→202** 均无效。校正类别后的单模与原生四路覆盖已经重评（见下）；DLA 正式双池仍等待正确重评。只复用已封存资产，不重训、不改变任何生产包。HQA、YOLO、P3、FCOS、Guided 及独立归档 A 的实验不受此解析错误影响。详见 [撤回范围和未受影响的证据](evidence/detector-round7-20261220/DLA_CORRECTION.md)。
+> **重要勘误：撤回 DLA 评分和所有纳入 DLA 的覆盖结论。** 旧离线 reader 把 DLA 九列封存行的 `level` 读成类别；正确布局为 `[level, cell, source_class, export_class, cx, cy, w, h, score]`，必须使用零基第 3 列，并核对第 2 列一致。旧版据此得出的“只输出 person”、单模 AP、成熟双池增量、DLA 逐 GT 和四路并集 **308→202** 均无效。校正类别后的单模与原生四路覆盖已经重评（见下）；按正确类别的双池已另行补齐（见下）。只复用已封存资产，不重训、不改变任何生产包。HQA、YOLO、P3、FCOS、Guided 及独立归档 A 的实验不受此解析错误影响。详见 [撤回范围和未受影响的证据](evidence/detector-round7-20261220/DLA_CORRECTION.md)。
 
 ## 决策摘要
 
@@ -19,7 +19,7 @@
 | GAP/P3 HARD / COVERABLE | 双池旧 25 路 HARD−COVERABLE（P13/P2）−0.000041 / −0.003474 pp，相对旧 E10 候选有微小净值 | 这次没有证据支持用 HARD 有针对性分配优于等量 COVERABLE；不能将旧 25 路的结果搬至现在 A |
 | Guided-C2 hard / generic | E05 单模 0.3854 / 0.3743%，A 同权追加 hard−generic −0.0024 / −0.0032 pp | S0 预测增量很弱，不自动否决完整链；真 #157 独立完整链成包并通过校验；原包未变；用户手动提交后报告 61.9%，高于其报告的原 61.8% |
 | OOF-HQA HARD / PLACEBO | 原图 54.0483 / 54.3285%，双视图 55.3018 / 55.0981%，实际改配对皆为 0 | 非零差值不能归因于 HQA；固定 H2×4 替换仍不能归因；目前不以此续训 |
-| DLA native-S4 / LP8 | 正确类别复评单模 25.562761 / 25.479440%，各有 11 类 | 原始封存未改；旧双池全部撤回，正确双池未出分；不续训、不生产 |
+| DLA native-S4 / LP8 | 正确类别复评单模 25.562761 / 25.479440%，各有 11 类 | 原始封存未改；旧双池撤回；正确双池 native −.024769/+.005373 pp，LP8 −.013336/−.016508 pp（P13/P2，对 A）；不续训、不生产 |
 | FCOS 真 C2 / 低通 C2 | 各 32 步短探针，无正式权重或 H600 导出 | 未做正式检验，缺分不是负分 |
 
 ### YOLO26m：原生有互补，固定追加总体没有复现稳定收益，尚不结案
@@ -183,7 +183,7 @@ P3 独立官方 CPU 补评已完整结束（原 science 源 SHA `053a7cc796728c9
 | native-S4 | 25.562761% | 43.689424% | 25.090400% | 7.000492% | 1.971939% |
 | LP8 | 25.479440% | 43.602620% | 25.089222% | 7.582740% | 2.155925% |
 
-证据：单模 [回执索引](evidence/detector-round7-20261220/dla-corrected-single.tsv)，终态 SHA `0e4d4ea72f5eb5ed67c89a4f0eb328c327c177b135b6d52277af4391afb5873a`；CPU 门前/后核对 SHA `d171bd13c71d5e8411b6ea7ca2b6755e49d11a9e8bfb5a0bea24191b19dba77c`。该节不补旧双池分。
+证据：单模 [回执索引](evidence/detector-round7-20261220/dla-corrected-single.tsv)，终态 SHA `0e4d4ea72f5eb5ed67c89a4f0eb328c327c177b135b6d52277af4391afb5873a`；CPU 门前/后核对 SHA `d171bd13c71d5e8411b6ea7ca2b6755e49d11a9e8bfb5a0bea24191b19dba77c`。旧双池分继续作废。正确 DLA 同权 +2 重放已封存（SHA `2b4b52aa62a20d3302ce02937823f3867986c8a7514f4f0e078103e42be281a1`）：P13/P2 的 native-S4 为 60.683053/60.669348%，LP8 为 60.694486/60.647467%。详见[正确双池与 GT 汇总](evidence/candidate-retention-20261220/dla-corrected-dual.csv)；这是成熟 A 的离线 S0。
 
 ### 已完成的 H600 正式 E05 单模
 
