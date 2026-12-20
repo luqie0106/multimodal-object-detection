@@ -1,7 +1,7 @@
 """Detached exact E05 S0 HQA scorer. No run without separate signed finish gate."""
 from dataclasses import replace
 from pathlib import Path
-import fcntl,gzip,math,os,pickle,re,resource,struct,sys,time
+import fcntl,gzip,math,os,pickle,re,resource,signal,struct,sys,time
 import contract as K
 
 POOL=dict(P2E2=38.5,P13E2=42.5)
@@ -24,6 +24,8 @@ CPU=K.PY
 GUARD=K.ROOT/'runs/ops/cpu-sidecar-guard-20261217a'
 UNIT='mmd-'+K.ID+'-score.service'
 SCENE=K.ROOT/'runs/val/mmd-r4a-scene-reviewed.json'
+PREPARATION_CPU_DEBIT=60
+PREPARATION_WALL_DEBIT=65
 SCENE_SHA='2f81b0167c74afae5fb2ae193dafdd32b49ffa26d9dcd754158fdb5207e9deb2'
 
 def admission(permit_sha):
@@ -46,12 +48,19 @@ def admission(permit_sha):
        and 0<int((cg/'memory.max').read_text())<=node['memory_ceiling']<=5*K.G,'original registered independent CPU guard')
     n,w=p['cpu_seconds'],p['wall_seconds']
     K.need(type(n) is int and type(w) is int and 60<n<=1320 and 60<w<=1440 and
-          n+t['cpu_known_s']<=K.LIMIT['cpu_s'] and w+t['gpu_lock_seconds']<=K.LIMIT['wall_s'],'true remaining CPU/wall only')
+          n+t['cpu_known_s']+PREPARATION_CPU_DEBIT<=K.LIMIT['cpu_s'] and
+          w+t['gpu_lock_seconds']+PREPARATION_WALL_DEBIT<=K.LIMIT['wall_s'],'true remaining CPU/wall only, with conservative preparation debits')
+    def timed(*a):raise TimeoutError('formal score local CPU/active-wall ceiling')
     resource.setrlimit(resource.RLIMIT_CPU,(n-1,n))
+    signal.signal(signal.SIGALRM,timed);signal.signal(signal.SIGXCPU,timed)
+    signal.setitimer(signal.ITIMER_REAL,w-2)
     g=K.module(K.pin(K.HOST,K.HOST_SHA),'hqa_cpu_archive_host').RuntimeGuard(lambda x:print(x,flush=True))
     start=time.monotonic()
+    score_path=K.RUN/'score'
     def check():
         q=K.read(K.QUEUE);m=resource.getrusage(resource.RUSAGE_SELF)
+        disk=sum(x.stat().st_size for x in score_path.rglob('*') if x.is_file())
+        K.need(disk+t['disk_unique_bytes']<K.LIMIT['new_disk'],'actual preparation plus score disk envelope')
         K.need(not q.get('release_fence') and not (q.get('pause_policy') or {}).get('system') and
            not any(v['status']=='running' and v['spec'].get('gpu',True) for v in q['tasks']),
            'GPU queue must be truly released; yield to owning tasks')
@@ -191,6 +200,7 @@ def score(p,t,check,start):
     check();K.write(output/'metrics.json',dict(outcome='COMPLETE_HQA_PAIRED_H600_S0_E05',matched_pools=reports,
        primary='macro12 mAP50–95, HARD minus same-image matched PLACEBO',never_h600_fit_or_select=True,
        held_scene_images=sum(held),true_action_exposure=t['actions'],test1000_read=False,score_wall_s=time.monotonic()-start,
+       preparation_debit={'cpu_seconds':PREPARATION_CPU_DEBIT,'wall_seconds':PREPARATION_WALL_DEBIT,'gpu_seconds':0},
        exact_archived_REF_AP_array_reused_and_E10_AP_reproduced_on_all_600=True,exact_ref_and_e10_label_free_sentinel_images=parity,no_extra_scientific_veto=True))
 if __name__=='__main__':
     if len(sys.argv)!=2:raise SystemExit('separate signed CPU permit only')
