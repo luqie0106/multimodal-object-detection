@@ -1,0 +1,41 @@
+{
+  "time_utc": "2026-12-20T15:15:32Z",
+  "scope": "independent read-only verification of existing service after idle deployment",
+  "version": "R5",
+  "main_pid": 368962,
+  "systemd_active": true,
+  "actual_fusion_python": true,
+  "runtime_max": "infinity",
+  "canonical_lock_inode": "2049:10491454",
+  "lock_held": false,
+  "gpu_mib": [
+    12,
+    8151
+  ],
+  "compute_pids": [],
+  "running_rows": [],
+  "release_fence": false,
+  "manual_pause": true,
+  "system_pause": null,
+  "nrows": 254,
+  "parked_original_ordinal": 175,
+  "highest_original_ordinal": 254,
+  "highest_formal_terminal": "fresh",
+  "highest_release_safe": true,
+  "state_sha_both": "1b9507b65dcb09d82eee0c8ac017bb27159aa2b64355bfa440e825664badf422",
+  "status_reader_sha": "c0a46897dfe7f35073ede0f47f006d84d6a8e9c827e88cc21c996ccc02fff93d",
+  "q_sha": "f80c057c74761a3e702a3067565a791894b677f14e22c0fcedf460b56896f4d0",
+  "unknown_logical_legacy_rows": [
+    245,
+    246,
+    247
+  ],
+  "duplicate_excluded_in_isolated_test": true,
+  "manual_pause_survived_in_isolated_test": true,
+  "raw_receipt_sha256": {
+    "terminal-status-final-probe.tx.txt": "2387d91003000d879c3ef5a87850d6f9a7bd87e67e74462565c50622c89b2969",
+    "duplicate-r5.tx.txt": "db2870a30e3bcf28c5091ce6bb21ed19580d0a2ad65e7a4b12696f303d348907",
+    "live-r5-readback.tx.txt": "5a75cf0ba91240acf78475d78e6dd6676900794d74e25a4256fa98496faf343a",
+    "live-r5-compat.tx.txt": "fe8b7c85f6181e1d0b0f9159006b65a3bba4a12a7576f5b050110fe8d030a34d"
+  }
+}

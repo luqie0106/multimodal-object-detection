@@ -77,3 +77,13 @@ R5 的独立 TX 现场：
 ### 未纳入这一最小修复的风险
 
 正式设备/锁不空时，保持不启动。仍依赖发布者验证真实 SIGKILL/资源退出码穿过各训练的独立子服务、长期死锁或过旧兼容入口不重新进入新任务路径。现行服务如遇旧授权之外的 global/manual pause，不擅自清除。没有另设轮询器、预约器、并发资源门或新 GPU 硬时限。
+
+## 正式切换回执（补记，未启动新研究）
+
+**北京时间 20 日 23:15:32，正式 R5 和最终只读状态解释器实机独立复核通过。** 首次切换曾因历史 #245～247 有 `recovery_of` 但缺逻辑槽而发现原有只读 `q status` 崩溃；执行者立即回退，未改历史也未启动任务。随后独立适配 read-only `terminal_status.py`，仅使这些旧行的逻辑位置明确显示 `unknown`，不补写 lineage、顺序、依赖资格或安全凭证；真实 254 行副本的原字段及现有有效排序逐行相同，输入 SHA 前后一致，合成 null/非法值也不使读取崩溃。
+
+- 实际 systemd PID **368962**、真实 proc argv 和 `q` 变更入口指向同一 R5，Fusion 解释器；本次只有一个 worker，显存 12/8151 MiB 且没有计算 PID，原 lock inode 2049:10491454 未被持有，无 release fence。
+- 队列仍是 254 条，#175 的旧 B 明确停放，#254 保持 fresh + safe，人工 hold 保持，研究尚未接管。活体 `q status` 前后正式 state SHA 都为 `1b9507b65dcb09d82eee0c8ac017bb27159aa2b64355bfa440e825664badf422`。四个 R5 文件的 SHA 仍与上表完全相同。
+- 最终只读 reader SHA `c0a46897dfe7f35073ede0f47f006d84d6a8e9c827e88cc21c996ccc02fff93d`；`q` SHA `f80c057c74761a3e702a3067565a791894b677f14e22c0fcedf460b56896f4d0`。
+- 并行独立夹具也证明第二个同根 worker 被内核锁拒绝；真实 systemd restart 后人工 pause 保持，只有该隔离 state 明确执行 resume 才启动其无关 CPU 行。
+- 深查 RPSB 老 unit：现仍 enabled，但在 19 日 11:55:28 北京时间成功退出，此时 inactive，无进程；旧脚本内确有 PSI 门，不经过本批批准，不能拿来做新任务的兼容恢复。
