@@ -1,0 +1,35 @@
+{
+  "note": "Reviewable shape only; later sole operator must render from actual approved digest; do not enqueue this template.",
+  "id": "astra-h2x-e10-oof-hqa-paired-20261220a",
+  "directory": "/home/luqie/projects/mmd/runs/research/astra-h2x-e10-oof-hqa-paired-20261220a/fifo",
+  "cwd": "/home/luqie/projects/mmd",
+  "gpu": true,
+  "authorized": false,
+  "authorization": null,
+  "after": [
+    "astra-round7-yolo26m-e40-p2-20261220a",
+    "astra-round7-yolo26m-e40-stock-20261220a"
+  ],
+  "terminal_receipt": "/home/luqie/projects/mmd/runs/research/astra-h2x-e10-oof-hqa-paired-20261220a/gpu-terminal.json",
+  "stages": [
+    {
+      "name": "hqa_paired_exact_ordinary_fit_then_h600_exports",
+      "argv": [
+        "/home/luqie/miniconda3/envs/fusion/bin/python",
+        "-Bu",
+        "/home/luqie/projects/mmd/runs/research/astra-h2x-e10-oof-hqa-paired-20261220a/source/dispatch.py",
+        "run",
+        null
+      ]
+    }
+  ],
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONPATH": "",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
+}

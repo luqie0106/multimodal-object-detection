@@ -1,0 +1,29 @@
+{
+  "task_id": "astra-h2x-e10-oof-hqa-paired-20261220a",
+  "scope": "ONE_HQA_PAIRED_E10_700_LOCKED_H600",
+  "user_approved": false,
+  "authorization": null,
+  "budget": {
+    "gpu_s": 1920,
+    "cpu_s": 3300,
+    "wall_s": 3300,
+    "host_max": 9663676416,
+    "cuda_reserved": 6979321856,
+    "new_disk": 2684354560,
+    "swap": 0,
+    "cpu_threads": 1
+  },
+  "start_checkpoint_sha256": "d1b09466a0a45869d58207b8bed6b16cdfb24825b40d18a2c9e20390d52906fc",
+  "pair_sha256": "7c4200e17d5225d3c5aea51974696272a29a445844033cdcc7939d280e3d592e",
+  "native_worker": null,
+  "native_worker_sha256": null,
+  "after": [
+    "astra-round7-yolo26m-e40-p2-20261220a",
+    "astra-round7-yolo26m-e40-stock-20261220a"
+  ],
+  "window": {
+    "not_before_utc": null,
+    "hard_stop_utc": null
+  },
+  "parity_receipt_sha256": null
+}

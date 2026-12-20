@@ -1,0 +1,33 @@
+SLOTS ['F1/a1024', 'F1/b2long_1024', 'F1/a1152', 'F1/b1152', 'F1/b1024_flip', 'F1/a1024_flip', 'F1/r0_1024', 'F1/r1_1280', 'F1/r1_1280_flip', 'F1/r1_1536', 'F1/r1_tiles_2x2', 'F1/b2long_1280', 'RT1400-1024', 'DEIM-Native-Final', 'RF-native-Final', 'FullLocal-A', 'R6', 'R7', 'XFinal', 'C3', 'Best', 'C4', 'R45Final', 'R45Best', 'ECDet'] [0.15909091 0.31818182 0.15909091 0.31818182 0.31818182 0.15909091
+ 0.31818182 0.63636364 0.31818182 0.31818182 0.15909091 0.31818182
+ 2.         2.         4.         4.         0.5        0.5
+ 4.         4.         4.         4.         4.         4.
+ 2.        ] 42.5
+Traceback (most recent call last):
+  File "<stdin>", line 102, in <module>
+  File "<stdin>", line 59, in run
+AssertionError
+Command exited with non-zero status 1
+	Command being timed: "taskset -c 5 nice -n 19 ionice -c 3 /home/luqie/miniconda3/envs/fusion/bin/python -I -B -u -"
+	User time (seconds): 10.70
+	System time (seconds): 0.85
+	Percent of CPU this job got: 94%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.26
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 836884
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 163
+	Minor (reclaiming a frame) page faults: 442958
+	Voluntary context switches: 1719
+	Involuntary context switches: 362
+	Swaps: 0
+	File system inputs: 652312
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
