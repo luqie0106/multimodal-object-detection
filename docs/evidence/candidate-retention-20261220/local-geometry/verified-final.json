@@ -1,0 +1,93 @@
+{
+  "final_receipt_sha256": "6586855b6dcd03e9e9be4c6a1a21d32ff502678516d0fdbf8bba5c9906e71f7a",
+  "verified_both_pools": {
+    "P13E2": {
+      "A_mAP": 60.70782196907506,
+      "T_mAP": 60.63183128543333,
+      "G_mAP": 60.60655904203497,
+      "delta_vs_T_pp": -0.025272243398362093,
+      "T_new_vs_A_iou75": 4,
+      "metrics_iou75": {
+        "recovered_A_correct_previously_lost": 3,
+        "harmed_T_correct": 0,
+        "harmed_T_and_A_correct": 0,
+        "T_new_vs_A_retained": 4,
+        "T_new_vs_A_lost": 0,
+        "extra_new_versus_both": 0
+      },
+      "no_A_and_T_hit_lost_all_ious": true,
+      "all_T_loss_is_T_new_vs_A": true,
+      "strict_stock_input_supported_T_new_all_ious": {
+        "retained": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "s0_compare_unchanged_arrays": true
+    },
+    "P2E2": {
+      "A_mAP": 60.66397469200489,
+      "T_mAP": 60.69956260580424,
+      "G_mAP": 60.72778211421441,
+      "delta_vs_T_pp": 0.0282195084101744,
+      "T_new_vs_A_iou75": 1,
+      "metrics_iou75": {
+        "recovered_A_correct_previously_lost": 0,
+        "harmed_T_correct": 0,
+        "harmed_T_and_A_correct": 0,
+        "T_new_vs_A_retained": 1,
+        "T_new_vs_A_lost": 0,
+        "extra_new_versus_both": 0
+      },
+      "no_A_and_T_hit_lost_all_ious": true,
+      "all_T_loss_is_T_new_vs_A": true,
+      "strict_stock_input_supported_T_new_all_ious": {
+        "retained": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "lost": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "s0_compare_unchanged_arrays": true
+    }
+  }
+}

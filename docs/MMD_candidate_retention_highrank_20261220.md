@@ -2,6 +2,8 @@
 
 [候选保留总报告](MMD_candidate_retention_20261220.md) · [语义与坐标解耦补遗](MMD_candidate_retention_semantic_geometry_20261220.md)
 
+[后续一次局部几何保护实测](MMD_candidate_retention_local_geometry_20261220.md)：保持原分与成员，只在原 NMS90 前恢复可唯一匹配的成熟主框坐标。
+
 **主要损失不只在 WBF。** 在普通 YOLO E40×2 追加到 P13E2 成熟 A 的 11 个真实丢失事件里，7 个到 RealCredit 后仍有同类 IoU≥.75 的候选，随后在 NMS90 或最终 Top100 失去。原先排名中位数是 **12**，并非只影响原名单尾部。同时有确证的 WBF 几何越过 .75 阈值；“只保护坐标”与“只保护排名”不能互相代替。
 
 ## 边界与正式数字
