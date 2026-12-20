@@ -1,0 +1,53 @@
+{
+  "outcome": "INDEPENDENT_E05_WINNER_AXIS_AND_ARCHIVED_FINAL_ROW_PARITY",
+  "replay_image_recipe_pairs": 41,
+  "events": 42,
+  "old_winner_rows_bitwise_equal": 42,
+  "final_same_class_iou_recomputed": 42,
+  "stage_categories_validated": {
+    "P13E2/stock_e40": {
+      "WBF_KEEP_PRE200_DEDUP_OR_PRE_CUTOFF": 2,
+      "NMS90_GEOMETRY_STILL_VALID_BEFORE_SUPPRESSION": 4,
+      "WBF_GEOMETRY_OR_CLUSTER_NO_QUALIFYING_ROW": 2,
+      "TOP100_RANK_NO_SEAT_GEOMETRY_STILL_VALID": 3
+    },
+    "P13E2/p2_e40": {
+      "WBF_GEOMETRY_OR_CLUSTER_NO_QUALIFYING_ROW": 3,
+      "WBF_KEEP_PRE200_DEDUP_OR_PRE_CUTOFF": 3,
+      "NMS90_GEOMETRY_STILL_VALID_BEFORE_SUPPRESSION": 5,
+      "TOP100_RANK_NO_SEAT_GEOMETRY_STILL_VALID": 2
+    },
+    "P2E2/stock_e40": {
+      "NMS90_GEOMETRY_STILL_VALID_BEFORE_SUPPRESSION": 2,
+      "TOP100_RANK_NO_SEAT_GEOMETRY_STILL_VALID": 3
+    },
+    "P2E2/p2_e40": {
+      "NMS90_GEOMETRY_STILL_VALID_BEFORE_SUPPRESSION": 4,
+      "WBF_GEOMETRY_OR_CLUSTER_NO_QUALIFYING_ROW": 2,
+      "WBF_KEEP_PRE200_DEDUP_OR_PRE_CUTOFF": 4,
+      "TOP100_RANK_NO_SEAT_GEOMETRY_STILL_VALID": 3
+    }
+  },
+  "official_baseline_counts": {
+    "P13E2/stock_e40": {
+      "loss_count": 11,
+      "original_rank_median": 12,
+      "highrank": 6
+    },
+    "P13E2/p2_e40": {
+      "loss_count": 13,
+      "original_rank_median": 12,
+      "highrank": 7
+    },
+    "P2E2/stock_e40": {
+      "loss_count": 5,
+      "original_rank_median": 34,
+      "highrank": 2
+    },
+    "P2E2/p2_e40": {
+      "loss_count": 13,
+      "original_rank_median": 14,
+      "highrank": 5
+    }
+  }
+}

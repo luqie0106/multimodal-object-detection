@@ -1,0 +1,92 @@
+[
+  {
+    "example": "stock-WBF-cross",
+    "anonymous_gt": "HR-11",
+    "arm": "stock_e40",
+    "original_rank": 11,
+    "old_iou": 0.7500472244748122,
+    "shared_old_members": 27,
+    "treatment_cluster_members": 28,
+    "added_YOLO_members": 1,
+    "linked_iou": 0.7482575121303132,
+    "first_loss": "WBF_GEOMETRY_OR_CLUSTER_NO_QUALIFYING_ROW",
+    "stage_max_same_class_iou": {
+      "WBF75_OR_ORIGINAL_C4_BEST": 0.7482575121303132,
+      "PRE200_AFTER_DEDUP": 0.7482575121303132,
+      "REALCREDIT": 0.7482575121303132,
+      "NMS90": 0.7482575121303132,
+      "CUTOFF": 0.7482575121303132,
+      "TOP100": 0.7482575121303132
+    },
+    "actual_surviving_overlaps": []
+  },
+  {
+    "example": "shared-WBF-drift-before-NMS",
+    "anonymous_gt": "HR-10",
+    "arm": "p2_e40",
+    "original_rank": 12,
+    "old_iou": 0.7508543580306576,
+    "shared_old_members": 27,
+    "treatment_cluster_members": 28,
+    "added_YOLO_members": 1,
+    "linked_iou": 0.7495688609571515,
+    "first_loss": "NMS90_GEOMETRY_STILL_VALID_BEFORE_SUPPRESSION",
+    "stage_max_same_class_iou": {
+      "WBF75_OR_ORIGINAL_C4_BEST": 0.7743872700565037,
+      "PRE200_AFTER_DEDUP": 0.7743872700565037,
+      "REALCREDIT": 0.7743872700565037,
+      "NMS90": 0.7495688609571515,
+      "CUTOFF": 0.7495688609571515,
+      "TOP100": 0.7495688609571515
+    },
+    "actual_surviving_overlaps": [
+      0.9340559847976174,
+      0.9491882280057944
+    ]
+  },
+  {
+    "example": "shared-WBF-drift-before-NMS",
+    "anonymous_gt": "HR-10",
+    "arm": "stock_e40",
+    "original_rank": 12,
+    "old_iou": 0.7508543580306576,
+    "shared_old_members": 27,
+    "treatment_cluster_members": 28,
+    "added_YOLO_members": 1,
+    "linked_iou": 0.7498413696730997,
+    "first_loss": "NMS90_GEOMETRY_STILL_VALID_BEFORE_SUPPRESSION",
+    "stage_max_same_class_iou": {
+      "WBF75_OR_ORIGINAL_C4_BEST": 0.7743872700565037,
+      "PRE200_AFTER_DEDUP": 0.7743872700565037,
+      "REALCREDIT": 0.7743872700565037,
+      "NMS90": 0.7498413696730997,
+      "CUTOFF": 0.7498413696730997,
+      "TOP100": 0.7498413696730997
+    },
+    "actual_surviving_overlaps": [
+      0.9343886361499115,
+      0.9482589699132213
+    ]
+  },
+  {
+    "example": "stock-high-rank-final-Top100",
+    "anonymous_gt": "HR-25",
+    "arm": "stock_e40",
+    "original_rank": 3,
+    "old_iou": 0.7531648687172724,
+    "shared_old_members": 21,
+    "treatment_cluster_members": 22,
+    "added_YOLO_members": 1,
+    "linked_iou": 0.7480723982915504,
+    "first_loss": "TOP100_RANK_NO_SEAT_GEOMETRY_STILL_VALID",
+    "stage_max_same_class_iou": {
+      "WBF75_OR_ORIGINAL_C4_BEST": 0.7902572693243399,
+      "PRE200_AFTER_DEDUP": 0.7902572693243399,
+      "REALCREDIT": 0.7902572693243399,
+      "NMS90": 0.7739768043934999,
+      "CUTOFF": 0.7739768043934999,
+      "TOP100": 0.7480723982915504
+    },
+    "actual_surviving_overlaps": []
+  }
+]
