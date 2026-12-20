@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+  File "<frozen-extra>", line 150, in run
+  File "<frozen-extra>", line 66, in exact_panels
+  File "<sealed_func_fragment>", line 44, in frames
+NameError: name 'json' is not defined
+Command exited with non-zero status 1
+	Command being timed: "taskset -c 5 nice -n 19 ionice -c 3 /home/luqie/miniconda3/envs/fusion/bin/python -I -B -u -"
+	User time (seconds): 1.00
+	System time (seconds): 0.19
+	Percent of CPU this job got: 94%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.27
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 625984
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 7
+	Minor (reclaiming a frame) page faults: 79055
+	Voluntary context switches: 367
+	Involuntary context switches: 43
+	Swaps: 0
+	File system inputs: 22424
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
