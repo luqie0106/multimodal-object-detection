@@ -1,0 +1,255 @@
+{
+  "outcome": "REAL_TRAIN1400_FROZEN_E5_PART_ERASURE_PROBE",
+  "sampled_pairs": 16,
+  "scenes": 31,
+  "positive_classification_rois": 877,
+  "model_donor": "73cbd0190fcbe3ba339921fbce2c3a0b6bb9126c9a133c85e43a2a8e060a109e",
+  "e5": "5dbd68eec9dd39a4bf3ec5100545016cac3cf46dda3ab31eb1fef800d915a9d1",
+  "actual_shared_classifier_delta": {
+    "O": {
+      "actual_E5_restored_AdamW_step": 3501,
+      "loss": 0.05649108812212944,
+      "grad_norm": 0.4329970180988312,
+      "max_weight_change": 0.0009274203330278397
+    },
+    "R": {
+      "actual_E5_restored_AdamW_step": 3501,
+      "loss": 0.06657882034778595,
+      "grad_norm": 0.5561168789863586,
+      "max_weight_change": 0.0009066127240657806
+    },
+    "T": {
+      "actual_E5_restored_AdamW_step": 3501,
+      "loss": 0.08839850127696991,
+      "grad_norm": 0.8504466414451599,
+      "max_weight_change": 0.0008384548127651215
+    }
+  },
+  "perturbation_counts": {
+    "explicit_mask_projection_parity_batches": 3,
+    "winning_patch_4": 372,
+    "correct_clean_to_random_wrong": 25,
+    "correct_clean_to_targeted_wrong": 87,
+    "winning_patch_1": 116,
+    "winning_patch_3": 24,
+    "winning_patch_2": 32,
+    "winning_patch_5": 116,
+    "positive_rois": 877,
+    "negative_rois": 7277,
+    "different_r_vs_t": 771,
+    "winning_patch_6": 24,
+    "winning_patch_0": 25,
+    "winning_patch_7": 108,
+    "winning_patch_8": 60
+  },
+  "margins": {
+    "random_margin_loss": {
+      "n": 877,
+      "median": 0.0599207878112793,
+      "p10": -0.36161866188049313,
+      "p90": 0.6690088272094725,
+      "mean": 0.1177472724338214
+    },
+    "targeted_margin_loss": {
+      "n": 877,
+      "median": 0.7520010471343994,
+      "p10": 0.3923241615295411,
+      "p90": 1.4906033039093014,
+      "mean": 0.8717462837084398
+    },
+    "targeted_minus_random_margin_loss": {
+      "n": 877,
+      "median": 0.652595043182373,
+      "p10": 0.0,
+      "p90": 1.519750308990478,
+      "mean": 0.7539990115464753
+    }
+  },
+  "geometry": {
+    "fully_covered_0.5": 154,
+    "fully_covered_0.75": 87,
+    "fully_covered_0.85": 50,
+    "geometry_reachable_but_not_native_TP_0.9": 14,
+    "no_geometry_0.85": 161,
+    "no_geometry_0.9": 183,
+    "no_geometry_0.75": 123,
+    "geometry_reachable_but_not_native_TP_0.85": 17,
+    "no_geometry_0.5": 71,
+    "fully_covered_0.9": 31,
+    "geometry_reachable_but_not_native_TP_0.75": 18,
+    "geometry_reachable_but_not_native_TP_0.5": 3
+  },
+  "geometry_per_class": {
+    "animal": {
+      "GT": 61,
+      "fully_covered_0.5": 39,
+      "fully_covered_0.75": 16,
+      "fully_covered_0.85": 10,
+      "geometry_reachable_but_not_native_TP_0.9": 4,
+      "no_geometry_0.85": 49,
+      "no_geometry_0.9": 53,
+      "no_geometry_0.75": 37,
+      "no_geometry_0.5": 20,
+      "fully_covered_0.9": 4,
+      "geometry_reachable_but_not_native_TP_0.85": 2,
+      "geometry_reachable_but_not_native_TP_0.75": 8,
+      "geometry_reachable_but_not_native_TP_0.5": 2
+    },
+    "person": {
+      "GT": 87,
+      "fully_covered_0.5": 79,
+      "no_geometry_0.75": 31,
+      "no_geometry_0.85": 49,
+      "no_geometry_0.9": 62,
+      "fully_covered_0.75": 49,
+      "geometry_reachable_but_not_native_TP_0.85": 14,
+      "fully_covered_0.85": 24,
+      "geometry_reachable_but_not_native_TP_0.9": 8,
+      "no_geometry_0.5": 7,
+      "fully_covered_0.9": 17,
+      "geometry_reachable_but_not_native_TP_0.75": 7,
+      "geometry_reachable_but_not_native_TP_0.5": 1
+    },
+    "light": {
+      "GT": 34,
+      "no_geometry_0.5": 34,
+      "no_geometry_0.75": 34,
+      "no_geometry_0.85": 34,
+      "no_geometry_0.9": 34
+    },
+    "sign": {
+      "GT": 9,
+      "no_geometry_0.5": 3,
+      "no_geometry_0.75": 5,
+      "no_geometry_0.85": 6,
+      "no_geometry_0.9": 9,
+      "fully_covered_0.5": 6,
+      "fully_covered_0.75": 4,
+      "fully_covered_0.85": 3
+    },
+    "car": {
+      "GT": 17,
+      "fully_covered_0.5": 15,
+      "fully_covered_0.75": 6,
+      "fully_covered_0.85": 5,
+      "no_geometry_0.9": 13,
+      "no_geometry_0.75": 10,
+      "no_geometry_0.85": 12,
+      "no_geometry_0.5": 2,
+      "geometry_reachable_but_not_native_TP_0.75": 1,
+      "fully_covered_0.9": 4
+    },
+    "garbage can": {
+      "GT": 1,
+      "no_geometry_0.5": 1,
+      "no_geometry_0.75": 1,
+      "no_geometry_0.85": 1,
+      "no_geometry_0.9": 1
+    },
+    "bicycle": {
+      "GT": 3,
+      "fully_covered_0.5": 3,
+      "fully_covered_0.75": 3,
+      "no_geometry_0.85": 2,
+      "no_geometry_0.9": 2,
+      "fully_covered_0.85": 1,
+      "fully_covered_0.9": 1
+    },
+    "uav": {
+      "GT": 3,
+      "no_geometry_0.5": 3,
+      "no_geometry_0.75": 3,
+      "no_geometry_0.85": 3,
+      "no_geometry_0.9": 3
+    },
+    "ball": {
+      "GT": 1,
+      "no_geometry_0.5": 1,
+      "no_geometry_0.75": 1,
+      "no_geometry_0.85": 1,
+      "no_geometry_0.9": 1
+    },
+    "seat": {
+      "GT": 12,
+      "fully_covered_0.5": 12,
+      "fully_covered_0.75": 9,
+      "fully_covered_0.85": 7,
+      "no_geometry_0.9": 5,
+      "fully_covered_0.9": 5,
+      "no_geometry_0.85": 4,
+      "geometry_reachable_but_not_native_TP_0.75": 2,
+      "no_geometry_0.75": 1,
+      "geometry_reachable_but_not_native_TP_0.9": 2,
+      "geometry_reachable_but_not_native_TP_0.85": 1
+    }
+  },
+  "training_roi_per_class": {
+    "animal": {
+      "positive_rois": 274,
+      "clean_correct": 192,
+      "R_correct": 183,
+      "T_correct": 152
+    },
+    "person": {
+      "positive_rois": 376,
+      "clean_correct": 279,
+      "R_correct": 274,
+      "T_correct": 255
+    },
+    "light": {
+      "positive_rois": 34,
+      "clean_correct": 26,
+      "R_correct": 26,
+      "T_correct": 23
+    },
+    "sign": {
+      "positive_rois": 19,
+      "clean_correct": 10,
+      "R_correct": 9,
+      "T_correct": 7
+    },
+    "car": {
+      "positive_rois": 68,
+      "clean_correct": 49,
+      "R_correct": 47,
+      "T_correct": 42
+    },
+    "bicycle": {
+      "positive_rois": 15,
+      "clean_correct": 13,
+      "R_correct": 12,
+      "T_correct": 12
+    },
+    "garbage can": {
+      "positive_rois": 1,
+      "clean_correct": 1,
+      "R_correct": 1,
+      "T_correct": 0
+    },
+    "uav": {
+      "positive_rois": 3,
+      "clean_correct": 3,
+      "R_correct": 3,
+      "T_correct": 3
+    },
+    "ball": {
+      "positive_rois": 1,
+      "clean_correct": 1,
+      "R_correct": 1,
+      "T_correct": 1
+    },
+    "seat": {
+      "positive_rois": 86,
+      "clean_correct": 65,
+      "R_correct": 63,
+      "T_correct": 57
+    }
+  },
+  "donor_geometry_unchanged": true,
+  "formal_AP": false,
+  "GPUseen": false,
+  "exact_geometry_protocol": "actual independent COCO RPN and frozen raw regressor; no analysis GT provided to RPN/native scores; class/box overlap is a coverage proxy, not 1:1 AP",
+  "wall_s": 125.91336977100582,
+  "cpu_s": 127.030820122,
+  "rss_kib": 1672088
+}
