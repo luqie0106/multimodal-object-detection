@@ -1,0 +1,934 @@
+{
+  "blind_seal_sha": "bfc1ff2b76a1d57f9c5fec9dfc9244d835ebd416c4d973c1716d95ab6b24de05",
+  "by_class": {
+    "0.5:all:C": {
+      "animal": 9,
+      "car": 2,
+      "garbage can": 2,
+      "light": 1,
+      "person": 4,
+      "seat": 3,
+      "sign": 6,
+      "uav": 1
+    },
+    "0.5:all:S": {
+      "animal": 2,
+      "car": 5,
+      "person": 2,
+      "seat": 3
+    },
+    "0.5:all:T": {
+      "animal": 18,
+      "ball": 1,
+      "boat": 1,
+      "car": 12,
+      "light": 2,
+      "person": 21,
+      "seat": 3,
+      "sign": 2
+    },
+    "0.5:all:T-C:gain": {
+      "animal": 16,
+      "ball": 1,
+      "boat": 1,
+      "car": 11,
+      "light": 2,
+      "person": 17,
+      "seat": 1,
+      "sign": 1
+    },
+    "0.5:all:T-C:loss": {
+      "animal": 7,
+      "car": 1,
+      "garbage can": 2,
+      "light": 1,
+      "seat": 1,
+      "sign": 5,
+      "uav": 1
+    },
+    "0.5:all:T-S:gain": {
+      "animal": 16,
+      "ball": 1,
+      "boat": 1,
+      "car": 7,
+      "light": 2,
+      "person": 19,
+      "seat": 1,
+      "sign": 2
+    },
+    "0.5:all:T-S:loss": {
+      "seat": 1
+    },
+    "0.5:all:denominator": {
+      "animal": 292,
+      "ball": 7,
+      "bicycle": 64,
+      "boat": 20,
+      "car": 135,
+      "garbage can": 39,
+      "light": 137,
+      "person": 648,
+      "seat": 69,
+      "sign": 100,
+      "uav": 6
+    },
+    "0.5:all:lattice_oracle": {
+      "animal": 176,
+      "ball": 1,
+      "bicycle": 25,
+      "boat": 10,
+      "car": 91,
+      "garbage can": 20,
+      "light": 63,
+      "person": 257,
+      "seat": 56,
+      "sign": 34,
+      "uav": 2
+    },
+    "0.5:old_below_current:denominator": {
+      "animal": 3,
+      "ball": 1,
+      "bicycle": 5,
+      "car": 1,
+      "light": 3,
+      "person": 11,
+      "seat": 7,
+      "sign": 3
+    },
+    "0.5:old_below_current:lattice_oracle": {
+      "animal": 1,
+      "seat": 4,
+      "sign": 1
+    },
+    "0.5:old_missing_50:denominator": {
+      "animal": 3,
+      "ball": 1,
+      "bicycle": 5,
+      "car": 1,
+      "light": 3,
+      "person": 11,
+      "seat": 7,
+      "sign": 3
+    },
+    "0.5:old_missing_50:lattice_oracle": {
+      "animal": 1,
+      "seat": 4,
+      "sign": 1
+    },
+    "0.5:old_missing_50_small:denominator": {
+      "animal": 2,
+      "ball": 1,
+      "bicycle": 5,
+      "car": 1,
+      "light": 2,
+      "person": 10,
+      "seat": 1,
+      "sign": 2
+    },
+    "0.75:all:C": {
+      "animal": 1,
+      "car": 1,
+      "garbage can": 1,
+      "person": 1,
+      "seat": 1,
+      "sign": 1
+    },
+    "0.75:all:T": {
+      "animal": 6,
+      "boat": 1,
+      "car": 4,
+      "light": 1,
+      "person": 10
+    },
+    "0.75:all:T-C:gain": {
+      "animal": 6,
+      "boat": 1,
+      "car": 3,
+      "light": 1,
+      "person": 9
+    },
+    "0.75:all:T-C:loss": {
+      "animal": 1,
+      "garbage can": 1,
+      "seat": 1,
+      "sign": 1
+    },
+    "0.75:all:T-S:gain": {
+      "animal": 6,
+      "boat": 1,
+      "car": 4,
+      "light": 1,
+      "person": 10
+    },
+    "0.75:all:denominator": {
+      "animal": 292,
+      "ball": 7,
+      "bicycle": 64,
+      "boat": 20,
+      "car": 135,
+      "garbage can": 39,
+      "light": 137,
+      "person": 648,
+      "seat": 69,
+      "sign": 100,
+      "uav": 6
+    },
+    "0.75:all:lattice_oracle": {
+      "animal": 58,
+      "bicycle": 13,
+      "boat": 2,
+      "car": 35,
+      "garbage can": 5,
+      "light": 15,
+      "person": 71,
+      "seat": 32,
+      "sign": 13
+    },
+    "0.75:old_below_current:T": {
+      "person": 1
+    },
+    "0.75:old_below_current:T-C:gain": {
+      "person": 1
+    },
+    "0.75:old_below_current:T-S:gain": {
+      "person": 1
+    },
+    "0.75:old_below_current:denominator": {
+      "animal": 56,
+      "ball": 3,
+      "bicycle": 18,
+      "boat": 4,
+      "car": 25,
+      "garbage can": 4,
+      "light": 36,
+      "person": 140,
+      "seat": 15,
+      "sign": 28,
+      "uav": 1
+    },
+    "0.75:old_below_current:lattice_oracle": {
+      "animal": 1,
+      "bicycle": 1,
+      "car": 3,
+      "light": 1,
+      "person": 3,
+      "seat": 3,
+      "sign": 2
+    },
+    "0.75:old_missing_50:denominator": {
+      "animal": 3,
+      "ball": 1,
+      "bicycle": 5,
+      "car": 1,
+      "light": 3,
+      "person": 11,
+      "seat": 7,
+      "sign": 3
+    },
+    "0.75:old_missing_50:lattice_oracle": {
+      "seat": 1,
+      "sign": 1
+    },
+    "0.75:old_missing_50_small:denominator": {
+      "animal": 2,
+      "ball": 1,
+      "bicycle": 5,
+      "car": 1,
+      "light": 2,
+      "person": 10,
+      "seat": 1,
+      "sign": 2
+    },
+    "0.85:all:T": {
+      "animal": 1,
+      "car": 2,
+      "person": 3
+    },
+    "0.85:all:T-C:gain": {
+      "animal": 1,
+      "car": 2,
+      "person": 3
+    },
+    "0.85:all:T-S:gain": {
+      "animal": 1,
+      "car": 2,
+      "person": 3
+    },
+    "0.85:all:denominator": {
+      "animal": 292,
+      "ball": 7,
+      "bicycle": 64,
+      "boat": 20,
+      "car": 135,
+      "garbage can": 39,
+      "light": 137,
+      "person": 648,
+      "seat": 69,
+      "sign": 100,
+      "uav": 6
+    },
+    "0.85:all:lattice_oracle": {
+      "animal": 15,
+      "bicycle": 4,
+      "car": 15,
+      "garbage can": 2,
+      "light": 3,
+      "person": 37,
+      "seat": 17,
+      "sign": 2
+    },
+    "0.85:old_below_current:denominator": {
+      "animal": 113,
+      "ball": 5,
+      "bicycle": 33,
+      "boat": 8,
+      "car": 59,
+      "garbage can": 16,
+      "light": 82,
+      "person": 312,
+      "seat": 23,
+      "sign": 47,
+      "uav": 4
+    },
+    "0.85:old_below_current:lattice_oracle": {
+      "animal": 1,
+      "car": 1,
+      "light": 2,
+      "person": 3,
+      "seat": 1
+    },
+    "0.85:old_missing_50:denominator": {
+      "animal": 3,
+      "ball": 1,
+      "bicycle": 5,
+      "car": 1,
+      "light": 3,
+      "person": 11,
+      "seat": 7,
+      "sign": 3
+    },
+    "0.85:old_missing_50:lattice_oracle": {
+      "seat": 1
+    },
+    "0.85:old_missing_50_small:denominator": {
+      "animal": 2,
+      "ball": 1,
+      "bicycle": 5,
+      "car": 1,
+      "light": 2,
+      "person": 10,
+      "seat": 1,
+      "sign": 2
+    },
+    "0.95:all:T": {
+      "car": 1,
+      "person": 1
+    },
+    "0.95:all:T-C:gain": {
+      "car": 1,
+      "person": 1
+    },
+    "0.95:all:T-S:gain": {
+      "car": 1,
+      "person": 1
+    },
+    "0.95:all:denominator": {
+      "animal": 292,
+      "ball": 7,
+      "bicycle": 64,
+      "boat": 20,
+      "car": 135,
+      "garbage can": 39,
+      "light": 137,
+      "person": 648,
+      "seat": 69,
+      "sign": 100,
+      "uav": 6
+    },
+    "0.95:all:lattice_oracle": {
+      "animal": 3,
+      "car": 1,
+      "person": 2,
+      "seat": 1
+    },
+    "0.95:old_below_current:denominator": {
+      "animal": 219,
+      "ball": 7,
+      "bicycle": 58,
+      "boat": 14,
+      "car": 107,
+      "garbage can": 34,
+      "light": 127,
+      "person": 557,
+      "seat": 53,
+      "sign": 89,
+      "uav": 6
+    },
+    "0.95:old_below_current:lattice_oracle": {
+      "animal": 1,
+      "seat": 1
+    },
+    "0.95:old_missing_50:denominator": {
+      "animal": 3,
+      "ball": 1,
+      "bicycle": 5,
+      "car": 1,
+      "light": 3,
+      "person": 11,
+      "seat": 7,
+      "sign": 3
+    },
+    "0.95:old_missing_50_small:denominator": {
+      "animal": 2,
+      "ball": 1,
+      "bicycle": 5,
+      "car": 1,
+      "light": 2,
+      "person": 10,
+      "seat": 1,
+      "sign": 2
+    },
+    "0.9:all:T": {
+      "car": 1,
+      "person": 2
+    },
+    "0.9:all:T-C:gain": {
+      "car": 1,
+      "person": 2
+    },
+    "0.9:all:T-S:gain": {
+      "car": 1,
+      "person": 2
+    },
+    "0.9:all:denominator": {
+      "animal": 292,
+      "ball": 7,
+      "bicycle": 64,
+      "boat": 20,
+      "car": 135,
+      "garbage can": 39,
+      "light": 137,
+      "person": 648,
+      "seat": 69,
+      "sign": 100,
+      "uav": 6
+    },
+    "0.9:all:lattice_oracle": {
+      "animal": 8,
+      "bicycle": 1,
+      "car": 7,
+      "garbage can": 1,
+      "person": 12,
+      "seat": 6,
+      "sign": 1
+    },
+    "0.9:old_below_current:denominator": {
+      "animal": 155,
+      "ball": 6,
+      "bicycle": 48,
+      "boat": 9,
+      "car": 83,
+      "garbage can": 20,
+      "light": 98,
+      "person": 426,
+      "seat": 30,
+      "sign": 68,
+      "uav": 5
+    },
+    "0.9:old_below_current:lattice_oracle": {
+      "animal": 2,
+      "car": 1,
+      "person": 2
+    },
+    "0.9:old_missing_50:denominator": {
+      "animal": 3,
+      "ball": 1,
+      "bicycle": 5,
+      "car": 1,
+      "light": 3,
+      "person": 11,
+      "seat": 7,
+      "sign": 3
+    },
+    "0.9:old_missing_50_small:denominator": {
+      "animal": 2,
+      "ball": 1,
+      "bicycle": 5,
+      "car": 1,
+      "light": 2,
+      "person": 10,
+      "seat": 1,
+      "sign": 2
+    },
+    "all_GT": {
+      "animal": 292,
+      "ball": 7,
+      "bicycle": 64,
+      "boat": 20,
+      "car": 135,
+      "garbage can": 39,
+      "light": 137,
+      "person": 648,
+      "seat": 69,
+      "sign": 100,
+      "uav": 6
+    },
+    "old_missing_.50": {
+      "animal": 3,
+      "ball": 1,
+      "bicycle": 5,
+      "car": 1,
+      "light": 3,
+      "person": 11,
+      "seat": 7,
+      "sign": 3
+    },
+    "old_missing_small_.50": {
+      "animal": 2,
+      "ball": 1,
+      "bicycle": 5,
+      "car": 1,
+      "light": 2,
+      "person": 10,
+      "seat": 1,
+      "sign": 2
+    }
+  },
+  "counters": {
+    "0.5:all:C": 28,
+    "0.5:all:S": 12,
+    "0.5:all:T": 60,
+    "0.5:all:T-C:gain": 50,
+    "0.5:all:T-C:loss": 18,
+    "0.5:all:T-S:gain": 49,
+    "0.5:all:T-S:loss": 1,
+    "0.5:all:denominator": 1517,
+    "0.5:all:lattice_oracle": 735,
+    "0.5:old_below_current:C": 0,
+    "0.5:old_below_current:S": 0,
+    "0.5:old_below_current:T": 0,
+    "0.5:old_below_current:T-C:gain": 0,
+    "0.5:old_below_current:T-C:loss": 0,
+    "0.5:old_below_current:T-S:gain": 0,
+    "0.5:old_below_current:T-S:loss": 0,
+    "0.5:old_below_current:denominator": 34,
+    "0.5:old_below_current:lattice_oracle": 6,
+    "0.5:old_missing_50:C": 0,
+    "0.5:old_missing_50:S": 0,
+    "0.5:old_missing_50:T": 0,
+    "0.5:old_missing_50:T-C:gain": 0,
+    "0.5:old_missing_50:T-C:loss": 0,
+    "0.5:old_missing_50:T-S:gain": 0,
+    "0.5:old_missing_50:T-S:loss": 0,
+    "0.5:old_missing_50:denominator": 34,
+    "0.5:old_missing_50:lattice_oracle": 6,
+    "0.5:old_missing_50_small:C": 0,
+    "0.5:old_missing_50_small:S": 0,
+    "0.5:old_missing_50_small:T": 0,
+    "0.5:old_missing_50_small:T-C:gain": 0,
+    "0.5:old_missing_50_small:T-C:loss": 0,
+    "0.5:old_missing_50_small:T-S:gain": 0,
+    "0.5:old_missing_50_small:T-S:loss": 0,
+    "0.5:old_missing_50_small:denominator": 24,
+    "0.5:old_missing_50_small:lattice_oracle": 0,
+    "0.75:all:C": 6,
+    "0.75:all:S": 0,
+    "0.75:all:T": 22,
+    "0.75:all:T-C:gain": 20,
+    "0.75:all:T-C:loss": 4,
+    "0.75:all:T-S:gain": 22,
+    "0.75:all:T-S:loss": 0,
+    "0.75:all:denominator": 1517,
+    "0.75:all:lattice_oracle": 244,
+    "0.75:old_below_current:C": 0,
+    "0.75:old_below_current:S": 0,
+    "0.75:old_below_current:T": 1,
+    "0.75:old_below_current:T-C:gain": 1,
+    "0.75:old_below_current:T-C:loss": 0,
+    "0.75:old_below_current:T-S:gain": 1,
+    "0.75:old_below_current:T-S:loss": 0,
+    "0.75:old_below_current:denominator": 330,
+    "0.75:old_below_current:lattice_oracle": 14,
+    "0.75:old_missing_50:C": 0,
+    "0.75:old_missing_50:S": 0,
+    "0.75:old_missing_50:T": 0,
+    "0.75:old_missing_50:T-C:gain": 0,
+    "0.75:old_missing_50:T-C:loss": 0,
+    "0.75:old_missing_50:T-S:gain": 0,
+    "0.75:old_missing_50:T-S:loss": 0,
+    "0.75:old_missing_50:denominator": 34,
+    "0.75:old_missing_50:lattice_oracle": 2,
+    "0.75:old_missing_50_small:C": 0,
+    "0.75:old_missing_50_small:S": 0,
+    "0.75:old_missing_50_small:T": 0,
+    "0.75:old_missing_50_small:T-C:gain": 0,
+    "0.75:old_missing_50_small:T-C:loss": 0,
+    "0.75:old_missing_50_small:T-S:gain": 0,
+    "0.75:old_missing_50_small:T-S:loss": 0,
+    "0.75:old_missing_50_small:denominator": 24,
+    "0.75:old_missing_50_small:lattice_oracle": 0,
+    "0.85:all:C": 0,
+    "0.85:all:S": 0,
+    "0.85:all:T": 6,
+    "0.85:all:T-C:gain": 6,
+    "0.85:all:T-C:loss": 0,
+    "0.85:all:T-S:gain": 6,
+    "0.85:all:T-S:loss": 0,
+    "0.85:all:denominator": 1517,
+    "0.85:all:lattice_oracle": 95,
+    "0.85:old_below_current:C": 0,
+    "0.85:old_below_current:S": 0,
+    "0.85:old_below_current:T": 0,
+    "0.85:old_below_current:T-C:gain": 0,
+    "0.85:old_below_current:T-C:loss": 0,
+    "0.85:old_below_current:T-S:gain": 0,
+    "0.85:old_below_current:T-S:loss": 0,
+    "0.85:old_below_current:denominator": 702,
+    "0.85:old_below_current:lattice_oracle": 8,
+    "0.85:old_missing_50:C": 0,
+    "0.85:old_missing_50:S": 0,
+    "0.85:old_missing_50:T": 0,
+    "0.85:old_missing_50:T-C:gain": 0,
+    "0.85:old_missing_50:T-C:loss": 0,
+    "0.85:old_missing_50:T-S:gain": 0,
+    "0.85:old_missing_50:T-S:loss": 0,
+    "0.85:old_missing_50:denominator": 34,
+    "0.85:old_missing_50:lattice_oracle": 1,
+    "0.85:old_missing_50_small:C": 0,
+    "0.85:old_missing_50_small:S": 0,
+    "0.85:old_missing_50_small:T": 0,
+    "0.85:old_missing_50_small:T-C:gain": 0,
+    "0.85:old_missing_50_small:T-C:loss": 0,
+    "0.85:old_missing_50_small:T-S:gain": 0,
+    "0.85:old_missing_50_small:T-S:loss": 0,
+    "0.85:old_missing_50_small:denominator": 24,
+    "0.85:old_missing_50_small:lattice_oracle": 0,
+    "0.95:all:C": 0,
+    "0.95:all:S": 0,
+    "0.95:all:T": 2,
+    "0.95:all:T-C:gain": 2,
+    "0.95:all:T-C:loss": 0,
+    "0.95:all:T-S:gain": 2,
+    "0.95:all:T-S:loss": 0,
+    "0.95:all:denominator": 1517,
+    "0.95:all:lattice_oracle": 7,
+    "0.95:old_below_current:C": 0,
+    "0.95:old_below_current:S": 0,
+    "0.95:old_below_current:T": 0,
+    "0.95:old_below_current:T-C:gain": 0,
+    "0.95:old_below_current:T-C:loss": 0,
+    "0.95:old_below_current:T-S:gain": 0,
+    "0.95:old_below_current:T-S:loss": 0,
+    "0.95:old_below_current:denominator": 1271,
+    "0.95:old_below_current:lattice_oracle": 2,
+    "0.95:old_missing_50:C": 0,
+    "0.95:old_missing_50:S": 0,
+    "0.95:old_missing_50:T": 0,
+    "0.95:old_missing_50:T-C:gain": 0,
+    "0.95:old_missing_50:T-C:loss": 0,
+    "0.95:old_missing_50:T-S:gain": 0,
+    "0.95:old_missing_50:T-S:loss": 0,
+    "0.95:old_missing_50:denominator": 34,
+    "0.95:old_missing_50:lattice_oracle": 0,
+    "0.95:old_missing_50_small:C": 0,
+    "0.95:old_missing_50_small:S": 0,
+    "0.95:old_missing_50_small:T": 0,
+    "0.95:old_missing_50_small:T-C:gain": 0,
+    "0.95:old_missing_50_small:T-C:loss": 0,
+    "0.95:old_missing_50_small:T-S:gain": 0,
+    "0.95:old_missing_50_small:T-S:loss": 0,
+    "0.95:old_missing_50_small:denominator": 24,
+    "0.95:old_missing_50_small:lattice_oracle": 0,
+    "0.9:all:C": 0,
+    "0.9:all:S": 0,
+    "0.9:all:T": 3,
+    "0.9:all:T-C:gain": 3,
+    "0.9:all:T-C:loss": 0,
+    "0.9:all:T-S:gain": 3,
+    "0.9:all:T-S:loss": 0,
+    "0.9:all:denominator": 1517,
+    "0.9:all:lattice_oracle": 36,
+    "0.9:old_below_current:C": 0,
+    "0.9:old_below_current:S": 0,
+    "0.9:old_below_current:T": 0,
+    "0.9:old_below_current:T-C:gain": 0,
+    "0.9:old_below_current:T-C:loss": 0,
+    "0.9:old_below_current:T-S:gain": 0,
+    "0.9:old_below_current:T-S:loss": 0,
+    "0.9:old_below_current:denominator": 948,
+    "0.9:old_below_current:lattice_oracle": 5,
+    "0.9:old_missing_50:C": 0,
+    "0.9:old_missing_50:S": 0,
+    "0.9:old_missing_50:T": 0,
+    "0.9:old_missing_50:T-C:gain": 0,
+    "0.9:old_missing_50:T-C:loss": 0,
+    "0.9:old_missing_50:T-S:gain": 0,
+    "0.9:old_missing_50:T-S:loss": 0,
+    "0.9:old_missing_50:denominator": 34,
+    "0.9:old_missing_50:lattice_oracle": 0,
+    "0.9:old_missing_50_small:C": 0,
+    "0.9:old_missing_50_small:S": 0,
+    "0.9:old_missing_50_small:T": 0,
+    "0.9:old_missing_50_small:T-C:gain": 0,
+    "0.9:old_missing_50_small:T-C:loss": 0,
+    "0.9:old_missing_50_small:T-S:gain": 0,
+    "0.9:old_missing_50_small:T-S:loss": 0,
+    "0.9:old_missing_50_small:denominator": 24,
+    "0.9:old_missing_50_small:lattice_oracle": 0,
+    "all_GT": 1517,
+    "count:C": 2302,
+    "count:S": 2302,
+    "count:T": 2302,
+    "old_missing_.50": 34,
+    "old_missing_small_.50": 24
+  },
+  "mAP_or_TP": false,
+  "receipt": {
+    "B_old_predictions_read": false,
+    "RSS_KiB": 129188,
+    "anchors_from_cached_DINO_not_detector": true,
+    "cache_checks_sha": "30923e48277090ef1d6b857f24a34b36665394c9f9a8965ae4dec43f73ac67f5",
+    "cache_shards": 67,
+    "candidate_sha": "104f2aa5d9d29b141264249ae9359945ffae9bbcc205fbc5a380ab12df1117ae",
+    "counts": {
+      "geometric_available_C": 2857,
+      "geometric_available_S": 3008,
+      "geometric_available_T": 2866,
+      "matched_capacity": 2302
+    },
+    "cpu_seconds": 28.478677556,
+    "images": 192,
+    "labels_read": false,
+    "model_source_manifest_sha": "7f4ba439efcf2bba3b058f3fad35bf7cedb0eb2ffb9b20b1d80e51e08199c43a",
+    "numerics": "scipy subset",
+    "only_Train1400_ids": true,
+    "wall_seconds": 29.525274477986386
+  },
+  "scene_net_sign": {
+    "0.5:all:T-C": {
+      "gain": 43,
+      "loss": 14
+    },
+    "0.5:all:T-S": {
+      "gain": 45,
+      "loss": 1
+    },
+    "0.5:old_below_current:T-C": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.5:old_below_current:T-S": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.5:old_missing_50:T-C": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.5:old_missing_50:T-S": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.5:old_missing_50_small:T-C": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.5:old_missing_50_small:T-S": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.75:all:T-C": {
+      "gain": 19,
+      "loss": 4
+    },
+    "0.75:all:T-S": {
+      "gain": 21,
+      "loss": 0
+    },
+    "0.75:old_below_current:T-C": {
+      "gain": 1,
+      "loss": 0
+    },
+    "0.75:old_below_current:T-S": {
+      "gain": 1,
+      "loss": 0
+    },
+    "0.75:old_missing_50:T-C": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.75:old_missing_50:T-S": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.75:old_missing_50_small:T-C": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.75:old_missing_50_small:T-S": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.85:all:T-C": {
+      "gain": 6,
+      "loss": 0
+    },
+    "0.85:all:T-S": {
+      "gain": 6,
+      "loss": 0
+    },
+    "0.85:old_below_current:T-C": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.85:old_below_current:T-S": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.85:old_missing_50:T-C": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.85:old_missing_50:T-S": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.85:old_missing_50_small:T-C": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.85:old_missing_50_small:T-S": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.95:all:T-C": {
+      "gain": 2,
+      "loss": 0
+    },
+    "0.95:all:T-S": {
+      "gain": 2,
+      "loss": 0
+    },
+    "0.95:old_below_current:T-C": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.95:old_below_current:T-S": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.95:old_missing_50:T-C": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.95:old_missing_50:T-S": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.95:old_missing_50_small:T-C": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.95:old_missing_50_small:T-S": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.9:all:T-C": {
+      "gain": 3,
+      "loss": 0
+    },
+    "0.9:all:T-S": {
+      "gain": 3,
+      "loss": 0
+    },
+    "0.9:old_below_current:T-C": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.9:old_below_current:T-S": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.9:old_missing_50:T-C": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.9:old_missing_50:T-S": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.9:old_missing_50_small:T-C": {
+      "gain": 0,
+      "loss": 0
+    },
+    "0.9:old_missing_50_small:T-S": {
+      "gain": 0,
+      "loss": 0
+    }
+  },
+  "scenes": {
+    "0.5:all:C": 24,
+    "0.5:all:S": 12,
+    "0.5:all:T": 54,
+    "0.5:all:T-C:gain": 45,
+    "0.5:all:T-C:loss": 15,
+    "0.5:all:T-S:gain": 45,
+    "0.5:all:T-S:loss": 1,
+    "0.5:all:denominator": 192,
+    "0.5:all:lattice_oracle": 183,
+    "0.5:old_below_current:denominator": 23,
+    "0.5:old_below_current:lattice_oracle": 5,
+    "0.5:old_missing_50:denominator": 23,
+    "0.5:old_missing_50:lattice_oracle": 5,
+    "0.5:old_missing_50_small:denominator": 16,
+    "0.75:all:C": 5,
+    "0.75:all:T": 21,
+    "0.75:all:T-C:gain": 19,
+    "0.75:all:T-C:loss": 4,
+    "0.75:all:T-S:gain": 21,
+    "0.75:all:denominator": 192,
+    "0.75:all:lattice_oracle": 119,
+    "0.75:old_below_current:T": 1,
+    "0.75:old_below_current:T-C:gain": 1,
+    "0.75:old_below_current:T-S:gain": 1,
+    "0.75:old_below_current:denominator": 102,
+    "0.75:old_below_current:lattice_oracle": 12,
+    "0.75:old_missing_50:denominator": 23,
+    "0.75:old_missing_50:lattice_oracle": 2,
+    "0.75:old_missing_50_small:denominator": 16,
+    "0.85:all:T": 6,
+    "0.85:all:T-C:gain": 6,
+    "0.85:all:T-S:gain": 6,
+    "0.85:all:denominator": 192,
+    "0.85:all:lattice_oracle": 64,
+    "0.85:old_below_current:denominator": 137,
+    "0.85:old_below_current:lattice_oracle": 7,
+    "0.85:old_missing_50:denominator": 23,
+    "0.85:old_missing_50:lattice_oracle": 1,
+    "0.85:old_missing_50_small:denominator": 16,
+    "0.95:all:T": 2,
+    "0.95:all:T-C:gain": 2,
+    "0.95:all:T-S:gain": 2,
+    "0.95:all:denominator": 192,
+    "0.95:all:lattice_oracle": 7,
+    "0.95:old_below_current:denominator": 175,
+    "0.95:old_below_current:lattice_oracle": 2,
+    "0.95:old_missing_50:denominator": 23,
+    "0.95:old_missing_50_small:denominator": 16,
+    "0.9:all:T": 3,
+    "0.9:all:T-C:gain": 3,
+    "0.9:all:T-S:gain": 3,
+    "0.9:all:denominator": 192,
+    "0.9:all:lattice_oracle": 30,
+    "0.9:old_below_current:denominator": 157,
+    "0.9:old_below_current:lattice_oracle": 5,
+    "0.9:old_missing_50:denominator": 23,
+    "0.9:old_missing_50_small:denominator": 16,
+    "all_GT": 192,
+    "old_missing_.50": 23,
+    "old_missing_small_.50": 16
+  },
+  "score_RSS_KiB": 336216,
+  "score_cpu_sec": 1.359699365,
+  "score_wall_sec": 1.2618111839983612
+}
