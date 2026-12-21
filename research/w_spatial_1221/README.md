@@ -16,6 +16,10 @@ TX source, checkpoints, CPU canaries, logs, H600 exports and scores belong entir
 
 The real training geometric audit and one Train1400 image native equivalence are in evidence/. Audit verifies 8 transformed image/arm exposures (two flips), unchanged labels/count/identity, exact identity for inactive images, reversible coordinate mapping, and real inverse bilinear pixel agreement. Both W and original E10 EMA id and hflip on the genuine training image return exactly the same 300 ordered rows per view, no H600 inference. Test1000 was never accessed.
 
+## Realized Train1400 geometry dose (read only)
+
+The frozen sampler produced 2,800 image exposures. Exactly 795 images qualified and were warped once per arm, of which 410 were actually flipped. Their 3,840 original small boxes had median area multiplier **2.432× in W-T, 0.691× in W-S** (enlarged 3,840 vs 303). The 4,528 other boxes in the same views changed by 1.256× versus 0.776× at the median. The density-shift control therefore controls for image transform construction and the exposure schedule, but **not** for true small-object scale: a T-vs-S win alone could simply reflect degradation of S, so the ordinary O anchor is necessary. These are geometric doses, not detection outcomes or evidence about H600; no H600 file/label read.
+
 ## CPU canary sequence
 
 Run one process at a time and prefer production/Q/D when actual resources are tight. W arm artifacts isolate all logs and outputs. From canonical checkout, with CUDA hidden:
