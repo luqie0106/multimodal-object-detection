@@ -1,0 +1,191 @@
+{
+  "B_annotation_audit": {
+    "raw_miss": 169,
+    "clipped_miss": 168,
+    "became_hit": 1,
+    "became_miss": 0,
+    "clipped_boxes": 145
+  },
+  "eligible_images": 795,
+  "train_gt": 10389,
+  "max_roundtrip_error_px": 5.471179065352771e-13,
+  "small": {
+    "n": 3840,
+    "scenes": 373,
+    "classes": 12,
+    "cells_median": [
+      13,
+      9,
+      30
+    ],
+    "cells_under4": [
+      360,
+      678,
+      73
+    ],
+    "area_ratio_median": [
+      0.6912360469048298,
+      2.43199768723767
+    ],
+    "area_below_half": [
+      455,
+      0
+    ],
+    "aspect_factor_p95": [
+      1.7396713151238616,
+      1.6017185410372041
+    ],
+    "T_more_than_S": 3787,
+    "T_less_than_S": 15
+  },
+  "other_on_affected_images": {
+    "n": 4528,
+    "scenes": 354,
+    "classes": 12,
+    "cells_median": [
+      88,
+      80,
+      112
+    ],
+    "cells_under4": [
+      0,
+      0,
+      0
+    ],
+    "area_ratio_median": [
+      0.775775376065308,
+      1.255773589656388
+    ],
+    "area_below_half": [
+      157,
+      11
+    ],
+    "aspect_factor_p95": [
+      1.989637267313308,
+      2.220345338321207
+    ],
+    "T_more_than_S": 3237,
+    "T_less_than_S": 1153
+  },
+  "B_no_geometry_50": {
+    "n": 168,
+    "scenes": 56,
+    "classes": 10,
+    "cells_median": [
+      12,
+      6,
+      24
+    ],
+    "cells_under4": [
+      36,
+      51,
+      16
+    ],
+    "area_ratio_median": [
+      0.7281829361939057,
+      1.8716745781005664
+    ],
+    "area_below_half": [
+      31,
+      0
+    ],
+    "aspect_factor_p95": [
+      1.7991367757460852,
+      1.8431237824233109
+    ],
+    "T_more_than_S": 140,
+    "T_less_than_S": 12
+  },
+  "B_no_geometry_50_small": {
+    "n": 112,
+    "scenes": 42,
+    "classes": 9,
+    "cells_median": [
+      5,
+      4,
+      10
+    ],
+    "cells_under4": [
+      36,
+      51,
+      16
+    ],
+    "area_ratio_median": [
+      0.7018022291284384,
+      2.096681642132273
+    ],
+    "area_below_half": [
+      27,
+      0
+    ],
+    "aspect_factor_p95": [
+      1.7762549350179233,
+      1.6399499270371993
+    ],
+    "T_more_than_S": 108,
+    "T_less_than_S": 3
+  },
+  "B_middle_small": {
+    "n": 711,
+    "scenes": 137,
+    "classes": 11,
+    "cells_median": [
+      10,
+      6,
+      24
+    ],
+    "cells_under4": [
+      107,
+      185,
+      24
+    ],
+    "area_ratio_median": [
+      0.6789353032523572,
+      2.404785854385395
+    ],
+    "area_below_half": [
+      99,
+      0
+    ],
+    "aspect_factor_p95": [
+      1.7627232319271708,
+      1.5542922480508714
+    ],
+    "T_more_than_S": 699,
+    "T_less_than_S": 3
+  },
+  "B_fine_small": {
+    "n": 932,
+    "scenes": 163,
+    "classes": 11,
+    "cells_median": [
+      14,
+      10,
+      35
+    ],
+    "cells_under4": [
+      65,
+      138,
+      9
+    ],
+    "area_ratio_median": [
+      0.6759977893304072,
+      2.50260833868943
+    ],
+    "area_below_half": [
+      106,
+      0
+    ],
+    "aspect_factor_p95": [
+      1.7784175447913182,
+      1.5553407605223302
+    ],
+    "T_more_than_S": 924,
+    "T_less_than_S": 4
+  },
+  "mode": "warp",
+  "elapsed_s": 3.0677236880001146,
+  "maxrss_kib": 871112,
+  "torch": "2.7.1+cu128",
+  "cuda_initialized": false
+}

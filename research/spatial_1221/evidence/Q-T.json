@@ -1,0 +1,40 @@
+{
+  "sampler_index": 7000,
+  "diagnosis_only": true,
+  "loss": 16.630884170532227,
+  "norm": 149.90182495117188,
+  "adam_states": 543,
+  "stem_max_update": 0.0000015236437320709229,
+  "ema_moved": true,
+  "replay": [
+    {
+      "gt": 3,
+      "positives": 30,
+      "touched": 9,
+      "distinct": 3,
+      "small": 2,
+      "small_touched": 2,
+      "orig75": 0,
+      "new75": 4,
+      "removed75": 0,
+      "max_iou_diff": 0
+    },
+    {
+      "gt": 10,
+      "positives": 100,
+      "touched": 30,
+      "distinct": 10,
+      "small": 2,
+      "small_touched": 2,
+      "orig75": 0,
+      "new75": 26,
+      "removed75": 0,
+      "max_iou_diff": 0
+    }
+  ],
+  "mode": "Q-T",
+  "elapsed_s": 60.31288964199484,
+  "maxrss_kib": 6951124,
+  "torch": "2.7.1+cu128",
+  "cuda_initialized": false
+}
