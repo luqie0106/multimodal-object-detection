@@ -1,0 +1,185 @@
+{
+  "mode": "TX real CPU only",
+  "step1": {
+    "updates": 1,
+    "attempted_batches": 1,
+    "from_step": 0,
+    "wall_s": 10.550219793018186,
+    "lr": 0.0002,
+    "restored": false,
+    "edges": [
+      12376,
+      27144
+    ],
+    "true_vs_misaligned_diff": 39520,
+    "feature_key": "1",
+    "feature_shape": [
+      2,
+      256,
+      72,
+      128
+    ],
+    "gt_count": 14,
+    "arms": {
+      "C": {
+        "loss": 0.16226358711719513,
+        "objectness": 0.05179355666041374,
+        "reg": 0.11047003418207169,
+        "grad": 0.006237279158085585,
+        "update": 0.00019999720097985119
+      },
+      "S": {
+        "loss": 0.16226358711719513,
+        "objectness": 0.05179355666041374,
+        "reg": 0.11047003418207169,
+        "grad": 0.006086989771574736,
+        "update": 0.00019999723008368164
+      },
+      "T": {
+        "loss": 0.16226358711719513,
+        "objectness": 0.05179355666041374,
+        "reg": 0.11047003418207169,
+        "grad": 0.006382197141647339,
+        "update": 0.00019999711366835982
+      }
+    },
+    "reserved": 0,
+    "allocated": 0,
+    "host_peak_mib": 1561.48828125
+  },
+  "step2": {
+    "updates": 2,
+    "attempted_batches": 2,
+    "from_step": 1,
+    "wall_s": 10.38214349700138,
+    "lr": 0.0002,
+    "restored": true,
+    "edges": [
+      45280,
+      18948
+    ],
+    "true_vs_misaligned_diff": 64228,
+    "feature_key": "1",
+    "feature_shape": [
+      2,
+      256,
+      72,
+      128
+    ],
+    "gt_count": 3,
+    "arms": {
+      "C": {
+        "loss": 0.024282991886138916,
+        "objectness": 0.019683880731463432,
+        "reg": 0.004599110223352909,
+        "grad": 0.0162444356828928,
+        "update": 0.00020026623678859323
+      },
+      "S": {
+        "loss": 0.024289697408676147,
+        "objectness": 0.01969001814723015,
+        "reg": 0.0045996797271072865,
+        "grad": 0.016219068318605423,
+        "update": 0.00020025671983603388
+      },
+      "T": {
+        "loss": 0.024283360689878464,
+        "objectness": 0.01968417875468731,
+        "reg": 0.004599182866513729,
+        "grad": 0.016181640326976776,
+        "update": 0.00020026043057441711
+      }
+    },
+    "reserved": 0,
+    "allocated": 0,
+    "host_peak_mib": 1544.15234375
+  },
+  "independent_reads": [
+    {
+      "outcome": "DEPTH_CST_INDEPENDENT_FULL_READ",
+      "sha256": "4d12626726d4574d4c3d9e34764aee8e754fe1eb9b2e7b87eaf74f89a233d1ee",
+      "updates": 1,
+      "device": "cpu",
+      "attempted_batches": 1,
+      "same_map": true,
+      "optimizer_slots": {
+        "C": 5,
+        "S": 5,
+        "T": 5
+      }
+    },
+    {
+      "outcome": "DEPTH_CST_INDEPENDENT_FULL_READ",
+      "sha256": "fc693e73a893a4a6c51fdee24a7070cba3c9a1cf5dc2b2e234aadc365a63a8c6",
+      "updates": 2,
+      "device": "cpu",
+      "attempted_batches": 2,
+      "same_map": true,
+      "optimizer_slots": {
+        "C": 5,
+        "S": 5,
+        "T": 5
+      }
+    }
+  ],
+  "native_readout": {
+    "outcome": "DEPTH_CST_CPU_FORMAL_READOUT",
+    "frozen_E5": "5dbd68eec9dd39a4bf3ec5100545016cac3cf46dda3ab31eb1fef800d915a9d1",
+    "ckpt": "fc693e73a893a4a6c51fdee24a7070cba3c9a1cf5dc2b2e234aadc365a63a8c6",
+    "zero_gpu": true,
+    "rendered_images": 2,
+    "edges": [
+      12376,
+      27144
+    ],
+    "effective_feature_delta": {
+      "C": [
+        0.00715947151184082,
+        0.006873577833175659
+      ],
+      "S": [
+        0.0071229636669158936,
+        0.007362142205238342
+      ],
+      "T": [
+        0.006219804286956787,
+        0.006691545248031616
+      ]
+    },
+    "native_f_rows": [
+      300,
+      205
+    ],
+    "native_current_rows": {
+      "C": [
+        300,
+        205
+      ],
+      "S": [
+        300,
+        205
+      ],
+      "T": [
+        300,
+        205
+      ]
+    },
+    "no_H600_labels": true,
+    "reserved": 0,
+    "allocated": 0,
+    "host_peak_mib": 1724.78515625
+  },
+  "natural_no_native_depth": {
+    "outcome": "REAL_TRAIN1400_NO_NATIVE_DEPTH_FALLBACK",
+    "images": 2,
+    "cst_exact_equal_F": true,
+    "zero_edge_counts": [
+      0,
+      0
+    ],
+    "complete_native_comparison": true,
+    "no_gpu": true,
+    "no_h600_labels": true,
+    "wall_s": 25.72510921501089
+  }
+}
