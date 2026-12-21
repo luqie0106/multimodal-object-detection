@@ -1,0 +1,137 @@
+{
+ "op": "frozen Mask E5 backbone\uff0bRPN\u2192native head, depth relational P3 CPU",
+ "valid_shape": [
+  2,
+  256,
+  72,
+  128
+ ],
+ "train_batch": 2,
+ "frozen_native_identity": true,
+ "arm_depth_edges": 39520,
+ "graph_intervened_edges": 39520,
+ "pos_lattice_offset": 2,
+ "feature": "1",
+ "arm_results": {
+  "C": {
+   "grad_norm": [
+    0.006237279158085585,
+    0.00409524654969573
+   ],
+   "feature_delta": [
+    0.0,
+    0.004387705586850643
+   ],
+   "steps": [
+    {
+     "loss": 0.16226358711719513,
+     "objectness": 0.05179355666041374,
+     "regression": 0.11047003418207169
+    },
+    {
+     "loss": 0.1516111046075821,
+     "objectness": 0.041174087673425674,
+     "regression": 0.11043702065944672
+    }
+   ],
+   "proposal_rows": [
+    256,
+    256
+   ],
+   "changed_proposal_geometry": [
+    false,
+    true
+   ],
+   "native_rows": [
+    300,
+    205
+   ],
+   "changed_native_rows": [
+    false,
+    true
+   ],
+   "out_weight_sha256": "571e563f3da4769191b3a1e0015840ab3751599b366befe4e48499f39387a0d8"
+  },
+  "T": {
+   "grad_norm": [
+    0.006382197141647339,
+    0.0041486527770757675
+   ],
+   "feature_delta": [
+    0.0,
+    0.004388616420328617
+   ],
+   "steps": [
+    {
+     "loss": 0.16226358711719513,
+     "objectness": 0.05179355666041374,
+     "regression": 0.11047003418207169
+    },
+    {
+     "loss": 0.15161080658435822,
+     "objectness": 0.04117410257458687,
+     "regression": 0.11043670773506165
+    }
+   ],
+   "proposal_rows": [
+    256,
+    256
+   ],
+   "changed_proposal_geometry": [
+    false,
+    true
+   ],
+   "native_rows": [
+    300,
+    205
+   ],
+   "changed_native_rows": [
+    false,
+    true
+   ],
+   "out_weight_sha256": "789ecc54035145b8d2184588637ae8f678d689e297e003a1550428bbdfe6f09b"
+  },
+  "S": {
+   "grad_norm": [
+    0.006086989771574736,
+    0.004165480844676495
+   ],
+   "feature_delta": [
+    0.0,
+    0.004381448030471802
+   ],
+   "steps": [
+    {
+     "loss": 0.16226358711719513,
+     "objectness": 0.05179355666041374,
+     "regression": 0.11047003418207169
+    },
+    {
+     "loss": 0.15160857141017914,
+     "objectness": 0.041174113750457764,
+     "regression": 0.11043445765972137
+    }
+   ],
+   "proposal_rows": [
+    256,
+    256
+   ],
+   "changed_proposal_geometry": [
+    false,
+    true
+   ],
+   "native_rows": [
+    300,
+    205
+   ],
+   "changed_native_rows": [
+    false,
+    true
+   ],
+   "out_weight_sha256": "1776ac74389ff55b4c90796a19a070040c5f0cdca963536ac2e79c6e97dc17d5"
+  }
+ },
+ "formal_gpu": false,
+ "wall_s": 38.40589146799175,
+ "peak_rss_gib": 1.6593971252441406
+}
