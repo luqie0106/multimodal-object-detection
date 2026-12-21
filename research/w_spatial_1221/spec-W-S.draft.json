@@ -1,0 +1,85 @@
+{
+  "id": "dot62-h2-w-spatial-20261221a-w-s",
+  "authorized": false,
+  "authorization": "PENDING_OWNER_GPU_APPROVAL",
+  "directory": "/home/luqie/.local/share/mmd-q-ssd-20261221/W-spatial-20261221/W-S/r5",
+  "cwd": "/home/luqie/projects/mmd",
+  "gpu": true,
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONHOME": "",
+    "PYTHONPATH": "",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "stages": [
+    {
+      "name": "train_e11",
+      "argv": [
+        "/home/luqie/miniconda3/envs/fusion/bin/python",
+        "-Bu",
+        "/home/luqie/.local/share/mmd-q-ssd-20261221/W-spatial-20261221/source/w_driver.py",
+        "train",
+        "W-S",
+        "7000",
+        "7700"
+      ],
+      "resume_argv": [
+        "/home/luqie/miniconda3/envs/fusion/bin/python",
+        "-Bu",
+        "/home/luqie/.local/share/mmd-q-ssd-20261221/W-spatial-20261221/source/w_driver.py",
+        "train",
+        "W-S",
+        "7000",
+        "7700"
+      ]
+    },
+    {
+      "name": "train_e12_verified_resume",
+      "argv": [
+        "/home/luqie/miniconda3/envs/fusion/bin/python",
+        "-Bu",
+        "/home/luqie/.local/share/mmd-q-ssd-20261221/W-spatial-20261221/source/w_driver.py",
+        "train",
+        "W-S",
+        "7700",
+        "8400"
+      ],
+      "resume_argv": [
+        "/home/luqie/miniconda3/envs/fusion/bin/python",
+        "-Bu",
+        "/home/luqie/.local/share/mmd-q-ssd-20261221/W-spatial-20261221/source/w_driver.py",
+        "train",
+        "W-S",
+        "7700",
+        "8400"
+      ]
+    },
+    {
+      "name": "h600_blind_native_id_hflip",
+      "argv": [
+        "/home/luqie/miniconda3/envs/fusion/bin/python",
+        "-Bu",
+        "/home/luqie/.local/share/mmd-q-ssd-20261221/W-spatial-20261221/source/w_driver.py",
+        "export",
+        "W-S"
+      ],
+      "resume_argv": [
+        "/home/luqie/miniconda3/envs/fusion/bin/python",
+        "-Bu",
+        "/home/luqie/.local/share/mmd-q-ssd-20261221/W-spatial-20261221/source/w_driver.py",
+        "export",
+        "W-S"
+      ]
+    }
+  ],
+  "terminal_receipt": "/home/luqie/.local/share/mmd-q-ssd-20261221/W-spatial-20261221/W-S/complete.json",
+  "complete_outcomes": [
+    "W_SPATIAL_H600_COMPLETE"
+  ],
+  "after": [],
+  "requires_artifacts": []
+}
