@@ -1,0 +1,122 @@
+{
+ "authorization": "GPU_NOT_AUTHORIZED",
+ "authorized": false,
+ "cwd": "/home/luqie/projects/mmd",
+ "id": "dot62-h2-d-spatial-20261221a-d-t",
+ "directory": "/home/luqie/.local/share/mmd-q-ssd-20261221/D-spatial-20261221/formal/D-T/fifo",
+ "gpu": true,
+ "env": {
+  "CUDA_VISIBLE_DEVICES": "",
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "PYTHONNOUSERSITE": "1",
+  "PYTHONHOME": "",
+  "PYTHONPATH": ""
+ },
+ "stages": [
+  {
+   "name": "first32_verified",
+   "argv": [
+    "/home/luqie/miniconda3/envs/fusion/bin/python",
+    "-Bu",
+    "/home/luqie/.local/share/mmd-q-ssd-20261221/D-spatial-20261221/source/entry.py",
+    "stage",
+    "D-T",
+    "7000",
+    "7032",
+    "cuda"
+   ],
+   "resume_argv": [
+    "/home/luqie/miniconda3/envs/fusion/bin/python",
+    "-Bu",
+    "/home/luqie/.local/share/mmd-q-ssd-20261221/D-spatial-20261221/source/entry.py",
+    "stage",
+    "D-T",
+    "7000",
+    "7032",
+    "cuda"
+   ]
+  },
+  {
+   "name": "e11_from32",
+   "argv": [
+    "/home/luqie/miniconda3/envs/fusion/bin/python",
+    "-Bu",
+    "/home/luqie/.local/share/mmd-q-ssd-20261221/D-spatial-20261221/source/entry.py",
+    "stage",
+    "D-T",
+    "7032",
+    "7700",
+    "cuda"
+   ],
+   "resume_argv": [
+    "/home/luqie/miniconda3/envs/fusion/bin/python",
+    "-Bu",
+    "/home/luqie/.local/share/mmd-q-ssd-20261221/D-spatial-20261221/source/entry.py",
+    "stage",
+    "D-T",
+    "7032",
+    "7700",
+    "cuda"
+   ]
+  },
+  {
+   "name": "e12_verified_resume",
+   "argv": [
+    "/home/luqie/miniconda3/envs/fusion/bin/python",
+    "-Bu",
+    "/home/luqie/.local/share/mmd-q-ssd-20261221/D-spatial-20261221/source/entry.py",
+    "stage",
+    "D-T",
+    "7700",
+    "8400",
+    "cuda"
+   ],
+   "resume_argv": [
+    "/home/luqie/miniconda3/envs/fusion/bin/python",
+    "-Bu",
+    "/home/luqie/.local/share/mmd-q-ssd-20261221/D-spatial-20261221/source/entry.py",
+    "stage",
+    "D-T",
+    "7700",
+    "8400",
+    "cuda"
+   ]
+  },
+  {
+   "name": "h600_id_hflip",
+   "argv": [
+    "/home/luqie/miniconda3/envs/fusion/bin/python",
+    "-Bu",
+    "/home/luqie/.local/share/mmd-q-ssd-20261221/D-spatial-20261221/source/entry.py",
+    "export",
+    "D-T",
+    "cuda"
+   ],
+   "resume_argv": [
+    "/home/luqie/miniconda3/envs/fusion/bin/python",
+    "-Bu",
+    "/home/luqie/.local/share/mmd-q-ssd-20261221/D-spatial-20261221/source/entry.py",
+    "export",
+    "D-T",
+    "cuda"
+   ]
+  }
+ ],
+ "after": [],
+ "requires_artifacts": [],
+ "complete_outcomes": [
+  "D_SPATIAL_NATIVE_H600_COMPLETE"
+ ],
+ "terminal_receipt": "/home/luqie/.local/share/mmd-q-ssd-20261221/D-spatial-20261221/formal/D-T/complete.json",
+ "D_frozen_contract": "adb5ecc70e1f27de70f0e39a0dff29bdf3efab6a",
+ "D_source_sha256": {
+  "entry.py": "7684a0b280cb3825d1df2dc61b3fe7c043acf23e06f56665dc959ff6b4a18f18",
+  "detail.py": "20d74e2a9f48e1e3afb7b488799f7f69fb6d9cb9595ab0652df121b3604aee4c",
+  "train_step.py": "016d28c0601105d0b7b5922e39c094d9b71c59212ce8e2d760a9b7e0795c346f",
+  "spatial.py": "7699bafe3d90663eee603ab7d35516f7f953302018bb26e018db8cc03c50e96a",
+  "score.py": "dce65e68f42f5ed11f14ce198cf7371e0c3fedd55ab32b6ed5f303849d57ffc0"
+ }
+}

@@ -1,0 +1,298 @@
+{
+ "outcome": "D_BOTH_REAL_CPU_UPDATE_RESUME_AND_EMA_NATIVE_PATH",
+ "both_arms_same_two_actual_train1400_batches": true,
+ "label_rows_or_ids_disclosed": false,
+ "gpu_used": false,
+ "gpu_rng_live_restore_tested": false,
+ "H600_full_export_scored": false,
+ "evidence": {
+  "D-T": {
+   "actual_updates": {
+    "7001": {
+     "step": 7001,
+     "shape": {
+      "stem": [
+       2,
+       192,
+       256,
+       256
+      ],
+      "in": [
+       2,
+       500,
+       32
+      ],
+      "out": [
+       2,
+       500,
+       256
+      ],
+      "calls": 1,
+      "max_delta": 0.0
+     },
+     "restore_next_batch_verified": false,
+     "main_aux_and_ema_changes": [
+      1.5310943126678467e-06,
+      1.6810372471809387e-07,
+      1.999996811719029e-06,
+      2.567756229865381e-09
+     ],
+     "batch_identity_sha": "0f3d8d1a996518407846910e50d459a1b341d8bf086c7a5050cafff23ba3582a",
+     "main_semantic_slots": 543,
+     "base_state_tensors": 831,
+     "aux_state_tensors": 6,
+     "aux_optimizer_slots": 6,
+     "real_train_losses": 16.323888778686523,
+     "main_lr": [
+      2.3174223385588918e-06,
+      2.3174223385588918e-06,
+      9.269689354235566e-05,
+      9.269689354235566e-05,
+      0.00027809068062706696,
+      0.00027809068062706696
+     ],
+     "aux_lr": 2e-06,
+     "elapsed_update_s": 57.587661356985336,
+     "peak_producer_rss_gib": 7.280933380126953,
+     "two_distinct_processes": true,
+     "sha256": [
+      "1976bf47501024c76118f7c490c170812ca01d5e56452d5de2eb0585f9bffe88",
+      "405551d648f812cfeebdf533d5ef52ea63d4c73e7ede3b2ff31c079a7dde7829"
+     ]
+    },
+    "7002": {
+     "step": 7002,
+     "shape": {
+      "stem": [
+       2,
+       192,
+       256,
+       256
+      ],
+      "in": [
+       2,
+       498,
+       32
+      ],
+      "out": [
+       2,
+       498,
+       256
+      ],
+      "calls": 1,
+      "max_delta": 3.774829383473843e-05
+     },
+     "restore_next_batch_verified": true,
+     "main_aux_and_ema_changes": [
+      1.6652047634124756e-06,
+      1.6787089407444e-07,
+      4.0054083001450635e-06,
+      7.705813764857794e-09
+     ],
+     "batch_identity_sha": "af756338fcd7c5a21f243633202536e91ec5011fea5d4113de3503e78ed0b74e",
+     "main_semantic_slots": 543,
+     "base_state_tensors": 831,
+     "aux_state_tensors": 6,
+     "aux_optimizer_slots": 6,
+     "real_train_losses": 16.501850128173828,
+     "main_lr": [
+      2.31737033294877e-06,
+      2.31737033294877e-06,
+      9.26948133179508e-05,
+      9.26948133179508e-05,
+      0.0002780844399538524,
+      0.0002780844399538524
+     ],
+     "aux_lr": 4e-06,
+     "elapsed_update_s": 54.031810452986974,
+     "peak_producer_rss_gib": 8.548458099365234,
+     "two_distinct_processes": true,
+     "sha256": [
+      "34638714217359e72b9207ca866eada3403d4d9cc17ac964a6e79f9e54333012",
+      "ed51e51b72215d8b3489813273eabfbe095a6a48b15f4441aa6def06d05d7e0c"
+     ]
+    }
+   },
+   "cpu_native_inference": {
+    "outcome": "D_CPU_ACTUAL_AUX_EMA_BLIND_READ",
+    "frozen_base_parent_sha256": "d1b09466a0a45869d58207b8bed6b16cdfb24825b40d18a2c9e20390d52906fc",
+    "main_checkpoint_sha256": "34638714217359e72b9207ca866eada3403d4d9cc17ac964a6e79f9e54333012",
+    "detail_checkpoint_sha256": "ed51e51b72215d8b3489813273eabfbe095a6a48b15f4441aa6def06d05d7e0c",
+    "arm": "D-T",
+    "step": 7002,
+    "detail": {
+     "stem": [
+      1,
+      192,
+      256,
+      256
+     ],
+     "in": [
+      1,
+      300,
+      32
+     ],
+     "out": [
+      1,
+      300,
+      256
+     ],
+     "calls": 2,
+     "max_delta": 1.5466788738649484e-07
+    },
+    "views": {
+     "id": 300,
+     "hflip": 300
+    },
+    "blind": true,
+    "h600": false,
+    "test1000": false,
+    "no_gpu": true
+   }
+  },
+  "D-S": {
+   "actual_updates": {
+    "7001": {
+     "step": 7001,
+     "shape": {
+      "stem": [
+       2,
+       192,
+       256,
+       256
+      ],
+      "in": [
+       2,
+       500,
+       32
+      ],
+      "out": [
+       2,
+       500,
+       256
+      ],
+      "calls": 1,
+      "max_delta": 0.0
+     },
+     "restore_next_batch_verified": false,
+     "main_aux_and_ema_changes": [
+      1.5310943126678467e-06,
+      1.6810372471809387e-07,
+      1.9999959022243274e-06,
+      2.5677551196423565e-09
+     ],
+     "batch_identity_sha": "0f3d8d1a996518407846910e50d459a1b341d8bf086c7a5050cafff23ba3582a",
+     "main_semantic_slots": 543,
+     "base_state_tensors": 831,
+     "aux_state_tensors": 6,
+     "aux_optimizer_slots": 6,
+     "real_train_losses": 16.323888778686523,
+     "main_lr": [
+      2.3174223385588918e-06,
+      2.3174223385588918e-06,
+      9.269689354235566e-05,
+      9.269689354235566e-05,
+      0.00027809068062706696,
+      0.00027809068062706696
+     ],
+     "aux_lr": 2e-06,
+     "elapsed_update_s": 54.37671939798747,
+     "peak_producer_rss_gib": 8.625335693359375,
+     "two_distinct_processes": true,
+     "sha256": [
+      "1976bf47501024c76118f7c490c170812ca01d5e56452d5de2eb0585f9bffe88",
+      "ab81a6e65245cd2b2f7e5a1b164c44613591726bc7d156b5d9008f58035cb217"
+     ]
+    },
+    "7002": {
+     "step": 7002,
+     "shape": {
+      "stem": [
+       2,
+       192,
+       256,
+       256
+      ],
+      "in": [
+       2,
+       498,
+       32
+      ],
+      "out": [
+       2,
+       498,
+       256
+      ],
+      "calls": 1,
+      "max_delta": 3.488595029921271e-05
+     },
+     "restore_next_batch_verified": true,
+     "main_aux_and_ema_changes": [
+      1.6652047634124756e-06,
+      1.6787089407444e-07,
+      4.005385108030168e-06,
+      7.705779125899426e-09
+     ],
+     "batch_identity_sha": "af756338fcd7c5a21f243633202536e91ec5011fea5d4113de3503e78ed0b74e",
+     "main_semantic_slots": 543,
+     "base_state_tensors": 831,
+     "aux_state_tensors": 6,
+     "aux_optimizer_slots": 6,
+     "real_train_losses": 16.501850128173828,
+     "main_lr": [
+      2.31737033294877e-06,
+      2.31737033294877e-06,
+      9.26948133179508e-05,
+      9.26948133179508e-05,
+      0.0002780844399538524,
+      0.0002780844399538524
+     ],
+     "aux_lr": 4e-06,
+     "elapsed_update_s": 53.38660735299345,
+     "peak_producer_rss_gib": 8.600654602050781,
+     "two_distinct_processes": true,
+     "sha256": [
+      "bcf3b309436f1560a4d984c9b457f436fe750f5adfbff106c86b49dab02a272d",
+      "e2cf483e56c2d90d84a9c2e50c45b59e41c60badecbe8c845cad7902deddc594"
+     ]
+    }
+   },
+   "cpu_native_inference": {
+    "outcome": "D_CPU_ACTUAL_AUX_EMA_BLIND_READ",
+    "frozen_base_parent_sha256": "d1b09466a0a45869d58207b8bed6b16cdfb24825b40d18a2c9e20390d52906fc",
+    "main_checkpoint_sha256": "bcf3b309436f1560a4d984c9b457f436fe750f5adfbff106c86b49dab02a272d",
+    "detail_checkpoint_sha256": "e2cf483e56c2d90d84a9c2e50c45b59e41c60badecbe8c845cad7902deddc594",
+    "arm": "D-S",
+    "step": 7002,
+    "detail": {
+     "stem": [
+      1,
+      192,
+      256,
+      256
+     ],
+     "in": [
+      1,
+      300,
+      32
+     ],
+     "out": [
+      1,
+      300,
+      256
+     ],
+     "calls": 2,
+     "max_delta": 1.5531027486304083e-07
+    },
+    "views": {
+     "id": 300,
+     "hflip": 300
+    },
+    "blind": true,
+    "h600": false,
+    "test1000": false,
+    "no_gpu": true
+   }
+  }
+ }
+}
