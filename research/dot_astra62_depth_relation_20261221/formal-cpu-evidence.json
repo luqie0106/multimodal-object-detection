@@ -4,7 +4,7 @@
     "updates": 1,
     "attempted_batches": 1,
     "from_step": 0,
-    "wall_s": 10.550219793018186,
+    "wall_s": 10.176664616999915,
     "lr": 0.0002,
     "restored": false,
     "edges": [
@@ -45,13 +45,13 @@
     },
     "reserved": 0,
     "allocated": 0,
-    "host_peak_mib": 1561.48828125
+    "host_peak_mib": 1577.5546875
   },
   "step2": {
     "updates": 2,
     "attempted_batches": 2,
     "from_step": 1,
-    "wall_s": 10.38214349700138,
+    "wall_s": 10.263586032990133,
     "lr": 0.0002,
     "restored": true,
     "edges": [
@@ -92,12 +92,12 @@
     },
     "reserved": 0,
     "allocated": 0,
-    "host_peak_mib": 1544.15234375
+    "host_peak_mib": 1556.4765625
   },
   "independent_reads": [
     {
       "outcome": "DEPTH_CST_INDEPENDENT_FULL_READ",
-      "sha256": "4d12626726d4574d4c3d9e34764aee8e754fe1eb9b2e7b87eaf74f89a233d1ee",
+      "sha256": "b86bdf5d47f708a641c7e525a69c9a999e95bb07d440eebee53cc5f67da7e11e",
       "updates": 1,
       "device": "cpu",
       "attempted_batches": 1,
@@ -110,7 +110,7 @@
     },
     {
       "outcome": "DEPTH_CST_INDEPENDENT_FULL_READ",
-      "sha256": "fc693e73a893a4a6c51fdee24a7070cba3c9a1cf5dc2b2e234aadc365a63a8c6",
+      "sha256": "033a2510d51ace579dcc5289df6e34352333ffb75a729c73e1ad2bbaf4f270a7",
       "updates": 2,
       "device": "cpu",
       "attempted_batches": 2,
@@ -125,7 +125,7 @@
   "native_readout": {
     "outcome": "DEPTH_CST_CPU_FORMAL_READOUT",
     "frozen_E5": "5dbd68eec9dd39a4bf3ec5100545016cac3cf46dda3ab31eb1fef800d915a9d1",
-    "ckpt": "fc693e73a893a4a6c51fdee24a7070cba3c9a1cf5dc2b2e234aadc365a63a8c6",
+    "ckpt": "033a2510d51ace579dcc5289df6e34352333ffb75a729c73e1ad2bbaf4f270a7",
     "zero_gpu": true,
     "rendered_images": 2,
     "edges": [
@@ -164,10 +164,15 @@
         205
       ]
     },
+    "changed_proposal_rows": {
+      "C": 1,
+      "S": 1,
+      "T": 1
+    },
     "no_H600_labels": true,
     "reserved": 0,
     "allocated": 0,
-    "host_peak_mib": 1724.78515625
+    "host_peak_mib": 1699.91796875
   },
   "natural_no_native_depth": {
     "outcome": "REAL_TRAIN1400_NO_NATIVE_DEPTH_FALLBACK",

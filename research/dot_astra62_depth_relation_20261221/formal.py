@@ -35,7 +35,7 @@ def emit(f,o):write(f,lambda p:p.write(text(o)))
 def bank(f,o):write(f,lambda p:p.write(gzip.compress(text(o),compresslevel=1,mtime=0)))
 def gz(f):
     with gzip.open(f,'rb') as q:return json.load(q)
-def root(dev):return BASE/('formal' if dev=='cuda' else 'cpu-acceptance')
+def root(dev):return BASE/('formal' if dev=='cuda' else 'cpu-acceptance-v2')
 def init():
     need(Path.cwd()==R and Path(sys.executable)==PY and Path(sys.prefix)==PY.parent.parent and Path(__file__).resolve().parent==SRC,'use exact TX Fusion and NVMe source')
     de=json.loads(subprocess.check_output(['findmnt','-J','-T',str(BASE)]))['filesystems'][0]
@@ -175,7 +175,8 @@ def advance(torch,np,G,p,m,ms,opts,rows,c,n,dev):
         bt,gt=m.base.transform([x.to(dev) for x in imgs],ys)
         ws,supp,diff=geometry_batch(torch,np,g,raw,p,imgs,names_of(rows,ix),fl,bt)
         if sum(supp)==0:return None
-        need(diff>0,'true/misaligned geometry identical on effective batch')
+        # A symmetric/constant real depth sample may legally give T == S. Keep
+        # that real update; test the existence of the intervention over the dose.
         with torch.autocast('cuda',dtype=torch.bfloat16,enabled=dev=='cuda'):f=m.base.backbone(bt.tensors)
     k=use_feature(f,bt)
     outputs={}
@@ -238,6 +239,7 @@ def train(first,last,dev):
             log.write(json.dumps(val,allow_nan=False)+'\n')
             if n==startn+1 or n in (32,33,700) or n%50==0:print(json.dumps(val,allow_nan=False),flush=True)
             if n==last or n%100==0:
+                need(counts['different_total']>0,'no real/wrong graph intervention over cumulative accepted dose')
                 log.flush();os.fsync(log.fileno())
                 publish(torch,np,ms,ops,n,c,dev,dict(training_wall=time.monotonic()-t,median_s=statistics.median(durs),**clock(dev,torch)),counts)
                 if dev=='cuda' and val['reserved']>CEIL:print('observed reserved memory advisory, not an artificial CUDA OOM',flush=True)
@@ -280,7 +282,7 @@ def export(dev):
             need(old==p.ex.original(m,imgs)['vanilla'] and all(max(ge['delta'][a])>0 and len(out[a])==2 for a in ARMS) and same(m) and not torch.cuda.is_initialized(),'cold current arm/ordinary F path')
             rs=dict(outcome='DEPTH_CST_CPU_FORMAL_READOUT',frozen_E5=Mask_E5(),ckpt=sha(weights),zero_gpu=True,rendered_images=2,edges=ge['edges'],
                     effective_feature_delta=ge['delta'],native_f_rows=list(map(len,old)),native_current_rows={k:list(map(len,v)) for k,v in out.items()},
-                    changed_proposal_rows={k:sum(not torch.equal(z,t.new_tensor(s)*t.new_tensor([shape[1],shape[0],shape[1],shape[0]])) for z,t,s,shape in zip(pp,pp,ge[k],b.image_sizes,strict=True)) for k in ARMS},
+                    changed_proposal_rows={k:sum((z/z.new_tensor([shape[1],shape[0],shape[1],shape[0]])).cpu().tolist()!=s for z,s,shape in zip(pp,ge[k],b.image_sizes,strict=True)) for k in ARMS},
                     no_H600_labels=True,**clock(dev,torch))
             emit(root(dev)/'readout.json',rs);print(json.dumps(rs,allow_nan=False),flush=True);return 0
         t0=time.monotonic()
