@@ -168,6 +168,16 @@ def main(receipts,failed,smoke=False):
         d=R.paired(np,a,y)
         g=(a['winners']<0)&(y['winners']>=0);l=(a['winners']>=0)&(y['winners']<0)
         d['new_lost_by_scene_class']={str(v):dict(gain=count(g[:,i]),lost=count(l[:,i])) for i,v in enumerate(E.IOU_THRESHOLDS)}
+        # Report exact TP concentration; do not pretend nonlinear AP is additive
+        # across scenes. Summaries preserve the frozen independent scene axis.
+        def scene_concentration(added,lost):
+            adds=Counter(scenes[added]);loses=Counter(scenes[lost])
+            net=[adds[k]-loses[k] for k in adds.keys()|loses.keys()]
+            return dict(net_positive_scenes=sum(n>0 for n in net),net_negative_scenes=sum(n<0 for n in net),
+                        greatest_scene_net_gain=max([0,*net]),greatest_scene_net_loss=max([0,*(-n for n in net)]),
+                        greatest_one_scene_add=max(adds.values(),default=0),
+                        greatest_one_scene_loss=max(loses.values(),default=0))
+        d['paired_scene_tp_concentration']={str(v):scene_concentration(g[:,i],l[:,i]) for i,v in enumerate(E.IOU_THRESHOLDS)}
         groups={'small':small,'other':~small,**resolution}
         d['gt_by_size_and_original_resolution']={k:{str(t):dict(gt=int(m.sum()),gain=int((m&g[:,i]).sum()),loss=int((m&l[:,i]).sum())) for i,t in enumerate(E.IOU_THRESHOLDS)} for k,m in groups.items()}
         d['delta_novel_pp']=(y['ap'][606,:11]-a['ap'][606,:11]).tolist()
