@@ -1,0 +1,40 @@
+{
+ "CPU_updates": {},
+ "both_real_arms_persisted_read_and_resumed": false,
+ "geometry": {
+  "W-S": {
+   "active_flipped": 1,
+   "active_warp": 4,
+   "exercised_images": 12,
+   "max_real_grid_sample_rgb_diff": 7.625542717493161e-06,
+   "max_roundtrip_edge_px": 3.6017176398672746e-05
+  },
+  "W-T": {
+   "active_flipped": 1,
+   "active_warp": 4,
+   "exercised_images": 12,
+   "max_real_grid_sample_rgb_diff": 3.285749804080029e-05,
+   "max_roundtrip_edge_px": 3.000036417688534e-05
+  }
+ },
+ "geometry_sha256": "9f2155c5e27ec9b206ed63bd456a3cf5a17d8a9a1119f256ea9eced39ae0981c",
+ "native": {
+  "cpu_s": 35.161581228,
+  "cuda_used": false,
+  "ema_sha256": "d1b09466a0a45869d58207b8bed6b16cdfb24825b40d18a2c9e20390d52906fc",
+  "h600_axis_manifest_sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa",
+  "h600_images_read": 0,
+  "no_labels_passed_to_forward": true,
+  "outcome": "FROZEN_NATIVE_ID_HFLIP_BITWISE_ROWS_TRUE_TRAIN1400",
+  "raw_sha256": "5a8827d68cf43586f926412862683c5e80e042d098637337750e3677f09ce007",
+  "row_order_parity": true,
+  "rss_kib": 1440324,
+  "sizes": {
+   "hflip": 300,
+   "id": 300
+  },
+  "test1000": false,
+  "wall_s": 33.90454371101805
+ },
+ "native_sha256": "8a53d97e335055d8113e46255fecf1624a3923e4d1c2fa48071754afc2222ab2"
+}
