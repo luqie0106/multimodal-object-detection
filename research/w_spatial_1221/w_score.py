@@ -1,5 +1,5 @@
 """W CPU results: exact #315 O and frozen A, each GPU arm independently scored."""
-import ctypes,fcntl,gzip,json,math,os,resource,select,sys,time,tempfile
+import ctypes,fcntl,gzip,json,math,os,resource,select,subprocess,sys,time,tempfile
 from pathlib import Path
 from collections import Counter
 ROOT=Path.home()/'projects/mmd';RR=ROOT/'runs/research';D=Path(__file__).resolve().parent.parent;Q=ROOT/'runs/ops/training-queue/state.json'
@@ -251,19 +251,40 @@ def main(receipts,failed,smoke=False):
         native=report('single',native),pools=results,both_pools_same_gt=overlap,native_high_score_duplicate_rows={a:v[1] for a,v in diag.items()},missing=failed,zero_gpu=True,test1000=False,
         thresholds=list(E.IOU_THRESHOLDS),A_same_slot_h2_weight=4,pinned_asset_arrays=hashes,blind_seal=pre,resources=beat()))
 
+def score_waiter():
+    # This owner waits on actual R5 events but never loads the scoring banks.
+    # Each child releases NumPy / Numba / native pool memory on exit.
+    with (D/'score-worker.lock').open('a') as guard:
+        fcntl.flock(guard,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        bad={}
+        for arm in ARMS:
+            try:
+                bank,failure=wait(arm)
+                bad.update(failure)
+                if bank:
+                    r=subprocess.run([str(PY),'-Bu',__file__,'worker',arm],check=False)
+                    if r.returncode:
+                        bad[arm]='score_worker_exit_'+str(r.returncode)
+            except Exception as e:
+                import traceback
+                traceback.print_exc()
+                bad[arm]=str(e)
+        if bad:R.emit(D/('score-errors-'+str(time.time_ns())+'.json'),bad)
+        bank,failure=wait()
+        if len(bank)==2:
+            if set(bad):
+                # Explicitly retain partial per-arm outputs. A failing scorer does not silently redo the experiment.
+                return 1
+            return subprocess.run([str(PY),'-Bu',__file__,'worker','paired'],check=False).returncode
+        if not bank:R.emit(D/'no-score.json',dict(outcome='NO_FORMAL_H600_BANKS',failures=failure))
+        return int(bool(bad))
+
 if __name__=='__main__':
-    if len(sys.argv)>1 and sys.argv[1]=='smoke':main({}, {}, True)
-    else:
-        arm_errors={}
-        for a in ARMS:
-            bank,bad=wait(a)
-            if bank:
-                try:main(bank,bad)
-                except Exception as e:
-                    import traceback
-                    traceback.print_exc()
-                    arm_errors[a]=str(e)
-        if arm_errors:R.emit(D/('score-errors-'+str(time.time_ns())+'.json'),arm_errors)
-        bank,bad=wait()
-        if len(bank)==2:main(bank,bad)
-        elif not bank:R.emit(D/'no-score.json',dict(outcome='NO_FORMAL_H600_BANKS',failures=bad))
+    cmd=sys.argv[1:]
+    if cmd==['smoke']:main({}, {}, True)
+    elif cmd==[]:sys.exit(score_waiter())
+    elif len(cmd)==2 and cmd[0]=='worker' and cmd[1] in (*ARMS,'paired'):
+        bank,bad=wait(None if cmd[1]=='paired' else cmd[1])
+        N(len(bank)==(2 if cmd[1]=='paired' else 1),'no complete score banks for worker')
+        main(bank,bad)
+    else:raise ValueError('W scoring mode')

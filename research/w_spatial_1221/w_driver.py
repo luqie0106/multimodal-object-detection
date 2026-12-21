@@ -141,6 +141,7 @@ def train(arm,first,last):
     del z
     torch.cuda.synchronize()
     watch=m.backbone.backbone.stem.convs[0].conv.weight
+    e_idx=next(i for i,q in enumerate(m.parameters()) if q is watch)
     series=[];exposure=0;armroot=ART/arm
     log=armroot/f'updates-{first}.jsonl'
     if log.exists():log=log.with_name(log.name+f'.retry-{time.time_ns()}')
@@ -149,9 +150,9 @@ def train(arm,first,last):
             st=time.monotonic(); rows,flips=A.sampler(ds,n)
             from spatial import small
             batch_stats=[dict(gt=len(ys),eligible=bool((im['id']+n//700)%2==0 and
-                         small(np.array(ys,dtype=np.float64)[:,1:]).any())) for im,ys in rows]
+                         small(np.asarray(ys,dtype=np.float64).reshape(-1,5)[:,1:]).any())) for im,ys in rows]
             exposure+=sum(q['eligible'] for q in batch_stats)
-            if n==first:old=watch.detach().clone(); eold=ema[0].clone()
+            if n==first:old=watch.detach().clone(); eold=ema[e_idx].clone()
             loss,grad=update(A,fit,m,crit,o,ema,ds,arm,n,stats=None)
             torch.cuda.synchronize()
             seconds=time.monotonic()-st;series.append(seconds)
@@ -161,7 +162,7 @@ def train(arm,first,last):
                      reserved_bytes=res,allocated_bytes=torch.cuda.max_memory_allocated(),lr=[q['lr'] for q in o.param_groups])
             f.write(json.dumps(row,allow_nan=False)+'\n')
             if n==first:
-                need(not torch.equal(old,watch.detach()) and not torch.equal(eold,ema[0]),'actual backbone or EMA update missing')
+                need(not torch.equal(old,watch.detach()) and not torch.equal(eold,ema[e_idx]),'actual backbone or EMA update missing')
                 print(json.dumps({k:v for k,v in {**row,'actual_first_update':True,'from_step':first,'optimizer_slots':len(o.state),'from_sha':h}.items() if k not in ('rows','flips')},allow_nan=False),flush=True)
                 del old,eold
             if len(series)==32:
@@ -174,7 +175,7 @@ def train(arm,first,last):
               median_s=statistics.median(series[-128:]),reserved_bytes=torch.cuda.max_memory_reserved(),
               allocated_bytes=torch.cuda.max_memory_allocated(),warp_images=exposure)
     try:out(armroot/f'epoch-{last}.json',rec2)
-    except OSError as e:print('optional report failed, verified checkpoint retained',repr(e),flush=True)
+    except Exception as e:print('optional report failed, verified checkpoint retained',repr(e),flush=True)
     print(json.dumps(rec2,allow_nan=False),flush=True)
     return 75 if paused() else 0
 MAN='eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa'
