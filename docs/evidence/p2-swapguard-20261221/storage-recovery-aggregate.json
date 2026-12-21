@@ -1,0 +1,11 @@
+{
+  "stage": "I first post-E12 independent readback",
+  "original_writer_sha256": "6d71207f1fb4f21995fa92ecb4aaeb7203fa58453a2c4db893354c9480bac61f",
+  "read_audit": [
+    {"method":"ordinary file read", "sha256":"26a7e40ad9732d039469ce63ae9b6fea0a010a184b658e9e93fb3015d6bad4be"},
+    {"method":"per-file POSIX_FADV_DONTNEED and reread", "sha256":"bec52ebfbe6c85cc7a7bce46f1ff2a330fd0728aece8ac4ac0e2163f741b23ae"},
+    {"method":"per-file POSIX_FADV_DONTNEED and reread", "sha256":"6d71207f1fb4f21995fa92ecb4aaeb7203fa58453a2c4db893354c9480bac61f"}
+  ],
+  "root_cause": "undetermined; inconsistent bytes observed from the unchanged staged file on the external data path",
+  "resolution": "exact-original SHA-256 recovered on ext4, full embedded ZIP CRC and independent model/EMA/AdamW/scheduler/RNG/cursor readback; no recomputation and original failed receipt retained"
+}
