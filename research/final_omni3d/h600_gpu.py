@@ -27,7 +27,7 @@ def main():
  from cubercnn.modeling.meta_arch.rcnn3d import build_model
  torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False;assert torch.cuda.device_count()==1 and '5050' in torch.cuda.get_device_properties(0).name;torch.set_num_threads(1);cv2.setNumThreads(1);z=D/'models';cfg=z/'cubercnn_DLA34_FPN.yaml';cats=z/'category_meta.json';ck=z/'cubercnn_DLA34_FPN.pth'
  assert sha(cfg)=='8cbc9fffd7460acd4dfb967acf28ae0ecb7285c86f90e57d20a02a697631c71f' and sha(cats)=='b4c4a697313decb1d2228fa9db516738861031024532e0c2a968a183b0d21ed9' and sha(ck)=='fb60a7ae8e9b54bfac3bb46082856e5f4a06e05f3bd4f58295900ce05e5171df'
- names=json.loads(cats.read_bytes())['thing_classes'];assert set(MAP)<=set(names);c=get_cfg();get_cfg_defaults(c);c.merge_from_file(str(cfg));c.MODEL.DEVICE='cuda';c.MODEL.WEIGHTS=str(ck);c.freeze()
+ class_names=json.loads(cats.read_bytes())['thing_classes'];assert set(MAP)<=set(class_names);c=get_cfg();get_cfg_defaults(c);c.merge_from_file(str(cfg));c.MODEL.DEVICE='cuda';c.MODEL.WEIGHTS=str(ck);c.freeze()
  m=build_model(c).eval();weights=torch.load(ck,weights_only=True,map_location='cpu');s=weights.get('model',weights);q=m.load_state_dict(s,strict=False);print('readback',len(s),len(m.state_dict()),q,flush=True)
  assert not q.missing_keys and all(k in ('pixel_mean','pixel_std') or k.startswith('proposal_generator.anchor_generator.cell_anchors.') for k in q.unexpected_keys)
  tr=ResizeShortestEdge([c.INPUT.MIN_SIZE_TEST]*2,c.INPUT.MAX_SIZE_TEST);assert c.INPUT.FORMAT=='BGR';n=600;roster=[{'file':k} for k in names()];H.mkdir(exist_ok=True);out=H/'native';out.mkdir(exist_ok=True);start=time.monotonic();ledger={};ds=[]
@@ -38,7 +38,7 @@ def main():
     ts=time.monotonic();rgb=cv2.imread(str(ROOT/'datasets/Train2000/visible'/name));h,w=rgb.shape[:2];foc=2*h
     K=np.array([[foc,0,w/2],[0,foc,h/2],[0,0,1]],dtype=np.float32);im=tr.get_transform(rgb).apply_image(rgb);batch=[{'image':torch.as_tensor(im.transpose(2,0,1).copy()).float(),'height':h,'width':w,'K':K}];r=m(batch)[0]['instances'].to('cpu');rows=[];nonpositive=0
     for ci,conf,b,verts in (zip(r.pred_classes.tolist(),r.scores.tolist(),r.pred_boxes.tensor,r.pred_bbox3D) if len(r) else ()):
-     nm=names[ci]
+     nm=class_names[ci]
      if nm not in MAP:continue
      box=(b/torch.tensor([w,h,w,h])).clamp(0,1).tolist();coords=verts@torch.from_numpy(K).T
      if (coords[:,2]<=0).any():part=None;nonpositive+=1
