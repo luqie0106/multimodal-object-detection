@@ -30,6 +30,7 @@ def run():
  g=dict(vars(S),_empty=null);exec(compile(t,'pinned_score_pair.replay+verified_empty', 'exec'),g)
  result=g['replay'](banks,B.beat,o,receipt)
  return result[0],result[1]
+assert 6 in os.sched_getaffinity(0), 'official replay CPU unavailable';os.sched_setaffinity(0,{6})
 with B.LOCK.open('rb') as lock:
  print('entering real CPU replay lock',flush=True);fcntl.flock(lock,fcntl.LOCK_EX)
  if not (o/'before-labels.json').is_file():np,E=run()
