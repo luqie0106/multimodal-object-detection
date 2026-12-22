@@ -1,0 +1,3 @@
+**结论：不进 GPU。** NVIDIA ADE20K SegFormer-B2 像素本身能分出一部分目标，但该零训练连通域检测器没有提供有说服力的新增严格几何。场景隔离 B700 固定抽取 96 场景、96 图／825 个标注。T 的原生正式 12 类 mAP50–95 为 1.3293%，同图固定几何、循环错配语义与分数的 S 为 0.1556%。同一组 879 个框中，T 在 IoU .50 实际匹配 76 个，未匹配 803 个。两臂合计只找回旧三个折外流都没有 .50 几何的 **1/38 个目标**（人，两臂皆命中）；.75/.85/.90/.95 没有任何一个旧缺几何目标被找回。没有成熟双池、线上或生产结论。未调整映射、阈值、输入分辨率或源。
+
+复现：NVMe 目录 `dot-ade-native-1222`；配置与 CPU 权重固定于 [NVIDIA 原始检查点](https://huggingface.co/nvidia/segformer-b2-finetuned-ade-512-512/tree/de01bae28967510f9ddd496c60a969357195400c)。见 `blind.py` 完成图像清单封存、`score.py` 只读取封存分片与标签、并用相邻 `objects365_native_1222/verify.py` 独立验读。公式、逐阈值/类别、分片指纹分别见 `CONTRACT.md`、`audit.json`、`before-labels.json` 和 `readback.json`。不应外推至有实例分割教师或正式训练的 ADE 检测器。

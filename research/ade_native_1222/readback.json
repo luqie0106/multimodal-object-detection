@@ -1,0 +1,18 @@
+{
+  "outcome": "INDEPENDENT_AGGREGATE_AND_SHARD_READBACK_PASS",
+  "images": 96,
+  "row_counts": {
+    "T": 879,
+    "S": 879
+  },
+  "blind_manifest": "1cd20fd5365c46860a4e5c21b2598f514ddaf47792033b1cc3a4425fd9b38db2",
+  "audit_sha": "bdf94fef2ebd6d8c2ac40b7d506c4cebab4aa637813e99dec0259138086e3093",
+  "checks": [
+    "all sealed shard bytes",
+    "packed raw-row counts",
+    "class AP mean identity",
+    "10-threshold TP/FP closure",
+    "disjoint old geometry/class/covered cohorts",
+    "per-class count closure"
+  ]
+}

@@ -26,7 +26,7 @@ def run():
  h2={s:O.nms([y for y in xx if y.confidence>=.001],.70) for s,xx in h2.items()}
  tags=('O','C','OR');bank={};files={};asts=[Path(s).stem for s in inputs()[0]];assert set(asts)==set(stems)
  for k in tags:
-  zz=read(R.pin(OUT/(k+'.json.gz'),z['native_sha256'][k]));assert set(zz)==set(stems);bank[k]=E.unpack(zz)
+  zz=read(R.pin(OUT/(k+'.json.gz'),z['native_sha256'][k]));assert set(zz)==set(stems);bank[k]=O.E.unpack(zz)
  def row(bs):return [[v.category,*v.xywh,v.confidence] for v in bs]
  for p in R.P:
   O.switch(p);known=R.gz(R.pin(R.A/f'{p}-noGT.json.gz',R.P[p]))
