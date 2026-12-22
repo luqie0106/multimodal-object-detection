@@ -20,6 +20,7 @@ def env():
  a="assert not os.environ['CUDA_VISIBLE_DEVICES'] and os.sched_getaffinity(0)=={6}";b=a.replace('{6}','{2}')
  assert text.count(a)==1 and b not in text and os.sched_getaffinity(0)=={2}
  t=text.replace(a,b);sp=importlib.util.spec_from_file_location('lineage_exact_original_core_cpu2',dep);O=importlib.util.module_from_spec(sp);sys.modules[sp.name]=O;exec(compile(t,str(dep),'exec'),O.__dict__)
+ sys.path[:0]=[str(ROOT),str(m.LB)]
  L=S.mod(m.LB/'e6_mature_replay.py','lineage_l6');B=S.mod(m.LB/'lb_frozen_mature_replay.py','lineage_lb')
  l,_=L.bank(O);b=B.swb(O);ix=O.labels.index('C3')
  raw=S.gz(S.pin(m.H2/'h600/native.json.gz',m.SOURCE_PINS[m.H2/'h600/native.json.gz']))
