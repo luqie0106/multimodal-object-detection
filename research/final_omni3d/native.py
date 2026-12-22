@@ -30,7 +30,7 @@ def main():
    if not f.is_file():
     rgb=cv2.imread(str(ROOT/'datasets/Train2000/visible'/name));h,w=rgb.shape[:2];foc=2*h
     K=np.array([[foc,0,w/2],[0,foc,h/2],[0,0,1]],dtype=np.float32);im=tr.get_transform(rgb).apply_image(rgb);batch=[{'image':torch.as_tensor(im.transpose(2,0,1).copy()).float(),'height':h,'width':w,'K':K}];r=m(batch)[0]['instances'];rows=[];nonpositive=0
-    for ci,conf,b,verts in zip(r.pred_classes.tolist(),r.scores.tolist(),r.pred_boxes.tensor,r.pred_bbox3D):
+    for ci,conf,b,verts in (zip(r.pred_classes.tolist(),r.scores.tolist(),r.pred_boxes.tensor,r.pred_bbox3D) if len(r) else ()):
      nm=names[ci]
      if nm not in MAP:continue
      box=(b/torch.tensor([w,h,w,h])).clamp(0,1).tolist();coords=verts@torch.from_numpy(K).T
