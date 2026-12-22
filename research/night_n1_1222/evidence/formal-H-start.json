@@ -1,0 +1,43 @@
+{
+  "scope": "N1 formal H, not CUDA scratch",
+  "r5": {
+    "physical_position": 358,
+    "task_id": "dot-night-1222-n1-freeanchor-h",
+    "stage": "H-fit",
+    "status_at_readback": "running",
+    "pid": 598906,
+    "actual_start_beijing": "2026-12-22T23:02:22.088638+08:00",
+    "run_token_matches_pointer": true,
+    "cuda_compute_app_pid_matches": true,
+    "compute_app_snapshot_mib": 1774
+  },
+  "engine_sha256": "19c8693c57a76b5c1bc0364465e13658d52d5943bf130cc25e467c08ce60446d",
+  "target_successful_updates": 8400,
+  "observed_successful_update": 78,
+  "source_fp32": true,
+  "first32": {
+    "receipt_sha256": "8e13bf045c0bfc42c6d3642310a8b3726e5e281d544a6dcdc61a4b93c48a41c4",
+    "successful_updates": 32,
+    "median_update_seconds": 0.272469668998383,
+    "peak_reserved_bytes": 1732247552,
+    "checkpoint_sha256": "9e666f238314aabcdeec023071eb53623565d84008e0b9d7adf49839268e09f0",
+    "checkpoint_bytes": 561297521,
+    "sha256_recomputed_on_host": true,
+    "independent_cpu_reader_sha256": "0011325dde95c580dbdef04bb295efc68bb4174adb619ffd043f85ffbfc6d253",
+    "reader_scope": "formal H",
+    "reader_confirmed_step": 32,
+    "reader_confirmed_cursor": 64,
+    "optimizer_states": 65,
+    "optimizer_group_tensor_counts": {
+      "deep": 29,
+      "tower": 32,
+      "last": 4
+    },
+    "readback_has_next_sampler_and_flips": true,
+    "ema_sha256": "42fbad1de97d22e763fb152c8110eda5eb357b27df60c11aafe845ccff8b6880",
+    "committed_R5_pointer_sha256": "df6384a45516b53f32a13010407f7e2feff4aa96e4b1340e22fe8eea6bdb910f"
+  },
+  "fit_complete": false,
+  "H600_blind_export_complete": false,
+  "mature_dual_pool_score_available": false
+}
