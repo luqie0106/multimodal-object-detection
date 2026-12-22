@@ -109,7 +109,7 @@ if not SCORE_ONLY:
 # Decode target annotations strictly after the native bank has been sealed.
 sys.path.insert(0,str(R/'runs/research/astra-r7-guided-c2-paired-20261220a/source'));import census,train_ledger
 B=census.load('B');assert {x['id'] for x in B['images']}=={x['id'] for x in imgs}
-train=json.loads((R/'runs/data/mmd-r11-coco/train.json').read_bytes());le,_=train_ledger.ledger(census,train)
+train=json.loads(train_ledger.exact(R/'runs/data/mmd-r11-coco/train.json',train_ledger.TRAIN_SHA));le,_=train_ledger.ledger(census,train)
 def key(z):return int(z['category_id']),*map(float,z['bbox'])
 anno=collections.defaultdict(list)
 for a in B['annotations']:
@@ -142,7 +142,7 @@ def sub(rows):
     return metrics
 z=dict(outcome='PUBLIC_R18_THERMAL_BLIND_B700_AUDIT',count=len(roster),newly_inferred_images=infer_meta['newly_inferred_images'],independent_scene_sample=not FULL,
         scenes_with_images=len({str(S[Path(x['file_name']).stem]) for x in roster}),
-        models=dict(thermal=PIN_T,visible=PIN_O),cohort_filter='exact classes person/car/bicycle; no class remapping beyond these three',
+        models=dict(thermal=PIN_T,visible=PIN_O),cohort_filter='exact classes person/car/bicycle; any-class geometry refers only to native detections retained under this map',
         native_rows={k:sum(map(len,v.values())) for k,v in bank.items()},native_sha=sn,
         subsets={'mapped_all':sub(res),'mapped_old169':sub([r for r in res if r[2]]),'mapped_small':sub([r for r in res if r[3]])},
         per_2_images_s=infer_meta['per_2_images_s'],inference_seconds=infer_meta['inference_seconds'],phase_seconds=dur,
