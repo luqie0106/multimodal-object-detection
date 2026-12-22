@@ -7,7 +7,10 @@ H=Path.home();root=H/'projects/mmd/runs/research';o=H/'.local/share/mmd-q-ssd-20
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def read(p):return json.loads(gzip.decompress(p.read_bytes()) if p.suffix=='.gz' else p.read_bytes())
 s=read(o/'result.json');q=read(o/'before-labels.json');assert sha(o/'before-labels.json')==s['blind_seal']
-r=read(base/'complete.json');out={};rss=[]
+r=read(base/'complete.json');out={}
+ledger=root/'dot62-blank-search-20261221/mature-ledger.json'
+assert sha(ledger)=='e2a874cf29fcca6dacbf60ea5ababa9890f15ead22a408250c5a077abee897a6'
+lab=read(ledger);cls=np.array([v['c'] for v in lab]);assert len(cls)==4028
 for p in ('P2E2','P13E2'):
  z=q['predictions'][p];st=[];count=0;n=0;rows=0;sc=s['pools'][p]
  for f,label in sorted(z['batches'].items()):
@@ -25,5 +28,7 @@ for p in ('P2E2','P13E2'):
   assert abs(sum(sc['per_class_delta_pp'].values())/12-sc['delta_pp'])<1e-9
   x,y=e['winners']>=0,v['winners']>=0
   assert ((x&~y).sum(0)==sc['TP_gain']).all() and ((~x&y).sum(0)==sc['TP_loss']).all()
-  out[p]={'batches':n,'unique_images':len(set(st)),'A_bitwise_exact_images':count,'null_final_rows':rows,'gt_by_threshold':list(x.shape),'class_by_threshold':list(e['per_class'].shape),'score_npz_sha256':sha(a),'archived_baseline_npz_sha256':sha(b),'E05_class_average_and_TP_check':'PASS'}
+  assert np.array_equal(np.asarray([v[p]['wins'] for v in lab],dtype=bool),y)
+  by_class={c:{'gained':(x[cls==c]&~y[cls==c]).sum(0).tolist(),'lost':(~x[cls==c]&y[cls==c]).sum(0).tolist()} for c in s['classes']}
+  out[p]={'TP_by_class_and_iou':by_class,'batches':n,'unique_images':len(set(st)),'A_bitwise_exact_images':count,'null_final_rows':rows,'gt_by_threshold':list(x.shape),'class_by_threshold':list(e['per_class'].shape),'score_npz_sha256':sha(a),'archived_baseline_npz_sha256':sha(b),'E05_class_average_and_TP_check':'PASS'}
 print(json.dumps({'result_sha256':sha(o/'result.json'),'blind_seal_sha256':sha(o/'before-labels.json'),'independent_process':'PASS','pools':out},ensure_ascii=False,indent=2))
