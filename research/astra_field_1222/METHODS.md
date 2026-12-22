@@ -48,3 +48,5 @@ bash src/dispatch.sh origin origin_audit
 ```
 
 按前述依赖分别等待已提交单元实质完成。早期失败快照单独收在 [failures](failures/)。fields-b 因切目录后找不到相对路径退出 1，用绝对路径的 train2 恢复。replay 首次缺 CPU 6 亲和性退出 1。replay2 因本地 sed 失败产生零字节脚本，进程退出 0 而没有执行任何评分，不能算成功。replay3 才实际完成亲和性设置并进入回放。原生日志保留历史合成器零面积候选告警。没有覆盖失败收据。
+
+正式接续为 `bash src/follow_job.sh cond-pools conditionalH`、`bash src/dispatch.sh field-audit mature partsH`、`bash src/dispatch.sh tri concentration` 与 `bash src/dispatch.sh intersections intersections`。31 个单元累计约 117.73 CPU 核分钟，含提议提取、训练、推理和评分，2 个历史失败及 1 个空脚本单独标明，其余均完成。无存活计算负载，systemd 的 active/exited 表示保留退出状态。运行本目录 `python3 verify.py` 可只读核对源快照、断点记录和单模/双池统计，不重新执行推理。
