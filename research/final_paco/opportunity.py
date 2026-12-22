@@ -1,7 +1,7 @@
 """GT-only diagnosis following B96 irrevocable blind seal; never used to select readout."""
 from assemble import *
 def main():
- os.chdir(ROOT);from collections import Counter
+ os.chdir(ROOT);sys.path.insert(0,str(ROOT));from collections import Counter
  import e05_competition_eval as E
  seal=load(D/'class-seal.json');assert sha(D/'blind-B.json.gz')==seal['native_sha'];bb=cc().load('B');raw=read('B');ys=defaultdict(list);P={k:cc().load(k) for k in 'FRD'};P['F']=P['F']['rows'];fit=load(D/'fit.json')['pair_types']; rr=[]
  for a in bb['annotations']:
