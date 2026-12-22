@@ -1,0 +1,2374 @@
+{
+ "total_GT": 804,
+ "usable": 598,
+ "counts_excluded": {
+  "edge": 94,
+  "invalid_target": 74,
+  "lum_mismatch": 28,
+  "no_clean_neighbor": 10
+ },
+ "largest_scene_GT": 56,
+ "mean_abs_RGB_mean_difference_raw": 0.9568694083621808,
+ "folds": {
+  "0": {
+   "train": 365,
+   "hold": 233,
+   "rgbcontrast_train_median": 0.060526926070451736
+  },
+  "1": {
+   "train": 512,
+   "hold": 86,
+   "rgbcontrast_train_median": 0.05185695365071297
+  },
+  "2": {
+   "train": 468,
+   "hold": 130,
+   "rgbcontrast_train_median": 0.05342039465904236
+  },
+  "3": {
+   "train": 449,
+   "hold": 149,
+   "rgbcontrast_train_median": 0.0543958954513073
+  }
+ },
+ "summary": {
+  "all": {
+   "rgb": {
+    "n": 598,
+    "scenes": 88,
+    "accuracy": 0.9063545150501672,
+    "nll": 0.2723499923902981,
+    "T_minus_ref_acc": 0.01839464882943144,
+    "ref_minus_T_nll": 0.011805115283668573,
+    "scene_avg_acc": 0.8737169723967851,
+    "scene_T_minus_ref_acc": 0.02719183575634111,
+    "scene_ref_minus_T_nll": 0.04895311787214247,
+    "scenes_improved_equal_hurt": [
+     60,
+     0,
+     28
+    ],
+    "T_only_correct": 26,
+    "ref_only_correct": 15
+   },
+   "T": {
+    "n": 598,
+    "scenes": 88,
+    "accuracy": 0.9247491638795987,
+    "nll": 0.2605448771066295,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.0,
+    "scene_avg_acc": 0.9009088081531264,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.0,
+    "scenes_improved_equal_hurt": [
+     0,
+     88,
+     0
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "S": {
+    "n": 598,
+    "scenes": 88,
+    "accuracy": 0.8879598662207357,
+    "nll": 0.3529272366229014,
+    "T_minus_ref_acc": 0.03678929765886288,
+    "ref_minus_T_nll": 0.09238235951627191,
+    "scene_avg_acc": 0.8422623632433125,
+    "scene_T_minus_ref_acc": 0.0586464449098139,
+    "scene_ref_minus_T_nll": 0.13063076337480597,
+    "scenes_improved_equal_hurt": [
+     59,
+     0,
+     29
+    ],
+    "T_only_correct": 36,
+    "ref_only_correct": 14
+   },
+   "R": {
+    "n": 598,
+    "scenes": 88,
+    "accuracy": 0.8979933110367893,
+    "nll": 0.278225534811642,
+    "T_minus_ref_acc": 0.026755852842809364,
+    "ref_minus_T_nll": 0.01768065770501249,
+    "scene_avg_acc": 0.8602279151577279,
+    "scene_T_minus_ref_acc": 0.04068089299539834,
+    "scene_ref_minus_T_nll": 0.05427127392749767,
+    "scenes_improved_equal_hurt": [
+     57,
+     0,
+     31
+    ],
+    "T_only_correct": 31,
+    "ref_only_correct": 15
+   },
+   "T_shuffle": {
+    "n": 598,
+    "scenes": 88,
+    "accuracy": 0.8545150501672241,
+    "nll": 0.58319721880624,
+    "T_minus_ref_acc": 0.07023411371237458,
+    "ref_minus_T_nll": 0.3226523416996105,
+    "scene_avg_acc": 0.8365216155155996,
+    "scene_T_minus_ref_acc": 0.06438719263752686,
+    "scene_ref_minus_T_nll": 0.3689721983717335,
+    "scenes_improved_equal_hurt": [
+     50,
+     17,
+     21
+    ],
+    "T_only_correct": 56,
+    "ref_only_correct": 14
+   },
+   "T_reverse": {
+    "n": 598,
+    "scenes": 88,
+    "accuracy": 0.7859531772575251,
+    "nll": 0.8909690848619045,
+    "T_minus_ref_acc": 0.13879598662207357,
+    "ref_minus_T_nll": 0.6304242077552752,
+    "scene_avg_acc": 0.7323243813335814,
+    "scene_T_minus_ref_acc": 0.16858442681954505,
+    "scene_ref_minus_T_nll": 0.9462695619936753,
+    "scenes_improved_equal_hurt": [
+     72,
+     0,
+     16
+    ],
+    "T_only_correct": 102,
+    "ref_only_correct": 19
+   },
+   "T_xscene": {
+    "n": 598,
+    "scenes": 88,
+    "accuracy": 0.9448160535117057,
+    "nll": 0.18537685110093458,
+    "T_minus_ref_acc": -0.020066889632107024,
+    "ref_minus_T_nll": -0.07516802600569493,
+    "scene_avg_acc": 0.9520628676878676,
+    "scene_T_minus_ref_acc": -0.05115405953474135,
+    "scene_ref_minus_T_nll": -0.17656237640498637,
+    "scenes_improved_equal_hurt": [
+     36,
+     1,
+     51
+    ],
+    "T_only_correct": 15,
+    "ref_only_correct": 27
+   },
+   "valid": {
+    "n": 598,
+    "scenes": 88,
+    "accuracy": 0.5,
+    "nll": 0.6931471805599453,
+    "T_minus_ref_acc": 0.42474916387959866,
+    "ref_minus_T_nll": 0.43260230345331585,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.40090880815312635,
+    "scene_ref_minus_T_nll": 0.35589582270464687,
+    "scenes_improved_equal_hurt": [
+     78,
+     0,
+     10
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   }
+  },
+  "low_RGB_contrast": {
+   "rgb": {
+    "n": 306,
+    "scenes": 68,
+    "accuracy": 0.8823529411764706,
+    "nll": 0.3370543719100191,
+    "T_minus_ref_acc": 0.02287581699346405,
+    "ref_minus_T_nll": 0.04575066801784909,
+    "scene_avg_acc": 0.8357115447188976,
+    "scene_T_minus_ref_acc": 0.03383449339331692,
+    "scene_ref_minus_T_nll": 0.09302766824721354,
+    "scenes_improved_equal_hurt": [
+     48,
+     0,
+     20
+    ],
+    "T_only_correct": 16,
+    "ref_only_correct": 9
+   },
+   "T": {
+    "n": 306,
+    "scenes": 68,
+    "accuracy": 0.9052287581699346,
+    "nll": 0.29130370389217,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.0,
+    "scene_avg_acc": 0.8695460381122145,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.0,
+    "scenes_improved_equal_hurt": [
+     0,
+     68,
+     0
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "S": {
+    "n": 306,
+    "scenes": 68,
+    "accuracy": 0.8496732026143791,
+    "nll": 0.4587405587703556,
+    "T_minus_ref_acc": 0.05555555555555555,
+    "ref_minus_T_nll": 0.1674368548781856,
+    "scene_avg_acc": 0.781695544379368,
+    "scene_T_minus_ref_acc": 0.08785049373284667,
+    "scene_ref_minus_T_nll": 0.3028962505262426,
+    "scenes_improved_equal_hurt": [
+     47,
+     0,
+     21
+    ],
+    "T_only_correct": 25,
+    "ref_only_correct": 8
+   },
+   "R": {
+    "n": 306,
+    "scenes": 68,
+    "accuracy": 0.8660130718954249,
+    "nll": 0.3496891188643689,
+    "T_minus_ref_acc": 0.0392156862745098,
+    "ref_minus_T_nll": 0.05838541497219886,
+    "scene_avg_acc": 0.8137840237104942,
+    "scene_T_minus_ref_acc": 0.05576201440172029,
+    "scene_ref_minus_T_nll": 0.10407520576125023,
+    "scenes_improved_equal_hurt": [
+     48,
+     0,
+     20
+    ],
+    "T_only_correct": 21,
+    "ref_only_correct": 9
+   },
+   "T_shuffle": {
+    "n": 306,
+    "scenes": 68,
+    "accuracy": 0.8137254901960784,
+    "nll": 0.725955769163547,
+    "T_minus_ref_acc": 0.0915032679738562,
+    "ref_minus_T_nll": 0.434652065271377,
+    "scene_avg_acc": 0.7638273491214667,
+    "scene_T_minus_ref_acc": 0.10571868899074782,
+    "scene_ref_minus_T_nll": 0.7143628171893486,
+    "scenes_improved_equal_hurt": [
+     40,
+     14,
+     14
+    ],
+    "T_only_correct": 37,
+    "ref_only_correct": 9
+   },
+   "T_reverse": {
+    "n": 306,
+    "scenes": 68,
+    "accuracy": 0.7287581699346405,
+    "nll": 1.0795609061903784,
+    "T_minus_ref_acc": 0.17647058823529413,
+    "ref_minus_T_nll": 0.7882572022982084,
+    "scene_avg_acc": 0.6364561228531818,
+    "scene_T_minus_ref_acc": 0.2330899152590329,
+    "scene_ref_minus_T_nll": 1.4314407632755195,
+    "scenes_improved_equal_hurt": [
+     55,
+     0,
+     13
+    ],
+    "T_only_correct": 66,
+    "ref_only_correct": 12
+   },
+   "T_xscene": {
+    "n": 306,
+    "scenes": 68,
+    "accuracy": 0.9248366013071896,
+    "nll": 0.24094153073471547,
+    "T_minus_ref_acc": -0.0196078431372549,
+    "ref_minus_T_nll": -0.05036217315745451,
+    "scene_avg_acc": 0.9035791210423563,
+    "scene_T_minus_ref_acc": -0.034033082930141755,
+    "scene_ref_minus_T_nll": -0.10531550725745732,
+    "scenes_improved_equal_hurt": [
+     29,
+     1,
+     38
+    ],
+    "T_only_correct": 11,
+    "ref_only_correct": 17
+   },
+   "valid": {
+    "n": 306,
+    "scenes": 68,
+    "accuracy": 0.5,
+    "nll": 0.6931471805599453,
+    "T_minus_ref_acc": 0.40522875816993464,
+    "ref_minus_T_nll": 0.40184347666777526,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.36954603811221454,
+    "scene_ref_minus_T_nll": 0.33476117301764236,
+    "scenes_improved_equal_hurt": [
+     55,
+     0,
+     13
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   }
+  },
+  "high_RGB_contrast": {
+   "rgb": {
+    "n": 292,
+    "scenes": 73,
+    "accuracy": 0.9315068493150684,
+    "nll": 0.20454334809908353,
+    "T_minus_ref_acc": 0.0136986301369863,
+    "ref_minus_T_nll": -0.023767963951465815,
+    "scene_avg_acc": 0.9103082609931926,
+    "scene_T_minus_ref_acc": 0.017763058858949268,
+    "scene_ref_minus_T_nll": -0.024741442161410995,
+    "scenes_improved_equal_hurt": [
+     51,
+     0,
+     22
+    ],
+    "T_only_correct": 10,
+    "ref_only_correct": 6
+   },
+   "T": {
+    "n": 292,
+    "scenes": 73,
+    "accuracy": 0.9452054794520548,
+    "nll": 0.22831131205054936,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.0,
+    "scene_avg_acc": 0.9280713198521418,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.0,
+    "scenes_improved_equal_hurt": [
+     0,
+     73,
+     0
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "S": {
+    "n": 292,
+    "scenes": 73,
+    "accuracy": 0.928082191780822,
+    "nll": 0.242040673002624,
+    "T_minus_ref_acc": 0.017123287671232876,
+    "ref_minus_T_nll": 0.013729360952074646,
+    "scene_avg_acc": 0.8988318300080229,
+    "scene_T_minus_ref_acc": 0.029239489844119036,
+    "scene_ref_minus_T_nll": -0.028187312814490887,
+    "scenes_improved_equal_hurt": [
+     45,
+     0,
+     28
+    ],
+    "T_only_correct": 11,
+    "ref_only_correct": 6
+   },
+   "R": {
+    "n": 292,
+    "scenes": 73,
+    "accuracy": 0.9315068493150684,
+    "nll": 0.20333561453720903,
+    "T_minus_ref_acc": 0.0136986301369863,
+    "ref_minus_T_nll": -0.024975697513340347,
+    "scene_avg_acc": 0.9103082609931926,
+    "scene_T_minus_ref_acc": 0.017763058858949268,
+    "scene_ref_minus_T_nll": -0.022339549570964755,
+    "scenes_improved_equal_hurt": [
+     46,
+     0,
+     27
+    ],
+    "T_only_correct": 10,
+    "ref_only_correct": 6
+   },
+   "T_shuffle": {
+    "n": 292,
+    "scenes": 73,
+    "accuracy": 0.8972602739726028,
+    "nll": 0.43359408041810305,
+    "T_minus_ref_acc": 0.04794520547945205,
+    "ref_minus_T_nll": 0.2052827683675537,
+    "scene_avg_acc": 0.9017412493557982,
+    "scene_T_minus_ref_acc": 0.026330070496343522,
+    "scene_ref_minus_T_nll": 0.119186749855867,
+    "scenes_improved_equal_hurt": [
+     37,
+     21,
+     15
+    ],
+    "T_only_correct": 19,
+    "ref_only_correct": 5
+   },
+   "T_reverse": {
+    "n": 292,
+    "scenes": 73,
+    "accuracy": 0.8458904109589042,
+    "nll": 0.6933351899080932,
+    "T_minus_ref_acc": 0.09931506849315068,
+    "ref_minus_T_nll": 0.4650238778575437,
+    "scene_avg_acc": 0.8237786487904579,
+    "scene_T_minus_ref_acc": 0.1042926710616838,
+    "scene_ref_minus_T_nll": 0.46980553256676,
+    "scenes_improved_equal_hurt": [
+     57,
+     0,
+     16
+    ],
+    "T_only_correct": 36,
+    "ref_only_correct": 7
+   },
+   "T_xscene": {
+    "n": 292,
+    "scenes": 73,
+    "accuracy": 0.9657534246575342,
+    "nll": 0.12714811148471208,
+    "T_minus_ref_acc": -0.02054794520547945,
+    "ref_minus_T_nll": -0.10116320056583732,
+    "scene_avg_acc": 0.9677538595346815,
+    "scene_T_minus_ref_acc": -0.03968253968253968,
+    "scene_ref_minus_T_nll": -0.21422036196755523,
+    "scenes_improved_equal_hurt": [
+     29,
+     1,
+     43
+    ],
+    "T_only_correct": 4,
+    "ref_only_correct": 10
+   },
+   "valid": {
+    "n": 292,
+    "scenes": 73,
+    "accuracy": 0.5,
+    "nll": 0.6931471805599453,
+    "T_minus_ref_acc": 0.4452054794520548,
+    "ref_minus_T_nll": 0.46483586850939596,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.4280713198521418,
+    "scene_ref_minus_T_nll": 0.36598615664380524,
+    "scenes_improved_equal_hurt": [
+     65,
+     0,
+     8
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   }
+  },
+  "drop_largest_scene": {
+   "rgb": {
+    "n": 542,
+    "scenes": 87,
+    "accuracy": 0.8985239852398524,
+    "nll": 0.295031687375319,
+    "T_minus_ref_acc": 0.01845018450184502,
+    "ref_minus_T_nll": 0.00935805521676538,
+    "scene_avg_acc": 0.8724706978594741,
+    "scene_T_minus_ref_acc": 0.027299131077021543,
+    "scene_ref_minus_T_nll": 0.049107875997900466,
+    "scenes_improved_equal_hurt": [
+     59,
+     0,
+     28
+    ],
+    "T_only_correct": 25,
+    "ref_only_correct": 15
+   },
+   "T": {
+    "n": 542,
+    "scenes": 87,
+    "accuracy": 0.9169741697416974,
+    "nll": 0.2856736321585536,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.0,
+    "scene_avg_acc": 0.8997698289364956,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.0,
+    "scenes_improved_equal_hurt": [
+     0,
+     87,
+     0
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "S": {
+    "n": 542,
+    "scenes": 87,
+    "accuracy": 0.8800738007380073,
+    "nll": 0.38135918261348534,
+    "T_minus_ref_acc": 0.03690036900369004,
+    "ref_minus_T_nll": 0.09568555045493174,
+    "scene_avg_acc": 0.8408597959899515,
+    "scene_T_minus_ref_acc": 0.058910032946544094,
+    "scene_ref_minus_T_nll": 0.1314378734127435,
+    "scenes_improved_equal_hurt": [
+     58,
+     0,
+     29
+    ],
+    "T_only_correct": 34,
+    "ref_only_correct": 14
+   },
+   "R": {
+    "n": 542,
+    "scenes": 87,
+    "accuracy": 0.8892988929889298,
+    "nll": 0.3010220316520361,
+    "T_minus_ref_acc": 0.027675276752767528,
+    "ref_minus_T_nll": 0.015348399493482491,
+    "scene_avg_acc": 0.8588265939854852,
+    "scene_T_minus_ref_acc": 0.040943234951010474,
+    "scene_ref_minus_T_nll": 0.054432396784191005,
+    "scenes_improved_equal_hurt": [
+     56,
+     0,
+     31
+    ],
+    "T_only_correct": 30,
+    "ref_only_correct": 15
+   },
+   "T_shuffle": {
+    "n": 542,
+    "scenes": 87,
+    "accuracy": 0.8413284132841329,
+    "nll": 0.6398966470135887,
+    "T_minus_ref_acc": 0.07564575645756458,
+    "ref_minus_T_nll": 0.3542230148550351,
+    "scene_avg_acc": 0.8348478081405736,
+    "scene_T_minus_ref_acc": 0.06492202079592209,
+    "scene_ref_minus_T_nll": 0.3730167831056988,
+    "scenes_improved_equal_hurt": [
+     49,
+     17,
+     21
+    ],
+    "T_only_correct": 55,
+    "ref_only_correct": 14
+   },
+   "T_reverse": {
+    "n": 542,
+    "scenes": 87,
+    "accuracy": 0.7675276752767528,
+    "nll": 0.9744829006002332,
+    "T_minus_ref_acc": 0.14944649446494465,
+    "ref_minus_T_nll": 0.6888092684416798,
+    "scene_avg_acc": 0.7296581591157407,
+    "scene_T_minus_ref_acc": 0.17011166982075493,
+    "scene_ref_minus_T_nll": 0.9563951865276205,
+    "scenes_improved_equal_hurt": [
+     71,
+     0,
+     16
+    ],
+    "T_only_correct": 100,
+    "ref_only_correct": 19
+   },
+   "T_xscene": {
+    "n": 542,
+    "scenes": 87,
+    "accuracy": 0.9391143911439115,
+    "nll": 0.20292381080827818,
+    "T_minus_ref_acc": -0.02214022140221402,
+    "ref_minus_T_nll": -0.08274982135027542,
+    "scene_avg_acc": 0.9515118661670385,
+    "scene_T_minus_ref_acc": -0.05174203723054298,
+    "scene_ref_minus_T_nll": -0.17857128787853377,
+    "scenes_improved_equal_hurt": [
+     36,
+     1,
+     50
+    ],
+    "T_only_correct": 15,
+    "ref_only_correct": 27
+   },
+   "valid": {
+    "n": 542,
+    "scenes": 87,
+    "accuracy": 0.5,
+    "nll": 0.6931471805599453,
+    "T_minus_ref_acc": 0.41697416974169743,
+    "ref_minus_T_nll": 0.4074735484013917,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.3997698289364956,
+    "scene_ref_minus_T_nll": 0.35221861659625836,
+    "scenes_improved_equal_hurt": [
+     77,
+     0,
+     10
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   }
+  },
+  "no_light_car": {
+   "rgb": {
+    "n": 534,
+    "scenes": 80,
+    "accuracy": 0.9026217228464419,
+    "nll": 0.28227409186531294,
+    "T_minus_ref_acc": 0.016853932584269662,
+    "ref_minus_T_nll": 0.011631015970897787,
+    "scene_avg_acc": 0.8580907994510936,
+    "scene_T_minus_ref_acc": 0.02446459076054664,
+    "scene_ref_minus_T_nll": 0.040511519940334306,
+    "scenes_improved_equal_hurt": [
+     54,
+     0,
+     26
+    ],
+    "T_only_correct": 22,
+    "ref_only_correct": 13
+   },
+   "T": {
+    "n": 534,
+    "scenes": 80,
+    "accuracy": 0.9194756554307116,
+    "nll": 0.27064307589441516,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.0,
+    "scene_avg_acc": 0.8825553902116402,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.0,
+    "scenes_improved_equal_hurt": [
+     0,
+     80,
+     0
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "S": {
+    "n": 534,
+    "scenes": 80,
+    "accuracy": 0.8838951310861424,
+    "nll": 0.3656372619481357,
+    "T_minus_ref_acc": 0.035580524344569285,
+    "ref_minus_T_nll": 0.09499418605372051,
+    "scene_avg_acc": 0.8326821976362417,
+    "scene_T_minus_ref_acc": 0.04987319257539846,
+    "scene_ref_minus_T_nll": 0.14700694099043815,
+    "scenes_improved_equal_hurt": [
+     54,
+     0,
+     26
+    ],
+    "T_only_correct": 31,
+    "ref_only_correct": 12
+   },
+   "R": {
+    "n": 534,
+    "scenes": 80,
+    "accuracy": 0.897003745318352,
+    "nll": 0.28889554513204385,
+    "T_minus_ref_acc": 0.02247191011235955,
+    "ref_minus_T_nll": 0.018252469237628674,
+    "scene_avg_acc": 0.8438778364881305,
+    "scene_T_minus_ref_acc": 0.0386775537235096,
+    "scene_ref_minus_T_nll": 0.047285325626797485,
+    "scenes_improved_equal_hurt": [
+     51,
+     0,
+     29
+    ],
+    "T_only_correct": 25,
+    "ref_only_correct": 13
+   },
+   "T_shuffle": {
+    "n": 534,
+    "scenes": 80,
+    "accuracy": 0.848314606741573,
+    "nll": 0.5744381370752983,
+    "T_minus_ref_acc": 0.07116104868913857,
+    "ref_minus_T_nll": 0.3037950611808833,
+    "scene_avg_acc": 0.8205610633919458,
+    "scene_T_minus_ref_acc": 0.06199432681969447,
+    "scene_ref_minus_T_nll": 0.3542263855499022,
+    "scenes_improved_equal_hurt": [
+     46,
+     15,
+     19
+    ],
+    "T_only_correct": 51,
+    "ref_only_correct": 13
+   },
+   "T_reverse": {
+    "n": 534,
+    "scenes": 80,
+    "accuracy": 0.7771535580524345,
+    "nll": 0.8748554912551911,
+    "T_minus_ref_acc": 0.14232209737827714,
+    "ref_minus_T_nll": 0.604212415360776,
+    "scene_avg_acc": 0.711263322393837,
+    "scene_T_minus_ref_acc": 0.1712920678178031,
+    "scene_ref_minus_T_nll": 0.9176497727866924,
+    "scenes_improved_equal_hurt": [
+     64,
+     0,
+     16
+    ],
+    "T_only_correct": 93,
+    "ref_only_correct": 17
+   },
+   "T_xscene": {
+    "n": 534,
+    "scenes": 80,
+    "accuracy": 0.9456928838951311,
+    "nll": 0.1778128778570875,
+    "T_minus_ref_acc": -0.026217228464419477,
+    "ref_minus_T_nll": -0.0928301980373277,
+    "scene_avg_acc": 0.9463194444444444,
+    "scene_T_minus_ref_acc": -0.06376405423280422,
+    "scene_ref_minus_T_nll": -0.2041816956053477,
+    "scenes_improved_equal_hurt": [
+     33,
+     1,
+     46
+    ],
+    "T_only_correct": 12,
+    "ref_only_correct": 26
+   },
+   "valid": {
+    "n": 534,
+    "scenes": 80,
+    "accuracy": 0.5,
+    "nll": 0.6931471805599453,
+    "T_minus_ref_acc": 0.41947565543071164,
+    "ref_minus_T_nll": 0.4225041046655302,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.3825553902116402,
+    "scene_ref_minus_T_nll": 0.30998639132100914,
+    "scenes_improved_equal_hurt": [
+     69,
+     0,
+     11
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   }
+  },
+  "class_0": {
+   "rgb": {
+    "n": 278,
+    "scenes": 42,
+    "accuracy": 0.9496402877697842,
+    "nll": 0.13959983273599266,
+    "T_minus_ref_acc": 0.017985611510791366,
+    "ref_minus_T_nll": 0.012194590319614807,
+    "scene_avg_acc": 0.9144902354881344,
+    "scene_T_minus_ref_acc": -0.0035378545357536957,
+    "scene_ref_minus_T_nll": -0.056959106342108254,
+    "scenes_improved_equal_hurt": [
+     30,
+     0,
+     12
+    ],
+    "T_only_correct": 8,
+    "ref_only_correct": 3
+   },
+   "T": {
+    "n": 278,
+    "scenes": 42,
+    "accuracy": 0.9676258992805755,
+    "nll": 0.12740524241637785,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.0,
+    "scene_avg_acc": 0.9109523809523811,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.0,
+    "scenes_improved_equal_hurt": [
+     0,
+     42,
+     0
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "S": {
+    "n": 278,
+    "scenes": 42,
+    "accuracy": 0.9316546762589928,
+    "nll": 0.19806892162571602,
+    "T_minus_ref_acc": 0.03597122302158273,
+    "ref_minus_T_nll": 0.07066367920933816,
+    "scene_avg_acc": 0.8681106230370933,
+    "scene_T_minus_ref_acc": 0.042841757915287326,
+    "scene_ref_minus_T_nll": 0.07423281060754121,
+    "scenes_improved_equal_hurt": [
+     28,
+     0,
+     14
+    ],
+    "T_only_correct": 12,
+    "ref_only_correct": 2
+   },
+   "R": {
+    "n": 278,
+    "scenes": 42,
+    "accuracy": 0.9424460431654677,
+    "nll": 0.14348624880533975,
+    "T_minus_ref_acc": 0.025179856115107913,
+    "ref_minus_T_nll": 0.016081006388961858,
+    "scene_avg_acc": 0.9105616640595632,
+    "scene_T_minus_ref_acc": 0.00039071689281773407,
+    "scene_ref_minus_T_nll": -0.05976505756432132,
+    "scenes_improved_equal_hurt": [
+     30,
+     0,
+     12
+    ],
+    "T_only_correct": 10,
+    "ref_only_correct": 3
+   },
+   "T_shuffle": {
+    "n": 278,
+    "scenes": 42,
+    "accuracy": 0.8812949640287769,
+    "nll": 0.46744012983053007,
+    "T_minus_ref_acc": 0.08633093525179857,
+    "ref_minus_T_nll": 0.3400348874141521,
+    "scene_avg_acc": 0.8126755095977785,
+    "scene_T_minus_ref_acc": 0.09827687135460243,
+    "scene_ref_minus_T_nll": 0.50967495895438,
+    "scenes_improved_equal_hurt": [
+     27,
+     8,
+     7
+    ],
+    "T_only_correct": 25,
+    "ref_only_correct": 1
+   },
+   "T_reverse": {
+    "n": 278,
+    "scenes": 42,
+    "accuracy": 0.8309352517985612,
+    "nll": 0.7167739714801917,
+    "T_minus_ref_acc": 0.1366906474820144,
+    "ref_minus_T_nll": 0.5893687290638138,
+    "scene_avg_acc": 0.7726737431569365,
+    "scene_T_minus_ref_acc": 0.13827863779544453,
+    "scene_ref_minus_T_nll": 0.7098327885441512,
+    "scenes_improved_equal_hurt": [
+     33,
+     0,
+     9
+    ],
+    "T_only_correct": 40,
+    "ref_only_correct": 2
+   },
+   "T_xscene": {
+    "n": 278,
+    "scenes": 42,
+    "accuracy": 0.9748201438848921,
+    "nll": 0.10232935715628667,
+    "T_minus_ref_acc": -0.007194244604316547,
+    "ref_minus_T_nll": -0.025075885260091208,
+    "scene_avg_acc": 0.9526984126984127,
+    "scene_T_minus_ref_acc": -0.041746031746031746,
+    "scene_ref_minus_T_nll": -0.14735015233573615,
+    "scenes_improved_equal_hurt": [
+     16,
+     1,
+     25
+    ],
+    "T_only_correct": 2,
+    "ref_only_correct": 4
+   },
+   "valid": {
+    "n": 278,
+    "scenes": 42,
+    "accuracy": 0.5,
+    "nll": 0.6931471805599453,
+    "T_minus_ref_acc": 0.4676258992805755,
+    "ref_minus_T_nll": 0.5657419381435673,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.410952380952381,
+    "scene_ref_minus_T_nll": 0.410507642156759,
+    "scenes_improved_equal_hurt": [
+     37,
+     0,
+     5
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   }
+  },
+  "class_1": {
+   "rgb": {
+    "n": 8,
+    "scenes": 3,
+    "accuracy": 1.0,
+    "nll": 0.08629231393253108,
+    "T_minus_ref_acc": -0.125,
+    "ref_minus_T_nll": -0.061481569445889214,
+    "scene_avg_acc": 1.0,
+    "scene_T_minus_ref_acc": -0.08333333333333333,
+    "scene_ref_minus_T_nll": -0.027922854570703506,
+    "scenes_improved_equal_hurt": [
+     2,
+     0,
+     1
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 1
+   },
+   "T": {
+    "n": 8,
+    "scenes": 3,
+    "accuracy": 0.875,
+    "nll": 0.1477738833784203,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.0,
+    "scene_avg_acc": 0.9166666666666666,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.0,
+    "scenes_improved_equal_hurt": [
+     0,
+     3,
+     0
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "S": {
+    "n": 8,
+    "scenes": 3,
+    "accuracy": 1.0,
+    "nll": 0.052285475171166045,
+    "T_minus_ref_acc": -0.125,
+    "ref_minus_T_nll": -0.09548840820725425,
+    "scene_avg_acc": 1.0,
+    "scene_T_minus_ref_acc": -0.08333333333333333,
+    "scene_ref_minus_T_nll": -0.0765477517096576,
+    "scenes_improved_equal_hurt": [
+     1,
+     0,
+     2
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 1
+   },
+   "R": {
+    "n": 8,
+    "scenes": 3,
+    "accuracy": 1.0,
+    "nll": 0.08393104350023611,
+    "T_minus_ref_acc": -0.125,
+    "ref_minus_T_nll": -0.06384283987818418,
+    "scene_avg_acc": 1.0,
+    "scene_T_minus_ref_acc": -0.08333333333333333,
+    "scene_ref_minus_T_nll": -0.030415657006521116,
+    "scenes_improved_equal_hurt": [
+     2,
+     0,
+     1
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 1
+   },
+   "T_shuffle": {
+    "n": 8,
+    "scenes": 3,
+    "accuracy": 1.0,
+    "nll": 0.0221528768348355,
+    "T_minus_ref_acc": -0.125,
+    "ref_minus_T_nll": -0.1256210065435848,
+    "scene_avg_acc": 1.0,
+    "scene_T_minus_ref_acc": -0.08333333333333333,
+    "scene_ref_minus_T_nll": -0.08374667097864634,
+    "scenes_improved_equal_hurt": [
+     1,
+     1,
+     1
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 1
+   },
+   "T_reverse": {
+    "n": 8,
+    "scenes": 3,
+    "accuracy": 1.0,
+    "nll": 0.16360982852010297,
+    "T_minus_ref_acc": -0.125,
+    "ref_minus_T_nll": 0.01583594514168267,
+    "scene_avg_acc": 1.0,
+    "scene_T_minus_ref_acc": -0.08333333333333333,
+    "scene_ref_minus_T_nll": 0.06702306583725637,
+    "scenes_improved_equal_hurt": [
+     2,
+     0,
+     1
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 1
+   },
+   "T_xscene": {
+    "n": 8,
+    "scenes": 3,
+    "accuracy": 1.0,
+    "nll": 0.00034907075666080177,
+    "T_minus_ref_acc": -0.125,
+    "ref_minus_T_nll": -0.14742481262175952,
+    "scene_avg_acc": 1.0,
+    "scene_T_minus_ref_acc": -0.08333333333333333,
+    "scene_ref_minus_T_nll": -0.11331344117501962,
+    "scenes_improved_equal_hurt": [
+     1,
+     0,
+     2
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 1
+   },
+   "valid": {
+    "n": 8,
+    "scenes": 3,
+    "accuracy": 0.5,
+    "nll": 0.6931471805599453,
+    "T_minus_ref_acc": 0.375,
+    "ref_minus_T_nll": 0.545373297181525,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.4166666666666667,
+    "scene_ref_minus_T_nll": 0.5794521239304471,
+    "scenes_improved_equal_hurt": [
+     3,
+     0,
+     0
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   }
+  },
+  "class_2": {
+   "rgb": {
+    "n": 126,
+    "scenes": 34,
+    "accuracy": 0.8492063492063492,
+    "nll": 0.44022827414616966,
+    "T_minus_ref_acc": 0.023809523809523808,
+    "ref_minus_T_nll": -0.022591352579137993,
+    "scene_avg_acc": 0.8227591036414565,
+    "scene_T_minus_ref_acc": 0.04267040149393091,
+    "scene_ref_minus_T_nll": 0.05122576089706391,
+    "scenes_improved_equal_hurt": [
+     24,
+     0,
+     10
+    ],
+    "T_only_correct": 10,
+    "ref_only_correct": 7
+   },
+   "T": {
+    "n": 126,
+    "scenes": 34,
+    "accuracy": 0.873015873015873,
+    "nll": 0.4628196267253077,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.0,
+    "scene_avg_acc": 0.8654295051353875,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.0,
+    "scenes_improved_equal_hurt": [
+     0,
+     34,
+     0
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "S": {
+    "n": 126,
+    "scenes": 34,
+    "accuracy": 0.8412698412698413,
+    "nll": 0.4597107739170372,
+    "T_minus_ref_acc": 0.031746031746031744,
+    "ref_minus_T_nll": -0.0031088528082705083,
+    "scene_avg_acc": 0.799766573295985,
+    "scene_T_minus_ref_acc": 0.06566293183940243,
+    "scene_ref_minus_T_nll": 0.05792140018089324,
+    "scenes_improved_equal_hurt": [
+     22,
+     0,
+     12
+    ],
+    "T_only_correct": 12,
+    "ref_only_correct": 8
+   },
+   "R": {
+    "n": 126,
+    "scenes": 34,
+    "accuracy": 0.8412698412698413,
+    "nll": 0.45133569839508386,
+    "T_minus_ref_acc": 0.031746031746031744,
+    "ref_minus_T_nll": -0.011483928330223799,
+    "scene_avg_acc": 0.7933473389355742,
+    "scene_T_minus_ref_acc": 0.07208216619981325,
+    "scene_ref_minus_T_nll": 0.05844912897857581,
+    "scenes_improved_equal_hurt": [
+     22,
+     0,
+     12
+    ],
+    "T_only_correct": 11,
+    "ref_only_correct": 7
+   },
+   "T_shuffle": {
+    "n": 126,
+    "scenes": 34,
+    "accuracy": 0.8015873015873016,
+    "nll": 0.8167183241898945,
+    "T_minus_ref_acc": 0.07142857142857142,
+    "ref_minus_T_nll": 0.35389869746458685,
+    "scene_avg_acc": 0.8297619047619047,
+    "scene_T_minus_ref_acc": 0.03566760037348273,
+    "scene_ref_minus_T_nll": 0.24175545521814257,
+    "scenes_improved_equal_hurt": [
+     15,
+     12,
+     7
+    ],
+    "T_only_correct": 18,
+    "ref_only_correct": 9
+   },
+   "T_reverse": {
+    "n": 126,
+    "scenes": 34,
+    "accuracy": 0.6666666666666666,
+    "nll": 1.3652445497799204,
+    "T_minus_ref_acc": 0.20634920634920634,
+    "ref_minus_T_nll": 0.9024249230546132,
+    "scene_avg_acc": 0.6322595704948647,
+    "scene_T_minus_ref_acc": 0.23316993464052288,
+    "scene_ref_minus_T_nll": 1.2806936777401756,
+    "scenes_improved_equal_hurt": [
+     29,
+     0,
+     5
+    ],
+    "T_only_correct": 37,
+    "ref_only_correct": 11
+   },
+   "T_xscene": {
+    "n": 126,
+    "scenes": 34,
+    "accuracy": 0.9206349206349206,
+    "nll": 0.23301800812599144,
+    "T_minus_ref_acc": -0.047619047619047616,
+    "ref_minus_T_nll": -0.22980161859931628,
+    "scene_avg_acc": 0.9500700280112047,
+    "scene_T_minus_ref_acc": -0.084640522875817,
+    "scene_ref_minus_T_nll": -0.3326774191071515,
+    "scenes_improved_equal_hurt": [
+     14,
+     0,
+     20
+    ],
+    "T_only_correct": 9,
+    "ref_only_correct": 15
+   },
+   "valid": {
+    "n": 126,
+    "scenes": 34,
+    "accuracy": 0.5,
+    "nll": 0.6931471805599454,
+    "T_minus_ref_acc": 0.373015873015873,
+    "ref_minus_T_nll": 0.23032755383463757,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.36542950513538747,
+    "scene_ref_minus_T_nll": 0.20565040981698166,
+    "scenes_improved_equal_hurt": [
+     30,
+     0,
+     4
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   }
+  },
+  "class_3": {
+   "rgb": {
+    "n": 13,
+    "scenes": 6,
+    "accuracy": 0.7692307692307693,
+    "nll": 0.40689166892570927,
+    "T_minus_ref_acc": 0.15384615384615385,
+    "ref_minus_T_nll": 0.19173551994615115,
+    "scene_avg_acc": 0.8055555555555555,
+    "scene_T_minus_ref_acc": 0.1111111111111111,
+    "scene_ref_minus_T_nll": 0.14496751725835083,
+    "scenes_improved_equal_hurt": [
+     4,
+     0,
+     2
+    ],
+    "T_only_correct": 2,
+    "ref_only_correct": 0
+   },
+   "T": {
+    "n": 13,
+    "scenes": 6,
+    "accuracy": 0.9230769230769231,
+    "nll": 0.2151561489795581,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.0,
+    "scene_avg_acc": 0.9166666666666666,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.0,
+    "scenes_improved_equal_hurt": [
+     0,
+     6,
+     0
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "S": {
+    "n": 13,
+    "scenes": 6,
+    "accuracy": 0.7692307692307693,
+    "nll": 0.591218462126712,
+    "T_minus_ref_acc": 0.15384615384615385,
+    "ref_minus_T_nll": 0.37606231314715394,
+    "scene_avg_acc": 0.8055555555555555,
+    "scene_T_minus_ref_acc": 0.1111111111111111,
+    "scene_ref_minus_T_nll": 0.3065384040281976,
+    "scenes_improved_equal_hurt": [
+     4,
+     0,
+     2
+    ],
+    "T_only_correct": 2,
+    "ref_only_correct": 0
+   },
+   "R": {
+    "n": 13,
+    "scenes": 6,
+    "accuracy": 0.7692307692307693,
+    "nll": 0.4032415105752252,
+    "T_minus_ref_acc": 0.15384615384615385,
+    "ref_minus_T_nll": 0.1880853615956672,
+    "scene_avg_acc": 0.8055555555555555,
+    "scene_T_minus_ref_acc": 0.1111111111111111,
+    "scene_ref_minus_T_nll": 0.14118568312925395,
+    "scenes_improved_equal_hurt": [
+     4,
+     0,
+     2
+    ],
+    "T_only_correct": 2,
+    "ref_only_correct": 0
+   },
+   "T_shuffle": {
+    "n": 13,
+    "scenes": 6,
+    "accuracy": 0.7692307692307693,
+    "nll": 0.47245553021510295,
+    "T_minus_ref_acc": 0.15384615384615385,
+    "ref_minus_T_nll": 0.25729938123554486,
+    "scene_avg_acc": 0.8055555555555555,
+    "scene_T_minus_ref_acc": 0.1111111111111111,
+    "scene_ref_minus_T_nll": 0.1502731763377895,
+    "scenes_improved_equal_hurt": [
+     3,
+     2,
+     1
+    ],
+    "T_only_correct": 2,
+    "ref_only_correct": 0
+   },
+   "T_reverse": {
+    "n": 13,
+    "scenes": 6,
+    "accuracy": 0.6923076923076923,
+    "nll": 0.6487349755356729,
+    "T_minus_ref_acc": 0.23076923076923078,
+    "ref_minus_T_nll": 0.4335788265561148,
+    "scene_avg_acc": 0.638888888888889,
+    "scene_T_minus_ref_acc": 0.27777777777777773,
+    "scene_ref_minus_T_nll": 0.5324313060049691,
+    "scenes_improved_equal_hurt": [
+     5,
+     0,
+     1
+    ],
+    "T_only_correct": 3,
+    "ref_only_correct": 0
+   },
+   "T_xscene": {
+    "n": 13,
+    "scenes": 6,
+    "accuracy": 1.0,
+    "nll": 0.007689623200485754,
+    "T_minus_ref_acc": -0.07692307692307693,
+    "ref_minus_T_nll": -0.20746652577907232,
+    "scene_avg_acc": 1.0,
+    "scene_T_minus_ref_acc": -0.08333333333333333,
+    "scene_ref_minus_T_nll": -0.21922233269778515,
+    "scenes_improved_equal_hurt": [
+     2,
+     1,
+     3
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 1
+   },
+   "valid": {
+    "n": 13,
+    "scenes": 6,
+    "accuracy": 0.5,
+    "nll": 0.6931471805599453,
+    "T_minus_ref_acc": 0.4230769230769231,
+    "ref_minus_T_nll": 0.4779910315803872,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.4166666666666667,
+    "scene_ref_minus_T_nll": 0.46640447083190684,
+    "scenes_improved_equal_hurt": [
+     5,
+     0,
+     1
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   }
+  },
+  "class_4": {
+   "rgb": {
+    "n": 54,
+    "scenes": 25,
+    "accuracy": 0.8888888888888888,
+    "nll": 0.27494847419111995,
+    "T_minus_ref_acc": -0.018518518518518517,
+    "ref_minus_T_nll": -0.04750779277235646,
+    "scene_avg_acc": 0.8466666666666667,
+    "scene_T_minus_ref_acc": 0.005333333333333333,
+    "scene_ref_minus_T_nll": -0.031891725868570406,
+    "scenes_improved_equal_hurt": [
+     15,
+     0,
+     10
+    ],
+    "T_only_correct": 1,
+    "ref_only_correct": 2
+   },
+   "T": {
+    "n": 54,
+    "scenes": 25,
+    "accuracy": 0.8703703703703703,
+    "nll": 0.3224562669634764,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.0,
+    "scene_avg_acc": 0.852,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.0,
+    "scenes_improved_equal_hurt": [
+     0,
+     25,
+     0
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "S": {
+    "n": 54,
+    "scenes": 25,
+    "accuracy": 0.8333333333333334,
+    "nll": 0.4338222334524238,
+    "T_minus_ref_acc": 0.037037037037037035,
+    "ref_minus_T_nll": 0.11136596648894738,
+    "scene_avg_acc": 0.8053333333333333,
+    "scene_T_minus_ref_acc": 0.04666666666666667,
+    "scene_ref_minus_T_nll": 0.3288914886760873,
+    "scenes_improved_equal_hurt": [
+     15,
+     1,
+     9
+    ],
+    "T_only_correct": 3,
+    "ref_only_correct": 1
+   },
+   "R": {
+    "n": 54,
+    "scenes": 25,
+    "accuracy": 0.8888888888888888,
+    "nll": 0.27666635880945556,
+    "T_minus_ref_acc": -0.018518518518518517,
+    "ref_minus_T_nll": -0.04578990815402088,
+    "scene_avg_acc": 0.8466666666666667,
+    "scene_T_minus_ref_acc": 0.005333333333333333,
+    "scene_ref_minus_T_nll": -0.02260061229321589,
+    "scenes_improved_equal_hurt": [
+     15,
+     0,
+     10
+    ],
+    "T_only_correct": 1,
+    "ref_only_correct": 2
+   },
+   "T_shuffle": {
+    "n": 54,
+    "scenes": 25,
+    "accuracy": 0.8518518518518519,
+    "nll": 0.28173284126893033,
+    "T_minus_ref_acc": 0.018518518518518517,
+    "ref_minus_T_nll": -0.04072342569454616,
+    "scene_avg_acc": 0.8319999999999999,
+    "scene_T_minus_ref_acc": 0.02,
+    "scene_ref_minus_T_nll": -0.017847142546304304,
+    "scenes_improved_equal_hurt": [
+     8,
+     11,
+     6
+    ],
+    "T_only_correct": 3,
+    "ref_only_correct": 2
+   },
+   "T_reverse": {
+    "n": 54,
+    "scenes": 25,
+    "accuracy": 0.8148148148148148,
+    "nll": 0.39915770003206713,
+    "T_minus_ref_acc": 0.05555555555555555,
+    "ref_minus_T_nll": 0.07670143306859073,
+    "scene_avg_acc": 0.7519999999999999,
+    "scene_T_minus_ref_acc": 0.1,
+    "scene_ref_minus_T_nll": 0.22797936834717397,
+    "scenes_improved_equal_hurt": [
+     17,
+     0,
+     8
+    ],
+    "T_only_correct": 5,
+    "ref_only_correct": 2
+   },
+   "T_xscene": {
+    "n": 54,
+    "scenes": 25,
+    "accuracy": 0.9629629629629629,
+    "nll": 0.11621759296661631,
+    "T_minus_ref_acc": -0.09259259259259259,
+    "ref_minus_T_nll": -0.2062386739968602,
+    "scene_avg_acc": 0.9533333333333335,
+    "scene_T_minus_ref_acc": -0.10133333333333333,
+    "scene_ref_minus_T_nll": -0.1665264739331509,
+    "scenes_improved_equal_hurt": [
+     8,
+     1,
+     16
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 5
+   },
+   "valid": {
+    "n": 54,
+    "scenes": 25,
+    "accuracy": 0.5,
+    "nll": 0.6931471805599455,
+    "T_minus_ref_acc": 0.37037037037037035,
+    "ref_minus_T_nll": 0.3706909135964689,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.35200000000000004,
+    "scene_ref_minus_T_nll": 0.3842469478937427,
+    "scenes_improved_equal_hurt": [
+     21,
+     0,
+     4
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   }
+  },
+  "class_5": {
+   "rgb": {
+    "n": 35,
+    "scenes": 11,
+    "accuracy": 0.9428571428571428,
+    "nll": 0.21321952404310318,
+    "T_minus_ref_acc": 0.02857142857142857,
+    "ref_minus_T_nll": 0.060981094135750945,
+    "scene_avg_acc": 0.8636363636363636,
+    "scene_T_minus_ref_acc": 0.09090909090909091,
+    "scene_ref_minus_T_nll": 0.12981309042659295,
+    "scenes_improved_equal_hurt": [
+     7,
+     0,
+     4
+    ],
+    "T_only_correct": 1,
+    "ref_only_correct": 0
+   },
+   "T": {
+    "n": 35,
+    "scenes": 11,
+    "accuracy": 0.9714285714285714,
+    "nll": 0.1522384299073522,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.0,
+    "scene_avg_acc": 0.9545454545454546,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.0,
+    "scenes_improved_equal_hurt": [
+     0,
+     11,
+     0
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "S": {
+    "n": 35,
+    "scenes": 11,
+    "accuracy": 0.9428571428571428,
+    "nll": 0.24738851202197643,
+    "T_minus_ref_acc": 0.02857142857142857,
+    "ref_minus_T_nll": 0.0951500821146242,
+    "scene_avg_acc": 0.9090909090909091,
+    "scene_T_minus_ref_acc": 0.045454545454545456,
+    "scene_ref_minus_T_nll": 0.17066312562667119,
+    "scenes_improved_equal_hurt": [
+     6,
+     0,
+     5
+    ],
+    "T_only_correct": 1,
+    "ref_only_correct": 0
+   },
+   "R": {
+    "n": 35,
+    "scenes": 11,
+    "accuracy": 0.9428571428571428,
+    "nll": 0.2208126265554963,
+    "T_minus_ref_acc": 0.02857142857142857,
+    "ref_minus_T_nll": 0.06857419664814408,
+    "scene_avg_acc": 0.8636363636363636,
+    "scene_T_minus_ref_acc": 0.09090909090909091,
+    "scene_ref_minus_T_nll": 0.1434302998804469,
+    "scenes_improved_equal_hurt": [
+     6,
+     0,
+     5
+    ],
+    "T_only_correct": 1,
+    "ref_only_correct": 0
+   },
+   "T_shuffle": {
+    "n": 35,
+    "scenes": 11,
+    "accuracy": 0.9142857142857143,
+    "nll": 0.2984174350931118,
+    "T_minus_ref_acc": 0.05714285714285714,
+    "ref_minus_T_nll": 0.14617900518575958,
+    "scene_avg_acc": 0.8636363636363636,
+    "scene_T_minus_ref_acc": 0.09090909090909091,
+    "scene_ref_minus_T_nll": 0.23227979015664546,
+    "scenes_improved_equal_hurt": [
+     3,
+     3,
+     5
+    ],
+    "T_only_correct": 2,
+    "ref_only_correct": 0
+   },
+   "T_reverse": {
+    "n": 35,
+    "scenes": 11,
+    "accuracy": 0.8857142857142857,
+    "nll": 0.2982009677347867,
+    "T_minus_ref_acc": 0.08571428571428572,
+    "ref_minus_T_nll": 0.1459625378274345,
+    "scene_avg_acc": 0.7727272727272727,
+    "scene_T_minus_ref_acc": 0.18181818181818182,
+    "scene_ref_minus_T_nll": 0.28928548576526547,
+    "scenes_improved_equal_hurt": [
+     5,
+     0,
+     6
+    ],
+    "T_only_correct": 3,
+    "ref_only_correct": 0
+   },
+   "T_xscene": {
+    "n": 35,
+    "scenes": 11,
+    "accuracy": 0.9714285714285714,
+    "nll": 0.13731192938565961,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": -0.014926500521692627,
+    "scene_avg_acc": 0.9545454545454546,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": -0.047780050645603984,
+    "scenes_improved_equal_hurt": [
+     6,
+     0,
+     5
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "valid": {
+    "n": 35,
+    "scenes": 11,
+    "accuracy": 0.5,
+    "nll": 0.6931471805599452,
+    "T_minus_ref_acc": 0.4714285714285714,
+    "ref_minus_T_nll": 0.540908750652593,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.45454545454545453,
+    "scene_ref_minus_T_nll": 0.45875801898848273,
+    "scenes_improved_equal_hurt": [
+     10,
+     0,
+     1
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   }
+  },
+  "class_6": {
+   "rgb": {
+    "n": 27,
+    "scenes": 10,
+    "accuracy": 0.9259259259259259,
+    "nll": 0.2036673351038287,
+    "T_minus_ref_acc": 0.037037037037037035,
+    "ref_minus_T_nll": -0.09359462711930379,
+    "scene_avg_acc": 0.9,
+    "scene_T_minus_ref_acc": 0.08571428571428572,
+    "scene_ref_minus_T_nll": 0.1067593164486518,
+    "scenes_improved_equal_hurt": [
+     9,
+     0,
+     1
+    ],
+    "T_only_correct": 2,
+    "ref_only_correct": 1
+   },
+   "T": {
+    "n": 27,
+    "scenes": 10,
+    "accuracy": 0.9629629629629629,
+    "nll": 0.29726196222313245,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.0,
+    "scene_avg_acc": 0.9857142857142858,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.0,
+    "scenes_improved_equal_hurt": [
+     0,
+     10,
+     0
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "S": {
+    "n": 27,
+    "scenes": 10,
+    "accuracy": 0.8888888888888888,
+    "nll": 0.28644294717837915,
+    "T_minus_ref_acc": 0.07407407407407407,
+    "ref_minus_T_nll": -0.0108190150447534,
+    "scene_avg_acc": 0.85,
+    "scene_T_minus_ref_acc": 0.13571428571428573,
+    "scene_ref_minus_T_nll": 0.232001322384977,
+    "scenes_improved_equal_hurt": [
+     6,
+     0,
+     4
+    ],
+    "T_only_correct": 3,
+    "ref_only_correct": 1
+   },
+   "R": {
+    "n": 27,
+    "scenes": 10,
+    "accuracy": 0.8888888888888888,
+    "nll": 0.2023880454238683,
+    "T_minus_ref_acc": 0.07407407407407407,
+    "ref_minus_T_nll": -0.09487391679926414,
+    "scene_avg_acc": 0.8833333333333334,
+    "scene_T_minus_ref_acc": 0.10238095238095238,
+    "scene_ref_minus_T_nll": 0.10081839708085896,
+    "scenes_improved_equal_hurt": [
+     9,
+     0,
+     1
+    ],
+    "T_only_correct": 3,
+    "ref_only_correct": 1
+   },
+   "T_shuffle": {
+    "n": 27,
+    "scenes": 10,
+    "accuracy": 0.9259259259259259,
+    "nll": 0.3979474926942966,
+    "T_minus_ref_acc": 0.037037037037037035,
+    "ref_minus_T_nll": 0.10068553047116403,
+    "scene_avg_acc": 0.9690476190476189,
+    "scene_T_minus_ref_acc": 0.016666666666666666,
+    "scene_ref_minus_T_nll": 0.04827877998529872,
+    "scenes_improved_equal_hurt": [
+     6,
+     2,
+     2
+    ],
+    "T_only_correct": 1,
+    "ref_only_correct": 0
+   },
+   "T_reverse": {
+    "n": 27,
+    "scenes": 10,
+    "accuracy": 0.8518518518518519,
+    "nll": 1.193984303605107,
+    "T_minus_ref_acc": 0.1111111111111111,
+    "ref_minus_T_nll": 0.8967223413819744,
+    "scene_avg_acc": 0.8333333333333334,
+    "scene_T_minus_ref_acc": 0.15238095238095237,
+    "scene_ref_minus_T_nll": 1.3437055948689003,
+    "scenes_improved_equal_hurt": [
+     9,
+     0,
+     1
+    ],
+    "T_only_correct": 4,
+    "ref_only_correct": 1
+   },
+   "T_xscene": {
+    "n": 27,
+    "scenes": 10,
+    "accuracy": 0.9259259259259259,
+    "nll": 0.41488251853870817,
+    "T_minus_ref_acc": 0.037037037037037035,
+    "ref_minus_T_nll": 0.1176205563155757,
+    "scene_avg_acc": 0.9357142857142857,
+    "scene_T_minus_ref_acc": 0.05,
+    "scene_ref_minus_T_nll": 0.08457177905533632,
+    "scenes_improved_equal_hurt": [
+     6,
+     0,
+     4
+    ],
+    "T_only_correct": 1,
+    "ref_only_correct": 0
+   },
+   "valid": {
+    "n": 27,
+    "scenes": 10,
+    "accuracy": 0.5,
+    "nll": 0.6931471805599451,
+    "T_minus_ref_acc": 0.46296296296296297,
+    "ref_minus_T_nll": 0.3958852183368129,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.48571428571428577,
+    "scene_ref_minus_T_nll": 0.5481937620844228,
+    "scenes_improved_equal_hurt": [
+     9,
+     0,
+     1
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   }
+  },
+  "class_7": {
+   "rgb": {
+    "n": 2,
+    "scenes": 2,
+    "accuracy": 0.5,
+    "nll": 0.4563624034308415,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": -0.6131522943471583,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": -0.6131522943471583,
+    "scenes_improved_equal_hurt": [
+     1,
+     0,
+     1
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "T": {
+    "n": 2,
+    "scenes": 2,
+    "accuracy": 0.5,
+    "nll": 1.069514697778,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.0,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.0,
+    "scenes_improved_equal_hurt": [
+     0,
+     2,
+     0
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "S": {
+    "n": 2,
+    "scenes": 2,
+    "accuracy": 0.5,
+    "nll": 1.3143303396489723,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.2448156418709724,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.2448156418709724,
+    "scenes_improved_equal_hurt": [
+     1,
+     0,
+     1
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "R": {
+    "n": 2,
+    "scenes": 2,
+    "accuracy": 0.5,
+    "nll": 0.45930846715634044,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": -0.6102062306216595,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": -0.6102062306216595,
+    "scenes_improved_equal_hurt": [
+     1,
+     0,
+     1
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "T_shuffle": {
+    "n": 2,
+    "scenes": 2,
+    "accuracy": 0.5,
+    "nll": 1.0694896673451126,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": -2.503043288729508e-05,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": -2.503043288729508e-05,
+    "scenes_improved_equal_hurt": [
+     0,
+     1,
+     1
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "T_reverse": {
+    "n": 2,
+    "scenes": 2,
+    "accuracy": 0.5,
+    "nll": 1.7538058786021473,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.6842911808241474,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.6842911808241474,
+    "scenes_improved_equal_hurt": [
+     1,
+     0,
+     1
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "T_xscene": {
+    "n": 2,
+    "scenes": 2,
+    "accuracy": 0.5,
+    "nll": 1.6642207493326682,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.5947060515546683,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.5947060515546683,
+    "scenes_improved_equal_hurt": [
+     1,
+     0,
+     1
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "valid": {
+    "n": 2,
+    "scenes": 2,
+    "accuracy": 0.5,
+    "nll": 0.6931471805599453,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": -0.37636751721805456,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": -0.37636751721805456,
+    "scenes_improved_equal_hurt": [
+     1,
+     0,
+     1
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   }
+  },
+  "class_8": {
+   "rgb": {
+    "n": 37,
+    "scenes": 16,
+    "accuracy": 0.9459459459459459,
+    "nll": 0.17924087420318235,
+    "T_minus_ref_acc": 0.02702702702702703,
+    "ref_minus_T_nll": 0.09123111738906985,
+    "scene_avg_acc": 0.96875,
+    "scene_T_minus_ref_acc": -0.03125,
+    "scene_ref_minus_T_nll": -0.0037911025355564787,
+    "scenes_improved_equal_hurt": [
+     11,
+     0,
+     5
+    ],
+    "T_only_correct": 2,
+    "ref_only_correct": 1
+   },
+   "T": {
+    "n": 37,
+    "scenes": 16,
+    "accuracy": 0.972972972972973,
+    "nll": 0.0880097568141125,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.0,
+    "scene_avg_acc": 0.9375,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.0,
+    "scenes_improved_equal_hurt": [
+     0,
+     16,
+     0
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "S": {
+    "n": 37,
+    "scenes": 16,
+    "accuracy": 0.9459459459459459,
+    "nll": 0.21800621746957694,
+    "T_minus_ref_acc": 0.02702702702702703,
+    "ref_minus_T_nll": 0.12999646065546436,
+    "scene_avg_acc": 0.96875,
+    "scene_T_minus_ref_acc": -0.03125,
+    "scene_ref_minus_T_nll": 0.008485791743074733,
+    "scenes_improved_equal_hurt": [
+     10,
+     0,
+     6
+    ],
+    "T_only_correct": 2,
+    "ref_only_correct": 1
+   },
+   "R": {
+    "n": 37,
+    "scenes": 16,
+    "accuracy": 0.918918918918919,
+    "nll": 0.17957220244340688,
+    "T_minus_ref_acc": 0.05405405405405406,
+    "ref_minus_T_nll": 0.09156244562929436,
+    "scene_avg_acc": 0.953125,
+    "scene_T_minus_ref_acc": -0.015625,
+    "scene_ref_minus_T_nll": -0.003723694247951173,
+    "scenes_improved_equal_hurt": [
+     9,
+     0,
+     7
+    ],
+    "T_only_correct": 3,
+    "ref_only_correct": 1
+   },
+   "T_shuffle": {
+    "n": 37,
+    "scenes": 16,
+    "accuracy": 0.8918918918918919,
+    "nll": 0.8447943066263819,
+    "T_minus_ref_acc": 0.08108108108108109,
+    "ref_minus_T_nll": 0.7567845498122696,
+    "scene_avg_acc": 0.9375,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.38186139602457964,
+    "scenes_improved_equal_hurt": [
+     7,
+     5,
+     4
+    ],
+    "T_only_correct": 4,
+    "ref_only_correct": 1
+   },
+   "T_reverse": {
+    "n": 37,
+    "scenes": 16,
+    "accuracy": 0.8648648648648649,
+    "nll": 0.9024082221570003,
+    "T_minus_ref_acc": 0.10810810810810811,
+    "ref_minus_T_nll": 0.8143984653428881,
+    "scene_avg_acc": 0.921875,
+    "scene_T_minus_ref_acc": 0.015625,
+    "scene_ref_minus_T_nll": 0.39948185462058816,
+    "scenes_improved_equal_hurt": [
+     10,
+     0,
+     6
+    ],
+    "T_only_correct": 5,
+    "ref_only_correct": 1
+   },
+   "T_xscene": {
+    "n": 37,
+    "scenes": 16,
+    "accuracy": 0.9459459459459459,
+    "nll": 0.12706627519267666,
+    "T_minus_ref_acc": 0.02702702702702703,
+    "ref_minus_T_nll": 0.03905651837856414,
+    "scene_avg_acc": 0.96875,
+    "scene_T_minus_ref_acc": -0.03125,
+    "scene_ref_minus_T_nll": -0.06081314312074505,
+    "scenes_improved_equal_hurt": [
+     6,
+     0,
+     10
+    ],
+    "T_only_correct": 2,
+    "ref_only_correct": 1
+   },
+   "valid": {
+    "n": 37,
+    "scenes": 16,
+    "accuracy": 0.5,
+    "nll": 0.6931471805599451,
+    "T_minus_ref_acc": 0.47297297297297297,
+    "ref_minus_T_nll": 0.6051374237458327,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.4375,
+    "scene_ref_minus_T_nll": 0.546697016247836,
+    "scenes_improved_equal_hurt": [
+     15,
+     0,
+     1
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   }
+  },
+  "class_9": {
+   "rgb": {
+    "n": 16,
+    "scenes": 9,
+    "accuracy": 0.5625,
+    "nll": 1.696931861982812,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.32735495980512497,
+    "scene_avg_acc": 0.753968253968254,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.13829589555601157,
+    "scenes_improved_equal_hurt": [
+     7,
+     0,
+     2
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "T": {
+    "n": 16,
+    "scenes": 9,
+    "accuracy": 0.5625,
+    "nll": 1.3695769021776871,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.0,
+    "scene_avg_acc": 0.753968253968254,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.0,
+    "scenes_improved_equal_hurt": [
+     0,
+     9,
+     0
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "S": {
+    "n": 16,
+    "scenes": 9,
+    "accuracy": 0.5,
+    "nll": 2.4621116645394197,
+    "T_minus_ref_acc": 0.0625,
+    "ref_minus_T_nll": 1.0925347623617325,
+    "scene_avg_acc": 0.738095238095238,
+    "scene_T_minus_ref_acc": 0.015873015873015872,
+    "scene_ref_minus_T_nll": 0.5915511528179322,
+    "scenes_improved_equal_hurt": [
+     8,
+     0,
+     1
+    ],
+    "T_only_correct": 1,
+    "ref_only_correct": 0
+   },
+   "R": {
+    "n": 16,
+    "scenes": 9,
+    "accuracy": 0.5625,
+    "nll": 1.7445493515526214,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.37497244937493407,
+    "scene_avg_acc": 0.753968253968254,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.17833196423034867,
+    "scenes_improved_equal_hurt": [
+     7,
+     0,
+     2
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "T_shuffle": {
+    "n": 16,
+    "scenes": 9,
+    "accuracy": 0.5,
+    "nll": 2.485111530432417,
+    "T_minus_ref_acc": 0.0625,
+    "ref_minus_T_nll": 1.11553462825473,
+    "scene_avg_acc": 0.6428571428571428,
+    "scene_T_minus_ref_acc": 0.1111111111111111,
+    "scene_ref_minus_T_nll": 0.6958980342785395,
+    "scenes_improved_equal_hurt": [
+     4,
+     4,
+     1
+    ],
+    "T_only_correct": 1,
+    "ref_only_correct": 0
+   },
+   "T_reverse": {
+    "n": 16,
+    "scenes": 9,
+    "accuracy": 0.375,
+    "nll": 3.091078696132106,
+    "T_minus_ref_acc": 0.1875,
+    "ref_minus_T_nll": 1.7215017939544186,
+    "scene_avg_acc": 0.5158730158730158,
+    "scene_T_minus_ref_acc": 0.23809523809523808,
+    "scene_ref_minus_T_nll": 1.4223946969585628,
+    "scenes_improved_equal_hurt": [
+     7,
+     0,
+     2
+    ],
+    "T_only_correct": 4,
+    "ref_only_correct": 1
+   },
+   "T_xscene": {
+    "n": 16,
+    "scenes": 9,
+    "accuracy": 0.5,
+    "nll": 1.4144611336080595,
+    "T_minus_ref_acc": 0.0625,
+    "ref_minus_T_nll": 0.0448842314303725,
+    "scene_avg_acc": 0.6428571428571428,
+    "scene_T_minus_ref_acc": 0.1111111111111111,
+    "scene_ref_minus_T_nll": 0.016664554106367167,
+    "scenes_improved_equal_hurt": [
+     6,
+     0,
+     3
+    ],
+    "T_only_correct": 1,
+    "ref_only_correct": 0
+   },
+   "valid": {
+    "n": 16,
+    "scenes": 9,
+    "accuracy": 0.5,
+    "nll": 0.6931471805599453,
+    "T_minus_ref_acc": 0.0625,
+    "ref_minus_T_nll": -0.676429721617742,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.25396825396825395,
+    "scene_ref_minus_T_nll": -0.2066539419915822,
+    "scenes_improved_equal_hurt": [
+     6,
+     0,
+     3
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   }
+  },
+  "class_10": {
+   "rgb": {
+    "n": 2,
+    "scenes": 2,
+    "accuracy": 1.0,
+    "nll": 0.05169162957176645,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.043187693806661355,
+    "scene_avg_acc": 1.0,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.043187693806661355,
+    "scenes_improved_equal_hurt": [
+     2,
+     0,
+     0
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "T": {
+    "n": 2,
+    "scenes": 2,
+    "accuracy": 1.0,
+    "nll": 0.008503935765105095,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.0,
+    "scene_avg_acc": 1.0,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.0,
+    "scenes_improved_equal_hurt": [
+     0,
+     2,
+     0
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "S": {
+    "n": 2,
+    "scenes": 2,
+    "accuracy": 1.0,
+    "nll": 0.026005253331702567,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.017501317566597473,
+    "scene_avg_acc": 1.0,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.017501317566597473,
+    "scenes_improved_equal_hurt": [
+     2,
+     0,
+     0
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "R": {
+    "n": 2,
+    "scenes": 2,
+    "accuracy": 1.0,
+    "nll": 0.04966304252949423,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.041159106764389136,
+    "scene_avg_acc": 1.0,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.041159106764389136,
+    "scenes_improved_equal_hurt": [
+     2,
+     0,
+     0
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "T_shuffle": {
+    "n": 2,
+    "scenes": 2,
+    "accuracy": 1.0,
+    "nll": 0.008503935765105095,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": 0.0,
+    "scene_avg_acc": 1.0,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": 0.0,
+    "scenes_improved_equal_hurt": [
+     0,
+     2,
+     0
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "T_reverse": {
+    "n": 2,
+    "scenes": 2,
+    "accuracy": 0.5,
+    "nll": 0.5950005543085336,
+    "T_minus_ref_acc": 0.5,
+    "ref_minus_T_nll": 0.5864966185434285,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.5,
+    "scene_ref_minus_T_nll": 0.5864966185434285,
+    "scenes_improved_equal_hurt": [
+     2,
+     0,
+     0
+    ],
+    "T_only_correct": 1,
+    "ref_only_correct": 0
+   },
+   "T_xscene": {
+    "n": 2,
+    "scenes": 2,
+    "accuracy": 1.0,
+    "nll": 8.048064195437516e-07,
+    "T_minus_ref_acc": 0.0,
+    "ref_minus_T_nll": -0.00850313095868555,
+    "scene_avg_acc": 1.0,
+    "scene_T_minus_ref_acc": 0.0,
+    "scene_ref_minus_T_nll": -0.00850313095868555,
+    "scenes_improved_equal_hurt": [
+     1,
+     0,
+     1
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   },
+   "valid": {
+    "n": 2,
+    "scenes": 2,
+    "accuracy": 0.5,
+    "nll": 0.6931471805599453,
+    "T_minus_ref_acc": 0.5,
+    "ref_minus_T_nll": 0.6846432447948402,
+    "scene_avg_acc": 0.5,
+    "scene_T_minus_ref_acc": 0.5,
+    "scene_ref_minus_T_nll": 0.6846432447948402,
+    "scenes_improved_equal_hurt": [
+     2,
+     0,
+     0
+    ],
+    "T_only_correct": 0,
+    "ref_only_correct": 0
+   }
+  }
+ },
+ "fit_state_sha256": "9ce3d2ee2443ff569afd765f6af847f0d448fadd8681774d706a6cd7aa899cfa",
+ "predictions_sha256": "ce32039f4af4f11e9f402e611f348cfcbbafe22ba22539c222bba6f2c682d6be"
+}
