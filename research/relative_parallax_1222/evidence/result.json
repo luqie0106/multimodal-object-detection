@@ -1,0 +1,274 @@
+{
+ "CPU_s": 2.161927657,
+ "archived": [
+  "8cf80bf9674b77372a12a0fd5da18d48bb722f23c162dc4bffcab2dfd5419bb2",
+  "10c2c479db3153d8cdb866d2bfc3456a56f8035bfa4cd871e5e923fb13a4fdfc"
+ ],
+ "contrast": {
+  "ordinary": {
+   "paired_scene_MAE_reduction": -0.06211291853231604,
+   "scene_MAE_95CI": [
+    -0.12367845864410104,
+    -0.013686582105403966
+   ],
+   "scene_concordance_95CI": [
+    -0.09756097560975609,
+    0.004065040650406504
+   ],
+   "true_minus_fold_concordance": [
+    0.0,
+    0.0,
+    -0.20000000000000007,
+    0.0,
+    -0.038461538461538436
+   ],
+   "true_minus_scene_concordance": -0.036585365853658534
+  },
+  "scrambled": {
+   "paired_scene_MAE_reduction": -0.027832642342988184,
+   "scene_MAE_95CI": [
+    -0.08024857478853271,
+    0.014385283654495469
+   ],
+   "scene_concordance_95CI": [
+    -0.06504065040650406,
+    0.07317073170731707
+   ],
+   "true_minus_fold_concordance": [
+    0.050000000000000044,
+    0.0,
+    -0.20000000000000007,
+    0.1428571428571428,
+    -0.02564102564102566
+   ],
+   "true_minus_scene_concordance": 0.0040650406504065045
+  }
+ },
+ "counts": {
+  "eligible_before_depth_pairs": 218,
+  "eligible_before_depth_scenes": 87,
+  "no_reliable_depth_roi": 115,
+  "reliable_boxes": 336
+ },
+ "eligible_pairs": 78,
+ "eligible_scenes": 41,
+ "median_abs_displacement_difference_xy": [
+  0.27522060571402773,
+  0.44227920759847983
+ ],
+ "nonoverlap_pairs": 52,
+ "peak_RSS_KiB": 141584,
+ "private": "6cdce17868f97bd4d55bb2c50f84bcabe6b89c904684aac6ccf2643abf655d70",
+ "results": {
+  "disparity_only": {
+   "all": {
+    "concordance": 0.44871794871794873,
+    "n": 78,
+    "scene_weighted_MAE_logdepth": 0.3543343851797908,
+    "scene_weighted_concordance": 0.4674796747967479,
+    "scenes": 41,
+    "spearman": -0.09513271538587995
+   },
+   "nonoverlapping_depth_IQR": {
+    "concordance": 0.4230769230769231,
+    "n": 52,
+    "scene_weighted_MAE_logdepth": 0.49947089694186453,
+    "scene_weighted_concordance": 0.40853658536585374,
+    "scenes": 30,
+    "spearman": -0.1332707248356527
+   },
+   "standardized_last_two_coefficients": [
+    [
+     0.09017466162405834,
+     -0.09467129194936502
+    ],
+    [
+     0.03812071680174977,
+     0.0006275676605627116
+    ],
+    [
+     -0.051135988309757574,
+     -0.16476450122642933
+    ],
+    [
+     0.07699220574739998,
+     -0.07421964334154658
+    ],
+    [
+     0.2327653233626807,
+     -0.20380040228342686
+    ]
+   ]
+  },
+  "disparity_scrambled_only": {
+   "all": {
+    "concordance": 0.5641025641025641,
+    "n": 78,
+    "scene_weighted_MAE_logdepth": 0.312437194760197,
+    "scene_weighted_concordance": 0.6016260162601625,
+    "scenes": 41,
+    "spearman": 0.258108979627967
+   },
+   "nonoverlapping_depth_IQR": {
+    "concordance": 0.6730769230769231,
+    "n": 52,
+    "scene_weighted_MAE_logdepth": 0.42554441433018336,
+    "scene_weighted_concordance": 0.6524390243902439,
+    "scenes": 30,
+    "spearman": 0.3963971655425595
+   },
+   "standardized_last_two_coefficients": [
+    [
+     -0.15891641793156716,
+     0.11336284469691249
+    ],
+    [
+     -0.11941376824072344,
+     0.03050016329195726
+    ],
+    [
+     -0.04269241065189911,
+     0.12621846607757164
+    ],
+    [
+     -0.14615859338525114,
+     0.09658078103808485
+    ],
+    [
+     -0.21586082738394616,
+     0.19162883929551844
+    ]
+   ]
+  },
+  "ordinary": {
+   "all": {
+    "concordance": 0.6538461538461539,
+    "n": 78,
+    "scene_weighted_MAE_logdepth": 0.34735453617514483,
+    "scene_weighted_concordance": 0.6544715447154471,
+    "scenes": 41,
+    "spearman": 0.44281035420275927
+   },
+   "nonoverlapping_depth_IQR": {
+    "concordance": 0.7307692307692307,
+    "n": 52,
+    "scene_weighted_MAE_logdepth": 0.40271286508683213,
+    "scene_weighted_concordance": 0.7439024390243902,
+    "scenes": 30,
+    "spearman": 0.4397677793904209
+   },
+   "standardized_last_two_coefficients": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "scrambled": {
+   "all": {
+    "concordance": 0.6153846153846154,
+    "n": 78,
+    "scene_weighted_MAE_logdepth": 0.3816348123644728,
+    "scene_weighted_concordance": 0.6138211382113821,
+    "scenes": 41,
+    "spearman": 0.3648882762806813
+   },
+   "nonoverlapping_depth_IQR": {
+    "concordance": 0.6923076923076923,
+    "n": 52,
+    "scene_weighted_MAE_logdepth": 0.44445114681513337,
+    "scene_weighted_concordance": 0.6890243902439026,
+    "scenes": 30,
+    "spearman": 0.358063689917186
+   },
+   "standardized_last_two_coefficients": [
+    [
+     -0.07962257465008216,
+     -0.01856102154857739
+    ],
+    [
+     -0.04397835895902307,
+     -0.04367457986424011
+    ],
+    [
+     -0.018165647119334383,
+     0.04131400409794836
+    ],
+    [
+     -0.025055987040644278,
+     -0.042218959481930884
+    ],
+    [
+     -0.060498355997303764,
+     0.09483542135915551
+    ]
+   ]
+  },
+  "true": {
+   "all": {
+    "concordance": 0.6282051282051282,
+    "n": 78,
+    "scene_weighted_MAE_logdepth": 0.409467454707461,
+    "scene_weighted_concordance": 0.6178861788617885,
+    "scenes": 41,
+    "spearman": 0.294831750527953
+   },
+   "nonoverlapping_depth_IQR": {
+    "concordance": 0.6923076923076923,
+    "n": 52,
+    "scene_weighted_MAE_logdepth": 0.49556867666213666,
+    "scene_weighted_concordance": 0.6890243902439026,
+    "scenes": 30,
+    "spearman": 0.269785708187484
+   },
+   "standardized_last_two_coefficients": [
+    [
+     0.03161019915777516,
+     -0.01151017122279465
+    ],
+    [
+     0.053966225190813066,
+     0.026786394018655943
+    ],
+    [
+     -0.05071871851519945,
+     -0.10902832060562379
+    ],
+    [
+     -0.006555403834306273,
+     0.01827648331961412
+    ],
+    [
+     0.06576004513472478,
+     -0.09454745551929702
+    ]
+   ]
+  }
+ },
+ "scene_families": {
+  "6d": 7,
+  "6d_seq": 17,
+  "hehe": 7,
+  "other": 3,
+  "shuming": 7
+ },
+ "source": "c596ff5309edce1d755be8e27ccb33f3ff9cf9b3342e0eb361d0a5722a9f7731",
+ "unique_images": 363,
+ "wall_s": 1.7960329659981653
+}
