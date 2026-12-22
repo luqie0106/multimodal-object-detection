@@ -37,6 +37,7 @@ def build(cfg_only, expected_sha=None):
     import torch,numpy as np
     from detectron2.config import get_cfg
     from detectron2.modeling import build_model
+    from detectron2.layers.batch_norm import FrozenBatchNorm2d
     from centernet.config import add_centernet_config
     from detic.config import add_detic_config
     from detic.modeling.utils import reset_cls_test
@@ -76,12 +77,24 @@ def build(cfg_only, expected_sha=None):
         need(target[k].shape==v.shape,'checkpoint shape '+k)
         filtered[k]=v
     out=m.load_state_dict(filtered,strict=False)
-    need(not out.unexpected_keys and all(k.endswith('.zs_weight') for k in out.missing_keys),str(out))
+    # Original Detectron2 exported FrozenBN without the runtime num_batches_tracked
+    # counter. torch uses mean/variance (loaded from the original file) in eval mode.
+    missing_bn=[]
+    for k in out.missing_keys:
+        if k.endswith('.zs_weight'):continue
+        pre,attr=k.rsplit('.',1)
+        bn=m.get_submodule(pre)
+        need(attr=='num_batches_tracked' and isinstance(bn,(FrozenBatchNorm2d,torch.nn.modules.batchnorm._BatchNorm))
+             and not bn.training and target[k].dtype==torch.int64 and int(target[k])==0 and
+             all(pre+'.'+a in filtered for a in ('weight','bias','running_mean','running_var')),
+             'unexpected learned state or incomplete eval BN '+k)
+        missing_bn.append(k)
+    need(not out.unexpected_keys and len(missing_bn)==53,str(out))
     npy=DETIC/'datasets/metadata/lvis_v1_clip_a+cname.npy'
     x=np.load(npy,allow_pickle=False);need(x.shape==(1203,512) and np.isfinite(x).all(),'official LVIS feature matrix')
     reset_cls_test(m,str(npy),1203)
     meta=info()
-    meta.update(loaded_keys=len(filtered),ignored_mask_or_reset_keys=extras,weight_sha256=wd,weight_bytes=model.stat().st_size,lvis_weight_sha256=pin(npy))
+    meta.update(loaded_keys=len(filtered),ignored_mask_or_reset_keys=extras,eval_bn_only_omitted_counters=len(missing_bn),weight_sha256=wd,weight_bytes=model.stat().st_size,lvis_weight_sha256=pin(npy))
     return cfg,m,meta
 def frames(k):
     # Only the train-side B700 labels' frozen roster and scene metadata are consulted pre-inference.
