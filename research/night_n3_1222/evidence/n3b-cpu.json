@@ -1,0 +1,272 @@
+{
+  "phase": "N3b CPU",
+  "b1": {
+    "checkpoint_sha256": "f73e9570236568fdff786dda594e9e2877a9498c31303294060f047f06fd9943",
+    "classification_reference": {
+      "artifact_sha256": "134388d2372a4a1c7c250555ecbbefd4bf79c9a30696d3430b89851d6aea36ed",
+      "classification_sha256": "f7326c590a6e1e15eb7f90285c67c686a1c341cda22d075b3cf708cce3f2f694",
+      "kind": "CPU_probe_C_step2"
+    },
+    "effective_updates": 1,
+    "groups": {
+      "S": 594450,
+      "T": 594450
+    },
+    "metrics": {
+      "canvas": [
+        [
+          768,
+          1344
+        ],
+        [
+          768,
+          1344
+        ]
+      ],
+      "clipped": {
+        "S": false,
+        "T": false
+      },
+      "effective_delta_max": {
+        "S": 2.421438694000244E-7,
+        "T": 2.7567148208618164E-7
+      },
+      "flips": [
+        false,
+        false
+      ],
+      "fp32": true,
+      "grad_norm": {
+        "S": 1.9568028450012207,
+        "T": 1.9931228160858154
+      },
+      "image_supervision": [
+        {
+          "assigned_positive": 32,
+          "candidate_cells": 21486,
+          "changed_axis_positive": 32,
+          "targets": 6
+        },
+        {
+          "assigned_positive": 20,
+          "candidate_cells": 21486,
+          "changed_axis_positive": 20,
+          "targets": 2
+        }
+      ],
+      "independent_loss_cross_grad": false,
+      "losses": {
+        "S": 0.3055959939956665,
+        "T": 0.3149019777774811
+      },
+      "lr_used": 0.0000018737500000000003,
+      "pixel_box_output_axis_grad_l1": {
+        "S": [
+          0.0261663980782032,
+          0.02804516814649105
+        ],
+        "T": [
+          0.023688466288149357,
+          0.02866365946829319
+        ]
+      },
+      "resized_shapes": [
+        [
+          750,
+          1333
+        ],
+        [
+          750,
+          1333
+        ]
+      ],
+      "seconds": 26.64655854704324,
+      "step": 1,
+      "true_stack": true
+    },
+    "mode": "cpu",
+    "phase": "b",
+    "refine_seed": "e97720338994205f0328c5dd7a0864a294764b77a59f86e1d339da8db3d071d6"
+  },
+  "actual_steps": [
+    {
+      "canvas": [
+        [
+          768,
+          1344
+        ],
+        [
+          768,
+          1344
+        ]
+      ],
+      "clipped": {
+        "S": false,
+        "T": false
+      },
+      "effective_delta_max": {
+        "S": 2.421438694000244E-7,
+        "T": 2.7567148208618164E-7
+      },
+      "flips": [
+        false,
+        false
+      ],
+      "fp32": true,
+      "grad_norm": {
+        "S": 1.9568028450012207,
+        "T": 1.9931228160858154
+      },
+      "image_supervision": [
+        {
+          "assigned_positive": 32,
+          "candidate_cells": 21486,
+          "changed_axis_positive": 32,
+          "targets": 6
+        },
+        {
+          "assigned_positive": 20,
+          "candidate_cells": 21486,
+          "changed_axis_positive": 20,
+          "targets": 2
+        }
+      ],
+      "independent_loss_cross_grad": false,
+      "losses": {
+        "S": 0.3055959939956665,
+        "T": 0.3149019777774811
+      },
+      "lr_used": 0.0000018737500000000003,
+      "pixel_box_output_axis_grad_l1": {
+        "S": [
+          0.0261663980782032,
+          0.02804516814649105
+        ],
+        "T": [
+          0.023688466288149357,
+          0.02866365946829319
+        ]
+      },
+      "resized_shapes": [
+        [
+          750,
+          1333
+        ],
+        [
+          750,
+          1333
+        ]
+      ],
+      "seconds": 26.64655854704324,
+      "step": 1,
+      "true_stack": true
+    },
+    {
+      "canvas": [
+        [
+          768,
+          1344
+        ],
+        [
+          768,
+          1344
+        ]
+      ],
+      "clipped": {
+        "S": false,
+        "T": false
+      },
+      "effective_delta_max": {
+        "S": 4.76837158203125E-7,
+        "T": 6.258487701416016E-7
+      },
+      "flips": [
+        false,
+        true
+      ],
+      "fp32": true,
+      "grad_norm": {
+        "S": 0.7993977665901184,
+        "T": 0.8268728256225586
+      },
+      "image_supervision": [
+        {
+          "assigned_positive": 66,
+          "candidate_cells": 21486,
+          "changed_axis_positive": 66,
+          "targets": 7
+        },
+        {
+          "assigned_positive": 110,
+          "candidate_cells": 21486,
+          "changed_axis_positive": 110,
+          "targets": 12
+        }
+      ],
+      "independent_loss_cross_grad": false,
+      "losses": {
+        "S": 0.35222381353378296,
+        "T": 0.19002705812454224
+      },
+      "lr_used": 0.0000031225,
+      "pixel_box_output_axis_grad_l1": {
+        "S": [
+          0.03193413186818361,
+          0.021560356952250004
+        ],
+        "T": [
+          0.020567786879837513,
+          0.027882233262062073
+        ]
+      },
+      "resized_shapes": [
+        [
+          750,
+          1333
+        ],
+        [
+          750,
+          1333
+        ]
+      ],
+      "seconds": 26.50324519298738,
+      "step": 2,
+      "true_stack": true
+    }
+  ],
+  "b2": {
+    "checkpoint_sha256": "feba6d10ae2d8776af53d72b0be11a45651dd6bea2d125830501bcfe589e3f09",
+    "classification_reference": {
+      "artifact_sha256": "134388d2372a4a1c7c250555ecbbefd4bf79c9a30696d3430b89851d6aea36ed",
+      "classification_sha256": "f7326c590a6e1e15eb7f90285c67c686a1c341cda22d075b3cf708cce3f2f694",
+      "kind": "CPU_probe_C_step2"
+    },
+    "effective_updates": 2,
+    "fresh_process_restored_step1": true,
+    "largest_native_batch_canvas": 2064384,
+    "max_reserved_bytes": 0,
+    "median_steady_seconds": 26.50324519298738,
+    "mode": "cpu",
+    "native_group_sha256": "d962b150817850a40f8136012b938dbce984deed01f26a22cf6a5f9d0d557c6a",
+    "outcome": "COMPLETE",
+    "p90_steady_seconds": 26.50324519298738,
+    "phase": "b",
+    "refine_seed": "e97720338994205f0328c5dd7a0864a294764b77a59f86e1d339da8db3d071d6",
+    "total_axis_changed_positive": 228
+  },
+  "b2_receipt_sha256": "6fb50f25f929f03da8c8e9d157e11e33127d464b7a3312922ffdba90a77a506b",
+  "shared_class_native": "f7326c590a6e1e15eb7f90285c67c686a1c341cda22d075b3cf708cce3f2f694",
+  "paired_blind_native_sha": {
+    "S": "af9013544cf3a45fc29825a3ea190ad363bd5d2c369920eaa7cc208f902db316",
+    "T": "3d04f1697969e7089089162a1c01a1da5e79b3473ccb239d6d38c3337c193db7"
+  },
+  "resource": {
+    "b1_wall_s": 31.95,
+    "b1_max_rss_kib": 1543388,
+    "b2_wall_s": 37.83,
+    "b2_max_rss_kib": 1567344
+  },
+  "cpu_only": true,
+  "formal": false,
+  "uses_formal_C_final": false
+}
