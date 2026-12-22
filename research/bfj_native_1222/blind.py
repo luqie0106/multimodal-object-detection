@@ -19,7 +19,7 @@ def put(p,x):
  with t.open('xb') as f:f.write(b);f.flush();os.fsync(f.fileno())
  assert not p.exists();os.replace(t,p)
 def read(p):return json.loads(gzip.decompress(p.read_bytes()))
-def main(k):
+def main(k,verify=False):
  assert k in ('P','T');t=time.monotonic()
  if k=='T':from network_bfj import Network,config
  else:from network_pos import Network,config
@@ -44,6 +44,11 @@ def main(k):
    if xx>x and yy>y:rows.append([0,(x+xx)/2/w,(y+yy)/2/h,(xx-x)/w,(yy-y)/h,float(sc)])
   return dict(stem=Path(im['file_name']).stem,rows=rows,raw=len(tab),pre_nms=len(keep),source_sha=sh(fn),weight_sha=wsha,network_state_tensors=keys)
  hashes={}
+ if verify:
+  im=images[0];name=Path(im['file_name']).stem;prev=read(dm/(name+'.json.gz'));new=infer(im);assert new==prev
+  f=D/('readback-'+k+'.json')
+  if not f.exists():put(f,dict(official_state_tensors=keys,weight_sha=wsha,native_first_image_equal=True,independent_PID=os.getpid(),native_person_rows=len(prev['rows']),B_labels_read=False))
+  return
  for i,im in enumerate(images):
   s=Path(im['file_name']).stem;p=dm/(s+'.json.gz')
   if not p.exists():put(p,infer(im))
@@ -53,4 +58,4 @@ def main(k):
   if i%16==0:print(k,i+1,len(z['rows']),time.monotonic()-t,flush=True)
  out=D/('before-'+k+'.json')
  if not out.exists():put(out,dict(B_labels_read=False,shards=hashes,weight_sha=wsha,tensors=keys,independent_first_image_checked=False,repeated_first_image_exact=True,wall=time.monotonic()-t,RSS_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss))
-if __name__=='__main__':main(sys.argv[1])
+if __name__=='__main__':main(sys.argv[1],len(sys.argv)>2 and sys.argv[2]=="verify")

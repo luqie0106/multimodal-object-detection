@@ -9,5 +9,6 @@ trap 'r=$?; printf "%s rc=%s\n" "$(date -Is)" "$r" >>"$d/run-status.log"' EXIT
 for a in P T; do
  (cd "$d/donor";sha256sum -c "$a.sha256")
  test -e "$d/before-$a.json" || "$p" "$d/src/blind.py" "$a"
+ test -e "$d/readback-$a.json" || "$p" "$d/src/blind.py" "$a" verify
 done
 test -e "$d/audit.json" || "$p" "$d/src/score.py"

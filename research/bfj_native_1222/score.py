@@ -15,6 +15,7 @@ safe=json.loads((P.parent/'d-thermal-r18-20261222/payload/b700-image-only.json')
 for row in sorted(safe['images'],key=lambda z:hashlib.sha256(('46|'+z['file_name']).encode()).digest()):order.setdefault(str(safe['scenes'][Path(row['file_name']).stem]),Path(row['file_name']).stem)
 stems=list(order.values())[:96];bank={k:{} for k in ('T','P','TS','PS')};hs={}
 for k in ('T','P'):
+ rb=json.loads((P/('readback-'+k+'.json')).read_bytes());assert rb['native_first_image_equal'] and not rb['B_labels_read']
  path=P/('before-'+k+'.json');a=json.loads(path.read_bytes());hs[k]=sha(path);assert not a['B_labels_read'] and list(a['shards'])==stems
  for s,h in a['shards'].items():
   path=P/'B'/k/(s+'.json.gz');assert sha(path)==h;z=json.loads(gzip.decompress(path.read_bytes()));assert z['stem']==s and z['weight_sha']==a['weight_sha']
