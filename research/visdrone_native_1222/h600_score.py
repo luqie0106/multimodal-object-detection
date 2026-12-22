@@ -83,8 +83,8 @@ def run():
    anygeo=np.array([x[p]['any'] for x in oldl])[:,None];same=np.array([x[p]['same'] for x in oldl])[:,None];small=np.array([float(x['size1024']) for x in oldl])[:,None]<=32
    chains[p]={}
    for name,old in [('any_missing_t',anygeo<thresh),('any_missing_fixed050',anygeo<.5),('any_missing_fixed050_small32',(anygeo<.5)&small),('class_missing_despite_geometry',(anygeo>=thresh)&(same<thresh))]:
-    vraw=old&geo['V'];ex=vraw&~geo['C'];w=(t['V']['winners']>=0);wa=(t['A']['winners']>=0);wc=(t['C']['winners']>=0);wn=(t['null']['winners']>=0)
-    masks={'eligible':np.broadcast_to(old,wa.shape),'V_raw':vraw,'V_only_raw_vs_C':ex,'V_only_realized_vs_A':ex&w&~wa,'V_only_realized_vs_A_not_C_or_null':ex&w&~wa&~wc&~wn,'V_loss_vs_A':np.broadcast_to(old,wa.shape)&wa&~w}
+    vraw=old&geo['V'];ex=vraw&~geo['C'];wv=(t['V']['winners']>=0);wa=(t['A']['winners']>=0);wc=(t['C']['winners']>=0);wn=(t['null']['winners']>=0)
+    masks={'eligible':np.broadcast_to(old,wa.shape),'V_raw':vraw,'V_only_raw_vs_C':ex,'V_only_realized_vs_A':ex&wv&~wa,'V_only_realized_vs_A_not_C_or_null':ex&wv&~wa&~wc&~wn,'V_loss_vs_A':np.broadcast_to(old,wa.shape)&wa&~wv}
     chains[p][name]={k:[cnt(q) for q in ar.T] for k,ar in masks.items()}
   print(p,'official score',zout['mAP_pct'],flush=True)
  both={y:[cnt(q) for q in (gs['P2E2'][y]&gs['P13E2'][y]).T] for y in gs['P2E2']}

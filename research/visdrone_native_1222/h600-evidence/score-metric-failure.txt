@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/home/luqie/.local/share/mmd-q-ssd-20261221/dot-visdrone-native-1222/h600_score.py", line 92, in <module>
+    if __name__=='__main__':run()
+  File "/home/luqie/.local/share/mmd-q-ssd-20261221/dot-visdrone-native-1222/h600_score.py", line 72, in run
+    t={k:official(p,k) for k in tags};zout={};out[p]=zout;gs[p]={}
+  File "/home/luqie/.local/share/mmd-q-ssd-20261221/dot-visdrone-native-1222/h600_score.py", line 72, in <dictcomp>
+    t={k:official(p,k) for k in tags};zout={};out[p]=zout;gs[p]={}
+  File "/home/luqie/.local/share/mmd-q-ssd-20261221/dot-visdrone-native-1222/h600_score.py", line 63, in official
+    res=BA.assess(E,np,gt,read(R.pin(S/a,files[a])),stems,w,n,beat,official=True);tmp=f.with_suffix('.partial')
+  File "/home/luqie/projects/mmd/runs/research/astra-fusion-round3-b1-20261219a-source/b1.py", line 246, in assess
+    per[j]=pair_rank(im[ix],flags[:,ix],w,w@count[:,j],np,check)
+ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 600 is different from 10)
+P13E2-C.npz
+P13E2-V.npz
+P13E2-VR.npz
+before-labels.json
+single-C.npz
+single-V.npz
+single-VR.npz
