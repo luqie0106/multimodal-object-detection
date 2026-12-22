@@ -17,7 +17,7 @@ def prune(z):
   if all(k[0]!=q[0] or iou(a,np.array(k[2:]))<.7 for k in kept):kept.append(q)
   if len(kept)>=100:break
  return kept
-def main():
+def main(out=D, manifest=D/'blind-images.json', expected=700):
  import ctypes,select
  if not (D/'fit.json').is_file() and len(sys.argv)>1:
   fd=ctypes.CDLL(None).pidfd_open(int(sys.argv[1]),0)
@@ -29,10 +29,10 @@ def main():
  for i,mm in enumerate(meta):
   ids=np.flatnonzero(own==i);rng=np.random.default_rng(int(h('S',int(mm[0]))[:16],16));perm[ids,:2]=p[rng.permutation(ids),:2]
  tree=cv.flann_Index(ds,dict(algorithm=1,trees=4))
- files=json.loads((D/'blind-images.json').read_text());assert len(files)==700
+ files=json.loads(manifest.read_text());assert len(files)==expected
  tic=time.monotonic();sh={}
  for j,im in enumerate(files):
-  name=im['file'];f=D/'native'/(Path(name).stem+'.json')
+  name=im['file'];f=out/'native'/(Path(name).stem+'.json')
   if f.exists():
    q=json.loads(f.read_text());assert q['name']==name;sh[f.name]=dig(f);continue
   loc,x,(H,W),_=features(name);matches=defaultdict(list)
@@ -67,6 +67,6 @@ def main():
     if v:answers[arm].append(v)
   put(f,dict(name=name,query_points=len(loc),source_templates_matched=len(matches),arms={k:prune(v) for k,v in answers.items()}));sh[f.name]=dig(f)
   if j%35==0:print(j,len(files),round(time.monotonic()-tic,1),flush=True)
- put(D/'sealed-before-labels.json',dict(n=len(sh),shards=sh,fit_sha=dig(D/'fit.json'),code=dig(Path(__file__)),implementation=dig(Path(__file__).with_name('ioex.py'))))
+ put(out/'sealed-before-labels.json',dict(n=len(sh),shards=sh,fit_sha=dig(D/'fit.json'),code=dig(Path(__file__)),implementation=dig(Path(__file__).with_name('ioex.py'))))
  print('SEALED',len(sh),time.monotonic()-tic,resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024)
 if __name__=='__main__':main()
