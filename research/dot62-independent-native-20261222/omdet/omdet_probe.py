@@ -11,8 +11,14 @@ PY=Path.home()/'miniconda3/envs/fusion/bin/python'
 CLASSES=('person','boat','animal','chair','signboard','bicycle','car','sports ball','lighting fixture','trash can','drone','tricycle')
 TASK='Detect ' + ', '.join(CLASSES) + '.'
 # Frozen one-to-one map to the 12 label definitions. Chair/lighting are semantic subsets.
-sys.path[:0]=[str(D.parent/'dot62-detic-native-20261222a'),str(D.parent/'detic')]
-from detic_probe import frames, need, emit, pin
+from omdet_core import frames, need, emit, pin
+
+PINS={'config.json':'c0d6546428c6dd7e72d9c8e2123cdd7ff24925dfbff9b535b66cd2f19ca65c46',
+      'merges.txt':'9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a',
+      'preprocessor_config.json':'cc6c8ac92ba1a8a62065f3439ebb58f01e4895fa038901e1df14c3427a617e23',
+      'special_tokens_map.json':'2cdb3b8331a60c92fc1e55a13e9fd61fd2293c5a51275fdcccd62b780052530e',
+      'tokenizer_config.json':'e27c4dfb5e3f95e39968080f024ad7fd8f11709acfd0b9ae669285bbedc5fad3',
+      'vocab.json':'e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349'}
 
 def model(cuda):
     deps=ROOT/'runs/ops/deps-transformers-4.55.4-20261217/py'
@@ -24,6 +30,7 @@ def model(cuda):
     p=ART/'model.safetensors'
     need(p.stat().st_size==461822656,'official bytes')
     pin(p,SHA)
+    for name,expect in PINS.items():pin(ART/name,expect)
     cfg=OmDetTurboConfig.from_pretrained(ART,local_files_only=True)
     cfg.disable_custom_kernels=True # native Torch operator path, no JIT/compiler or build.
     tok=AutoProcessor.from_pretrained(ART,local_files_only=True,use_fast=False)
@@ -50,6 +57,8 @@ def frame(m,processor,path,h,w,cuda):
     need(all(torch.isfinite(z).all().item() for z in (y.decoder_coord_logits,y.decoder_class_logits,y.encoder_coord_logits)),'finite native tensors')
     with torch.inference_mode():d=processor.post_process_grounded_object_detection(y,text_labels=list(CLASSES),threshold=.30,nms_threshold=.50,target_sizes=[(h,w)])[0]
     b=d['boxes'].float().cpu().numpy();c=d['labels'].long().cpu().numpy();s=d['scores'].float().cpu().numpy()
+    if 'text_labels' in d:
+        need(d['text_labels']==[CLASSES[int(k)] for k in c], 'processor class semantic order mismatch')
     need(np.isfinite(b).all() and ((c>=0)&(c<12)).all() and ((s>=0)&(s<=1)).all(),'native class mapping')
     rows=[]
     for box,k,score in zip(b,c,s):
@@ -62,14 +71,31 @@ def frame(m,processor,path,h,w,cuda):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--n',type=int,default=4,choices=(4,32));p.add_argument('--output',default='cpu-real4')
+    p.add_argument('--reload-prefix');p.add_argument('--reuse-prefix')
     a=p.parse_args()
     need(Path(sys.executable)==PY and os.getenv('CUDA_VISIBLE_DEVICES')=='','canonical CPU-only')
     import torch
     torch.set_num_threads(1);torch.set_num_interop_threads(1)
     m,pr,meta=model(False);print(json.dumps(meta,allow_nan=False),flush=True)
+    if a.reload_prefix:
+        earlier=json.loads((D/(a.reload_prefix+'.private.json')).read_bytes())
+        im=frames(4)[0]; name=im['file_name']
+        rows,pre,s=frame(m,pr,ROOT/'datasets/Train2000/visible'/name,im['height'],im['width'],False)
+        need(len(rows)>0 and rows==earlier[Path(name).stem], 'independent loaded official rows diverged')
+        need(not torch.cuda.is_initialized(), 'CPU-only independent load')
+        emit(D/(a.output+'-aggregate.json'),dict(meta,outcome='INDEPENDENT_EXACT_NATIVE_ROWS',rows=len(rows),proposals=len(pre),elapsed_s=s))
+        return
     out={};props={};secs=[];count=Counter()
+    if a.reuse_prefix:
+        out=json.loads((D/(a.reuse_prefix+'.private.json')).read_bytes())
+        props=json.loads((D/(a.reuse_prefix+'-center-proposals.private.json')).read_bytes())
+        expect={Path(v['file_name']).stem for v in frames(4)}
+        need(set(out)==set(props)==expect and a.n==32,'reuse exact frozen CPU first-four only')
+        count.update(str(r[0]) for rows in out.values() for r in rows)
     for im in frames(a.n):
-        name=im['file_name'];rows,pre,s=frame(m,pr,ROOT/'datasets/Train2000/visible'/name,im['height'],im['width'],False)
+        name=im['file_name']
+        if Path(name).stem in out:continue
+        rows,pre,s=frame(m,pr,ROOT/'datasets/Train2000/visible'/name,im['height'],im['width'],False)
         out[Path(name).stem]=rows;props[Path(name).stem]=pre;secs.append(s);count.update(str(r[0]) for r in rows)
         print(json.dumps(dict(frame=len(out),classes=len(rows),native_query_boxes=len(pre),wall_s=s)),flush=True)
     need(not torch.cuda.is_initialized(),'no CUDA')

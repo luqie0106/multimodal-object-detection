@@ -1,0 +1,28 @@
+{
+  "id": "dot62-omdet-native-20261222a-h600",
+  "authorized": false,
+  "authorization": "ROOT_TO_BIND_OWNER_APPROVAL",
+  "directory": "/home/luqie/.local/share/mmd-q-ssd-20261221/omdet-native-20261222a/r5",
+  "cwd": "/home/luqie/projects/mmd",
+  "gpu": true,
+  "stages": [{
+    "name": "h600_stock_id_640",
+    "argv": ["/home/luqie/miniconda3/envs/fusion/bin/python","-Bu","/home/luqie/.local/share/mmd-q-ssd-20261221/omdet-native-20261222a/source/omdet_r5_export.py"],
+    "resume_argv": ["/home/luqie/miniconda3/envs/fusion/bin/python","-Bu","/home/luqie/.local/share/mmd-q-ssd-20261221/omdet-native-20261222a/source/omdet_r5_export.py"]
+  }],
+  "env": {
+    "CUDA_VISIBLE_DEVICES":"0",
+    "HF_HUB_OFFLINE":"1",
+    "TRANSFORMERS_OFFLINE":"1",
+    "TOKENIZERS_PARALLELISM":"false",
+    "OMP_NUM_THREADS":"1",
+    "MKL_NUM_THREADS":"1",
+    "OPENBLAS_NUM_THREADS":"1",
+    "PYTHONNOUSERSITE":"1",
+    "PYTHONDONTWRITEBYTECODE":"1"
+  },
+  "terminal_receipt": "/home/luqie/.local/share/mmd-q-ssd-20261221/omdet-native-20261222a/source/complete.json",
+  "complete_outcomes": ["OMDET_TURBO_OFFICIAL_H600_BLIND"],
+  "after": [],
+  "requires_artifacts": []
+}
