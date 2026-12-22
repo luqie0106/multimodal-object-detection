@@ -38,4 +38,4 @@ for k in 'TFS':
  for t in E.IOU_THRESHOLDS:
   n=[x for x in rec if x[0]==t];o=[x for x in ot if x[0]==t];tp=sum(x[2] for x in n)
   q['arms'][k]['per_iou'][str(t)]={'TP':tp,'FPdup':nt-tp,'TP_old_geom_absent':sum(x[3] for x in n),'common50_rescued':sum(x[4] for x in n),'scenes_with_TP':sum(x[2]>0 for x in n),'agnostic_geom_oracle':sum(x[2] for x in o),'agnostic_geom_old_absent':sum(x[3] for x in o)}
-q['seals']={'mask':sha(D/'blind-mask-seal.json'),'class':sha(D/'class-seal.json')};save(D/'score.json',q);print(json.dumps(q),flush=True)
+q['seals']={'mask':sha(D/'blind-mask-seal.json'),'class':sha(D/'class-seal.json')};save(D/'score.json',q);print('B8 complete',sha(D/'score.json'),flush=True)
