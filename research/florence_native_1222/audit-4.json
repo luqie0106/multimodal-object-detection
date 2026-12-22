@@ -1,0 +1,2037 @@
+{
+  "scope": "Detic matched pre-specified B700 independent scenes. Native one-to-one top100, not mature pooled TP. Opportunity conditioned on A-fit F/R/D sealed raw candidates.",
+  "scenes": 4,
+  "GT": 57,
+  "images": 4,
+  "map": {
+    "T": {
+      "mAP": 1.4892933203576766,
+      "class_AP": {
+        "person": 15.759308623170007,
+        "boat": 0.0,
+        "animal": 0.0,
+        "seat": 0.0,
+        "sign": 0.0,
+        "bicycle": 0.0,
+        "car": 0.0,
+        "ball": 0.0,
+        "light": 2.1122112211221116,
+        "garbage can": 0.0,
+        "uav": 0.0,
+        "tricycle": 0.0
+      }
+    },
+    "S": {
+      "mAP": 0.08663366336633664,
+      "class_AP": {
+        "person": 1.0396039603960396,
+        "boat": 0.0,
+        "animal": 0.0,
+        "seat": 0.0,
+        "sign": 0.0,
+        "bicycle": 0.0,
+        "car": 0.0,
+        "ball": 0.0,
+        "light": 0.0,
+        "garbage can": 0.0,
+        "uav": 0.0,
+        "tricycle": 0.0
+      }
+    }
+  },
+  "counts": {
+    "T": {
+      "raw_rows": 19,
+      "top100_rows": 19,
+      "native_TP_at_t": [
+        13,
+        12,
+        12,
+        11,
+        10,
+        8,
+        6,
+        2,
+        2,
+        1
+      ],
+      "unmatched_top100_at_t": [
+        6,
+        7,
+        7,
+        8,
+        9,
+        11,
+        13,
+        17,
+        17,
+        18
+      ]
+    },
+    "S": {
+      "raw_rows": 19,
+      "top100_rows": 19,
+      "native_TP_at_t": [
+        3,
+        3,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unmatched_top100_at_t": [
+        16,
+        16,
+        18,
+        18,
+        19,
+        19,
+        19,
+        19,
+        19,
+        19
+      ]
+    }
+  },
+  "cohorts": {
+    "0.5": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 2,
+          "scenes": 2,
+          "class_counts": {
+            "person": 1,
+            "light": 1
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 55,
+          "scenes": 4,
+          "class_counts": {
+            "person": 38,
+            "sign": 3,
+            "light": 12,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 10,
+          "scenes": 3,
+          "class_counts": {
+            "person": 8,
+            "light": 2
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 3,
+          "scenes": 2,
+          "class_counts": {
+            "person": 3
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 57,
+          "scenes": 4,
+          "class_counts": {
+            "person": 39,
+            "sign": 3,
+            "light": 13,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 10,
+          "scenes": 3,
+          "class_counts": {
+            "person": 8,
+            "light": 2
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 3,
+          "scenes": 2,
+          "class_counts": {
+            "person": 3
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 29,
+          "scenes": 3,
+          "class_counts": {
+            "person": 17,
+            "sign": 2,
+            "light": 9,
+            "garbage can": 1
+          }
+        },
+        "T_only": {
+          "GT": 3,
+          "scenes": 2,
+          "class_counts": {
+            "person": 3
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 2,
+          "scenes": 2,
+          "class_counts": {
+            "person": 1,
+            "light": 1
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 44,
+          "scenes": 4,
+          "class_counts": {
+            "person": 30,
+            "sign": 2,
+            "light": 10,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 4,
+          "scenes": 3,
+          "class_counts": {
+            "person": 4
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      }
+    },
+    "0.55": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 4,
+          "scenes": 2,
+          "class_counts": {
+            "person": 3,
+            "light": 1
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 53,
+          "scenes": 4,
+          "class_counts": {
+            "person": 36,
+            "sign": 3,
+            "light": 12,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 9,
+          "scenes": 2,
+          "class_counts": {
+            "person": 7,
+            "light": 2
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 3,
+          "scenes": 2,
+          "class_counts": {
+            "person": 3
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 57,
+          "scenes": 4,
+          "class_counts": {
+            "person": 39,
+            "sign": 3,
+            "light": 13,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 9,
+          "scenes": 2,
+          "class_counts": {
+            "person": 7,
+            "light": 2
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 3,
+          "scenes": 2,
+          "class_counts": {
+            "person": 3
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 29,
+          "scenes": 3,
+          "class_counts": {
+            "person": 17,
+            "sign": 2,
+            "light": 9,
+            "garbage can": 1
+          }
+        },
+        "T_only": {
+          "GT": 2,
+          "scenes": 1,
+          "class_counts": {
+            "person": 2
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 4,
+          "scenes": 2,
+          "class_counts": {
+            "person": 3,
+            "light": 1
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 44,
+          "scenes": 4,
+          "class_counts": {
+            "person": 30,
+            "sign": 2,
+            "light": 10,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 3,
+          "scenes": 2,
+          "class_counts": {
+            "person": 3
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      }
+    },
+    "0.6": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 6,
+          "scenes": 3,
+          "class_counts": {
+            "person": 4,
+            "light": 2
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 51,
+          "scenes": 4,
+          "class_counts": {
+            "person": 35,
+            "sign": 3,
+            "light": 11,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 11,
+          "scenes": 2,
+          "class_counts": {
+            "person": 9,
+            "light": 2
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 57,
+          "scenes": 4,
+          "class_counts": {
+            "person": 39,
+            "sign": 3,
+            "light": 13,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 11,
+          "scenes": 2,
+          "class_counts": {
+            "person": 9,
+            "light": 2
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 29,
+          "scenes": 3,
+          "class_counts": {
+            "person": 17,
+            "sign": 2,
+            "light": 9,
+            "garbage can": 1
+          }
+        },
+        "T_only": {
+          "GT": 2,
+          "scenes": 1,
+          "class_counts": {
+            "person": 2
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 6,
+          "scenes": 3,
+          "class_counts": {
+            "person": 4,
+            "light": 2
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 44,
+          "scenes": 4,
+          "class_counts": {
+            "person": 30,
+            "sign": 2,
+            "light": 10,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 3,
+          "scenes": 2,
+          "class_counts": {
+            "person": 3
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      }
+    },
+    "0.65": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 10,
+          "scenes": 3,
+          "class_counts": {
+            "person": 5,
+            "sign": 2,
+            "light": 3
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 47,
+          "scenes": 4,
+          "class_counts": {
+            "person": 34,
+            "sign": 1,
+            "light": 10,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 10,
+          "scenes": 2,
+          "class_counts": {
+            "person": 9,
+            "light": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 57,
+          "scenes": 4,
+          "class_counts": {
+            "person": 39,
+            "sign": 3,
+            "light": 13,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 10,
+          "scenes": 2,
+          "class_counts": {
+            "person": 9,
+            "light": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 29,
+          "scenes": 3,
+          "class_counts": {
+            "person": 17,
+            "sign": 2,
+            "light": 9,
+            "garbage can": 1
+          }
+        },
+        "T_only": {
+          "GT": 2,
+          "scenes": 1,
+          "class_counts": {
+            "person": 2
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 10,
+          "scenes": 3,
+          "class_counts": {
+            "person": 5,
+            "sign": 2,
+            "light": 3
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 44,
+          "scenes": 4,
+          "class_counts": {
+            "person": 30,
+            "sign": 2,
+            "light": 10,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 3,
+          "scenes": 2,
+          "class_counts": {
+            "person": 3
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      }
+    },
+    "0.7": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 11,
+          "scenes": 3,
+          "class_counts": {
+            "person": 6,
+            "sign": 2,
+            "light": 3
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 46,
+          "scenes": 4,
+          "class_counts": {
+            "person": 33,
+            "sign": 1,
+            "light": 10,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 10,
+          "scenes": 2,
+          "class_counts": {
+            "person": 9,
+            "light": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 57,
+          "scenes": 4,
+          "class_counts": {
+            "person": 39,
+            "sign": 3,
+            "light": 13,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 10,
+          "scenes": 2,
+          "class_counts": {
+            "person": 9,
+            "light": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 29,
+          "scenes": 3,
+          "class_counts": {
+            "person": 17,
+            "sign": 2,
+            "light": 9,
+            "garbage can": 1
+          }
+        },
+        "T_only": {
+          "GT": 2,
+          "scenes": 1,
+          "class_counts": {
+            "person": 2
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 10,
+          "scenes": 3,
+          "class_counts": {
+            "person": 5,
+            "sign": 2,
+            "light": 3
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 44,
+          "scenes": 4,
+          "class_counts": {
+            "person": 30,
+            "sign": 2,
+            "light": 10,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 3,
+          "scenes": 2,
+          "class_counts": {
+            "person": 3
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      }
+    },
+    "0.75": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 15,
+          "scenes": 3,
+          "class_counts": {
+            "person": 9,
+            "sign": 2,
+            "light": 4
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 42,
+          "scenes": 4,
+          "class_counts": {
+            "person": 30,
+            "sign": 1,
+            "light": 9,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 8,
+          "scenes": 2,
+          "class_counts": {
+            "person": 7,
+            "light": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 57,
+          "scenes": 4,
+          "class_counts": {
+            "person": 39,
+            "sign": 3,
+            "light": 13,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 8,
+          "scenes": 2,
+          "class_counts": {
+            "person": 7,
+            "light": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 29,
+          "scenes": 3,
+          "class_counts": {
+            "person": 17,
+            "sign": 2,
+            "light": 9,
+            "garbage can": 1
+          }
+        },
+        "T_only": {
+          "GT": 2,
+          "scenes": 1,
+          "class_counts": {
+            "person": 2
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 13,
+          "scenes": 3,
+          "class_counts": {
+            "person": 7,
+            "sign": 2,
+            "light": 4
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 44,
+          "scenes": 4,
+          "class_counts": {
+            "person": 30,
+            "sign": 2,
+            "light": 10,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 2,
+          "scenes": 1,
+          "class_counts": {
+            "person": 2
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      }
+    },
+    "0.8": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 28,
+          "scenes": 3,
+          "class_counts": {
+            "person": 20,
+            "sign": 2,
+            "light": 6
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 28,
+          "scenes": 4,
+          "class_counts": {
+            "person": 18,
+            "sign": 1,
+            "light": 7,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 6,
+          "scenes": 2,
+          "class_counts": {
+            "person": 5,
+            "light": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 57,
+          "scenes": 4,
+          "class_counts": {
+            "person": 39,
+            "sign": 3,
+            "light": 13,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 6,
+          "scenes": 2,
+          "class_counts": {
+            "person": 5,
+            "light": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 29,
+          "scenes": 3,
+          "class_counts": {
+            "person": 17,
+            "sign": 2,
+            "light": 9,
+            "garbage can": 1
+          }
+        },
+        "T_only": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 20,
+          "scenes": 3,
+          "class_counts": {
+            "person": 12,
+            "sign": 2,
+            "light": 6
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 44,
+          "scenes": 4,
+          "class_counts": {
+            "person": 30,
+            "sign": 2,
+            "light": 10,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      }
+    },
+    "0.85": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 39,
+          "scenes": 4,
+          "class_counts": {
+            "person": 25,
+            "sign": 2,
+            "light": 12
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 18,
+          "scenes": 2,
+          "class_counts": {
+            "person": 14,
+            "sign": 1,
+            "light": 1,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 2,
+          "scenes": 1,
+          "class_counts": {
+            "person": 2
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 57,
+          "scenes": 4,
+          "class_counts": {
+            "person": 39,
+            "sign": 3,
+            "light": 13,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 2,
+          "scenes": 1,
+          "class_counts": {
+            "person": 2
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 29,
+          "scenes": 3,
+          "class_counts": {
+            "person": 17,
+            "sign": 2,
+            "light": 9,
+            "garbage can": 1
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 24,
+          "scenes": 3,
+          "class_counts": {
+            "person": 14,
+            "sign": 2,
+            "light": 8
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 44,
+          "scenes": 4,
+          "class_counts": {
+            "person": 30,
+            "sign": 2,
+            "light": 10,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      }
+    },
+    "0.9": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 51,
+          "scenes": 4,
+          "class_counts": {
+            "person": 34,
+            "sign": 2,
+            "light": 13,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 6,
+          "scenes": 2,
+          "class_counts": {
+            "person": 5,
+            "sign": 1
+          }
+        },
+        "T_only": {
+          "GT": 2,
+          "scenes": 1,
+          "class_counts": {
+            "person": 2
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 57,
+          "scenes": 4,
+          "class_counts": {
+            "person": 39,
+            "sign": 3,
+            "light": 13,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 2,
+          "scenes": 1,
+          "class_counts": {
+            "person": 2
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 29,
+          "scenes": 3,
+          "class_counts": {
+            "person": 17,
+            "sign": 2,
+            "light": 9,
+            "garbage can": 1
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 28,
+          "scenes": 3,
+          "class_counts": {
+            "person": 16,
+            "sign": 2,
+            "light": 9,
+            "garbage can": 1
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 44,
+          "scenes": 4,
+          "class_counts": {
+            "person": 30,
+            "sign": 2,
+            "light": 10,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      }
+    },
+    "0.95": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 54,
+          "scenes": 4,
+          "class_counts": {
+            "person": 37,
+            "sign": 2,
+            "light": 13,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 3,
+          "scenes": 1,
+          "class_counts": {
+            "person": 2,
+            "sign": 1
+          }
+        },
+        "T_only": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 57,
+          "scenes": 4,
+          "class_counts": {
+            "person": 39,
+            "sign": 3,
+            "light": 13,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 29,
+          "scenes": 3,
+          "class_counts": {
+            "person": 17,
+            "sign": 2,
+            "light": 9,
+            "garbage can": 1
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 29,
+          "scenes": 3,
+          "class_counts": {
+            "person": 17,
+            "sign": 2,
+            "light": 9,
+            "garbage can": 1
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 44,
+          "scenes": 4,
+          "class_counts": {
+            "person": 30,
+            "sign": 2,
+            "light": 10,
+            "garbage can": 2
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      }
+    }
+  },
+  "blind_seal": "84f9a32e22b5483b0f1d80f18eb6e40166b26b05328b99dac8613a937edaf035"
+}
