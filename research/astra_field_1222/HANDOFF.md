@@ -7,7 +7,9 @@
 - D/ir 保存 290 图原生提议及检测，D/out/irH/pre 保存 600 图原生提议、原始张量和发布结果。D/out/irH/aux 为独立 V/I/M，D/out/irH 为 OV/OI/OM 三个联合流。D/out/partsH 包含 J/D/K/Y，D/out/conditionalH 包含 N/Q。每组的 single/diagnostic.json、pool/summary.json、pool/diagnostic.json 分别表示单模、双池 E05、同 GT 记账。未开始的阶段没有对应文件。实际 JSON、逐图预测、NPZ、原始输入与日志留在天选。
 - D/af22-*.log 与 [执行汇总](evidence/out/execution.json)保留真实状态。出错单元 fields-b、replay 及空脚本 replay2 已被后续快照取代，不重启。目录中的 train_job.sh 为失败版本，实际成功的是 train_job2.sh。研究分支保留失败脚本于 failures/。原生头的依赖通过 env.sh 指向前轮目录，直接使用远端已部署路径。脚本使用绝对位置调用 env.sh，避免切换工作目录后丢失入口。
 
-## 续跑边界
+## 历史续跑边界（已完成，不要重复启动）
+
+原恢复合同已执行，正式结果及退出回执见 [IR_FINAL.md](IR_FINAL.md)。以下仅保留当时的恢复依据。
 
 在 45 分钟节点前优先封存。没有继续排队的 GPU 工作。红外三臂只欠完整成熟池回放，已保留盲发布和独立评分，不需要重训、重导或重算单模。等用户要求继续时，先检查现有单元和产物。以下在 tx 执行，第一段只读。
 
