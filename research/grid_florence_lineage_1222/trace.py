@@ -39,6 +39,7 @@ def run():
  import numpy as np
  import e05_competition_eval as E,census as C
  from freeze import sha,load,save
+ from e06_inference_eval import PRIMARY
  se=load(D/'census.json');assert sha(D/'census.py')==se['source']
  cohort=load(S.pin(D/'trace-roster.private.json.gz',se['trace_roster']))
  stage,equal,brief=stage_funcs(np);ok={}
@@ -52,7 +53,7 @@ def run():
   ret={'candidate_input_iou':E.iou(st['source'][j].xyxy,q.xyxy)}
   if ret['candidate_input_iou']<th:ret['candidate_below_original_threshold']=True
   v=st['source'][j];clipped=tuple(np.clip(v.xyxy,0.,1.));ret['clipped_iou']=E.iou(clipped,q.xyxy);ret['source_score']=v.confidence
-  if v.confidence<float(O.CUTOFF):ret['phase']='source_floor';return ret
+  if v.confidence<float(PRIMARY):ret['phase']='source_floor';return ret
   if clipped[0]>=clipped[2] or clipped[1]>=clipped[3]:ret['phase']='source_invalid_after_clip';return ret
   z=st['lookup'].get((27,j),set())
   if len(z)!=1:ret['phase']='unknown_ambiguous_membership';return ret
