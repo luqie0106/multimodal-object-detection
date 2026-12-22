@@ -153,8 +153,8 @@ def verified_pilot(a,mode,phase):
  for q in sorted(train.glob('step-*.json'),reverse=True):
   ck=train/rd(q)['checkpoint'];return accepted(train,ck,mode,phase)
  raise FileNotFoundError(train)
-def actual_attempt(a,phase):
-    top=path('formal',phase)
+def actual_attempt(a,phase,mode='formal'):
+    top=path(mode,phase)
     assert a.parent==top and a.resolve()==a and re.fullmatch(r'attempt-r[0-9]{2}',a.name),a
     return a
 
@@ -177,23 +177,32 @@ def before_first_update(args,a):
             'priority_decision_sha256':C.sha(status)})
         raise SystemExit(76)
     assert proof['decision']=='START'
-def formal_admission(args,a):
-    phase=args.phase; group='dot-night-1222-n3-reppoints-'+phase
-    ix=int(a.name[-2:]); expected=group if ix==0 else group+f'-r{ix:02d}'
+def attempt_admission(args,a):
+    phase=args.phase;mode=args.mode
+    group='dot-night-1222-n3-reppoints-'+phase
+    base=group if mode=='formal' else 'dot-night-1222-n3-rp9-cuda-admit-'+phase
+    ix=int(a.name[-2:]); expected=base if ix==0 else base+f'-r{ix:02d}'
     assert args.task_id==expected
-    p=D/'automation/admissions'/(expected+'.json');j=rd(p)
-    assert j['schema']=='N3_R5_GROUP_ADMISSION_V1' and j['status']=='ADMITTED_R5' and j['authorization']==AUTH
+    lane='admissions' if mode=='formal' else 'smoke-permits'
+    p=D/'automation'/lane/(expected+'.json');j=rd(p)
+    schema=('N3_R5_GROUP_ADMISSION_V1','ADMITTED_R5') if mode=='formal' else ('N3_R5_SMOKE_ADMISSION_V1','ADMITTED_SMOKE')
+    assert (j['schema'],j['status'])==schema and j['authorization']==AUTH
     assert j['phase']==phase and j['group_id']==group and j['task_id']==expected and j['attempt_index']==ix
     spec=Path(j['prepared_spec_path'])
     assert spec.resolve()==spec and spec.is_relative_to(D/'automation') and C.sha(spec)==j['prepared_spec_sha256']
     qs=rd(spec)
     assert qs['id']==expected and qs['gpu'] is True and qs['directory']==str(a/'train') and qs['terminal_receipt']==str(args.terminal)
-    assert [v['name'] for v in qs['stages']]==[phase.upper()+'-fit',phase.upper()+'-export']
+    stages=('fit','export') if mode=='formal' else ('pilot1','pilot2')
+    assert [v['name'] for v in qs['stages']]==[phase.upper()+'-'+x for x in stages]
+    if mode=='smoke':
+        proof=path('cpu',phase)/'admission.json'
+        z=rd(proof)
+        assert C.sha(proof)==j['cpu_admission_sha256'] and z['mode']=='cpu' and z['outcome']=='COMPLETE' and z['effective_updates']==2
     if ix:
-        previous_id=group if ix==1 else group+f'-r{ix-1:02d}'
+        previous_id=base if ix==1 else base+f'-r{ix-1:02d}'
         assert j['previous_dispatch_id']==previous_id
-        prev=path('formal',phase)/f'attempt-r{ix-1:02d}'
-        z=rd(C.pin(prev/'gpu-terminal.json',j['previous_native_terminal_sha256']))
+        prev=path(mode,phase)/f'attempt-r{ix-1:02d}'
+        z=rd(C.pin(prev/args.terminal.name,j['previous_native_terminal_sha256']))
         q=rd(C.pin(prev/'first-update-boundary.json',j['previous_first_boundary_sha256']))
         assert z['outcome']=='ENGINEERING_STOP' and z['reason']=='N3_ZERO_UPDATE_PRIORITY_DEFER' and z['actual_successful_updates']==0 and z['no_native_export']
         assert q['decision']=='DEFER' and q['prior_successful_updates']==0 and z['task_id']==q['task_id']==previous_id
@@ -201,13 +210,6 @@ def formal_admission(args,a):
         assert not (prev/'train/fit-rolling.json').exists() and not (prev/'first-update-committed.json').exists() and not (prev/'steps.jsonl').exists()
     return j
 
-def smoke_permit(args):
-    p=D/'automation/smoke-permits'/(args.task_id+'.json');j=rd(p)
-    assert j['schema']=='N3_R5_SMOKE_ADMISSION_V1' and j['status']=='ADMITTED_SMOKE'
-    assert j['phase']==args.phase and j['authorization']==AUTH and j['task_id']==args.task_id and j['group_id']=='dot-night-1222-n3-reppoints-'+args.phase
-    a=path('cpu',args.phase)/'admission.json'
-    assert C.sha(a)==j['cpu_admission_sha256'] and rd(a)['outcome']=='COMPLETE' and rd(a)['effective_updates']==2
-    return j
 def reference_class(mode,phase,args,admission=None):
  if phase=='a':return None,{'kind':'old_A700','artifact_sha256':C.ADAPT}
  a=path('cpu' if mode=='cpu' else 'formal','a')
@@ -358,13 +360,18 @@ def run():
   a=actual_attempt(args.directory,phase)
   assert args.terminal==a/'gpu-terminal.json' and args.terminal.resolve()==args.terminal
   if verb=='fit' and not resume:assert not (path(mode,phase)/'train-complete.json').exists(),'a completed group must never refit'
-  permit=formal_admission(args,a)
+  permit=attempt_admission(args,a)
+ elif mode=='smoke':
+  ident='dot-night-1222-n3-rp9-cuda-admit-'+phase
+  assert re.fullmatch(re.escape(ident)+r'(?:-r[0-9]{2})?',task or '') and verb in ('pilot1','pilot2') and args.stage==phase.upper()+'-'+verb
+  assert args.directory and args.terminal
+  a=actual_attempt(args.directory,phase,'smoke')
+  assert args.terminal==a/'admission.json' and args.terminal.resolve()==args.terminal
+  permit=attempt_admission(args,a)
+  if verb=='pilot1':assert not (path(mode,phase)/'admission.json').exists(),'completed smoke must not repeat'
  else:
-  assert not args.directory and not args.terminal and not args.priority_file
-  assert verb in ('pilot1','pilot2')
-  assert mode=='cpu' or task=='dot-night-1222-n3-rp9-cuda-admit-'+phase
-  permit=smoke_permit(args) if mode=='smoke' else None
-  a=path(mode,phase)
+  assert not args.directory and not args.terminal and not args.priority_file and verb in ('pilot1','pilot2')
+  permit=None;a=path(mode,phase)
  a.mkdir(parents=True,exist_ok=True)
  dev='cpu' if mode=='cpu' else 'cuda'
  resource(dev,True);seed();signal.signal(signal.SIGTERM,pause);signal.signal(signal.SIGINT,pause)
@@ -397,7 +404,10 @@ def run():
   assert last and last['step']==end and finished['checkpoint_sha256']==last['checkpoint_sha256']
   publish(path('formal',phase)/'train-complete.json',finished);return
  if act=='pilot2' and (a/'admission.json').is_file():
-  assert last and last['step']==end and rd(a/'admission.json')['checkpoint_sha256']==last['checkpoint_sha256'];return
+  final=rd(a/'admission.json')
+  assert last and last['step']==end and final['checkpoint_sha256']==last['checkpoint_sha256']
+  if mode=='smoke':publish(path(mode,phase)/'admission.json',final)
+  return
  batches=[]
  if mode=='cpu' and act=='pilot1' and phase=='a':
   parity=stem_checks(m,[ds[order[0]]],1)
@@ -405,7 +415,7 @@ def run():
  for j in range(start,end):
   resource(dev)
   sl=slice(2*j,2*j+2);records=[ds[t] for t in order[sl]]
-  hook=(lambda:before_first_update(args,a)) if mode=='formal' and j==0 else None
+  hook=(lambda:before_first_update(args,a)) if mode in ('formal','smoke') and j==0 else None
   try:q=batch_update(m,params,ema,o,records,flips[sl],j,j<2 or j==31 or (j+1)%700==0,hook)
   except RuntimeError as e:
    append(a/'failure.jsonl',{'generation_step':last['step'] if last else None,'failed_step':j+1,'cause':str(e),'pid':os.getpid()})
@@ -413,7 +423,7 @@ def run():
   q['pid']=os.getpid();append(a/'steps.jsonl',q);batches.append(q)
   if j==0 or (verb=='fit' and (j+1==32 or (j+1)%700==0)) or j+1==end:
    ck,last=checkpoint(a,phase,mode,j+1,m,params,ema,o,ds,order,flips,dh,c_ref,task if mode=='formal' else None,args.stage)
-   if mode=='formal' and j==0:publish(a/'first-update-committed.json',{'step':1,'task_id':task,'checkpoint_sha256':last['checkpoint_sha256'],'priority_decision_sha256':C.sha(a/'first-update-boundary.json')})
+   if mode in ('formal','smoke') and j==0:publish(a/'first-update-committed.json',{'step':1,'task_id':task,'checkpoint_sha256':last['checkpoint_sha256'],'priority_decision_sha256':C.sha(a/'first-update-boundary.json')})
   if j+1==32 and verb=='fit':
    publish(a/f'first32-{os.getpid()}.json',{'step':32,'checkpoint_sha256':last['checkpoint_sha256'],'independent_readback':True,
     'max_reserved':max(t.get('reserved',0) for t in batches),'metrics_from_completed_updates':[v['seconds'] for v in batches if v['step']>=6]})
@@ -430,12 +440,16 @@ def run():
   if phase=='b':
    aa=steps[1];assert sum(x['changed_axis_positive'] for x in aa['image_supervision'])>0 and abs(aa['grad_norm']['T']-aa['grad_norm']['S'])>1e-9
   secs=[q['seconds'] for j,q in sorted(steps.items()) if min(6,end)<=j<=end]
-  publish(a/'admission.json',{'outcome':'COMPLETE','mode':mode,'phase':phase,'effective_updates':end,'checkpoint_sha256':last['checkpoint_sha256'],
+  finished={'outcome':'COMPLETE','mode':mode,'phase':phase,'effective_updates':end,'checkpoint_sha256':last['checkpoint_sha256'],
     'fresh_process_restored_step1':proof_a['checkpoint_sha256']!=last['checkpoint_sha256'] and bool((a/'restores.jsonl').read_text()),
     'median_steady_seconds':float(np.median(secs)),'p90_steady_seconds':float(np.quantile(secs,.9)),
     'max_reserved_bytes':max(q.get('reserved',0) for q in steps.values()),'largest_native_batch_canvas':max(sum(int(y)*int(x) for y,x in q['canvas']) for q in steps.values()),
     'native_group_sha256':C.sha(a/'native-admission.json'),'classification_reference':c_ref,'refine_seed':m.refine_seed,
-    'total_axis_changed_positive':sum(x['changed_axis_positive'] for q in steps.values() for x in q['image_supervision'])})
+    'total_axis_changed_positive':sum(x['changed_axis_positive'] for q in steps.values() for x in q['image_supervision'])}
+  if mode=='smoke':
+   finished['native_task_id']=task;finished['attempt_dir']=a.name
+  publish(a/'admission.json',finished)
+  if mode=='smoke':publish(path(mode,phase)/'admission.json',finished)
  else:
   assert end==C.STEPS and verb=='fit'
   complete={'outcome':'COMPLETE','phase':phase,'new_successful_updates':end,'classification_reference':c_ref,'attempt_dir':a.name,'native_task_id':task,

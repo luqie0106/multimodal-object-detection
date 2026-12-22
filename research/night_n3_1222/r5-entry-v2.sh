@@ -11,10 +11,12 @@ test -n "${MMD_QUEUE_RUN_TOKEN:?}" && test -n "${INVOCATION_ID:?}" && test -n "$
 [[ "$phase" =~ ^[ab]$ ]]
 [[ "$attempt" =~ ^[0-9][0-9]$ ]]
 case "$mode:$action" in smoke:pilot1|smoke:pilot2|formal:fit|formal:fit-resume|formal:export|formal:export-resume) ;; *) exit 64;; esac
-v=()
+runtime="$D/$mode/$phase/attempt-r$attempt"
 if [[ "$mode" == formal ]]; then
     test -s "$D/smoke/$phase/admission.json"
-    runtime="$D/formal/$phase/attempt-r$attempt"
-    v=(--directory "$runtime" --terminal "$runtime/gpu-terminal.json" --priority-file "$D/automation/priority.py")
+    stopfile="$runtime/gpu-terminal.json"
+else
+    stopfile="$runtime/admission.json"
 fi
+v=(--directory "$runtime" --terminal "$stopfile" --priority-file "$D/automation/priority.py")
 exec "$P" -Bu "$D/code/n3-formal-v2.py" "$action" --mode "$mode" --phase "$phase" --task-id "$task" --stage "$stage" "${v[@]}"

@@ -8,9 +8,8 @@ def spec(m,p,after,attempt=0):
     group='dot-night-1222-n3-reppoints-'+p
     idx=f'{attempt:02d}'
     if m=='smoke':
-        assert not attempt
-        task='dot-night-1222-n3-rp9-cuda-admit-'+p
-        d=D/m/p/'r5';terminal=D/m/p/'admission.json';modes=('pilot1','pilot2')
+        task='dot-night-1222-n3-rp9-cuda-admit-'+p+(f'-r{idx}' if attempt else '')
+        d=D/m/p/f'attempt-r{idx}'/'train';terminal=d.parent/'admission.json';modes=('pilot1','pilot2')
     else:
         task=group+(f'-r{idx}' if attempt else '')
         d=D/m/p/f'attempt-r{idx}'/'train';terminal=d.parent/'gpu-terminal.json';modes=('fit','export')
