@@ -1,0 +1,126 @@
+{
+ "rows": {
+  "native_S4": {
+   "raw": 316930,
+   "source_native": 28643,
+   "project_native": 28643
+  },
+  "LP8": {
+   "raw": 320822,
+   "source_native": 27307,
+   "project_native": 27307
+  }
+ },
+ "thresholds": [
+  0.5,
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.95
+ ],
+ "native_S4": {
+  "raw_on_common_misses": [
+   31,
+   38,
+   56,
+   81,
+   135,
+   178,
+   276,
+   384,
+   383,
+   279
+  ],
+  "native_on_common_misses": [
+   23,
+   29,
+   32,
+   37,
+   61,
+   66,
+   93,
+   117,
+   107,
+   75
+  ],
+  "raw_only_first_lost_before_source_output": [
+   8,
+   9,
+   24,
+   44,
+   74,
+   112,
+   183,
+   267,
+   276,
+   204
+  ],
+  "lost_only_to_project_cap": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "LP8": {
+  "raw_on_common_misses": [
+   31,
+   38,
+   52,
+   72,
+   131,
+   183,
+   272,
+   376,
+   389,
+   287
+  ],
+  "native_on_common_misses": [
+   21,
+   28,
+   34,
+   38,
+   61,
+   70,
+   86,
+   118,
+   102,
+   69
+  ],
+  "raw_only_first_lost_before_source_output": [
+   10,
+   10,
+   18,
+   34,
+   70,
+   113,
+   186,
+   258,
+   287,
+   218
+  ],
+  "lost_only_to_project_cap": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "RP_B_all": {
+  "n": 61799,
+  "geom_pos": 4599,
+  "win_pos": 3924,
+  "disagree": 824,
+  "scenes": 193,
+  "classes": {
+   "car": 87,
+   "animal": 241,
+   "person": 360,
+   "bicycle": 44,
+   "light": 9,
+   "garbage can": 7,
+   "seat": 36,
+   "boat": 7,
+   "sign": 15,
+   "uav": 18
+  },
+  "total_geom_slots": 22032,
+  "lost_slots": 1275
+ },
+ "RP_B_first10": {
+  "n": 6994,
+  "geom_pos": 2635,
+  "win_pos": 2538,
+  "disagree": 121,
+  "scenes": 72,
+  "classes": {
+   "person": 44,
+   "bicycle": 11,
+   "animal": 47,
+   "seat": 6,
+   "uav": 2,
+   "car": 7,
+   "sign": 2,
+   "garbage can": 1,
+   "light": 1
+  },
+  "total_geom_slots": 15410,
+  "lost_slots": 200
+ },
+ "folds": [
+  {
+   "n": 49759,
+   "different": 654,
+   "changed_by_placebo": 723
+  },
+  {
+   "n": 47844,
+   "different": 607,
+   "changed_by_placebo": 683
+  },
+  {
+   "n": 48461,
+   "different": 655,
+   "changed_by_placebo": 716
+  },
+  {
+   "n": 51532,
+   "different": 701,
+   "changed_by_placebo": 783
+  },
+  {
+   "n": 49600,
+   "different": 679,
+   "changed_by_placebo": 747
+  }
+ ],
+ "DLA": {
+  "seconds_per_pair_median": 1.2288887715039891,
+  "reserved": 1191182336,
+  "losses_by_175": {
+   "native_S4": {
+    "loss_centernet_pos": [
+     0.6975076001616461,
+     0.4196408278106745,
+     0.3704590747410631,
+     0.31806043342188267
+    ],
+    "loss_centernet_neg": [
+     0.12211099064243691,
+     0.1038872981044863,
+     0.09233895931392908,
+     0.10456427723701511
+    ],
+    "loss_centernet_loc": [
+     0.24047137644674096,
+     0.24507446459361484,
+     0.2267802993101733,
+     0.22143622234463692
+    ]
+   },
+   "LP8": {
+    "loss_centernet_pos": [
+     0.7022012567254049,
+     0.4225735214957136,
+     0.37499353523981493,
+     0.3211904747571264
+    ],
+    "loss_centernet_neg": [
+     0.12121250516069787,
+     0.10662492529888239,
+     0.09471402265663657,
+     0.10363019885229213
+    ],
+    "loss_centernet_loc": [
+     0.24726785170180457,
+     0.24700698829122952,
+     0.2317091095660414,
+     0.22647707975336484
+    ]
+   }
+  }
+ },
+ "N1_T_1_1400": {
+  "reserved": 1820327936,
+  "mean_loss_by700": [
+   1.5020593012230736,
+   1.2871125653173243
+  ],
+  "timing": {
+   "seconds": [
+    0.27277036997838877,
+    0.27281319550820626
+   ]
+  }
+ },
+ "solo": {
+  "seconds_per_batch_median": 0.374348266486777,
+  "peak_B": 914358272
+ },
+ "corner": {
+  "seconds_per_batch_median": 0.0939552494965028,
+  "peak_B": 373293056
+ }
+}

@@ -1,0 +1,498 @@
+{
+ "B700_RP": {
+  "elongated": {
+   "n": 721,
+   "bins": {
+    "short": 188,
+    "neither": 337,
+    "both": 135,
+    "long": 61
+   },
+   "scene_net": {
+    "short": 63,
+    "tie": 63,
+    "long": 22
+   },
+   "classes": {
+    "animal": {
+     "short": 9,
+     "long": 13,
+     "neither": 31,
+     "both": 13
+    },
+    "garbage can": {
+     "neither": 2
+    },
+    "person": {
+     "neither": 220,
+     "short": 149,
+     "both": 89,
+     "long": 25
+    },
+    "car": {
+     "neither": 27,
+     "long": 12,
+     "both": 22,
+     "short": 12
+    },
+    "light": {
+     "neither": 23,
+     "short": 10,
+     "long": 4,
+     "both": 2
+    },
+    "sign": {
+     "neither": 3,
+     "long": 5,
+     "short": 1,
+     "both": 2
+    },
+    "seat": {
+     "neither": 16,
+     "both": 2,
+     "long": 1
+    },
+    "boat": {
+     "neither": 3,
+     "short": 4,
+     "long": 1
+    },
+    "uav": {
+     "neither": 11,
+     "short": 2,
+     "both": 3
+    },
+    "bicycle": {
+     "both": 2,
+     "neither": 1,
+     "short": 1
+    }
+   }
+  },
+  "old_miss": {
+   "n": 369,
+   "bins": {
+    "short": 99,
+    "neither": 199,
+    "both": 45,
+    "long": 26
+   },
+   "scene_net": {
+    "short": 39,
+    "tie": 48,
+    "long": 8
+   },
+   "classes": {
+    "animal": {
+     "short": 5,
+     "neither": 14,
+     "both": 3,
+     "long": 5
+    },
+    "person": {
+     "neither": 147,
+     "short": 79,
+     "both": 33,
+     "long": 13
+    },
+    "car": {
+     "neither": 16,
+     "short": 9,
+     "both": 8,
+     "long": 4
+    },
+    "light": {
+     "neither": 10,
+     "short": 5,
+     "long": 3
+    },
+    "seat": {
+     "neither": 4,
+     "long": 1
+    },
+    "boat": {
+     "neither": 3
+    },
+    "garbage can": {
+     "neither": 1
+    },
+    "uav": {
+     "neither": 3,
+     "short": 1,
+     "both": 1
+    },
+    "sign": {
+     "neither": 1
+    }
+   }
+  }
+ },
+ "B700_75": {
+  "won50_no75_geometry": 1845,
+  "won75": 1929,
+  "other_miss": 1511,
+  "has_same_geometry_but_unmatched75": 11
+ },
+ "H600_RP": {
+  "elongated": {
+   "n": 664,
+   "bins": {
+    "neither": 341,
+    "short": 163,
+    "long": 55,
+    "both": 105
+   },
+   "scene_net": {
+    "short": 62,
+    "tie": 63,
+    "long": 27
+   },
+   "classes": {
+    "person": {
+     "neither": 168,
+     "short": 116,
+     "long": 28,
+     "both": 53
+    },
+    "light": {
+     "short": 25,
+     "neither": 101,
+     "both": 27,
+     "long": 8
+    },
+    "car": {
+     "neither": 29,
+     "both": 15,
+     "long": 11,
+     "short": 5
+    },
+    "uav": {
+     "short": 3,
+     "neither": 8
+    },
+    "animal": {
+     "both": 6,
+     "short": 9,
+     "neither": 15,
+     "long": 7
+    },
+    "seat": {
+     "short": 4,
+     "both": 2,
+     "neither": 6,
+     "long": 1
+    },
+    "boat": {
+     "neither": 9,
+     "short": 1,
+     "both": 1
+    },
+    "bicycle": {
+     "neither": 4
+    },
+    "sign": {
+     "both": 1,
+     "neither": 1
+    }
+   }
+  },
+  "old_miss": {
+   "n": 162,
+   "bins": {
+    "neither": 103,
+    "short": 35,
+    "both": 17,
+    "long": 7
+   },
+   "scene_net": {
+    "short": 19,
+    "long": 4,
+    "tie": 29
+   },
+   "classes": {
+    "person": {
+     "neither": 86,
+     "short": 34,
+     "both": 12,
+     "long": 3
+    },
+    "car": {
+     "neither": 8,
+     "both": 2,
+     "long": 4
+    },
+    "animal": {
+     "neither": 4,
+     "both": 1
+    },
+    "light": {
+     "neither": 3,
+     "short": 1,
+     "both": 1
+    },
+    "bicycle": {
+     "neither": 1
+    },
+    "sign": {
+     "both": 1
+    },
+    "boat": {
+     "neither": 1
+    }
+   }
+  }
+ },
+ "H600_vanilla": {
+  "elongated": {
+   "n": 470,
+   "bins": {
+    "neither": 218,
+    "short": 128,
+    "both": 85,
+    "long": 39
+   },
+   "scene_net": {
+    "short": 49,
+    "tie": 60,
+    "long": 20
+   },
+   "classes": {
+    "person": {
+     "neither": 146,
+     "short": 103,
+     "both": 58,
+     "long": 17
+    },
+    "car": {
+     "both": 17,
+     "short": 4,
+     "neither": 29,
+     "long": 9
+    },
+    "uav": {
+     "short": 4,
+     "neither": 4
+    },
+    "animal": {
+     "short": 7,
+     "neither": 16,
+     "both": 5,
+     "long": 10
+    },
+    "boat": {
+     "neither": 5,
+     "both": 1,
+     "short": 6,
+     "long": 1
+    },
+    "sign": {
+     "neither": 2,
+     "both": 3,
+     "short": 1
+    },
+    "light": {
+     "neither": 4,
+     "both": 1,
+     "long": 1,
+     "short": 2
+    },
+    "seat": {
+     "neither": 8,
+     "short": 1,
+     "long": 1
+    },
+    "garbage can": {
+     "neither": 3
+    },
+    "bicycle": {
+     "neither": 1
+    }
+   }
+  },
+  "old_miss": {
+   "n": 148,
+   "bins": {
+    "neither": 95,
+    "short": 33,
+    "both": 18,
+    "long": 2
+   },
+   "scene_net": {
+    "short": 15,
+    "tie": 34
+   },
+   "classes": {
+    "person": {
+     "neither": 81,
+     "short": 30,
+     "both": 15,
+     "long": 2
+    },
+    "car": {
+     "short": 1,
+     "neither": 8,
+     "both": 2
+    },
+    "animal": {
+     "neither": 3,
+     "short": 1
+    },
+    "boat": {
+     "neither": 1,
+     "short": 1
+    },
+    "seat": {
+     "neither": 1
+    },
+    "sign": {
+     "both": 1
+    },
+    "garbage can": {
+     "neither": 1
+    }
+   }
+  }
+ },
+ "H600_M2F": {
+  "elongated": {
+   "n": 358,
+   "bins": {
+    "neither": 162,
+    "short": 131,
+    "both": 42,
+    "long": 23
+   },
+   "scene_net": {
+    "short": 51,
+    "tie": 36,
+    "long": 9
+   },
+   "classes": {
+    "person": {
+     "neither": 137,
+     "short": 119,
+     "long": 18,
+     "both": 36
+    },
+    "car": {
+     "both": 6,
+     "short": 9,
+     "neither": 20,
+     "long": 4
+    },
+    "boat": {
+     "neither": 5,
+     "short": 3
+    },
+    "bicycle": {
+     "long": 1
+    }
+   }
+  },
+  "old_miss": {
+   "n": 115,
+   "bins": {
+    "neither": 69,
+    "short": 31,
+    "both": 9,
+    "long": 6
+   },
+   "scene_net": {
+    "short": 14,
+    "tie": 25,
+    "long": 2
+   },
+   "classes": {
+    "person": {
+     "neither": 63,
+     "short": 28,
+     "both": 9,
+     "long": 4
+    },
+    "boat": {
+     "neither": 1,
+     "short": 1
+    },
+    "car": {
+     "long": 1,
+     "neither": 5,
+     "short": 2
+    },
+    "bicycle": {
+     "long": 1
+    }
+   }
+  }
+ },
+ "H600_last": {
+  "elongated": {
+   "n": 380,
+   "bins": {
+    "short": 122,
+    "long": 24,
+    "neither": 159,
+    "both": 75
+   },
+   "scene_net": {
+    "short": 45,
+    "long": 11,
+    "tie": 39
+   },
+   "classes": {
+    "person": {
+     "short": 112,
+     "long": 21,
+     "neither": 130,
+     "both": 61
+    },
+    "car": {
+     "both": 13,
+     "neither": 20,
+     "long": 3,
+     "short": 4
+    },
+    "boat": {
+     "short": 4,
+     "neither": 7,
+     "both": 1
+    },
+    "bicycle": {
+     "short": 2,
+     "neither": 2
+    }
+   }
+  },
+  "old_miss": {
+   "n": 123,
+   "bins": {
+    "long": 3,
+    "neither": 69,
+    "short": 39,
+    "both": 12
+   },
+   "scene_net": {
+    "short": 16,
+    "tie": 18
+   },
+   "classes": {
+    "person": {
+     "long": 3,
+     "neither": 64,
+     "short": 37,
+     "both": 11
+    },
+    "boat": {
+     "short": 1,
+     "neither": 1
+    },
+    "car": {
+     "neither": 4,
+     "both": 1
+    },
+    "bicycle": {
+     "short": 1
+    }
+   }
+  }
+ }
+}

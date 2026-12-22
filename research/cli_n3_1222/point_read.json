@@ -1,0 +1,523 @@
+{
+ "FP50_published": {
+  "near": 7239,
+  "far": 49961,
+  "duplicate": 821
+ },
+ "matched50": {
+  "n": 3778,
+  "scenes": 285,
+  "classes": {
+   "animal": 883,
+   "boat": 34,
+   "person": 1790,
+   "garbage can": 45,
+   "car": 444,
+   "bicycle": 133,
+   "sign": 144,
+   "seat": 148,
+   "light": 115,
+   "ball": 11,
+   "uav": 31
+  },
+  "median": {
+   "iou": 0.75259,
+   "score": 0.5578,
+   "short_log": -0.02466,
+   "long_log": -0.03104,
+   "short_center": 0.04249,
+   "long_center": 0.02762
+  },
+  "over_short": 1580,
+  "under_long": 2482,
+  "single_box_cross75": {
+   "center": 513,
+   "extent": 778,
+   "short": 1395,
+   "long": 1113
+  }
+ },
+ "all": {
+  "matched50": {
+   "n": 3778,
+   "scenes": 285,
+   "classes": {
+    "animal": 883,
+    "boat": 34,
+    "person": 1790,
+    "garbage can": 45,
+    "car": 444,
+    "bicycle": 133,
+    "sign": 144,
+    "seat": 148,
+    "light": 115,
+    "ball": 11,
+    "uav": 31
+   },
+   "median": {
+    "iou": 0.75259,
+    "score": 0.5578,
+    "short_log": -0.02466,
+    "long_log": -0.03104,
+    "short_center": 0.04249,
+    "long_center": 0.02762
+   },
+   "over_short": 1580,
+   "under_long": 2482,
+   "single_box_cross75": {
+    "center": 513,
+    "extent": 778,
+    "short": 1395,
+    "long": 1113
+   }
+  },
+  "also_miss75": {
+   "n": 1849,
+   "scenes": 235,
+   "classes": {
+    "animal": 428,
+    "person": 858,
+    "garbage can": 23,
+    "car": 228,
+    "bicycle": 77,
+    "light": 70,
+    "sign": 61,
+    "seat": 67,
+    "boat": 10,
+    "uav": 25,
+    "ball": 2
+   },
+   "median": {
+    "iou": 0.641,
+    "score": 0.39315,
+    "short_log": -0.06036,
+    "long_log": -0.07771,
+    "short_center": 0.07846,
+    "long_center": 0.05979
+   },
+   "over_short": 791,
+   "under_long": 1237,
+   "single_box_cross75": {
+    "center": 512,
+    "extent": 778,
+    "short": 1386,
+    "long": 1104
+   }
+  },
+  "also_miss75_and_W0_miss75": {
+   "n": 824,
+   "scenes": 165,
+   "classes": {
+    "animal": 147,
+    "car": 109,
+    "person": 457,
+    "bicycle": 23,
+    "light": 27,
+    "sign": 25,
+    "garbage can": 5,
+    "seat": 20,
+    "boat": 3,
+    "ball": 2,
+    "uav": 6
+   },
+   "median": {
+    "iou": 0.61776,
+    "score": 0.3696,
+    "short_log": 0.00259,
+    "long_log": -0.04346,
+    "short_center": 0.09312,
+    "long_center": 0.06375
+   },
+   "over_short": 413,
+   "under_long": 495,
+   "single_box_cross75": {
+    "center": 259,
+    "extent": 284,
+    "short": 598,
+    "long": 436
+   }
+  }
+ },
+ "elongated": {
+  "matched50": {
+   "n": 1595,
+   "scenes": 203,
+   "classes": {
+    "animal": 128,
+    "boat": 23,
+    "person": 1153,
+    "garbage can": 4,
+    "car": 137,
+    "seat": 38,
+    "sign": 32,
+    "light": 55,
+    "uav": 21,
+    "bicycle": 4
+   },
+   "median": {
+    "iou": 0.76835,
+    "score": 0.69258,
+    "short_log": -0.00252,
+    "long_log": -0.02331,
+    "short_center": 0.04786,
+    "long_center": 0.02306
+   },
+   "over_short": 784,
+   "under_long": 1042,
+   "single_box_cross75": {
+    "center": 212,
+    "extent": 280,
+    "short": 605,
+    "long": 385
+   }
+  },
+  "also_miss75": {
+   "n": 721,
+   "scenes": 148,
+   "classes": {
+    "animal": 66,
+    "garbage can": 2,
+    "person": 483,
+    "car": 73,
+    "light": 39,
+    "sign": 11,
+    "seat": 19,
+    "boat": 8,
+    "uav": 16,
+    "bicycle": 4
+   },
+   "median": {
+    "iou": 0.64904,
+    "score": 0.51251,
+    "short_log": 0.02744,
+    "long_log": -0.05639,
+    "short_center": 0.09307,
+    "long_center": 0.05099
+   },
+   "over_short": 389,
+   "under_long": 479,
+   "single_box_cross75": {
+    "center": 212,
+    "extent": 280,
+    "short": 603,
+    "long": 384
+   }
+  },
+  "also_miss75_and_W0_miss75": {
+   "n": 369,
+   "scenes": 95,
+   "classes": {
+    "animal": 27,
+    "person": 272,
+    "car": 37,
+    "light": 18,
+    "seat": 5,
+    "boat": 3,
+    "garbage can": 1,
+    "uav": 5,
+    "sign": 1
+   },
+   "median": {
+    "iou": 0.63226,
+    "score": 0.5354,
+    "short_log": 0.12607,
+    "long_log": -0.03458,
+    "short_center": 0.11426,
+    "long_center": 0.05167
+   },
+   "over_short": 231,
+   "under_long": 217,
+   "single_box_cross75": {
+    "center": 115,
+    "extent": 117,
+    "short": 312,
+    "long": 166
+   }
+  }
+ },
+ "compact": {
+  "matched50": {
+   "n": 2183,
+   "scenes": 268,
+   "classes": {
+    "person": 637,
+    "car": 307,
+    "bicycle": 129,
+    "sign": 112,
+    "animal": 755,
+    "boat": 11,
+    "ball": 11,
+    "light": 60,
+    "garbage can": 41,
+    "seat": 110,
+    "uav": 10
+   },
+   "median": {
+    "iou": 0.73769,
+    "score": 0.45578,
+    "short_log": -0.04064,
+    "long_log": -0.03744,
+    "short_center": 0.03896,
+    "long_center": 0.03212
+   },
+   "over_short": 796,
+   "under_long": 1440,
+   "single_box_cross75": {
+    "center": 301,
+    "extent": 498,
+    "short": 790,
+    "long": 728
+   }
+  },
+  "also_miss75": {
+   "n": 1128,
+   "scenes": 208,
+   "classes": {
+    "person": 375,
+    "car": 155,
+    "animal": 362,
+    "bicycle": 73,
+    "sign": 50,
+    "light": 31,
+    "garbage can": 21,
+    "seat": 48,
+    "uav": 9,
+    "ball": 2,
+    "boat": 2
+   },
+   "median": {
+    "iou": 0.63672,
+    "score": 0.3353,
+    "short_log": -0.09479,
+    "long_log": -0.09248,
+    "short_center": 0.06958,
+    "long_center": 0.06385
+   },
+   "over_short": 402,
+   "under_long": 758,
+   "single_box_cross75": {
+    "center": 300,
+    "extent": 498,
+    "short": 783,
+    "long": 720
+   }
+  },
+  "also_miss75_and_W0_miss75": {
+   "n": 455,
+   "scenes": 135,
+   "classes": {
+    "car": 72,
+    "person": 185,
+    "animal": 120,
+    "bicycle": 23,
+    "light": 9,
+    "sign": 24,
+    "garbage can": 4,
+    "seat": 15,
+    "ball": 2,
+    "uav": 1
+   },
+   "median": {
+    "iou": 0.60505,
+    "score": 0.2904,
+    "short_log": -0.0672,
+    "long_log": -0.05822,
+    "short_center": 0.07989,
+    "long_center": 0.07219
+   },
+   "over_short": 182,
+   "under_long": 278,
+   "single_box_cross75": {
+    "center": 144,
+    "extent": 167,
+    "short": 286,
+    "long": 270
+   }
+  }
+ },
+ "wide": {
+  "matched50": {
+   "n": 263,
+   "scenes": 85,
+   "classes": {
+    "animal": 44,
+    "boat": 23,
+    "car": 133,
+    "seat": 22,
+    "sign": 14,
+    "uav": 21,
+    "garbage can": 1,
+    "bicycle": 1,
+    "light": 3,
+    "person": 1
+   },
+   "median": {
+    "iou": 0.75771,
+    "score": 0.41586,
+    "short_log": -0.03685,
+    "long_log": -0.03692,
+    "short_center": 0.04082,
+    "long_center": 0.026
+   },
+   "over_short": 102,
+   "under_long": 183,
+   "single_box_cross75": {
+    "center": 37,
+    "extent": 52,
+    "short": 104,
+    "long": 78
+   }
+  },
+  "also_miss75": {
+   "n": 127,
+   "scenes": 51,
+   "classes": {
+    "animal": 18,
+    "car": 71,
+    "seat": 8,
+    "boat": 8,
+    "uav": 16,
+    "garbage can": 1,
+    "sign": 2,
+    "bicycle": 1,
+    "light": 1,
+    "person": 1
+   },
+   "median": {
+    "iou": 0.64976,
+    "score": 0.40334,
+    "short_log": -0.0998,
+    "long_log": -0.08102,
+    "short_center": 0.07429,
+    "long_center": 0.05979
+   },
+   "over_short": 52,
+   "under_long": 97,
+   "single_box_cross75": {
+    "center": 37,
+    "extent": 52,
+    "short": 104,
+    "long": 77
+   }
+  },
+  "also_miss75_and_W0_miss75": {
+   "n": 57,
+   "scenes": 27,
+   "classes": {
+    "animal": 9,
+    "car": 36,
+    "seat": 2,
+    "boat": 3,
+    "garbage can": 1,
+    "uav": 5,
+    "person": 1
+   },
+   "median": {
+    "iou": 0.64673,
+    "score": 0.41884,
+    "short_log": -0.13797,
+    "long_log": -0.05255,
+    "short_center": 0.08484,
+    "long_center": 0.07043
+   },
+   "over_short": 21,
+   "under_long": 42,
+   "single_box_cross75": {
+    "center": 19,
+    "extent": 19,
+    "short": 49,
+    "long": 31
+   }
+  }
+ },
+ "tall": {
+  "matched50": {
+   "n": 1332,
+   "scenes": 171,
+   "classes": {
+    "person": 1152,
+    "garbage can": 3,
+    "sign": 18,
+    "light": 52,
+    "animal": 84,
+    "car": 4,
+    "seat": 16,
+    "bicycle": 3
+   },
+   "median": {
+    "iou": 0.77096,
+    "score": 0.73104,
+    "short_log": 0.00593,
+    "long_log": -0.02141,
+    "short_center": 0.04912,
+    "long_center": 0.02222
+   },
+   "over_short": 682,
+   "under_long": 859,
+   "single_box_cross75": {
+    "center": 175,
+    "extent": 228,
+    "short": 501,
+    "long": 307
+   }
+  },
+  "also_miss75": {
+   "n": 594,
+   "scenes": 125,
+   "classes": {
+    "garbage can": 1,
+    "person": 482,
+    "light": 38,
+    "sign": 9,
+    "animal": 48,
+    "car": 2,
+    "seat": 11,
+    "bicycle": 3
+   },
+   "median": {
+    "iou": 0.64719,
+    "score": 0.54191,
+    "short_log": 0.06496,
+    "long_log": -0.05195,
+    "short_center": 0.09697,
+    "long_center": 0.04871
+   },
+   "over_short": 337,
+   "under_long": 382,
+   "single_box_cross75": {
+    "center": 175,
+    "extent": 228,
+    "short": 499,
+    "long": 307
+   }
+  },
+  "also_miss75_and_W0_miss75": {
+   "n": 312,
+   "scenes": 80,
+   "classes": {
+    "person": 271,
+    "light": 18,
+    "car": 1,
+    "seat": 3,
+    "animal": 18,
+    "sign": 1
+   },
+   "median": {
+    "iou": 0.63016,
+    "score": 0.55604,
+    "short_log": 0.15874,
+    "long_log": -0.02153,
+    "short_center": 0.12218,
+    "long_center": 0.04734
+   },
+   "over_short": 210,
+   "under_long": 175,
+   "single_box_cross75": {
+    "center": 96,
+    "extent": 98,
+    "short": 263,
+    "long": 135
+   }
+  }
+ }
+}
