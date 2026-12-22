@@ -74,7 +74,8 @@ def main():
     low=cv2.resize(ir,(256,144),interpolation=cv2.INTER_AREA).astype('f');lg=cv2.resize(gr,(256,144),interpolation=cv2.INTER_AREA).astype('f')
     edge=lambda t:cv2.magnitude(cv2.Sobel(t,-1,1,0),cv2.Sobel(t,-1,0,1))
     shift,rsp=cv2.phaseCorrelate(edge(low),edge(lg),cv2.createHanningWindow((256,144),cv2.CV_32F));assert np.isfinite([*shift,rsp]).all()
-    dump(p,{'stem':s,'size':[w,h],'native_anchor_rows':int(out.shape[1]),'rows':raws,'time':times,'zero_IR':float((ir==0).mean()),'diag_grad_phase_xy_fraction_response':[shift[0]/256,shift[1]/144,rsp],'source_bytes':[sha(R/'datasets/Train2000'/v/name) for v in ['visible','infrared']]})
+    ys,xs=np.nonzero(ir>8);assert len(xs)>0
+    dump(p,{'stem':s,'size':[w,h],'IR_gt8_frame_fraction':round(len(xs)/(h*w),6),'IR_gt8_extents_fraction':[xs.min()/w,ys.min()/h,(xs.max()+1)/w,(ys.max()+1)/h],'IR_channel_max_spread':int(np.ptp(infra,axis=2).max()),'native_anchor_rows':int(out.shape[1]),'rows':raws,'time':times,'zero_IR':float((ir==0).mean()),'diag_grad_phase_xy_fraction_response':[shift[0]/256,shift[1]/144,rsp],'source_bytes':[sha(R/'datasets/Train2000'/v/name) for v in ['visible','infrared']]})
    hds[s]=sha(p)
    if idx==0 or (idx+1)%8==0:print(idx+1,s,flush=True)
  dump(D/'before-labels.json',{'B_labels_read':False,'images':32,'shards':hds,'source':met,'wall':time.monotonic()-t,'cpu':time.process_time(),'rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss})
