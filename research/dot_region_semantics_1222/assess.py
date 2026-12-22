@@ -32,18 +32,21 @@ def fit(X,y):
     r=minimize(objective,z.ravel(),jac=True,method='L-BFGS-B',options={'maxiter':500,'ftol':1e-10,'gtol':1e-7,'maxcor':8})
     if not r.success:raise RuntimeError(str(r.message))
     return r.x.reshape(k+1,12),{'nit':int(r.nit),'objective':float(r.fun),'max_abs_grad':float(np.max(np.abs(r.jac)))}
-src={};sc=[];fold=[];ident=[]
+src={};sc=[];fold=[];ident=[];disjoint=[]
 for i,(scene,im) in enumerate(plan[:N]):
     p=D/'rows'/f'{i:03d}.npz';hh=digest(p);assert hh==p.with_suffix('.sha256').read_text().strip();ident.append(hh)
     with np.load(p,allow_pickle=False) as x:
         assert str(x['scene'])==scene
         n=int(x['n']);sc.extend([scene]*n);fold.extend([i%4]*n)
         if n:
+            b=x['boxes'];lo=np.maximum(b[:,None,:2],b[None,:,:2]);hi=np.minimum(b[:,None,2:],b[None,:,2:])
+            clip=np.maximum(hi-lo,0).prod(-1);np.fill_diagonal(clip,0)
+            disjoint.extend((clip.max(1)<=1e-7).tolist())
             for k in ('student','teacher','fg','bg','shift','category','aid','area','subtoken','tiou','siou','tany','sany','semantic_ok','has_shift'):
                 src.setdefault(k,[]).append(x[k])
 assert len({s for s,_ in plan[:N]})==N
 raw={k:np.concatenate(v,axis=0) for k,v in src.items()}
-sc=np.array(sc);fold=np.array(fold);y=raw['category'].astype(int);valid=raw['semantic_ok']&raw['has_shift']
+sc=np.array(sc);fold=np.array(fold);y=raw['category'].astype(int);clean=np.asarray(disjoint,bool);valid=raw['semantic_ok']&raw['has_shift']&clean
 assert len(set(raw['aid'].tolist()))==len(y) and np.isfinite(raw['student']).all() and np.isfinite(raw['teacher']).all()
 X={k:unit(raw[k]) for k in ('student','teacher','fg','bg','shift')}
 mode=['student','ST','SS','foreground','background','misplaced','teacher_only']
@@ -91,8 +94,8 @@ subsets=dict(all=np.ones(len(y),bool),supported=support,teacher_not_better=raw['
              any_class_teacher_not_better=raw['tany']<=raw['sany'],subtoken=raw['subtoken'],nonsubtoken=~raw['subtoken'])
 agg={'conditions':{k:summ(v) for k,v in subsets.items()},'held_folds':{str(k):summ(fold==k) for k in range(4)},
      'class_notbetter':{str(k):summ((y==k)&subsets['teacher_not_better']) for k in range(12)},
-     'class_all':{str(k):summ(y==k) for k in range(12)},'n_scenes_preselected':N,'gt_total':len(y),'semantic_and_bg_supported':int(valid.sum()),
-     'no_ring_support':int((~raw['semantic_ok']).sum()),'no_clean_shift':int((~raw['has_shift']).sum()),'shard_digest':hashlib.sha256(''.join(ident).encode()).hexdigest(),
+     'class_all':{str(k):summ(y==k) for k in range(12)},'n_scenes_preselected':N,'gt_total':len(y),'disjoint_usable':int(valid.sum()),
+     'gt_box_overlaps_other_annotation':int((~clean).sum()),'no_ring_support':int((~raw['semantic_ok']).sum()),'no_clean_shift':int((~raw['has_shift']).sum()),'shard_digest':hashlib.sha256(''.join(ident).encode()).hexdigest(),
      'native_geometry':'Class-aware retained OWL decode(n<=300) and ECDet NMS70 top100; best same-class IoU on GT; all-class sensitivity separate.',
      'readout':'4-fold grouped, softmax ridge fixed weight lambda=.001/intercept lambda=.0001, per-instance L2; fit only cross-scene one-to-one same-class eligible targets, both arms exactly same students and true heldout inputs; <= one trained shared-parent diagnostic, not AP.'}
 for name,arr in [('probe-state',Wdict),('held-target-evidence',dict(scene=sc,fold=fold,aid=raw['aid'],y=y,valid=valid,support=support,tiou=raw['tiou'],siou=raw['siou'],**{'loss_'+k:v for k,v in loss.items()},**{'pred_'+k:v for k,v in pred.items()}))]:
