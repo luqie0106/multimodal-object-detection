@@ -155,7 +155,7 @@ def verified_pilot(a,mode,phase):
  raise FileNotFoundError(train)
 def actual_attempt(a,phase):
     top=path('formal',phase)
-    assert a.parent==top and a.resolve()==a and re.fullmatch(r'attempt-[0-9]{2,4}',a.name),a
+    assert a.parent==top and a.resolve()==a and re.fullmatch(r'attempt-r[0-9]{2}',a.name),a
     return a
 
 def before_first_update(args,a):
@@ -177,7 +177,36 @@ def before_first_update(args,a):
             'priority_decision_sha256':C.sha(status)})
         raise SystemExit(76)
     assert proof['decision']=='START'
-def reference_class(mode,phase,args):
+def formal_admission(args,a):
+    phase=args.phase; group='dot-night-1222-n3-reppoints-'+phase
+    ix=int(a.name[-2:]); expected=group if ix==0 else group+f'-r{ix:02d}'
+    assert args.task_id==expected
+    p=D/'automation/admissions'/(expected+'.json');j=rd(p)
+    assert j['schema']=='N3_R5_GROUP_ADMISSION_V1' and j['status']=='ADMITTED_R5' and j['authorization']==AUTH
+    assert j['phase']==phase and j['group_id']==group and j['task_id']==expected and j['attempt_index']==ix
+    spec=Path(j['prepared_spec_path'])
+    assert spec.resolve()==spec and spec.is_relative_to(D/'automation') and C.sha(spec)==j['prepared_spec_sha256']
+    qs=rd(spec)
+    assert qs['id']==expected and qs['gpu'] is True and qs['directory']==str(a/'train') and qs['terminal_receipt']==str(args.terminal)
+    assert [v['name'] for v in qs['stages']]==[phase.upper()+'-fit',phase.upper()+'-export']
+    if ix:
+        previous_id=group if ix==1 else group+f'-r{ix-1:02d}'
+        assert j['previous_dispatch_id']==previous_id
+        prev=path('formal',phase)/f'attempt-r{ix-1:02d}'
+        z=rd(C.pin(prev/'gpu-terminal.json',j['previous_native_terminal_sha256']))
+        q=rd(C.pin(prev/'first-update-boundary.json',j['previous_first_boundary_sha256']))
+        assert z['outcome']=='ENGINEERING_STOP' and z['reason']=='N3_ZERO_UPDATE_PRIORITY_DEFER' and z['actual_successful_updates']==0 and z['no_native_export']
+        assert q['decision']=='DEFER' and q['prior_successful_updates']==0 and z['task_id']==q['task_id']==previous_id
+        assert z['run_token']==q['run_token'] and z['priority_decision_sha256']==j['previous_first_boundary_sha256']
+        assert not (prev/'train/fit-rolling.json').exists() and not (prev/'first-update-committed.json').exists() and not (prev/'steps.jsonl').exists()
+    return j
+
+def b_smoke_permit(args):
+    p=D/'automation/smoke-permits'/(args.task_id+'.json');j=rd(p)
+    assert j['schema']=='N3_R5_SMOKE_ADMISSION_V1' and j['status']=='ADMITTED_SMOKE'
+    assert j['phase']=='b' and j['authorization']==AUTH and j['task_id']==args.task_id and j['group_id']=='dot-night-1222-n3-reppoints-b'
+    return j
+def reference_class(mode,phase,args,admission=None):
  if phase=='a':return None,{'kind':'old_A700','artifact_sha256':C.ADAPT}
  a=path('cpu' if mode=='cpu' else 'formal','a')
  if mode=='cpu':
@@ -190,11 +219,8 @@ def reference_class(mode,phase,args):
   assert meta['step']==C.STEPS and finished['checkpoint_sha256']==meta['checkpoint_sha256'];outside='formal'
   terminal=rd(a/'gpu-terminal.json')
   assert terminal['outcome']=='COMPLETE' and terminal['native_task_id']==finished['native_task_id'] and terminal['checkpoint_sha256']==meta['checkpoint_sha256']
-  decision=rd(D/'automation/n3b-admission.json')
-  assert decision['schema']=='N3_R5_GROUP_ADMISSION_V1' and decision['phase']=='b' and decision['status']=='ADMITTED_R5'
-  assert decision['authorization']==AUTH and decision['task_id']==(args.task_id if mode=='formal' else 'dot-night-1222-n3-reppoints-b')
+  decision=admission if mode=='formal' else b_smoke_permit(args)
   assert decision['formal_c_final_sha256']==meta['checkpoint_sha256']
-  assert all(len(decision[k])==64 for k in ('admission_plan_sha256','scientific_receipt_sha256','upstream_close_sha256','formal_a_terminal_sha256','prepared_spec_sha256'))
   assert decision['formal_a_terminal_sha256']==C.sha(a/'gpu-terminal.json')
   assert decision['scientific_receipt_sha256']==C.sha(D/'analysis/n3a-decision.json')
  q=load_state(p,outside,'a')
@@ -325,12 +351,14 @@ def run():
  assert args.checkpoint is None
  if mode=='formal':
   ident='dot-night-1222-n3-reppoints-'+phase
-  assert re.fullmatch(re.escape(ident)+r'(?:-attempt[0-9]{2,4})?',task or '') and args.stage==phase.upper()+'-'+verb and verb in ('fit','export')
+  assert re.fullmatch(re.escape(ident)+r'(?:-r[0-9]{2})?',task or '') and args.stage==phase.upper()+'-'+verb and verb in ('fit','export')
   assert args.directory and args.terminal
   a=actual_attempt(args.directory,phase)
   assert args.terminal==a/'gpu-terminal.json' and args.terminal.resolve()==args.terminal
   if verb=='fit' and not resume:assert not (path(mode,phase)/'train-complete.json').exists(),'a completed group must never refit'
+  permit=formal_admission(args,a)
  else:
+  permit=None
   assert not args.directory and not args.terminal and not args.priority_file
   assert verb in ('pilot1','pilot2')
   assert mode=='cpu' or task=='dot-night-1222-n3-rp9-cuda-admit-'+phase
@@ -338,7 +366,7 @@ def run():
  a.mkdir(parents=True,exist_ok=True)
  dev='cpu' if mode=='cpu' else 'cuda'
  resource(dev,True);seed();signal.signal(signal.SIGTERM,pause);signal.signal(signal.SIGINT,pause)
- cls,c_ref=reference_class(mode,phase,args);m,params,ema,o=independent_model(phase,dev,cls)
+ cls,c_ref=reference_class(mode,phase,args,permit);m,params,ema,o=independent_model(phase,dev,cls)
  train=a/'train';train.mkdir(exist_ok=True); last=None
  if verb=='export':
   p_b=broker(a,mode,phase);assert not p_b or resume
