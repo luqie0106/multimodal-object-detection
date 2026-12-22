@@ -1,0 +1,2677 @@
+{
+  "meaning": "Same GT identities: source mapped raw300 same-class qualifies, other mapped raw300 does not; one-to-one native top100 is still NOT a mature-pool TP. Old absence evaluated at requested threshold or fixed .50 separately.",
+  "by_iou": {
+    "0.50": {
+      "old_any_below_this_IoU": {
+        "eligible": {
+          "GT": 38,
+          "scenes": 17,
+          "classes": {
+            "sign": 3,
+            "person": 19,
+            "light": 4,
+            "garbage can": 2,
+            "bicycle": 1,
+            "animal": 2,
+            "seat": 4,
+            "car": 1,
+            "ball": 2
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "person": 2
+            }
+          },
+          "native_top100": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "person": 2
+            }
+          },
+          "native_actual_TP": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "person": 2
+            }
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "person": 2
+            }
+          },
+          "native_top100": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "person": 2
+            }
+          },
+          "native_actual_TP": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "person": 2
+            }
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "person": 1,
+              "car": 1
+            }
+          },
+          "native_top100": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "car": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "car": 1
+            }
+          }
+        }
+      },
+      "old_any_below_050": {
+        "eligible": {
+          "GT": 38,
+          "scenes": 17,
+          "classes": {
+            "sign": 3,
+            "person": 19,
+            "light": 4,
+            "garbage can": 2,
+            "bicycle": 1,
+            "animal": 2,
+            "seat": 4,
+            "car": 1,
+            "ball": 2
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "person": 2
+            }
+          },
+          "native_top100": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "person": 2
+            }
+          },
+          "native_actual_TP": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "person": 2
+            }
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "person": 2
+            }
+          },
+          "native_top100": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "person": 2
+            }
+          },
+          "native_actual_TP": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "person": 2
+            }
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "person": 1,
+              "car": 1
+            }
+          },
+          "native_top100": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "car": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "car": 1
+            }
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 825,
+          "scenes": 96,
+          "classes": {
+            "animal": 148,
+            "car": 58,
+            "person": 414,
+            "sign": 40,
+            "light": 74,
+            "tricycle": 1,
+            "garbage can": 11,
+            "uav": 3,
+            "seat": 42,
+            "bicycle": 19,
+            "boat": 9,
+            "ball": 6
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 15,
+            "scenes": 10,
+            "classes": {
+              "tricycle": 1,
+              "person": 12,
+              "car": 2
+            }
+          },
+          "native_top100": {
+            "GT": 11,
+            "scenes": 9,
+            "classes": {
+              "tricycle": 1,
+              "person": 8,
+              "car": 2
+            }
+          },
+          "native_actual_TP": {
+            "GT": 11,
+            "scenes": 9,
+            "classes": {
+              "tricycle": 1,
+              "person": 8,
+              "car": 2
+            }
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 14,
+            "scenes": 9,
+            "classes": {
+              "person": 12,
+              "car": 2
+            }
+          },
+          "native_top100": {
+            "GT": 10,
+            "scenes": 8,
+            "classes": {
+              "person": 8,
+              "car": 2
+            }
+          },
+          "native_actual_TP": {
+            "GT": 10,
+            "scenes": 8,
+            "classes": {
+              "person": 8,
+              "car": 2
+            }
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 81,
+            "scenes": 29,
+            "classes": {
+              "person": 70,
+              "car": 6,
+              "bicycle": 5
+            }
+          },
+          "native_top100": {
+            "GT": 67,
+            "scenes": 27,
+            "classes": {
+              "person": 60,
+              "car": 6,
+              "bicycle": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 66,
+            "scenes": 27,
+            "classes": {
+              "person": 59,
+              "car": 6,
+              "bicycle": 1
+            }
+          }
+        }
+      }
+    },
+    "0.55": {
+      "old_any_below_this_IoU": {
+        "eligible": {
+          "GT": 53,
+          "scenes": 20,
+          "classes": {
+            "sign": 5,
+            "person": 27,
+            "light": 6,
+            "garbage can": 2,
+            "bicycle": 1,
+            "animal": 4,
+            "seat": 4,
+            "car": 1,
+            "ball": 2,
+            "uav": 1
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          },
+          "native_top100": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          },
+          "native_top100": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 3,
+            "scenes": 2,
+            "classes": {
+              "person": 2,
+              "car": 1
+            }
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        }
+      },
+      "old_any_below_050": {
+        "eligible": {
+          "GT": 38,
+          "scenes": 17,
+          "classes": {
+            "sign": 3,
+            "person": 19,
+            "light": 4,
+            "garbage can": 2,
+            "bicycle": 1,
+            "animal": 2,
+            "seat": 4,
+            "car": 1,
+            "ball": 2
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          },
+          "native_top100": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          },
+          "native_top100": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "person": 1,
+              "car": 1
+            }
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 825,
+          "scenes": 96,
+          "classes": {
+            "animal": 148,
+            "car": 58,
+            "person": 414,
+            "sign": 40,
+            "light": 74,
+            "tricycle": 1,
+            "garbage can": 11,
+            "uav": 3,
+            "seat": 42,
+            "bicycle": 19,
+            "boat": 9,
+            "ball": 6
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 17,
+            "scenes": 9,
+            "classes": {
+              "tricycle": 1,
+              "person": 12,
+              "car": 4
+            }
+          },
+          "native_top100": {
+            "GT": 10,
+            "scenes": 6,
+            "classes": {
+              "tricycle": 1,
+              "car": 3,
+              "person": 6
+            }
+          },
+          "native_actual_TP": {
+            "GT": 10,
+            "scenes": 6,
+            "classes": {
+              "tricycle": 1,
+              "car": 3,
+              "person": 6
+            }
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 16,
+            "scenes": 8,
+            "classes": {
+              "person": 12,
+              "car": 4
+            }
+          },
+          "native_top100": {
+            "GT": 9,
+            "scenes": 5,
+            "classes": {
+              "car": 3,
+              "person": 6
+            }
+          },
+          "native_actual_TP": {
+            "GT": 9,
+            "scenes": 5,
+            "classes": {
+              "car": 3,
+              "person": 6
+            }
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 85,
+            "scenes": 31,
+            "classes": {
+              "person": 73,
+              "car": 7,
+              "bicycle": 5
+            }
+          },
+          "native_top100": {
+            "GT": 73,
+            "scenes": 29,
+            "classes": {
+              "person": 67,
+              "car": 6
+            }
+          },
+          "native_actual_TP": {
+            "GT": 72,
+            "scenes": 29,
+            "classes": {
+              "person": 66,
+              "car": 6
+            }
+          }
+        }
+      }
+    },
+    "0.60": {
+      "old_any_below_this_IoU": {
+        "eligible": {
+          "GT": 71,
+          "scenes": 24,
+          "classes": {
+            "sign": 8,
+            "person": 36,
+            "light": 8,
+            "garbage can": 2,
+            "bicycle": 2,
+            "animal": 6,
+            "seat": 4,
+            "car": 2,
+            "ball": 2,
+            "uav": 1
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "person": 1,
+              "car": 1
+            }
+          },
+          "native_top100": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "car": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "car": 1
+            }
+          }
+        }
+      },
+      "old_any_below_050": {
+        "eligible": {
+          "GT": 38,
+          "scenes": 17,
+          "classes": {
+            "sign": 3,
+            "person": 19,
+            "light": 4,
+            "garbage can": 2,
+            "bicycle": 1,
+            "animal": 2,
+            "seat": 4,
+            "car": 1,
+            "ball": 2
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 825,
+          "scenes": 96,
+          "classes": {
+            "animal": 148,
+            "car": 58,
+            "person": 414,
+            "sign": 40,
+            "light": 74,
+            "tricycle": 1,
+            "garbage can": 11,
+            "uav": 3,
+            "seat": 42,
+            "bicycle": 19,
+            "boat": 9,
+            "ball": 6
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 22,
+            "scenes": 15,
+            "classes": {
+              "tricycle": 1,
+              "person": 14,
+              "car": 7
+            }
+          },
+          "native_top100": {
+            "GT": 14,
+            "scenes": 10,
+            "classes": {
+              "tricycle": 1,
+              "car": 5,
+              "person": 8
+            }
+          },
+          "native_actual_TP": {
+            "GT": 14,
+            "scenes": 10,
+            "classes": {
+              "tricycle": 1,
+              "car": 5,
+              "person": 8
+            }
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 21,
+            "scenes": 14,
+            "classes": {
+              "person": 14,
+              "car": 7
+            }
+          },
+          "native_top100": {
+            "GT": 13,
+            "scenes": 9,
+            "classes": {
+              "car": 5,
+              "person": 8
+            }
+          },
+          "native_actual_TP": {
+            "GT": 13,
+            "scenes": 9,
+            "classes": {
+              "car": 5,
+              "person": 8
+            }
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 102,
+            "scenes": 37,
+            "classes": {
+              "person": 90,
+              "car": 7,
+              "bicycle": 5
+            }
+          },
+          "native_top100": {
+            "GT": 89,
+            "scenes": 35,
+            "classes": {
+              "person": 82,
+              "car": 7
+            }
+          },
+          "native_actual_TP": {
+            "GT": 89,
+            "scenes": 35,
+            "classes": {
+              "person": 82,
+              "car": 7
+            }
+          }
+        }
+      }
+    },
+    "0.65": {
+      "old_any_below_this_IoU": {
+        "eligible": {
+          "GT": 100,
+          "scenes": 32,
+          "classes": {
+            "sign": 11,
+            "person": 50,
+            "light": 13,
+            "car": 4,
+            "garbage can": 2,
+            "bicycle": 2,
+            "boat": 1,
+            "animal": 9,
+            "seat": 5,
+            "ball": 2,
+            "uav": 1
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 3,
+            "scenes": 3,
+            "classes": {
+              "person": 3
+            }
+          },
+          "native_top100": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 3,
+            "scenes": 3,
+            "classes": {
+              "person": 3
+            }
+          },
+          "native_top100": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "person": 2
+            }
+          },
+          "native_top100": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          }
+        }
+      },
+      "old_any_below_050": {
+        "eligible": {
+          "GT": 38,
+          "scenes": 17,
+          "classes": {
+            "sign": 3,
+            "person": 19,
+            "light": 4,
+            "garbage can": 2,
+            "bicycle": 1,
+            "animal": 2,
+            "seat": 4,
+            "car": 1,
+            "ball": 2
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 825,
+          "scenes": 96,
+          "classes": {
+            "animal": 148,
+            "car": 58,
+            "person": 414,
+            "sign": 40,
+            "light": 74,
+            "tricycle": 1,
+            "garbage can": 11,
+            "uav": 3,
+            "seat": 42,
+            "bicycle": 19,
+            "boat": 9,
+            "ball": 6
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 29,
+            "scenes": 20,
+            "classes": {
+              "car": 9,
+              "tricycle": 1,
+              "person": 18,
+              "bicycle": 1
+            }
+          },
+          "native_top100": {
+            "GT": 22,
+            "scenes": 15,
+            "classes": {
+              "car": 6,
+              "tricycle": 1,
+              "person": 14,
+              "bicycle": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 22,
+            "scenes": 15,
+            "classes": {
+              "car": 6,
+              "tricycle": 1,
+              "person": 14,
+              "bicycle": 1
+            }
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 28,
+            "scenes": 20,
+            "classes": {
+              "car": 9,
+              "person": 18,
+              "bicycle": 1
+            }
+          },
+          "native_top100": {
+            "GT": 21,
+            "scenes": 15,
+            "classes": {
+              "car": 6,
+              "person": 14,
+              "bicycle": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 21,
+            "scenes": 15,
+            "classes": {
+              "car": 6,
+              "person": 14,
+              "bicycle": 1
+            }
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 106,
+            "scenes": 37,
+            "classes": {
+              "person": 92,
+              "car": 9,
+              "bicycle": 5
+            }
+          },
+          "native_top100": {
+            "GT": 95,
+            "scenes": 36,
+            "classes": {
+              "person": 86,
+              "car": 8,
+              "bicycle": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 95,
+            "scenes": 36,
+            "classes": {
+              "person": 86,
+              "car": 8,
+              "bicycle": 1
+            }
+          }
+        }
+      }
+    },
+    "0.70": {
+      "old_any_below_this_IoU": {
+        "eligible": {
+          "GT": 141,
+          "scenes": 39,
+          "classes": {
+            "sign": 12,
+            "person": 73,
+            "light": 17,
+            "car": 7,
+            "garbage can": 3,
+            "bicycle": 3,
+            "boat": 1,
+            "animal": 16,
+            "seat": 6,
+            "ball": 2,
+            "uav": 1
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 3,
+            "scenes": 3,
+            "classes": {
+              "car": 1,
+              "person": 2
+            }
+          },
+          "native_top100": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "person": 2
+            }
+          },
+          "native_actual_TP": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "person": 2
+            }
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 3,
+            "scenes": 3,
+            "classes": {
+              "car": 1,
+              "person": 2
+            }
+          },
+          "native_top100": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "person": 2
+            }
+          },
+          "native_actual_TP": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "person": 2
+            }
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 3,
+            "scenes": 3,
+            "classes": {
+              "person": 3
+            }
+          },
+          "native_top100": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          }
+        }
+      },
+      "old_any_below_050": {
+        "eligible": {
+          "GT": 38,
+          "scenes": 17,
+          "classes": {
+            "sign": 3,
+            "person": 19,
+            "light": 4,
+            "garbage can": 2,
+            "bicycle": 1,
+            "animal": 2,
+            "seat": 4,
+            "car": 1,
+            "ball": 2
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 825,
+          "scenes": 96,
+          "classes": {
+            "animal": 148,
+            "car": 58,
+            "person": 414,
+            "sign": 40,
+            "light": 74,
+            "tricycle": 1,
+            "garbage can": 11,
+            "uav": 3,
+            "seat": 42,
+            "bicycle": 19,
+            "boat": 9,
+            "ball": 6
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 24,
+            "scenes": 16,
+            "classes": {
+              "car": 9,
+              "tricycle": 1,
+              "bicycle": 2,
+              "person": 12
+            }
+          },
+          "native_top100": {
+            "GT": 17,
+            "scenes": 13,
+            "classes": {
+              "tricycle": 1,
+              "car": 4,
+              "person": 11,
+              "bicycle": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 17,
+            "scenes": 13,
+            "classes": {
+              "tricycle": 1,
+              "car": 4,
+              "person": 11,
+              "bicycle": 1
+            }
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 23,
+            "scenes": 16,
+            "classes": {
+              "car": 9,
+              "bicycle": 2,
+              "person": 12
+            }
+          },
+          "native_top100": {
+            "GT": 16,
+            "scenes": 12,
+            "classes": {
+              "car": 4,
+              "person": 11,
+              "bicycle": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 16,
+            "scenes": 12,
+            "classes": {
+              "car": 4,
+              "person": 11,
+              "bicycle": 1
+            }
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 115,
+            "scenes": 41,
+            "classes": {
+              "person": 101,
+              "bicycle": 3,
+              "car": 11
+            }
+          },
+          "native_top100": {
+            "GT": 108,
+            "scenes": 40,
+            "classes": {
+              "person": 95,
+              "bicycle": 2,
+              "car": 11
+            }
+          },
+          "native_actual_TP": {
+            "GT": 108,
+            "scenes": 40,
+            "classes": {
+              "person": 95,
+              "bicycle": 2,
+              "car": 11
+            }
+          }
+        }
+      }
+    },
+    "0.75": {
+      "old_any_below_this_IoU": {
+        "eligible": {
+          "GT": 200,
+          "scenes": 46,
+          "classes": {
+            "car": 12,
+            "sign": 14,
+            "person": 109,
+            "light": 22,
+            "garbage can": 3,
+            "bicycle": 3,
+            "boat": 1,
+            "animal": 22,
+            "seat": 9,
+            "ball": 4,
+            "uav": 1
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 4,
+            "scenes": 4,
+            "classes": {
+              "car": 3,
+              "person": 1
+            }
+          },
+          "native_top100": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "car": 1,
+              "person": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "car": 1,
+              "person": 1
+            }
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 4,
+            "scenes": 4,
+            "classes": {
+              "car": 3,
+              "person": 1
+            }
+          },
+          "native_top100": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "car": 1,
+              "person": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 2,
+            "scenes": 2,
+            "classes": {
+              "car": 1,
+              "person": 1
+            }
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 11,
+            "scenes": 7,
+            "classes": {
+              "person": 10,
+              "car": 1
+            }
+          },
+          "native_top100": {
+            "GT": 9,
+            "scenes": 6,
+            "classes": {
+              "person": 9
+            }
+          },
+          "native_actual_TP": {
+            "GT": 9,
+            "scenes": 6,
+            "classes": {
+              "person": 9
+            }
+          }
+        }
+      },
+      "old_any_below_050": {
+        "eligible": {
+          "GT": 38,
+          "scenes": 17,
+          "classes": {
+            "sign": 3,
+            "person": 19,
+            "light": 4,
+            "garbage can": 2,
+            "bicycle": 1,
+            "animal": 2,
+            "seat": 4,
+            "car": 1,
+            "ball": 2
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 825,
+          "scenes": 96,
+          "classes": {
+            "animal": 148,
+            "car": 58,
+            "person": 414,
+            "sign": 40,
+            "light": 74,
+            "tricycle": 1,
+            "garbage can": 11,
+            "uav": 3,
+            "seat": 42,
+            "bicycle": 19,
+            "boat": 9,
+            "ball": 6
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 17,
+            "scenes": 12,
+            "classes": {
+              "car": 8,
+              "tricycle": 1,
+              "person": 7,
+              "bicycle": 1
+            }
+          },
+          "native_top100": {
+            "GT": 12,
+            "scenes": 10,
+            "classes": {
+              "tricycle": 1,
+              "car": 3,
+              "person": 7,
+              "bicycle": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 12,
+            "scenes": 10,
+            "classes": {
+              "tricycle": 1,
+              "car": 3,
+              "person": 7,
+              "bicycle": 1
+            }
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 16,
+            "scenes": 12,
+            "classes": {
+              "car": 8,
+              "person": 7,
+              "bicycle": 1
+            }
+          },
+          "native_top100": {
+            "GT": 11,
+            "scenes": 9,
+            "classes": {
+              "car": 3,
+              "person": 7,
+              "bicycle": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 11,
+            "scenes": 9,
+            "classes": {
+              "car": 3,
+              "person": 7,
+              "bicycle": 1
+            }
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 129,
+            "scenes": 42,
+            "classes": {
+              "person": 114,
+              "bicycle": 2,
+              "car": 13
+            }
+          },
+          "native_top100": {
+            "GT": 120,
+            "scenes": 42,
+            "classes": {
+              "person": 107,
+              "bicycle": 2,
+              "car": 11
+            }
+          },
+          "native_actual_TP": {
+            "GT": 119,
+            "scenes": 42,
+            "classes": {
+              "person": 106,
+              "bicycle": 2,
+              "car": 11
+            }
+          }
+        }
+      }
+    },
+    "0.80": {
+      "old_any_below_this_IoU": {
+        "eligible": {
+          "GT": 291,
+          "scenes": 53,
+          "classes": {
+            "car": 16,
+            "sign": 17,
+            "person": 166,
+            "light": 33,
+            "garbage can": 5,
+            "bicycle": 3,
+            "boat": 2,
+            "animal": 32,
+            "seat": 11,
+            "ball": 5,
+            "uav": 1
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 6,
+            "scenes": 6,
+            "classes": {
+              "car": 2,
+              "person": 4
+            }
+          },
+          "native_top100": {
+            "GT": 5,
+            "scenes": 5,
+            "classes": {
+              "car": 1,
+              "person": 4
+            }
+          },
+          "native_actual_TP": {
+            "GT": 5,
+            "scenes": 5,
+            "classes": {
+              "car": 1,
+              "person": 4
+            }
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 6,
+            "scenes": 6,
+            "classes": {
+              "car": 2,
+              "person": 4
+            }
+          },
+          "native_top100": {
+            "GT": 5,
+            "scenes": 5,
+            "classes": {
+              "car": 1,
+              "person": 4
+            }
+          },
+          "native_actual_TP": {
+            "GT": 5,
+            "scenes": 5,
+            "classes": {
+              "car": 1,
+              "person": 4
+            }
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 17,
+            "scenes": 11,
+            "classes": {
+              "person": 15,
+              "car": 2
+            }
+          },
+          "native_top100": {
+            "GT": 14,
+            "scenes": 10,
+            "classes": {
+              "person": 13,
+              "car": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 14,
+            "scenes": 10,
+            "classes": {
+              "person": 13,
+              "car": 1
+            }
+          }
+        }
+      },
+      "old_any_below_050": {
+        "eligible": {
+          "GT": 38,
+          "scenes": 17,
+          "classes": {
+            "sign": 3,
+            "person": 19,
+            "light": 4,
+            "garbage can": 2,
+            "bicycle": 1,
+            "animal": 2,
+            "seat": 4,
+            "car": 1,
+            "ball": 2
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 825,
+          "scenes": 96,
+          "classes": {
+            "animal": 148,
+            "car": 58,
+            "person": 414,
+            "sign": 40,
+            "light": 74,
+            "tricycle": 1,
+            "garbage can": 11,
+            "uav": 3,
+            "seat": 42,
+            "bicycle": 19,
+            "boat": 9,
+            "ball": 6
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 24,
+            "scenes": 15,
+            "classes": {
+              "car": 8,
+              "tricycle": 1,
+              "person": 14,
+              "bicycle": 1
+            }
+          },
+          "native_top100": {
+            "GT": 20,
+            "scenes": 14,
+            "classes": {
+              "tricycle": 1,
+              "car": 5,
+              "person": 13,
+              "bicycle": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 20,
+            "scenes": 14,
+            "classes": {
+              "tricycle": 1,
+              "car": 5,
+              "person": 13,
+              "bicycle": 1
+            }
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 23,
+            "scenes": 15,
+            "classes": {
+              "car": 8,
+              "person": 14,
+              "bicycle": 1
+            }
+          },
+          "native_top100": {
+            "GT": 19,
+            "scenes": 13,
+            "classes": {
+              "car": 5,
+              "person": 13,
+              "bicycle": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 19,
+            "scenes": 13,
+            "classes": {
+              "car": 5,
+              "person": 13,
+              "bicycle": 1
+            }
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 110,
+            "scenes": 44,
+            "classes": {
+              "person": 100,
+              "car": 8,
+              "bicycle": 2
+            }
+          },
+          "native_top100": {
+            "GT": 104,
+            "scenes": 42,
+            "classes": {
+              "person": 95,
+              "car": 7,
+              "bicycle": 2
+            }
+          },
+          "native_actual_TP": {
+            "GT": 104,
+            "scenes": 42,
+            "classes": {
+              "person": 95,
+              "car": 7,
+              "bicycle": 2
+            }
+          }
+        }
+      }
+    },
+    "0.85": {
+      "old_any_below_this_IoU": {
+        "eligible": {
+          "GT": 422,
+          "scenes": 62,
+          "classes": {
+            "car": 25,
+            "sign": 23,
+            "animal": 50,
+            "person": 238,
+            "light": 45,
+            "uav": 2,
+            "seat": 15,
+            "garbage can": 6,
+            "bicycle": 8,
+            "boat": 4,
+            "ball": 6
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 3,
+            "scenes": 2,
+            "classes": {
+              "person": 3
+            }
+          },
+          "native_top100": {
+            "GT": 3,
+            "scenes": 2,
+            "classes": {
+              "person": 3
+            }
+          },
+          "native_actual_TP": {
+            "GT": 3,
+            "scenes": 2,
+            "classes": {
+              "person": 3
+            }
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 3,
+            "scenes": 2,
+            "classes": {
+              "person": 3
+            }
+          },
+          "native_top100": {
+            "GT": 3,
+            "scenes": 2,
+            "classes": {
+              "person": 3
+            }
+          },
+          "native_actual_TP": {
+            "GT": 3,
+            "scenes": 2,
+            "classes": {
+              "person": 3
+            }
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 15,
+            "scenes": 9,
+            "classes": {
+              "person": 15
+            }
+          },
+          "native_top100": {
+            "GT": 13,
+            "scenes": 9,
+            "classes": {
+              "person": 13
+            }
+          },
+          "native_actual_TP": {
+            "GT": 13,
+            "scenes": 9,
+            "classes": {
+              "person": 13
+            }
+          }
+        }
+      },
+      "old_any_below_050": {
+        "eligible": {
+          "GT": 38,
+          "scenes": 17,
+          "classes": {
+            "sign": 3,
+            "person": 19,
+            "light": 4,
+            "garbage can": 2,
+            "bicycle": 1,
+            "animal": 2,
+            "seat": 4,
+            "car": 1,
+            "ball": 2
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 825,
+          "scenes": 96,
+          "classes": {
+            "animal": 148,
+            "car": 58,
+            "person": 414,
+            "sign": 40,
+            "light": 74,
+            "tricycle": 1,
+            "garbage can": 11,
+            "uav": 3,
+            "seat": 42,
+            "bicycle": 19,
+            "boat": 9,
+            "ball": 6
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 21,
+            "scenes": 18,
+            "classes": {
+              "tricycle": 1,
+              "person": 14,
+              "car": 4,
+              "bicycle": 2
+            }
+          },
+          "native_top100": {
+            "GT": 21,
+            "scenes": 18,
+            "classes": {
+              "tricycle": 1,
+              "person": 14,
+              "car": 4,
+              "bicycle": 2
+            }
+          },
+          "native_actual_TP": {
+            "GT": 21,
+            "scenes": 18,
+            "classes": {
+              "tricycle": 1,
+              "person": 14,
+              "car": 4,
+              "bicycle": 2
+            }
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 20,
+            "scenes": 17,
+            "classes": {
+              "person": 14,
+              "car": 4,
+              "bicycle": 2
+            }
+          },
+          "native_top100": {
+            "GT": 20,
+            "scenes": 17,
+            "classes": {
+              "person": 14,
+              "car": 4,
+              "bicycle": 2
+            }
+          },
+          "native_actual_TP": {
+            "GT": 20,
+            "scenes": 17,
+            "classes": {
+              "person": 14,
+              "car": 4,
+              "bicycle": 2
+            }
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 74,
+            "scenes": 36,
+            "classes": {
+              "person": 69,
+              "bicycle": 2,
+              "car": 3
+            }
+          },
+          "native_top100": {
+            "GT": 70,
+            "scenes": 34,
+            "classes": {
+              "person": 66,
+              "bicycle": 2,
+              "car": 2
+            }
+          },
+          "native_actual_TP": {
+            "GT": 70,
+            "scenes": 34,
+            "classes": {
+              "person": 66,
+              "bicycle": 2,
+              "car": 2
+            }
+          }
+        }
+      }
+    },
+    "0.90": {
+      "old_any_below_this_IoU": {
+        "eligible": {
+          "GT": 558,
+          "scenes": 71,
+          "classes": {
+            "car": 42,
+            "person": 306,
+            "sign": 27,
+            "animal": 75,
+            "garbage can": 9,
+            "light": 54,
+            "uav": 2,
+            "seat": 20,
+            "bicycle": 13,
+            "boat": 4,
+            "ball": 6
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 4,
+            "scenes": 3,
+            "classes": {
+              "person": 3,
+              "bicycle": 1
+            }
+          },
+          "native_top100": {
+            "GT": 3,
+            "scenes": 3,
+            "classes": {
+              "person": 2,
+              "bicycle": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 3,
+            "scenes": 3,
+            "classes": {
+              "person": 2,
+              "bicycle": 1
+            }
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 4,
+            "scenes": 3,
+            "classes": {
+              "person": 3,
+              "bicycle": 1
+            }
+          },
+          "native_top100": {
+            "GT": 3,
+            "scenes": 3,
+            "classes": {
+              "person": 2,
+              "bicycle": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 3,
+            "scenes": 3,
+            "classes": {
+              "person": 2,
+              "bicycle": 1
+            }
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 5,
+            "scenes": 5,
+            "classes": {
+              "person": 5
+            }
+          },
+          "native_top100": {
+            "GT": 5,
+            "scenes": 5,
+            "classes": {
+              "person": 5
+            }
+          },
+          "native_actual_TP": {
+            "GT": 5,
+            "scenes": 5,
+            "classes": {
+              "person": 5
+            }
+          }
+        }
+      },
+      "old_any_below_050": {
+        "eligible": {
+          "GT": 38,
+          "scenes": 17,
+          "classes": {
+            "sign": 3,
+            "person": 19,
+            "light": 4,
+            "garbage can": 2,
+            "bicycle": 1,
+            "animal": 2,
+            "seat": 4,
+            "car": 1,
+            "ball": 2
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 825,
+          "scenes": 96,
+          "classes": {
+            "animal": 148,
+            "car": 58,
+            "person": 414,
+            "sign": 40,
+            "light": 74,
+            "tricycle": 1,
+            "garbage can": 11,
+            "uav": 3,
+            "seat": 42,
+            "bicycle": 19,
+            "boat": 9,
+            "ball": 6
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 7,
+            "scenes": 6,
+            "classes": {
+              "tricycle": 1,
+              "person": 5,
+              "bicycle": 1
+            }
+          },
+          "native_top100": {
+            "GT": 6,
+            "scenes": 6,
+            "classes": {
+              "tricycle": 1,
+              "person": 4,
+              "bicycle": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 6,
+            "scenes": 6,
+            "classes": {
+              "tricycle": 1,
+              "person": 4,
+              "bicycle": 1
+            }
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 6,
+            "scenes": 5,
+            "classes": {
+              "person": 5,
+              "bicycle": 1
+            }
+          },
+          "native_top100": {
+            "GT": 5,
+            "scenes": 5,
+            "classes": {
+              "person": 4,
+              "bicycle": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 5,
+            "scenes": 5,
+            "classes": {
+              "person": 4,
+              "bicycle": 1
+            }
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 43,
+            "scenes": 33,
+            "classes": {
+              "person": 38,
+              "car": 5
+            }
+          },
+          "native_top100": {
+            "GT": 42,
+            "scenes": 32,
+            "classes": {
+              "person": 38,
+              "car": 4
+            }
+          },
+          "native_actual_TP": {
+            "GT": 42,
+            "scenes": 32,
+            "classes": {
+              "person": 38,
+              "car": 4
+            }
+          }
+        }
+      }
+    },
+    "0.95": {
+      "old_any_below_this_IoU": {
+        "eligible": {
+          "GT": 706,
+          "scenes": 84,
+          "classes": {
+            "animal": 106,
+            "car": 51,
+            "person": 373,
+            "sign": 32,
+            "light": 68,
+            "tricycle": 1,
+            "garbage can": 10,
+            "uav": 2,
+            "seat": 33,
+            "bicycle": 17,
+            "boat": 7,
+            "ball": 6
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 5,
+            "scenes": 5,
+            "classes": {
+              "person": 4,
+              "car": 1
+            }
+          },
+          "native_top100": {
+            "GT": 5,
+            "scenes": 5,
+            "classes": {
+              "person": 4,
+              "car": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 5,
+            "scenes": 5,
+            "classes": {
+              "person": 4,
+              "car": 1
+            }
+          }
+        }
+      },
+      "old_any_below_050": {
+        "eligible": {
+          "GT": 38,
+          "scenes": 17,
+          "classes": {
+            "sign": 3,
+            "person": 19,
+            "light": 4,
+            "garbage can": 2,
+            "bicycle": 1,
+            "animal": 2,
+            "seat": 4,
+            "car": 1,
+            "ball": 2
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_top100": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          },
+          "native_actual_TP": {
+            "GT": 0,
+            "scenes": 0,
+            "classes": {}
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 825,
+          "scenes": 96,
+          "classes": {
+            "animal": 148,
+            "car": 58,
+            "person": 414,
+            "sign": 40,
+            "light": 74,
+            "tricycle": 1,
+            "garbage can": 11,
+            "uav": 3,
+            "seat": 42,
+            "bicycle": 19,
+            "boat": 9,
+            "ball": 6
+          }
+        },
+        "V_only_raw_vs_C": {
+          "raw300": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          },
+          "native_top100": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          }
+        },
+        "VR_only_raw_vs_C": {
+          "raw300": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          },
+          "native_top100": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          },
+          "native_actual_TP": {
+            "GT": 1,
+            "scenes": 1,
+            "classes": {
+              "person": 1
+            }
+          }
+        },
+        "C_only_raw_vs_V": {
+          "raw300": {
+            "GT": 17,
+            "scenes": 16,
+            "classes": {
+              "person": 14,
+              "car": 3
+            }
+          },
+          "native_top100": {
+            "GT": 16,
+            "scenes": 15,
+            "classes": {
+              "person": 14,
+              "car": 2
+            }
+          },
+          "native_actual_TP": {
+            "GT": 16,
+            "scenes": 15,
+            "classes": {
+              "person": 14,
+              "car": 2
+            }
+          }
+        }
+      }
+    }
+  }
+}

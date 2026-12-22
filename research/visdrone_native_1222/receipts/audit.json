@@ -1,0 +1,8145 @@
+{
+  "scope": "First 96 B700 independent scenes. Native one-to-one top100, not mature pooled TP. Opportunity conditioned on A-fit F/R/D sealed raw candidates.",
+  "scenes": 96,
+  "GT": 825,
+  "images": 96,
+  "map": {
+    "V": {
+      "mAP": 3.202119020799585,
+      "class_AP": {
+        "person": 11.559213366264594,
+        "boat": 0.0,
+        "animal": 0.0,
+        "seat": 0.0,
+        "sign": 0.0,
+        "bicycle": 12.717471113298483,
+        "car": 13.07514243399472,
+        "ball": 0.0,
+        "light": 0.0,
+        "garbage can": 0.0,
+        "uav": 0.0,
+        "tricycle": 1.0736013360372183
+      }
+    },
+    "VR": {
+      "mAP": 3.1128572682472844,
+      "class_AP": {
+        "person": 11.563051869389406,
+        "boat": 0.0,
+        "animal": 0.0,
+        "seat": 0.0,
+        "sign": 0.0,
+        "bicycle": 12.716799496279723,
+        "car": 13.074435853298278,
+        "ball": 0.0,
+        "light": 0.0,
+        "garbage can": 0.0,
+        "uav": 0.0,
+        "tricycle": 0.0
+      }
+    },
+    "C": {
+      "mAP": 6.585450886166987,
+      "class_AP": {
+        "person": 30.140194168176205,
+        "boat": 0.0,
+        "animal": 0.0,
+        "seat": 0.0,
+        "sign": 0.0,
+        "bicycle": 20.271438931524127,
+        "car": 28.613777534303498,
+        "ball": 0.0,
+        "light": 0.0,
+        "garbage can": 0.0,
+        "uav": 0.0,
+        "tricycle": 0.0
+      }
+    },
+    "W": {
+      "mAP": 0.01832243022021113,
+      "class_AP": {
+        "person": 0.17599725216942802,
+        "boat": 0.0,
+        "animal": 0.0,
+        "seat": 0.0,
+        "sign": 0.0,
+        "bicycle": 0.0,
+        "car": 0.04387191047310557,
+        "ball": 0.0,
+        "light": 0.0,
+        "garbage can": 0.0,
+        "uav": 0.0,
+        "tricycle": 0.0
+      }
+    }
+  },
+  "counts": {
+    "V": {
+      "raw_rows": 28800,
+      "top100_rows": 9600,
+      "native_TP_at_t": [
+        296,
+        279,
+        244,
+        206,
+        159,
+        109,
+        71,
+        45,
+        9,
+        2
+      ],
+      "unmatched_top100_at_t": [
+        9304,
+        9321,
+        9356,
+        9394,
+        9441,
+        9491,
+        9529,
+        9555,
+        9591,
+        9598
+      ]
+    },
+    "VR": {
+      "raw_rows": 28800,
+      "top100_rows": 9600,
+      "native_TP_at_t": [
+        296,
+        279,
+        244,
+        206,
+        159,
+        108,
+        70,
+        44,
+        8,
+        2
+      ],
+      "unmatched_top100_at_t": [
+        9304,
+        9321,
+        9356,
+        9394,
+        9441,
+        9492,
+        9530,
+        9556,
+        9592,
+        9598
+      ]
+    },
+    "C": {
+      "raw_rows": 28800,
+      "top100_rows": 9600,
+      "native_TP_at_t": [
+        367,
+        350,
+        325,
+        290,
+        262,
+        219,
+        155,
+        95,
+        45,
+        17
+      ],
+      "unmatched_top100_at_t": [
+        9233,
+        9250,
+        9275,
+        9310,
+        9338,
+        9381,
+        9445,
+        9505,
+        9555,
+        9583
+      ]
+    },
+    "W": {
+      "raw_rows": 28800,
+      "top100_rows": 9600,
+      "native_TP_at_t": [
+        34,
+        28,
+        23,
+        13,
+        9,
+        7,
+        4,
+        0,
+        0,
+        0
+      ],
+      "unmatched_top100_at_t": [
+        9566,
+        9572,
+        9577,
+        9587,
+        9591,
+        9593,
+        9596,
+        9600,
+        9600,
+        9600
+      ]
+    }
+  },
+  "cohorts": {
+    "0.5": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 38,
+          "scenes": 17,
+          "class_counts": {
+            "person": 19,
+            "animal": 2,
+            "seat": 4,
+            "sign": 3,
+            "bicycle": 1,
+            "car": 1,
+            "ball": 2,
+            "light": 4,
+            "garbage can": 2
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 3,
+            "scenes": 3,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "VR": {
+            "GT": 3,
+            "scenes": 3,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "C": {
+            "GT": 4,
+            "scenes": 4,
+            "class_counts": {
+              "person": 3,
+              "car": 1
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            },
+            "loss": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 2,
+                "car": 1
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            },
+            "loss": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 2,
+                "car": 1
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 3
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 7,
+          "scenes": 4,
+          "class_counts": {
+            "person": 2,
+            "animal": 2,
+            "seat": 1,
+            "sign": 2
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "VR": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "C": {
+            "GT": 2,
+            "scenes": 1,
+            "class_counts": {
+              "person": 2
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 1,
+              "class_counts": {
+                "person": 2
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 1,
+              "class_counts": {
+                "person": 2
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 780,
+          "scenes": 96,
+          "class_counts": {
+            "person": 393,
+            "boat": 9,
+            "animal": 144,
+            "seat": 37,
+            "sign": 35,
+            "bicycle": 18,
+            "car": 57,
+            "ball": 4,
+            "light": 70,
+            "garbage can": 9,
+            "uav": 3,
+            "tricycle": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 293,
+            "scenes": 55,
+            "class_counts": {
+              "person": 237,
+              "bicycle": 8,
+              "car": 47,
+              "tricycle": 1
+            }
+          },
+          "VR": {
+            "GT": 293,
+            "scenes": 55,
+            "class_counts": {
+              "person": 238,
+              "bicycle": 8,
+              "car": 47
+            }
+          },
+          "C": {
+            "GT": 361,
+            "scenes": 58,
+            "class_counts": {
+              "person": 305,
+              "bicycle": 9,
+              "car": 47
+            }
+          },
+          "W": {
+            "GT": 34,
+            "scenes": 12,
+            "class_counts": {
+              "person": 31,
+              "car": 3
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 18,
+              "scenes": 13,
+              "class_counts": {
+                "person": 11,
+                "car": 6,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 86,
+              "scenes": 28,
+              "class_counts": {
+                "person": 79,
+                "bicycle": 1,
+                "car": 6
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 17,
+              "scenes": 12,
+              "class_counts": {
+                "person": 11,
+                "car": 6
+              }
+            },
+            "loss": {
+              "GT": 85,
+              "scenes": 27,
+              "class_counts": {
+                "person": 78,
+                "bicycle": 1,
+                "car": 6
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 261,
+              "scenes": 52,
+              "class_counts": {
+                "person": 208,
+                "bicycle": 8,
+                "car": 44,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            }
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 825,
+          "scenes": 96,
+          "class_counts": {
+            "person": 414,
+            "boat": 9,
+            "animal": 148,
+            "seat": 42,
+            "sign": 40,
+            "bicycle": 19,
+            "car": 58,
+            "ball": 6,
+            "light": 74,
+            "garbage can": 11,
+            "uav": 3,
+            "tricycle": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 296,
+            "scenes": 55,
+            "class_counts": {
+              "person": 240,
+              "bicycle": 8,
+              "car": 47,
+              "tricycle": 1
+            }
+          },
+          "VR": {
+            "GT": 296,
+            "scenes": 55,
+            "class_counts": {
+              "person": 241,
+              "bicycle": 8,
+              "car": 47
+            }
+          },
+          "C": {
+            "GT": 367,
+            "scenes": 58,
+            "class_counts": {
+              "person": 310,
+              "bicycle": 9,
+              "car": 48
+            }
+          },
+          "W": {
+            "GT": 34,
+            "scenes": 12,
+            "class_counts": {
+              "person": 31,
+              "car": 3
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 20,
+              "scenes": 14,
+              "class_counts": {
+                "person": 13,
+                "car": 6,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 91,
+              "scenes": 31,
+              "class_counts": {
+                "person": 83,
+                "bicycle": 1,
+                "car": 7
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 19,
+              "scenes": 13,
+              "class_counts": {
+                "person": 13,
+                "car": 6
+              }
+            },
+            "loss": {
+              "GT": 90,
+              "scenes": 30,
+              "class_counts": {
+                "person": 82,
+                "bicycle": 1,
+                "car": 7
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 264,
+              "scenes": 52,
+              "class_counts": {
+                "person": 211,
+                "bicycle": 8,
+                "car": 44,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            }
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 335,
+          "scenes": 52,
+          "class_counts": {
+            "person": 205,
+            "boat": 4,
+            "animal": 42,
+            "seat": 7,
+            "sign": 18,
+            "bicycle": 10,
+            "car": 7,
+            "ball": 6,
+            "light": 29,
+            "garbage can": 6,
+            "uav": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 76,
+            "scenes": 19,
+            "class_counts": {
+              "person": 71,
+              "car": 5
+            }
+          },
+          "VR": {
+            "GT": 76,
+            "scenes": 19,
+            "class_counts": {
+              "person": 71,
+              "car": 5
+            }
+          },
+          "C": {
+            "GT": 116,
+            "scenes": 24,
+            "class_counts": {
+              "person": 112,
+              "bicycle": 1,
+              "car": 3
+            }
+          },
+          "W": {
+            "GT": 4,
+            "scenes": 2,
+            "class_counts": {
+              "person": 4
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 10,
+              "scenes": 6,
+              "class_counts": {
+                "person": 8,
+                "car": 2
+              }
+            },
+            "loss": {
+              "GT": 50,
+              "scenes": 17,
+              "class_counts": {
+                "person": 49,
+                "bicycle": 1
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 10,
+              "scenes": 6,
+              "class_counts": {
+                "person": 8,
+                "car": 2
+              }
+            },
+            "loss": {
+              "GT": 50,
+              "scenes": 17,
+              "class_counts": {
+                "person": 49,
+                "bicycle": 1
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 73,
+              "scenes": 19,
+              "class_counts": {
+                "person": 68,
+                "car": 5
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          }
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 26,
+          "scenes": 13,
+          "class_counts": {
+            "person": 16,
+            "animal": 2,
+            "seat": 2,
+            "bicycle": 1,
+            "ball": 2,
+            "light": 2,
+            "garbage can": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 3,
+            "scenes": 3,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "VR": {
+            "GT": 3,
+            "scenes": 3,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "C": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 3
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 583,
+          "scenes": 74,
+          "class_counts": {
+            "person": 322,
+            "boat": 6,
+            "animal": 89,
+            "seat": 21,
+            "sign": 27,
+            "bicycle": 15,
+            "car": 37,
+            "ball": 6,
+            "light": 48,
+            "garbage can": 10,
+            "uav": 2
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 194,
+            "scenes": 40,
+            "class_counts": {
+              "person": 162,
+              "bicycle": 4,
+              "car": 28
+            }
+          },
+          "VR": {
+            "GT": 195,
+            "scenes": 41,
+            "class_counts": {
+              "person": 163,
+              "bicycle": 4,
+              "car": 28
+            }
+          },
+          "C": {
+            "GT": 254,
+            "scenes": 45,
+            "class_counts": {
+              "person": 219,
+              "bicycle": 5,
+              "car": 30
+            }
+          },
+          "W": {
+            "GT": 14,
+            "scenes": 5,
+            "class_counts": {
+              "person": 13,
+              "car": 1
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 16,
+              "scenes": 11,
+              "class_counts": {
+                "person": 12,
+                "car": 4
+              }
+            },
+            "loss": {
+              "GT": 76,
+              "scenes": 28,
+              "class_counts": {
+                "person": 69,
+                "bicycle": 1,
+                "car": 6
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 16,
+              "scenes": 11,
+              "class_counts": {
+                "person": 12,
+                "car": 4
+              }
+            },
+            "loss": {
+              "GT": 75,
+              "scenes": 27,
+              "class_counts": {
+                "person": 68,
+                "bicycle": 1,
+                "car": 6
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 181,
+              "scenes": 39,
+              "class_counts": {
+                "person": 150,
+                "bicycle": 4,
+                "car": 27
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "0.55": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 53,
+          "scenes": 20,
+          "class_counts": {
+            "person": 27,
+            "animal": 4,
+            "seat": 4,
+            "sign": 5,
+            "bicycle": 1,
+            "car": 1,
+            "ball": 2,
+            "light": 6,
+            "garbage can": 2,
+            "uav": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 2
+            }
+          },
+          "VR": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 2
+            }
+          },
+          "C": {
+            "GT": 3,
+            "scenes": 3,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 6,
+          "scenes": 4,
+          "class_counts": {
+            "person": 2,
+            "animal": 1,
+            "seat": 1,
+            "sign": 2
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "VR": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "C": {
+            "GT": 2,
+            "scenes": 1,
+            "class_counts": {
+              "person": 2
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 1,
+              "class_counts": {
+                "person": 2
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 1,
+              "class_counts": {
+                "person": 2
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 766,
+          "scenes": 95,
+          "class_counts": {
+            "person": 385,
+            "boat": 9,
+            "animal": 143,
+            "seat": 37,
+            "sign": 33,
+            "bicycle": 18,
+            "car": 57,
+            "ball": 4,
+            "light": 68,
+            "garbage can": 9,
+            "uav": 2,
+            "tricycle": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 277,
+            "scenes": 55,
+            "class_counts": {
+              "person": 223,
+              "bicycle": 8,
+              "car": 45,
+              "tricycle": 1
+            }
+          },
+          "VR": {
+            "GT": 277,
+            "scenes": 55,
+            "class_counts": {
+              "person": 224,
+              "bicycle": 8,
+              "car": 45
+            }
+          },
+          "C": {
+            "GT": 345,
+            "scenes": 58,
+            "class_counts": {
+              "person": 292,
+              "bicycle": 8,
+              "car": 45
+            }
+          },
+          "W": {
+            "GT": 28,
+            "scenes": 12,
+            "class_counts": {
+              "person": 25,
+              "car": 3
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 19,
+              "scenes": 13,
+              "class_counts": {
+                "person": 11,
+                "car": 7,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 87,
+              "scenes": 33,
+              "class_counts": {
+                "person": 80,
+                "car": 7
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 18,
+              "scenes": 12,
+              "class_counts": {
+                "person": 11,
+                "car": 7
+              }
+            },
+            "loss": {
+              "GT": 86,
+              "scenes": 32,
+              "class_counts": {
+                "person": 79,
+                "car": 7
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 251,
+              "scenes": 52,
+              "class_counts": {
+                "person": 200,
+                "bicycle": 8,
+                "car": 42,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            }
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 825,
+          "scenes": 96,
+          "class_counts": {
+            "person": 414,
+            "boat": 9,
+            "animal": 148,
+            "seat": 42,
+            "sign": 40,
+            "bicycle": 19,
+            "car": 58,
+            "ball": 6,
+            "light": 74,
+            "garbage can": 11,
+            "uav": 3,
+            "tricycle": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 279,
+            "scenes": 55,
+            "class_counts": {
+              "person": 225,
+              "bicycle": 8,
+              "car": 45,
+              "tricycle": 1
+            }
+          },
+          "VR": {
+            "GT": 279,
+            "scenes": 55,
+            "class_counts": {
+              "person": 226,
+              "bicycle": 8,
+              "car": 45
+            }
+          },
+          "C": {
+            "GT": 350,
+            "scenes": 58,
+            "class_counts": {
+              "person": 297,
+              "bicycle": 8,
+              "car": 45
+            }
+          },
+          "W": {
+            "GT": 28,
+            "scenes": 12,
+            "class_counts": {
+              "person": 25,
+              "car": 3
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 20,
+              "scenes": 13,
+              "class_counts": {
+                "person": 12,
+                "car": 7,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 91,
+              "scenes": 35,
+              "class_counts": {
+                "person": 84,
+                "car": 7
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 19,
+              "scenes": 12,
+              "class_counts": {
+                "person": 12,
+                "car": 7
+              }
+            },
+            "loss": {
+              "GT": 90,
+              "scenes": 34,
+              "class_counts": {
+                "person": 83,
+                "car": 7
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 253,
+              "scenes": 52,
+              "class_counts": {
+                "person": 202,
+                "bicycle": 8,
+                "car": 42,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            }
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 335,
+          "scenes": 52,
+          "class_counts": {
+            "person": 205,
+            "boat": 4,
+            "animal": 42,
+            "seat": 7,
+            "sign": 18,
+            "bicycle": 10,
+            "car": 7,
+            "ball": 6,
+            "light": 29,
+            "garbage can": 6,
+            "uav": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 67,
+            "scenes": 18,
+            "class_counts": {
+              "person": 62,
+              "car": 5
+            }
+          },
+          "VR": {
+            "GT": 67,
+            "scenes": 18,
+            "class_counts": {
+              "person": 62,
+              "car": 5
+            }
+          },
+          "C": {
+            "GT": 104,
+            "scenes": 22,
+            "class_counts": {
+              "person": 101,
+              "car": 3
+            }
+          },
+          "W": {
+            "GT": 4,
+            "scenes": 2,
+            "class_counts": {
+              "person": 4
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 9,
+              "scenes": 5,
+              "class_counts": {
+                "person": 7,
+                "car": 2
+              }
+            },
+            "loss": {
+              "GT": 46,
+              "scenes": 16,
+              "class_counts": {
+                "person": 46
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 9,
+              "scenes": 5,
+              "class_counts": {
+                "person": 7,
+                "car": 2
+              }
+            },
+            "loss": {
+              "GT": 46,
+              "scenes": 16,
+              "class_counts": {
+                "person": 46
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 64,
+              "scenes": 18,
+              "class_counts": {
+                "person": 59,
+                "car": 5
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          }
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 37,
+          "scenes": 16,
+          "class_counts": {
+            "person": 22,
+            "animal": 4,
+            "seat": 2,
+            "sign": 2,
+            "bicycle": 1,
+            "ball": 2,
+            "light": 3,
+            "garbage can": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 2
+            }
+          },
+          "VR": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 2
+            }
+          },
+          "C": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 583,
+          "scenes": 74,
+          "class_counts": {
+            "person": 322,
+            "boat": 6,
+            "animal": 89,
+            "seat": 21,
+            "sign": 27,
+            "bicycle": 15,
+            "car": 37,
+            "ball": 6,
+            "light": 48,
+            "garbage can": 10,
+            "uav": 2
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 179,
+            "scenes": 40,
+            "class_counts": {
+              "person": 149,
+              "bicycle": 4,
+              "car": 26
+            }
+          },
+          "VR": {
+            "GT": 180,
+            "scenes": 41,
+            "class_counts": {
+              "person": 150,
+              "bicycle": 4,
+              "car": 26
+            }
+          },
+          "C": {
+            "GT": 237,
+            "scenes": 45,
+            "class_counts": {
+              "person": 206,
+              "bicycle": 4,
+              "car": 27
+            }
+          },
+          "W": {
+            "GT": 12,
+            "scenes": 5,
+            "class_counts": {
+              "person": 11,
+              "car": 1
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 16,
+              "scenes": 10,
+              "class_counts": {
+                "person": 11,
+                "car": 5
+              }
+            },
+            "loss": {
+              "GT": 74,
+              "scenes": 30,
+              "class_counts": {
+                "person": 68,
+                "car": 6
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 16,
+              "scenes": 10,
+              "class_counts": {
+                "person": 11,
+                "car": 5
+              }
+            },
+            "loss": {
+              "GT": 73,
+              "scenes": 29,
+              "class_counts": {
+                "person": 67,
+                "car": 6
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 168,
+              "scenes": 39,
+              "class_counts": {
+                "person": 139,
+                "bicycle": 4,
+                "car": 25
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "0.6": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 71,
+          "scenes": 24,
+          "class_counts": {
+            "person": 36,
+            "animal": 6,
+            "seat": 4,
+            "sign": 8,
+            "bicycle": 2,
+            "car": 2,
+            "ball": 2,
+            "light": 8,
+            "garbage can": 2,
+            "uav": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 4,
+            "scenes": 4,
+            "class_counts": {
+              "person": 4
+            }
+          },
+          "VR": {
+            "GT": 4,
+            "scenes": 4,
+            "class_counts": {
+              "person": 4
+            }
+          },
+          "C": {
+            "GT": 6,
+            "scenes": 6,
+            "class_counts": {
+              "person": 5,
+              "car": 1
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            },
+            "loss": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 2,
+                "car": 1
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            },
+            "loss": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 2,
+                "car": 1
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 4,
+              "scenes": 4,
+              "class_counts": {
+                "person": 4
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 4,
+          "scenes": 3,
+          "class_counts": {
+            "person": 1,
+            "animal": 1,
+            "seat": 1,
+            "sign": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "VR": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "C": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 750,
+          "scenes": 95,
+          "class_counts": {
+            "person": 377,
+            "boat": 9,
+            "animal": 141,
+            "seat": 37,
+            "sign": 31,
+            "bicycle": 17,
+            "car": 56,
+            "ball": 4,
+            "light": 66,
+            "garbage can": 9,
+            "uav": 2,
+            "tricycle": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 240,
+            "scenes": 52,
+            "class_counts": {
+              "person": 191,
+              "bicycle": 8,
+              "car": 40,
+              "tricycle": 1
+            }
+          },
+          "VR": {
+            "GT": 240,
+            "scenes": 52,
+            "class_counts": {
+              "person": 192,
+              "bicycle": 8,
+              "car": 40
+            }
+          },
+          "C": {
+            "GT": 318,
+            "scenes": 58,
+            "class_counts": {
+              "person": 271,
+              "bicycle": 7,
+              "car": 40
+            }
+          },
+          "W": {
+            "GT": 23,
+            "scenes": 12,
+            "class_counts": {
+              "person": 20,
+              "car": 3
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 24,
+              "scenes": 16,
+              "class_counts": {
+                "person": 13,
+                "bicycle": 1,
+                "car": 9,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 102,
+              "scenes": 36,
+              "class_counts": {
+                "person": 93,
+                "car": 9
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 23,
+              "scenes": 15,
+              "class_counts": {
+                "person": 13,
+                "bicycle": 1,
+                "car": 9
+              }
+            },
+            "loss": {
+              "GT": 101,
+              "scenes": 35,
+              "class_counts": {
+                "person": 92,
+                "car": 9
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 219,
+              "scenes": 49,
+              "class_counts": {
+                "person": 172,
+                "bicycle": 8,
+                "car": 38,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 1,
+                "car": 1
+              }
+            }
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 825,
+          "scenes": 96,
+          "class_counts": {
+            "person": 414,
+            "boat": 9,
+            "animal": 148,
+            "seat": 42,
+            "sign": 40,
+            "bicycle": 19,
+            "car": 58,
+            "ball": 6,
+            "light": 74,
+            "garbage can": 11,
+            "uav": 3,
+            "tricycle": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 244,
+            "scenes": 53,
+            "class_counts": {
+              "person": 195,
+              "bicycle": 8,
+              "car": 40,
+              "tricycle": 1
+            }
+          },
+          "VR": {
+            "GT": 244,
+            "scenes": 53,
+            "class_counts": {
+              "person": 196,
+              "bicycle": 8,
+              "car": 40
+            }
+          },
+          "C": {
+            "GT": 325,
+            "scenes": 58,
+            "class_counts": {
+              "person": 277,
+              "bicycle": 7,
+              "car": 41
+            }
+          },
+          "W": {
+            "GT": 23,
+            "scenes": 12,
+            "class_counts": {
+              "person": 20,
+              "car": 3
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 25,
+              "scenes": 16,
+              "class_counts": {
+                "person": 14,
+                "bicycle": 1,
+                "car": 9,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 106,
+              "scenes": 39,
+              "class_counts": {
+                "person": 96,
+                "car": 10
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 24,
+              "scenes": 15,
+              "class_counts": {
+                "person": 14,
+                "bicycle": 1,
+                "car": 9
+              }
+            },
+            "loss": {
+              "GT": 105,
+              "scenes": 38,
+              "class_counts": {
+                "person": 95,
+                "car": 10
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 223,
+              "scenes": 50,
+              "class_counts": {
+                "person": 176,
+                "bicycle": 8,
+                "car": 38,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 1,
+                "car": 1
+              }
+            }
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 335,
+          "scenes": 52,
+          "class_counts": {
+            "person": 205,
+            "boat": 4,
+            "animal": 42,
+            "seat": 7,
+            "sign": 18,
+            "bicycle": 10,
+            "car": 7,
+            "ball": 6,
+            "light": 29,
+            "garbage can": 6,
+            "uav": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 54,
+            "scenes": 18,
+            "class_counts": {
+              "person": 50,
+              "car": 4
+            }
+          },
+          "VR": {
+            "GT": 54,
+            "scenes": 18,
+            "class_counts": {
+              "person": 50,
+              "car": 4
+            }
+          },
+          "C": {
+            "GT": 91,
+            "scenes": 22,
+            "class_counts": {
+              "person": 90,
+              "car": 1
+            }
+          },
+          "W": {
+            "GT": 3,
+            "scenes": 1,
+            "class_counts": {
+              "person": 3
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 12,
+              "scenes": 7,
+              "class_counts": {
+                "person": 9,
+                "car": 3
+              }
+            },
+            "loss": {
+              "GT": 49,
+              "scenes": 16,
+              "class_counts": {
+                "person": 49
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 12,
+              "scenes": 7,
+              "class_counts": {
+                "person": 9,
+                "car": 3
+              }
+            },
+            "loss": {
+              "GT": 49,
+              "scenes": 16,
+              "class_counts": {
+                "person": 49
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 52,
+              "scenes": 18,
+              "class_counts": {
+                "person": 48,
+                "car": 4
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          }
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 51,
+          "scenes": 20,
+          "class_counts": {
+            "person": 29,
+            "animal": 6,
+            "seat": 2,
+            "sign": 5,
+            "bicycle": 2,
+            "ball": 2,
+            "light": 4,
+            "garbage can": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 4,
+            "scenes": 4,
+            "class_counts": {
+              "person": 4
+            }
+          },
+          "VR": {
+            "GT": 4,
+            "scenes": 4,
+            "class_counts": {
+              "person": 4
+            }
+          },
+          "C": {
+            "GT": 3,
+            "scenes": 3,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 4,
+              "scenes": 4,
+              "class_counts": {
+                "person": 4
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 583,
+          "scenes": 74,
+          "class_counts": {
+            "person": 322,
+            "boat": 6,
+            "animal": 89,
+            "seat": 21,
+            "sign": 27,
+            "bicycle": 15,
+            "car": 37,
+            "ball": 6,
+            "light": 48,
+            "garbage can": 10,
+            "uav": 2
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 154,
+            "scenes": 39,
+            "class_counts": {
+              "person": 127,
+              "bicycle": 4,
+              "car": 23
+            }
+          },
+          "VR": {
+            "GT": 155,
+            "scenes": 40,
+            "class_counts": {
+              "person": 128,
+              "bicycle": 4,
+              "car": 23
+            }
+          },
+          "C": {
+            "GT": 215,
+            "scenes": 43,
+            "class_counts": {
+              "person": 188,
+              "bicycle": 4,
+              "car": 23
+            }
+          },
+          "W": {
+            "GT": 9,
+            "scenes": 5,
+            "class_counts": {
+              "person": 8,
+              "car": 1
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 22,
+              "scenes": 13,
+              "class_counts": {
+                "person": 14,
+                "car": 8
+              }
+            },
+            "loss": {
+              "GT": 83,
+              "scenes": 31,
+              "class_counts": {
+                "person": 75,
+                "car": 8
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 22,
+              "scenes": 13,
+              "class_counts": {
+                "person": 14,
+                "car": 8
+              }
+            },
+            "loss": {
+              "GT": 82,
+              "scenes": 30,
+              "class_counts": {
+                "person": 74,
+                "car": 8
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 146,
+              "scenes": 38,
+              "class_counts": {
+                "person": 120,
+                "bicycle": 4,
+                "car": 22
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "0.65": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 100,
+          "scenes": 32,
+          "class_counts": {
+            "person": 50,
+            "boat": 1,
+            "animal": 9,
+            "seat": 5,
+            "sign": 11,
+            "bicycle": 2,
+            "car": 4,
+            "ball": 2,
+            "light": 13,
+            "garbage can": 2,
+            "uav": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 5,
+            "scenes": 3,
+            "class_counts": {
+              "person": 5
+            }
+          },
+          "VR": {
+            "GT": 5,
+            "scenes": 3,
+            "class_counts": {
+              "person": 5
+            }
+          },
+          "C": {
+            "GT": 4,
+            "scenes": 4,
+            "class_counts": {
+              "person": 4
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 3
+              }
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 3
+              }
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 5,
+              "scenes": 3,
+              "class_counts": {
+                "person": 5
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 5,
+          "scenes": 4,
+          "class_counts": {
+            "person": 1,
+            "animal": 1,
+            "seat": 1,
+            "sign": 2
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "VR": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "C": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 720,
+          "scenes": 95,
+          "class_counts": {
+            "person": 363,
+            "boat": 8,
+            "animal": 138,
+            "seat": 36,
+            "sign": 27,
+            "bicycle": 17,
+            "car": 54,
+            "ball": 4,
+            "light": 61,
+            "garbage can": 9,
+            "uav": 2,
+            "tricycle": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 201,
+            "scenes": 51,
+            "class_counts": {
+              "person": 162,
+              "bicycle": 6,
+              "car": 32,
+              "tricycle": 1
+            }
+          },
+          "VR": {
+            "GT": 201,
+            "scenes": 51,
+            "class_counts": {
+              "person": 163,
+              "bicycle": 6,
+              "car": 32
+            }
+          },
+          "C": {
+            "GT": 285,
+            "scenes": 55,
+            "class_counts": {
+              "person": 242,
+              "bicycle": 7,
+              "car": 36
+            }
+          },
+          "W": {
+            "GT": 13,
+            "scenes": 11,
+            "class_counts": {
+              "person": 10,
+              "car": 3
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 26,
+              "scenes": 18,
+              "class_counts": {
+                "person": 15,
+                "bicycle": 1,
+                "car": 9,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 110,
+              "scenes": 38,
+              "class_counts": {
+                "person": 95,
+                "bicycle": 2,
+                "car": 13
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 25,
+              "scenes": 18,
+              "class_counts": {
+                "person": 15,
+                "bicycle": 1,
+                "car": 9
+              }
+            },
+            "loss": {
+              "GT": 109,
+              "scenes": 38,
+              "class_counts": {
+                "person": 94,
+                "bicycle": 2,
+                "car": 13
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 191,
+              "scenes": 49,
+              "class_counts": {
+                "person": 154,
+                "bicycle": 6,
+                "car": 30,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 2,
+                "car": 1
+              }
+            }
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 825,
+          "scenes": 96,
+          "class_counts": {
+            "person": 414,
+            "boat": 9,
+            "animal": 148,
+            "seat": 42,
+            "sign": 40,
+            "bicycle": 19,
+            "car": 58,
+            "ball": 6,
+            "light": 74,
+            "garbage can": 11,
+            "uav": 3,
+            "tricycle": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 206,
+            "scenes": 51,
+            "class_counts": {
+              "person": 167,
+              "bicycle": 6,
+              "car": 32,
+              "tricycle": 1
+            }
+          },
+          "VR": {
+            "GT": 206,
+            "scenes": 51,
+            "class_counts": {
+              "person": 168,
+              "bicycle": 6,
+              "car": 32
+            }
+          },
+          "C": {
+            "GT": 290,
+            "scenes": 55,
+            "class_counts": {
+              "person": 247,
+              "bicycle": 7,
+              "car": 36
+            }
+          },
+          "W": {
+            "GT": 13,
+            "scenes": 11,
+            "class_counts": {
+              "person": 10,
+              "car": 3
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 29,
+              "scenes": 18,
+              "class_counts": {
+                "person": 18,
+                "bicycle": 1,
+                "car": 9,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 113,
+              "scenes": 38,
+              "class_counts": {
+                "person": 98,
+                "bicycle": 2,
+                "car": 13
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 28,
+              "scenes": 18,
+              "class_counts": {
+                "person": 18,
+                "bicycle": 1,
+                "car": 9
+              }
+            },
+            "loss": {
+              "GT": 112,
+              "scenes": 38,
+              "class_counts": {
+                "person": 97,
+                "bicycle": 2,
+                "car": 13
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 196,
+              "scenes": 49,
+              "class_counts": {
+                "person": 159,
+                "bicycle": 6,
+                "car": 30,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 2,
+                "car": 1
+              }
+            }
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 335,
+          "scenes": 52,
+          "class_counts": {
+            "person": 205,
+            "boat": 4,
+            "animal": 42,
+            "seat": 7,
+            "sign": 18,
+            "bicycle": 10,
+            "car": 7,
+            "ball": 6,
+            "light": 29,
+            "garbage can": 6,
+            "uav": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 46,
+            "scenes": 17,
+            "class_counts": {
+              "person": 43,
+              "car": 3
+            }
+          },
+          "VR": {
+            "GT": 46,
+            "scenes": 17,
+            "class_counts": {
+              "person": 43,
+              "car": 3
+            }
+          },
+          "C": {
+            "GT": 70,
+            "scenes": 19,
+            "class_counts": {
+              "person": 69,
+              "car": 1
+            }
+          },
+          "W": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 13,
+              "scenes": 8,
+              "class_counts": {
+                "person": 11,
+                "car": 2
+              }
+            },
+            "loss": {
+              "GT": 37,
+              "scenes": 14,
+              "class_counts": {
+                "person": 37
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 13,
+              "scenes": 8,
+              "class_counts": {
+                "person": 11,
+                "car": 2
+              }
+            },
+            "loss": {
+              "GT": 37,
+              "scenes": 14,
+              "class_counts": {
+                "person": 37
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 46,
+              "scenes": 17,
+              "class_counts": {
+                "person": 43,
+                "car": 3
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          }
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 71,
+          "scenes": 25,
+          "class_counts": {
+            "person": 39,
+            "boat": 1,
+            "animal": 8,
+            "seat": 3,
+            "sign": 7,
+            "bicycle": 2,
+            "car": 1,
+            "ball": 2,
+            "light": 7,
+            "garbage can": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 3,
+            "scenes": 3,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "VR": {
+            "GT": 3,
+            "scenes": 3,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "C": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 2
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 3
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 583,
+          "scenes": 74,
+          "class_counts": {
+            "person": 322,
+            "boat": 6,
+            "animal": 89,
+            "seat": 21,
+            "sign": 27,
+            "bicycle": 15,
+            "car": 37,
+            "ball": 6,
+            "light": 48,
+            "garbage can": 10,
+            "uav": 2
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 131,
+            "scenes": 38,
+            "class_counts": {
+              "person": 108,
+              "bicycle": 3,
+              "car": 20
+            }
+          },
+          "VR": {
+            "GT": 132,
+            "scenes": 39,
+            "class_counts": {
+              "person": 109,
+              "bicycle": 3,
+              "car": 20
+            }
+          },
+          "C": {
+            "GT": 182,
+            "scenes": 39,
+            "class_counts": {
+              "person": 158,
+              "bicycle": 4,
+              "car": 20
+            }
+          },
+          "W": {
+            "GT": 6,
+            "scenes": 5,
+            "class_counts": {
+              "person": 5,
+              "car": 1
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 25,
+              "scenes": 15,
+              "class_counts": {
+                "person": 18,
+                "car": 7
+              }
+            },
+            "loss": {
+              "GT": 76,
+              "scenes": 30,
+              "class_counts": {
+                "person": 68,
+                "bicycle": 1,
+                "car": 7
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 25,
+              "scenes": 15,
+              "class_counts": {
+                "person": 18,
+                "car": 7
+              }
+            },
+            "loss": {
+              "GT": 75,
+              "scenes": 29,
+              "class_counts": {
+                "person": 67,
+                "bicycle": 1,
+                "car": 7
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 126,
+              "scenes": 37,
+              "class_counts": {
+                "person": 104,
+                "bicycle": 3,
+                "car": 19
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "0.7": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 141,
+          "scenes": 39,
+          "class_counts": {
+            "person": 73,
+            "boat": 1,
+            "animal": 16,
+            "seat": 6,
+            "sign": 12,
+            "bicycle": 3,
+            "car": 7,
+            "ball": 2,
+            "light": 17,
+            "garbage can": 3,
+            "uav": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 6,
+            "scenes": 6,
+            "class_counts": {
+              "person": 5,
+              "car": 1
+            }
+          },
+          "VR": {
+            "GT": 6,
+            "scenes": 6,
+            "class_counts": {
+              "person": 5,
+              "car": 1
+            }
+          },
+          "C": {
+            "GT": 4,
+            "scenes": 4,
+            "class_counts": {
+              "person": 4
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 4,
+              "scenes": 4,
+              "class_counts": {
+                "person": 3,
+                "car": 1
+              }
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 4,
+              "scenes": 4,
+              "class_counts": {
+                "person": 3,
+                "car": 1
+              }
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 6,
+              "scenes": 6,
+              "class_counts": {
+                "person": 5,
+                "car": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 6,
+          "scenes": 6,
+          "class_counts": {
+            "person": 2,
+            "seat": 1,
+            "sign": 2,
+            "car": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 1,
+              "car": 1
+            }
+          },
+          "VR": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 1,
+              "car": 1
+            }
+          },
+          "C": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 1,
+              "car": 1
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 1,
+                "car": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 678,
+          "scenes": 95,
+          "class_counts": {
+            "person": 339,
+            "boat": 8,
+            "animal": 132,
+            "seat": 35,
+            "sign": 26,
+            "bicycle": 16,
+            "car": 50,
+            "ball": 4,
+            "light": 57,
+            "garbage can": 8,
+            "uav": 2,
+            "tricycle": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 151,
+            "scenes": 45,
+            "class_counts": {
+              "person": 121,
+              "bicycle": 5,
+              "car": 24,
+              "tricycle": 1
+            }
+          },
+          "VR": {
+            "GT": 151,
+            "scenes": 44,
+            "class_counts": {
+              "person": 122,
+              "bicycle": 5,
+              "car": 24
+            }
+          },
+          "C": {
+            "GT": 256,
+            "scenes": 55,
+            "class_counts": {
+              "person": 217,
+              "bicycle": 6,
+              "car": 33
+            }
+          },
+          "W": {
+            "GT": 9,
+            "scenes": 8,
+            "class_counts": {
+              "person": 6,
+              "car": 3
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 17,
+              "scenes": 13,
+              "class_counts": {
+                "person": 9,
+                "bicycle": 1,
+                "car": 6,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 122,
+              "scenes": 42,
+              "class_counts": {
+                "person": 105,
+                "bicycle": 2,
+                "car": 15
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 16,
+              "scenes": 12,
+              "class_counts": {
+                "person": 9,
+                "bicycle": 1,
+                "car": 6
+              }
+            },
+            "loss": {
+              "GT": 121,
+              "scenes": 42,
+              "class_counts": {
+                "person": 104,
+                "bicycle": 2,
+                "car": 15
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 145,
+              "scenes": 43,
+              "class_counts": {
+                "person": 117,
+                "bicycle": 5,
+                "car": 22,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 2,
+                "car": 1
+              }
+            }
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 825,
+          "scenes": 96,
+          "class_counts": {
+            "person": 414,
+            "boat": 9,
+            "animal": 148,
+            "seat": 42,
+            "sign": 40,
+            "bicycle": 19,
+            "car": 58,
+            "ball": 6,
+            "light": 74,
+            "garbage can": 11,
+            "uav": 3,
+            "tricycle": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 159,
+            "scenes": 45,
+            "class_counts": {
+              "person": 127,
+              "bicycle": 5,
+              "car": 26,
+              "tricycle": 1
+            }
+          },
+          "VR": {
+            "GT": 159,
+            "scenes": 44,
+            "class_counts": {
+              "person": 128,
+              "bicycle": 5,
+              "car": 26
+            }
+          },
+          "C": {
+            "GT": 262,
+            "scenes": 55,
+            "class_counts": {
+              "person": 222,
+              "bicycle": 6,
+              "car": 34
+            }
+          },
+          "W": {
+            "GT": 9,
+            "scenes": 8,
+            "class_counts": {
+              "person": 6,
+              "car": 3
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 22,
+              "scenes": 15,
+              "class_counts": {
+                "person": 13,
+                "bicycle": 1,
+                "car": 7,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 125,
+              "scenes": 43,
+              "class_counts": {
+                "person": 108,
+                "bicycle": 2,
+                "car": 15
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 21,
+              "scenes": 14,
+              "class_counts": {
+                "person": 13,
+                "bicycle": 1,
+                "car": 7
+              }
+            },
+            "loss": {
+              "GT": 124,
+              "scenes": 43,
+              "class_counts": {
+                "person": 107,
+                "bicycle": 2,
+                "car": 15
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 153,
+              "scenes": 43,
+              "class_counts": {
+                "person": 123,
+                "bicycle": 5,
+                "car": 24,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 2,
+                "car": 1
+              }
+            }
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 335,
+          "scenes": 52,
+          "class_counts": {
+            "person": 205,
+            "boat": 4,
+            "animal": 42,
+            "seat": 7,
+            "sign": 18,
+            "bicycle": 10,
+            "car": 7,
+            "ball": 6,
+            "light": 29,
+            "garbage can": 6,
+            "uav": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 31,
+            "scenes": 14,
+            "class_counts": {
+              "person": 28,
+              "car": 3
+            }
+          },
+          "VR": {
+            "GT": 31,
+            "scenes": 14,
+            "class_counts": {
+              "person": 28,
+              "car": 3
+            }
+          },
+          "C": {
+            "GT": 56,
+            "scenes": 15,
+            "class_counts": {
+              "person": 55,
+              "car": 1
+            }
+          },
+          "W": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 9,
+              "scenes": 6,
+              "class_counts": {
+                "person": 7,
+                "car": 2
+              }
+            },
+            "loss": {
+              "GT": 34,
+              "scenes": 12,
+              "class_counts": {
+                "person": 34
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 9,
+              "scenes": 6,
+              "class_counts": {
+                "person": 7,
+                "car": 2
+              }
+            },
+            "loss": {
+              "GT": 34,
+              "scenes": 12,
+              "class_counts": {
+                "person": 34
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 31,
+              "scenes": 14,
+              "class_counts": {
+                "person": 28,
+                "car": 3
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          }
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 98,
+          "scenes": 28,
+          "class_counts": {
+            "person": 54,
+            "boat": 1,
+            "animal": 15,
+            "seat": 3,
+            "sign": 8,
+            "bicycle": 3,
+            "car": 2,
+            "ball": 2,
+            "light": 9,
+            "garbage can": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 1,
+              "car": 1
+            }
+          },
+          "VR": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 1,
+              "car": 1
+            }
+          },
+          "C": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 1,
+                "car": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 1,
+                "car": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 1,
+                "car": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 583,
+          "scenes": 74,
+          "class_counts": {
+            "person": 322,
+            "boat": 6,
+            "animal": 89,
+            "seat": 21,
+            "sign": 27,
+            "bicycle": 15,
+            "car": 37,
+            "ball": 6,
+            "light": 48,
+            "garbage can": 10,
+            "uav": 2
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 97,
+            "scenes": 30,
+            "class_counts": {
+              "person": 78,
+              "bicycle": 3,
+              "car": 16
+            }
+          },
+          "VR": {
+            "GT": 98,
+            "scenes": 31,
+            "class_counts": {
+              "person": 79,
+              "bicycle": 3,
+              "car": 16
+            }
+          },
+          "C": {
+            "GT": 160,
+            "scenes": 38,
+            "class_counts": {
+              "person": 138,
+              "bicycle": 3,
+              "car": 19
+            }
+          },
+          "W": {
+            "GT": 4,
+            "scenes": 4,
+            "class_counts": {
+              "person": 3,
+              "car": 1
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 17,
+              "scenes": 11,
+              "class_counts": {
+                "person": 11,
+                "car": 6
+              }
+            },
+            "loss": {
+              "GT": 80,
+              "scenes": 29,
+              "class_counts": {
+                "person": 71,
+                "car": 9
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 17,
+              "scenes": 11,
+              "class_counts": {
+                "person": 11,
+                "car": 6
+              }
+            },
+            "loss": {
+              "GT": 79,
+              "scenes": 28,
+              "class_counts": {
+                "person": 70,
+                "car": 9
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 94,
+              "scenes": 29,
+              "class_counts": {
+                "person": 76,
+                "bicycle": 3,
+                "car": 15
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "0.75": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 200,
+          "scenes": 46,
+          "class_counts": {
+            "person": 109,
+            "boat": 1,
+            "animal": 22,
+            "seat": 9,
+            "sign": 14,
+            "bicycle": 3,
+            "car": 12,
+            "ball": 4,
+            "light": 22,
+            "garbage can": 3,
+            "uav": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 6,
+            "scenes": 6,
+            "class_counts": {
+              "person": 4,
+              "car": 2
+            }
+          },
+          "VR": {
+            "GT": 6,
+            "scenes": 6,
+            "class_counts": {
+              "person": 4,
+              "car": 2
+            }
+          },
+          "C": {
+            "GT": 12,
+            "scenes": 8,
+            "class_counts": {
+              "person": 11,
+              "car": 1
+            }
+          },
+          "W": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 2,
+                "car": 1
+              }
+            },
+            "loss": {
+              "GT": 9,
+              "scenes": 6,
+              "class_counts": {
+                "person": 9
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 2,
+                "car": 1
+              }
+            },
+            "loss": {
+              "GT": 9,
+              "scenes": 6,
+              "class_counts": {
+                "person": 9
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 6,
+              "scenes": 6,
+              "class_counts": {
+                "person": 4,
+                "car": 2
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          }
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 6,
+          "scenes": 6,
+          "class_counts": {
+            "person": 3,
+            "seat": 1,
+            "sign": 1,
+            "car": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "VR": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "C": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 619,
+          "scenes": 95,
+          "class_counts": {
+            "person": 302,
+            "boat": 8,
+            "animal": 126,
+            "seat": 32,
+            "sign": 25,
+            "bicycle": 16,
+            "car": 45,
+            "ball": 2,
+            "light": 52,
+            "garbage can": 8,
+            "uav": 2,
+            "tricycle": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 103,
+            "scenes": 39,
+            "class_counts": {
+              "person": 82,
+              "bicycle": 4,
+              "car": 16,
+              "tricycle": 1
+            }
+          },
+          "VR": {
+            "GT": 102,
+            "scenes": 38,
+            "class_counts": {
+              "person": 82,
+              "bicycle": 4,
+              "car": 16
+            }
+          },
+          "C": {
+            "GT": 206,
+            "scenes": 52,
+            "class_counts": {
+              "person": 176,
+              "bicycle": 5,
+              "car": 25
+            }
+          },
+          "W": {
+            "GT": 6,
+            "scenes": 6,
+            "class_counts": {
+              "person": 4,
+              "car": 2
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 12,
+              "scenes": 10,
+              "class_counts": {
+                "person": 7,
+                "bicycle": 1,
+                "car": 3,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 115,
+              "scenes": 40,
+              "class_counts": {
+                "person": 101,
+                "bicycle": 2,
+                "car": 12
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 11,
+              "scenes": 9,
+              "class_counts": {
+                "person": 7,
+                "bicycle": 1,
+                "car": 3
+              }
+            },
+            "loss": {
+              "GT": 115,
+              "scenes": 40,
+              "class_counts": {
+                "person": 101,
+                "bicycle": 2,
+                "car": 12
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 98,
+              "scenes": 38,
+              "class_counts": {
+                "person": 78,
+                "bicycle": 4,
+                "car": 15,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "car": 1
+              }
+            }
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 825,
+          "scenes": 96,
+          "class_counts": {
+            "person": 414,
+            "boat": 9,
+            "animal": 148,
+            "seat": 42,
+            "sign": 40,
+            "bicycle": 19,
+            "car": 58,
+            "ball": 6,
+            "light": 74,
+            "garbage can": 11,
+            "uav": 3,
+            "tricycle": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 109,
+            "scenes": 40,
+            "class_counts": {
+              "person": 86,
+              "bicycle": 4,
+              "car": 18,
+              "tricycle": 1
+            }
+          },
+          "VR": {
+            "GT": 108,
+            "scenes": 39,
+            "class_counts": {
+              "person": 86,
+              "bicycle": 4,
+              "car": 18
+            }
+          },
+          "C": {
+            "GT": 219,
+            "scenes": 52,
+            "class_counts": {
+              "person": 188,
+              "bicycle": 5,
+              "car": 26
+            }
+          },
+          "W": {
+            "GT": 7,
+            "scenes": 6,
+            "class_counts": {
+              "person": 5,
+              "car": 2
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 15,
+              "scenes": 11,
+              "class_counts": {
+                "person": 9,
+                "bicycle": 1,
+                "car": 4,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 125,
+              "scenes": 42,
+              "class_counts": {
+                "person": 111,
+                "bicycle": 2,
+                "car": 12
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 14,
+              "scenes": 10,
+              "class_counts": {
+                "person": 9,
+                "bicycle": 1,
+                "car": 4
+              }
+            },
+            "loss": {
+              "GT": 125,
+              "scenes": 42,
+              "class_counts": {
+                "person": 111,
+                "bicycle": 2,
+                "car": 12
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 104,
+              "scenes": 39,
+              "class_counts": {
+                "person": 82,
+                "bicycle": 4,
+                "car": 17,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 1,
+                "car": 1
+              }
+            }
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 335,
+          "scenes": 52,
+          "class_counts": {
+            "person": 205,
+            "boat": 4,
+            "animal": 42,
+            "seat": 7,
+            "sign": 18,
+            "bicycle": 10,
+            "car": 7,
+            "ball": 6,
+            "light": 29,
+            "garbage can": 6,
+            "uav": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 16,
+            "scenes": 10,
+            "class_counts": {
+              "person": 14,
+              "car": 2
+            }
+          },
+          "VR": {
+            "GT": 16,
+            "scenes": 10,
+            "class_counts": {
+              "person": 14,
+              "car": 2
+            }
+          },
+          "C": {
+            "GT": 40,
+            "scenes": 13,
+            "class_counts": {
+              "person": 39,
+              "car": 1
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 6,
+              "scenes": 4,
+              "class_counts": {
+                "person": 5,
+                "car": 1
+              }
+            },
+            "loss": {
+              "GT": 30,
+              "scenes": 10,
+              "class_counts": {
+                "person": 30
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 6,
+              "scenes": 4,
+              "class_counts": {
+                "person": 5,
+                "car": 1
+              }
+            },
+            "loss": {
+              "GT": 30,
+              "scenes": 10,
+              "class_counts": {
+                "person": 30
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 16,
+              "scenes": 10,
+              "class_counts": {
+                "person": 14,
+                "car": 2
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 135,
+          "scenes": 32,
+          "class_counts": {
+            "person": 79,
+            "boat": 1,
+            "animal": 18,
+            "seat": 4,
+            "sign": 9,
+            "bicycle": 3,
+            "car": 4,
+            "ball": 4,
+            "light": 12,
+            "garbage can": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 1,
+              "car": 1
+            }
+          },
+          "VR": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 1,
+              "car": 1
+            }
+          },
+          "C": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 2
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 1,
+                "car": 1
+              }
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 1,
+                "car": 1
+              }
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 1,
+                "car": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 583,
+          "scenes": 74,
+          "class_counts": {
+            "person": 322,
+            "boat": 6,
+            "animal": 89,
+            "seat": 21,
+            "sign": 27,
+            "bicycle": 15,
+            "car": 37,
+            "ball": 6,
+            "light": 48,
+            "garbage can": 10,
+            "uav": 2
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 61,
+            "scenes": 25,
+            "class_counts": {
+              "person": 49,
+              "bicycle": 3,
+              "car": 9
+            }
+          },
+          "VR": {
+            "GT": 61,
+            "scenes": 25,
+            "class_counts": {
+              "person": 49,
+              "bicycle": 3,
+              "car": 9
+            }
+          },
+          "C": {
+            "GT": 130,
+            "scenes": 35,
+            "class_counts": {
+              "person": 113,
+              "bicycle": 3,
+              "car": 14
+            }
+          },
+          "W": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 2
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 9,
+              "scenes": 7,
+              "class_counts": {
+                "person": 6,
+                "car": 3
+              }
+            },
+            "loss": {
+              "GT": 78,
+              "scenes": 29,
+              "class_counts": {
+                "person": 70,
+                "car": 8
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 9,
+              "scenes": 7,
+              "class_counts": {
+                "person": 6,
+                "car": 3
+              }
+            },
+            "loss": {
+              "GT": 78,
+              "scenes": 29,
+              "class_counts": {
+                "person": 70,
+                "car": 8
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 59,
+              "scenes": 25,
+              "class_counts": {
+                "person": 47,
+                "bicycle": 3,
+                "car": 9
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      }
+    },
+    "0.8": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 291,
+          "scenes": 53,
+          "class_counts": {
+            "person": 166,
+            "boat": 2,
+            "animal": 32,
+            "seat": 11,
+            "sign": 17,
+            "bicycle": 3,
+            "car": 16,
+            "ball": 5,
+            "light": 33,
+            "garbage can": 5,
+            "uav": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 7,
+            "scenes": 7,
+            "class_counts": {
+              "person": 6,
+              "car": 1
+            }
+          },
+          "VR": {
+            "GT": 7,
+            "scenes": 7,
+            "class_counts": {
+              "person": 6,
+              "car": 1
+            }
+          },
+          "C": {
+            "GT": 15,
+            "scenes": 10,
+            "class_counts": {
+              "person": 14,
+              "car": 1
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 6,
+              "scenes": 6,
+              "class_counts": {
+                "person": 5,
+                "car": 1
+              }
+            },
+            "loss": {
+              "GT": 14,
+              "scenes": 10,
+              "class_counts": {
+                "person": 13,
+                "car": 1
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 6,
+              "scenes": 6,
+              "class_counts": {
+                "person": 5,
+                "car": 1
+              }
+            },
+            "loss": {
+              "GT": 14,
+              "scenes": 10,
+              "class_counts": {
+                "person": 13,
+                "car": 1
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 7,
+              "scenes": 7,
+              "class_counts": {
+                "person": 6,
+                "car": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 4,
+          "scenes": 4,
+          "class_counts": {
+            "person": 1,
+            "animal": 1,
+            "seat": 1,
+            "car": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "VR": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "C": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 530,
+          "scenes": 95,
+          "class_counts": {
+            "person": 247,
+            "boat": 7,
+            "animal": 115,
+            "seat": 30,
+            "sign": 23,
+            "bicycle": 16,
+            "car": 41,
+            "ball": 1,
+            "light": 41,
+            "garbage can": 6,
+            "uav": 2,
+            "tricycle": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 64,
+            "scenes": 34,
+            "class_counts": {
+              "person": 44,
+              "bicycle": 3,
+              "car": 16,
+              "tricycle": 1
+            }
+          },
+          "VR": {
+            "GT": 63,
+            "scenes": 33,
+            "class_counts": {
+              "person": 44,
+              "bicycle": 3,
+              "car": 16
+            }
+          },
+          "C": {
+            "GT": 140,
+            "scenes": 50,
+            "class_counts": {
+              "person": 119,
+              "bicycle": 4,
+              "car": 17
+            }
+          },
+          "W": {
+            "GT": 4,
+            "scenes": 4,
+            "class_counts": {
+              "person": 3,
+              "car": 1
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 16,
+              "scenes": 13,
+              "class_counts": {
+                "person": 9,
+                "bicycle": 1,
+                "car": 5,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 92,
+              "scenes": 39,
+              "class_counts": {
+                "person": 84,
+                "bicycle": 2,
+                "car": 6
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 15,
+              "scenes": 12,
+              "class_counts": {
+                "person": 9,
+                "bicycle": 1,
+                "car": 5
+              }
+            },
+            "loss": {
+              "GT": 92,
+              "scenes": 39,
+              "class_counts": {
+                "person": 84,
+                "bicycle": 2,
+                "car": 6
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 60,
+              "scenes": 33,
+              "class_counts": {
+                "person": 41,
+                "bicycle": 3,
+                "car": 15,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 825,
+          "scenes": 96,
+          "class_counts": {
+            "person": 414,
+            "boat": 9,
+            "animal": 148,
+            "seat": 42,
+            "sign": 40,
+            "bicycle": 19,
+            "car": 58,
+            "ball": 6,
+            "light": 74,
+            "garbage can": 11,
+            "uav": 3,
+            "tricycle": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 71,
+            "scenes": 36,
+            "class_counts": {
+              "person": 50,
+              "bicycle": 3,
+              "car": 17,
+              "tricycle": 1
+            }
+          },
+          "VR": {
+            "GT": 70,
+            "scenes": 35,
+            "class_counts": {
+              "person": 50,
+              "bicycle": 3,
+              "car": 17
+            }
+          },
+          "C": {
+            "GT": 155,
+            "scenes": 50,
+            "class_counts": {
+              "person": 133,
+              "bicycle": 4,
+              "car": 18
+            }
+          },
+          "W": {
+            "GT": 4,
+            "scenes": 4,
+            "class_counts": {
+              "person": 3,
+              "car": 1
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 22,
+              "scenes": 16,
+              "class_counts": {
+                "person": 14,
+                "bicycle": 1,
+                "car": 6,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 106,
+              "scenes": 42,
+              "class_counts": {
+                "person": 97,
+                "bicycle": 2,
+                "car": 7
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 21,
+              "scenes": 15,
+              "class_counts": {
+                "person": 14,
+                "bicycle": 1,
+                "car": 6
+              }
+            },
+            "loss": {
+              "GT": 106,
+              "scenes": 42,
+              "class_counts": {
+                "person": 97,
+                "bicycle": 2,
+                "car": 7
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 67,
+              "scenes": 35,
+              "class_counts": {
+                "person": 47,
+                "bicycle": 3,
+                "car": 16,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 335,
+          "scenes": 52,
+          "class_counts": {
+            "person": 205,
+            "boat": 4,
+            "animal": 42,
+            "seat": 7,
+            "sign": 18,
+            "bicycle": 10,
+            "car": 7,
+            "ball": 6,
+            "light": 29,
+            "garbage can": 6,
+            "uav": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 7,
+            "scenes": 7,
+            "class_counts": {
+              "person": 6,
+              "car": 1
+            }
+          },
+          "VR": {
+            "GT": 7,
+            "scenes": 7,
+            "class_counts": {
+              "person": 6,
+              "car": 1
+            }
+          },
+          "C": {
+            "GT": 26,
+            "scenes": 10,
+            "class_counts": {
+              "person": 25,
+              "car": 1
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 3
+              }
+            },
+            "loss": {
+              "GT": 22,
+              "scenes": 9,
+              "class_counts": {
+                "person": 22
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 3
+              }
+            },
+            "loss": {
+              "GT": 22,
+              "scenes": 9,
+              "class_counts": {
+                "person": 22
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 7,
+              "scenes": 7,
+              "class_counts": {
+                "person": 6,
+                "car": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 187,
+          "scenes": 38,
+          "class_counts": {
+            "person": 113,
+            "boat": 2,
+            "animal": 25,
+            "seat": 5,
+            "sign": 11,
+            "bicycle": 3,
+            "car": 5,
+            "ball": 5,
+            "light": 16,
+            "garbage can": 2
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 2
+            }
+          },
+          "VR": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 2
+            }
+          },
+          "C": {
+            "GT": 3,
+            "scenes": 3,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            },
+            "loss": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 3
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            },
+            "loss": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 3
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 583,
+          "scenes": 74,
+          "class_counts": {
+            "person": 322,
+            "boat": 6,
+            "animal": 89,
+            "seat": 21,
+            "sign": 27,
+            "bicycle": 15,
+            "car": 37,
+            "ball": 6,
+            "light": 48,
+            "garbage can": 10,
+            "uav": 2
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 36,
+            "scenes": 21,
+            "class_counts": {
+              "person": 26,
+              "bicycle": 2,
+              "car": 8
+            }
+          },
+          "VR": {
+            "GT": 36,
+            "scenes": 21,
+            "class_counts": {
+              "person": 26,
+              "bicycle": 2,
+              "car": 8
+            }
+          },
+          "C": {
+            "GT": 82,
+            "scenes": 31,
+            "class_counts": {
+              "person": 71,
+              "bicycle": 3,
+              "car": 8
+            }
+          },
+          "W": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 2
+            }
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 13,
+              "scenes": 11,
+              "class_counts": {
+                "person": 9,
+                "car": 4
+              }
+            },
+            "loss": {
+              "GT": 59,
+              "scenes": 25,
+              "class_counts": {
+                "person": 54,
+                "bicycle": 1,
+                "car": 4
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 13,
+              "scenes": 11,
+              "class_counts": {
+                "person": 9,
+                "car": 4
+              }
+            },
+            "loss": {
+              "GT": 59,
+              "scenes": 25,
+              "class_counts": {
+                "person": 54,
+                "bicycle": 1,
+                "car": 4
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 34,
+              "scenes": 21,
+              "class_counts": {
+                "person": 24,
+                "bicycle": 2,
+                "car": 8
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      }
+    },
+    "0.85": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 422,
+          "scenes": 62,
+          "class_counts": {
+            "person": 238,
+            "boat": 4,
+            "animal": 50,
+            "seat": 15,
+            "sign": 23,
+            "bicycle": 8,
+            "car": 25,
+            "ball": 6,
+            "light": 45,
+            "garbage can": 6,
+            "uav": 2
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 3,
+            "scenes": 2,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "VR": {
+            "GT": 3,
+            "scenes": 2,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "C": {
+            "GT": 14,
+            "scenes": 10,
+            "class_counts": {
+              "person": 14
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 3,
+              "scenes": 2,
+              "class_counts": {
+                "person": 3
+              }
+            },
+            "loss": {
+              "GT": 14,
+              "scenes": 10,
+              "class_counts": {
+                "person": 14
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 3,
+              "scenes": 2,
+              "class_counts": {
+                "person": 3
+              }
+            },
+            "loss": {
+              "GT": 14,
+              "scenes": 10,
+              "class_counts": {
+                "person": 14
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 3,
+              "scenes": 2,
+              "class_counts": {
+                "person": 3
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 3,
+          "scenes": 3,
+          "class_counts": {
+            "person": 1,
+            "car": 1,
+            "light": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "VR": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "C": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 400,
+          "scenes": 91,
+          "class_counts": {
+            "person": 175,
+            "boat": 5,
+            "animal": 98,
+            "seat": 27,
+            "sign": 17,
+            "bicycle": 11,
+            "car": 32,
+            "light": 28,
+            "garbage can": 5,
+            "uav": 1,
+            "tricycle": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 42,
+            "scenes": 31,
+            "class_counts": {
+              "person": 26,
+              "bicycle": 3,
+              "car": 12,
+              "tricycle": 1
+            }
+          },
+          "VR": {
+            "GT": 41,
+            "scenes": 30,
+            "class_counts": {
+              "person": 26,
+              "bicycle": 3,
+              "car": 12
+            }
+          },
+          "C": {
+            "GT": 81,
+            "scenes": 42,
+            "class_counts": {
+              "person": 68,
+              "bicycle": 3,
+              "car": 10
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 18,
+              "scenes": 17,
+              "class_counts": {
+                "person": 11,
+                "bicycle": 2,
+                "car": 4,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 57,
+              "scenes": 32,
+              "class_counts": {
+                "person": 53,
+                "bicycle": 2,
+                "car": 2
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 17,
+              "scenes": 16,
+              "class_counts": {
+                "person": 11,
+                "bicycle": 2,
+                "car": 4
+              }
+            },
+            "loss": {
+              "GT": 57,
+              "scenes": 32,
+              "class_counts": {
+                "person": 53,
+                "bicycle": 2,
+                "car": 2
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 42,
+              "scenes": 31,
+              "class_counts": {
+                "person": 26,
+                "bicycle": 3,
+                "car": 12,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 825,
+          "scenes": 96,
+          "class_counts": {
+            "person": 414,
+            "boat": 9,
+            "animal": 148,
+            "seat": 42,
+            "sign": 40,
+            "bicycle": 19,
+            "car": 58,
+            "ball": 6,
+            "light": 74,
+            "garbage can": 11,
+            "uav": 3,
+            "tricycle": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 45,
+            "scenes": 32,
+            "class_counts": {
+              "person": 29,
+              "bicycle": 3,
+              "car": 12,
+              "tricycle": 1
+            }
+          },
+          "VR": {
+            "GT": 44,
+            "scenes": 31,
+            "class_counts": {
+              "person": 29,
+              "bicycle": 3,
+              "car": 12
+            }
+          },
+          "C": {
+            "GT": 95,
+            "scenes": 44,
+            "class_counts": {
+              "person": 82,
+              "bicycle": 3,
+              "car": 10
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 21,
+              "scenes": 18,
+              "class_counts": {
+                "person": 14,
+                "bicycle": 2,
+                "car": 4,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 71,
+              "scenes": 34,
+              "class_counts": {
+                "person": 67,
+                "bicycle": 2,
+                "car": 2
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 20,
+              "scenes": 17,
+              "class_counts": {
+                "person": 14,
+                "bicycle": 2,
+                "car": 4
+              }
+            },
+            "loss": {
+              "GT": 71,
+              "scenes": 34,
+              "class_counts": {
+                "person": 67,
+                "bicycle": 2,
+                "car": 2
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 45,
+              "scenes": 32,
+              "class_counts": {
+                "person": 29,
+                "bicycle": 3,
+                "car": 12,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 335,
+          "scenes": 52,
+          "class_counts": {
+            "person": 205,
+            "boat": 4,
+            "animal": 42,
+            "seat": 7,
+            "sign": 18,
+            "bicycle": 10,
+            "car": 7,
+            "ball": 6,
+            "light": 29,
+            "garbage can": 6,
+            "uav": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 4,
+            "scenes": 4,
+            "class_counts": {
+              "person": 4
+            }
+          },
+          "VR": {
+            "GT": 4,
+            "scenes": 4,
+            "class_counts": {
+              "person": 4
+            }
+          },
+          "C": {
+            "GT": 11,
+            "scenes": 8,
+            "class_counts": {
+              "person": 11
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 3
+              }
+            },
+            "loss": {
+              "GT": 10,
+              "scenes": 7,
+              "class_counts": {
+                "person": 10
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 3
+              }
+            },
+            "loss": {
+              "GT": 10,
+              "scenes": 7,
+              "class_counts": {
+                "person": 10
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 4,
+              "scenes": 4,
+              "class_counts": {
+                "person": 4
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 255,
+          "scenes": 45,
+          "class_counts": {
+            "person": 154,
+            "boat": 3,
+            "animal": 31,
+            "seat": 6,
+            "sign": 15,
+            "bicycle": 7,
+            "car": 6,
+            "ball": 6,
+            "light": 23,
+            "garbage can": 3,
+            "uav": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "VR": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "C": {
+            "GT": 4,
+            "scenes": 4,
+            "class_counts": {
+              "person": 4
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            },
+            "loss": {
+              "GT": 4,
+              "scenes": 4,
+              "class_counts": {
+                "person": 4
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            },
+            "loss": {
+              "GT": 4,
+              "scenes": 4,
+              "class_counts": {
+                "person": 4
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 583,
+          "scenes": 74,
+          "class_counts": {
+            "person": 322,
+            "boat": 6,
+            "animal": 89,
+            "seat": 21,
+            "sign": 27,
+            "bicycle": 15,
+            "car": 37,
+            "ball": 6,
+            "light": 48,
+            "garbage can": 10,
+            "uav": 2
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 19,
+            "scenes": 16,
+            "class_counts": {
+              "person": 13,
+              "bicycle": 2,
+              "car": 4
+            }
+          },
+          "VR": {
+            "GT": 19,
+            "scenes": 16,
+            "class_counts": {
+              "person": 13,
+              "bicycle": 2,
+              "car": 4
+            }
+          },
+          "C": {
+            "GT": 38,
+            "scenes": 22,
+            "class_counts": {
+              "person": 34,
+              "bicycle": 2,
+              "car": 2
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 12,
+              "scenes": 11,
+              "class_counts": {
+                "person": 8,
+                "bicycle": 1,
+                "car": 3
+              }
+            },
+            "loss": {
+              "GT": 31,
+              "scenes": 16,
+              "class_counts": {
+                "person": 29,
+                "bicycle": 1,
+                "car": 1
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 12,
+              "scenes": 11,
+              "class_counts": {
+                "person": 8,
+                "bicycle": 1,
+                "car": 3
+              }
+            },
+            "loss": {
+              "GT": 31,
+              "scenes": 16,
+              "class_counts": {
+                "person": 29,
+                "bicycle": 1,
+                "car": 1
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 19,
+              "scenes": 16,
+              "class_counts": {
+                "person": 13,
+                "bicycle": 2,
+                "car": 4
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      }
+    },
+    "0.9": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 558,
+          "scenes": 71,
+          "class_counts": {
+            "person": 306,
+            "boat": 4,
+            "animal": 75,
+            "seat": 20,
+            "sign": 27,
+            "bicycle": 13,
+            "car": 42,
+            "ball": 6,
+            "light": 54,
+            "garbage can": 9,
+            "uav": 2
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 3,
+            "scenes": 3,
+            "class_counts": {
+              "person": 2,
+              "bicycle": 1
+            }
+          },
+          "VR": {
+            "GT": 3,
+            "scenes": 3,
+            "class_counts": {
+              "person": 2,
+              "bicycle": 1
+            }
+          },
+          "C": {
+            "GT": 5,
+            "scenes": 5,
+            "class_counts": {
+              "person": 5
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 2,
+                "bicycle": 1
+              }
+            },
+            "loss": {
+              "GT": 5,
+              "scenes": 5,
+              "class_counts": {
+                "person": 5
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 2,
+                "bicycle": 1
+              }
+            },
+            "loss": {
+              "GT": 5,
+              "scenes": 5,
+              "class_counts": {
+                "person": 5
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 2,
+                "bicycle": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 2,
+          "scenes": 2,
+          "class_counts": {
+            "animal": 1,
+            "seat": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "VR": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "C": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 265,
+          "scenes": 87,
+          "class_counts": {
+            "person": 108,
+            "boat": 5,
+            "animal": 72,
+            "seat": 21,
+            "sign": 13,
+            "bicycle": 6,
+            "car": 16,
+            "light": 20,
+            "garbage can": 2,
+            "uav": 1,
+            "tricycle": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 6,
+            "scenes": 6,
+            "class_counts": {
+              "person": 3,
+              "car": 2,
+              "tricycle": 1
+            }
+          },
+          "VR": {
+            "GT": 5,
+            "scenes": 5,
+            "class_counts": {
+              "person": 3,
+              "car": 2
+            }
+          },
+          "C": {
+            "GT": 40,
+            "scenes": 29,
+            "class_counts": {
+              "person": 34,
+              "car": 6
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 3,
+              "scenes": 3,
+              "class_counts": {
+                "person": 2,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 37,
+              "scenes": 28,
+              "class_counts": {
+                "person": 33,
+                "car": 4
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            },
+            "loss": {
+              "GT": 37,
+              "scenes": 28,
+              "class_counts": {
+                "person": 33,
+                "car": 4
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 6,
+              "scenes": 6,
+              "class_counts": {
+                "person": 3,
+                "car": 2,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 825,
+          "scenes": 96,
+          "class_counts": {
+            "person": 414,
+            "boat": 9,
+            "animal": 148,
+            "seat": 42,
+            "sign": 40,
+            "bicycle": 19,
+            "car": 58,
+            "ball": 6,
+            "light": 74,
+            "garbage can": 11,
+            "uav": 3,
+            "tricycle": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 9,
+            "scenes": 9,
+            "class_counts": {
+              "person": 5,
+              "bicycle": 1,
+              "car": 2,
+              "tricycle": 1
+            }
+          },
+          "VR": {
+            "GT": 8,
+            "scenes": 8,
+            "class_counts": {
+              "person": 5,
+              "bicycle": 1,
+              "car": 2
+            }
+          },
+          "C": {
+            "GT": 45,
+            "scenes": 33,
+            "class_counts": {
+              "person": 39,
+              "car": 6
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 6,
+              "scenes": 6,
+              "class_counts": {
+                "person": 4,
+                "bicycle": 1,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 42,
+              "scenes": 32,
+              "class_counts": {
+                "person": 38,
+                "car": 4
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 5,
+              "scenes": 5,
+              "class_counts": {
+                "person": 4,
+                "bicycle": 1
+              }
+            },
+            "loss": {
+              "GT": 42,
+              "scenes": 32,
+              "class_counts": {
+                "person": 38,
+                "car": 4
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 9,
+              "scenes": 9,
+              "class_counts": {
+                "person": 5,
+                "bicycle": 1,
+                "car": 2,
+                "tricycle": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 335,
+          "scenes": 52,
+          "class_counts": {
+            "person": 205,
+            "boat": 4,
+            "animal": 42,
+            "seat": 7,
+            "sign": 18,
+            "bicycle": 10,
+            "car": 7,
+            "ball": 6,
+            "light": 29,
+            "garbage can": 6,
+            "uav": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "VR": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "C": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 2
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 296,
+          "scenes": 48,
+          "class_counts": {
+            "person": 179,
+            "boat": 3,
+            "animal": 38,
+            "seat": 7,
+            "sign": 17,
+            "bicycle": 9,
+            "car": 6,
+            "ball": 6,
+            "light": 25,
+            "garbage can": 5,
+            "uav": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "VR": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "C": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 583,
+          "scenes": 74,
+          "class_counts": {
+            "person": 322,
+            "boat": 6,
+            "animal": 89,
+            "seat": 21,
+            "sign": 27,
+            "bicycle": 15,
+            "car": 37,
+            "ball": 6,
+            "light": 48,
+            "garbage can": 10,
+            "uav": 2
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "VR": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "C": {
+            "GT": 15,
+            "scenes": 13,
+            "class_counts": {
+              "person": 15
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            },
+            "loss": {
+              "GT": 15,
+              "scenes": 13,
+              "class_counts": {
+                "person": 15
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            },
+            "loss": {
+              "GT": 15,
+              "scenes": 13,
+              "class_counts": {
+                "person": 15
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      }
+    },
+    "0.95": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 706,
+          "scenes": 84,
+          "class_counts": {
+            "person": 373,
+            "boat": 7,
+            "animal": 106,
+            "seat": 33,
+            "sign": 32,
+            "bicycle": 17,
+            "car": 51,
+            "ball": 6,
+            "light": 68,
+            "garbage can": 10,
+            "uav": 2,
+            "tricycle": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "VR": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "C": {
+            "GT": 5,
+            "scenes": 5,
+            "class_counts": {
+              "person": 4,
+              "car": 1
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 5,
+              "scenes": 5,
+              "class_counts": {
+                "person": 4,
+                "car": 1
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 5,
+              "scenes": 5,
+              "class_counts": {
+                "person": 4,
+                "car": 1
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "VR": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "C": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 118,
+          "scenes": 67,
+          "class_counts": {
+            "person": 40,
+            "boat": 2,
+            "animal": 42,
+            "seat": 9,
+            "sign": 8,
+            "bicycle": 2,
+            "car": 7,
+            "light": 6,
+            "garbage can": 1,
+            "uav": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 1,
+              "car": 1
+            }
+          },
+          "VR": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 1,
+              "car": 1
+            }
+          },
+          "C": {
+            "GT": 12,
+            "scenes": 12,
+            "class_counts": {
+              "person": 10,
+              "car": 2
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            },
+            "loss": {
+              "GT": 11,
+              "scenes": 11,
+              "class_counts": {
+                "person": 10,
+                "car": 1
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            },
+            "loss": {
+              "GT": 11,
+              "scenes": 11,
+              "class_counts": {
+                "person": 10,
+                "car": 1
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 1,
+                "car": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 825,
+          "scenes": 96,
+          "class_counts": {
+            "person": 414,
+            "boat": 9,
+            "animal": 148,
+            "seat": 42,
+            "sign": 40,
+            "bicycle": 19,
+            "car": 58,
+            "ball": 6,
+            "light": 74,
+            "garbage can": 11,
+            "uav": 3,
+            "tricycle": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 1,
+              "car": 1
+            }
+          },
+          "VR": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 1,
+              "car": 1
+            }
+          },
+          "C": {
+            "GT": 17,
+            "scenes": 15,
+            "class_counts": {
+              "person": 14,
+              "car": 3
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            },
+            "loss": {
+              "GT": 16,
+              "scenes": 15,
+              "class_counts": {
+                "person": 14,
+                "car": 2
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            },
+            "loss": {
+              "GT": 16,
+              "scenes": 15,
+              "class_counts": {
+                "person": 14,
+                "car": 2
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 1,
+                "car": 1
+              }
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 335,
+          "scenes": 52,
+          "class_counts": {
+            "person": 205,
+            "boat": 4,
+            "animal": 42,
+            "seat": 7,
+            "sign": 18,
+            "bicycle": 10,
+            "car": 7,
+            "ball": 6,
+            "light": 29,
+            "garbage can": 6,
+            "uav": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "VR": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "C": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 329,
+          "scenes": 52,
+          "class_counts": {
+            "person": 200,
+            "boat": 4,
+            "animal": 42,
+            "seat": 7,
+            "sign": 18,
+            "bicycle": 10,
+            "car": 6,
+            "ball": 6,
+            "light": 29,
+            "garbage can": 6,
+            "uav": 1
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "VR": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "C": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 1,
+              "scenes": 1,
+              "class_counts": {
+                "person": 1
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 583,
+          "scenes": 74,
+          "class_counts": {
+            "person": 322,
+            "boat": 6,
+            "animal": 89,
+            "seat": 21,
+            "sign": 27,
+            "bicycle": 15,
+            "car": 37,
+            "ball": 6,
+            "light": 48,
+            "garbage can": 10,
+            "uav": 2
+          }
+        },
+        "native": {
+          "V": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "VR": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "C": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 2
+            }
+          },
+          "W": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "comparisons": {
+          "V-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            }
+          },
+          "VR-C": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 2,
+              "scenes": 2,
+              "class_counts": {
+                "person": 2
+              }
+            }
+          },
+          "V-VR": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          },
+          "V-W": {
+            "gain": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            },
+            "loss": {
+              "GT": 0,
+              "scenes": 0,
+              "class_counts": {}
+            }
+          }
+        }
+      }
+    }
+  },
+  "blind_seal": "b327747ab51d8d5327ba7ebc2eb350940a5654acf56f25d14791ec418641f340"
+}
