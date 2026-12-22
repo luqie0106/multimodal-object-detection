@@ -4,8 +4,6 @@ from pathlib import Path
 from collections import Counter
 import cv2, numpy as np
 from scipy.special import expit
-from sklearn.linear_model import LogisticRegression
-from sklearn.preprocessing import StandardScaler
 cv2.setNumThreads(1)
 R=Path.home()/'projects/mmd'; D=Path.home()/'.local/share/mmd-q-ssd-20261221/dot-instance-ir-final-1222'
 def digest(f):return hashlib.sha256(f.read_bytes()).hexdigest()

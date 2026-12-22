@@ -2,7 +2,7 @@ import sys,os,json,hashlib
 from pathlib import Path
 import numpy as np
 from scipy.special import expit
-from sklearn.linear_model import LogisticRegression
+from scipy.optimize import minimize
 from run import D,digest,dump
 def dset():
  ds=[];cnt={};ng=0
@@ -37,10 +37,13 @@ def main():
   for k in ('rgb','T','S','R'):
    xt=pairs(None,d,k,True,train);xx=pairs(None,d,k,False,hold);scale=np.sqrt(np.mean(xt.astype(float)**2,axis=0));scale[scale<1e-7]=1.
    x=np.vstack([xt/scale,-xt/scale]);y=np.r_[np.ones(len(xt)),np.zeros(len(xt))]
-   h=LogisticRegression(C=1.,fit_intercept=False,solver='lbfgs',max_iter=1000,tol=1e-8).fit(x,y)
-   assert h.n_iter_[0]<1000
-   pred=lambda X:expit((X/scale)@h.coef_[0])
-   probs[k][hold]=pred(xx);states[f'{f}-{k}-coef']=h.coef_[0];states[f'{f}-{k}-scale']=scale
+   def obj(w):
+    v=x@w
+    return np.sum(np.logaddexp(0.,v)-y*v)+.5*np.dot(w,w),x.T@(expit(v)-y)+w
+   h=minimize(obj,np.zeros(x.shape[1]),method='L-BFGS-B',jac=True,options={'maxiter':1000,'ftol':1e-12,'gtol':1e-7})
+   assert h.success,(h.message,f,k)
+   pred=lambda X:expit((X/scale)@h.x)
+   probs[k][hold]=pred(xx);states[f'{f}-{k}-coef']=h.x;states[f'{f}-{k}-scale']=scale
    if k=='T':
     probs['T_shuffle'][hold]=pred(pairs(None,d,'S',False,hold))
     probs['T_reverse'][hold]=pred(combined(d,d['irb'],d['irt'])[hold])
