@@ -50,7 +50,7 @@ def run():
   return [(r['cl'],(r['true'][0]/w,r['true'][1]/h,r['true'][2]/w,r['true'][3]/h)) for r in z['rows']]
  wanted=defaultdict(list);diag=defaultdict(Counter);seen_gt=defaultdict(set);oldcost={};rawcounts=Counter()
  for s,l in ims.items():
-  rows={k:boxes(v[s]) for k,v in banks.items()};rp=raw(s) if not rows['Grid','T'] or len(rows['Grid','T'])!=len(rows['Grid','O']) else raw(s)
+  rows={k:boxes(v[s]) for k,v in banks.items()};rp=raw(s)
   assert len(rows['Grid','T'])==len(rows['Grid','O']) and [c for c,_ in rows['Grid','O']]==[c for c,_ in rows['Grid','T']]
   for i,r in l:
    c=E.CLASSES.index(r['c']);target=E.Box(c,tuple(r['bbox'])).xyxy
