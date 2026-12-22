@@ -27,7 +27,7 @@ def decide(receipt, upstream, budget, production_due):
         if receipt is None:
             return 'WAIT_RESULTS'
         if (not isinstance(receipt, dict) or receipt.get('schema')!='N3A_E05_PROVENANCE_GATE_V1'
-                or type(receipt.get('allow_conditionally')) is not bool):
+                or type(receipt.get('allow_conditionally')) is not bool or type(receipt.get('unknown')) is not int):
             return 'ERROR_RECEIPT'
         p, clusters = receipt['pools'], receipt['source_clusters']
         if set(p) != set(POOLS) or set(clusters) != set(POOLS):
@@ -49,6 +49,8 @@ def decide(receipt, upstream, budget, production_due):
                     return 'ERROR_RECEIPT'
                 extra.append(a)
                 unknown.append(u)
+        if sum(unknown)!=receipt['unknown'] or (receipt.get('decision')!='ALLOW_CONDITIONALLY' and receipt['allow_conditionally']):
+            return 'ERROR_RECEIPT'
         if any(unknown):
             return ('WAIT_ATTRIBUTION' if receipt.get('decision') == 'HOLD_INCOMPLETE_OR_AMBIGUOUS'
                     else 'ERROR_RECEIPT')

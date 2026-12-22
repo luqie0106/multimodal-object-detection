@@ -8,7 +8,7 @@ def fixture(d0=.01,d1=-.005,win0=0,unknown=0):
                ('ALLOW_CONDITIONALLY' if max(d0,d1)>0 or win0 else
                 'STOP_BOTH_NONPOSITIVE_AND_ZERO_TRUE_CLUSTER_WINS'))
     return {'schema':'N3A_E05_PROVENANCE_GATE_V1',
-        'decision':outcome,'allow_conditionally':outcome=='ALLOW_CONDITIONALLY',
+        'decision':outcome,'allow_conditionally':outcome=='ALLOW_CONDITIONALLY','unknown':unknown,
         'pools': {pool:{'delta_pp':Decimal(str(d))}
                   for pool,d in (('P13E2',d0),('P2E2',d1))},
         'source_clusters': {

@@ -1,5 +1,6 @@
 """NX fixed N3 event continuation. No controller timing can terminate a running arm."""
 import json
+import importlib.util
 import os
 import re
 import subprocess as sp
@@ -56,10 +57,35 @@ class Local:
                 result[z['id']]=z
         return result
 
+    def adopt_evidence(self,q,phase,mode,task):
+        if not task:return
+        r=[r for r in q['tasks'] if r['spec']['id']==task]
+        if not r:return
+        r=r[0]
+        spec=self.specdir/(task+'.json')
+        sh=digest(checked_read(spec))
+        intent=self.auto/(task+'.intent.json')
+        lane='admissions' if mode=='formal' else 'smoke-permits'
+        permit=self.auto/lane/(task+'.json')
+        i=parse(checked_read(intent));p=parse(checked_read(permit))
+        if (i!=p or i.get('phase')!=phase or i.get('group_id')!=BASES[phase]['formal'] or i.get('task_id')!=task
+            or i.get('prepared_spec_sha256')!=sh or i.get('prepared_spec_path')!=str(spec) or i.get('authorization')!=AUTH
+            or i.get('status')!=('ADMITTED_R5' if mode=='formal' else 'ADMITTED_SMOKE')):
+            raise ValueError('actual native task lacks a matching immutable local admission and intent')
+        ack=self.auto/(task+'.ack.json')
+        observed=dict(task_id=task,spec_sha256=sh,observed_status=r['status'])
+        if not ack.exists():
+            self.pending_adoption[ack]=observed
+        else:
+            e=parse(checked_read(ack))
+            if e.get('task_id')!=task or e.get('spec_sha256')!=sh:
+                raise ValueError('durable native ack does not match immutable admission')
+
     def stage(self,q,phase,mode,known):
         base=BASES[phase][mode]; group=BASES[phase]['formal']
         t=next_dispatch(q,group,base,phase,known)
         outcome=t['status']
+        self.adopt_evidence(q,phase,mode,t.get('task_id') if outcome!='NOMINATE_REARM' else t.get('previous_dispatch_id'))
         if outcome in ('ADOPT_ACTIVE',):return 'ACTIVE_NATIVE',t,None
         if outcome.startswith('NOMINATE_'):
             return ('ZERO_DEFER_VERIFIED' if outcome=='NOMINATE_REARM' else 'UNSTARTED'),t,None
@@ -103,6 +129,14 @@ class Local:
                 f=self.root/'formal'/a/'score'/'complete.json'
                 if digest(checked_read(f))!=m['arm_scores'][a]['sha256']:
                     raise ValueError('N3 decision score receipt changed')
+            gate=self.source['gate']
+            if digest(checked_read(gate))!=self.trusted['gate']:
+                raise ValueError('research gate source changed')
+            mod=importlib.util.spec_from_file_location('mmd_n3_exact_gate',gate)
+            verified=importlib.util.module_from_spec(mod);mod.loader.exec_module(verified)
+            reconstructed=verified.run(self.root.parent.parent,self.root/'analysis'/'n3a-analysis-manifest.json',msha)
+            if parse(json.dumps(reconstructed,sort_keys=True,allow_nan=False))!=z:
+                raise ValueError('published N3 decision disagrees with independent re-read of sealed proofs')
         elif z.get('outcome')!='COMPLETE_N3B_OFFLINE_SCORED_AND_TRACED' or z.get('training_terminal_sha')!=h:
             raise ValueError('N3b closure is not this blind export')
         return 'COMPLETE_VERIFIED',(zsha,z)
@@ -139,6 +173,7 @@ class Local:
         return a.get('mode')=='cpu' and a.get('outcome')=='COMPLETE' and a.get('effective_updates')==2
 
     def snapshot(self):
+        self.pending_adoption={}
         q=json.loads(checked_read(self.q)); known=self.specbank()
         upstream=n2_discover(q,self.upstream,self.root.parent)
         up=derive(q,upstream,approved_closures(q,upstream,self.k.get('upstream_exception_pins',{})))
@@ -261,6 +296,8 @@ class Local:
         if dry:
             print(json.dumps(report,sort_keys=True));return
         self.auto.mkdir(mode=0o700,exist_ok=True)
+        for target,proof in self.pending_adoption.items():
+            if not target.exists():put(target,proof)
         put(self.auto/'state.json',report) # audit before making the only external state change
         if act.startswith('NOMINATE_'):
             p='a' if act.startswith('NOMINATE_A_') else 'b'
@@ -281,6 +318,6 @@ def main():
     elif mode=='follow':
         # Follow only advisory events. Matching all current higher-priority or N3 outcomes uses
         # the finite pre-approved ID prefixes represented in the event source validation.
-        follow(c.reconcile,None,units=c.k['known_cpu_service_names'])
+        follow(c.reconcile,None,units=tuple(c.k['known_cpu_service_names'])+('mmd-local-health.service',))
     else:raise ValueError('unknown continuation command')
 if __name__=='__main__':main()
