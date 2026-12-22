@@ -6,7 +6,7 @@ D=Path.home()/'.local/share/mmd-q-ssd-20261221/cli-night-1222/n3-reppoints'
 def mod(n):
  p=Path(__file__).resolve().parent/(n+'.py')
  src=importlib.util.spec_from_file_location('n3fixture_'+n,p);m=importlib.util.module_from_spec(src);src.loader.exec_module(m);return m
-e=mod('n3-formal-v4');r=mod('r5-spec-v4')
+e=mod('n3-formal-v5');r=mod('r5-spec-v5')
 x=D/'tmp'/('entry-fixture-'+uuid.uuid4().hex[:10]);e.D=x;r.D=x
 logical='dot-night-1222-n3-reppoints-a'
 scratch_base='dot-night-1222-n3-rp9-cuda-admit-a';scratch_actual=scratch_base+'-r01'
@@ -60,7 +60,14 @@ s1.update(previous_dispatch_id=m.task_id,previous_native_terminal_sha256=tn,prev
 e.publish(x/'automation/smoke-permits'/(m2.task_id+'.json'),s1);assert e.attempt_admission(m2,b2)==s1
 e.publish(b/'first-update-committed.json',{'step':1})
 assert false_if(lambda:e.attempt_admission(m2,b2))
-result={'formal_depends_only_on_actual_completed_scratch_attempt':True,'scratch_attempts_enforce_same_zero_proof':True,'mode':'local_parser_fixture_only_no_gpu_no_R5_writes','unknown_permit_fails':True,'changed_spec_fails':True,
+scientific={'schema':'N3A_E05_PROVENANCE_GATE_V1','decision':'ALLOW_CONDITIONALLY','allow_conditionally':True,'unknown':0,
+ 'decision_not_authorization':True,'dependencies':{'training_terminal':'d'*64}}
+e.check_science_receipt(scientific,'d'*64)
+for k,v in (('decision','HOLD_INCOMPLETE_OR_AMBIGUOUS'),('decision','WAIT_SCIENTIFIC_TAKEOVER_BOUNDARY'),
+            ('decision','STOP_BOTH_NONPOSITIVE_AND_ZERO_TRUE_CLUSTER_WINS'),('unknown',1),('unknown',False),
+            ('allow_conditionally',False),('schema','other'),('dependencies',{'training_terminal':'c'*64})):
+ assert false_if(lambda:e.check_science_receipt({**scientific,k:v},'d'*64))
+result={'typed_science_rejects_stop_wait_unknown_and_mismatched_parent':True,'formal_depends_only_on_actual_completed_scratch_attempt':True,'scratch_attempts_enforce_same_zero_proof':True,'mode':'local_parser_fixture_only_no_gpu_no_R5_writes','unknown_permit_fails':True,'changed_spec_fails':True,
 'allowed_attempt_r00_and_new_attempt_r01_are_distinct':True,'genuine_prior_zero_defer_required_for_fresh_attempt':True,
 'prior_committed_update_blocks_new_attempt':True,'source':e.source()}
 e.publish(x/'receipt.json',result);print(json.dumps(result),flush=True)
