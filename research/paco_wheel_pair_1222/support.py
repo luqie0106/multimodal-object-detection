@@ -21,6 +21,7 @@ def ok(a,b,w,h):
  o=intr(a,b);ax,ay=c(a);bx,by=c(b)
  d=math.hypot((ax-bx)*w,(ay-by)*h);a0=math.hypot((a[2]-a[0])*w,(a[3]-a[1])*h);b0=math.hypot((b[2]-b[0])*w,(b[3]-b[1])*h)
  return o/(ar(a)+ar(b)-o)<=.1 and math.sqrt(max(ar(a),ar(b))/min(ar(a),ar(b)))<=2.5 and d>=.6*min(a0,b0)
+scene=pin(R/'runs/val/mmd-r4a-scene-reviewed.json','2f81b0167c74afae5fb2ae193dafdd32b49ffa26d9dcd754158fdb5207e9deb2')['scene_groups']
 stage={}
 for k,h in [('A','c1a9388ca80004b8969148968abd8162e2d54d77ebd717ed1603f707b5fcc411'),('B','8fa7950b0f4632a4130769a211993fa9b7fd363a9ccfc70cb82bc23c60ccf436')]:
  s=pin(P/f'{k}-96-seal.json',h);assert s['GT_used'] is False and s['old_boxes_used'] is False and len(s['rows'])==96
@@ -32,7 +33,7 @@ for k,h in [('A','c1a9388ca80004b8969148968abd8162e2d54d77ebd717ed1603f707b5fcc4
    if cls=='bicycle:wheel' and ar(b)>0 and all(math.isfinite(v) for v in [sc,*b]):W.append((sc,b))
   pairs=[(r,b) for r,b in combinations(range(len(W)),2) if ok(W[r][1],W[b][1],w,j)]
   m.update(wheel_rows=len(W),raw_pair_frames=int(len(W)>1),distinct_pair_frames=int(bool(pairs)),distinct_pairs=len(pairs),wheel_frames=int(bool(W)))
-  stored[n]=dict(scene=z['scene'],wh=[w,j],wheel_rows=W,plausible_pairs=pairs)
+  stored[n]=dict(scene=scene[Path(n).stem],wh=[w,j],wheel_rows=W,plausible_pairs=pairs)
  assert len({x['scene'] for x in stored.values()})==96
  stage[k]=m;save(D/f'{k}-blind.json.gz',stored)
 save(D/'blind-support.json',{'src':sha(Path(__file__)),'counts':dict(stage),'A':sha(D/'A-blind.json.gz'),'B':sha(D/'B-blind.json.gz'),'B_GT_read':False,'prior_used':False})
