@@ -16,11 +16,11 @@ if ! test -f "$D/vendor/CLIP/clip/clip.py"; then
   mkdir -p "$D/vendor/CLIP"
   tar xzf "$p" --strip-components=1 -C "$D/vendor/CLIP"
 fi
-if ! [ -f "$D/timm_0.6.13/timm/version.py" ]; then
-  PIP_CACHE_DIR="$ART/pip-cache" "$P" -m pip install --no-deps --target "$D/timm_0.6.13" timm==0.6.13
+if ! [ -f "$D/timm_0.5.4/timm/version.py" ]; then
+  PIP_CACHE_DIR="$ART/pip-cache" "$P" -m pip install --no-deps --target "$D/timm_0.5.4" timm==0.5.4
 fi
 if [ "${1:-}" = "all32" ]; then
-  Q=(--n 32 --output cpu-real32)
+  Q=(--n 32 --output cpu-real32 --reuse-prefix cpu-real4)
   grep -q '"frames": 4' "$D/cpu-real4-aggregate.json"
 else
   Q=(--n 4 --output cpu-real4)

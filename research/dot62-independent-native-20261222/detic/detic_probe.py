@@ -28,7 +28,7 @@ def lib_path():
     p=ROOT/'runs/research/astra-codetr-swinb-frozen-20261218a/tx-pure'
     q=ROOT/'runs/production/astra-guided-hard-plus2-lb-realhs-20261221a-source/sam-fusion-overlay-r1/packages'
     r=ROOT/'runs/ops/deps-transformers-4.55.4-20261217/py'
-    sys.path[:0]=list(map(str,(D/'timm_0.6.13',D/'deps',D/'vendor/d2',DETIC,D/'vendor/C2',D/'vendor/CLIP',p,q,r)))
+    sys.path[:0]=list(map(str,(D/'timm_0.5.4',D/'deps',D/'vendor/d2',DETIC,D/'vendor/C2',D/'vendor/CLIP',p,q,r)))
 def emit(p,z):
     t=p.with_name('.'+p.name+'.'+str(os.getpid()))
     with t.open('x') as f:json.dump(z,f,allow_nan=False,sort_keys=True);f.flush();os.fsync(f.fileno())
@@ -99,7 +99,7 @@ def frames(k):
         if len(out)==k:break
     need(len(out)==k,'cannot freeze desired unique scenes');return out
 def main():
-    a=argparse.ArgumentParser();a.add_argument('--config-only',action='store_true');a.add_argument('--n',type=int,default=4);a.add_argument('--output',default='cpu-real4')
+    a=argparse.ArgumentParser();a.add_argument('--config-only',action='store_true');a.add_argument('--n',type=int,default=4);a.add_argument('--output',default='cpu-real4');a.add_argument('--reuse-prefix')
     args=a.parse_args()
     need(Path(sys.executable)==PY and os.getenv('CUDA_VISIBLE_DEVICES')=='','canonical CPU only')
     lib_path();os.chdir(DETIC)
@@ -111,11 +111,21 @@ def main():
     from torchvision.ops import batched_nms
     augment=T.ResizeShortestEdge([640,640],640)
     out={};seconds=[];cnt=Counter();proposals={};native_capture=[]
+    roster=frames(args.n); reused=None
+    if args.reuse_prefix:
+        a=D/(args.reuse_prefix+'-aggregate.json'); rr=json.loads(a.read_text()); reused=pin(a)
+        p=D/(args.reuse_prefix+'.private.json'); q=D/(args.reuse_prefix+'-center-proposals.private.json')
+        out=json.loads(p.read_text());proposals=json.loads(q.read_text())
+        need(rr['weight_sha256']==meta['weight_sha256'] and rr['gpu'] is False and rr['frames']==4 and
+             set(out)==set(proposals)=={Path(z['file_name']).stem for z in roster[:4]},'sealed exact real CPU first four')
+        cnt.update(str(y[0]) for rows in out.values() for y in rows)
+        n_reused=len(out)
+    else:n_reused=0
     def retain(_mod,_ins,result):
         z=result[0][0]
         native_capture.append((z.proposal_boxes.tensor.detach().cpu().numpy(),z.image_size))
     m.proposal_generator.register_forward_hook(retain)
-    for im in frames(args.n):
+    for im in roster[n_reused:]:
         r=ROOT/'datasets/Train2000/visible'/im['file_name'];x=cv2.imread(str(r),cv2.IMREAD_COLOR)
         h,w=x.shape[:2];need((h,w)==(im['height'],im['width']),'registered RGB')
         if cfg.INPUT.FORMAT=='RGB':x=x[:,:,::-1]
@@ -149,6 +159,7 @@ def main():
     emit(D/(args.output+'.private.json'),out)
     emit(D/(args.output+'-center-proposals.private.json'),proposals)
     emit(D/(args.output+'-aggregate.json'),dict(meta,frames=len(out),row_by_class=dict(cnt),median_native_center_proposals=statistics.median(map(len,proposals.values())),median_s=statistics.median(seconds),
-        total_forward_wall_s=sum(seconds),peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,
+        new_frames=len(seconds),reused_frames=n_reused,reused_prefix_receipt_sha256=reused,
+        total_new_forward_wall_s=sum(seconds),peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,
         uses_existing_bank_or_gt_for_candidate_selection=False,gpu=False))
 if __name__=='__main__':main()
