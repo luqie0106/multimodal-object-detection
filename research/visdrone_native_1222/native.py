@@ -29,18 +29,18 @@ def make(k):
   def forward(self,x):
    f=self.backbone({'image':x});f=self.neck(f);q=self.yolo_head(f);b,s,_=self.yolo_head.post_process(q,paddle.ones([1,2]));return b[0],s[0]
  model=Native();seen=model.state_dict(); buffers={'yolo_head.anchor_points','yolo_head.stride_tensor'}
- extras=set(d)-set(seen);assert extras<={'StructuredToParameterName@@'},extras
- missing=set(seen)-set(d);assert missing==({'yolo_head.anchor_points','yolo_head.stride_tensor'} if k=='V' else set()),missing
- # Official eval_size=640. COCO serializes its EMA-smoothed constant grids (not bit-identical to integer generation);
- # use those actual tensors for COCO. VisDrone omitted the grids: recreate via the same official fixed-size constructor.
- assert buffers<=set(seen)
+ extras=set(d)-set(seen);assert extras<=buffers|{'StructuredToParameterName@@'},extras
+ missing=set(seen)-set(d);assert missing<=buffers,missing
+ # Release/2.9 creates the fixed grid as ordinary tensor attributes, not learned state. Reproduce
+ # its real loader behavior: saved learned tensors are loaded; orphaned auxiliary keys cannot
+ # override the shared official 640 grid. Audit old COCO EMA-grid arithmetic drift separately.
  delta={}
  for key in buffers:
   if key in d:
-   a=seen[key].numpy();b=d[key];assert a.shape==b.shape;delta[key]=float(np.abs(a-b).max())
+   a=getattr(model.yolo_head,key.split('.')[-1]).numpy();b=d[key];assert a.shape==b.shape;delta[key]=float(np.abs(a-b).max())
  obj={key:d[key] if key in d else x.numpy() for key,x in seen.items()}
  model.set_state_dict(obj);assert all(np.array_equal(x.numpy(),obj[key]) for key,x in model.state_dict().items())
- model.eval();return model,{'state_count':len(seen),'source_tensors_loaded':len(seen)-len(missing),'regen_fixed_only':sorted(missing),'COCO_grid_delta_in_feature_cells':delta,'extras':sorted(extras),'weight_sha':h}
+ model.eval();return model,{'state_count':len(seen),'source_tensors_loaded':len(seen)-len(missing),'regen_fixed_only':sorted(missing),'COCO_grid_delta_in_feature_cells':delta,'unregistered_saved_fields':sorted(extras),'weight_sha':h}
 
 def select(B,S,mp):
  B=np.clip(B/640,0,1);ret=[]
