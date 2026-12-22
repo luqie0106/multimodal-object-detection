@@ -1,0 +1,9 @@
+ 2.         2.         4.         4.         0.5        0.5
+ 4.         4.         4.         4.         4.         4.
+ 2.        ] 42.5
+Traceback (most recent call last):
+  File "/home/luqie/.local/share/mmd-q-ssd-20261221/dot-objects365-native-1222/h600_score.py", line 86, in <module>
+    if __name__=='__main__':run()
+  File "/home/luqie/.local/share/mmd-q-ssd-20261221/dot-objects365-native-1222/h600_score.py", line 29, in run
+    zz=read(R.pin(OUT/(k+'.json.gz'),z['native_sha256'][k]));assert set(zz)==set(stems);bank[k]=E.unpack(zz)
+AttributeError: module 'e05_competition_eval' has no attribute 'unpack'
