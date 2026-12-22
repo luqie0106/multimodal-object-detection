@@ -1,0 +1,207 @@
+{
+  "units": {
+    "enc0": {
+      "started_utc": "2026-12-22T03:55:27.618151+00:00",
+      "end_utc": "2026-12-22T04:24:25.031745+00:00",
+      "usage": "28min 55.368s CPU time over 28min 57.413s wall clock time, 1.4G memory peak.",
+      "terminal": "COMPLETE 387 1735.24795227102 False",
+      "last_snapshot": {
+        "sec": 1693.8409957230033,
+        "images": 375,
+        "last": 1122,
+        "proposals": 256,
+        "rss_kib": 1295088
+      },
+      "processed": 387
+    },
+    "enc1": {
+      "started_utc": "2026-12-22T03:55:46.552865+00:00",
+      "end_utc": "2026-12-22T04:25:02.427538+00:00",
+      "usage": "29min 6.029s CPU time over 29min 15.874s wall clock time, 1.4G memory peak.",
+      "terminal": "COMPLETE 387 1753.735145677987 False",
+      "last_snapshot": {
+        "sec": 1715.1527938719955,
+        "images": 375,
+        "last": 1123,
+        "proposals": 256,
+        "rss_kib": 1288208
+      },
+      "processed": 387
+    },
+    "enc2": {
+      "started_utc": "2026-12-22T03:55:47.768174+00:00",
+      "end_utc": "2026-12-22T04:24:59.748220+00:00",
+      "usage": "29min 10.402s CPU time over 29min 11.979s wall clock time, 1.3G memory peak.",
+      "terminal": "COMPLETE 386 1749.5207394300087 False",
+      "last_snapshot": {
+        "sec": 1714.4769162739976,
+        "images": 375,
+        "last": 1124,
+        "proposals": 256,
+        "rss_kib": 1295416
+      },
+      "processed": 386
+    },
+    "enc3": {
+      "started_utc": "2026-12-22T03:56:20.758478+00:00",
+      "end_utc": "2026-12-22T04:20:09.506378+00:00",
+      "usage": "23min 47.231s CPU time over 23min 48.747s wall clock time, 1.3G memory peak.",
+      "terminal": "COMPLETE 300 1425.5151299790014 False",
+      "last_snapshot": {
+        "sec": 1425.5150815279922,
+        "images": 300,
+        "last": 1699,
+        "proposals": 256,
+        "rss_kib": 1288308
+      },
+      "processed": 300
+    },
+    "enc4": {
+      "started_utc": "2026-12-22T03:56:22.089504+00:00",
+      "end_utc": "2026-12-22T04:19:12.850665+00:00",
+      "usage": "22min 49.298s CPU time over 22min 50.760s wall clock time, 1.4G memory peak.",
+      "terminal": "COMPLETE 300 1366.864352337987 False",
+      "last_snapshot": {
+        "sec": 1366.8642908929905,
+        "images": 300,
+        "last": 1999,
+        "proposals": 256,
+        "rss_kib": 1295936
+      },
+      "processed": 300
+    },
+    "v": {
+      "started_utc": "2026-12-22T04:00:03.787341+00:00",
+      "end_utc": "2026-12-22T04:12:45.315983+00:00",
+      "usage": "12min 38.358s CPU time over 12min 41.528s wall clock time, 1.9G memory peak.",
+      "terminal": "see stage receipt"
+    },
+    "enc5": {
+      "started_utc": "2026-12-22T04:01:33.190756+00:00",
+      "end_utc": "2026-12-22T04:21:03.155280+00:00",
+      "usage": "19min 8.727s CPU time over 19min 29.964s wall clock time, 1.4G memory peak.",
+      "terminal": "COMPLETE 240 1164.9918015620206 False",
+      "last_snapshot": {
+        "sec": 1100.7701625460177,
+        "images": 225,
+        "last": 1384,
+        "proposals": 256,
+        "rss_kib": 1300936
+      },
+      "processed": 240
+    },
+    "prep0": {
+      "started_utc": "2026-12-22T04:03:34.843550+00:00",
+      "end_utc": "2026-12-22T04:04:01.172851+00:00",
+      "usage": "13.104s CPU time over 26.329s wall clock time, 1.3G memory peak.",
+      "terminal": "see stage receipt"
+    },
+    "smoke": {
+      "started_utc": "2026-12-22T04:04:05.570309+00:00",
+      "end_utc": "2026-12-22T04:04:18.665830+00:00",
+      "usage": "6.553s CPU time over 13.095s wall clock time, 683.8M memory peak.",
+      "terminal": "see stage receipt"
+    },
+    "v-review": {
+      "started_utc": "2026-12-22T04:12:55.376724+00:00",
+      "exit_status": "1/FAILURE",
+      "end_utc": "2026-12-22T04:12:57.994546+00:00",
+      "usage": "2.595s CPU time over 2.613s wall clock time, 253.4M memory peak.",
+      "terminal": "RuntimeError: Fusion pinned CPU replay"
+    },
+    "v-review-r1": {
+      "started_utc": "2026-12-22T04:13:28.149427+00:00",
+      "end_utc": "2026-12-22T04:13:43.647320+00:00",
+      "usage": "15.411s CPU time over 15.497s wall clock time, 520.9M memory peak.",
+      "terminal": "COMPLETE"
+    },
+    "split": {
+      "started_utc": "2026-12-22T04:15:26.314529+00:00",
+      "end_utc": "2026-12-22T04:24:07.599599+00:00",
+      "usage": "8min 37.602s CPU time over 8min 41.284s wall clock time, 1.9G memory peak.",
+      "terminal": "COMPLETE"
+    },
+    "vnew": {
+      "started_utc": "2026-12-22T04:16:17.833578+00:00",
+      "end_utc": "2026-12-22T04:16:20.038747+00:00",
+      "usage": "1.092s CPU time over 2.204s wall clock time, 95.2M memory peak.",
+      "terminal": "see stage receipt"
+    },
+    "regions": {
+      "started_utc": "2026-12-22T04:19:24.193381+00:00",
+      "end_utc": "2026-12-22T04:25:30.754424+00:00",
+      "usage": "50.401s CPU time over 6min 6.560s wall clock time, 2.3G memory peak.",
+      "terminal": "COMPLETE"
+    },
+    "landing": {
+      "started_utc": "2026-12-22T04:25:10.007037+00:00",
+      "end_utc": "2026-12-22T04:25:41.557492+00:00",
+      "usage": "31.076s CPU time over 31.550s wall clock time, 2.2G memory peak.",
+      "terminal": "COMPLETE"
+    },
+    "predecode": {
+      "started_utc": "2026-12-22T04:25:34.868708+00:00",
+      "end_utc": "2026-12-22T04:25:41.058765+00:00",
+      "usage": "6.134s CPU time over 6.189s wall clock time, 638.4M memory peak.",
+      "terminal": "see stage receipt"
+    },
+    "region-pool": {
+      "started_utc": "2026-12-22T04:25:40.601563+00:00",
+      "exit_status": "1/FAILURE",
+      "end_utc": "2026-12-22T04:25:41.433132+00:00",
+      "usage": "824ms CPU time over 831ms wall clock time, 141.7M memory peak.",
+      "terminal": "RuntimeError: unexpected object in allowlisted view"
+    },
+    "region-pool-r1": {
+      "started_utc": "2026-12-22T04:26:38.458707+00:00",
+      "exit_status": "2/INVALIDARGUMENT",
+      "end_utc": "2026-12-22T04:44:04.685667+00:00",
+      "usage": "17min 23.747s CPU time over 17min 26.226s wall clock time, 2.8G memory peak.",
+      "terminal": "outer shell parse error after score and audit",
+      "scored_cells": 15,
+      "audit_output": true,
+      "observed_error": "line 48: syntax error near unexpected token `)'",
+      "log_sha256": "8de30473cc3d7c70d03e30d540144e637a2f30533f82b8bb60afd9241b2c24da"
+    },
+    "transfer": {
+      "started_utc": "2026-12-22T04:29:48.411161+00:00",
+      "end_utc": "2026-12-22T04:30:16.068171+00:00",
+      "usage": "27.494s CPU time over 27.656s wall clock time, 1009.3M memory peak.",
+      "terminal": "COMPLETE"
+    },
+    "direct": {
+      "started_utc": "2026-12-22T04:31:41.664918+00:00",
+      "end_utc": "2026-12-22T04:31:56.857660+00:00",
+      "usage": "14.577s CPU time over 15.192s wall clock time, 731.2M memory peak.",
+      "terminal": "COMPLETE"
+    },
+    "b-ci": {
+      "started_utc": "2026-12-22T04:32:25.811455+00:00",
+      "end_utc": "2026-12-22T04:32:40.890113+00:00",
+      "usage": "15.058s CPU time over 15.078s wall clock time, 440.7M memory peak.",
+      "terminal": "see stage receipt"
+    },
+    "swin": {
+      "started_utc": "2026-12-22T04:36:39.546303+00:00",
+      "end_utc": "2026-12-22T04:44:37.777776+00:00",
+      "usage": "7min 54.404s CPU time over 7min 58.231s wall clock time, 3.7G memory peak.",
+      "terminal": "see stage receipt"
+    },
+    "swin-check": {
+      "started_utc": "2026-12-22T04:44:45.750803+00:00",
+      "end_utc": "2026-12-22T04:44:47.736618+00:00",
+      "usage": "1.897s CPU time over 1.985s wall clock time, 394M memory peak.",
+      "terminal": "see stage receipt"
+    }
+  },
+  "source": "/dev/nvme0n1p3[/MMD-Astra-Q-20261221]",
+  "folder": "/home/luqie/.local/share/mmd-q-ssd-20261221/codex-new-boxes-1222",
+  "bytes": 4597657444,
+  "worker_settings": {
+    "nice": 19,
+    "io": "idle",
+    "cpu_quota": "100%",
+    "cuda_visible_devices": ""
+  },
+  "notes": "Exit codes transcribed only if systemd logged a status. Successful stages also have output receipts."
+}
