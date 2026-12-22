@@ -1,0 +1,2665 @@
+{
+ "thresholds": [
+  0.5,
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.95
+ ],
+ "old_two_A_miss": [
+  115,
+  159,
+  222,
+  318,
+  515,
+  762,
+  1178,
+  1833,
+  2623,
+  3532
+ ],
+ "old_two_A_and_null_miss": [
+  114,
+  158,
+  221,
+  318,
+  514,
+  762,
+  1177,
+  1832,
+  2623,
+  3531
+ ],
+ "also_parent_native_miss": [
+  83,
+  121,
+  173,
+  243,
+  402,
+  616,
+  1007,
+  1649,
+  2492,
+  3452
+ ],
+ "also_parent_final_miss": [
+  83,
+  120,
+  169,
+  240,
+  394,
+  603,
+  984,
+  1625,
+  2460,
+  3426
+ ],
+ "arms": {
+  "freeanchorT": {
+   "rows": 180000,
+   "native_wins": [
+    2963,
+    2877,
+    2771,
+    2628,
+    2395,
+    2055,
+    1555,
+    983,
+    506,
+    130
+   ],
+   "raw_top100_same_class_coverage": [
+    2968,
+    2880,
+    2776,
+    2631,
+    2402,
+    2068,
+    1567,
+    990,
+    509,
+    130
+   ],
+   "vs_null_pp": [
+    -0.06408488760037301,
+    -0.0994790741803584
+   ],
+   "vs_null_145_pp": [
+    -0.23233049952730056,
+    -0.17050747713070535
+   ],
+   "final_gains_vs_null": [
+    [
+     9,
+     16,
+     23,
+     37,
+     46,
+     50,
+     68,
+     61,
+     34,
+     19
+    ],
+    [
+     11,
+     15,
+     22,
+     36,
+     49,
+     41,
+     65,
+     53,
+     29,
+     22
+    ]
+   ],
+   "final_losses_vs_null": [
+    [
+     20,
+     22,
+     28,
+     31,
+     36,
+     37,
+     57,
+     40,
+     37,
+     20
+    ],
+    [
+     20,
+     20,
+     22,
+     25,
+     25,
+     36,
+     49,
+     39,
+     33,
+     17
+    ]
+   ],
+   "final_common_loss_vs_null": [
+    13,
+    16,
+    18,
+    20,
+    23,
+    27,
+    36,
+    21,
+    22,
+    12
+   ],
+   "common_loss_with_native_miss": [
+    13,
+    16,
+    17,
+    19,
+    20,
+    23,
+    34,
+    18,
+    21,
+    12
+   ],
+   "old_A_and_null_miss_native_win": [
+    19,
+    22,
+    31,
+    51,
+    79,
+    99,
+    112,
+    106,
+    71,
+    32
+   ],
+   "old_A_and_null_miss_native_and_final_both": [
+    8,
+    12,
+    14,
+    27,
+    32,
+    25,
+    37,
+    27,
+    9,
+    2
+   ],
+   "old_A_and_null_miss_native_and_final_both_strict": [
+    0,
+    0,
+    0,
+    1,
+    3,
+    3,
+    3,
+    10,
+    4,
+    0
+   ],
+   "beyond_parents": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "beyond_parents_final_either": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "beyond_parents_final_both": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "beyond_parents_final_both_strict": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "beyond_parents_final_both_novel": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "beyond_parents_unique_gt": {
+    "n": 0,
+    "scenes": 0,
+    "new145": 0,
+    "classes": {}
+   },
+   "beyond_parents_final_both_unique_gt": {
+    "n": 0,
+    "scenes": 0,
+    "new145": 0,
+    "classes": {}
+   },
+   "beyond_parents_strict_both_unique_gt": {
+    "n": 0,
+    "scenes": 0,
+    "new145": 0,
+    "classes": {}
+   }
+  },
+  "soloO": {
+   "rows": 14696,
+   "native_wins": [
+    2252,
+    2101,
+    1952,
+    1761,
+    1548,
+    1314,
+    1038,
+    765,
+    489,
+    192
+   ],
+   "raw_top100_same_class_coverage": [
+    2270,
+    2121,
+    1973,
+    1779,
+    1564,
+    1327,
+    1044,
+    769,
+    491,
+    193
+   ],
+   "vs_null_pp": [
+    -0.002663722213618769,
+    0.00046353242929342287
+   ],
+   "vs_null_145_pp": [
+    -0.3006513048503976,
+    -0.3097873628193213
+   ],
+   "final_gains_vs_null": [
+    [
+     2,
+     3,
+     3,
+     6,
+     7,
+     4,
+     5,
+     13,
+     8,
+     2
+    ],
+    [
+     1,
+     2,
+     2,
+     5,
+     6,
+     5,
+     6,
+     11,
+     10,
+     6
+    ]
+   ],
+   "final_losses_vs_null": [
+    [
+     0,
+     1,
+     1,
+     2,
+     3,
+     3,
+     2,
+     7,
+     7,
+     7
+    ],
+    [
+     1,
+     4,
+     4,
+     4,
+     3,
+     5,
+     6,
+     5,
+     9,
+     4
+    ]
+   ],
+   "final_common_loss_vs_null": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    3,
+    3,
+    3
+   ],
+   "common_loss_with_native_miss": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    2,
+    3,
+    3
+   ],
+   "old_A_and_null_miss_native_win": [
+    8,
+    7,
+    12,
+    14,
+    27,
+    40,
+    36,
+    50,
+    56,
+    58
+   ],
+   "old_A_and_null_miss_native_and_final_both": [
+    0,
+    1,
+    1,
+    3,
+    5,
+    2,
+    2,
+    5,
+    1,
+    0
+   ],
+   "old_A_and_null_miss_native_and_final_both_strict": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "beyond_parents": [
+    1,
+    0,
+    2,
+    2,
+    5,
+    14,
+    17,
+    25,
+    27,
+    36
+   ],
+   "beyond_parents_final_either": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    4,
+    0,
+    1
+   ],
+   "beyond_parents_final_both": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    3,
+    0,
+    0
+   ],
+   "beyond_parents_final_both_strict": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "beyond_parents_final_both_novel": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0
+   ],
+   "beyond_parents_unique_gt": {
+    "n": 113,
+    "scenes": 73,
+    "new145": 27,
+    "classes": {
+     "person": 53,
+     "animal": 33,
+     "light": 2,
+     "bicycle": 6,
+     "car": 9,
+     "boat": 1,
+     "seat": 6,
+     "uav": 2,
+     "sign": 1
+    }
+   },
+   "beyond_parents_final_both_unique_gt": {
+    "n": 5,
+    "scenes": 5,
+    "new145": 2,
+    "classes": {
+     "animal": 1,
+     "uav": 1,
+     "person": 2,
+     "bicycle": 1
+    }
+   },
+   "beyond_parents_strict_both_unique_gt": {
+    "n": 2,
+    "scenes": 2,
+    "new145": 1,
+    "classes": {
+     "animal": 1,
+     "person": 1
+    }
+   }
+  },
+  "soloT": {
+   "rows": 14664,
+   "native_wins": [
+    2253,
+    2100,
+    1941,
+    1759,
+    1537,
+    1305,
+    1031,
+    761,
+    498,
+    190
+   ],
+   "raw_top100_same_class_coverage": [
+    2273,
+    2120,
+    1960,
+    1779,
+    1551,
+    1317,
+    1037,
+    766,
+    501,
+    191
+   ],
+   "vs_null_pp": [
+    -0.0031121363038622007,
+    0.022823562601537617
+   ],
+   "vs_null_145_pp": [
+    -0.3077022145681383,
+    -0.3208427477580287
+   ],
+   "final_gains_vs_null": [
+    [
+     2,
+     4,
+     4,
+     6,
+     8,
+     7,
+     5,
+     10,
+     7,
+     2
+    ],
+    [
+     1,
+     3,
+     4,
+     6,
+     7,
+     9,
+     8,
+     12,
+     8,
+     5
+    ]
+   ],
+   "final_losses_vs_null": [
+    [
+     0,
+     1,
+     1,
+     3,
+     3,
+     5,
+     2,
+     6,
+     8,
+     6
+    ],
+    [
+     1,
+     5,
+     5,
+     5,
+     3,
+     6,
+     4,
+     3,
+     7,
+     4
+    ]
+   ],
+   "final_common_loss_vs_null": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    3,
+    3
+   ],
+   "common_loss_with_native_miss": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    3,
+    3
+   ],
+   "old_A_and_null_miss_native_win": [
+    6,
+    6,
+    12,
+    16,
+    26,
+    39,
+    39,
+    42,
+    57,
+    62
+   ],
+   "old_A_and_null_miss_native_and_final_both": [
+    0,
+    2,
+    3,
+    4,
+    7,
+    6,
+    3,
+    5,
+    2,
+    0
+   ],
+   "old_A_and_null_miss_native_and_final_both_strict": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0
+   ],
+   "beyond_parents": [
+    1,
+    0,
+    2,
+    2,
+    4,
+    11,
+    17,
+    18,
+    25,
+    37
+   ],
+   "beyond_parents_final_either": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    1,
+    4,
+    0,
+    1
+   ],
+   "beyond_parents_final_both": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    1,
+    3,
+    0,
+    0
+   ],
+   "beyond_parents_final_both_strict": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0
+   ],
+   "beyond_parents_final_both_novel": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    1,
+    0,
+    0,
+    0
+   ],
+   "beyond_parents_unique_gt": {
+    "n": 103,
+    "scenes": 71,
+    "new145": 25,
+    "classes": {
+     "person": 50,
+     "light": 1,
+     "bicycle": 6,
+     "car": 10,
+     "boat": 1,
+     "animal": 28,
+     "seat": 5,
+     "uav": 1,
+     "sign": 1
+    }
+   },
+   "beyond_parents_final_both_unique_gt": {
+    "n": 5,
+    "scenes": 5,
+    "new145": 2,
+    "classes": {
+     "animal": 1,
+     "uav": 1,
+     "person": 2,
+     "bicycle": 1
+    }
+   },
+   "beyond_parents_strict_both_unique_gt": {
+    "n": 3,
+    "scenes": 3,
+    "new145": 1,
+    "classes": {
+     "animal": 1,
+     "uav": 1,
+     "person": 1
+    }
+   }
+  },
+  "soloS": {
+   "rows": 14829,
+   "native_wins": [
+    2264,
+    2109,
+    1965,
+    1791,
+    1557,
+    1321,
+    1015,
+    754,
+    496,
+    184
+   ],
+   "raw_top100_same_class_coverage": [
+    2283,
+    2126,
+    1982,
+    1810,
+    1572,
+    1335,
+    1021,
+    757,
+    498,
+    185
+   ],
+   "vs_null_pp": [
+    -0.07060514959841413,
+    -0.047678406425092135
+   ],
+   "vs_null_145_pp": [
+    -0.3556772474866108,
+    -0.404943977612362
+   ],
+   "final_gains_vs_null": [
+    [
+     2,
+     4,
+     4,
+     6,
+     8,
+     7,
+     5,
+     7,
+     9,
+     1
+    ],
+    [
+     1,
+     3,
+     4,
+     6,
+     7,
+     8,
+     6,
+     10,
+     11,
+     4
+    ]
+   ],
+   "final_losses_vs_null": [
+    [
+     0,
+     1,
+     2,
+     4,
+     3,
+     4,
+     2,
+     3,
+     8,
+     8
+    ],
+    [
+     1,
+     5,
+     5,
+     5,
+     4,
+     6,
+     5,
+     4,
+     7,
+     6
+    ]
+   ],
+   "final_common_loss_vs_null": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    3,
+    5
+   ],
+   "common_loss_with_native_miss": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    3,
+    5
+   ],
+   "old_A_and_null_miss_native_win": [
+    8,
+    8,
+    15,
+    16,
+    25,
+    39,
+    34,
+    50,
+    59,
+    57
+   ],
+   "old_A_and_null_miss_native_and_final_both": [
+    0,
+    2,
+    3,
+    4,
+    7,
+    4,
+    3,
+    5,
+    3,
+    0
+   ],
+   "old_A_and_null_miss_native_and_final_both_strict": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "beyond_parents": [
+    2,
+    0,
+    3,
+    2,
+    3,
+    12,
+    14,
+    25,
+    29,
+    35
+   ],
+   "beyond_parents_final_either": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    3,
+    1,
+    0
+   ],
+   "beyond_parents_final_both": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    2,
+    1,
+    0
+   ],
+   "beyond_parents_final_both_strict": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "beyond_parents_final_both_novel": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "beyond_parents_unique_gt": {
+    "n": 105,
+    "scenes": 71,
+    "new145": 23,
+    "classes": {
+     "person": 54,
+     "light": 1,
+     "bicycle": 6,
+     "car": 7,
+     "boat": 1,
+     "animal": 27,
+     "seat": 5,
+     "uav": 3,
+     "sign": 1
+    }
+   },
+   "beyond_parents_final_both_unique_gt": {
+    "n": 4,
+    "scenes": 4,
+    "new145": 2,
+    "classes": {
+     "animal": 1,
+     "uav": 1,
+     "bicycle": 1,
+     "person": 1
+    }
+   },
+   "beyond_parents_strict_both_unique_gt": {
+    "n": 0,
+    "scenes": 0,
+    "new145": 0,
+    "classes": {}
+   }
+  },
+  "cornerT": {
+   "rows": 18318,
+   "native_wins": [
+    1662,
+    1563,
+    1438,
+    1306,
+    1144,
+    961,
+    748,
+    553,
+    325,
+    111
+   ],
+   "raw_top100_same_class_coverage": [
+    1688,
+    1588,
+    1460,
+    1323,
+    1157,
+    975,
+    758,
+    559,
+    327,
+    111
+   ],
+   "vs_null_pp": [
+    0.002712709346845088,
+    -0.016887592632677695
+   ],
+   "vs_null_145_pp": [
+    0.03643989747012455,
+    -0.01276090014828668
+   ],
+   "final_gains_vs_null": [
+    [
+     4,
+     5,
+     5,
+     5,
+     5,
+     9,
+     13,
+     14,
+     10,
+     4
+    ],
+    [
+     4,
+     5,
+     6,
+     7,
+     6,
+     6,
+     11,
+     15,
+     13,
+     5
+    ]
+   ],
+   "final_losses_vs_null": [
+    [
+     2,
+     3,
+     2,
+     5,
+     7,
+     3,
+     7,
+     4,
+     3,
+     6
+    ],
+    [
+     1,
+     4,
+     5,
+     6,
+     3,
+     7,
+     9,
+     3,
+     7,
+     4
+    ]
+   ],
+   "final_common_loss_vs_null": [
+    0,
+    1,
+    1,
+    2,
+    1,
+    0,
+    4,
+    1,
+    1,
+    1
+   ],
+   "common_loss_with_native_miss": [
+    0,
+    1,
+    1,
+    2,
+    1,
+    0,
+    4,
+    1,
+    1,
+    1
+   ],
+   "old_A_and_null_miss_native_win": [
+    2,
+    3,
+    7,
+    7,
+    15,
+    20,
+    25,
+    32,
+    44,
+    26
+   ],
+   "old_A_and_null_miss_native_and_final_both": [
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    7,
+    6,
+    4,
+    0
+   ],
+   "old_A_and_null_miss_native_and_final_both_strict": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    1,
+    2,
+    0
+   ],
+   "beyond_parents": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    6,
+    9,
+    15,
+    22,
+    11
+   ],
+   "beyond_parents_final_either": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    3,
+    4,
+    3,
+    0
+   ],
+   "beyond_parents_final_both": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    3,
+    3,
+    2,
+    0
+   ],
+   "beyond_parents_final_both_strict": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    1,
+    2,
+    0
+   ],
+   "beyond_parents_final_both_novel": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    1,
+    1,
+    0
+   ],
+   "beyond_parents_unique_gt": {
+    "n": 53,
+    "scenes": 39,
+    "new145": 17,
+    "classes": {
+     "person": 17,
+     "car": 8,
+     "animal": 27,
+     "bicycle": 1
+    }
+   },
+   "beyond_parents_final_both_unique_gt": {
+    "n": 5,
+    "scenes": 5,
+    "new145": 2,
+    "classes": {
+     "person": 2,
+     "animal": 3
+    }
+   },
+   "beyond_parents_strict_both_unique_gt": {
+    "n": 3,
+    "scenes": 3,
+    "new145": 1,
+    "classes": {
+     "animal": 2,
+     "person": 1
+    }
+   }
+  },
+  "mask": {
+   "rows": 55646,
+   "native_wins": [
+    2921,
+    2780,
+    2597,
+    2359,
+    2084,
+    1765,
+    1414,
+    1029,
+    602,
+    190
+   ],
+   "raw_top100_same_class_coverage": [
+    2936,
+    2796,
+    2612,
+    2371,
+    2098,
+    1778,
+    1425,
+    1036,
+    608,
+    191
+   ],
+   "vs_null_pp": [
+    0.06509063509931678,
+    0.09733594727896389
+   ],
+   "vs_null_145_pp": [
+    -0.36454445558437243,
+    -0.317157446555413
+   ],
+   "final_gains_vs_null": [
+    [
+     6,
+     7,
+     10,
+     20,
+     17,
+     17,
+     23,
+     24,
+     23,
+     14
+    ],
+    [
+     6,
+     7,
+     12,
+     16,
+     17,
+     18,
+     28,
+     29,
+     14,
+     17
+    ]
+   ],
+   "final_losses_vs_null": [
+    [
+     3,
+     3,
+     6,
+     5,
+     8,
+     9,
+     12,
+     17,
+     20,
+     12
+    ],
+    [
+     3,
+     7,
+     6,
+     9,
+     9,
+     17,
+     15,
+     17,
+     16,
+     13
+    ]
+   ],
+   "final_common_loss_vs_null": [
+    1,
+    1,
+    1,
+    2,
+    1,
+    5,
+    4,
+    8,
+    6,
+    5
+   ],
+   "common_loss_with_native_miss": [
+    1,
+    0,
+    0,
+    2,
+    1,
+    4,
+    3,
+    7,
+    5,
+    5
+   ],
+   "old_A_and_null_miss_native_win": [
+    25,
+    24,
+    31,
+    51,
+    62,
+    80,
+    83,
+    99,
+    80,
+    56
+   ],
+   "old_A_and_null_miss_native_and_final_both": [
+    4,
+    5,
+    5,
+    9,
+    10,
+    11,
+    11,
+    10,
+    1,
+    0
+   ],
+   "old_A_and_null_miss_native_and_final_both_strict": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    3,
+    4,
+    0,
+    0
+   ],
+   "beyond_parents": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "beyond_parents_final_either": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "beyond_parents_final_both": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "beyond_parents_final_both_strict": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "beyond_parents_final_both_novel": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "beyond_parents_unique_gt": {
+    "n": 0,
+    "scenes": 0,
+    "new145": 0,
+    "classes": {}
+   },
+   "beyond_parents_final_both_unique_gt": {
+    "n": 0,
+    "scenes": 0,
+    "new145": 0,
+    "classes": {}
+   },
+   "beyond_parents_strict_both_unique_gt": {
+    "n": 0,
+    "scenes": 0,
+    "new145": 0,
+    "classes": {}
+   }
+  },
+  "rp9": {
+   "rows": 52634,
+   "native_wins": [
+    3043,
+    2846,
+    2562,
+    2253,
+    1910,
+    1540,
+    1201,
+    838,
+    483,
+    112
+   ],
+   "raw_top100_same_class_coverage": [
+    3079,
+    2877,
+    2590,
+    2274,
+    1926,
+    1551,
+    1210,
+    846,
+    487,
+    112
+   ],
+   "vs_null_pp": [
+    0.014555925198621367,
+    0.011903043890121978
+   ],
+   "vs_null_145_pp": [
+    -0.37337969632860535,
+    -0.30666926592479626
+   ],
+   "final_gains_vs_null": [
+    [
+     4,
+     7,
+     9,
+     13,
+     17,
+     21,
+     23,
+     21,
+     11,
+     11
+    ],
+    [
+     3,
+     4,
+     7,
+     10,
+     17,
+     14,
+     22,
+     20,
+     10,
+     10
+    ]
+   ],
+   "final_losses_vs_null": [
+    [
+     4,
+     5,
+     8,
+     10,
+     11,
+     10,
+     14,
+     8,
+     16,
+     12
+    ],
+    [
+     2,
+     4,
+     5,
+     9,
+     11,
+     10,
+     19,
+     12,
+     13,
+     7
+    ]
+   ],
+   "final_common_loss_vs_null": [
+    1,
+    2,
+    2,
+    4,
+    5,
+    6,
+    9,
+    4,
+    3,
+    2
+   ],
+   "common_loss_with_native_miss": [
+    1,
+    2,
+    2,
+    4,
+    5,
+    6,
+    9,
+    3,
+    3,
+    2
+   ],
+   "old_A_and_null_miss_native_win": [
+    19,
+    19,
+    24,
+    35,
+    43,
+    40,
+    61,
+    70,
+    69,
+    32
+   ],
+   "old_A_and_null_miss_native_and_final_both": [
+    3,
+    4,
+    4,
+    8,
+    13,
+    10,
+    13,
+    7,
+    3,
+    1
+   ],
+   "old_A_and_null_miss_native_and_final_both_strict": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3,
+    3,
+    2,
+    0
+   ],
+   "beyond_parents": [
+    2,
+    5,
+    6,
+    8,
+    11,
+    13,
+    28,
+    30,
+    33,
+    19
+   ],
+   "beyond_parents_final_either": [
+    0,
+    1,
+    0,
+    0,
+    5,
+    7,
+    7,
+    4,
+    3,
+    0
+   ],
+   "beyond_parents_final_both": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    5,
+    7,
+    3,
+    2,
+    0
+   ],
+   "beyond_parents_final_both_strict": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    2,
+    2,
+    0
+   ],
+   "beyond_parents_final_both_novel": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    1,
+    1,
+    0
+   ],
+   "beyond_parents_unique_gt": {
+    "n": 120,
+    "scenes": 80,
+    "new145": 37,
+    "classes": {
+     "person": 68,
+     "car": 7,
+     "seat": 1,
+     "light": 6,
+     "animal": 22,
+     "sign": 5,
+     "boat": 2,
+     "bicycle": 9
+    }
+   },
+   "beyond_parents_final_both_unique_gt": {
+    "n": 13,
+    "scenes": 11,
+    "new145": 3,
+    "classes": {
+     "light": 3,
+     "person": 4,
+     "animal": 4,
+     "car": 2
+    }
+   },
+   "beyond_parents_strict_both_unique_gt": {
+    "n": 5,
+    "scenes": 5,
+    "new145": 1,
+    "classes": {
+     "animal": 2,
+     "person": 2,
+     "car": 1
+    }
+   }
+  },
+  "diff": {
+   "rows": 36591,
+   "native_wins": [
+    1675,
+    1583,
+    1465,
+    1345,
+    1173,
+    968,
+    749,
+    527,
+    301,
+    98
+   ],
+   "raw_top100_same_class_coverage": [
+    1678,
+    1584,
+    1467,
+    1346,
+    1175,
+    970,
+    751,
+    528,
+    301,
+    98
+   ],
+   "vs_null_pp": [
+    0.03855920962230641,
+    -0.0391508098321367
+   ],
+   "vs_null_145_pp": [
+    -0.029017357801869537,
+    -0.09537746500950561
+   ],
+   "final_gains_vs_null": [
+    [
+     2,
+     3,
+     2,
+     5,
+     2,
+     9,
+     13,
+     15,
+     9,
+     7
+    ],
+    [
+     0,
+     0,
+     3,
+     3,
+     3,
+     10,
+     12,
+     16,
+     7,
+     8
+    ]
+   ],
+   "final_losses_vs_null": [
+    [
+     4,
+     4,
+     5,
+     6,
+     5,
+     7,
+     7,
+     8,
+     10,
+     7
+    ],
+    [
+     2,
+     6,
+     7,
+     6,
+     6,
+     9,
+     15,
+     8,
+     11,
+     8
+    ]
+   ],
+   "final_common_loss_vs_null": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    2,
+    4,
+    4,
+    6,
+    3
+   ],
+   "common_loss_with_native_miss": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    2,
+    4,
+    4,
+    6,
+    3
+   ],
+   "old_A_and_null_miss_native_win": [
+    10,
+    15,
+    19,
+    22,
+    31,
+    37,
+    43,
+    47,
+    47,
+    33
+   ],
+   "old_A_and_null_miss_native_and_final_both": [
+    0,
+    0,
+    0,
+    2,
+    1,
+    5,
+    6,
+    5,
+    1,
+    0
+   ],
+   "old_A_and_null_miss_native_and_final_both_strict": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    1,
+    1,
+    0
+   ],
+   "beyond_parents": [
+    3,
+    6,
+    7,
+    5,
+    10,
+    10,
+    19,
+    18,
+    26,
+    22
+   ],
+   "beyond_parents_final_either": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    1,
+    0,
+    0
+   ],
+   "beyond_parents_final_both": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "beyond_parents_final_both_strict": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "beyond_parents_final_both_novel": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "beyond_parents_unique_gt": {
+    "n": 97,
+    "scenes": 49,
+    "new145": 29,
+    "classes": {
+     "person": 80,
+     "bicycle": 6,
+     "car": 11
+    }
+   },
+   "beyond_parents_final_both_unique_gt": {
+    "n": 1,
+    "scenes": 1,
+    "new145": 0,
+    "classes": {
+     "person": 1
+    }
+   },
+   "beyond_parents_strict_both_unique_gt": {
+    "n": 0,
+    "scenes": 0,
+    "new145": 0,
+    "classes": {}
+   }
+  },
+  "m2f": {
+   "rows": 14302,
+   "native_wins": [
+    1628,
+    1519,
+    1393,
+    1264,
+    1099,
+    944,
+    719,
+    532,
+    285,
+    101
+   ],
+   "raw_top100_same_class_coverage": [
+    1633,
+    1522,
+    1394,
+    1265,
+    1100,
+    946,
+    721,
+    533,
+    286,
+    101
+   ],
+   "vs_null_pp": [
+    0.010391617127474717,
+    -0.008121837055945491
+   ],
+   "vs_null_145_pp": [
+    -0.06613210886484211,
+    -0.13719222714056656
+   ],
+   "final_gains_vs_null": [
+    [
+     5,
+     5,
+     3,
+     4,
+     7,
+     15,
+     20,
+     19,
+     19,
+     11
+    ],
+    [
+     5,
+     5,
+     5,
+     4,
+     7,
+     14,
+     17,
+     21,
+     13,
+     13
+    ]
+   ],
+   "final_losses_vs_null": [
+    [
+     2,
+     4,
+     6,
+     4,
+     9,
+     6,
+     7,
+     16,
+     13,
+     7
+    ],
+    [
+     1,
+     5,
+     7,
+     7,
+     3,
+     8,
+     11,
+     14,
+     8,
+     8
+    ]
+   ],
+   "final_common_loss_vs_null": [
+    0,
+    2,
+    3,
+    2,
+    1,
+    2,
+    4,
+    9,
+    3,
+    5
+   ],
+   "common_loss_with_native_miss": [
+    0,
+    1,
+    3,
+    2,
+    1,
+    2,
+    3,
+    9,
+    3,
+    5
+   ],
+   "old_A_and_null_miss_native_win": [
+    14,
+    12,
+    13,
+    14,
+    27,
+    39,
+    50,
+    57,
+    49,
+    33
+   ],
+   "old_A_and_null_miss_native_and_final_both": [
+    4,
+    4,
+    3,
+    3,
+    5,
+    7,
+    9,
+    9,
+    3,
+    0
+   ],
+   "old_A_and_null_miss_native_and_final_both_strict": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   "beyond_parents": [
+    6,
+    5,
+    7,
+    4,
+    14,
+    17,
+    33,
+    31,
+    32,
+    21
+   ],
+   "beyond_parents_final_either": [
+    1,
+    1,
+    2,
+    2,
+    5,
+    5,
+    7,
+    6,
+    0,
+    0
+   ],
+   "beyond_parents_final_both": [
+    0,
+    1,
+    1,
+    1,
+    3,
+    4,
+    5,
+    5,
+    0,
+    0
+   ],
+   "beyond_parents_final_both_strict": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "beyond_parents_final_both_novel": [
+    0,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    3,
+    0,
+    0
+   ],
+   "beyond_parents_unique_gt": {
+    "n": 128,
+    "scenes": 68,
+    "new145": 34,
+    "classes": {
+     "person": 104,
+     "bicycle": 5,
+     "car": 13,
+     "boat": 6
+    }
+   },
+   "beyond_parents_final_both_unique_gt": {
+    "n": 11,
+    "scenes": 10,
+    "new145": 4,
+    "classes": {
+     "bicycle": 1,
+     "person": 7,
+     "car": 3
+    }
+   },
+   "beyond_parents_strict_both_unique_gt": {
+    "n": 3,
+    "scenes": 3,
+    "new145": 2,
+    "classes": {
+     "person": 2,
+     "car": 1
+    }
+   }
+  },
+  "native_S4": {
+   "rows": 28643,
+   "native_wins": [
+    3281,
+    3172,
+    3018,
+    2819,
+    2545,
+    2163,
+    1718,
+    1217,
+    704,
+    246
+   ],
+   "raw_top100_same_class_coverage": [
+    3299,
+    3194,
+    3041,
+    2839,
+    2566,
+    2180,
+    1731,
+    1228,
+    710,
+    248
+   ],
+   "vs_null_pp": [
+    -0.023149548646934193,
+    -0.04373906533874106
+   ],
+   "vs_null_145_pp": null,
+   "final_gains_vs_null": [
+    [
+     3,
+     2,
+     3,
+     2,
+     2,
+     7,
+     8,
+     18,
+     11,
+     5
+    ],
+    [
+     2,
+     3,
+     7,
+     2,
+     2,
+     6,
+     7,
+     12,
+     10,
+     6
+    ]
+   ],
+   "final_losses_vs_null": [
+    [
+     2,
+     2,
+     4,
+     9,
+     5,
+     6,
+     7,
+     11,
+     9,
+     6
+    ],
+    [
+     3,
+     4,
+     3,
+     6,
+     4,
+     9,
+     13,
+     9,
+     13,
+     6
+    ]
+   ],
+   "final_common_loss_vs_null": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    4,
+    3,
+    4,
+    3
+   ],
+   "common_loss_with_native_miss": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    3,
+    3,
+    4,
+    3
+   ],
+   "old_A_and_null_miss_native_win": [
+    17,
+    23,
+    23,
+    30,
+    52,
+    57,
+    84,
+    109,
+    101,
+    73
+   ],
+   "old_A_and_null_miss_native_and_final_both": [
+    1,
+    1,
+    1,
+    0,
+    0,
+    2,
+    5,
+    5,
+    2,
+    1
+   ],
+   "old_A_and_null_miss_native_and_final_both_strict": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   "beyond_parents": [
+    7,
+    11,
+    10,
+    10,
+    27,
+    28,
+    43,
+    64,
+    71,
+    47
+   ],
+   "beyond_parents_final_either": [
+    0,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    3,
+    2,
+    0
+   ],
+   "beyond_parents_final_both": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    3,
+    1,
+    0
+   ],
+   "beyond_parents_final_both_strict": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "beyond_parents_final_both_novel": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "beyond_parents_unique_gt": {
+    "n": 242,
+    "scenes": 110,
+    "new145": 71,
+    "classes": {
+     "person": 130,
+     "light": 12,
+     "sign": 15,
+     "car": 21,
+     "animal": 40,
+     "bicycle": 11,
+     "boat": 1,
+     "garbage can": 1,
+     "uav": 4,
+     "seat": 6,
+     "ball": 1
+    }
+   },
+   "beyond_parents_final_both_unique_gt": {
+    "n": 6,
+    "scenes": 6,
+    "new145": 1,
+    "classes": {
+     "car": 1,
+     "person": 3,
+     "sign": 2
+    }
+   },
+   "beyond_parents_strict_both_unique_gt": {
+    "n": 1,
+    "scenes": 1,
+    "new145": 0,
+    "classes": {
+     "sign": 1
+    }
+   }
+  },
+  "LP8": {
+   "rows": 27307,
+   "native_wins": [
+    3248,
+    3140,
+    2992,
+    2776,
+    2478,
+    2127,
+    1660,
+    1210,
+    709,
+    238
+   ],
+   "raw_top100_same_class_coverage": [
+    3265,
+    3159,
+    3014,
+    2797,
+    2499,
+    2144,
+    1675,
+    1221,
+    715,
+    240
+   ],
+   "vs_null_pp": [
+    -0.04503043003938245,
+    -0.0323057296228626
+   ],
+   "vs_null_145_pp": null,
+   "final_gains_vs_null": [
+    [
+     1,
+     2,
+     2,
+     3,
+     2,
+     7,
+     7,
+     15,
+     9,
+     7
+    ],
+    [
+     1,
+     1,
+     6,
+     3,
+     2,
+     5,
+     6,
+     15,
+     9,
+     7
+    ]
+   ],
+   "final_losses_vs_null": [
+    [
+     2,
+     2,
+     3,
+     7,
+     4,
+     8,
+     7,
+     5,
+     8,
+     6
+    ],
+    [
+     3,
+     5,
+     4,
+     8,
+     4,
+     9,
+     15,
+     7,
+     11,
+     6
+    ]
+   ],
+   "final_common_loss_vs_null": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    5,
+    2,
+    3,
+    2
+   ],
+   "common_loss_with_native_miss": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    4,
+    2,
+    3,
+    2
+   ],
+   "old_A_and_null_miss_native_win": [
+    15,
+    21,
+    24,
+    30,
+    50,
+    60,
+    76,
+    110,
+    97,
+    67
+   ],
+   "old_A_and_null_miss_native_and_final_both": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    2,
+    3,
+    5,
+    1,
+    2
+   ],
+   "old_A_and_null_miss_native_and_final_both_strict": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "beyond_parents": [
+    3,
+    7,
+    9,
+    10,
+    26,
+    27,
+    38,
+    62,
+    65,
+    43
+   ],
+   "beyond_parents_final_either": [
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    3,
+    1,
+    0
+   ],
+   "beyond_parents_final_both": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "beyond_parents_final_both_strict": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "beyond_parents_final_both_novel": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "beyond_parents_unique_gt": {
+    "n": 225,
+    "scenes": 108,
+    "new145": 66,
+    "classes": {
+     "person": 119,
+     "light": 9,
+     "sign": 10,
+     "car": 23,
+     "animal": 39,
+     "bicycle": 9,
+     "boat": 1,
+     "garbage can": 1,
+     "uav": 6,
+     "seat": 7,
+     "ball": 1
+    }
+   },
+   "beyond_parents_final_both_unique_gt": {
+    "n": 3,
+    "scenes": 3,
+    "new145": 0,
+    "classes": {
+     "person": 1,
+     "sign": 2
+    }
+   },
+   "beyond_parents_strict_both_unique_gt": {
+    "n": 0,
+    "scenes": 0,
+    "new145": 0,
+    "classes": {}
+   }
+  }
+ }
+}
