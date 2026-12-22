@@ -2,11 +2,11 @@
 from pathlib import Path
 import gzip,hashlib,json,math,os,random,resource,statistics,subprocess,sys,tempfile,time
 R=Path('/home/luqie/projects/mmd');SSD=Path.home()/'.local/share/mmd-q-ssd-20261221'
-BASE=SSD/'depth-relational-20261221';SRC=BASE/'source'; PY=Path.home()/'miniconda3/envs/fusion/bin/python'
+BASE=SSD/'depth-relational-20261221';SRC=BASE/'source-r1'; FORM=BASE/'formal-r1'; PY=Path.home()/'miniconda3/envs/fusion/bin/python'
 Q=R/'runs/ops/training-queue/state.json';LOCK=R/'runs/ops/mmd-next-stage-20261209.gpu.lock'
 P0=R/'runs/research/dot-p0-mask-corner-e1-20261221a'; OLD=P0/'formal/export'
 PINS={'p0.py':'6cff6785665915dcf81ce4201094474110ad8a94b3b2fac9ebd8ac68fe350e89','corner_head.py':'ab27e432b24e3d593484caa2a199ba1f4ba1279d29f6578b238efb61a5706a82','mechanisms.py':'8e660224c5afd7a8fbee5cb3501e721db0d419c547b275ec0f4d99a5b4663270'}
-AUTH='Sentinel_173a3f68f9588191984ccf75861d58aa';ID='dot62-mask-e5-depth-relation-20261221a'
+AUTH='Sentinel_173a3f68f9588191984ccf75861d58aa';ID='dot62-mask-e5-depth-relation-20261222b'
 UPC='ef76b7fffddf809368eaf9b55f2d1c1ee0b07f63';GRAPH='96a4b24597e4744f4de59b48c4bf45de44ed2aa801e01d9d8525e40c4da838ab'
 F_SHA='4b6293f2a1193b17f13ab316d4bbd5e395ad1119b605f3c1c195254b9d81214c'
 G_SHA='f436d5a8d034ae5af604795e86826857fe1dfe9035279cd66d94eec8afac07a3'
@@ -35,7 +35,7 @@ def emit(f,o):write(f,lambda p:p.write(text(o)))
 def bank(f,o):write(f,lambda p:p.write(gzip.compress(text(o),compresslevel=1,mtime=0)))
 def gz(f):
     with gzip.open(f,'rb') as q:return json.load(q)
-def root(dev):return BASE/('formal' if dev=='cuda' else 'cpu-acceptance-v2')
+def root(dev):return FORM if dev=='cuda' else BASE/'cpu-acceptance-r1'
 def init():
     need(Path.cwd()==R and Path(sys.executable)==PY and Path(sys.prefix)==PY.parent.parent and Path(__file__).resolve().parent==SRC,'use exact TX Fusion and NVMe source')
     de=json.loads(subprocess.check_output(['findmnt','-J','-T',str(BASE)]))['filesystems'][0]
@@ -54,23 +54,29 @@ def gpu_gate(owner):
     for _ in range(45):
         q=rd(Q);f=q.get('release_fence') or {}; zz=[x for x in q['tasks'] if x['spec']['id']==ID and x['status']=='running']
         if len(zz)==1 and f.get('id')==ID and f.get('gpu') is True and f.get('pgid')==owner==zz[0]['pid'] and f.get('token')==tok==zz[0]['run_token']:
-            sp=zz[0]['spec'];need(sp==rd(BASE/'r5-spec.json') and sp['authorized'] is True and sp['authorization']==AUTH and sp['frozen_protocol']==UPC and sp['source_hashes']==pins(),'exact authorized frozen recipe')
+            sp=zz[0]['spec'];need(sp==rd(BASE/'r5-spec-r1.json') and sp['authorized'] is True and sp['authorization']==AUTH and sp['frozen_protocol']==UPC and sp['source_hashes']==pins(),'exact authorized frozen recipe')
             return fd
         time.sleep(.1)
     raise RuntimeError('R5 dispatch custody not proven')
 def pins():return {k:sha(SRC/k) for k in ('formal.py','depth_graph.py','score_formal.py')}
 def mmod(dev,model=True):
+    need(os.getenv('CUDA_VISIBLE_DEVICES')=='','pre-import GPU must be hidden')
     from depth_graph import torch,np,Adapter,graph_tensors,read_raw,rpn_loss,cv
     cv.setNumThreads(1);torch.set_num_threads(1);torch.set_num_interop_threads(1)
-    if dev=='cuda':
-        need(torch.cuda.device_count()==1 and torch.cuda.is_bf16_supported() and '5050' in torch.cuda.get_device_name(0),'expected actual RTX5050 BF16')
-        torch.backends.cuda.matmul.allow_tf32=torch.backends.cudnn.allow_tf32=False
-        torch.backends.cudnn.benchmark=False
     if not model:return torch,np,Adapter,None,None,None
     need(all(sha(P0/k)==v for k,v in PINS.items()),'pinned Mask E5 native entry drift')
     sy=sys.argv[:];sys.argv[:]=['p0.py','cold'];sys.path.insert(1,str(P0))
     try:import p0 as p
     finally:sys.argv[:]=sy
+    need(os.getenv('CUDA_VISIBLE_DEVICES')=='' and not torch.cuda.is_initialized(),'legacy p0 cold import must stay CUDA-free')
+    # gpu_gate has already proven R5 custody for both formal callers.
+    # The historical p0 import verifies its *own* cold mode before the device opens.
+    print(json.dumps(dict(event='PINNED_P0_IMPORTED_HIDDEN',device=dev,cuda_initialized=False)),flush=True)
+    if dev=='cuda':
+        os.environ['CUDA_VISIBLE_DEVICES']='0'
+        need(torch.cuda.device_count()==1 and torch.cuda.is_bf16_supported() and '5050' in torch.cuda.get_device_name(0),'expected actual RTX5050 BF16')
+        torch.backends.cuda.matmul.allow_tf32=torch.backends.cudnn.allow_tf32=False
+        torch.backends.cudnn.benchmark=False
     p.DEV=dev
     return torch,np,Adapter,p,p.model(),(graph_tensors,read_raw,rpn_loss)
 def init_rng(torch,np,dev):
@@ -207,7 +213,7 @@ def advance(torch,np,G,p,m,ms,opts,rows,c,n,dev):
       gt_count=sum(len(z['boxes']) for z in gt),arms=outputs,batch_token=hashlib.sha256(text([ix,fl])).hexdigest())
 def train(first,last,dev):
     need((GPU if dev=='cuda' else COLD).get(first)==last,'exact legal stage only')
-    if dev=='cuda':gpu_gate(os.getpid());os.environ['CUDA_VISIBLE_DEVICES']='0'
+    if dev=='cuda':gpu_gate(os.getpid())
     d=root(dev);(d/'checkpoints').mkdir(parents=True,exist_ok=True)
     if checkpoint(dev,last).exists():valid_ck(last,dev);return 0
     torch,np,A,p,m,G=mmod(dev)
@@ -264,7 +270,7 @@ def render(torch,np,p,m,G,models,imgs,names):
     geom['edges']=sup;geom['delta']=moved;geom['true_vs_wrong_edges']=miss
     return bs,geom
 def export(dev):
-    if dev=='cuda':gpu_gate(os.getpid());os.environ['CUDA_VISIBLE_DEVICES']='0'
+    if dev=='cuda':gpu_gate(os.getpid())
     n=700 if dev=='cuda' else 2
     torch,np,A,p,m,G=mmod(dev);init_rng(torch,np,dev);ms,opts=hcfg(torch,A,dev)
     weights=valid_ck(n,dev);z=load_ck(torch,np,Mask_E5(),weights,dev,dev,n,ms,opts);del z

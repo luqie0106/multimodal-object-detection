@@ -1,13 +1,13 @@
 """Frozen P0 ×2 mature paired replay, reusing E5 F and exact parent scores."""
 import collections,ctypes,fcntl,gzip,hashlib,json,math,os,resource,select,sys,time
 from pathlib import Path
-from formal import ID,R,BASE,P0,F_SHA,G_SHA,ARMS,need,rd,gz,sha,Q,SRC,Mask_E5,UPC,P0_TERM,PY
+from formal import ID,R,BASE,FORM,P0,F_SHA,G_SHA,ARMS,need,rd,gz,sha,Q,SRC,Mask_E5,UPC,P0_TERM,PY
 P0_SCORE=P0/'formal/score-recovery-1797851478629734975'
 SCORE_SHA='b18f92d5024af88bd2dfc0eac91a239f718b562960b33abc3647558c60dea4b9'
 HELPER_SHA='484d8afd8a1dc975c54e0b7d635603615c8ef27848e4cfb2cbeb57708ea10278'
 GEOM=X=R/'runs/research'
 def ticket(wait):
-    f=BASE/'formal/export/complete.json'
+    f=FORM/'export/complete.json'
     lib=ctypes.CDLL(None,use_errno=True)
     fd=lib.inotify_init1(os.O_NONBLOCK|os.O_CLOEXEC)
     need(fd>=0 and lib.inotify_add_watch(fd,os.fsencode(Q.parent),0x80)>=0,'real R5 atomic commit watcher')
@@ -38,7 +38,7 @@ def run(inf):
     o=BASE/'score'
     if o.exists():need(not (o/'complete.json').exists(),'preserve sealed score');o=BASE/('score-recovery-'+str(time.time_ns()))
     o.mkdir(mode=0o700);(o/'numba-cache').mkdir();os.environ['NUMBA_CACHE_DIR']=str(o/'numba-cache')
-    gpu=BASE/'formal/export'; orig=P0/'formal/export'; need(sha(orig/'geometry.json.gz')==G_SHA and sha(orig/'F.json.gz')==F_SHA,'old F input hashes')
+    gpu=FORM/'export'; orig=P0/'formal/export'; need(sha(orig/'geometry.json.gz')==G_SHA and sha(orig/'F.json.gz')==F_SHA,'old F input hashes')
     raw={a:gz(P.pin(gpu/(a+'.json.gz'),q['candidates'][a])) for a in ARMS}
     for a,v in raw.items():
         need(len(v)==600 and all(len(q)<=300 and all(len(r)==6 and type(r[0]) is int and 0<=r[0]<12 and all(math.isfinite(x) for x in r) and min(r[1:5])>0 and max(r[1:5])<=1 and .001<=r[5]<=1 for r in q) for q in v.values()),'valid frozen native seats')
