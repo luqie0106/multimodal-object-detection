@@ -19,15 +19,15 @@ def unit(v):
     v=np.asarray(v,np.float64)
     return v/np.maximum(1e-8,np.linalg.norm(v,axis=1,keepdims=True))
 def fit(X,y):
-    # No validation tuning. Mean multinomial NLL, L2 .001 on weights only.
+    # No validation tuning. Mean multinomial NLL, L2 .001 on weights, .0001 on the intercept for train-absent classes.
     n,k=X.shape;z=np.zeros((k+1,12),np.float64)
     def objective(v):
         W=v.reshape(k+1,12);logits=X@W[:-1]+W[-1];logp=logits-logsumexp(logits,axis=1,keepdims=True)
-        val=-np.mean(logp[np.arange(n),y])+0.0005*np.sum(W[:-1]**2)
+        val=-np.mean(logp[np.arange(n),y])+0.0005*np.sum(W[:-1]**2)+0.00005*np.sum(W[-1]**2)
         d=np.exp(logp);d[np.arange(n),y]-=1;d/=n
-        grad=np.concatenate([X.T@d+.001*W[:-1],d.sum(0,keepdims=True)])
+        grad=np.concatenate([X.T@d+.001*W[:-1],d.sum(0,keepdims=True)+.0001*W[-1:]])
         return float(val),grad.ravel()
-    # Smooth prior prevents a rare/absent class from drifting indefinitely through the unregularized intercept.
+    # Smooth prior prevents a rare/absent class from drifting indefinitely through the weakly regularized intercept.
     # All reported heldout scores restrict to train-supported classes in the additional sensitivity panel.
     r=minimize(objective,z.ravel(),jac=True,method='L-BFGS-B',options={'maxiter':500,'ftol':1e-10,'gtol':1e-7,'maxcor':8})
     if not r.success:raise RuntimeError(str(r.message))
@@ -94,7 +94,7 @@ agg={'conditions':{k:summ(v) for k,v in subsets.items()},'held_folds':{str(k):su
      'class_all':{str(k):summ(y==k) for k in range(12)},'n_scenes_preselected':N,'gt_total':len(y),'semantic_and_bg_supported':int(valid.sum()),
      'no_ring_support':int((~raw['semantic_ok']).sum()),'no_clean_shift':int((~raw['has_shift']).sum()),'shard_digest':hashlib.sha256(''.join(ident).encode()).hexdigest(),
      'native_geometry':'Class-aware retained OWL decode(n<=300) and ECDet NMS70 top100; best same-class IoU on GT; all-class sensitivity separate.',
-     'readout':'4-fold grouped, softmax ridge fixed lambda=.001, per-instance L2; fit only cross-scene one-to-one same-class eligible targets, both arms exactly same students and true heldout inputs; <= one trained shared-parent diagnostic, not AP.'}
+     'readout':'4-fold grouped, softmax ridge fixed weight lambda=.001/intercept lambda=.0001, per-instance L2; fit only cross-scene one-to-one same-class eligible targets, both arms exactly same students and true heldout inputs; <= one trained shared-parent diagnostic, not AP.'}
 for name,arr in [('probe-state',Wdict),('held-target-evidence',dict(scene=sc,fold=fold,aid=raw['aid'],y=y,valid=valid,support=support,tiou=raw['tiou'],siou=raw['siou'],**{'loss_'+k:v for k,v in loss.items()},**{'pred_'+k:v for k,v in pred.items()}))]:
     p=OUT/(name+'.npz');q=p.with_suffix('.part')
     with q.open('wb') as h:np.savez_compressed(h,**arr);h.flush();os.fsync(h.fileno())
