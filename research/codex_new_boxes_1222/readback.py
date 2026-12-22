@@ -4,7 +4,7 @@ import sys
 import os
 from pathlib import Path
 from common import torch, np, OUT, sha, tokens, files, write, E, time, resources
-from score import read
+from box_score import read
 
 
 def inspect(path, n, per, inputs):
