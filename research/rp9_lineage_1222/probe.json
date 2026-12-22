@@ -1,0 +1,108 @@
+{
+  "outcome": "MEASURED_CURRENT_CPU_VS_ARCHIVED_GPU",
+  "weight_sha": "91babaa2b6d3a8a2249e88fae47dfc4ac3e6db01ecdd5b1532b6b7dde99d0e71",
+  "class_head_sha": "e73c797c514f8e4088560d655e8e2d08b51df27140f5dff5b20b406232aa3744",
+  "implementation": "1ed38aeb3a838e72553c0bea6a9f9d24a28e5738c06fd17830fbb79408aa616c",
+  "class_names": [
+    "person",
+    "boat",
+    "animal",
+    "seat",
+    "sign",
+    "bicycle",
+    "car",
+    "ball",
+    "light",
+    "garbage can",
+    "uav",
+    "tricycle"
+  ],
+  "learned_tensors": 12,
+  "real_cpu_seconds": 27.50692913401872,
+  "wall_s": 29.275102737999987,
+  "dcn_cpu_reference_abs": [
+    9.5367431640625e-07,
+    1.52587890625e-05,
+    1.52587890625e-05,
+    1.52587890625e-05
+  ],
+  "rows": [
+    {
+      "stem": "003299",
+      "archive_rows": 68,
+      "current_rows": 68,
+      "matched_same_class": {
+        "0.5": 68,
+        "0.75": 68,
+        "0.9": 68,
+        "0.95": 68
+      },
+      "min_best_iou": 0.9948103658086153,
+      "max_best_score_delta": 0.0002988576889038086,
+      "input_shape": [
+        1,
+        3,
+        768,
+        1344
+      ]
+    },
+    {
+      "stem": "000013_040_suppl_00000333",
+      "archive_rows": 100,
+      "current_rows": 100,
+      "matched_same_class": {
+        "0.5": 100,
+        "0.75": 100,
+        "0.9": 100,
+        "0.95": 100
+      },
+      "min_best_iou": 0.9943384076349792,
+      "max_best_score_delta": 0.0007865950465202332,
+      "input_shape": [
+        1,
+        3,
+        768,
+        1344
+      ]
+    },
+    {
+      "stem": "000003_035_00000001",
+      "archive_rows": 100,
+      "current_rows": 100,
+      "matched_same_class": {
+        "0.5": 100,
+        "0.75": 99,
+        "0.9": 99,
+        "0.95": 99
+      },
+      "min_best_iou": 0.5555736480627038,
+      "max_best_score_delta": 0.0015005990862846375,
+      "input_shape": [
+        1,
+        3,
+        768,
+        1344
+      ]
+    },
+    {
+      "stem": "000009_034_00000179",
+      "archive_rows": 100,
+      "current_rows": 100,
+      "matched_same_class": {
+        "0.5": 100,
+        "0.75": 100,
+        "0.9": 100,
+        "0.95": 100
+      },
+      "min_best_iou": 0.9973535262954834,
+      "max_best_score_delta": 0.00041116029024124146,
+      "input_shape": [
+        1,
+        3,
+        768,
+        1344
+      ]
+    }
+  ],
+  "scope": "Only includes four selected frames, CPU vs archived GPU tolerance not bit parity; no AP or GPU proof"
+}
