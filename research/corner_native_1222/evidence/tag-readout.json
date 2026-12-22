@@ -1,0 +1,125 @@
+{
+ "O": {
+  "count": {
+   "images": 600,
+   "images_changed_geometry": 502,
+   "box_count_T": 18318,
+   "new_boxes_T": 1068,
+   "removed_control_boxes": 1223,
+   "new_T_boxes_using_both_previously_retained_coordinates": 829
+  },
+  "thresholds": {
+   "0.5": {
+    "unique_no_same_box": 12,
+    "both_controls_endpoints_present": 2,
+    "old_any_missing_both_pools": 0,
+    "old_class_missing_both_pools": 0,
+    "classes": {
+     "bicycle": 1,
+     "car": 7,
+     "person": 4
+    },
+    "scenes": 6
+   },
+   "0.75": {
+    "unique_no_same_box": 10,
+    "both_controls_endpoints_present": 4,
+    "old_any_missing_both_pools": 0,
+    "old_class_missing_both_pools": 0,
+    "classes": {
+     "car": 3,
+     "animal": 2,
+     "person": 4,
+     "boat": 1
+    },
+    "scenes": 8
+   },
+   "0.85": {
+    "unique_no_same_box": 4,
+    "both_controls_endpoints_present": 3,
+    "old_any_missing_both_pools": 0,
+    "old_class_missing_both_pools": 0,
+    "classes": {
+     "animal": 2,
+     "boat": 1,
+     "person": 1
+    },
+    "scenes": 4
+   },
+   "0.9": {
+    "unique_no_same_box": 1,
+    "both_controls_endpoints_present": 1,
+    "old_any_missing_both_pools": 0,
+    "old_class_missing_both_pools": 0,
+    "classes": {
+     "person": 1
+    },
+    "scenes": 1
+   },
+   "0.95": {
+    "unique_no_same_box": 0,
+    "both_controls_endpoints_present": 0,
+    "old_any_missing_both_pools": 0,
+    "old_class_missing_both_pools": 0,
+    "classes": {},
+    "scenes": 0
+   }
+  }
+ },
+ "S": {
+  "count": {
+   "images": 600,
+   "images_changed_geometry": 533,
+   "box_count_T": 18318,
+   "new_boxes_T": 336,
+   "removed_control_boxes": 2092,
+   "new_T_boxes_using_both_previously_retained_coordinates": 316
+  },
+  "thresholds": {
+   "0.5": {
+    "unique_no_same_box": 0,
+    "both_controls_endpoints_present": 0,
+    "old_any_missing_both_pools": 0,
+    "old_class_missing_both_pools": 0,
+    "classes": {},
+    "scenes": 0
+   },
+   "0.75": {
+    "unique_no_same_box": 2,
+    "both_controls_endpoints_present": 2,
+    "old_any_missing_both_pools": 0,
+    "old_class_missing_both_pools": 0,
+    "classes": {
+     "animal": 2
+    },
+    "scenes": 2
+   },
+   "0.85": {
+    "unique_no_same_box": 2,
+    "both_controls_endpoints_present": 2,
+    "old_any_missing_both_pools": 0,
+    "old_class_missing_both_pools": 0,
+    "classes": {
+     "animal": 2
+    },
+    "scenes": 2
+   },
+   "0.9": {
+    "unique_no_same_box": 0,
+    "both_controls_endpoints_present": 0,
+    "old_any_missing_both_pools": 0,
+    "old_class_missing_both_pools": 0,
+    "classes": {},
+    "scenes": 0
+   },
+   "0.95": {
+    "unique_no_same_box": 0,
+    "both_controls_endpoints_present": 0,
+    "old_any_missing_both_pools": 0,
+    "old_class_missing_both_pools": 0,
+    "classes": {},
+    "scenes": 0
+   }
+  }
+ }
+}
