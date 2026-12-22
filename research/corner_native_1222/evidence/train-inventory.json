@@ -1,0 +1,53 @@
+{
+ "total": 10389,
+ "images": 1400,
+ "distinct_sameclass_objects": 8016,
+ "eligible_crosspair_objects_before_disjoint": 1924,
+ "disjoint_pairs": 862,
+ "disjoint_targets": 1724,
+ "images_with_intervention": 481,
+ "class_total": {
+  "person": 3957,
+  "animal": 2228,
+  "boat": 95,
+  "car": 1132,
+  "light": 1043,
+  "garbage can": 208,
+  "sign": 591,
+  "bicycle": 463,
+  "seat": 460,
+  "ball": 64,
+  "uav": 133,
+  "tricycle": 15
+ },
+ "class_disjoint_targets": {
+  "animal": 432,
+  "person": 704,
+  "car": 348,
+  "light": 26,
+  "sign": 16,
+  "seat": 130,
+  "bicycle": 54,
+  "boat": 12,
+  "tricycle": 2
+ },
+ "old_H64_correct_native_with_absent_pool_geom": {
+  "P2E2": {
+   "0.50": 0,
+   "0.75": 0,
+   "0.85": 1,
+   "0.90": 3,
+   "0.95": 2
+  },
+  "P13E2": {
+   "0.50": 0,
+   "0.75": 0,
+   "0.85": 1,
+   "0.90": 3,
+   "0.95": 2
+  }
+ },
+ "old_H64_receipt_sha": "4380df363911216d1a1262728896cb36ce30721e6400b664d47e0c6fc4c9f801",
+ "Train1400": "c5447da8e96a149a91bf7fd6007258b99fa7ba01e26193ce26f785dd50b1c694",
+ "warning": "No current learned performance or formal AP measured here. Scene count omitted; filename prefixes are not the canonical scene partition."
+}
