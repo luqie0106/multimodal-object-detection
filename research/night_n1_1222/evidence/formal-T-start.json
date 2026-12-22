@@ -1,0 +1,73 @@
+{
+  "status": {
+    "physical_position": 354,
+    "id": "dot-night-1222-n1-freeanchor-t",
+    "stage": 0,
+    "status": "running"
+  },
+  "updates_read": 179,
+  "first32": {
+    "assurance": "independent generation readback",
+    "checkpoint_sha256": "5dfa99e84347eb048d9f16a112ee1a0370ddbaff3ecbca4768c9814086a42a32",
+    "peak_reserved": 1732247552,
+    "rate_warm_updates_seconds": [
+      0.2740519179496914,
+      0.26764206698862836,
+      0.24536126997554675,
+      0.2682475930196233,
+      0.274230221984908,
+      0.2659422500291839,
+      0.27233757299836725,
+      0.2730696969665587,
+      0.2677442379645072,
+      0.27030300797196105,
+      0.271247909986414,
+      0.3384278239682317,
+      0.2687090479885228,
+      0.2680348830181174,
+      0.22149552998598665,
+      0.2672992340521887,
+      0.2673423240194097,
+      0.2678286469890736,
+      0.26878465997288004,
+      0.24740634503541514,
+      0.26989128603599966,
+      0.243144862994086,
+      0.2664065900025889,
+      0.27076804998796433,
+      0.2664492499898188,
+      0.24752758297836408,
+      0.29395130899501964
+    ],
+    "successful_updates": 32
+  },
+  "verified_step32": {
+    "arm": "T",
+    "bytes": 561297521,
+    "cursor": 64,
+    "ema": "83e03e082957c7959ec6f9e8df92b7fff69cab9cb6126da8160599f013bd594c",
+    "group_tensors": {
+      "deep": 29,
+      "last": 4,
+      "tower": 32
+    },
+    "independent_cpu_read": true,
+    "mode": "formal",
+    "model_before_train": "c1be0a8823ea325cee2cc46a73101f73d8721eaa4d775b7c262124998e1dfac0",
+    "optimizer_states": 65,
+    "parent_head": "ef01151db9edf6c19c0423420d5563581bcac017359b68498e8d626056f7a93d",
+    "program": "19c8693c57a76b5c1bc0364465e13658d52d5943bf130cc25e467c08ce60446d",
+    "raw": "66482cbbc41bb43c257e6a860e34eb42385272c1bb1c873f24f658771aceda76",
+    "sha256": "5dfa99e84347eb048d9f16a112ee1a0370ddbaff3ecbca4768c9814086a42a32",
+    "step": 32
+  },
+  "live_pointer": {
+    "checkpoint_bytes": 561297521,
+    "checkpoint_sha256": "5dfa99e84347eb048d9f16a112ee1a0370ddbaff3ecbca4768c9814086a42a32",
+    "outcome": "CHECKPOINT_COMMITTED",
+    "stage": "T-fit",
+    "step": 32,
+    "task_id": "dot-night-1222-n1-freeanchor-t"
+  },
+  "source": "real R5 production-equivalent formal training, not smoke, never Test1000"
+}
