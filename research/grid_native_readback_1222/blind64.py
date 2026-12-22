@@ -1,5 +1,5 @@
 """Frozen Grid-RCNN native B64 wrapper. Entire original detector reused without B labels."""
-import os,sys,time,hashlib,resource,json,importlib.util,inspect,subprocess
+import os,sys,time,hashlib,resource,json,importlib.util
 from pathlib import Path
 H=Path.home();R=H/'projects/mmd';V=H/'.local/share/mmd-q-ssd-20261221';D=V/'astra-grid-fresh64-1222';Z=V/'truncation-1222/gridrcnn'
 sys.path.insert(0,str(V/'dot-pose-final-1222'));from freeze import sha,load,save
@@ -22,7 +22,10 @@ def membership():
 def module():
  path=Z/'code/native.py';assert sha(path)=='5731ed43bcd85dc45392821162be0ff71aa53e2e17ba6406df30fb0241e2f1c7'
  spec=importlib.util.spec_from_file_location('frozen_grid32_native',path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
- assert subprocess.check_output(['git','-C',str(m.U),'rev-parse','HEAD'],text=True).strip()=='2083d5b92b1c7edcd2a7e19880832fbc9caa95e1'
+ roots=m.U/'mmdet/models/roi_heads'
+ for n,d in {'mask_heads/grid_head.py':'7e46588c4ee41c552eb6a617acf600fe30964a3e3c665c6637fa7dcc02bc7dea','grid_roi_head.py':'5a388bdd2f5c526166da5357fd4bdfab8dfd622d06bf46ebe8f40a7a9258dc35','standard_roi_head.py':'4ab8cc6ac1999d97875b6f890e3881b4046f8cdba42fd928e3e07180296e699d'}.items():assert sha(roots/n)==d
+ import inspect
+ assert Path(inspect.getfile(m.StandardRoIHead)).resolve()==(roots/'standard_roi_head.py').resolve()
  assert sha(m.U/'configs/grid_rcnn/grid-rcnn_r50_fpn_gn-head_2x_coco.py')=='e0d01c657941397d4b65de6095b7db07b46e6241af2a5467590f9b1e7e0e78ed'
  return m
 def run():
