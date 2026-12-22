@@ -26,3 +26,5 @@ CPU6 正式服务 mmd-night-n1-t-h600-cpu-1222（执行 PID589458，invocation 7
 - 两池读标签前密封 431fefcf5946a7439edca554db3b272398acfa53258f143172347d5ffe38d3da；正式报告 SHA 7864bd9faaac7562af4f534e0cee263b4fc1f47e721b757c65ab6345f75607c5。
 - P2E2 noGT e0eccc88994912eed6de2d36bd893babe7df76fa6696ad51ffb5a1f53482211e，赢家和评分 NPZ 1498bb9a824a08ba71e2a599e03429d59ccca5164bfc841640d1016a35065a24；P13E2 noGT 8869a2757a0a41c6a3aa403b9e441c06ab1dafa148cf27e44c1dc820234e7588，赢家和评分 NPZ 82f2cd09e5581dafeb0891103819bc776ba52f6645098c9b4b5093178b6b837c。
 - 归档只发布聚合与散列；逐图、预测、标签、权重及配对行保留在天选。
+
+独立复核在天选只读验证了三份上述 GPU/CPU/盲封散列、正式赢家 NPZ 及原 A、真空槽和旧亲本的配对口径。直接用存量官方赢家数组复查两池共现的严格同 GT 交集：.75 为 4 个，.85 为 8 个。未重跑评分，未新增逐框源簇证明，也未改任何原始回执。
