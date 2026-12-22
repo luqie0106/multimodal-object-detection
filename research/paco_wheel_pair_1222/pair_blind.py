@@ -1,7 +1,18 @@
-from support import H,R,V,P,D,load,pin,sha,save,ar,intr,c
 import hashlib,os,sys,math,time,statistics as stat
 from collections import defaultdict,Counter
 from pathlib import Path
+H=Path.home();R=H/'projects/mmd';V=H/'.local/share/mmd-q-ssd-20261221';P=V/'dot-paco-final-1222';D=V/'astra-paco-wheel-support-1222'
+sys.path.insert(0,str(V/'dot-pose-final-1222'));from freeze import sha,load,save
+assert os.environ['CUDA_VISIBLE_DEVICES']=='' and sys.executable.endswith('/envs/fusion/bin/python')
+def pin(p,h):assert sha(p)==h;return load(p)
+def ar(a):return max(0,a[2]-a[0])*max(0,a[3]-a[1])
+def intr(a,b):return max(0,min(a[2],b[2])-max(a[0],b[0]))*max(0,min(a[3],b[3])-max(a[1],b[1]))
+def c(a):return ((a[0]+a[2])/2,(a[1]+a[3])/2)
+def guard(ev,arg):
+ if ev=='open' and isinstance(arg[0],(str,bytes,os.PathLike)):
+  p=os.fsdecode(arg[0]).lower()
+  if any(k in p for k in ('test1000','truth.json','/labels/','/c3r-20261214a/b.json')):raise PermissionError('no B/H/test labels')
+sys.addaudithook(guard)
 sys.path.insert(0,str(R));import e05_competition_eval as E
 start=time.monotonic();cpu=time.process_time()
 assert not(D/'pair-seal.json').exists()
@@ -63,7 +74,11 @@ for n,q in b.items():
   if any(z is None for z in codes):counts['degenerate_all']+=1;continue
   for arm,z in zip('OTS',codes):three[arm].append(z)
  x=pin(P/'B'/(Path(n).stem+'.json.gz'),old['rows'][n])
- F=[coord(p,sc) for k,sc,*p in x['kept_whole_or_part'] if k=='bicycle']
+ F=[]
+ for typ,sc,l,t,rgt,bt in x['kept_whole_or_part']:
+  if typ!='bicycle':continue
+  q=E.Box(5,((l+rgt)/2,(t+bt)/2,rgt-l,bt-t),sc)
+  if E.valid_box(q):F.append([5,*q.xywh,sc])
  F=sorted((z for z in F if z),key=lambda z:-z[-1]);three.update({'F':F,'Q':F[:4]});counts['matched_seats']+=len(three['T'])
  bank[n]=three
 save(D/'paired-B.json.gz',bank)
