@@ -16,6 +16,7 @@ PINS={
  'H-ledger':(X/'dot62-blank-search-20261221/mature-ledger.json','e2a874cf29fcca6dacbf60ea5ababa9890f15ead22a408250c5a077abee897a6'),
  'H-native':(REG/'sealed.json','c7197fdc1336894772a3b76c197e8a7978b930585bf9ebfff6acd3830df00083'),
  'H-before-labels':(REG/'pool/before-labels.json','6e5f3c9d11ef1af10da043649c2ab536d56781dbefe4bdc839a6d4d57e246e2e'),
+ 'H-A-complete':(A/'complete.json','8cd481f4a07675bf99f5c0db1fdd7b9a0b395f703399373530aaef91c9b612cd'),
  'H-P2E2-A':(A/'P2E2-A.npz','70f5fd7e3e2ee3f945e07c3f992eecea139a52952e9fbd6ed7b4a9f99fda9c09'),
  'H-P13E2-A':(A/'P13E2-A.npz','e56725cddbefb383cd0a35b4f0653ce3221f15d0fc83b27831c05b8f25309ee8'),
 }
@@ -108,11 +109,14 @@ def final_view(sc):
  for i,r in enumerate(rows):
   assert r['i']==len(ims[r['s']]) and r['sc']==sc[r['s']];ims[r['s']].append(i)
  w={}
+ original_A=load('H-A-complete')
  from io import BytesIO
  for p in P:
   for k in ('A','F','CT','CS'):
    with np.load(BytesIO(pin(*PINS[f'H-{p}-{k}'])),allow_pickle=False) as z:
-    assert z['stems'].tolist()==list(ims) and z['original_e05_verified'] and z['winners'].shape==(4028,10)
+    assert z['stems'].tolist()==list(ims) and z['winners'].shape==(4028,10)
+    if k=='A':assert original_A['arrays'][p+'-A.npz']==PINS[f'H-{p}-A'][1]
+    else:assert z['original_e05_verified']
     w[p,k]=z['winners'][:,[0,5]]>=0
   assert (w[p,'A']==np.array([r[p]['wins'] for r in rows])[:,[0,5]]).all()
  banks={}
