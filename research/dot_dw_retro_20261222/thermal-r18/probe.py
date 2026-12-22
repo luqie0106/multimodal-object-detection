@@ -4,17 +4,18 @@ No camera calibration, training, GPU, H600 labels, or Test1000.
 import collections,gzip,hashlib,json,os,resource,sys,time
 from pathlib import Path
 import numpy as np
-import torch
-from PIL import Image
-from transformers import RTDetrForObjectDetection,RTDetrImageProcessor
 R=Path('/home/luqie/projects/mmd');H=Path(__file__).resolve().parent
 MAP={'person':0,'car':6,'bicycle':5}
 MODES={'T':'thermal','S':'thermal','O':'visible'}
-DS=R/'datasets/Train2000'; FULL=(len(sys.argv)==2 and sys.argv[1]=='full')
+DS=R/'datasets/Train2000'; MODE=sys.argv[1] if len(sys.argv)==2 else None; FULL=MODE in ('full','score-full'); SCORE_ONLY=MODE in ('score','score-full')
+if not SCORE_ONLY:
+    import torch
+    from PIL import Image
+    from transformers import RTDetrForObjectDetection,RTDetrImageProcessor
 assert Path.cwd()==R and os.getenv('CUDA_VISIBLE_DEVICES')=='' and os.getenv('HF_HUB_OFFLINE')=='1' and os.getenv('TRANSFORMERS_OFFLINE')=='1'
-assert sys.argv[1:] in (['probe'],['full'],['cold'])
+assert MODE in ('probe','full','cold','score','score-full')
 assert str(H).startswith(str(Path.home()/'.local/share/mmd-q-ssd-20261221/d-thermal-r18-20261222'))
-torch.set_num_threads(2);torch.set_num_interop_threads(1)
+if not SCORE_ONLY:torch.set_num_threads(2);torch.set_num_interop_threads(1)
 def sha(p):
     h=hashlib.sha256()
     with p.open('rb') as f:
@@ -39,20 +40,27 @@ def build(k,pin):
     return m.eval(),p,labels
 PIN_T='4a8980111e7d5fe6cf8d3d7359afd3e427b7e4a7bf805fd6996682de756c09f8'
 PIN_O='fe87a5a30f5daf298d10794c7682a63b6107986f97d6a770ba948d89e4340093'
-models={'thermal':build('thermal',PIN_T),'visible':build('visible',PIN_O)}
+models={} if SCORE_ONLY else {'thermal':build('thermal',PIN_T),'visible':build('visible',PIN_O)}
 mdata=json.loads((H/'b700-image-only.json').read_bytes());S=mdata['scenes']
 imgs=sorted(mdata['images'],key=lambda x:hashlib.sha256(('46|'+str(x['file_name'])).encode()).digest())
 groups=set();sample=[]
 for x in imgs:
     g=str(S[Path(x['file_name']).stem])
     if g not in groups:sample.append(x);groups.add(g)
-need=2 if sys.argv[1]=='cold' else 96
+need=2 if MODE=='cold' else 96
 assert len(sample)>=96 and len(imgs)==700
 roster=imgs if FULL else sample[:need]
 bank={k:{} for k in MODES}
-o=H/('b700-full' if FULL else ('b700-cold' if sys.argv[1]=='cold' else 'b700-independent96'))
-o.mkdir(mode=0o700,exist_ok=False)
-if FULL:
+o=H/('b700-full' if FULL else ('b700-cold' if MODE=='cold' else 'b700-independent96'))
+if SCORE_ONLY:
+    raw=o/'native-noGT.json.gz'; seal=json.loads((o/'pre-label-seal.json').read_bytes()); infer_meta=json.loads((o/'inference-cpu.json').read_bytes())
+    sn=sha(raw); assert seal==dict(sha=sn,rows=len(roster),labels_read=False,mode='full' if FULL else 'probe')
+    assert infer_meta['native_sha']==sn and not (o/'aggregate.json').exists()
+    with gzip.open(raw,'rt') as f:d=json.load(f)
+    bank={k:{int(i):y for i,y in d[k].items()} for k in MODES}
+    assert all(set(bank[k])=={x['id'] for x in roster} for k in MODES)
+else:o.mkdir(mode=0o700,exist_ok=False)
+if FULL and not SCORE_ONLY:
     old=H/'b700-independent96';raw=old/'native-noGT.json.gz'
     seal=json.loads((old/'pre-label-seal.json').read_bytes())
     assert seal['sha']==sha(raw) and seal['labels_read'] is False and seal['mode']=='probe' and seal['rows']==96
@@ -68,7 +76,6 @@ def source(row,k):
         ir=np.asarray(x.convert('L'))
         if k=='S':ir=np.roll(ir,ir.shape[1]//2,axis=1)
         return Image.fromarray(ir).convert('RGB')
-@torch.inference_mode()
 def one(k,rs):
     m,p,lab=models[MODES[k]]; im=[source(r,k) for r in rs];out=m(**p(images=im,return_tensors='pt'))
     assert out.pred_boxes.shape==(len(rs),300,4) and torch.isfinite(out.logits).all() and torch.isfinite(out.pred_boxes).all()
@@ -82,22 +89,28 @@ def one(k,rs):
             if a<e and d<f:z.append([i,a,d,e,f,s])
         assert len(z)<=300
         bank[k][r['id']]=z
-start=time.monotonic(); timings={k:[] for k in MODES}
-for i in range(0,len(todo),2):
-    rs=todo[i:i+2]
-    for k in MODES:
-        t=time.monotonic();one(k,rs);timings[k].append(time.monotonic()-t)
-    if i==0:print('actual CPU first pair',[(k,len(bank[k][rs[0]['id']]),timings[k][-1]) for k in MODES],flush=True)
-    if (i+2)%32==0:print('CPU images',i+2,flush=True)
-assert not torch.cuda.is_initialized()
-sn=write(o/'native-noGT.json.gz',bank,True)
-write(o/'pre-label-seal.json',dict(sha=sn,rows=len(roster),labels_read=False,mode=sys.argv[1]))
-if sys.argv[1]=='cold':sys.exit(0)
+start=time.monotonic()
+if not SCORE_ONLY:
+    timings={k:[] for k in MODES}
+    with torch.inference_mode():
+        for i in range(0,len(todo),2):
+            rs=todo[i:i+2]
+            for k in MODES:
+                t=time.monotonic();one(k,rs);timings[k].append(time.monotonic()-t)
+            if i==0:print('actual CPU first pair',[(k,len(bank[k][rs[0]['id']]),timings[k][-1]) for k in MODES],flush=True)
+            if (i+2)%32==0:print('CPU images',i+2,flush=True)
+    assert not torch.cuda.is_initialized()
+    sn=write(o/'native-noGT.json.gz',bank,True)
+    infer_meta=dict(native_sha=sn, newly_inferred_images=len(todo),per_2_images_s={k:float(np.median(v)) for k,v in timings.items()},
+                   inference_seconds=time.monotonic()-start,peak_rss_mib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024)
+    write(o/'inference-cpu.json',infer_meta)
+    write(o/'pre-label-seal.json',dict(sha=sn,rows=len(roster),labels_read=False,mode=MODE))
+    if MODE=='cold':sys.exit(0)
 # Decode target annotations strictly after the native bank has been sealed.
 sys.path.insert(0,str(R/'runs/research/astra-r7-guided-c2-paired-20261220a/source'));import census,train_ledger
 B=census.load('B');assert {x['id'] for x in B['images']}=={x['id'] for x in imgs}
 train=json.loads((R/'runs/data/mmd-r11-coco/train.json').read_bytes());le,_=train_ledger.ledger(census,train)
-def key(z):return z['category_id'],*np.around(z['bbox'],4)
+def key(z):return int(z['category_id']),*map(float,z['bbox'])
 anno=collections.defaultdict(list)
 for a in B['annotations']:
     if not a['iscrowd'] and a['category_id'] in MAP.values():anno[a['image_id']].append(a)
@@ -105,6 +118,7 @@ TH=(.5,.75,.85,.90,.95)
 res=[]
 for im in roster:
     no=im['id']; name=Path(im['file_name']).stem;g0=anno[no]
+    if not g0:continue
     h0=le[name]; hard={key(h0['annotations'][i]) for i in h0['hard_indices']}
     b=np.asarray([z['bbox'] for z in g0],dtype='f').reshape(-1,4);b[:,2:]+=b[:,:2];b/=np.asarray([im['width'],im['height']]*2)
     ci=np.asarray([int(a['category_id']) for a in g0]);pairs={}
@@ -126,11 +140,12 @@ def sub(rows):
             k.update(T_only_vs_both=len(only),exclusive_scene_count=len({r[0] for r in only}),
                 exclusive_by_class=dict(collections.Counter(r[1] for r in only)))
     return metrics
-z=dict(outcome='PUBLIC_R18_THERMAL_BLIND_B700_AUDIT',count=len(roster),newly_inferred_images=len(todo),independent_scene_sample=not FULL,
+z=dict(outcome='PUBLIC_R18_THERMAL_BLIND_B700_AUDIT',count=len(roster),newly_inferred_images=infer_meta['newly_inferred_images'],independent_scene_sample=not FULL,
         scenes_with_images=len({str(S[Path(x['file_name']).stem]) for x in roster}),
         models=dict(thermal=PIN_T,visible=PIN_O),cohort_filter='exact classes person/car/bicycle; no class remapping beyond these three',
         native_rows={k:sum(map(len,v.values())) for k,v in bank.items()},native_sha=sn,
         subsets={'mapped_all':sub(res),'mapped_old169':sub([r for r in res if r[2]]),'mapped_small':sub([r for r in res if r[3]])},
-        per_2_images_s={k:float(np.median(v)) for k,v in timings.items()},duration_s=dur,peak_rss_mib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,
+        per_2_images_s=infer_meta['per_2_images_s'],inference_seconds=infer_meta['inference_seconds'],phase_seconds=dur,
+        inference_peak_rss_mib=infer_meta['peak_rss_mib'],phase_peak_rss_mib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,
         cpu_only=True,test1000=False)
 print('aggregate',write(o/'aggregate.json',z),flush=True)
