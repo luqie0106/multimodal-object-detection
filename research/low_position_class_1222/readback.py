@@ -31,7 +31,7 @@ assert sys.executable.endswith('/envs/fusion/bin/python') and os.environ['CUDA_V
 def sha(b): return hashlib.sha256(b).hexdigest()
 def pin(p,h):
  b=p.read_bytes();assert sha(b)==h,(str(p),sha(b));return b
-def load(k): 
+def load(k):
  p,h=PINS[k];b=pin(p,h);return json.loads(gzip.decompress(b) if p.suffix=='.gz' else b)
 def extent(a): return np.c_[a[:,:2]-a[:,2:]/2,a[:,:2]+a[:,2:]/2]
 def overlap(t,p):
@@ -177,4 +177,3 @@ def main():
  with dest.open('xb') as f:f.write(res)
  print(sha(res),r['cpu_s'],r['peak_kib'],flush=True)
 if __name__=='__main__':main()
-
