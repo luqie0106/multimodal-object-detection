@@ -33,7 +33,7 @@ for i,paths in [(219,sorted(root(219).parent.glob('e*/fit/progress.jsonl'))),(21
         a=lines(p)
         for e in sorted(set((x.get('update',x.get('step'))+699)//700 for x in a)):
             z=[x for x in a if (x.get('update',x.get('step'))+699)//700==e]
-            out[i][e]=dict(logged=len(z),mean_loss=st.mean(x['loss'] for x in z),last_lr=z[-1].get('lrs',z[-1].get('group_lr')),peak_logged_B=max(x.get('reserved',0) for x in z))
+            out[i][e]=dict(logged=len(z),mean_loss=st.mean(x['loss'] for x in z),last_lr=z[-1].get('lrs',z[-1].get('group_lr')),peak_logged_B=max((x['reserved'] for x in z if 'reserved' in x),default=None))
 out[241]={}
 for k in ('real','lowpass'):
     a=json.loads((root(241).parent/(k+'-smoke.json')).read_bytes())['all_steps']
