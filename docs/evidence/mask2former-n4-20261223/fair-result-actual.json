@@ -1,0 +1,2538 @@
+{
+  "arms": {
+    "H": {
+      "one_to_one_all": {
+        "by_class": {
+          "animal": 117,
+          "ball": 4,
+          "bicycle": 10,
+          "boat": 6,
+          "car": 46,
+          "garbage can": 5,
+          "light": 2,
+          "person": 304,
+          "seat": 32,
+          "sign": 11,
+          "tricycle": 1,
+          "uav": 1
+        },
+        "by_iou": [
+          539,
+          515,
+          478,
+          432,
+          380,
+          323,
+          256,
+          189,
+          100,
+          40
+        ],
+        "fresh71_unique_gt": 379,
+        "scenes": 92,
+        "unique_gt": 539
+      },
+      "orig14_missing": {
+        "by_class": {
+          "animal": 9,
+          "ball": 3,
+          "garbage can": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "fresh71_unique_gt": 10,
+        "scenes": 12,
+        "unique_gt": 13
+      },
+      "orig14_reproduced": {
+        "by_class": {
+          "seat": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 1,
+        "unique_gt": 1
+      },
+      "score": {
+        "by_class": {
+          "animal": 20.53307962118097,
+          "ball": 18.262559589292263,
+          "bicycle": 14.32076075254584,
+          "boat": 19.5821550382463,
+          "car": 26.890422510848534,
+          "garbage can": 5.076596558373219,
+          "light": 0.077007700770077,
+          "person": 30.576296126873387,
+          "seat": 22.421285064637566,
+          "sign": 3.9275951365618655,
+          "tricycle": 49.504950495049506,
+          "uav": 14.587458745874587
+        },
+        "by_iou": {
+          "0.50": 38.83085897677839,
+          "0.55": 36.53959984397573,
+          "0.60": 32.46111907831325,
+          "0.65": 30.62624583515241,
+          "0.70": 23.783284892758715,
+          "0.75": 10.468987843775425,
+          "0.80": 7.9577130208814975,
+          "0.85": 4.866726343125085,
+          "0.90": 2.0340657144131975,
+          "0.95": 0.5648712343714017
+        },
+        "mAP50_95": 18.81334727835451
+      },
+      "strict_all": {
+        "by_class": {
+          "animal": 10,
+          "ball": 2,
+          "car": 5,
+          "person": 35,
+          "seat": 5
+        },
+        "by_iou": [
+          4,
+          5,
+          4,
+          5,
+          5,
+          14,
+          17,
+          18,
+          10,
+          8
+        ],
+        "fresh71_unique_gt": 40,
+        "scenes": 30,
+        "unique_gt": 57
+      },
+      "strict_eight": {
+        "by_class": {
+          "animal": 10,
+          "ball": 2,
+          "seat": 5
+        },
+        "by_iou": [
+          4,
+          4,
+          3,
+          2,
+          1,
+          4,
+          4,
+          4,
+          3,
+          2
+        ],
+        "fresh71_unique_gt": 13,
+        "scenes": 12,
+        "unique_gt": 17
+      },
+      "strict_oldfour": {
+        "by_class": {
+          "car": 5,
+          "person": 35
+        },
+        "by_iou": [
+          0,
+          1,
+          1,
+          3,
+          4,
+          10,
+          13,
+          14,
+          7,
+          6
+        ],
+        "fresh71_unique_gt": 27,
+        "scenes": 21,
+        "unique_gt": 40
+      },
+      "wrong_class_eight": {
+        "by_class": {
+          "seat": 1
+        },
+        "by_iou": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 1,
+        "scenes": 1,
+        "unique_gt": 1
+      },
+      "wrong_class_repair": {
+        "by_class": {
+          "car": 1,
+          "seat": 1
+        },
+        "by_iou": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 2,
+        "scenes": 2,
+        "unique_gt": 2
+      }
+    },
+    "HT": {
+      "one_to_one_all": {
+        "by_class": {
+          "animal": 120,
+          "ball": 4,
+          "bicycle": 10,
+          "boat": 6,
+          "car": 46,
+          "garbage can": 5,
+          "light": 2,
+          "person": 304,
+          "seat": 33,
+          "sign": 12,
+          "tricycle": 1,
+          "uav": 1
+        },
+        "by_iou": [
+          544,
+          518,
+          482,
+          435,
+          389,
+          333,
+          270,
+          197,
+          108,
+          39
+        ],
+        "fresh71_unique_gt": 382,
+        "scenes": 92,
+        "unique_gt": 544
+      },
+      "orig14_missing": {
+        "by_class": {},
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 0,
+        "unique_gt": 0
+      },
+      "orig14_reproduced": {
+        "by_class": {
+          "animal": 9,
+          "ball": 3,
+          "garbage can": 1,
+          "seat": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "fresh71_unique_gt": 10,
+        "scenes": 13,
+        "unique_gt": 14
+      },
+      "score": {
+        "by_class": {
+          "animal": 21.668853584056162,
+          "ball": 23.365603226989368,
+          "bicycle": 14.32076075254584,
+          "boat": 19.5821550382463,
+          "car": 26.890422510848534,
+          "garbage can": 6.718974197287044,
+          "light": 0.1045104510451045,
+          "person": 30.576296126873387,
+          "seat": 21.73602189928262,
+          "sign": 4.222478248419391,
+          "tricycle": 49.504950495049506,
+          "uav": 20.198019801980198
+        },
+        "by_iou": {
+          "0.50": 38.94110900808703,
+          "0.55": 36.58656947448374,
+          "0.60": 32.530296315885494,
+          "0.65": 30.336329646787995,
+          "0.70": 27.048468429246004,
+          "0.75": 14.187389828489142,
+          "0.80": 9.381951470417592,
+          "0.85": 6.381051258451915,
+          "0.90": 3.3944643035673328,
+          "0.95": 0.2865755417699669
+        },
+        "mAP50_95": 19.90742052771862
+      },
+      "strict_all": {
+        "by_class": {
+          "animal": 15,
+          "ball": 3,
+          "car": 5,
+          "garbage can": 1,
+          "person": 35,
+          "seat": 4
+        },
+        "by_iou": [
+          4,
+          5,
+          3,
+          5,
+          6,
+          13,
+          17,
+          19,
+          12,
+          12
+        ],
+        "fresh71_unique_gt": 44,
+        "scenes": 36,
+        "unique_gt": 63
+      },
+      "strict_eight": {
+        "by_class": {
+          "animal": 15,
+          "ball": 3,
+          "garbage can": 1,
+          "seat": 4
+        },
+        "by_iou": [
+          4,
+          4,
+          2,
+          2,
+          2,
+          3,
+          4,
+          5,
+          5,
+          6
+        ],
+        "fresh71_unique_gt": 17,
+        "scenes": 19,
+        "unique_gt": 23
+      },
+      "strict_oldfour": {
+        "by_class": {
+          "car": 5,
+          "person": 35
+        },
+        "by_iou": [
+          0,
+          1,
+          1,
+          3,
+          4,
+          10,
+          13,
+          14,
+          7,
+          6
+        ],
+        "fresh71_unique_gt": 27,
+        "scenes": 21,
+        "unique_gt": 40
+      },
+      "wrong_class_eight": {
+        "by_class": {
+          "animal": 1,
+          "seat": 1
+        },
+        "by_iou": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 2,
+        "scenes": 2,
+        "unique_gt": 2
+      },
+      "wrong_class_repair": {
+        "by_class": {
+          "animal": 1,
+          "car": 1,
+          "seat": 1
+        },
+        "by_iou": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 3,
+        "scenes": 3,
+        "unique_gt": 3
+      }
+    },
+    "L": {
+      "one_to_one_all": {
+        "by_class": {
+          "animal": 118,
+          "ball": 4,
+          "bicycle": 14,
+          "boat": 7,
+          "car": 44,
+          "garbage can": 4,
+          "light": 1,
+          "person": 306,
+          "seat": 31,
+          "sign": 11,
+          "tricycle": 1,
+          "uav": 1
+        },
+        "by_iou": [
+          542,
+          512,
+          473,
+          430,
+          381,
+          321,
+          253,
+          186,
+          99,
+          40
+        ],
+        "fresh71_unique_gt": 379,
+        "scenes": 94,
+        "unique_gt": 542
+      },
+      "orig14_missing": {
+        "by_class": {
+          "animal": 9,
+          "ball": 3,
+          "garbage can": 1,
+          "seat": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "fresh71_unique_gt": 10,
+        "scenes": 13,
+        "unique_gt": 14
+      },
+      "orig14_reproduced": {
+        "by_class": {},
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 0,
+        "unique_gt": 0
+      },
+      "score": {
+        "by_class": {
+          "animal": 17.881674768330644,
+          "ball": 15.906740674067407,
+          "bicycle": 13.981384079662767,
+          "boat": 14.902090209020901,
+          "car": 19.61301984112285,
+          "garbage can": 4.6221765033646225,
+          "light": 0.005911038865080537,
+          "person": 32.19992284144356,
+          "seat": 16.741408334735848,
+          "sign": 3.6178282867901563,
+          "tricycle": 24.752475247524753,
+          "uav": 15.148514851485151
+        },
+        "by_iou": {
+          "0.50": 31.494766711028653,
+          "0.55": 28.858892293557563,
+          "0.60": 25.63216191474028,
+          "0.65": 23.687411088179786,
+          "0.70": 18.35816531005407,
+          "0.75": 9.059518471583818,
+          "0.80": 6.736867583119056,
+          "0.85": 3.501041383537573,
+          "0.90": 1.6124567789373323,
+          "0.95": 0.5363406956066451
+        },
+        "mAP50_95": 14.947762223034477
+      },
+      "strict_all": {
+        "by_class": {
+          "animal": 10,
+          "ball": 2,
+          "car": 4,
+          "person": 35,
+          "seat": 5
+        },
+        "by_iou": [
+          5,
+          5,
+          3,
+          4,
+          4,
+          13,
+          16,
+          17,
+          10,
+          8
+        ],
+        "fresh71_unique_gt": 38,
+        "scenes": 29,
+        "unique_gt": 56
+      },
+      "strict_eight": {
+        "by_class": {
+          "animal": 10,
+          "ball": 2,
+          "seat": 5
+        },
+        "by_iou": [
+          4,
+          4,
+          2,
+          1,
+          1,
+          4,
+          4,
+          4,
+          3,
+          2
+        ],
+        "fresh71_unique_gt": 13,
+        "scenes": 12,
+        "unique_gt": 17
+      },
+      "strict_oldfour": {
+        "by_class": {
+          "car": 4,
+          "person": 35
+        },
+        "by_iou": [
+          1,
+          1,
+          1,
+          3,
+          3,
+          9,
+          12,
+          13,
+          7,
+          6
+        ],
+        "fresh71_unique_gt": 25,
+        "scenes": 20,
+        "unique_gt": 39
+      },
+      "wrong_class_eight": {
+        "by_class": {
+          "seat": 1
+        },
+        "by_iou": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 1,
+        "scenes": 1,
+        "unique_gt": 1
+      },
+      "wrong_class_repair": {
+        "by_class": {
+          "seat": 1
+        },
+        "by_iou": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 1,
+        "scenes": 1,
+        "unique_gt": 1
+      }
+    },
+    "LC": {
+      "one_to_one_all": {
+        "by_class": {
+          "animal": 121,
+          "ball": 4,
+          "bicycle": 14,
+          "boat": 7,
+          "car": 45,
+          "garbage can": 4,
+          "light": 1,
+          "person": 312,
+          "seat": 32,
+          "sign": 13,
+          "tricycle": 1,
+          "uav": 1
+        },
+        "by_iou": [
+          555,
+          519,
+          486,
+          444,
+          402,
+          343,
+          275,
+          184,
+          104,
+          26
+        ],
+        "fresh71_unique_gt": 386,
+        "scenes": 94,
+        "unique_gt": 555
+      },
+      "orig14_missing": {
+        "by_class": {
+          "seat": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 1,
+        "unique_gt": 1
+      },
+      "orig14_reproduced": {
+        "by_class": {
+          "animal": 9,
+          "ball": 3,
+          "garbage can": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "fresh71_unique_gt": 10,
+        "scenes": 12,
+        "unique_gt": 13
+      },
+      "score": {
+        "by_class": {
+          "animal": 19.184923544059153,
+          "ball": 20.04569206920692,
+          "bicycle": 16.59713109949725,
+          "boat": 15.565456545654566,
+          "car": 21.601930698251852,
+          "garbage can": 6.15018644721615,
+          "light": 0.005911038865080537,
+          "person": 33.012879855419676,
+          "seat": 16.27254712640453,
+          "sign": 3.958138913761494,
+          "tricycle": 24.752475247524753,
+          "uav": 20.198019801980198
+        },
+        "by_iou": {
+          "0.50": 32.06623240656913,
+          "0.55": 30.214721686757194,
+          "0.60": 28.354472576815997,
+          "0.65": 24.181355137662923,
+          "0.70": 20.61516438709142,
+          "0.75": 12.694329352973691,
+          "0.80": 8.135355728363686,
+          "0.85": 4.901217176897064,
+          "0.90": 2.9638587621431354,
+          "0.95": 0.3277031079271098
+        },
+        "mAP50_95": 16.445441032320137
+      },
+      "strict_all": {
+        "by_class": {
+          "animal": 15,
+          "ball": 3,
+          "car": 3,
+          "garbage can": 1,
+          "person": 29,
+          "seat": 4
+        },
+        "by_iou": [
+          5,
+          5,
+          1,
+          3,
+          6,
+          7,
+          11,
+          15,
+          13,
+          9
+        ],
+        "fresh71_unique_gt": 38,
+        "scenes": 35,
+        "unique_gt": 55
+      },
+      "strict_eight": {
+        "by_class": {
+          "animal": 15,
+          "ball": 3,
+          "garbage can": 1,
+          "seat": 4
+        },
+        "by_iou": [
+          4,
+          4,
+          1,
+          1,
+          2,
+          3,
+          4,
+          5,
+          5,
+          6
+        ],
+        "fresh71_unique_gt": 17,
+        "scenes": 19,
+        "unique_gt": 23
+      },
+      "strict_oldfour": {
+        "by_class": {
+          "car": 3,
+          "person": 29
+        },
+        "by_iou": [
+          1,
+          1,
+          0,
+          2,
+          4,
+          4,
+          7,
+          10,
+          8,
+          3
+        ],
+        "fresh71_unique_gt": 21,
+        "scenes": 18,
+        "unique_gt": 32
+      },
+      "wrong_class_eight": {
+        "by_class": {
+          "animal": 1,
+          "seat": 1
+        },
+        "by_iou": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 2,
+        "scenes": 2,
+        "unique_gt": 2
+      },
+      "wrong_class_repair": {
+        "by_class": {
+          "animal": 1,
+          "seat": 1
+        },
+        "by_iou": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 2,
+        "scenes": 2,
+        "unique_gt": 2
+      }
+    },
+    "O": {
+      "one_to_one_all": {
+        "by_class": {
+          "animal": 117,
+          "ball": 4,
+          "bicycle": 13,
+          "boat": 7,
+          "car": 45,
+          "garbage can": 5,
+          "light": 2,
+          "person": 307,
+          "seat": 32,
+          "sign": 11,
+          "tricycle": 1,
+          "uav": 1
+        },
+        "by_iou": [
+          545,
+          514,
+          475,
+          433,
+          380,
+          321,
+          254,
+          185,
+          99,
+          39
+        ],
+        "fresh71_unique_gt": 380,
+        "scenes": 92,
+        "unique_gt": 545
+      },
+      "orig14_missing": {
+        "by_class": {
+          "animal": 9,
+          "ball": 3,
+          "garbage can": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "fresh71_unique_gt": 10,
+        "scenes": 12,
+        "unique_gt": 13
+      },
+      "orig14_reproduced": {
+        "by_class": {
+          "seat": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 1,
+        "unique_gt": 1
+      },
+      "score": {
+        "by_class": {
+          "animal": 20.547088508738394,
+          "ball": 18.262559589292263,
+          "bicycle": 12.575989038510201,
+          "boat": 12.51980198019802,
+          "car": 18.40874916637939,
+          "garbage can": 5.076596558373219,
+          "light": 0.077007700770077,
+          "person": 31.609243597404507,
+          "seat": 22.421230410215767,
+          "sign": 3.9275951365618655,
+          "tricycle": 49.504950495049506,
+          "uav": 14.587458745874587
+        },
+        "by_iou": {
+          "0.50": 35.5177140043846,
+          "0.55": 33.20215310650387,
+          "0.60": 30.617397503315097,
+          "0.65": 28.564612157753505,
+          "0.70": 22.623319819925367,
+          "0.75": 10.181947025945776,
+          "0.80": 7.263089760529367,
+          "0.85": 4.077179642189937,
+          "0.90": 1.9222451511971101,
+          "0.95": 0.6289009343951913
+        },
+        "mAP50_95": 17.45985591061398
+      },
+      "strict_all": {
+        "by_class": {
+          "animal": 10,
+          "ball": 2,
+          "car": 4,
+          "person": 35,
+          "seat": 5
+        },
+        "by_iou": [
+          5,
+          5,
+          4,
+          5,
+          4,
+          13,
+          16,
+          17,
+          10,
+          8
+        ],
+        "fresh71_unique_gt": 38,
+        "scenes": 29,
+        "unique_gt": 56
+      },
+      "strict_eight": {
+        "by_class": {
+          "animal": 10,
+          "ball": 2,
+          "seat": 5
+        },
+        "by_iou": [
+          4,
+          4,
+          3,
+          2,
+          1,
+          4,
+          4,
+          4,
+          3,
+          2
+        ],
+        "fresh71_unique_gt": 13,
+        "scenes": 12,
+        "unique_gt": 17
+      },
+      "strict_oldfour": {
+        "by_class": {
+          "car": 4,
+          "person": 35
+        },
+        "by_iou": [
+          1,
+          1,
+          1,
+          3,
+          3,
+          9,
+          12,
+          13,
+          7,
+          6
+        ],
+        "fresh71_unique_gt": 25,
+        "scenes": 20,
+        "unique_gt": 39
+      },
+      "wrong_class_eight": {
+        "by_class": {
+          "seat": 1
+        },
+        "by_iou": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 1,
+        "scenes": 1,
+        "unique_gt": 1
+      },
+      "wrong_class_repair": {
+        "by_class": {
+          "seat": 1
+        },
+        "by_iou": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 1,
+        "scenes": 1,
+        "unique_gt": 1
+      }
+    },
+    "T": {
+      "one_to_one_all": {
+        "by_class": {
+          "animal": 120,
+          "ball": 4,
+          "bicycle": 13,
+          "boat": 7,
+          "car": 46,
+          "garbage can": 5,
+          "light": 2,
+          "person": 311,
+          "seat": 33,
+          "sign": 12,
+          "tricycle": 1,
+          "uav": 1
+        },
+        "by_iou": [
+          555,
+          520,
+          488,
+          447,
+          405,
+          344,
+          276,
+          183,
+          104,
+          26
+        ],
+        "fresh71_unique_gt": 386,
+        "scenes": 92,
+        "unique_gt": 555
+      },
+      "orig14_missing": {
+        "by_class": {},
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 0,
+        "unique_gt": 0
+      },
+      "orig14_reproduced": {
+        "by_class": {
+          "animal": 9,
+          "ball": 3,
+          "garbage can": 1,
+          "seat": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "fresh71_unique_gt": 10,
+        "scenes": 13,
+        "unique_gt": 14
+      },
+      "score": {
+        "by_class": {
+          "animal": 21.67827000393048,
+          "ball": 23.365603226989368,
+          "bicycle": 15.107125724936733,
+          "boat": 12.293316831683168,
+          "car": 20.11282313356174,
+          "garbage can": 6.718974197287044,
+          "light": 0.1045104510451045,
+          "person": 32.06393357462209,
+          "seat": 21.735942300935037,
+          "sign": 4.222478248419391,
+          "tricycle": 49.504950495049506,
+          "uav": 20.198019801980198
+        },
+        "by_iou": {
+          "0.50": 35.74735297925347,
+          "0.55": 34.17251073791297,
+          "0.60": 32.67230579391022,
+          "0.65": 29.052509417529095,
+          "0.70": 25.67233330097938,
+          "0.75": 14.180898545405515,
+          "0.80": 8.98808844831045,
+          "0.85": 5.346497293320083,
+          "0.90": 3.2041039382713863,
+          "0.95": 0.21835620380730017
+        },
+        "mAP50_95": 18.925495665869988
+      },
+      "strict_all": {
+        "by_class": {
+          "animal": 15,
+          "ball": 3,
+          "car": 3,
+          "garbage can": 1,
+          "person": 30,
+          "seat": 4
+        },
+        "by_iou": [
+          5,
+          5,
+          2,
+          4,
+          7,
+          7,
+          11,
+          15,
+          13,
+          9
+        ],
+        "fresh71_unique_gt": 39,
+        "scenes": 36,
+        "unique_gt": 56
+      },
+      "strict_eight": {
+        "by_class": {
+          "animal": 15,
+          "ball": 3,
+          "garbage can": 1,
+          "seat": 4
+        },
+        "by_iou": [
+          4,
+          4,
+          2,
+          2,
+          2,
+          3,
+          4,
+          5,
+          5,
+          6
+        ],
+        "fresh71_unique_gt": 17,
+        "scenes": 19,
+        "unique_gt": 23
+      },
+      "strict_oldfour": {
+        "by_class": {
+          "car": 3,
+          "person": 30
+        },
+        "by_iou": [
+          1,
+          1,
+          0,
+          2,
+          5,
+          4,
+          7,
+          10,
+          8,
+          3
+        ],
+        "fresh71_unique_gt": 22,
+        "scenes": 19,
+        "unique_gt": 33
+      },
+      "wrong_class_eight": {
+        "by_class": {
+          "animal": 1,
+          "seat": 1
+        },
+        "by_iou": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 2,
+        "scenes": 2,
+        "unique_gt": 2
+      },
+      "wrong_class_repair": {
+        "by_class": {
+          "animal": 1,
+          "seat": 1
+        },
+        "by_iou": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 2,
+        "scenes": 2,
+        "unique_gt": 2
+      }
+    }
+  },
+  "audit_private_sha256": "e129ada42c618f256528fbe77e775415fc0210bd203363dffb161f9a5396beaf",
+  "edge_offsets": [
+    -0.036297188016097715,
+    -0.02620667199331408,
+    0.037760159200533196,
+    0.03034095557758547
+  ],
+  "eval_images": 96,
+  "fresh_scenes": 71,
+  "full_train1400": false,
+  "gt": 825,
+  "h600_read": false,
+  "head79_Q_weight_abs_max": 0.012378813107979614,
+  "head_sha256": "17ec29e00425922f3e2c7595839df3f887c297e910d43a76a0115b81a584b396",
+  "historical_14": {
+    "by_class": {
+      "animal": 9,
+      "ball": 3,
+      "garbage can": 1,
+      "seat": 1
+    },
+    "by_iou": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      2,
+      3,
+      4,
+      5
+    ],
+    "fresh71_unique_gt": 10,
+    "scenes": 13,
+    "unique_gt": 14
+  },
+  "history_floor_B96_min": {
+    "D": 0.00321605964563787,
+    "F": 0.005220125429332256,
+    "R": 0.0017137527465820312
+  },
+  "history_replay": {
+    "HT_atol_1e8": 0,
+    "HT_same_class_ordinals": 39,
+    "HT_same_shape": 95,
+    "HT_shape_mismatch": 1,
+    "H_atol_1e8": 0,
+    "H_same_class_ordinals": 39,
+    "H_same_shape": 95,
+    "H_shape_mismatch": 1,
+    "L_atol_1e8": 0,
+    "L_same_class_ordinals": 82,
+    "L_same_shape": 96,
+    "O_atol_1e8": 0,
+    "O_same_class_ordinals": 27,
+    "O_same_shape": 95,
+    "O_shape_mismatch": 1,
+    "T_atol_1e8": 0,
+    "T_same_class_ordinals": 27,
+    "T_same_shape": 95,
+    "T_shape_mismatch": 1
+  },
+  "hybrid_top100_oldfour_seats": {
+    "H": 2571,
+    "HT": 2571,
+    "same_ordered_class_sequence_frames": 96
+  },
+  "max_replay_drift_numeric": {
+    "H": 9.0,
+    "HT": 9.0,
+    "L": 6.0,
+    "O": 10.0,
+    "T": 10.0
+  },
+  "n4_0_sha256": "cf5bad6838a430fef6587c64c709d26fea009baecfe23368dac3f8ffab0e547a",
+  "no_forward": true,
+  "old_geometry_missing": [
+    38,
+    53,
+    71,
+    100,
+    141,
+    200,
+    291,
+    422,
+    558,
+    706
+  ],
+  "outcome": "N4_FAIR_B96_GEOMETRY_AND_CLASSIFIER_COMPLETE",
+  "pairs": {
+    "H-O": {
+      "mAP_pp": 1.3534913677405278,
+      "old4_gained": {
+        "by_class": {
+          "boat": 2,
+          "car": 6,
+          "person": 3
+        },
+        "by_iou": [
+          8,
+          8,
+          10,
+          8,
+          8,
+          8,
+          6,
+          5,
+          2,
+          1
+        ],
+        "fresh71_unique_gt": 9,
+        "scenes": 8,
+        "unique_gt": 11
+      },
+      "old4_lost": {
+        "by_class": {
+          "bicycle": 7,
+          "boat": 1,
+          "car": 7,
+          "person": 11
+        },
+        "by_iou": [
+          14,
+          7,
+          6,
+          8,
+          7,
+          6,
+          4,
+          1,
+          1,
+          0
+        ],
+        "fresh71_unique_gt": 13,
+        "scenes": 19,
+        "unique_gt": 26
+      },
+      "semantic_gained": {
+        "by_class": {
+          "car": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 1,
+        "scenes": 1,
+        "unique_gt": 1
+      },
+      "semantic_lost": {
+        "by_class": {},
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 0,
+        "unique_gt": 0
+      },
+      "strict_eight_gained": {
+        "by_class": {},
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 0,
+        "unique_gt": 0
+      },
+      "strict_eight_lost": {
+        "by_class": {},
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 0,
+        "unique_gt": 0
+      },
+      "strict_gained": {
+        "by_class": {
+          "car": 1,
+          "person": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 2,
+        "scenes": 2,
+        "unique_gt": 2
+      },
+      "strict_lost": {
+        "by_class": {
+          "person": 1
+        },
+        "by_iou": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 1,
+        "unique_gt": 1
+      }
+    },
+    "HT-H": {
+      "mAP_pp": 1.0940732493641114,
+      "old4_gained": {
+        "by_class": {},
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 0,
+        "unique_gt": 0
+      },
+      "old4_lost": {
+        "by_class": {},
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 0,
+        "unique_gt": 0
+      },
+      "semantic_gained": {
+        "by_class": {
+          "animal": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 1,
+        "scenes": 1,
+        "unique_gt": 1
+      },
+      "semantic_lost": {
+        "by_class": {},
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 0,
+        "unique_gt": 0
+      },
+      "strict_eight_gained": {
+        "by_class": {
+          "animal": 9,
+          "ball": 3,
+          "garbage can": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "fresh71_unique_gt": 10,
+        "scenes": 12,
+        "unique_gt": 13
+      },
+      "strict_eight_lost": {
+        "by_class": {
+          "animal": 7,
+          "seat": 2
+        },
+        "by_iou": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          2,
+          2,
+          2,
+          1
+        ],
+        "fresh71_unique_gt": 7,
+        "scenes": 8,
+        "unique_gt": 9
+      },
+      "strict_gained": {
+        "by_class": {
+          "animal": 9,
+          "ball": 3,
+          "garbage can": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "fresh71_unique_gt": 10,
+        "scenes": 12,
+        "unique_gt": 13
+      },
+      "strict_lost": {
+        "by_class": {
+          "animal": 7,
+          "seat": 2
+        },
+        "by_iou": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          2,
+          2,
+          2,
+          1
+        ],
+        "fresh71_unique_gt": 7,
+        "scenes": 8,
+        "unique_gt": 9
+      }
+    },
+    "HT-T": {
+      "mAP_pp": 0.9819248618486327,
+      "old4_gained": {
+        "by_class": {
+          "bicycle": 3,
+          "boat": 4,
+          "car": 15,
+          "person": 102
+        },
+        "by_iou": [
+          11,
+          15,
+          14,
+          16,
+          17,
+          23,
+          31,
+          32,
+          22,
+          20
+        ],
+        "fresh71_unique_gt": 82,
+        "scenes": 39,
+        "unique_gt": 124
+      },
+      "old4_lost": {
+        "by_class": {
+          "bicycle": 8,
+          "boat": 2,
+          "car": 25,
+          "person": 119
+        },
+        "by_iou": [
+          22,
+          17,
+          20,
+          27,
+          32,
+          34,
+          37,
+          18,
+          18,
+          7
+        ],
+        "fresh71_unique_gt": 91,
+        "scenes": 46,
+        "unique_gt": 154
+      },
+      "semantic_gained": {
+        "by_class": {
+          "car": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 1,
+        "scenes": 1,
+        "unique_gt": 1
+      },
+      "semantic_lost": {
+        "by_class": {},
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 0,
+        "unique_gt": 0
+      },
+      "strict_eight_gained": {
+        "by_class": {},
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 0,
+        "unique_gt": 0
+      },
+      "strict_eight_lost": {
+        "by_class": {},
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 0,
+        "unique_gt": 0
+      },
+      "strict_gained": {
+        "by_class": {
+          "car": 5,
+          "person": 25
+        },
+        "by_iou": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          6,
+          9,
+          9,
+          4,
+          6
+        ],
+        "fresh71_unique_gt": 20,
+        "scenes": 18,
+        "unique_gt": 30
+      },
+      "strict_lost": {
+        "by_class": {
+          "car": 2,
+          "person": 16
+        },
+        "by_iou": [
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          3,
+          5,
+          5,
+          3
+        ],
+        "fresh71_unique_gt": 12,
+        "scenes": 14,
+        "unique_gt": 18
+      }
+    },
+    "LC-L": {
+      "mAP_pp": 1.4976788092856594,
+      "old4_gained": {
+        "by_class": {
+          "bicycle": 5,
+          "boat": 3,
+          "car": 21,
+          "person": 117
+        },
+        "by_iou": [
+          12,
+          10,
+          15,
+          20,
+          24,
+          28,
+          34,
+          17,
+          17,
+          6
+        ],
+        "fresh71_unique_gt": 86,
+        "scenes": 44,
+        "unique_gt": 146
+      },
+      "old4_lost": {
+        "by_class": {
+          "bicycle": 3,
+          "boat": 2,
+          "car": 10,
+          "person": 101
+        },
+        "by_iou": [
+          5,
+          7,
+          5,
+          8,
+          9,
+          16,
+          26,
+          27,
+          20,
+          19
+        ],
+        "fresh71_unique_gt": 75,
+        "scenes": 38,
+        "unique_gt": 116
+      },
+      "semantic_gained": {
+        "by_class": {
+          "animal": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 1,
+        "scenes": 1,
+        "unique_gt": 1
+      },
+      "semantic_lost": {
+        "by_class": {},
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 0,
+        "unique_gt": 0
+      },
+      "strict_eight_gained": {
+        "by_class": {
+          "animal": 9,
+          "ball": 3,
+          "garbage can": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "fresh71_unique_gt": 10,
+        "scenes": 12,
+        "unique_gt": 13
+      },
+      "strict_eight_lost": {
+        "by_class": {
+          "animal": 7,
+          "seat": 2
+        },
+        "by_iou": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          2,
+          2,
+          2,
+          1
+        ],
+        "fresh71_unique_gt": 7,
+        "scenes": 8,
+        "unique_gt": 9
+      },
+      "strict_gained": {
+        "by_class": {
+          "animal": 9,
+          "ball": 3,
+          "car": 2,
+          "garbage can": 1,
+          "person": 15
+        },
+        "by_iou": [
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          5,
+          8,
+          9,
+          8
+        ],
+        "fresh71_unique_gt": 21,
+        "scenes": 25,
+        "unique_gt": 30
+      },
+      "strict_lost": {
+        "by_class": {
+          "animal": 7,
+          "car": 4,
+          "person": 25,
+          "seat": 2
+        },
+        "by_iou": [
+          1,
+          0,
+          2,
+          1,
+          0,
+          6,
+          10,
+          10,
+          6,
+          7
+        ],
+        "fresh71_unique_gt": 25,
+        "scenes": 24,
+        "unique_gt": 38
+      }
+    },
+    "O-L": {
+      "mAP_pp": 2.5120936875795046,
+      "old4_gained": {
+        "by_class": {
+          "car": 2,
+          "person": 4
+        },
+        "by_iou": [
+          3,
+          2,
+          1,
+          2,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 3,
+        "scenes": 4,
+        "unique_gt": 6
+      },
+      "old4_lost": {
+        "by_class": {
+          "bicycle": 1,
+          "car": 1,
+          "person": 1
+        },
+        "by_iou": [
+          2,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "fresh71_unique_gt": 2,
+        "scenes": 3,
+        "unique_gt": 3
+      },
+      "semantic_gained": {
+        "by_class": {},
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 0,
+        "unique_gt": 0
+      },
+      "semantic_lost": {
+        "by_class": {},
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 0,
+        "unique_gt": 0
+      },
+      "strict_eight_gained": {
+        "by_class": {
+          "seat": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 1,
+        "unique_gt": 1
+      },
+      "strict_eight_lost": {
+        "by_class": {},
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 0,
+        "unique_gt": 0
+      },
+      "strict_gained": {
+        "by_class": {
+          "seat": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 1,
+        "unique_gt": 1
+      },
+      "strict_lost": {
+        "by_class": {},
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 0,
+        "unique_gt": 0
+      }
+    },
+    "T-LC": {
+      "mAP_pp": 2.4800546335498517,
+      "old4_gained": {
+        "by_class": {
+          "car": 2,
+          "person": 1
+        },
+        "by_iou": [
+          1,
+          2,
+          1,
+          1,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 3,
+        "scenes": 1,
+        "unique_gt": 3
+      },
+      "old4_lost": {
+        "by_class": {
+          "bicycle": 1,
+          "person": 1
+        },
+        "by_iou": [
+          2,
+          2,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 1,
+        "scenes": 2,
+        "unique_gt": 2
+      },
+      "semantic_gained": {
+        "by_class": {},
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 0,
+        "unique_gt": 0
+      },
+      "semantic_lost": {
+        "by_class": {},
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 0,
+        "unique_gt": 0
+      },
+      "strict_eight_gained": {
+        "by_class": {
+          "seat": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 1,
+        "unique_gt": 1
+      },
+      "strict_eight_lost": {
+        "by_class": {},
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 0,
+        "unique_gt": 0
+      },
+      "strict_gained": {
+        "by_class": {
+          "person": 1,
+          "seat": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 1,
+        "scenes": 2,
+        "unique_gt": 2
+      },
+      "strict_lost": {
+        "by_class": {},
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 0,
+        "unique_gt": 0
+      }
+    },
+    "T-O": {
+      "mAP_pp": 1.4656397552560065,
+      "old4_gained": {
+        "by_class": {
+          "bicycle": 5,
+          "boat": 3,
+          "car": 23,
+          "person": 116
+        },
+        "by_iou": [
+          11,
+          10,
+          15,
+          19,
+          25,
+          29,
+          35,
+          17,
+          17,
+          7
+        ],
+        "fresh71_unique_gt": 88,
+        "scenes": 45,
+        "unique_gt": 147
+      },
+      "old4_lost": {
+        "by_class": {
+          "bicycle": 3,
+          "boat": 2,
+          "car": 10,
+          "person": 103
+        },
+        "by_iou": [
+          6,
+          7,
+          5,
+          8,
+          9,
+          16,
+          27,
+          27,
+          20,
+          19
+        ],
+        "fresh71_unique_gt": 75,
+        "scenes": 38,
+        "unique_gt": 118
+      },
+      "semantic_gained": {
+        "by_class": {
+          "animal": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 1,
+        "scenes": 1,
+        "unique_gt": 1
+      },
+      "semantic_lost": {
+        "by_class": {},
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fresh71_unique_gt": 0,
+        "scenes": 0,
+        "unique_gt": 0
+      },
+      "strict_eight_gained": {
+        "by_class": {
+          "animal": 9,
+          "ball": 3,
+          "garbage can": 1
+        },
+        "by_iou": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "fresh71_unique_gt": 10,
+        "scenes": 12,
+        "unique_gt": 13
+      },
+      "strict_eight_lost": {
+        "by_class": {
+          "animal": 7,
+          "seat": 2
+        },
+        "by_iou": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          2,
+          2,
+          2,
+          1
+        ],
+        "fresh71_unique_gt": 7,
+        "scenes": 8,
+        "unique_gt": 9
+      },
+      "strict_gained": {
+        "by_class": {
+          "animal": 9,
+          "ball": 3,
+          "car": 2,
+          "garbage can": 1,
+          "person": 16
+        },
+        "by_iou": [
+          1,
+          0,
+          0,
+          0,
+          3,
+          0,
+          5,
+          8,
+          9,
+          8
+        ],
+        "fresh71_unique_gt": 22,
+        "scenes": 26,
+        "unique_gt": 31
+      },
+      "strict_lost": {
+        "by_class": {
+          "animal": 7,
+          "car": 4,
+          "person": 25,
+          "seat": 2
+        },
+        "by_iou": [
+          1,
+          0,
+          2,
+          1,
+          0,
+          6,
+          10,
+          10,
+          6,
+          7
+        ],
+        "fresh71_unique_gt": 25,
+        "scenes": 24,
+        "unique_gt": 38
+      }
+    }
+  },
+  "scene_overlap": 0,
+  "source_sha256": "7d5eed096e464c6afd1b2ff13786c14f582cd1718247213e3bfb4578410c88ec",
+  "train_images": 79,
+  "wall_s": 7.638777611020487
+}
