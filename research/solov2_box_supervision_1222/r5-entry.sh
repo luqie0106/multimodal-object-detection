@@ -19,10 +19,11 @@ train)
  for n in 0700 0600 0500 0400 0300 0200 0100 0032; do
   if [[ -s "$job/train/step-$n.json" ]]; then load=(--load "$job/train/step-$n.pt"); break; fi
  done
- exec "$py" -Bu "$d/solo.py" train --device cuda --out "$job/train" "${load[@]}" ;;
+ exec "$py" -Bu "$d/r5_formal.py" train --device cuda --out "$job/train" "${load[@]}" ;;
 export)
  test -s "$job/train/training-complete.json" && test -s "$job/train/step-0700.json"
  if [[ -s "$job/out/export-complete.json" ]]; then exit 0; fi
- exec "$py" -Bu "$d/solo.py" export --device cuda --load "$job/train/step-0700.pt" --out "$job/out" ;;
+ "$py" -Bu "$d/solo.py" export --device cuda --load "$job/train/step-0700.pt" --out "$job/out"
+ "$py" -c 'import json,sys,hashlib;from pathlib import Path;p=Path(sys.argv[1]);q=Path(sys.argv[2]);d=json.loads(p.read_text());assert d["images"]==600 and sum(1 for _ in p.parent.glob("*.json.gz"))==600; f=q.open("x");json.dump(dict(outcome="SOLO_E1_TRIPLET_BLIND_EXPORT_COMPLETE",images=600,receipt_sha256=hashlib.sha256(p.read_bytes()).hexdigest()),f);f.close()' "$job/out/export-complete.json" "$job/r5-complete.json" ;;
 *) exit 64 ;;
 esac
