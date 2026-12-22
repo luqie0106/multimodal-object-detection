@@ -1,0 +1,67 @@
+{
+ "recovered": true,
+ "update": 2,
+ "independent_step1_reader": {
+  "sha": "f986d2f8538123c2a275ee2597578f3f8e5c4e42bdac79840b729c8e6ab1efe5",
+  "step": 1,
+  "cursor": 2,
+  "optimizers": {
+   "H": 4,
+   "S": 4,
+   "T": 4
+  }
+ },
+ "post_second_update_online_ema_hashes": {
+  "H": [
+   "604d22159f5892ef65358b63c7b3437e0eec8a0fbf91e57ab2fd5d616b297fbc",
+   "e00e3597a196a0a3a2b5ecd4cdebb6366bf9f09de58c06beb9972a2978405e39"
+  ],
+  "S": [
+   "2741cc05a1ebd78cc29a52b429732db73b2150b87bca9602a6feccebeda3a7fc",
+   "fa05178a1a1b33c881d64cb18069fdc297435ee3e34f56a983a51b9b88d82753"
+  ],
+  "T": [
+   "83b1f413a20bda50d811616f68dea76b96721995582bbe3555a001dfbcde5e2a",
+   "25e4f17319e77a73b8e26db91660a215f62df6c6e06ca6be4a614109a4e730ae"
+  ]
+ },
+ "second_step": {
+  "H": {
+   "loss": 3.36580491065979,
+   "grad_norm": 4.026309490203857,
+   "supervised": 248,
+   "lr": 9.999979857965228e-05
+  },
+  "S": {
+   "loss": 3.0576424598693848,
+   "grad_norm": 3.1453208923339844,
+   "supervised": 19,
+   "lr": 9.999979857965228e-05
+  },
+  "T": {
+   "loss": 3.0662131309509277,
+   "grad_norm": 3.177854299545288,
+   "supervised": 19,
+   "lr": 9.999979857965228e-05
+  },
+  "native": {
+   "F12": [
+    300,
+    300
+   ],
+   "O": [
+    300,
+    300
+   ],
+   "S": [
+    300,
+    300
+   ],
+   "T": [
+    300,
+    300
+   ]
+  }
+ },
+ "crop_seconds": 9.11599824699806
+}
