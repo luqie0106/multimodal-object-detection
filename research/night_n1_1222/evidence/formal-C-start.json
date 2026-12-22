@@ -1,0 +1,75 @@
+{
+  "status": {
+    "physical_position": 356,
+    "id": "dot-night-1222-n1-freeanchor-c",
+    "stage": 0,
+    "status": "running",
+    "actual_start_beijing": "2026-12-22T22:33:32+08:00"
+  },
+  "updates_read": 389,
+  "target_successful_updates": 8400,
+  "first32": {
+    "assurance": "independent generation readback",
+    "checkpoint_sha256": "fe5ab608f2e5cf18b0271f392b667e84c71846de64533af08b2b4271342a7c89",
+    "peak_reserved": 719323136,
+    "rate_warm_updates_seconds": [
+      0.16498032299568877,
+      0.16045243298867717,
+      0.13699397799791768,
+      0.1590665769763291,
+      0.16468476998852566,
+      0.15650500997435302,
+      0.1625099260127172,
+      0.15960143896518275,
+      0.1586930979974568,
+      0.16058841801714152,
+      0.16147180198458955,
+      0.15717309102183208,
+      0.15924406005069613,
+      0.15922537504229695,
+      0.11162433499703184,
+      0.15785197302466258,
+      0.15828473202418536,
+      0.1580215300200507,
+      0.15844453097088262,
+      0.13674729701597244,
+      0.159765365999192,
+      0.1335357619682327,
+      0.15693040698533878,
+      0.16086481499951333,
+      0.15694365202216431,
+      0.1367317370022647,
+      0.18311915203230456
+    ],
+    "successful_updates": 32
+  },
+  "verified_step32": {
+    "arm": "C",
+    "bytes": 5395873,
+    "cursor": 64,
+    "ema": "d2399363ddf3605e6a9a3c0f997ea5ad0e4962cf4757a1b7d55e3fc39cc47d6e",
+    "group_tensors": {
+      "last": 4
+    },
+    "independent_cpu_read": true,
+    "mode": "formal",
+    "model_before_train": "c1be0a8823ea325cee2cc46a73101f73d8721eaa4d775b7c262124998e1dfac0",
+    "optimizer_states": 4,
+    "parent_head": "ef01151db9edf6c19c0423420d5563581bcac017359b68498e8d626056f7a93d",
+    "program": "19c8693c57a76b5c1bc0364465e13658d52d5943bf130cc25e467c08ce60446d",
+    "raw": "c42da6b526d76a3c5d495f05b47e9cc8ee34a67030ab902faf18b0bb640ffbd6",
+    "sha256": "fe5ab608f2e5cf18b0271f392b667e84c71846de64533af08b2b4271342a7c89",
+    "step": 32
+  },
+  "independent_cpu_receipt_sha256": "15e758a767c12f47e6b8ce9528be16f4218d536e01f6663f07037c4331299946",
+  "first32_receipt_sha256": "f2be69f5605c23a93d48ebd4505b3aaf626e464cb515bd1576ef0b9902185648",
+  "live_pointer": {
+    "checkpoint_bytes": 5395873,
+    "checkpoint_sha256": "fe5ab608f2e5cf18b0271f392b667e84c71846de64533af08b2b4271342a7c89",
+    "outcome": "CHECKPOINT_COMMITTED",
+    "stage": "C-fit",
+    "step": 32,
+    "task_id": "dot-night-1222-n1-freeanchor-c"
+  },
+  "source": "actual N1 C formal equal-dose last-convolution control; new parent, not smoke"
+}
