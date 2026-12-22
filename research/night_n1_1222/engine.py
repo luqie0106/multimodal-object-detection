@@ -259,7 +259,7 @@ def generate(n,param,ema,path,arm,mode,j,ref,limit):
  assert hstate((k,t) for k,t in param.items())==ref['ema']
  out=path/('export' if limit==600 else 'native');out.mkdir(exist_ok=True);hh={};total=0;nonempty=0
  for r in ob[:limit]:
-  if pause():raise RuntimeError('operator pause during native export; durable shards preserved')
+  if pause():print('R5 pause; durable native shards preserved',flush=True); raise SystemExit(75)
   safety('cpu' if mode=='cpu' else 'cuda');stem=r[0];p=out/(stem+'.json.gz')
   if p.exists():
    z=json.loads(gzip.decompress(p.read_bytes()))
@@ -331,7 +331,7 @@ def run():
   assert start==end and prev['sha256']==read(path/'admission.json')['checkpoint_sha256'];return
  samples=[]
  for j in range(start,end):
-  if pause():raise RuntimeError('operator/systemd pause; last independent verified generation preserved')
+  if pause():print('R5 pause; last independently verified generation preserved',flush=True); raise SystemExit(75)
   safety(dev)
   sl=slice(2*j,2*j+2);row=[full[i] for i in order[sl]]
   diag=(j in (0,1,31) or (j+1)%700==0)
