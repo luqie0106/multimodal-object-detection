@@ -201,10 +201,12 @@ def formal_admission(args,a):
         assert not (prev/'train/fit-rolling.json').exists() and not (prev/'first-update-committed.json').exists() and not (prev/'steps.jsonl').exists()
     return j
 
-def b_smoke_permit(args):
+def smoke_permit(args):
     p=D/'automation/smoke-permits'/(args.task_id+'.json');j=rd(p)
     assert j['schema']=='N3_R5_SMOKE_ADMISSION_V1' and j['status']=='ADMITTED_SMOKE'
-    assert j['phase']=='b' and j['authorization']==AUTH and j['task_id']==args.task_id and j['group_id']=='dot-night-1222-n3-reppoints-b'
+    assert j['phase']==args.phase and j['authorization']==AUTH and j['task_id']==args.task_id and j['group_id']=='dot-night-1222-n3-reppoints-'+args.phase
+    a=path('cpu',args.phase)/'admission.json'
+    assert C.sha(a)==j['cpu_admission_sha256'] and rd(a)['outcome']=='COMPLETE' and rd(a)['effective_updates']==2
     return j
 def reference_class(mode,phase,args,admission=None):
  if phase=='a':return None,{'kind':'old_A700','artifact_sha256':C.ADAPT}
@@ -219,7 +221,7 @@ def reference_class(mode,phase,args,admission=None):
   assert meta['step']==C.STEPS and finished['checkpoint_sha256']==meta['checkpoint_sha256'];outside='formal'
   terminal=rd(a/'gpu-terminal.json')
   assert terminal['outcome']=='COMPLETE' and terminal['native_task_id']==finished['native_task_id'] and terminal['checkpoint_sha256']==meta['checkpoint_sha256']
-  decision=admission if mode=='formal' else b_smoke_permit(args)
+  decision=admission
   assert decision['formal_c_final_sha256']==meta['checkpoint_sha256']
   assert decision['formal_a_terminal_sha256']==C.sha(a/'gpu-terminal.json')
   assert decision['scientific_receipt_sha256']==C.sha(D/'analysis/n3a-decision.json')
@@ -358,10 +360,10 @@ def run():
   if verb=='fit' and not resume:assert not (path(mode,phase)/'train-complete.json').exists(),'a completed group must never refit'
   permit=formal_admission(args,a)
  else:
-  permit=None
   assert not args.directory and not args.terminal and not args.priority_file
   assert verb in ('pilot1','pilot2')
   assert mode=='cpu' or task=='dot-night-1222-n3-rp9-cuda-admit-'+phase
+  permit=smoke_permit(args) if mode=='smoke' else None
   a=path(mode,phase)
  a.mkdir(parents=True,exist_ok=True)
  dev='cpu' if mode=='cpu' else 'cuda'

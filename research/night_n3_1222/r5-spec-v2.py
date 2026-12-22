@@ -1,0 +1,32 @@
+"""Render guarded N3 R5 specs. This script never writes queue state."""
+import argparse,json
+from pathlib import Path
+H=Path.home(); R=H/'projects/mmd';D=H/'.local/share/mmd-q-ssd-20261221/cli-night-1222/n3-reppoints'
+AUTH='Sentinel_f7544aad2c0c8191aed145035d4a9ce9: N3a approved, N3b conditional; no running time cutoff'
+def spec(m,p,after,attempt=0):
+    assert 0<=attempt<=99
+    group='dot-night-1222-n3-reppoints-'+p
+    idx=f'{attempt:02d}'
+    if m=='smoke':
+        assert not attempt
+        task='dot-night-1222-n3-rp9-cuda-admit-'+p
+        d=D/m/p/'r5';terminal=D/m/p/'admission.json';modes=('pilot1','pilot2')
+    else:
+        task=group+(f'-r{idx}' if attempt else '')
+        d=D/m/p/f'attempt-r{idx}'/'train';terminal=d.parent/'gpu-terminal.json';modes=('fit','export')
+        prior='dot-night-1222-n3-rp9-cuda-admit-'+p
+        if prior not in after:after=[*after,prior]
+    rows=[]
+    for a in modes:
+        sid=p.upper()+'-'+a
+        def cmd(argument):return ['/bin/bash',str(D/'code/r5-entry-v2.sh'),p,m,argument,task,sid,idx]
+        v={'name':sid,'argv':cmd(a),'resume_argv':cmd(a if m=='smoke' else a+'-resume')}
+        if m=='formal':v['restart_checkpoint']={'receipt':a+'-rolling.json','generation_prefix':'step-','exit_codes':[-9]}
+        rows.append(v)
+    return {'id':task,'authorized':True,'authorization':AUTH,'directory':str(d),'cwd':str(R),'gpu':True,
+            'after':after,'requires_artifacts':[],'env':dict(CUDA_VISIBLE_DEVICES='0',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',PYTHONDONTWRITEBYTECODE='1'),
+            'stages':rows,'terminal_receipt':str(terminal),'complete_outcomes':['COMPLETE']}
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=('smoke','formal'));p.add_argument('phase',choices=('a','b'))
+    p.add_argument('--after',action='append',default=[]);p.add_argument('--attempt',type=int,default=0);z=p.parse_args()
+    print(json.dumps(spec(z.mode,z.phase,z.after,z.attempt),indent=2))
