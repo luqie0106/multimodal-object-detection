@@ -7,8 +7,11 @@ def sha(p):
  with p.open('rb') as f:
   while b:=f.read(4<<20):h.update(b)
  return h.hexdigest()
+def _scalar(x):
+ if type(x).__module__.startswith('numpy') and getattr(x,'ndim',1)==0:return x.item()
+ raise TypeError(type(x).__name__)
 def save(p,v):
- b=json.dumps(v,allow_nan=False,sort_keys=True,separators=(',',':')).encode();b=gzip.compress(b,mtime=0) if p.suffix=='.gz' else b
+ b=json.dumps(v,default=_scalar,allow_nan=False,sort_keys=True,separators=(',',':')).encode();b=gzip.compress(b,mtime=0) if p.suffix=='.gz' else b
  if p.exists():assert p.read_bytes()==b;return
  t=p.with_suffix('.part')
  with t.open('xb') as f:f.write(b);f.flush();os.fsync(f.fileno())

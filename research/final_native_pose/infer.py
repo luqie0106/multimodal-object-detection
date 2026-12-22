@@ -10,8 +10,10 @@ def run():
  from modules.keypoints import extract_keypoints,group_keypoints,BODY_PARTS_PAF_IDS
  torch.set_num_threads(1);cv2.setNumThreads(1)
  net=PoseEstimationWithMobileNet().eval()
- f=D/'checkpoint_iter_370000.pth';ck=torch.load(f,map_location='cpu',weights_only=True);state=ck['state_dict'];net.load_state_dict(state,strict=True);assert all(n in state for n,_ in net.named_parameters());del ck,state
- t=time.monotonic();meta={'source_commit':UP,'weight_sha':sha(f),'source':{n:sha(maps/n) for n in ('models/with_mobilenet.py','modules/conv.py','modules/keypoints.py')},'parameters':sum(p.numel() for p in net.parameters())}
+ f=D/'checkpoint_iter_370000.pth';ck=torch.load(f,map_location='cpu',weights_only=True);state=ck['state_dict'];target=net.state_dict();dropped=set(state)-set(target)
+ assert all(i.startswith(('refinement_stages.1.','refinement_stages.2.')) for i in dropped) and all(n in state and state[n].shape==t.shape for n,t in target.items())
+ net.load_state_dict({n:state[n] for n in target},strict=True);del ck,state,target
+ t=time.monotonic();meta={'source_commit':UP,'weight_sha':sha(f),'source':{n:sha(maps/n) for n in ('models/with_mobilenet.py','modules/conv.py','modules/keypoints.py')},'donor_extra_official_train_refinement_tensors':len(dropped),'official_demo_refinement_stages':1,'parameters':sum(p.numel() for p in net.parameters())}
  assert len(set(i for a in BODY_PARTS_PAF_IDS for i in a))==38
  for tag in ('A','B'):
   rec={};q=D/tag;q.mkdir(exist_ok=True)
