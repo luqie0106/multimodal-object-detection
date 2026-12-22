@@ -12,7 +12,7 @@ def jsonable(o):return o.item() if isinstance(o,np.generic) else list(o)
 
 safe=json.loads((P.parent/'d-thermal-r18-20261222/payload/b700-image-only.json').read_bytes());sel={}
 for im in sorted(safe['images'],key=lambda z:hashlib.sha256(('46|'+z['file_name']).encode()).digest()):sel.setdefault(str(safe['scenes'][Path(im['file_name']).stem]),Path(im['file_name']).stem)
-stems=list(sel.values())[:96];bank={};hashes={}
+stems=list(sel.values())[:96];bank={};hashes={};occupancy={z:defaultdict(list) for z in ('M','C')}
 for tag in ('M','C'):
  rp=P/('before-'+tag+'.json');z=json.loads(rp.read_bytes());assert not z['B_labels_read'] and list(z['shards'])==stems;hashes[tag]=sha(rp)
  mapped={int(a):int(b) for a,b in z['mapping'].items()};bank[tag]={};bank[tag+'S']={};bank[tag+'R']={}
@@ -21,7 +21,7 @@ for tag in ('M','C'):
   boxes=[]
   for row,item in zip(obj['rows'],obj['audit']):
    j,orig,x,y,xx,yy,prob,mask,area=item;rr=[mapped[orig],(x+xx)/(2*w),(y+yy)/(2*hgt),(xx-x)/w,(yy-y)/hgt,prob*mask];assert np.allclose(row,rr,rtol=0,atol=1e-15) and 1<=area<=(yy-y)*(xx-x)
-   boxes.append(E.Box(int(rr[0]),tuple(rr[1:5]),float(rr[5])))
+   occupancy[tag][int(mapped[orig])].append(area/((yy-y)*(xx-x)));boxes.append(E.Box(int(rr[0]),tuple(rr[1:5]),float(rr[5])))
   bank[tag][s]=boxes;bank[tag+'S'][s]=[E.Box(q.category,(1-q.xywh[0],*q.xywh[1:]),q.confidence) for q in boxes];bank[tag+'R'][s]=[q for q in boxes if q.category not in ((8,9) if tag=='M' else (7,))]
 outseal=P/'before-labels.json'
 if not outseal.exists():outseal.write_text(json.dumps({'B_labels_read':False,'B':96,'source_seals':hashes},indent=2))
@@ -78,5 +78,5 @@ for k in bank:
     a=np.array([[ak['per_class'][c]['by_iou'][f'{t:.2f}'] for t in TT] for c in E.CLASSES]);assert a.shape==(12,10) and abs(a.mean()-ak['mAP50-95'])<1e-10
     ap[k]={'mAP':a.mean()*100,'class_AP':dict(zip(E.CLASSES,(a.mean(1)*100).tolist()))}
     tot[k]={'raw_rows':rows[k],'top100_rows':r_top[k],'native_TP_at_t':w[k].sum(0).tolist(),'unmatched_top100_at_t':(r_top[k]-w[k].sum(0)).tolist()}
-out=dict(scope='First 96 B700 independent scenes. Native one-to-one top100, not mature pooled TP. Opportunity conditioned on A-fit F/R/D sealed raw candidates.',scenes=len(set(sg)),GT=n,images=len(ims),map=ap,counts=tot,cohorts=by,blind_seal=sha(P/'before-labels.json'))
+out=dict(scope='First 96 B700 independent scenes. Native one-to-one top100, not mature pooled TP. Opportunity conditioned on A-fit F/R/D sealed raw candidates.',scenes=len(set(sg)),GT=n,images=len(ims),map=ap,counts=tot,cohorts=by,original_native_mask_fill={k:{E.CLASSES[int(cl)]:{'N':len(v),'p10_median_p90':np.quantile(v,[.1,.5,.9]).tolist()} for cl,v in d.items()} for k,d in occupancy.items()},blind_seal=sha(P/'before-labels.json'))
 f=P/'audit.json'; f.write_text(json.dumps(out,default=jsonable,indent=2,allow_nan=False));print('audit',sha(f),{k:ap[k]['mAP'] for k in ap},flush=True)

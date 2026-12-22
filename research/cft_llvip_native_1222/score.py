@@ -11,9 +11,10 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def jsonable(o):return o.item() if isinstance(o,np.generic) else list(o)
 
 seal=json.loads((P/'before-labels.json').read_bytes());assert not seal['B_labels_read'] and seal['images']==len(seal['shards'])==32
-bank={k:{} for k in 'TSR'}
+bank={k:{} for k in 'TSR'};diag=[]
 for s,h in seal['shards'].items():
  p=P/'B'/(s+'.json.gz');assert sha(p)==h;z=json.loads(gzip.decompress(p.read_bytes()));assert s==z['stem'] and z['native_anchor_rows']>100 and len(z['source_bytes'])==2
+ diag.append([z['zero_IR'],z['IR_gt8_frame_fraction'],z['IR_channel_max_spread'],*z['diag_grad_phase_xy_fraction_response']]);
  for k in bank:
   bank[k][s]=[E.Box(int(c),tuple(b),sc) for c,*b,sc in z['rows'][k]];assert all(v.category==0 for v in bank[k][s]) and len(bank[k][s])<=300
 B=census.load('B'); groups=census.load('S')['scene_groups']
@@ -68,5 +69,5 @@ for k in bank:
     a=np.array([[ak['per_class'][c]['by_iou'][f'{t:.2f}'] for t in TT] for c in E.CLASSES]);assert a.shape==(12,10) and abs(a.mean()-ak['mAP50-95'])<1e-10
     ap[k]={'mAP':a.mean()*100,'class_AP':dict(zip(E.CLASSES,(a.mean(1)*100).tolist()))}
     tot[k]={'raw_rows':rows[k],'top100_rows':r_top[k],'native_TP_at_t':w[k].sum(0).tolist(),'unmatched_top100_at_t':(r_top[k]-w[k].sum(0)).tolist()}
-out=dict(scope='First 32 B700 independent scenes. Person-only native LLVIP detector. Native one-to-one top100, not mature pooled TP. Opportunity conditioned on A-fit F/R/D sealed raw candidates.',scenes=len(set(sg)),GT=n,images=len(ims),map=ap,counts=tot,cohorts=by,blind_seal=sha(P/'before-labels.json'))
+out=dict(scope='First 32 B700 independent scenes. Person-only native LLVIP detector. Native one-to-one top100, not mature pooled TP. Opportunity conditioned on A-fit F/R/D sealed raw candidates.',scenes=len(set(sg)),GT=n,images=len(ims),map=ap,counts=tot,cohorts=by,image_diagnostics={'metric_order':['blank_fraction','above_eight_fraction','IR_channel_max_spread','gradient_phase_dx_fraction','gradient_phase_dy_fraction','gradient_phase_response'],'p10_median_p90':np.quantile(diag,[.1,.5,.9],axis=0).tolist()},blind_seal=sha(P/'before-labels.json'))
 f=P/'audit.json'; f.write_text(json.dumps(out,default=jsonable,indent=2,allow_nan=False));print('audit',sha(f),{k:ap[k]['mAP'] for k in ap},flush=True)
