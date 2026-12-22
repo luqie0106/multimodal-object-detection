@@ -21,7 +21,7 @@ def count(x):
  return dict(targets=x.sum(0).tolist(),scenes=[int(len(set(sc[x[:,j]]))) for j in range(10)])
 for arm in arms:
  per={};gs={};ls={};gs_null={}
- for pool,ns in ((P2,'b7e1239fdc20af0ade1016c44a904e9f14e6e6375cf28cc0b84fae5c1e30f0d5'),(P13,'9fdd4cb537ee05e1e18dc38ada083347597f96c67d4045271387a5be23')):
+ for pool,ns in ((P2,'b7e1239fdc20af0ade1016c44a904e9f14e6e6375cf28cc0b84fae5c1e30f0d5'),(P13,'9fdd4cb537ee05e1e18dc38ada083347597f96c80b96c67d4045271387a5be23')):
   old_any=np.array([a[pool]['any'] for a in ledger])[:,None];old_cls=np.array([a[pool]['same'] for a in ledger])[:,None];native=nc[arm][:,None]>=th
   p=D/('mature-'+arm)/(pool+'-scores.npz');q=D.parent.parent/'dot-null-slot-20261222/private'/(pool+'-null-scores.npz');assert hashlib.sha256(q.read_bytes()).hexdigest()==ns
   with np.load(p) as f: wins=f['winners']>=0; assert f['stems'].tolist()==list(idx)
