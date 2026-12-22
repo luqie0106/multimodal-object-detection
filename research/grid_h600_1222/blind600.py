@@ -13,7 +13,7 @@ sys.addaudithook(guard)
 def pin(f,h):assert sha(f)==h;return load(f)
 def roster():
  spec=pin(R/'mmd_r38_r39_v16.json','9a80707eaff8d22007a1c7c0338c7a54c408504f4eabde336ce18b680d0bf986')
- p=R/spec['manifest']['path'];assert sha(p)==spec['manifest']['sha256']=='eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9a83ef32db771aa'
+ p=R/spec['manifest']['path'];assert sha(p)==spec['manifest']['sha256']=='eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa'
  dims=pin(R/spec['dimensions']['path'],'28af2194e8ac9171b8c2eac0cbd2aeb5442cb3280ea3662e7a4ea9656bf74188')
  names=[Path(x.replace(chr(92),'/')).name for x in p.read_text('utf-8-sig').splitlines() if x.strip()]
  assert len(set(names))==600 and {Path(n).stem for n in names}==set(dims)
