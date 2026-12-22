@@ -23,9 +23,10 @@ def run():
  O=A.mod(M.CORE,'cas_core');LF=A.mod(M.LB/'e6_mature_replay.py','e6_mature_replay');BF=A.mod(M.LB/'lb_frozen_mature_replay.py','lb_frozen_mature_replay');ll,_=LF.bank(O);bb=BF.swb(O);ix=O.labels.index('C3');ss=O.stems
  # Every native bank was frozen before labels. Retain complete source hash list.
  done=json.loads((zarg.exports/'export-complete.json').read_text());assert done['images']==600
- bank={}; hh={}
+ bank={}; hh={};same={s:[] for s in ss}; valid_siblings=list(('F12','O','S','T')[:('F12','O','S','T').index(tag)])
  for stem in ss:
   p=zarg.exports/(stem+'.json.gz');hh[stem]=A.sha(p);z=json.loads(gzip.decompress(p.read_bytes()));w,hgt=z['size'];assert z['stem']==stem and z['checkpoint_sha']==done['checkpoint']
+  same[stem]=[k for k in valid_siblings if z['arms'][k]==z['arms'][tag]]
   bank[stem]=[E.Box(int(c),((x+xx)/(2*w),(y+yy)/(2*hgt),(xx-x)/w,(yy-y)/hgt),float(v)) for c,v,x,y,xx,yy in z['arms'][tag]]
  h=hashlib.sha256(json.dumps(hh,sort_keys=True).encode()).hexdigest()
  hrs=A.gz(pin(M.H2/'h600/native.json.gz',M.SOURCE_PINS[M.H2/'h600/native.json.gz']))
@@ -41,13 +42,19 @@ def run():
    assert len(O.ww)==27 and O.ww[ix]==4
    for s in ss[:4]:
     x=tojson(O.compose(slot(s),s,'REF')['REF']);assert np.allclose(x,known[s],rtol=0,atol=1e-10);par[pool]+=1
-  rows={}
+  rows={}; prior={}
+  for k in valid_siblings:
+   pp=D/('mature-'+k)
+   if not (pp/'complete.json').exists():continue
+   qc=A.rd(pp/'complete.json');seal=A.rd(pin(pp/'before-labels.json',qc['seal']))
+   if not (seal['pin']==h and seal['baseline']==A.P and seal['append_weight']==2 and seal['inputs_blind']):raise ValueError('sibling identities differ')
+   prior[k]=A.gz(pin(pp/(pool+'-noGT.json.gz'),seal['hashes'][pool]))
   with BF.append(O,np,3):
    assert len(O.ww)==28 and O.ww[-1]==2
    for i in range(0,len(ss),20):
     fp=out/f'{pool}-{i:03}.json.gz';proof=fp.with_suffix('.seal')
     if not proof.exists():
-     assert not fp.exists();po={s:tojson(O.compose([*slot(s),bank[s]],s,'REF')['REF']) for s in ss[i:i+20]};d=A.emit(fp,po);A.emit(proof,dict(sha=d,code=srcsha))
+     assert not fp.exists();po={s:(prior[next(k for k in same[s] if k in prior)][s] if any(k in prior for k in same[s]) else tojson(O.compose([*slot(s),bank[s]],s,'REF')['REF'])) for s in ss[i:i+20]};d=A.emit(fp,po);A.emit(proof,dict(sha=d,code=srcsha))
     z=A.rd(proof);assert z['code']==srcsha;rows.update(A.gz(pin(fp,z['sha'])))
     if (i+20)%100==0:print(pool,len(rows),beat(),flush=True)
   assert set(rows)==set(ss);f=out/(pool+'-noGT.json.gz')
