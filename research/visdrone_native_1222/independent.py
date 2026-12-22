@@ -1,10 +1,9 @@
 """Rebuild independent first-frame postdecode using official detector matrices, then reconcile complete blind hashes and read standard-score consistency; never re-run a detector."""
 from pathlib import Path
-import json,hashlib,gzip,numpy as np
+import json,hashlib,gzip,sys,numpy as np
 P=Path.home()/'.local/share/mmd-q-ssd-20261221/dot-visdrone-native-1222'
 def h(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-seal=json.loads((P/'before-labels.json').read_bytes());ro=json.loads((P/'inputs.json').read_bytes());assert h(P/'inputs.json')==seal['inputs_sha']
-for key,val in seal['b_shards'].items():assert h(P/'B'/(key+'.json.gz'))==val
+ro=json.loads((P/'inputs.json').read_bytes())
 first=json.loads(gzip.decompress((P/'B'/(str(ro['roster'][0])+'.json.gz')).read_bytes()))
 def decode(npz,maps):
  b=np.clip(npz['boxes']/640.,0,1);s=npz['scores'];rows=[]
@@ -24,6 +23,10 @@ def decode(npz,maps):
  return sorted(rows,key=lambda r:(-r[-1],*r[:5]))[:300]
 for k,mp in [('V',{0:0,1:0,2:5,3:6,6:11}),('C',{0:0,1:5,2:6}),('VR',{0:0,1:0,2:5,3:6})]:
  raw=P/(k[0]+'-first-raw.npz');got=decode(np.load(raw,allow_pickle=False),mp);assert np.allclose(got,first[k],rtol=0,atol=1e-7),k
+if '--first' in sys.argv:
+ print(json.dumps({'independent':True,'stems_read':1,'reproduced_full_rows':{k:len(first[k]) for k in ('V','C','VR')},'inputs_sha':h(P/'inputs.json'),'raw_sha':{k:h(P/(k+'-first-raw.npz')) for k in ('C','V')},'first_sha':h(P/'B'/(str(ro['roster'][0])+'.json.gz'))}));sys.exit(0)
+seal=json.loads((P/'before-labels.json').read_bytes());assert h(P/'inputs.json')==seal['inputs_sha']
+for key,val in seal['b_shards'].items():assert h(P/'B'/(key+'.json.gz'))==val
 for key in seal['b_shards']:
  a=json.loads(gzip.decompress((P/'B'/(key+'.json.gz')).read_bytes()));assert [[r[0],1-r[1],*r[2:]] for r in a['V']]==a['W']
  assert all(len(rows)<=300 and all(row[0] in (0,5,6,11) and all(np.isfinite(row)) and 0<=row[-1]<=1 and row[3]>0 and row[4]>0 for row in rows) for rows in a.values())

@@ -25,17 +25,23 @@ def make(k):
    super().__init__()
    self.backbone=CSPResNet(use_large_stem=True,width_mult=.5,depth_mult=.33)
    self.neck=CustomCSPPAN(in_channels=[v.channels for v in self.backbone.out_shape],out_channels=[768,384,192],block_num=3,act='swish',spp=True,width_mult=.5,depth_mult=.33)
-   self.yolo_head=PPYOLOEHead(in_channels=[v.channels for v in self.neck.out_shape],num_classes=n,exclude_nms=True)
+   self.yolo_head=PPYOLOEHead(in_channels=[v.channels for v in self.neck.out_shape],num_classes=n,exclude_nms=True,eval_size=[640,640])
   def forward(self,x):
    f=self.backbone({'image':x});f=self.neck(f);q=self.yolo_head(f);b,s,_=self.yolo_head.post_process(q,paddle.ones([1,2]));return b[0],s[0]
- model=Native();seen=model.state_dict(); extras=set(d)-set(seen)
- assert extras<=set(('yolo_head.anchor_points','yolo_head.stride_tensor','StructuredToParameterName@@')),extras
- assert not set(seen)-set(d),set(seen)-set(d)
- if 'yolo_head.anchor_points' in d:
-  model.yolo_head.eval_size=[640,640];a,ss=model.yolo_head._generate_anchors();model.yolo_head.eval_size=None;assert np.array_equal(d['yolo_head.anchor_points'],a.numpy()) and np.array_equal(d['yolo_head.stride_tensor'],ss.numpy())
- model.set_state_dict({k:d[k] for k in seen})
- assert all(np.array_equal(v.numpy(),d[k]) for k,v in model.state_dict().items())
- model.eval();return model,{'state_count':len(seen),'extras':sorted(extras),'weight_sha':h}
+ model=Native();seen=model.state_dict(); buffers={'yolo_head.anchor_points','yolo_head.stride_tensor'}
+ extras=set(d)-set(seen);assert extras<={'StructuredToParameterName@@'},extras
+ missing=set(seen)-set(d);assert missing==({'yolo_head.anchor_points','yolo_head.stride_tensor'} if k=='V' else set()),missing
+ # Official eval_size=640. COCO serializes its EMA-smoothed constant grids (not bit-identical to integer generation);
+ # use those actual tensors for COCO. VisDrone omitted the grids: recreate via the same official fixed-size constructor.
+ assert buffers<=set(seen)
+ delta={}
+ for key in buffers:
+  if key in d:
+   a=seen[key].numpy();b=d[key];assert a.shape==b.shape;delta[key]=float(np.abs(a-b).max())
+ obj={key:d[key] if key in d else x.numpy() for key,x in seen.items()}
+ model.set_state_dict(obj);assert all(np.array_equal(x.numpy(),obj[key]) for key,x in model.state_dict().items())
+ model.eval();return model,{'state_count':len(seen),'source_tensors_loaded':len(seen)-len(missing),'regen_fixed_only':sorted(missing),'COCO_grid_delta_in_feature_cells':delta,'extras':sorted(extras),'weight_sha':h}
+
 def select(B,S,mp):
  B=np.clip(B/640,0,1);ret=[]
  for c in set(mp.values()):
@@ -55,7 +61,7 @@ def main():
  for k in MODELS:models[k],identity[k]=make(k)
  if not (D/'inputs.json').exists():save(D/'inputs.json',{'models':identity,'roster':[im['id'] for im in ims],'labels_read':False,'src_module_keys':[k for k in sys.modules if k.startswith('ppdet')]})
  with paddle.no_grad():
-  for idx,im in enumerate(ims):
+  for idx,im in enumerate(ims[:1] if "--first" in sys.argv else ims):
    p=D/'B'/(str(im['id'])+'.json.gz')
    if not p.exists():
     img=cv2.imread(str(R/'datasets/Train2000/visible'/im['file_name']))
@@ -71,5 +77,7 @@ def main():
      if nm=='V':out['VR']=select(B,S,{k:c for k,c in MODELS[nm][3].items() if c!=11})
     out['W']=[[r[0],1-r[1],*r[2:]] for r in out['V']];save(p,out)
    if idx==0 or (idx+1)%8==0:print(idx+1,'/96',round(time.monotonic()-start,2),flush=True)
+ if '--first' in sys.argv:return
+ assert (D/'independent-first.json').stat().st_size>0
  save(D/'before-labels.json',{'B':96,'B_labels_read':False,'b_shards':{str(im['id']):digest(D/'B'/(str(im['id'])+'.json.gz')) for im in ims},'model':identity,'t_mono':time.monotonic()-start,'cpu_s':time.process_time(),'rss_KiB':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'inputs_sha':digest(D/'inputs.json')})
 if __name__=='__main__':main()
