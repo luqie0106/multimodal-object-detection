@@ -1,0 +1,146 @@
+{
+  "outcome": "D_AUX_CHECKPOINT_TRAJECTORY_ACTUAL",
+  "arms": {
+    "D-T": {
+      "aux_steps": {
+        "7032": {
+          "weights_rms": 0.0001955391743961357,
+          "ema_weights_rms": 3.122161841670463e-06,
+          "ema_bias_rms": 3.5452043091859638e-06,
+          "ema_max_abs": 1.0601689609757159e-05,
+          "param_ema_gap_rms": 0.00019267592612990332,
+          "successes": 32,
+          "aux_lr": 6.4e-05,
+          "phase_max_reserved_GiB": 5.625,
+          "ema_drift_from_previous": null
+        },
+        "7700": {
+          "weights_rms": 0.004031085295325845,
+          "ema_weights_rms": 0.0015117354685750257,
+          "ema_bias_rms": 0.0015164201779920934,
+          "ema_max_abs": 0.005519362166523933,
+          "param_ema_gap_rms": 0.0027145882309278233,
+          "successes": 700,
+          "aux_lr": 0.00012084830122297907,
+          "phase_max_reserved_GiB": 5.61328125,
+          "ema_drift_from_previous": 0.001511273967824499
+        },
+        "8400": {
+          "weights_rms": 0.004418285027983039,
+          "ema_weights_rms": 0.0029661241276808695,
+          "ema_bias_rms": 0.0032324423004623823,
+          "ema_max_abs": 0.011401218362152576,
+          "param_ema_gap_rms": 0.0015644883028187826,
+          "successes": 1400,
+          "aux_lr": 2e-05,
+          "phase_max_reserved_GiB": 5.59765625,
+          "ema_drift_from_previous": 0.001670730543404254
+        }
+      },
+      "logs": [
+        {
+          "window": [
+            7001,
+            7032
+          ],
+          "loss_median": 18.00920009613037,
+          "main_grad_median": 168.66598510742188,
+          "median_s": 0.5500485209922772
+        },
+        {
+          "window": [
+            7033,
+            7700
+          ],
+          "loss_median": 17.66257667541504,
+          "main_grad_median": 191.67233276367188,
+          "median_s": 0.5499336354987463
+        },
+        {
+          "window": [
+            7701,
+            8400
+          ],
+          "loss_median": 17.28827476501465,
+          "main_grad_median": 199.0072479248047,
+          "median_s": 0.5509845365013462
+        }
+      ],
+      "joined_inference_calls": 1200,
+      "inference_max_hidden_residual": 0.09813855588436127,
+      "inference_actual_wall_s": 314.3363008330052
+    },
+    "D-S": {
+      "aux_steps": {
+        "7032": {
+          "weights_rms": 0.00019697867221734166,
+          "ema_weights_rms": 3.1236338291382864e-06,
+          "ema_bias_rms": 3.567123910069077e-06,
+          "ema_max_abs": 1.0446595297253225e-05,
+          "param_ema_gap_rms": 0.00019411392636991526,
+          "successes": 32,
+          "aux_lr": 6.4e-05,
+          "phase_max_reserved_GiB": 5.744140625,
+          "ema_drift_from_previous": null
+        },
+        "7700": {
+          "weights_rms": 0.003918676618476438,
+          "ema_weights_rms": 0.0014841228062512945,
+          "ema_bias_rms": 0.0015264610105659197,
+          "ema_max_abs": 0.006029379554092884,
+          "param_ema_gap_rms": 0.002626181983505554,
+          "successes": 700,
+          "aux_lr": 0.00012084830122297907,
+          "phase_max_reserved_GiB": 5.732421875,
+          "ema_drift_from_previous": 0.001483619175152492
+        },
+        "8400": {
+          "weights_rms": 0.004406898797651532,
+          "ema_weights_rms": 0.0029328508494622777,
+          "ema_bias_rms": 0.0031520194938834457,
+          "ema_max_abs": 0.011660151183605194,
+          "param_ema_gap_rms": 0.0015876763547606192,
+          "successes": 1400,
+          "aux_lr": 2e-05,
+          "phase_max_reserved_GiB": 5.716796875,
+          "ema_drift_from_previous": 0.0016668065580670562
+        }
+      },
+      "logs": [
+        {
+          "window": [
+            7001,
+            7032
+          ],
+          "loss_median": 18.059267044067383,
+          "main_grad_median": 177.8738784790039,
+          "median_s": 0.5617695849941811
+        },
+        {
+          "window": [
+            7033,
+            7700
+          ],
+          "loss_median": 17.67374897003174,
+          "main_grad_median": 191.27845001220703,
+          "median_s": 0.5568066665000515
+        },
+        {
+          "window": [
+            7701,
+            8400
+          ],
+          "loss_median": 17.197010040283203,
+          "main_grad_median": 198.2688217163086,
+          "median_s": 0.5479395650036167
+        }
+      ],
+      "joined_inference_calls": 1200,
+      "inference_max_hidden_residual": 0.09539910405874252,
+      "inference_actual_wall_s": 310.73608660299215
+    }
+  },
+  "interpretation": "Last linear projection was zero-initialized. Norms measure actual adaptation, not AP attribution. Gradient history is only main norm; auxiliary optimizer moments and accepted first-step changes are separate evidence.",
+  "no_gpu": true,
+  "no_h600_labels": true
+}

@@ -1,0 +1,351 @@
+{
+  "outcome": "DEPTH_BINARY_OBSERVABILITY_COMPONENTS_B700",
+  "classification": null,
+  "rule": "Fixed zero/nonzero native uint16 only; bounded closed components on original aspect 512-grid, shapes frozen; no ranges or pixels in model. Mirror and half-width translated control preserve component shapes and counts.",
+  "image_count": 700,
+  "native_images": 647,
+  "proposals": {
+    "holes": 21900,
+    "support_islands": 8269
+  },
+  "subsets": {
+    "all": {
+      "GT": 5296,
+      "native_GT": 5060,
+      "scenes": 290,
+      "arms": {
+        "holes": {
+          "0.5": {
+            "count": {
+              "aligned": 4,
+              "mirror_x": 2,
+              "translated_half_x": 3
+            },
+            "aligned_beats_both": 4,
+            "aligned_only_scenes": 2,
+            "aligned_only_classes": {
+              "2": 4
+            }
+          },
+          "0.75": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          },
+          "0.85": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          },
+          "0.9": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          },
+          "0.95": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          }
+        },
+        "support_islands": {
+          "0.5": {
+            "count": {
+              "aligned": 2,
+              "mirror_x": 2,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 2,
+            "aligned_only_scenes": 2,
+            "aligned_only_classes": {
+              "0": 1,
+              "6": 1
+            }
+          },
+          "0.75": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          },
+          "0.85": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          },
+          "0.9": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          },
+          "0.95": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          }
+        },
+        "union_offsets": {
+          "0.5": {
+            "count": {
+              "aligned": 6,
+              "mirror_x": 4,
+              "translated_half_x": 3
+            },
+            "aligned_beats_both": 6,
+            "aligned_only_scenes": 4,
+            "aligned_only_classes": {
+              "2": 4,
+              "0": 1,
+              "6": 1
+            }
+          },
+          "0.75": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          },
+          "0.85": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          },
+          "0.9": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          },
+          "0.95": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          }
+        }
+      }
+    },
+    "historic_169_missing": {
+      "GT": 169,
+      "native_GT": 159,
+      "scenes": 57,
+      "arms": {
+        "holes": {
+          "0.5": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          },
+          "0.75": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          },
+          "0.85": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          },
+          "0.9": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          },
+          "0.95": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          }
+        },
+        "support_islands": {
+          "0.5": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          },
+          "0.75": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          },
+          "0.85": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          },
+          "0.9": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          },
+          "0.95": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          }
+        },
+        "union_offsets": {
+          "0.5": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          },
+          "0.75": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          },
+          "0.85": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          },
+          "0.9": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          },
+          "0.95": {
+            "count": {
+              "aligned": 0,
+              "mirror_x": 0,
+              "translated_half_x": 0
+            },
+            "aligned_beats_both": 0,
+            "aligned_only_scenes": 0,
+            "aligned_only_classes": {}
+          }
+        }
+      }
+    }
+  },
+  "seconds": 15.517149633000372,
+  "no_gpu": true,
+  "no_test1000": true
+}
