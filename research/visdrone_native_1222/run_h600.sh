@@ -10,5 +10,5 @@ taskset -c 5 nice -n19 ionice -c3 "$p" -Bu "$d/h600_native.py" 0 300 > "$d/offic
 taskset -c 11 nice -n19 ionice -c3 "$p" -Bu "$d/h600_native.py" 300 600 > "$d/official/part-b.log" 2>&1 & b=$!
 wait "$a"; wait "$b"
 taskset -c 5 nice -n19 ionice -c3 "$p" -Bu "$d/h600_native.py" verify
-taskset -c 5 nice -n19 ionice -c3 "$p" -Bu "$d/h600_score.py"
+taskset -c 6 nice -n19 ionice -c3 "$p" -Bu "$d/h600_score.py"
 taskset -c 5 nice -n19 ionice -c3 "$p" -Bu "$d/h600_verify.py" > "$d/official/scores-readback.json"
