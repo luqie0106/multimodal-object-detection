@@ -6,7 +6,7 @@ D=Path.home()/'.local/share/mmd-q-ssd-20261221/cli-night-1222/n3-reppoints'
 def mod(n):
  p=Path(__file__).resolve().parent/(n+'.py')
  src=importlib.util.spec_from_file_location('n3fixture_'+n,p);m=importlib.util.module_from_spec(src);src.loader.exec_module(m);return m
-e=mod('n3-formal-v2');r=mod('r5-spec-v2')
+e=mod('n3-formal-v3');r=mod('r5-spec-v3')
 x=D/'tmp'/('entry-fixture-'+uuid.uuid4().hex[:10]);e.D=x;r.D=x
 logical='dot-night-1222-n3-reppoints-a'
 def prepare(ix):
@@ -38,7 +38,25 @@ assert e.attempt_admission(args2,a2)==r2
 assert args.task_id!=args2.task_id and a!=a2 and a2.name=='attempt-r01'
 e.publish(a/'first-update-committed.json',{'step':1})
 assert false_if(lambda:e.attempt_admission(args2,a2))
-result={'mode':'local_parser_fixture_only_no_gpu_no_R5_writes','unknown_permit_fails':True,'changed_spec_fails':True,
+src=x/'cpu/a/admission.json';cpu_digest=e.publish(src,{'mode':'cpu','outcome':'COMPLETE','effective_updates':2})
+def prepare_smoke(ix):
+ i=f'{ix:02d}';a=x/'smoke/a'/('attempt-r'+i);sp=r.spec('smoke','a',[],ix);task=sp['id']
+ p=x/'automation/specs'/(task+'.json');e.publish(p,sp)
+ z={'schema':'N3_R5_SMOKE_ADMISSION_V1','status':'ADMITTED_SMOKE','authorization':e.AUTH,
+    'group_id':logical,'task_id':task,'attempt_index':ix,'phase':'a','prepared_spec_path':str(p),'prepared_spec_sha256':e.C.sha(p),'cpu_admission_sha256':cpu_digest}
+ args=type('SmokeArg',(),dict(phase='a',mode='smoke',task_id=task,terminal=a/'admission.json'))
+ return args,a,z
+m,b,s0=prepare_smoke(0);e.publish(x/'automation/smoke-permits'/(m.task_id+'.json'),s0)
+assert e.attempt_admission(m,b)==s0
+t='2'*32
+sn=e.publish(b/'first-update-boundary.json',dict(boundary,run_token=t,task_id=m.task_id))
+tn=e.publish(b/'admission.json',dict(terminal,run_token=t,task_id=m.task_id,priority_decision_sha256=sn))
+m2,b2,s1=prepare_smoke(1)
+s1.update(previous_dispatch_id=m.task_id,previous_native_terminal_sha256=tn,previous_first_boundary_sha256=sn)
+e.publish(x/'automation/smoke-permits'/(m2.task_id+'.json'),s1);assert e.attempt_admission(m2,b2)==s1
+e.publish(b/'first-update-committed.json',{'step':1})
+assert false_if(lambda:e.attempt_admission(m2,b2))
+result={'scratch_attempts_enforce_same_zero_proof':True,'mode':'local_parser_fixture_only_no_gpu_no_R5_writes','unknown_permit_fails':True,'changed_spec_fails':True,
 'allowed_attempt_r00_and_new_attempt_r01_are_distinct':True,'genuine_prior_zero_defer_required_for_fresh_attempt':True,
 'prior_committed_update_blocks_new_attempt':True,'source':e.source()}
 e.publish(x/'receipt.json',result);print(json.dumps(result),flush=True)

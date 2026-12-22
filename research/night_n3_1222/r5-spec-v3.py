@@ -18,7 +18,7 @@ def spec(m,p,after,attempt=0):
     rows=[]
     for a in modes:
         sid=p.upper()+'-'+a
-        def cmd(argument):return ['/bin/bash',str(D/'code/r5-entry-v2.sh'),p,m,argument,task,sid,idx]
+        def cmd(argument):return ['/bin/bash',str(D/'code/r5-entry-v3.sh'),p,m,argument,task,sid,idx]
         v={'name':sid,'argv':cmd(a),'resume_argv':cmd(a if m=='smoke' else a+'-resume')}
         if m=='formal':v['restart_checkpoint']={'receipt':a+'-rolling.json','generation_prefix':'step-','exit_codes':[-9]}
         rows.append(v)

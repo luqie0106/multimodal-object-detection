@@ -19,4 +19,4 @@ else
     stopfile="$runtime/admission.json"
 fi
 v=(--directory "$runtime" --terminal "$stopfile" --priority-file "$D/automation/priority.py")
-exec "$P" -Bu "$D/code/n3-formal-v2.py" "$action" --mode "$mode" --phase "$phase" --task-id "$task" --stage "$stage" "${v[@]}"
+exec "$P" -Bu "$D/code/n3-formal-v3.py" "$action" --mode "$mode" --phase "$phase" --task-id "$task" --stage "$stage" "${v[@]}"
