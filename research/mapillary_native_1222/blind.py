@@ -29,15 +29,15 @@ def main(k):
     with Image.open(R/'datasets/Train2000/visible'/im['file_name']) as f:
      assert f.size==(im['width'],im['height']);x=proc(images=f.convert('RGB'),return_tensors='pt');w,hgt=f.size
     assert x.pixel_values.shape==(1,3,384,384);out=net(**x);log=out.class_queries_logits[0];msk=out.masks_queries_logits[0]
-    assert log.shape==(100,len(names)+1) and msk.shape[0]==100 and torch.isfinite(log).all() and torch.isfinite(msk).all()
+    assert log.shape==(200,len(names)+1) and msk.shape[0]==200 and torch.isfinite(log).all() and torch.isfinite(msk).all()
     sc,cls=log.softmax(-1).max(-1);rows=[];audit=[]
-    for j in range(100):
+    for j in range(200):
      cid=int(cls[j])
      if cid not in mp:continue
      field=F.interpolate(msk[j:j+1,None],size=(hgt,w),mode='bilinear',align_corners=False)[0,0];supp=field>0
      if not supp.any():continue
      xx=supp.any(0).nonzero().flatten();yy=supp.any(1).nonzero().flatten();x0,x1=int(xx[0]),int(xx[-1])+1;y0,y1=int(yy[0]),int(yy[-1])+1;mult=float(torch.sigmoid(field[supp]).mean());prob=float(sc[j]);rows.append([mp[cid],(x0+x1)/(2*w),(y0+y1)/(2*hgt),(x1-x0)/w,(y1-y0)/hgt,prob*mult]);audit.append([j,cid,x0,y0,x1,y1,prob,mult,int(supp.sum())])
-    pack(p,{'stem':s,'size':[w,hgt],'rows':rows,'audit':audit,'inferred_queries':100})
+    pack(p,{'stem':s,'size':[w,hgt],'rows':rows,'audit':audit,'inferred_queries':200})
    bank[s]=sha(p)
    if (i+1)%16==0:print(k,i+1,flush=True)
  pack(D/('before-'+k+'.json'),{'B_labels_read':False,'shards':bank,'n':96,'model_sha256':sources[k][-1],'mapping':mp,'classes':{i:names[i] for i in mp},'wall':time.monotonic()-t0,'cpu':time.process_time(),'rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss})
