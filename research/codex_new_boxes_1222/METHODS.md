@@ -64,3 +64,15 @@ nice -n 19 ionice -c 3 /bin/bash "$D/src/run.sh" pool regions
 - 各头独立参数与 AdamW 状态，FP32、无 EMA，前 35 步预热，余弦降至峰值约 10%，weight decay .01，分臂梯度裁剪 5。每步在更新前检查损失和梯度有限，首次及恢复后检查参数变化。可从轮末完整恢复，采样器使用 46 加轮号，无中途任意步恢复承诺。冻结主干由原机严格绑定的权重和只读特征提供。保留 `out/*/epoch-*.pt`、`*.json.gz`、`sealed.json`、`regions/pre`、`regions/train`、`landing/assign.pt` 和各阶段日志。分进程读回全部断点，抽样从末代权重重建候选，全部候选读回验数。独立验读指独立进程验证，不是第三方复现。
 - 评分只用 `dot62-v8-initpair-20261221a/score_pair.py`、`e4-independent-set-20261219a-r2/source/e4_assets.py`、`astra-fusion-round3-b1-20261219a-source/b1.py` 与既有 E05。池回放取共享 `replay-heavy.lock`。源门限 .001、同类 NMS .70、最多 300，E05 固定一图最多 100。严格几何按已归档的 `dot62-blank-search-20261221/mature-ledger.json` 每图、GT 顺序、类别、坐标对齐。H600 的场景配对以 364 景抽 600 次。两个池共享 600 图，不具独立重复意义。补充 B700 和 V 新景的不确定性按场景成对重抽 1,000 次，仅作用于净 TP。十档顺序均为 .50 至 .95、间隔 .05。数组 `pct` 和 `delta_pp` 首列总体，其后十档，计数数组只有十档。
 - 未上传私有图像、标签、候选、特征、模型或运行原始日志。首次 V 验读失败原因为历史 FST 目录抢先解析了同名 score.py，日志 `v-review.log` 原样保存。独立入口改名为 box_score.py，`v-review-r1.log` 只恢复验读和之后的步骤。
+
+### 后续控制及执行异常
+
+- 仅在 B700 的补充试验用 `run.sh transfer`、`run.sh direct` 和 `"$P" -Bu "$D/src/b_scene.py"`，沿用上面的 nice、ionice、环境和先后顺序。依赖已经训练并独立验读的 landing O 分类器、A700 责任表和纯 COCO 特征。该补充由 G 首次原生几何读数触发，所有 B700 对照均不使用 E5 权重。B700 配对以 290 个场景为单位，沿用场景权重函数和稳定排序，600 次重抽，逐档中心值与 E05 交叉一致。L 的净 TP 区间来自另一次 1,000 次重抽，统计量不同。
+- 首次双池评价在读取任何候选合成结果前因原始依赖目录额外含有 `__pycache__` 停止。保留 `region-pool.log`。确认没有缺少的登记项后，跟随 #340/#341 的隔离做法，在研究盘按原清单建立符号链接，原脚本、许可和依赖清单使用相同字节。所有已核验路径、文件和来源检查仍由原加载器执行。日志 `region-pool-r1.log`。没有修改历史目录、删除缓存、重新训练或重新推理。冻结外部合成库的零面积警告保留在原机，未调算子。对照原 27 路密封输出核对每一张图。
+
+### 运行位置与恢复顺序
+
+- 只复算表格可直接使用本分支的 `evidence/`。跨场景 B700 的试验数据见 [G 补充对照](TRANSFER.md) 和 [落点监督](LANDING.md)。原机输出目录下的 `out/regions/pool` 保留每个盲输出及包含完整场景重抽结果和逐目标胜者的 NPZ，`out/vote/single` 保留投票单模对照。原机上训练头、视觉权重、提议、输入配对和候选均不应通过 Git 传输。
+- G/C 冻结特征总量为 2,000 图，六个提取单元实际各处理 387、387、386、300、300、240 张，和为 2,000。主干和 RoI 仅提取一次。各单元 CPU 峰值约 1.3 至 1.4 GiB。使用已有 Fusion 解释器，全部新产物在 Windows NVMe。每臂共享主干可以省去重复执行，资源统计不能将共享开销重复记到每个头上。
+- G/C 同时保留本轮 CPU 同路径 F，并读取历史 GPU F 的已存统计作核对。原 GPU F 未重新执行。因 CPU 数值与成批推理可能有差别，主比较固定用同一 CPU 前向的 F。主终点在封存全部臂后按原 600 图顺序、原 E05 评分，并核验 12 类 × 10 档与配对计算一致。场景重抽使用原评估器的权重语义，非重新训练。
+- `swin_probe.py` 使用项目已有 `.r45-envs/ltdetr/bin/python`，运行前同样设置文首的环境和目录。两个命令依次为 `-Bu "$D/src/swin_probe.py" extract`、`-Bu "$D/src/swin_probe.py" evaluate`。运行依赖 `astra-codetr-swinb-frozen-20261218a/{input/official.pth,upstream,tx-pure}` 和 `astra-codetr-swinb-last-stage-10e-dual-20261218a/{code,fit/final-native.pth}`。复用该路径真实的 pack_rgb 和 CPU 原生算子。该预检为 FP32，与历史 GPU BF16 正式执行分开记录。

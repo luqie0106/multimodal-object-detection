@@ -14,7 +14,17 @@ run_cpu() {
     "$P" -Bu "$src/$1.py" "${@:2}"
 }
 case "$1" in
-    split)
+    direct)
+        run_cpu direct fit 0 1
+        run_cpu direct fit 1 5
+        run_cpu direct export
+        run_cpu direct review
+        ;;    transfer)
+        run_cpu transfer fit 0 1
+        run_cpu transfer fit 1 5
+        run_cpu transfer export
+        run_cpu transfer review
+        ;;    split)
         run_cpu split_vote fit 0 1
         run_cpu split_vote fit 1 12
         run_cpu split_vote export

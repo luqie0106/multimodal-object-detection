@@ -102,6 +102,21 @@ def main(tag,pooled):
                          class_gain=count(cat&gain),native_gain=count(h&gain),no_native_support_gain=count(~h&gain),
                          native_support_loss=count(h&loss))
                 d['net']=d['net'].tolist()
+                # A fused reference can already be a TP even if none of its inputs alone
+                # met this IoU. Separate those cases before asking about conversion.
+                dest = folder/'pool'
+                name = pool+'-'+k
+                sealed = S.rd(dest/'before-labels.json')['assets'][name]
+                post = S.gz(S.pin(dest/(name+'-noGT.json.gz'),sealed))
+                same_final = np.concatenate([coverage(g[s],post[s])[:,:,1]>0 for s in stems if g[s]])
+                assert not (y&~same_final).any()
+                for bucket,m in [('strict_fates',exclusive),('class_fates',cat)]:
+                    pending=m&~old
+                    d[bucket]=dict(old_hit=count(m&old),new_hit=count(pending&y),
+                        final_geometry_not_matched=count(pending&same_final&~y),
+                        no_final_same_geometry=count(pending&~same_final),
+                        single_hit_no_final_geometry=count(pending&single[k]&~same_final),
+                        final_gain_novel=count(pending&y&test))
             result[pool][k]=d
     both_missing=~(previous['P2E2']|previous['P13E2'])
     both_found=previous['P2E2']&previous['P13E2']

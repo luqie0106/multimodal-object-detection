@@ -112,7 +112,20 @@ def native_vote(folder,banks):
 def pool(folder,receipt,banks,resume=False):
     o = folder/'pool'
     if not resume:
-        o.mkdir()
+        o.mkdir(exist_ok=True)
+        assert not any(o.iterdir())
+        # Same dependency view as #340/#341. The shared directory also contains
+        # __pycache__. Build only the exact admitted symlinks on the NVMe.
+        import tempfile
+        view = Path(tempfile.mkdtemp(dir=D/'tmp',prefix='score-view-'))
+        for name in ('run_a.py','permit.json','compat.json'):
+            (view/name).write_bytes((S.AS/name).read_bytes())
+        (view/'compat').mkdir()
+        for name,info in S.rd(view/'compat.json')['objects'].items():
+            src = S.AS/'compat'/name
+            assert src.is_symlink() and src.resolve()==Path(info['origin'])
+            (view/'compat'/name).symlink_to(src.resolve())
+        S.AS = view
         os.environ['NUMBA_CACHE_DIR']=str(o/'numba')
         # No numpy import before the archived numerical overlay is selected.
         result = S.replay(banks,beat,o,receipt)
