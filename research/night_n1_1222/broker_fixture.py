@@ -8,13 +8,13 @@ import restart_checkpoint as broker
 def mod(name):
  p=D/'code'/(name+'.py');s=importlib.util.spec_from_file_location(name,p);m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 n=mod('formal');sp=mod('formal-spec')
-x=D/'tmp/r5-checkpoint-fixture'
+x=D/'tmp/r5-checkpoint-fixture-stable-tick'
 assert not x.exists()
 n.D=x
 root=x/'formal/T/train';root.mkdir(parents=True)
 spec=sp.spec('T');spec['directory']=str(root)
 token='9a'*16;other='8b'*16
-started=time.time_ns()
+started=time.time_ns();time.sleep(.05) # separate the fixture from the NTFS kernel timestamp tick
 g=root/'step-00032-parser-probe.pt';g.write_bytes(b'parser-only immutable single-generation bytes\n'*32)
 meta=dict(checkpoint=g.name,step=32,bytes=g.stat().st_size,sha256=n.sha(g))
 n.emit(g.with_suffix('.json'),meta)
