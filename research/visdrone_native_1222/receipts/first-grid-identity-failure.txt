@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/luqie/.local/share/mmd-q-ssd-20261221/dot-visdrone-native-1222/native.py", line 77, in <module>
+    if __name__=='__main__':main()
+  File "/home/luqie/.local/share/mmd-q-ssd-20261221/dot-visdrone-native-1222/native.py", line 55, in main
+    for k in MODELS:models[k],identity[k]=make(k)
+  File "/home/luqie/.local/share/mmd-q-ssd-20261221/dot-visdrone-native-1222/native.py", line 35, in make
+    model.yolo_head.eval_size=[640,640];a,ss=model.yolo_head._generate_anchors();model.yolo_head.eval_size=None;assert np.array_equal(d['yolo_head.anchor_points'],a.numpy()) and np.array_equal(d['yolo_head.stride_tensor'],ss.numpy())
+AssertionError
