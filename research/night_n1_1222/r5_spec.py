@@ -20,9 +20,10 @@ def spec(k):
  mode='smoke' if k=='smoke' else 'formal'
  entries=[stage(mode,a,p) for a in ARMS for p in ('pilot1','pilot2')]+[stage(mode,'all','complete')] if k=='smoke' else [stage(mode,k,p) for p in ('fit','export')]
  end=D/'smoke-terminal.json' if k=='smoke' else D/'formal'/k/'gpu-terminal.json'
- need=[] if k=='smoke' else [str(D/'smoke-terminal.json')]
+ before={'T':'smoke','C':'t','H':'c','S':'h'}
+ after=[] if k=='smoke' else ['dot-night-1222-n1-freeanchor-'+before[k]]
  obj=dict(id='dot-night-1222-n1-freeanchor-'+k.lower(),authorized=True,authorization=AUTH,cwd=str(R),directory=str(D/'r5'/k),
-           gpu=True,after=[],requires_artifacts=need,env=dict(CUDA_VISIBLE_DEVICES='0',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',PYTHONDONTWRITEBYTECODE='1'),
+           gpu=True,after=after,requires_artifacts=[],env=dict(CUDA_VISIBLE_DEVICES='0',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',PYTHONDONTWRITEBYTECODE='1'),
            stages=entries,terminal_receipt=str(end),complete_outcomes=['COMPLETE'])
  print(json.dumps(obj,indent=2),flush=True)
 def confirm(mode,arm,expected):
