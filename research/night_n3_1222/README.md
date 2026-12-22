@@ -10,7 +10,7 @@
 
 ## 训练、产物和 R5 接续
 
-科学核心 `rp9_core.py`；CPU资格 `n3_engine.py`；正式/短 CUDA 入口 `n3-formal-v4.py`/`r5-entry-v4.sh`，生成器 `r5-spec-v4.py` 不写队列。mode 分开、真实正式组 attempt 单独封存。生成 seed 46 PCG64 的 8 轮及同步翻转，按原 bboxes MaxIoU 规则得同目标、同锚；真实零 IoU 最大值并列直接保护失败，不重写匹配。法律范围内的暂停进原 R5，完全没有时限停止或 PSI/温度。
+科学核心 `rp9_core.py`；CPU资格 `n3_engine.py`；正式/短 CUDA 入口 `n3-formal-v5.py`/`r5-entry-v5.sh`，生成器 `r5-spec-v5.py` 不写队列。mode 分开、真实正式组 attempt 单独封存。生成 seed 46 PCG64 的 8 轮及同步翻转，按原 bboxes MaxIoU 规则得同目标、同锚；真实零 IoU 最大值并列直接保护失败，不重写匹配。法律范围内的暂停进原 R5，完全没有时限停止或 PSI/温度。
 
 - 每个正式阶段逐代原子独立验读，R5 通过 `fit-rolling.json` / `export-rolling.json` 绑定 active token、step、真实 generation 的 bytes/SHA。手工续训也必须有完整的 committed fit pointer；已有 arm 不能另从亲本重做。
 - CUDA scratch 与正式组均只在首次实际 optimizer 更新处检查。若受生产或 N1/N2 优先约束，应留本 attempt 的 0 更新/exit76/实际 token 持久收据；更晚追加必须是新任务ID和新目录，并有可核前次真零步退让、释放与准备 spec，不能 `q retry` 抢旧队位。不抢停真正开始后阶段，不在导出时人为插新的限时决策。
@@ -19,3 +19,5 @@
 - `formal-fixture.py` 在研究盘临时目录通过缺许可、spec变动、真实先前零步记录才准新attempt、已有提交拒绝等解析检查；不是实际 R5 重启或优先竞态认证。真实所有启动据实际队列、资源、权限和独立审查，未登记任何 N3 队列。
 
 已验证的入口侧解析结果见 [guarded-attempt fixture](evidence/guarded-attempt-fixture-v4.json)。scratch 若曾零步退让，正式 R5 spec 必须用 `--scratch-task-id` 明确已成功的实际派代，而不是依赖旧失败行；入口重新核对 canonical 成功 scratch receipt 和依赖。
+
+B 的入口除验证本次 A 正式训练终态、C Final SHA 与机器许可，还复核科学收据是明确的 `ALLOW_CONDITIONALLY` / true、unknown 整数为0，且绑定同一 A 终态。HOLD、WAIT、STOP、缺失与不同父项均不得触发。从未用本地合成许可登记 R5。见[已验证的负对照入口](evidence/guarded-attempt-fixture-v5.json)。
