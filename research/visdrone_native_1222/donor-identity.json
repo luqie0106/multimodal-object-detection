@@ -1,0 +1,49 @@
+{
+  "VisDrone_sha": "f5f314dfbafa8bdb46fc448254900c7f8c6011352309a48a3555affa26239a0d",
+  "COCO_sha": "9d1e461db53f6ae135f79bed1bb4c1d2ba2f86b4914ddef03f127e4ff650e5cb",
+  "Vis_labels": 10,
+  "C_labels": 80,
+  "shared": {
+    "backbone": {
+      "V": 193,
+      "C": 193,
+      "matched_shapes": 193,
+      "equal_values": 0,
+      "changed_values": 193,
+      "mismatched_shapes": [],
+      "extra_C": [],
+      "extra_V": []
+    },
+    "neck": {
+      "V": 175,
+      "C": 175,
+      "matched_shapes": 175,
+      "equal_values": 0,
+      "changed_values": 175,
+      "mismatched_shapes": [],
+      "extra_C": [],
+      "extra_V": []
+    },
+    "yolo_head": {
+      "V": 55,
+      "C": 57,
+      "matched_shapes": 49,
+      "equal_values": 0,
+      "changed_values": 49,
+      "mismatched_shapes": [
+        "yolo_head.pred_cls.0.bias",
+        "yolo_head.pred_cls.0.weight",
+        "yolo_head.pred_cls.1.bias",
+        "yolo_head.pred_cls.1.weight",
+        "yolo_head.pred_cls.2.bias",
+        "yolo_head.pred_cls.2.weight"
+      ],
+      "extra_C": [
+        "yolo_head.anchor_points",
+        "yolo_head.stride_tensor"
+      ],
+      "extra_V": []
+    }
+  },
+  "meaning": "Official VisDrone config initializes directly from COCO donor. Optional COCO fixed-resolution grids are regenerated and checked before use. Same topology except 10-vs-80 classifiers; treatment is full supervised adaptation + dataset + label vocabulary, not an isolated domain effect."
+}
