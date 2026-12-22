@@ -1,0 +1,1800 @@
+{
+ "conditions": {
+  "all": {
+   "gt": 314,
+   "scenes": 87,
+   "counts_by_class": [
+    103,
+    7,
+    82,
+    7,
+    45,
+    8,
+    9,
+    1,
+    41,
+    9,
+    2,
+    0
+   ],
+   "nll": {
+    "student": 0.6051660721201898,
+    "ST": 0.7008964485860103,
+    "SS": 0.6979045943491682,
+    "foreground": 1.5039680880052164,
+    "background": 1.5973387932554215,
+    "misplaced": 1.7654013440614604,
+    "teacher_only": 1.0748383448425727
+   },
+   "accuracy": {
+    "student": 0.9076433121019108,
+    "ST": 0.8853503184713376,
+    "SS": 0.8853503184713376,
+    "foreground": 0.6464968152866242,
+    "background": 0.5636942675159236,
+    "misplaced": 0.4681528662420382,
+    "teacher_only": 0.7356687898089171
+   },
+   "S_minus_T_NLL": -0.0029918542368421175,
+   "student_minus_T_NLL": -0.0957303764658205,
+   "scene_equal_S_minus_T": -0.00229401014419308,
+   "paired_scene_resampling_95": [
+    -0.00805893474389421,
+    0.0016728722849376665
+   ],
+   "scene_win_tie_loss": [
+    44,
+    0,
+    43
+   ],
+   "corrected_vs_student": 1,
+   "damaged_vs_student": 8,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "supported": {
+   "gt": 304,
+   "scenes": 85,
+   "counts_by_class": [
+    103,
+    0,
+    82,
+    7,
+    45,
+    8,
+    9,
+    0,
+    41,
+    9,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 0.3834540636500422,
+    "ST": 0.48033786625349534,
+    "SS": 0.4778604183040839,
+    "foreground": 1.2903082857481865,
+    "background": 1.3848862523778513,
+    "misplaced": 1.5581392926951698,
+    "teacher_only": 0.8513051095215889
+   },
+   "accuracy": {
+    "student": 0.9375,
+    "ST": 0.9144736842105263,
+    "SS": 0.9144736842105263,
+    "foreground": 0.6677631578947368,
+    "background": 0.5822368421052632,
+    "misplaced": 0.48355263157894735,
+    "teacher_only": 0.7598684210526315
+   },
+   "S_minus_T_NLL": -0.00247744794941146,
+   "student_minus_T_NLL": -0.09688380260345314,
+   "scene_equal_S_minus_T": -0.0016291280298198387,
+   "paired_scene_resampling_95": [
+    -0.007446746337825177,
+    0.0020587469234176763
+   ],
+   "scene_win_tie_loss": [
+    45,
+    0,
+    40
+   ],
+   "corrected_vs_student": 1,
+   "damaged_vs_student": 8,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "teacher_not_better": {
+   "gt": 269,
+   "scenes": 86,
+   "counts_by_class": [
+    88,
+    5,
+    72,
+    6,
+    33,
+    6,
+    7,
+    1,
+    40,
+    9,
+    2,
+    0
+   ],
+   "nll": {
+    "student": 0.5823262573090904,
+    "ST": 0.6714221263216104,
+    "SS": 0.668601280214923,
+    "foreground": 1.4859245429796337,
+    "background": 1.578297683465716,
+    "misplaced": 1.7451707759290316,
+    "teacher_only": 1.0390156266259112
+   },
+   "accuracy": {
+    "student": 0.9144981412639405,
+    "ST": 0.8921933085501859,
+    "SS": 0.8921933085501859,
+    "foreground": 0.6468401486988847,
+    "background": 0.5613382899628253,
+    "misplaced": 0.4795539033457249,
+    "teacher_only": 0.7360594795539034
+   },
+   "S_minus_T_NLL": -0.0028208461066873136,
+   "student_minus_T_NLL": -0.08909586901251998,
+   "scene_equal_S_minus_T": -0.0013410220879414292,
+   "paired_scene_resampling_95": [
+    -0.007659036770853352,
+    0.0019518566307594025
+   ],
+   "scene_win_tie_loss": [
+    45,
+    0,
+    41
+   ],
+   "corrected_vs_student": 1,
+   "damaged_vs_student": 7,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "old_geometry_gate_closed": {
+   "gt": 292,
+   "scenes": 87,
+   "counts_by_class": [
+    97,
+    6,
+    76,
+    7,
+    41,
+    6,
+    7,
+    1,
+    40,
+    9,
+    2,
+    0
+   ],
+   "nll": {
+    "student": 0.5769106698235148,
+    "ST": 0.6662999224218397,
+    "SS": 0.6637553466433563,
+    "foreground": 1.4784801714790035,
+    "background": 1.5724366098903861,
+    "misplaced": 1.7406124378329686,
+    "teacher_only": 1.0346208385279507
+   },
+   "accuracy": {
+    "student": 0.9143835616438356,
+    "ST": 0.8904109589041096,
+    "SS": 0.8904109589041096,
+    "foreground": 0.6575342465753424,
+    "background": 0.5684931506849316,
+    "misplaced": 0.476027397260274,
+    "teacher_only": 0.7431506849315068
+   },
+   "S_minus_T_NLL": -0.0025445757784833267,
+   "student_minus_T_NLL": -0.08938925259832486,
+   "scene_equal_S_minus_T": -0.0020034317305952557,
+   "paired_scene_resampling_95": [
+    -0.007333253018195031,
+    0.0018787332381612531
+   ],
+   "scene_win_tie_loss": [
+    44,
+    0,
+    43
+   ],
+   "corrected_vs_student": 1,
+   "damaged_vs_student": 8,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "teacher_no_match50": {
+   "gt": 52,
+   "scenes": 32,
+   "counts_by_class": [
+    19,
+    0,
+    10,
+    1,
+    0,
+    3,
+    0,
+    1,
+    16,
+    1,
+    1,
+    0
+   ],
+   "nll": {
+    "student": 0.8803053402124662,
+    "ST": 0.9789935124079966,
+    "SS": 0.9599290676483212,
+    "foreground": 1.6930576148298906,
+    "background": 1.7702191980889181,
+    "misplaced": 1.9353520169449239,
+    "teacher_only": 1.404397806365632
+   },
+   "accuracy": {
+    "student": 0.8269230769230769,
+    "ST": 0.8269230769230769,
+    "SS": 0.8269230769230769,
+    "foreground": 0.5576923076923077,
+    "background": 0.5,
+    "misplaced": 0.40384615384615385,
+    "teacher_only": 0.5961538461538461
+   },
+   "S_minus_T_NLL": -0.019064444759675392,
+   "student_minus_T_NLL": -0.09868817219553039,
+   "scene_equal_S_minus_T": -0.01802540024078298,
+   "paired_scene_resampling_95": [
+    -0.039909350791596784,
+    -0.0017330930627833636
+   ],
+   "scene_win_tie_loss": [
+    15,
+    0,
+    17
+   ],
+   "corrected_vs_student": 1,
+   "damaged_vs_student": 1,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "any_class_teacher_not_better": {
+   "gt": 262,
+   "scenes": 86,
+   "counts_by_class": [
+    87,
+    5,
+    70,
+    6,
+    33,
+    4,
+    7,
+    1,
+    38,
+    9,
+    2,
+    0
+   ],
+   "nll": {
+    "student": 0.5625193145459588,
+    "ST": 0.6481501752996286,
+    "SS": 0.6469469623383202,
+    "foreground": 1.4678854775637789,
+    "background": 1.5596545995910276,
+    "misplaced": 1.7246909232095957,
+    "teacher_only": 1.0136767097095667
+   },
+   "accuracy": {
+    "student": 0.9198473282442748,
+    "ST": 0.8969465648854962,
+    "SS": 0.8969465648854962,
+    "foreground": 0.6526717557251909,
+    "background": 0.5725190839694656,
+    "misplaced": 0.48854961832061067,
+    "teacher_only": 0.7442748091603053
+   },
+   "S_minus_T_NLL": -0.0012032129613084308,
+   "student_minus_T_NLL": -0.08563086075366977,
+   "scene_equal_S_minus_T": -0.0010184748706670809,
+   "paired_scene_resampling_95": [
+    -0.006132267359753721,
+    0.0035432471121769225
+   ],
+   "scene_win_tie_loss": [
+    45,
+    0,
+    41
+   ],
+   "corrected_vs_student": 1,
+   "damaged_vs_student": 7,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "subtoken": {
+   "gt": 50,
+   "scenes": 21,
+   "counts_by_class": [
+    22,
+    4,
+    9,
+    0,
+    5,
+    3,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 1.3294194420163816,
+    "ST": 1.3954335703725107,
+    "SS": 1.369933186564636,
+    "foreground": 1.8082407302838146,
+    "background": 1.8845300000392877,
+    "misplaced": 2.0773683160872487,
+    "teacher_only": 1.6885579992412776
+   },
+   "accuracy": {
+    "student": 0.76,
+    "ST": 0.76,
+    "SS": 0.76,
+    "foreground": 0.58,
+    "background": 0.48,
+    "misplaced": 0.48,
+    "teacher_only": 0.6
+   },
+   "S_minus_T_NLL": -0.02550038380787467,
+   "student_minus_T_NLL": -0.06601412835612908,
+   "scene_equal_S_minus_T": -0.019910503433668753,
+   "paired_scene_resampling_95": [
+    -0.0448256332638288,
+    -0.006120412443608596
+   ],
+   "scene_win_tie_loss": [
+    9,
+    0,
+    12
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 0,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "nonsubtoken": {
+   "gt": 264,
+   "scenes": 86,
+   "counts_by_class": [
+    81,
+    3,
+    73,
+    7,
+    40,
+    5,
+    9,
+    1,
+    34,
+    9,
+    2,
+    0
+   ],
+   "nll": {
+    "student": 0.4679968732762141,
+    "ST": 0.5693553270355368,
+    "SS": 0.5706264518841173,
+    "foreground": 1.4463406936342698,
+    "background": 1.5429465192433254,
+    "misplaced": 1.7063166902686981,
+    "teacher_only": 0.9586035618125149
+   },
+   "accuracy": {
+    "student": 0.9356060606060606,
+    "ST": 0.9090909090909091,
+    "SS": 0.9090909090909091,
+    "foreground": 0.6590909090909091,
+    "background": 0.5795454545454546,
+    "misplaced": 0.4659090909090909,
+    "teacher_only": 0.7613636363636364
+   },
+   "S_minus_T_NLL": 0.001271124848580496,
+   "student_minus_T_NLL": -0.10135845375932273,
+   "scene_equal_S_minus_T": -3.0359281929731085e-05,
+   "paired_scene_resampling_95": [
+    -0.0028057298081690836,
+    0.005339762738117972
+   ],
+   "scene_win_tie_loss": [
+    43,
+    0,
+    43
+   ],
+   "corrected_vs_student": 1,
+   "damaged_vs_student": 8,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  }
+ },
+ "held_folds": {
+  "0": {
+   "gt": 99,
+   "scenes": 23,
+   "counts_by_class": [
+    39,
+    7,
+    15,
+    1,
+    15,
+    6,
+    3,
+    0,
+    10,
+    2,
+    1,
+    0
+   ],
+   "nll": {
+    "student": 0.9662991297115807,
+    "ST": 1.049340194121704,
+    "SS": 1.0514933281933165,
+    "foreground": 1.8160770911886972,
+    "background": 1.8992448617611413,
+    "misplaced": 2.08698369756309,
+    "teacher_only": 1.387761739485705
+   },
+   "accuracy": {
+    "student": 0.8585858585858586,
+    "ST": 0.8484848484848485,
+    "SS": 0.8484848484848485,
+    "foreground": 0.6363636363636364,
+    "background": 0.5454545454545454,
+    "misplaced": 0.494949494949495,
+    "teacher_only": 0.7373737373737373
+   },
+   "S_minus_T_NLL": 0.00215313407161255,
+   "student_minus_T_NLL": -0.08304106441012327,
+   "scene_equal_S_minus_T": 0.0027851711455702944,
+   "paired_scene_resampling_95": [
+    -0.004521029976950748,
+    0.00802875019088248
+   ],
+   "scene_win_tie_loss": [
+    14,
+    0,
+    9
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 1,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "1": {
+   "gt": 61,
+   "scenes": 20,
+   "counts_by_class": [
+    20,
+    0,
+    19,
+    0,
+    10,
+    0,
+    3,
+    1,
+    8,
+    0,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 0.41240477997885033,
+    "ST": 0.5213639153817703,
+    "SS": 0.515193691585823,
+    "foreground": 1.310572161058799,
+    "background": 1.4435481609777934,
+    "misplaced": 1.5965668662996657,
+    "teacher_only": 0.9295219514473465
+   },
+   "accuracy": {
+    "student": 0.9508196721311475,
+    "ST": 0.9344262295081968,
+    "SS": 0.9344262295081968,
+    "foreground": 0.6065573770491803,
+    "background": 0.5409836065573771,
+    "misplaced": 0.4426229508196721,
+    "teacher_only": 0.7213114754098361
+   },
+   "S_minus_T_NLL": -0.006170223795947338,
+   "student_minus_T_NLL": -0.10895913540291996,
+   "scene_equal_S_minus_T": 0.000794295458450027,
+   "paired_scene_resampling_95": [
+    -0.0157097670658558,
+    0.004340891173263677
+   ],
+   "scene_win_tie_loss": [
+    12,
+    0,
+    8
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 1,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "2": {
+   "gt": 88,
+   "scenes": 24,
+   "counts_by_class": [
+    16,
+    0,
+    34,
+    4,
+    9,
+    1,
+    1,
+    0,
+    19,
+    4,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 0.45608603788264973,
+    "ST": 0.5438170460395835,
+    "SS": 0.5392832531274773,
+    "foreground": 1.4073086332480889,
+    "background": 1.5032659712168075,
+    "misplaced": 1.65634361823253,
+    "teacher_only": 0.8991862451365876
+   },
+   "accuracy": {
+    "student": 0.9090909090909091,
+    "ST": 0.8863636363636364,
+    "SS": 0.8863636363636364,
+    "foreground": 0.625,
+    "background": 0.5568181818181818,
+    "misplaced": 0.38636363636363635,
+    "teacher_only": 0.7272727272727273
+   },
+   "S_minus_T_NLL": -0.004533792912106205,
+   "student_minus_T_NLL": -0.08773100815693374,
+   "scene_equal_S_minus_T": -0.009382665072095458,
+   "paired_scene_resampling_95": [
+    -0.016282013958516736,
+    0.00429126796215265
+   ],
+   "scene_win_tie_loss": [
+    9,
+    0,
+    15
+   ],
+   "corrected_vs_student": 1,
+   "damaged_vs_student": 3,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "3": {
+   "gt": 66,
+   "scenes": 20,
+   "counts_by_class": [
+    28,
+    0,
+    14,
+    2,
+    11,
+    1,
+    2,
+    0,
+    4,
+    3,
+    1,
+    0
+   ],
+   "nll": {
+    "student": 0.440398028665304,
+    "ST": 0.5536016173967759,
+    "SS": 0.5478857829173823,
+    "foreground": 1.343428576599067,
+    "background": 1.4120499466837084,
+    "misplaced": 1.5844821019365236,
+    "teacher_only": 0.9739636281996243
+   },
+   "accuracy": {
+    "student": 0.9393939393939394,
+    "ST": 0.8939393939393939,
+    "SS": 0.8939393939393939,
+    "foreground": 0.7272727272727273,
+    "background": 0.6212121212121212,
+    "misplaced": 0.5606060606060606,
+    "teacher_only": 0.7575757575757576
+   },
+   "S_minus_T_NLL": -0.005715834479393611,
+   "student_minus_T_NLL": -0.11320358873147196,
+   "scene_equal_S_minus_T": -0.002716988316581214,
+   "paired_scene_resampling_95": [
+    -0.017808169808409505,
+    0.005199293285555658
+   ],
+   "scene_win_tie_loss": [
+    9,
+    0,
+    11
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 3,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  }
+ },
+ "class_notbetter": {
+  "0": {
+   "gt": 88,
+   "scenes": 34,
+   "counts_by_class": [
+    88,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 0.1480003454991227,
+    "ST": 0.18167251326880549,
+    "SS": 0.18105480154879935,
+    "foreground": 0.7317466182932894,
+    "background": 0.8113003599754175,
+    "misplaced": 0.9801918980839844,
+    "teacher_only": 0.42765481061679905
+   },
+   "accuracy": {
+    "student": 1.0,
+    "ST": 1.0,
+    "SS": 1.0,
+    "foreground": 0.9659090909090909,
+    "background": 0.8863636363636364,
+    "misplaced": 0.8636363636363636,
+    "teacher_only": 0.9431818181818182
+   },
+   "S_minus_T_NLL": -0.0006177117200061311,
+   "student_minus_T_NLL": -0.03367216776968279,
+   "scene_equal_S_minus_T": -0.0006300670631015576,
+   "paired_scene_resampling_95": [
+    -0.00933556276217671,
+    0.006198877139510811
+   ],
+   "scene_win_tie_loss": [
+    17,
+    0,
+    17
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 0,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "1": {
+   "gt": 5,
+   "scenes": 2,
+   "counts_by_class": [
+    0,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 7.347038011177297,
+    "ST": 7.413776904574306,
+    "SS": 7.397986091941196,
+    "foreground": 8.02036536346744,
+    "background": 8.090453882931168,
+    "misplaced": 8.124678470905483,
+    "teacher_only": 7.76959789203192
+   },
+   "accuracy": {
+    "student": 0.0,
+    "ST": 0.0,
+    "SS": 0.0,
+    "foreground": 0.0,
+    "background": 0.0,
+    "misplaced": 0.0,
+    "teacher_only": 0.0
+   },
+   "S_minus_T_NLL": -0.01579081263310922,
+   "student_minus_T_NLL": -0.06673889339700878,
+   "scene_equal_S_minus_T": -0.008722287929048722,
+   "paired_scene_resampling_95": [
+    -0.04406491144935476,
+    0.026620335591257316
+   ],
+   "scene_win_tie_loss": [
+    1,
+    0,
+    1
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 0,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "2": {
+   "gt": 72,
+   "scenes": 33,
+   "counts_by_class": [
+    0,
+    0,
+    72,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 0.21008387831979192,
+    "ST": 0.2826299126992162,
+    "SS": 0.27973537110884766,
+    "foreground": 0.8372874321369592,
+    "background": 0.9396218696156987,
+    "misplaced": 1.099186634297852,
+    "teacher_only": 0.5589866775063089
+   },
+   "accuracy": {
+    "student": 0.9722222222222222,
+    "ST": 0.9583333333333334,
+    "SS": 0.9583333333333334,
+    "foreground": 0.9444444444444444,
+    "background": 0.8472222222222222,
+    "misplaced": 0.6805555555555556,
+    "teacher_only": 0.875
+   },
+   "S_minus_T_NLL": -0.00289454159036856,
+   "student_minus_T_NLL": -0.0725460343794243,
+   "scene_equal_S_minus_T": -0.003932854064881557,
+   "paired_scene_resampling_95": [
+    -0.008379906083856092,
+    0.0022883651008659012
+   ],
+   "scene_win_tie_loss": [
+    16,
+    0,
+    17
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 1,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "3": {
+   "gt": 6,
+   "scenes": 4,
+   "counts_by_class": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 1.8834809843167373,
+    "ST": 2.0361418470709487,
+    "SS": 2.0021351670017413,
+    "foreground": 3.8107973466770417,
+    "background": 3.8999912451902223,
+    "misplaced": 4.11134597501462,
+    "teacher_only": 2.406094099811078
+   },
+   "accuracy": {
+    "student": 0.3333333333333333,
+    "ST": 0.3333333333333333,
+    "SS": 0.3333333333333333,
+    "foreground": 0.0,
+    "background": 0.0,
+    "misplaced": 0.0,
+    "teacher_only": 0.0
+   },
+   "S_minus_T_NLL": -0.03400668006920737,
+   "student_minus_T_NLL": -0.15266086275421142,
+   "scene_equal_S_minus_T": -0.027590595640557936,
+   "paired_scene_resampling_95": [
+    -0.04604479830022695,
+    -0.005782975650587774
+   ],
+   "scene_win_tie_loss": [
+    1,
+    0,
+    3
+   ],
+   "corrected_vs_student": 1,
+   "damaged_vs_student": 1,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "4": {
+   "gt": 33,
+   "scenes": 19,
+   "counts_by_class": [
+    0,
+    0,
+    0,
+    0,
+    33,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 0.25772529040957126,
+    "ST": 0.3684210239942746,
+    "SS": 0.3790727182998458,
+    "foreground": 1.4155113330246096,
+    "background": 1.549295838633134,
+    "misplaced": 1.810791952933388,
+    "teacher_only": 0.9336017407903751
+   },
+   "accuracy": {
+    "student": 1.0,
+    "ST": 1.0,
+    "SS": 1.0,
+    "foreground": 0.3333333333333333,
+    "background": 0.09090909090909091,
+    "misplaced": 0.030303030303030304,
+    "teacher_only": 0.6666666666666666
+   },
+   "S_minus_T_NLL": 0.010651694305571169,
+   "student_minus_T_NLL": -0.11069573358470336,
+   "scene_equal_S_minus_T": 0.018534642298244915,
+   "paired_scene_resampling_95": [
+    -0.0026097212816217725,
+    0.02603309718673147
+   ],
+   "scene_win_tie_loss": [
+    17,
+    0,
+    2
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 0,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "5": {
+   "gt": 6,
+   "scenes": 5,
+   "counts_by_class": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 2.939051619091503,
+    "ST": 3.146578414543719,
+    "SS": 3.129459770255576,
+    "foreground": 4.182975791542831,
+    "background": 4.184690576630682,
+    "misplaced": 4.271842392264294,
+    "teacher_only": 3.563824227650526
+   },
+   "accuracy": {
+    "student": 0.16666666666666666,
+    "ST": 0.16666666666666666,
+    "SS": 0.16666666666666666,
+    "foreground": 0.0,
+    "background": 0.0,
+    "misplaced": 0.0,
+    "teacher_only": 0.0
+   },
+   "S_minus_T_NLL": -0.017118644288142804,
+   "student_minus_T_NLL": -0.20752679545221575,
+   "scene_equal_S_minus_T": -0.027712238859468784,
+   "paired_scene_resampling_95": [
+    -0.14988535422225463,
+    0.0660225387281567
+   ],
+   "scene_win_tie_loss": [
+    3,
+    0,
+    2
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 0,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "6": {
+   "gt": 7,
+   "scenes": 6,
+   "counts_by_class": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 0.6215874031132288,
+    "ST": 0.9991182868606818,
+    "SS": 0.9958012624764997,
+    "foreground": 3.2767612438726297,
+    "background": 3.4024315868607142,
+    "misplaced": 3.5239579960474146,
+    "teacher_only": 1.8559502400353747
+   },
+   "accuracy": {
+    "student": 1.0,
+    "ST": 0.8571428571428571,
+    "SS": 0.8571428571428571,
+    "foreground": 0.0,
+    "background": 0.0,
+    "misplaced": 0.0,
+    "teacher_only": 0.2857142857142857
+   },
+   "S_minus_T_NLL": -0.0033170243841821323,
+   "student_minus_T_NLL": -0.377530883747453,
+   "scene_equal_S_minus_T": 0.00194954242312817,
+   "paired_scene_resampling_95": [
+    -0.02378395333269595,
+    0.02397221421383648
+   ],
+   "scene_win_tie_loss": [
+    3,
+    0,
+    3
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 1,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "7": {
+   "gt": 1,
+   "scenes": 1,
+   "counts_by_class": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 8.059372142810142,
+    "ST": 7.0546255765130415,
+    "SS": 7.031640184849099,
+    "foreground": 7.7995772270976245,
+    "background": 7.836681882522907,
+    "misplaced": 7.876045748060669,
+    "teacher_only": 7.282389998907336
+   },
+   "accuracy": {
+    "student": 0.0,
+    "ST": 0.0,
+    "SS": 0.0,
+    "foreground": 0.0,
+    "background": 0.0,
+    "misplaced": 0.0,
+    "teacher_only": 0.0
+   },
+   "S_minus_T_NLL": -0.022985391663942423,
+   "student_minus_T_NLL": 1.0047465662971007,
+   "scene_equal_S_minus_T": -0.022985391663942423,
+   "paired_scene_resampling_95": [
+    -0.022985391663942423,
+    -0.022985391663942423
+   ],
+   "scene_win_tie_loss": [
+    0,
+    0,
+    1
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 0,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "8": {
+   "gt": 40,
+   "scenes": 20,
+   "counts_by_class": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    40,
+    0,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 0.472984178304087,
+    "ST": 0.5779697246941997,
+    "SS": 0.5693992535461672,
+    "foreground": 1.5637098375538645,
+    "background": 1.646314765743952,
+    "misplaced": 1.7902286715683935,
+    "teacher_only": 1.0054971941067607
+   },
+   "accuracy": {
+    "student": 0.925,
+    "ST": 0.925,
+    "SS": 0.925,
+    "foreground": 0.25,
+    "background": 0.225,
+    "misplaced": 0.075,
+    "teacher_only": 0.675
+   },
+   "S_minus_T_NLL": -0.008570471148032555,
+   "student_minus_T_NLL": -0.1049855463901127,
+   "scene_equal_S_minus_T": -0.0040222382030293945,
+   "paired_scene_resampling_95": [
+    -0.02967045545953862,
+    0.005801315925144337
+   ],
+   "scene_win_tie_loss": [
+    11,
+    0,
+    9
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 0,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "9": {
+   "gt": 9,
+   "scenes": 9,
+   "counts_by_class": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    9,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 0.9852647049384866,
+    "ST": 1.3574051197662422,
+    "SS": 1.3496434011333216,
+    "foreground": 3.4448671087492144,
+    "background": 3.5484620296102434,
+    "misplaced": 3.689264998434453,
+    "teacher_only": 2.2297686421819773
+   },
+   "accuracy": {
+    "student": 0.8888888888888888,
+    "ST": 0.4444444444444444,
+    "SS": 0.4444444444444444,
+    "foreground": 0.0,
+    "background": 0.0,
+    "misplaced": 0.0,
+    "teacher_only": 0.1111111111111111
+   },
+   "S_minus_T_NLL": -0.007761718632920633,
+   "student_minus_T_NLL": -0.3721404148277556,
+   "scene_equal_S_minus_T": -0.007761718632920338,
+   "paired_scene_resampling_95": [
+    -0.03076629843304368,
+    0.010776904667627648
+   ],
+   "scene_win_tie_loss": [
+    6,
+    0,
+    3
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 4,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "10": {
+   "gt": 2,
+   "scenes": 2,
+   "counts_by_class": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0
+   ],
+   "nll": {
+    "student": 7.061569936066574,
+    "ST": 7.28451428197108,
+    "SS": 7.2830327801534835,
+    "foreground": 7.9849307431394285,
+    "background": 7.99264782741886,
+    "misplaced": 8.008836725016263,
+    "teacher_only": 7.788167676781397
+   },
+   "accuracy": {
+    "student": 0.0,
+    "ST": 0.0,
+    "SS": 0.0,
+    "foreground": 0.0,
+    "background": 0.0,
+    "misplaced": 0.0,
+    "teacher_only": 0.0
+   },
+   "S_minus_T_NLL": -0.0014815018175964312,
+   "student_minus_T_NLL": -0.22294434590450596,
+   "scene_equal_S_minus_T": -0.0014815018175968753,
+   "paired_scene_resampling_95": [
+    -0.001777570382033744,
+    -0.0011854332531600065
+   ],
+   "scene_win_tie_loss": [
+    0,
+    0,
+    2
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 0,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "11": {
+   "gt": 0,
+   "scenes": 0
+  }
+ },
+ "class_all": {
+  "0": {
+   "gt": 103,
+   "scenes": 35,
+   "counts_by_class": [
+    103,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 0.14399120032737808,
+    "ST": 0.17963806892924367,
+    "SS": 0.17873577222147888,
+    "foreground": 0.726198891598646,
+    "background": 0.8081896736083581,
+    "misplaced": 0.9683450361421153,
+    "teacher_only": 0.4254162831134905
+   },
+   "accuracy": {
+    "student": 1.0,
+    "ST": 1.0,
+    "SS": 1.0,
+    "foreground": 0.970873786407767,
+    "background": 0.883495145631068,
+    "misplaced": 0.8640776699029126,
+    "teacher_only": 0.941747572815534
+   },
+   "S_minus_T_NLL": -0.0009022967077647881,
+   "student_minus_T_NLL": -0.03564686860186558,
+   "scene_equal_S_minus_T": -0.0006890036053583538,
+   "paired_scene_resampling_95": [
+    -0.008928619790629517,
+    0.005344440602723628
+   ],
+   "scene_win_tie_loss": [
+    17,
+    0,
+    18
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 0,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "1": {
+   "gt": 7,
+   "scenes": 2,
+   "counts_by_class": [
+    0,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 7.324228468740499,
+    "ST": 7.4907313392127834,
+    "SS": 7.467824245148742,
+    "foreground": 8.031831721830391,
+    "background": 8.105283260282123,
+    "misplaced": 8.109708265410553,
+    "teacher_only": 7.9776802333621095
+   },
+   "accuracy": {
+    "student": 0.0,
+    "ST": 0.0,
+    "SS": 0.0,
+    "foreground": 0.0,
+    "background": 0.0,
+    "misplaced": 0.0,
+    "teacher_only": 0.0
+   },
+   "S_minus_T_NLL": -0.02290709406404101,
+   "student_minus_T_NLL": -0.16650287047228485,
+   "scene_equal_S_minus_T": -0.008048865167450802,
+   "paired_scene_resampling_95": [
+    -0.04271806592615892,
+    0.026620335591257316
+   ],
+   "scene_win_tie_loss": [
+    1,
+    0,
+    1
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 0,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "2": {
+   "gt": 82,
+   "scenes": 34,
+   "counts_by_class": [
+    0,
+    0,
+    82,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 0.22305662005530938,
+    "ST": 0.29282964873394424,
+    "SS": 0.29069300248726354,
+    "foreground": 0.8513595904846427,
+    "background": 0.9518948207374264,
+    "misplaced": 1.1177729899233775,
+    "teacher_only": 0.5608676361446892
+   },
+   "accuracy": {
+    "student": 0.9634146341463414,
+    "ST": 0.9512195121951219,
+    "SS": 0.9512195121951219,
+    "foreground": 0.926829268292683,
+    "background": 0.8414634146341463,
+    "misplaced": 0.6463414634146342,
+    "teacher_only": 0.8658536585365854
+   },
+   "S_minus_T_NLL": -0.0021366462466806957,
+   "student_minus_T_NLL": -0.06977302867863486,
+   "scene_equal_S_minus_T": -0.0032578598605123663,
+   "paired_scene_resampling_95": [
+    -0.007839955889341981,
+    0.0027921129490849385
+   ],
+   "scene_win_tie_loss": [
+    17,
+    0,
+    17
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 1,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "3": {
+   "gt": 7,
+   "scenes": 5,
+   "counts_by_class": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 1.8353106938503407,
+    "ST": 2.002503751657945,
+    "SS": 1.9658181192034938,
+    "foreground": 3.813459377730788,
+    "background": 3.8965789472884085,
+    "misplaced": 4.09006285779903,
+    "teacher_only": 2.3699063007042946
+   },
+   "accuracy": {
+    "student": 0.2857142857142857,
+    "ST": 0.2857142857142857,
+    "SS": 0.2857142857142857,
+    "foreground": 0.0,
+    "background": 0.0,
+    "misplaced": 0.0,
+    "teacher_only": 0.0
+   },
+   "S_minus_T_NLL": -0.036685632454451333,
+   "student_minus_T_NLL": -0.1671930578076044,
+   "scene_equal_S_minus_T": -0.03262434586562839,
+   "paired_scene_resampling_95": [
+    -0.04780160372358341,
+    -0.011786614286845243
+   ],
+   "scene_win_tie_loss": [
+    1,
+    0,
+    4
+   ],
+   "corrected_vs_student": 1,
+   "damaged_vs_student": 1,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "4": {
+   "gt": 45,
+   "scenes": 23,
+   "counts_by_class": [
+    0,
+    0,
+    0,
+    0,
+    45,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 0.25122267951262367,
+    "ST": 0.36989256222967987,
+    "SS": 0.3780849545821899,
+    "foreground": 1.3906528378161167,
+    "background": 1.524558285612294,
+    "misplaced": 1.7951733666523637,
+    "teacher_only": 0.9461142543197666
+   },
+   "accuracy": {
+    "student": 1.0,
+    "ST": 0.9777777777777777,
+    "SS": 0.9777777777777777,
+    "foreground": 0.37777777777777777,
+    "background": 0.17777777777777778,
+    "misplaced": 0.044444444444444446,
+    "teacher_only": 0.7111111111111111
+   },
+   "S_minus_T_NLL": 0.008192392352510014,
+   "student_minus_T_NLL": -0.1186698827170562,
+   "scene_equal_S_minus_T": 0.015341472488825626,
+   "paired_scene_resampling_95": [
+    -0.010447379046207595,
+    0.024542149460661623
+   ],
+   "scene_win_tie_loss": [
+    20,
+    0,
+    3
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 1,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "5": {
+   "gt": 8,
+   "scenes": 5,
+   "counts_by_class": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 3.136920118799019,
+    "ST": 3.446525520349107,
+    "SS": 3.425139924156605,
+    "foreground": 4.284623820863714,
+    "background": 4.2964540162658515,
+    "misplaced": 4.387971218350781,
+    "teacher_only": 3.9399833473849544
+   },
+   "accuracy": {
+    "student": 0.125,
+    "ST": 0.125,
+    "SS": 0.125,
+    "foreground": 0.0,
+    "background": 0.0,
+    "misplaced": 0.0,
+    "teacher_only": 0.0
+   },
+   "S_minus_T_NLL": -0.02138559619250202,
+   "student_minus_T_NLL": -0.3096054015500882,
+   "scene_equal_S_minus_T": -0.03319175078613022,
+   "paired_scene_resampling_95": [
+    -0.13191964063509828,
+    0.0526534352488367
+   ],
+   "scene_win_tie_loss": [
+    2,
+    0,
+    3
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 0,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "6": {
+   "gt": 9,
+   "scenes": 7,
+   "counts_by_class": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    9,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 0.6852794475324312,
+    "ST": 1.0735613408047096,
+    "SS": 1.0724344279262572,
+    "foreground": 3.235176114971887,
+    "background": 3.35754201229214,
+    "misplaced": 3.4754531681432037,
+    "teacher_only": 1.9274488871244182
+   },
+   "accuracy": {
+    "student": 1.0,
+    "ST": 0.8888888888888888,
+    "SS": 0.8888888888888888,
+    "foreground": 0.0,
+    "background": 0.0,
+    "misplaced": 0.0,
+    "teacher_only": 0.2222222222222222
+   },
+   "S_minus_T_NLL": -0.0011269128784523463,
+   "student_minus_T_NLL": -0.38828189327227836,
+   "scene_equal_S_minus_T": 0.0010844207947868778,
+   "paired_scene_resampling_95": [
+    -0.020527467962178778,
+    0.018266465852356816
+   ],
+   "scene_win_tie_loss": [
+    4,
+    0,
+    3
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 1,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "7": {
+   "gt": 1,
+   "scenes": 1,
+   "counts_by_class": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 8.059372142810142,
+    "ST": 7.0546255765130415,
+    "SS": 7.031640184849099,
+    "foreground": 7.7995772270976245,
+    "background": 7.836681882522907,
+    "misplaced": 7.876045748060669,
+    "teacher_only": 7.282389998907336
+   },
+   "accuracy": {
+    "student": 0.0,
+    "ST": 0.0,
+    "SS": 0.0,
+    "foreground": 0.0,
+    "background": 0.0,
+    "misplaced": 0.0,
+    "teacher_only": 0.0
+   },
+   "S_minus_T_NLL": -0.022985391663942423,
+   "student_minus_T_NLL": 1.0047465662971007,
+   "scene_equal_S_minus_T": -0.022985391663942423,
+   "paired_scene_resampling_95": [
+    -0.022985391663942423,
+    -0.022985391663942423
+   ],
+   "scene_win_tie_loss": [
+    0,
+    0,
+    1
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 0,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "8": {
+   "gt": 41,
+   "scenes": 20,
+   "counts_by_class": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    41,
+    0,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 0.4674596369196745,
+    "ST": 0.5705942725681563,
+    "SS": 0.5621606530795491,
+    "foreground": 1.5603115533367589,
+    "background": 1.6414552451199163,
+    "misplaced": 1.787266983732247,
+    "teacher_only": 0.99727853360615
+   },
+   "accuracy": {
+    "student": 0.926829268292683,
+    "ST": 0.926829268292683,
+    "SS": 0.926829268292683,
+    "foreground": 0.24390243902439024,
+    "background": 0.21951219512195122,
+    "misplaced": 0.07317073170731707,
+    "teacher_only": 0.6829268292682927
+   },
+   "S_minus_T_NLL": -0.008433619488607214,
+   "student_minus_T_NLL": -0.1031346356484818,
+   "scene_equal_S_minus_T": -0.003544446472515529,
+   "paired_scene_resampling_95": [
+    -0.029090962975680045,
+    0.005699160817863851
+   ],
+   "scene_win_tie_loss": [
+    11,
+    0,
+    9
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 0,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "9": {
+   "gt": 9,
+   "scenes": 9,
+   "counts_by_class": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    9,
+    0,
+    0
+   ],
+   "nll": {
+    "student": 0.9852647049384866,
+    "ST": 1.3574051197662422,
+    "SS": 1.3496434011333216,
+    "foreground": 3.4448671087492144,
+    "background": 3.5484620296102434,
+    "misplaced": 3.689264998434453,
+    "teacher_only": 2.2297686421819773
+   },
+   "accuracy": {
+    "student": 0.8888888888888888,
+    "ST": 0.4444444444444444,
+    "SS": 0.4444444444444444,
+    "foreground": 0.0,
+    "background": 0.0,
+    "misplaced": 0.0,
+    "teacher_only": 0.1111111111111111
+   },
+   "S_minus_T_NLL": -0.007761718632920633,
+   "student_minus_T_NLL": -0.3721404148277556,
+   "scene_equal_S_minus_T": -0.007761718632920338,
+   "paired_scene_resampling_95": [
+    -0.03076629843304368,
+    0.010776904667627648
+   ],
+   "scene_win_tie_loss": [
+    6,
+    0,
+    3
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 4,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "10": {
+   "gt": 2,
+   "scenes": 2,
+   "counts_by_class": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0
+   ],
+   "nll": {
+    "student": 7.061569936066574,
+    "ST": 7.28451428197108,
+    "SS": 7.2830327801534835,
+    "foreground": 7.9849307431394285,
+    "background": 7.99264782741886,
+    "misplaced": 8.008836725016263,
+    "teacher_only": 7.788167676781397
+   },
+   "accuracy": {
+    "student": 0.0,
+    "ST": 0.0,
+    "SS": 0.0,
+    "foreground": 0.0,
+    "background": 0.0,
+    "misplaced": 0.0,
+    "teacher_only": 0.0
+   },
+   "S_minus_T_NLL": -0.0014815018175964312,
+   "student_minus_T_NLL": -0.22294434590450596,
+   "scene_equal_S_minus_T": -0.0014815018175968753,
+   "paired_scene_resampling_95": [
+    -0.001777570382033744,
+    -0.0011854332531600065
+   ],
+   "scene_win_tie_loss": [
+    0,
+    0,
+    2
+   ],
+   "corrected_vs_student": 0,
+   "damaged_vs_student": 0,
+   "corrected_vs_perm": 0,
+   "damaged_vs_perm": 0
+  },
+  "11": {
+   "gt": 0,
+   "scenes": 0
+  }
+ },
+ "n_scenes_preselected": 96,
+ "gt_total": 804,
+ "disjoint_usable": 314,
+ "gt_box_overlaps_other_annotation": 481,
+ "no_ring_support": 99,
+ "no_clean_shift": 4,
+ "shard_digest": "98000a72efa83785be8d7c04977e380bf5f059f29d291f22af6f92f252bd298b",
+ "native_geometry": "Class-aware retained OWL decode(n<=300) and ECDet NMS70 top100; best same-class IoU on GT; all-class sensitivity separate.",
+ "readout": "4-fold grouped, softmax ridge fixed weight lambda=.001/intercept lambda=.0001, per-instance L2; fit only cross-scene one-to-one same-class eligible targets, both arms exactly same students and true heldout inputs; <= one trained shared-parent diagnostic, not AP.",
+ "assess_sha256": "cf87cee5df5059178d1092826a60b5c61f11aa3c9407fcc2c90e91c9049f91cc",
+ "output_sha256": {
+  "held-target-evidence": "dc2579378569897bf7f6f9ae911b9996790556b847f48c36d8e48c0f8fdf8276",
+  "probe-state": "c54ea4168516f69c7dc81607a392aa7b14f05767ee735852f3772b7537c60726"
+ }
+}

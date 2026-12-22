@@ -1,0 +1,33 @@
+{
+ "notes": "Retrospective sensitivity after reading first 48, before final 96. Zero teacher at exactly same normalization and regularization as S/T. Gives no zero-vector accuracy gate.",
+ "all": {
+  "n": 314,
+  "scenes": 87,
+  "NLL_null": 0.7307496193198026,
+  "NLL_ST": 0.7008964485860103,
+  "null_minus_T": 0.029853170733792227,
+  "corrected_vs_null": 4,
+  "damaged_vs_null": 3,
+  "accuracy_null": 0.8821656050955414
+ },
+ "teacher_not_better": {
+  "n": 269,
+  "scenes": 86,
+  "NLL_null": 0.7072420312699315,
+  "NLL_ST": 0.6714221263216104,
+  "null_minus_T": 0.03581990494832099,
+  "corrected_vs_null": 4,
+  "damaged_vs_null": 2,
+  "accuracy_null": 0.8847583643122676
+ },
+ "no_match50": {
+  "n": 52,
+  "scenes": 32,
+  "NLL_null": 1.0010068307675044,
+  "NLL_ST": 0.9789935124079966,
+  "null_minus_T": 0.022013318359507754,
+  "corrected_vs_null": 3,
+  "damaged_vs_null": 0,
+  "accuracy_null": 0.7692307692307693
+ }
+}

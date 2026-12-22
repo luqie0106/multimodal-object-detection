@@ -1,0 +1,186 @@
+[
+ {
+  "fold": 0,
+  "train_scenes": 29,
+  "held_scenes": 12,
+  "train_eligible": 109,
+  "matched": 107,
+  "held": 63,
+  "same_scale_logabs_median": 0.1577871065389075,
+  "heads": {
+   "student": {
+    "nit": 69,
+    "objective": 0.34831685674636553,
+    "max_abs_grad": 4.7135316996667646e-07
+   },
+   "ST": {
+    "nit": 64,
+    "objective": 0.3597255062858015,
+    "max_abs_grad": 5.915217932549069e-07
+   },
+   "SS": {
+    "nit": 66,
+    "objective": 0.35589610902123797,
+    "max_abs_grad": 5.459256699974838e-07
+   },
+   "foreground": {
+    "nit": 88,
+    "objective": 1.1525145839440596,
+    "max_abs_grad": 2.672434722827998e-06
+   },
+   "background": {
+    "nit": 90,
+    "objective": 1.2148778233491548,
+    "max_abs_grad": 8.05396848895952e-07
+   },
+   "misplaced": {
+    "nit": 103,
+    "objective": 1.246831683416295,
+    "max_abs_grad": 1.0979284384160797e-06
+   },
+   "teacher_only": {
+    "nit": 69,
+    "objective": 0.44409490405815455,
+    "max_abs_grad": 1.33165577637437e-07
+   }
+  }
+ },
+ {
+  "fold": 1,
+  "train_scenes": 32,
+  "held_scenes": 9,
+  "train_eligible": 145,
+  "matched": 141,
+  "held": 27,
+  "same_scale_logabs_median": 0.18305285878701993,
+  "heads": {
+   "student": {
+    "nit": 68,
+    "objective": 0.4710226937145592,
+    "max_abs_grad": 5.013396087494889e-07
+   },
+   "ST": {
+    "nit": 66,
+    "objective": 0.48802401444168675,
+    "max_abs_grad": 1.6836707535084448e-06
+   },
+   "SS": {
+    "nit": 65,
+    "objective": 0.48464034167060527,
+    "max_abs_grad": 4.285431321909318e-07
+   },
+   "foreground": {
+    "nit": 100,
+    "objective": 1.4191802732602221,
+    "max_abs_grad": 1.2451116975927066e-05
+   },
+   "background": {
+    "nit": 121,
+    "objective": 1.4705477680033503,
+    "max_abs_grad": 3.1976635088409996e-06
+   },
+   "misplaced": {
+    "nit": 115,
+    "objective": 1.5251600219172337,
+    "max_abs_grad": 2.8717033659853757e-06
+   },
+   "teacher_only": {
+    "nit": 71,
+    "objective": 0.6247829629261434,
+    "max_abs_grad": 3.2189447516250985e-07
+   }
+  }
+ },
+ {
+  "fold": 2,
+  "train_scenes": 29,
+  "held_scenes": 12,
+  "train_eligible": 124,
+  "matched": 118,
+  "held": 48,
+  "same_scale_logabs_median": 0.15567181303497155,
+  "heads": {
+   "student": {
+    "nit": 66,
+    "objective": 0.42732067845430177,
+    "max_abs_grad": 7.620954859945491e-07
+   },
+   "ST": {
+    "nit": 64,
+    "objective": 0.44381519347816234,
+    "max_abs_grad": 9.293508130378981e-07
+   },
+   "SS": {
+    "nit": 63,
+    "objective": 0.43738797861974366,
+    "max_abs_grad": 7.14760543733467e-07
+   },
+   "foreground": {
+    "nit": 107,
+    "objective": 1.294837356452069,
+    "max_abs_grad": 9.315876812891527e-07
+   },
+   "background": {
+    "nit": 106,
+    "objective": 1.3421196568632656,
+    "max_abs_grad": 5.6986651314118876e-06
+   },
+   "misplaced": {
+    "nit": 88,
+    "objective": 1.425144194944998,
+    "max_abs_grad": 1.3551690098849613e-06
+   },
+   "teacher_only": {
+    "nit": 72,
+    "objective": 0.5679476241904413,
+    "max_abs_grad": 1.3678908958972855e-06
+   }
+  }
+ },
+ {
+  "fold": 3,
+  "train_scenes": 33,
+  "held_scenes": 9,
+  "train_eligible": 138,
+  "matched": 134,
+  "held": 34,
+  "same_scale_logabs_median": 0.17959878031890186,
+  "heads": {
+   "student": {
+    "nit": 66,
+    "objective": 0.4387708847495957,
+    "max_abs_grad": 1.51495719229072e-06
+   },
+   "ST": {
+    "nit": 66,
+    "objective": 0.4568506052638899,
+    "max_abs_grad": 2.75824198760834e-06
+   },
+   "SS": {
+    "nit": 64,
+    "objective": 0.452996403665496,
+    "max_abs_grad": 2.684496409007843e-07
+   },
+   "foreground": {
+    "nit": 103,
+    "objective": 1.3722122042298937,
+    "max_abs_grad": 6.602889718630126e-06
+   },
+   "background": {
+    "nit": 111,
+    "objective": 1.444479414904957,
+    "max_abs_grad": 1.739709462736448e-06
+   },
+   "misplaced": {
+    "nit": 84,
+    "objective": 1.4972412311371401,
+    "max_abs_grad": 2.0695289939670896e-06
+   },
+   "teacher_only": {
+    "nit": 74,
+    "objective": 0.5724661349609713,
+    "max_abs_grad": 1.5338739755680372e-06
+   }
+  }
+ }
+]
