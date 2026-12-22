@@ -5,8 +5,12 @@ R=Path.home()/'projects/mmd';V=Path.home()/'.local/share/mmd-q-ssd-20261221';D=V
 assert os.environ['CUDA_VISIBLE_DEVICES']=='' and sorted(os.sched_getaffinity(0))==[4]
 def guard(event,args):
  if event!='open' or not isinstance(args[0],(str,bytes,os.PathLike)):return
- p=os.fsdecode(args[0]).replace(chr(92),'/').lower()
- if any(k in p for k in ('test1000','truth.json','/c3r-20261214a/b.json')) or (any(k in p for k in ('/labels/','/annotations/')) and p.endswith(('.txt','.json','.jsonl','.gz','.xml','.npy','.npz','.csv','.pkl','.pickle','.pt'))):raise PermissionError('blind mature replay before any GT data')
+ raw=os.fsdecode(args[0]); p=raw.replace(chr(92),'/').lower()
+ if any(k in p for k in ('test1000','truth.json','/c3r-20261214a/b.json')):raise PermissionError('blind mature replay before any GT')
+ if any(k in p for k in ('/labels/','/annotations/')):
+  real=Path(os.path.realpath(raw))
+  allowed=R/'runs/ops/r45-production-20261207/prodenv/lib/python3.10/site-packages/numba/core/annotations'
+  if not (real.is_relative_to(allowed) and real.suffix in ('.py','.pyc')):raise PermissionError('blind mature replay before any GT')
 sys.addaudithook(guard)
 os.chdir(R);sys.path.insert(0,str(src));assert hashlib.sha256((src/'box_score.py').read_bytes()).hexdigest()=='863be0db2f5b59d5f213063ab7a0540f59ae507454f37122095af639f2d8ce59'
 import box_score as B
