@@ -1,5 +1,5 @@
 """Mature-pool replay only. No GT, raw images, or Grid model."""
-import os,sys,fcntl,tempfile,inspect,hashlib,json
+import os,sys,fcntl,tempfile,inspect,hashlib,json,importlib.util
 from pathlib import Path
 R=Path.home()/'projects/mmd';V=Path.home()/'.local/share/mmd-q-ssd-20261221';D=V/'astra-grid-h600-1222';out=D/'pool';src=V/'codex-new-boxes-1222/src';rr=V/'dot-null-slot-20261222'
 assert os.environ['CUDA_VISIBLE_DEVICES']=='' and sorted(os.sched_getaffinity(0))==[4]
@@ -29,7 +29,19 @@ def run():
  # Historical signed NULL receipt already proved all 600 A rows; recheck the first here.
  assert t.count(a)==t.count(b)==1
  t=t.replace(a,'for s in chosen[:1]:\n                ref,replay').replace(b,"out[s]=comp(s,ab[s]) if ab[s] else _empty[p][s]")
- g=dict(vars(S),_empty=null)
+ core=R/'runs/research/mature-replay-20261217a/joint/core.py'
+ def bind_core_cpu4(p,n):
+  if Path(p)!=core:return S.mod(p,n)
+  text=S.pin(core,'59890746152df9d25786f367b4cd44c51ad08b572ca02e684729448d17a5ebea').read_text()
+  x="assert not os.environ['CUDA_VISIBLE_DEVICES'] and os.sched_getaffinity(0)=={6}"
+  y="assert not os.environ['CUDA_VISIBLE_DEVICES'] and os.sched_getaffinity(0)=={4}"
+  assert text.count(x)==1 and y not in text and os.sched_getaffinity(0)=={4}
+  bound=text.replace(x,y)
+  S.emit(out/'core-cpu4.json',dict(original=S.sha(core),exact_view_sha256=hashlib.sha256(bound.encode()).hexdigest(),from_affinity=[6],actual_affinity=sorted(os.sched_getaffinity(0)),scoring_code_unchanged=True))
+  spec=importlib.util.spec_from_file_location(n,p);module=importlib.util.module_from_spec(spec);sys.modules[n]=module
+  exec(compile(bound,str(p),'exec'),module.__dict__)
+  return module
+ g=dict(vars(S),_empty=null,mod=bind_core_cpu4)
  exec(compile(t,'pinned_score_pair.replay+verified_empty','exec'),g)
  g['replay'](banks,B.beat,out,rec)
  s=S.rd(out/'before-labels.json')
