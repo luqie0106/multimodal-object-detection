@@ -6,11 +6,15 @@ D=Path.home()/'.local/share/mmd-q-ssd-20261221/cli-night-1222/n3-reppoints'
 def mod(n):
  p=Path(__file__).resolve().parent/(n+'.py')
  src=importlib.util.spec_from_file_location('n3fixture_'+n,p);m=importlib.util.module_from_spec(src);src.loader.exec_module(m);return m
-e=mod('n3-formal-v3');r=mod('r5-spec-v3')
+e=mod('n3-formal-v4');r=mod('r5-spec-v4')
 x=D/'tmp'/('entry-fixture-'+uuid.uuid4().hex[:10]);e.D=x;r.D=x
 logical='dot-night-1222-n3-reppoints-a'
+scratch_base='dot-night-1222-n3-rp9-cuda-admit-a';scratch_actual=scratch_base+'-r01'
+scratch_ok={'outcome':'COMPLETE','mode':'smoke','phase':'a','effective_updates':32,'fresh_process_restored_step1':True,'attempt_dir':'attempt-r01','native_task_id':scratch_actual}
+e.publish(x/'smoke/a/admission.json',scratch_ok);e.publish(x/'smoke/a/attempt-r01/admission.json',scratch_ok)
 def prepare(ix):
- i=f'{ix:02d}';a=x/'formal/a'/('attempt-r'+i);spec=r.spec('formal','a',[],ix)
+ i=f'{ix:02d}';a=x/'formal/a'/('attempt-r'+i);spec=r.spec('formal','a',[],ix,scratch_actual)
+ assert spec['after']==[scratch_actual]
  tid=spec['id'];p=x/'automation/specs'/(tid+'.json');e.publish(p,spec)
  rec={'schema':'N3_R5_GROUP_ADMISSION_V1','status':'ADMITTED_R5','authorization':e.AUTH,
      'group_id':logical,'task_id':tid,'attempt_index':ix,'phase':'a','prepared_spec_path':str(p),'prepared_spec_sha256':e.C.sha(p)}
@@ -25,7 +29,7 @@ permit=x/'automation/admissions'/(args.task_id+'.json')
 assert false_if(lambda:e.attempt_admission(args,a))
 e.publish(permit,rec);assert e.attempt_admission(args,a)==rec
 p.write_text(p.read_text()+'\n');assert false_if(lambda:e.attempt_admission(args,a))
-p.write_bytes(e.enc(r.spec('formal','a',[],0)));assert e.attempt_admission(args,a)==rec
+p.write_bytes(e.enc(r.spec('formal','a',[],0,scratch_actual)));assert e.attempt_admission(args,a)==rec
 t='1'*32;boundary={'decision':'DEFER','prior_successful_updates':0,'run_token':t,'task_id':logical,'priority_pending':['test-prod-fixture']}
 sh=e.publish(a/'first-update-boundary.json',boundary)
 terminal={'outcome':'ENGINEERING_STOP','reason':'N3_ZERO_UPDATE_PRIORITY_DEFER','actual_successful_updates':0,'no_native_export':True,
@@ -56,7 +60,7 @@ s1.update(previous_dispatch_id=m.task_id,previous_native_terminal_sha256=tn,prev
 e.publish(x/'automation/smoke-permits'/(m2.task_id+'.json'),s1);assert e.attempt_admission(m2,b2)==s1
 e.publish(b/'first-update-committed.json',{'step':1})
 assert false_if(lambda:e.attempt_admission(m2,b2))
-result={'scratch_attempts_enforce_same_zero_proof':True,'mode':'local_parser_fixture_only_no_gpu_no_R5_writes','unknown_permit_fails':True,'changed_spec_fails':True,
+result={'formal_depends_only_on_actual_completed_scratch_attempt':True,'scratch_attempts_enforce_same_zero_proof':True,'mode':'local_parser_fixture_only_no_gpu_no_R5_writes','unknown_permit_fails':True,'changed_spec_fails':True,
 'allowed_attempt_r00_and_new_attempt_r01_are_distinct':True,'genuine_prior_zero_defer_required_for_fresh_attempt':True,
 'prior_committed_update_blocks_new_attempt':True,'source':e.source()}
 e.publish(x/'receipt.json',result);print(json.dumps(result),flush=True)
