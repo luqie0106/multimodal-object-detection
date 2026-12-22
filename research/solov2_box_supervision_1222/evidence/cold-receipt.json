@@ -1,0 +1,131 @@
+{
+ "initial_steps": 2,
+ "checkpoint": {
+  "sha256": "6073e6b792ba0bfc9afef97d170ab7660bab995fdddbbf6c6ac45018e1b6276d",
+  "updates": 1,
+  "cursor": 2,
+  "optimizer_states": {
+   "O": 10,
+   "S": 10,
+   "T": 10
+  },
+  "LR": {
+   "O": [
+    9.999954680464024e-05
+   ],
+   "S": [
+    9.999954680464024e-05
+   ],
+   "T": [
+    9.999954680464024e-05
+   ]
+  }
+ },
+ "full_net_and_ema_exact_replay": {
+  "O": [
+   "004e27282a0c110871b834f06d17c3bb53d74157b8d7ef5172d36199e8b94134",
+   "bed87e11941b62b668e0eb84f6b73702785eda938c247a538373e05a9f477fd9"
+  ],
+  "S": [
+   "a18458a34f0486c1021b55b818cb9a219d022600b65b79214fa209d9fdc891f6",
+   "ae99273b6ed809f4e4ff31b6dfd0cf11c35c2f5f08bb36b6d04e0cc9a76165c4"
+  ],
+  "T": [
+   "aaf3b45ba308a3c5c064055889d13e6a654442e6ee394f6f43398ddc50781ba4",
+   "87dd3035bb83479e5e2baa4069581e0358b0a64a632c9a0ec1c141a758b391d6"
+  ]
+ },
+ "separate_process": true,
+ "optimizer_loss_gradient_output_exact": true,
+ "real_batches": [
+  {
+   "rgb_images": [
+    "hehe_41_00000096.png",
+    "00000271.jpg"
+   ],
+   "original_gt": 8,
+   "positive_grid_sites": 11,
+   "seconds": 16.34600852796575,
+   "n_pair_edges": 15021,
+   "n_sham_changed": 14533,
+   "max_sham_weight_sum_error": 6.103515625e-05,
+   "native_counts": {
+    "O": [
+     17,
+     4
+    ],
+    "S": [
+     17,
+     4
+    ],
+    "T": [
+     17,
+     4
+    ]
+   }
+  },
+  {
+   "rgb_images": [
+    "hehe_87_00000315.png",
+    "002041.png"
+   ],
+   "original_gt": 19,
+   "positive_grid_sites": 23,
+   "seconds": 18.427442885993514,
+   "n_pair_edges": 45767,
+   "n_sham_changed": 43545,
+   "max_sham_weight_sum_error": 0.000244140625,
+   "native_counts": {
+    "O": [
+     7,
+     15
+    ],
+    "S": [
+     7,
+     15
+    ],
+    "T": [
+     7,
+     15
+    ]
+   }
+  }
+ ],
+ "losses": [
+  {
+   "O": [
+    0.7559036612510681,
+    0.11325900256633759,
+    0.0
+   ],
+   "S": [
+    0.7559036612510681,
+    0.11325900256633759,
+    0.4328748881816864
+   ],
+   "T": [
+    0.7559036612510681,
+    0.11325900256633759,
+    0.2861502766609192
+   ]
+  },
+  {
+   "O": [
+    1.0237324237823486,
+    0.09275051951408386,
+    0.0
+   ],
+   "S": [
+    1.0237324237823486,
+    0.09196104854345322,
+    0.3748439848423004
+   ],
+   "T": [
+    1.0237324237823486,
+    0.09247072041034698,
+    0.22636552155017853
+   ]
+  }
+ ],
+ "cpu_only": true
+}
