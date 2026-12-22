@@ -113,7 +113,10 @@ class Local:
         z=pin(f,digest(checked_read(f)))
         p=sp.run(['/usr/bin/systemctl','--user','show',z['unit'],'-p','ActiveState','--value'],
                  text=True,capture_output=True,check=False)
-        return 'ACTIVE' if p.stdout.strip() in ('active','activating','reloading','deactivating') else 'UNSTARTED'
+        status=p.stdout.strip()
+        if status in ('active','activating','reloading','deactivating'):return 'ACTIVE'
+        if status=='failed':return 'FAILED'
+        return 'UNSTARTED'
 
     def check_arm(self,file,phase,arm,terminal_sha,g):
         h,z=stable(file)
@@ -241,11 +244,20 @@ class Local:
         sp.run(['/usr/bin/systemd-cat','-t','mmd-n3-wake','/bin/echo','analysis-sealed'],check=True)
 
     def reconcile(self,reason,dry=False):
-        q,f,s,u,t=self.snapshot(); act=next_action(t)
-        report=dict(schema=REV,action=act,upstream=u,budget_a=t['budget_a'],budget_b=t['budget_b'],
-                    production_due=t['production_due'],authority=AUTH,config_sha256=self.config_sha)
         if not dry and self.mode!='live':
             raise ValueError('read-only snapshot config must not change native state')
+        try:
+            q,f,s,u,t=self.snapshot(); act=next_action(t)
+        except (OSError,KeyError,ValueError,TypeError,IndexError) as e:
+            if dry:raise
+            self.auto.mkdir(mode=0o700,exist_ok=True)
+            report=dict(schema=REV,action='HOLD_INVALID_OR_MISSING_AUTHORITY',reason=f'{type(e).__name__}: {e}',
+                        config_sha256=self.config_sha)
+            put(self.auto/'state.json',report)
+            print(json.dumps(report,sort_keys=True),flush=True)
+            return
+        report=dict(schema=REV,action=act,upstream=u,budget_a=t['budget_a'],budget_b=t['budget_b'],
+                    production_due=t['production_due'],authority=AUTH,config_sha256=self.config_sha)
         if dry:
             print(json.dumps(report,sort_keys=True));return
         self.auto.mkdir(mode=0o700,exist_ok=True)

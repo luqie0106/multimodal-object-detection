@@ -1,0 +1,20 @@
+[Unit]
+Description=MMD N3 local result-to-R5 continuation (no GPU scheduling)
+After=mmd-training-queue.service
+StartLimitIntervalSec=1min
+StartLimitBurst=4
+
+[Service]
+Type=exec
+WorkingDirectory=@PROJECT@
+ExecStart=@FUSION@ -Bu @RUNTIME@ @CONFIG@ @CONFIG_SHA@ follow
+Environment=CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+Nice=19
+IOSchedulingClass=idle
+Restart=on-failure
+RestartSec=3s
+WatchdogSec=0
+RuntimeMaxSec=infinity
+
+[Install]
+WantedBy=default.target
