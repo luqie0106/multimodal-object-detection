@@ -2,13 +2,13 @@
 set -euo pipefail
 D="$HOME/.local/share/mmd-q-ssd-20261221/cli-night-1222/n1-freeanchor"
 P="$HOME/miniconda3/envs/fusion/bin/python"
-E="$D/code/engine-r2.py"
+E="$D/code/engine-r3.py"
 cd "$HOME/projects/mmd"
 findmnt -T "$D" -no SOURCE | grep -Fq '/dev/nvme0n1p3'
 export CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 export TMPDIR="$D/tmp" XDG_CACHE_HOME="$D/tmp" CUDA_CACHE_PATH="$D/tmp/cuda"
 read -r dig _ < <(sha256sum "$E")
-test "$dig" = '100091b0a65396eca1720198f0662968093c4ec4dc012cd77508066e310a0202'
+test "$dig" = '2b47720de3e1b0d4ffde04a7b7f4701519968e64fe741740148308b68c49e8de'
 test -n "${MMD_QUEUE_RUN_TOKEN:?}" && test -n "${INVOCATION_ID:?}" && test -n "${MMD_GPU_LOCK_FD:?}"
 mode="$1"; arm="$2"; phase="$3"
 case "$mode:$phase" in

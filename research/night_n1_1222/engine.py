@@ -166,7 +166,7 @@ def update(n,param,ema,o,s,rows,ann,flip,arm,diag):
   if diag:
    outcome['representative_tensor_deltas']={k:float((param[k]-v).abs().max()) for k,v in prior.items()}
    assert outcome['representative_tensor_deltas']['bbox_head.retina_cls.weight']>0
-  if param[key].is_cuda:torch.cuda.synchronize()
+  if next(iter(param.values())).is_cuda:torch.cuda.synchronize()
  return dict(loss=float(loss.detach()),gradient_norm=float(gs),supervised=num,seconds=time.monotonic()-start,lr=s.get_last_lr(),fp32=True,**outcome)
 
 

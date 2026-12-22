@@ -5,7 +5,7 @@ from pathlib import Path
 H=Path.home();R=H/'projects/mmd';D=H/'.local/share/mmd-q-ssd-20261221/cli-night-1222/n1-freeanchor'
 AUTH='Sentinel_17421a51258c8191a5cd776a6cafdb85 + Sentinel_f614205b7d488191b611c7de6cf1f361: 8400x4 N1 FreeAnchor FP32; 14h planning only, no clock termination'
 CONTRACT='46806bce35e5bf98c468adea6cd7dae73f2c56d9'
-REV='100091b0a65396eca1720198f0662968093c4ec4dc012cd77508066e310a0202'
+REV='2b47720de3e1b0d4ffde04a7b7f4701519968e64fe741740148308b68c49e8de'
 ARMS='TCHS'
 def read(x):return json.loads(x.read_bytes())
 def sha(p):
@@ -55,7 +55,7 @@ def validate_existing_native(a):
  assert all(sha(f.parent/(s+'.json.gz'))==h for s,h in g['shard_sha256'].items())
  print(t)
 if __name__=='__main__':
- k=sys.argv[1];assert sha(D/'code/engine-r2.py')==REV
+ k=sys.argv[1];assert sha(D/'code/engine-r3.py')==REV
  if k=='smoke-terminal':smoke_terminal()
  elif k=='verify-export':validate_existing_native(sys.argv[2])
  else:
