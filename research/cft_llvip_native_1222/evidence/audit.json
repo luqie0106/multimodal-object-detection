@@ -1,0 +1,5832 @@
+{
+  "scope": "First 32 B700 independent scenes. Person-only native LLVIP detector. Native one-to-one top100, not mature pooled TP. Opportunity conditioned on A-fit F/R/D sealed raw candidates.",
+  "scenes": 32,
+  "GT": 270,
+  "images": 32,
+  "map": {
+    "T": {
+      "mAP": 0.11558324950142072,
+      "class_AP": {
+        "person": 1.3869989940170488,
+        "boat": 0.0,
+        "animal": 0.0,
+        "seat": 0.0,
+        "sign": 0.0,
+        "bicycle": 0.0,
+        "car": 0.0,
+        "ball": 0.0,
+        "light": 0.0,
+        "garbage can": 0.0,
+        "uav": 0.0,
+        "tricycle": 0.0
+      }
+    },
+    "S": {
+      "mAP": 0.0,
+      "class_AP": {
+        "person": 0.0,
+        "boat": 0.0,
+        "animal": 0.0,
+        "seat": 0.0,
+        "sign": 0.0,
+        "bicycle": 0.0,
+        "car": 0.0,
+        "ball": 0.0,
+        "light": 0.0,
+        "garbage can": 0.0,
+        "uav": 0.0,
+        "tricycle": 0.0
+      }
+    },
+    "R": {
+      "mAP": 0.11513152510253648,
+      "class_AP": {
+        "person": 1.3815783012304377,
+        "boat": 0.0,
+        "animal": 0.0,
+        "seat": 0.0,
+        "sign": 0.0,
+        "bicycle": 0.0,
+        "car": 0.0,
+        "ball": 0.0,
+        "light": 0.0,
+        "garbage can": 0.0,
+        "uav": 0.0,
+        "tricycle": 0.0
+      }
+    }
+  },
+  "counts": {
+    "T": {
+      "raw_rows": 23,
+      "top100_rows": 23,
+      "native_TP_at_t": [
+        6,
+        6,
+        5,
+        5,
+        4,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "unmatched_top100_at_t": [
+        17,
+        17,
+        18,
+        18,
+        19,
+        22,
+        22,
+        23,
+        23,
+        23
+      ]
+    },
+    "S": {
+      "raw_rows": 34,
+      "top100_rows": 34,
+      "native_TP_at_t": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "unmatched_top100_at_t": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ]
+    },
+    "R": {
+      "raw_rows": 145,
+      "top100_rows": 145,
+      "native_TP_at_t": [
+        11,
+        11,
+        9,
+        8,
+        5,
+        3,
+        1,
+        1,
+        0,
+        0
+      ],
+      "unmatched_top100_at_t": [
+        134,
+        134,
+        136,
+        137,
+        140,
+        142,
+        144,
+        144,
+        145,
+        145
+      ]
+    }
+  },
+  "cohorts": {
+    "0.5": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 2,
+          "scenes": 2,
+          "class_counts": {
+            "person": 2
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 2,
+          "scenes": 1,
+          "class_counts": {
+            "person": 2
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 101,
+          "scenes": 18,
+          "class_counts": {
+            "person": 101
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 6,
+            "scenes": 4,
+            "class_counts": {
+              "person": 6
+            }
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 4,
+            "scenes": 4,
+            "class_counts": {
+              "person": 4
+            }
+          },
+          "right_only": {
+            "GT": 9,
+            "scenes": 7,
+            "class_counts": {
+              "person": 9
+            }
+          },
+          "both": {
+            "GT": 2,
+            "scenes": 1,
+            "class_counts": {
+              "person": 2
+            }
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 11,
+            "scenes": 7,
+            "class_counts": {
+              "person": 11
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 105,
+          "scenes": 18,
+          "class_counts": {
+            "person": 105
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 6,
+            "scenes": 4,
+            "class_counts": {
+              "person": 6
+            }
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 4,
+            "scenes": 4,
+            "class_counts": {
+              "person": 4
+            }
+          },
+          "right_only": {
+            "GT": 9,
+            "scenes": 7,
+            "class_counts": {
+              "person": 9
+            }
+          },
+          "both": {
+            "GT": 2,
+            "scenes": 1,
+            "class_counts": {
+              "person": 2
+            }
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 11,
+            "scenes": 7,
+            "class_counts": {
+              "person": 11
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 50,
+          "scenes": 8,
+          "class_counts": {
+            "person": 50
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 2
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 2
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 86,
+          "scenes": 12,
+          "class_counts": {
+            "person": 86
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 3,
+            "scenes": 2,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "right_only": {
+            "GT": 7,
+            "scenes": 6,
+            "class_counts": {
+              "person": 7
+            }
+          },
+          "both": {
+            "GT": 2,
+            "scenes": 1,
+            "class_counts": {
+              "person": 2
+            }
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 9,
+            "scenes": 6,
+            "class_counts": {
+              "person": 9
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "strict_old_and_R_raw_geometry_missing": {
+        "eligible": {
+          "GT": 2,
+          "scenes": 2,
+          "class_counts": {
+            "person": 2
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "strict_old_and_both_control_geometry_missing": {
+        "eligible": {
+          "GT": 2,
+          "scenes": 2,
+          "class_counts": {
+            "person": 2
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      }
+    },
+    "0.55": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 4,
+          "scenes": 2,
+          "class_counts": {
+            "person": 4
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 2,
+          "scenes": 1,
+          "class_counts": {
+            "person": 2
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 99,
+          "scenes": 17,
+          "class_counts": {
+            "person": 99
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 6,
+            "scenes": 4,
+            "class_counts": {
+              "person": 6
+            }
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 4,
+            "scenes": 4,
+            "class_counts": {
+              "person": 4
+            }
+          },
+          "right_only": {
+            "GT": 9,
+            "scenes": 7,
+            "class_counts": {
+              "person": 9
+            }
+          },
+          "both": {
+            "GT": 2,
+            "scenes": 1,
+            "class_counts": {
+              "person": 2
+            }
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 11,
+            "scenes": 7,
+            "class_counts": {
+              "person": 11
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 105,
+          "scenes": 18,
+          "class_counts": {
+            "person": 105
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 6,
+            "scenes": 4,
+            "class_counts": {
+              "person": 6
+            }
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 4,
+            "scenes": 4,
+            "class_counts": {
+              "person": 4
+            }
+          },
+          "right_only": {
+            "GT": 9,
+            "scenes": 7,
+            "class_counts": {
+              "person": 9
+            }
+          },
+          "both": {
+            "GT": 2,
+            "scenes": 1,
+            "class_counts": {
+              "person": 2
+            }
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 11,
+            "scenes": 7,
+            "class_counts": {
+              "person": 11
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 50,
+          "scenes": 8,
+          "class_counts": {
+            "person": 50
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 2
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 2,
+            "scenes": 2,
+            "class_counts": {
+              "person": 2
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 2,
+          "scenes": 1,
+          "class_counts": {
+            "person": 2
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 86,
+          "scenes": 12,
+          "class_counts": {
+            "person": 86
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 3,
+            "scenes": 2,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "right_only": {
+            "GT": 7,
+            "scenes": 6,
+            "class_counts": {
+              "person": 7
+            }
+          },
+          "both": {
+            "GT": 2,
+            "scenes": 1,
+            "class_counts": {
+              "person": 2
+            }
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 9,
+            "scenes": 6,
+            "class_counts": {
+              "person": 9
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "strict_old_and_R_raw_geometry_missing": {
+        "eligible": {
+          "GT": 4,
+          "scenes": 2,
+          "class_counts": {
+            "person": 4
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "strict_old_and_both_control_geometry_missing": {
+        "eligible": {
+          "GT": 4,
+          "scenes": 2,
+          "class_counts": {
+            "person": 4
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      }
+    },
+    "0.6": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 5,
+          "scenes": 2,
+          "class_counts": {
+            "person": 5
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 99,
+          "scenes": 17,
+          "class_counts": {
+            "person": 99
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 5,
+            "scenes": 3,
+            "class_counts": {
+              "person": 5
+            }
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 3,
+            "scenes": 3,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "right_only": {
+            "GT": 7,
+            "scenes": 5,
+            "class_counts": {
+              "person": 7
+            }
+          },
+          "both": {
+            "GT": 2,
+            "scenes": 1,
+            "class_counts": {
+              "person": 2
+            }
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 9,
+            "scenes": 5,
+            "class_counts": {
+              "person": 9
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 105,
+          "scenes": 18,
+          "class_counts": {
+            "person": 105
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 5,
+            "scenes": 3,
+            "class_counts": {
+              "person": 5
+            }
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 3,
+            "scenes": 3,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "right_only": {
+            "GT": 7,
+            "scenes": 5,
+            "class_counts": {
+              "person": 7
+            }
+          },
+          "both": {
+            "GT": 2,
+            "scenes": 1,
+            "class_counts": {
+              "person": 2
+            }
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 9,
+            "scenes": 5,
+            "class_counts": {
+              "person": 9
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 50,
+          "scenes": 8,
+          "class_counts": {
+            "person": 50
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 2,
+          "scenes": 1,
+          "class_counts": {
+            "person": 2
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 86,
+          "scenes": 12,
+          "class_counts": {
+            "person": 86
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 3,
+            "scenes": 2,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "right_only": {
+            "GT": 5,
+            "scenes": 4,
+            "class_counts": {
+              "person": 5
+            }
+          },
+          "both": {
+            "GT": 2,
+            "scenes": 1,
+            "class_counts": {
+              "person": 2
+            }
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 7,
+            "scenes": 4,
+            "class_counts": {
+              "person": 7
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "strict_old_and_R_raw_geometry_missing": {
+        "eligible": {
+          "GT": 5,
+          "scenes": 2,
+          "class_counts": {
+            "person": 5
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "strict_old_and_both_control_geometry_missing": {
+        "eligible": {
+          "GT": 5,
+          "scenes": 2,
+          "class_counts": {
+            "person": 5
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      }
+    },
+    "0.65": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 8,
+          "scenes": 3,
+          "class_counts": {
+            "person": 8
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 96,
+          "scenes": 17,
+          "class_counts": {
+            "person": 96
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 5,
+            "scenes": 3,
+            "class_counts": {
+              "person": 5
+            }
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 3,
+            "scenes": 3,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "right_only": {
+            "GT": 6,
+            "scenes": 4,
+            "class_counts": {
+              "person": 6
+            }
+          },
+          "both": {
+            "GT": 2,
+            "scenes": 1,
+            "class_counts": {
+              "person": 2
+            }
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 8,
+            "scenes": 4,
+            "class_counts": {
+              "person": 8
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 105,
+          "scenes": 18,
+          "class_counts": {
+            "person": 105
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 5,
+            "scenes": 3,
+            "class_counts": {
+              "person": 5
+            }
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 3,
+            "scenes": 3,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "right_only": {
+            "GT": 6,
+            "scenes": 4,
+            "class_counts": {
+              "person": 6
+            }
+          },
+          "both": {
+            "GT": 2,
+            "scenes": 1,
+            "class_counts": {
+              "person": 2
+            }
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 8,
+            "scenes": 4,
+            "class_counts": {
+              "person": 8
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 50,
+          "scenes": 8,
+          "class_counts": {
+            "person": 50
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 3,
+          "scenes": 1,
+          "class_counts": {
+            "person": 3
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 86,
+          "scenes": 12,
+          "class_counts": {
+            "person": 86
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 3,
+            "scenes": 2,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "right_only": {
+            "GT": 4,
+            "scenes": 3,
+            "class_counts": {
+              "person": 4
+            }
+          },
+          "both": {
+            "GT": 2,
+            "scenes": 1,
+            "class_counts": {
+              "person": 2
+            }
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 6,
+            "scenes": 3,
+            "class_counts": {
+              "person": 6
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "strict_old_and_R_raw_geometry_missing": {
+        "eligible": {
+          "GT": 8,
+          "scenes": 3,
+          "class_counts": {
+            "person": 8
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "strict_old_and_both_control_geometry_missing": {
+        "eligible": {
+          "GT": 8,
+          "scenes": 3,
+          "class_counts": {
+            "person": 8
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      }
+    },
+    "0.7": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 14,
+          "scenes": 5,
+          "class_counts": {
+            "person": 14
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 90,
+          "scenes": 17,
+          "class_counts": {
+            "person": 90
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 4,
+            "scenes": 2,
+            "class_counts": {
+              "person": 4
+            }
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 3,
+            "scenes": 2,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "right_only": {
+            "GT": 4,
+            "scenes": 3,
+            "class_counts": {
+              "person": 4
+            }
+          },
+          "both": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 5,
+            "scenes": 3,
+            "class_counts": {
+              "person": 5
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 105,
+          "scenes": 18,
+          "class_counts": {
+            "person": 105
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 4,
+            "scenes": 2,
+            "class_counts": {
+              "person": 4
+            }
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 3,
+            "scenes": 2,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "right_only": {
+            "GT": 4,
+            "scenes": 3,
+            "class_counts": {
+              "person": 4
+            }
+          },
+          "both": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 5,
+            "scenes": 3,
+            "class_counts": {
+              "person": 5
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 50,
+          "scenes": 8,
+          "class_counts": {
+            "person": 50
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 6,
+          "scenes": 2,
+          "class_counts": {
+            "person": 6
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 86,
+          "scenes": 12,
+          "class_counts": {
+            "person": 86
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 2,
+            "scenes": 1,
+            "class_counts": {
+              "person": 2
+            }
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "right_only": {
+            "GT": 4,
+            "scenes": 3,
+            "class_counts": {
+              "person": 4
+            }
+          },
+          "both": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 5,
+            "scenes": 3,
+            "class_counts": {
+              "person": 5
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "strict_old_and_R_raw_geometry_missing": {
+        "eligible": {
+          "GT": 14,
+          "scenes": 5,
+          "class_counts": {
+            "person": 14
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "strict_old_and_both_control_geometry_missing": {
+        "eligible": {
+          "GT": 14,
+          "scenes": 5,
+          "class_counts": {
+            "person": 14
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      }
+    },
+    "0.75": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 19,
+          "scenes": 6,
+          "class_counts": {
+            "person": 19
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 2,
+          "scenes": 2,
+          "class_counts": {
+            "person": 2
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 84,
+          "scenes": 16,
+          "class_counts": {
+            "person": 84
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "right_only": {
+            "GT": 3,
+            "scenes": 3,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 3,
+            "scenes": 3,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 105,
+          "scenes": 18,
+          "class_counts": {
+            "person": 105
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "right_only": {
+            "GT": 3,
+            "scenes": 3,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 3,
+            "scenes": 3,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 50,
+          "scenes": 8,
+          "class_counts": {
+            "person": 50
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 10,
+          "scenes": 3,
+          "class_counts": {
+            "person": 10
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 86,
+          "scenes": 12,
+          "class_counts": {
+            "person": 86
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "right_only": {
+            "GT": 3,
+            "scenes": 3,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 3,
+            "scenes": 3,
+            "class_counts": {
+              "person": 3
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "strict_old_and_R_raw_geometry_missing": {
+        "eligible": {
+          "GT": 19,
+          "scenes": 6,
+          "class_counts": {
+            "person": 19
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "strict_old_and_both_control_geometry_missing": {
+        "eligible": {
+          "GT": 19,
+          "scenes": 6,
+          "class_counts": {
+            "person": 19
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      }
+    },
+    "0.8": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 31,
+          "scenes": 8,
+          "class_counts": {
+            "person": 31
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 73,
+          "scenes": 16,
+          "class_counts": {
+            "person": 73
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "right_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 105,
+          "scenes": 18,
+          "class_counts": {
+            "person": 105
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "right_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 50,
+          "scenes": 8,
+          "class_counts": {
+            "person": 50
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 14,
+          "scenes": 3,
+          "class_counts": {
+            "person": 14
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 86,
+          "scenes": 12,
+          "class_counts": {
+            "person": 86
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "right_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "strict_old_and_R_raw_geometry_missing": {
+        "eligible": {
+          "GT": 31,
+          "scenes": 8,
+          "class_counts": {
+            "person": 31
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "strict_old_and_both_control_geometry_missing": {
+        "eligible": {
+          "GT": 31,
+          "scenes": 8,
+          "class_counts": {
+            "person": 31
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      }
+    },
+    "0.85": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 50,
+          "scenes": 10,
+          "class_counts": {
+            "person": 50
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 55,
+          "scenes": 16,
+          "class_counts": {
+            "person": 55
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 105,
+          "scenes": 18,
+          "class_counts": {
+            "person": 105
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 50,
+          "scenes": 8,
+          "class_counts": {
+            "person": 50
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 29,
+          "scenes": 6,
+          "class_counts": {
+            "person": 29
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 86,
+          "scenes": 12,
+          "class_counts": {
+            "person": 86
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 1,
+            "scenes": 1,
+            "class_counts": {
+              "person": 1
+            }
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "strict_old_and_R_raw_geometry_missing": {
+        "eligible": {
+          "GT": 50,
+          "scenes": 10,
+          "class_counts": {
+            "person": 50
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "strict_old_and_both_control_geometry_missing": {
+        "eligible": {
+          "GT": 50,
+          "scenes": 10,
+          "class_counts": {
+            "person": 50
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      }
+    },
+    "0.9": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 69,
+          "scenes": 13,
+          "class_counts": {
+            "person": 69
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 36,
+          "scenes": 14,
+          "class_counts": {
+            "person": 36
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 105,
+          "scenes": 18,
+          "class_counts": {
+            "person": 105
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 50,
+          "scenes": 8,
+          "class_counts": {
+            "person": 50
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 39,
+          "scenes": 7,
+          "class_counts": {
+            "person": 39
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 86,
+          "scenes": 12,
+          "class_counts": {
+            "person": 86
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "strict_old_and_R_raw_geometry_missing": {
+        "eligible": {
+          "GT": 69,
+          "scenes": 13,
+          "class_counts": {
+            "person": 69
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "strict_old_and_both_control_geometry_missing": {
+        "eligible": {
+          "GT": 69,
+          "scenes": 13,
+          "class_counts": {
+            "person": 69
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      }
+    },
+    "0.95": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 90,
+          "scenes": 15,
+          "class_counts": {
+            "person": 90
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 15,
+          "scenes": 9,
+          "class_counts": {
+            "person": 15
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 105,
+          "scenes": 18,
+          "class_counts": {
+            "person": 105
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 50,
+          "scenes": 8,
+          "class_counts": {
+            "person": 50
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 47,
+          "scenes": 8,
+          "class_counts": {
+            "person": 47
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 86,
+          "scenes": 12,
+          "class_counts": {
+            "person": 86
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "strict_old_and_R_raw_geometry_missing": {
+        "eligible": {
+          "GT": 90,
+          "scenes": 15,
+          "class_counts": {
+            "person": 90
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      },
+      "strict_old_and_both_control_geometry_missing": {
+        "eligible": {
+          "GT": 90,
+          "scenes": 15,
+          "class_counts": {
+            "person": 90
+          }
+        },
+        "T-S": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "T-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        },
+        "S-R": {
+          "left_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "right_only": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          },
+          "both": {
+            "GT": 0,
+            "scenes": 0,
+            "class_counts": {}
+          }
+        }
+      }
+    }
+  },
+  "image_diagnostics": {
+    "metric_order": [
+      "blank_fraction",
+      "above_eight_fraction",
+      "IR_channel_max_spread",
+      "gradient_phase_dx_fraction",
+      "gradient_phase_dy_fraction",
+      "gradient_phase_response"
+    ],
+    "p10_median_p90": [
+      [
+        0.0,
+        0.8326331,
+        1.0,
+        -0.006283703533916973,
+        -0.013488110113939782,
+        0.08408491410728959
+      ],
+      [
+        5.690586419753086e-05,
+        0.945527,
+        17.0,
+        9.217453567328393e-05,
+        -0.0009125922475888713,
+        0.17867185465163654
+      ],
+      [
+        0.16707450810185187,
+        0.999008,
+        37.0,
+        0.005873060225710982,
+        0.007832347145905647,
+        0.4175391582979098
+      ]
+    ]
+  },
+  "blind_seal": "e2e0ca1b13687fdc4f0737c98a6e240a3a7ef44dc4f830ff30c9e9909033db2d"
+}
