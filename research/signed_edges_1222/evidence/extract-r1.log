@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/luqie/.local/share/mmd-q-ssd-20261221/signed-edges-1222/src/probe.py", line 173, in <module>
+    s=time.monotonic();p=time.process_time();{'extract':extract,'evaluate':evaluate}[a.phase](a.out)
+  File "/home/luqie/.local/share/mmd-q-ssd-20261221/signed-edges-1222/src/probe.py", line 89, in extract
+    archive(key,z=z,pad=pad,gt=gt,p=bs,ids=np.array(idxs),sc=np.full(len(gt),sc),im=np.full(len(gt),idx),signs=signs)
+TypeError: archive() got multiple values for argument 'p'
+rc=1
