@@ -1,0 +1,2750 @@
+{
+  "scope": "Detic matched pre-specified B700 independent scenes. Native one-to-one top100, not mature pooled TP. Opportunity conditioned on A-fit F/R/D sealed raw candidates.",
+  "scenes": 64,
+  "GT": 513,
+  "images": 64,
+  "map": {
+    "T": {
+      "mAP": 10.163725637109424,
+      "class_AP": {
+        "person": 23.80676932988405,
+        "boat": 21.881188118811885,
+        "animal": 16.873909101594435,
+        "seat": 11.039603960396041,
+        "sign": 3.564356435643564,
+        "bicycle": 9.164780763790665,
+        "car": 24.435161208428532,
+        "ball": 0.0,
+        "light": 11.198938726763922,
+        "garbage can": 0.0,
+        "uav": 0.0,
+        "tricycle": 0.0
+      }
+    },
+    "S": {
+      "mAP": 0.2826639113406735,
+      "class_AP": {
+        "person": 0.06547310249419591,
+        "boat": 0.0,
+        "animal": 0.2372112211221122,
+        "seat": 0.0,
+        "sign": 2.376237623762376,
+        "bicycle": 0.0,
+        "car": 0.4655202362341497,
+        "ball": 0.0,
+        "light": 0.2475247524752475,
+        "garbage can": 0.0,
+        "uav": 0.0,
+        "tricycle": 0.0
+      }
+    }
+  },
+  "counts": {
+    "T": {
+      "raw_rows": 229,
+      "top100_rows": 229,
+      "native_TP_at_t": [
+        169,
+        166,
+        161,
+        151,
+        137,
+        127,
+        101,
+        78,
+        46,
+        19
+      ],
+      "unmatched_top100_at_t": [
+        60,
+        63,
+        68,
+        78,
+        92,
+        102,
+        128,
+        151,
+        183,
+        210
+      ]
+    },
+    "S": {
+      "raw_rows": 229,
+      "top100_rows": 229,
+      "native_TP_at_t": [
+        16,
+        12,
+        11,
+        7,
+        6,
+        2,
+        1,
+        1,
+        1,
+        0
+      ],
+      "unmatched_top100_at_t": [
+        213,
+        217,
+        218,
+        222,
+        223,
+        227,
+        228,
+        228,
+        228,
+        229
+      ]
+    }
+  },
+  "cohorts": {
+    "0.5": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 22,
+          "scenes": 11,
+          "class_counts": {
+            "person": 8,
+            "animal": 2,
+            "seat": 1,
+            "sign": 3,
+            "car": 2,
+            "ball": 1,
+            "light": 3,
+            "garbage can": 1,
+            "uav": 1
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 2,
+          "scenes": 2,
+          "class_counts": {
+            "car": 1,
+            "light": 1
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 489,
+          "scenes": 63,
+          "class_counts": {
+            "person": 171,
+            "boat": 6,
+            "animal": 131,
+            "seat": 13,
+            "sign": 30,
+            "bicycle": 24,
+            "car": 41,
+            "ball": 1,
+            "light": 56,
+            "garbage can": 14,
+            "tricycle": 2
+          }
+        },
+        "T_only": {
+          "GT": 154,
+          "scenes": 42,
+          "class_counts": {
+            "person": 77,
+            "boat": 2,
+            "animal": 36,
+            "seat": 3,
+            "bicycle": 5,
+            "car": 17,
+            "light": 14
+          }
+        },
+        "S_only": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        },
+        "both": {
+          "GT": 15,
+          "scenes": 9,
+          "class_counts": {
+            "person": 3,
+            "animal": 6,
+            "sign": 1,
+            "car": 3,
+            "light": 2
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 513,
+          "scenes": 64,
+          "class_counts": {
+            "person": 179,
+            "boat": 6,
+            "animal": 133,
+            "seat": 14,
+            "sign": 33,
+            "bicycle": 24,
+            "car": 44,
+            "ball": 2,
+            "light": 60,
+            "garbage can": 15,
+            "uav": 1,
+            "tricycle": 2
+          }
+        },
+        "T_only": {
+          "GT": 154,
+          "scenes": 42,
+          "class_counts": {
+            "person": 77,
+            "boat": 2,
+            "animal": 36,
+            "seat": 3,
+            "bicycle": 5,
+            "car": 17,
+            "light": 14
+          }
+        },
+        "S_only": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        },
+        "both": {
+          "GT": 15,
+          "scenes": 9,
+          "class_counts": {
+            "person": 3,
+            "animal": 6,
+            "sign": 1,
+            "car": 3,
+            "light": 2
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 212,
+          "scenes": 38,
+          "class_counts": {
+            "person": 94,
+            "boat": 3,
+            "animal": 37,
+            "seat": 2,
+            "sign": 19,
+            "bicycle": 5,
+            "car": 10,
+            "ball": 1,
+            "light": 37,
+            "garbage can": 4
+          }
+        },
+        "T_only": {
+          "GT": 17,
+          "scenes": 10,
+          "class_counts": {
+            "person": 7,
+            "boat": 1,
+            "animal": 5,
+            "car": 2,
+            "light": 2
+          }
+        },
+        "S_only": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 14,
+          "scenes": 5,
+          "class_counts": {
+            "person": 8,
+            "animal": 1,
+            "car": 1,
+            "ball": 1,
+            "light": 3
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 352,
+          "scenes": 53,
+          "class_counts": {
+            "person": 130,
+            "boat": 5,
+            "animal": 90,
+            "seat": 12,
+            "sign": 25,
+            "bicycle": 10,
+            "car": 22,
+            "ball": 2,
+            "light": 45,
+            "garbage can": 9,
+            "uav": 1,
+            "tricycle": 1
+          }
+        },
+        "T_only": {
+          "GT": 66,
+          "scenes": 25,
+          "class_counts": {
+            "person": 32,
+            "boat": 2,
+            "animal": 21,
+            "seat": 2,
+            "bicycle": 1,
+            "car": 5,
+            "light": 3
+          }
+        },
+        "S_only": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        },
+        "both": {
+          "GT": 3,
+          "scenes": 2,
+          "class_counts": {
+            "animal": 2,
+            "light": 1
+          }
+        }
+      }
+    },
+    "0.55": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 28,
+          "scenes": 13,
+          "class_counts": {
+            "person": 10,
+            "animal": 2,
+            "seat": 1,
+            "sign": 3,
+            "car": 3,
+            "ball": 1,
+            "light": 6,
+            "garbage can": 1,
+            "uav": 1
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "light": 1
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 484,
+          "scenes": 63,
+          "class_counts": {
+            "person": 169,
+            "boat": 6,
+            "animal": 131,
+            "seat": 13,
+            "sign": 30,
+            "bicycle": 24,
+            "car": 41,
+            "ball": 1,
+            "light": 53,
+            "garbage can": 14,
+            "tricycle": 2
+          }
+        },
+        "T_only": {
+          "GT": 154,
+          "scenes": 43,
+          "class_counts": {
+            "person": 77,
+            "boat": 2,
+            "animal": 34,
+            "seat": 3,
+            "bicycle": 5,
+            "car": 18,
+            "light": 15
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 12,
+          "scenes": 8,
+          "class_counts": {
+            "person": 2,
+            "animal": 6,
+            "sign": 1,
+            "car": 2,
+            "light": 1
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 513,
+          "scenes": 64,
+          "class_counts": {
+            "person": 179,
+            "boat": 6,
+            "animal": 133,
+            "seat": 14,
+            "sign": 33,
+            "bicycle": 24,
+            "car": 44,
+            "ball": 2,
+            "light": 60,
+            "garbage can": 15,
+            "uav": 1,
+            "tricycle": 2
+          }
+        },
+        "T_only": {
+          "GT": 154,
+          "scenes": 43,
+          "class_counts": {
+            "person": 77,
+            "boat": 2,
+            "animal": 34,
+            "seat": 3,
+            "bicycle": 5,
+            "car": 18,
+            "light": 15
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 12,
+          "scenes": 8,
+          "class_counts": {
+            "person": 2,
+            "animal": 6,
+            "sign": 1,
+            "car": 2,
+            "light": 1
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 212,
+          "scenes": 38,
+          "class_counts": {
+            "person": 94,
+            "boat": 3,
+            "animal": 37,
+            "seat": 2,
+            "sign": 19,
+            "bicycle": 5,
+            "car": 10,
+            "ball": 1,
+            "light": 37,
+            "garbage can": 4
+          }
+        },
+        "T_only": {
+          "GT": 15,
+          "scenes": 9,
+          "class_counts": {
+            "person": 7,
+            "boat": 1,
+            "animal": 3,
+            "car": 2,
+            "light": 2
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 19,
+          "scenes": 6,
+          "class_counts": {
+            "person": 10,
+            "animal": 1,
+            "car": 2,
+            "ball": 1,
+            "light": 5
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 352,
+          "scenes": 53,
+          "class_counts": {
+            "person": 130,
+            "boat": 5,
+            "animal": 90,
+            "seat": 12,
+            "sign": 25,
+            "bicycle": 10,
+            "car": 22,
+            "ball": 2,
+            "light": 45,
+            "garbage can": 9,
+            "uav": 1,
+            "tricycle": 1
+          }
+        },
+        "T_only": {
+          "GT": 63,
+          "scenes": 25,
+          "class_counts": {
+            "person": 31,
+            "boat": 2,
+            "animal": 19,
+            "seat": 2,
+            "bicycle": 1,
+            "car": 5,
+            "light": 3
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 3,
+          "scenes": 2,
+          "class_counts": {
+            "animal": 2,
+            "light": 1
+          }
+        }
+      }
+    },
+    "0.6": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 36,
+          "scenes": 16,
+          "class_counts": {
+            "person": 14,
+            "animal": 3,
+            "seat": 1,
+            "sign": 3,
+            "car": 4,
+            "ball": 1,
+            "light": 8,
+            "garbage can": 1,
+            "uav": 1
+          }
+        },
+        "T_only": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 2,
+          "scenes": 2,
+          "class_counts": {
+            "ball": 1,
+            "light": 1
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 475,
+          "scenes": 63,
+          "class_counts": {
+            "person": 165,
+            "boat": 6,
+            "animal": 130,
+            "seat": 13,
+            "sign": 30,
+            "bicycle": 24,
+            "car": 40,
+            "light": 51,
+            "garbage can": 14,
+            "tricycle": 2
+          }
+        },
+        "T_only": {
+          "GT": 149,
+          "scenes": 42,
+          "class_counts": {
+            "person": 72,
+            "boat": 2,
+            "animal": 34,
+            "seat": 3,
+            "bicycle": 5,
+            "car": 18,
+            "light": 15
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 11,
+          "scenes": 7,
+          "class_counts": {
+            "person": 1,
+            "animal": 6,
+            "sign": 1,
+            "car": 2,
+            "light": 1
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 513,
+          "scenes": 64,
+          "class_counts": {
+            "person": 179,
+            "boat": 6,
+            "animal": 133,
+            "seat": 14,
+            "sign": 33,
+            "bicycle": 24,
+            "car": 44,
+            "ball": 2,
+            "light": 60,
+            "garbage can": 15,
+            "uav": 1,
+            "tricycle": 2
+          }
+        },
+        "T_only": {
+          "GT": 150,
+          "scenes": 42,
+          "class_counts": {
+            "person": 73,
+            "boat": 2,
+            "animal": 34,
+            "seat": 3,
+            "bicycle": 5,
+            "car": 18,
+            "light": 15
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 11,
+          "scenes": 7,
+          "class_counts": {
+            "person": 1,
+            "animal": 6,
+            "sign": 1,
+            "car": 2,
+            "light": 1
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 212,
+          "scenes": 38,
+          "class_counts": {
+            "person": 94,
+            "boat": 3,
+            "animal": 37,
+            "seat": 2,
+            "sign": 19,
+            "bicycle": 5,
+            "car": 10,
+            "ball": 1,
+            "light": 37,
+            "garbage can": 4
+          }
+        },
+        "T_only": {
+          "GT": 15,
+          "scenes": 9,
+          "class_counts": {
+            "person": 7,
+            "boat": 1,
+            "animal": 3,
+            "car": 2,
+            "light": 2
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 26,
+          "scenes": 8,
+          "class_counts": {
+            "person": 13,
+            "animal": 2,
+            "car": 3,
+            "ball": 1,
+            "light": 7
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 352,
+          "scenes": 53,
+          "class_counts": {
+            "person": 130,
+            "boat": 5,
+            "animal": 90,
+            "seat": 12,
+            "sign": 25,
+            "bicycle": 10,
+            "car": 22,
+            "ball": 2,
+            "light": 45,
+            "garbage can": 9,
+            "uav": 1,
+            "tricycle": 1
+          }
+        },
+        "T_only": {
+          "GT": 59,
+          "scenes": 24,
+          "class_counts": {
+            "person": 27,
+            "boat": 2,
+            "animal": 19,
+            "seat": 2,
+            "bicycle": 1,
+            "car": 5,
+            "light": 3
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 3,
+          "scenes": 2,
+          "class_counts": {
+            "animal": 2,
+            "light": 1
+          }
+        }
+      }
+    },
+    "0.65": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 49,
+          "scenes": 19,
+          "class_counts": {
+            "person": 19,
+            "animal": 5,
+            "seat": 2,
+            "sign": 3,
+            "bicycle": 1,
+            "car": 6,
+            "ball": 1,
+            "light": 10,
+            "garbage can": 1,
+            "uav": 1
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 3,
+          "scenes": 3,
+          "class_counts": {
+            "animal": 1,
+            "ball": 1,
+            "light": 1
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 461,
+          "scenes": 63,
+          "class_counts": {
+            "person": 160,
+            "boat": 6,
+            "animal": 127,
+            "seat": 12,
+            "sign": 30,
+            "bicycle": 23,
+            "car": 38,
+            "light": 49,
+            "garbage can": 14,
+            "tricycle": 2
+          }
+        },
+        "T_only": {
+          "GT": 144,
+          "scenes": 43,
+          "class_counts": {
+            "person": 66,
+            "boat": 2,
+            "animal": 35,
+            "seat": 1,
+            "bicycle": 5,
+            "car": 20,
+            "light": 15
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 7,
+          "scenes": 6,
+          "class_counts": {
+            "person": 1,
+            "animal": 4,
+            "sign": 1,
+            "light": 1
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 513,
+          "scenes": 64,
+          "class_counts": {
+            "person": 179,
+            "boat": 6,
+            "animal": 133,
+            "seat": 14,
+            "sign": 33,
+            "bicycle": 24,
+            "car": 44,
+            "ball": 2,
+            "light": 60,
+            "garbage can": 15,
+            "uav": 1,
+            "tricycle": 2
+          }
+        },
+        "T_only": {
+          "GT": 144,
+          "scenes": 43,
+          "class_counts": {
+            "person": 66,
+            "boat": 2,
+            "animal": 35,
+            "seat": 1,
+            "bicycle": 5,
+            "car": 20,
+            "light": 15
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 7,
+          "scenes": 6,
+          "class_counts": {
+            "person": 1,
+            "animal": 4,
+            "sign": 1,
+            "light": 1
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 212,
+          "scenes": 38,
+          "class_counts": {
+            "person": 94,
+            "boat": 3,
+            "animal": 37,
+            "seat": 2,
+            "sign": 19,
+            "bicycle": 5,
+            "car": 10,
+            "ball": 1,
+            "light": 37,
+            "garbage can": 4
+          }
+        },
+        "T_only": {
+          "GT": 13,
+          "scenes": 8,
+          "class_counts": {
+            "person": 5,
+            "boat": 1,
+            "animal": 3,
+            "car": 2,
+            "light": 2
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 37,
+          "scenes": 11,
+          "class_counts": {
+            "person": 17,
+            "animal": 4,
+            "bicycle": 1,
+            "car": 5,
+            "ball": 1,
+            "light": 9
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 352,
+          "scenes": 53,
+          "class_counts": {
+            "person": 130,
+            "boat": 5,
+            "animal": 90,
+            "seat": 12,
+            "sign": 25,
+            "bicycle": 10,
+            "car": 22,
+            "ball": 2,
+            "light": 45,
+            "garbage can": 9,
+            "uav": 1,
+            "tricycle": 1
+          }
+        },
+        "T_only": {
+          "GT": 52,
+          "scenes": 24,
+          "class_counts": {
+            "person": 23,
+            "boat": 2,
+            "animal": 18,
+            "bicycle": 1,
+            "car": 5,
+            "light": 3
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 3,
+          "scenes": 2,
+          "class_counts": {
+            "animal": 2,
+            "light": 1
+          }
+        }
+      }
+    },
+    "0.7": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 77,
+          "scenes": 27,
+          "class_counts": {
+            "person": 29,
+            "animal": 14,
+            "seat": 4,
+            "sign": 5,
+            "bicycle": 2,
+            "car": 7,
+            "ball": 1,
+            "light": 12,
+            "garbage can": 2,
+            "uav": 1
+          }
+        },
+        "T_only": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "bicycle": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 3,
+          "scenes": 3,
+          "class_counts": {
+            "sign": 1,
+            "ball": 1,
+            "light": 1
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 433,
+          "scenes": 62,
+          "class_counts": {
+            "person": 150,
+            "boat": 6,
+            "animal": 119,
+            "seat": 10,
+            "sign": 27,
+            "bicycle": 22,
+            "car": 37,
+            "light": 47,
+            "garbage can": 13,
+            "tricycle": 2
+          }
+        },
+        "T_only": {
+          "GT": 131,
+          "scenes": 42,
+          "class_counts": {
+            "person": 59,
+            "boat": 2,
+            "animal": 33,
+            "seat": 1,
+            "bicycle": 3,
+            "car": 19,
+            "light": 14
+          }
+        },
+        "S_only": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "light": 1
+          }
+        },
+        "both": {
+          "GT": 5,
+          "scenes": 5,
+          "class_counts": {
+            "person": 1,
+            "animal": 3,
+            "sign": 1
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 513,
+          "scenes": 64,
+          "class_counts": {
+            "person": 179,
+            "boat": 6,
+            "animal": 133,
+            "seat": 14,
+            "sign": 33,
+            "bicycle": 24,
+            "car": 44,
+            "ball": 2,
+            "light": 60,
+            "garbage can": 15,
+            "uav": 1,
+            "tricycle": 2
+          }
+        },
+        "T_only": {
+          "GT": 132,
+          "scenes": 42,
+          "class_counts": {
+            "person": 59,
+            "boat": 2,
+            "animal": 33,
+            "seat": 1,
+            "bicycle": 4,
+            "car": 19,
+            "light": 14
+          }
+        },
+        "S_only": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "light": 1
+          }
+        },
+        "both": {
+          "GT": 5,
+          "scenes": 5,
+          "class_counts": {
+            "person": 1,
+            "animal": 3,
+            "sign": 1
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 212,
+          "scenes": 38,
+          "class_counts": {
+            "person": 94,
+            "boat": 3,
+            "animal": 37,
+            "seat": 2,
+            "sign": 19,
+            "bicycle": 5,
+            "car": 10,
+            "ball": 1,
+            "light": 37,
+            "garbage can": 4
+          }
+        },
+        "T_only": {
+          "GT": 7,
+          "scenes": 5,
+          "class_counts": {
+            "person": 1,
+            "boat": 1,
+            "animal": 2,
+            "car": 1,
+            "light": 2
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 58,
+          "scenes": 17,
+          "class_counts": {
+            "person": 26,
+            "animal": 10,
+            "seat": 1,
+            "sign": 2,
+            "bicycle": 1,
+            "car": 6,
+            "ball": 1,
+            "light": 11
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 352,
+          "scenes": 53,
+          "class_counts": {
+            "person": 130,
+            "boat": 5,
+            "animal": 90,
+            "seat": 12,
+            "sign": 25,
+            "bicycle": 10,
+            "car": 22,
+            "ball": 2,
+            "light": 45,
+            "garbage can": 9,
+            "uav": 1,
+            "tricycle": 1
+          }
+        },
+        "T_only": {
+          "GT": 44,
+          "scenes": 21,
+          "class_counts": {
+            "person": 18,
+            "boat": 2,
+            "animal": 17,
+            "bicycle": 1,
+            "car": 4,
+            "light": 2
+          }
+        },
+        "S_only": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "light": 1
+          }
+        },
+        "both": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "animal": 1
+          }
+        }
+      }
+    },
+    "0.75": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 124,
+          "scenes": 37,
+          "class_counts": {
+            "person": 48,
+            "animal": 22,
+            "seat": 4,
+            "sign": 9,
+            "bicycle": 4,
+            "car": 11,
+            "ball": 1,
+            "light": 19,
+            "garbage can": 5,
+            "uav": 1
+          }
+        },
+        "T_only": {
+          "GT": 5,
+          "scenes": 3,
+          "class_counts": {
+            "animal": 1,
+            "bicycle": 1,
+            "car": 3
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 3,
+          "scenes": 2,
+          "class_counts": {
+            "sign": 1,
+            "bicycle": 1,
+            "ball": 1
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 386,
+          "scenes": 62,
+          "class_counts": {
+            "person": 131,
+            "boat": 6,
+            "animal": 111,
+            "seat": 10,
+            "sign": 23,
+            "bicycle": 19,
+            "car": 33,
+            "light": 41,
+            "garbage can": 10,
+            "tricycle": 2
+          }
+        },
+        "T_only": {
+          "GT": 120,
+          "scenes": 40,
+          "class_counts": {
+            "person": 56,
+            "boat": 2,
+            "animal": 32,
+            "seat": 1,
+            "bicycle": 3,
+            "car": 13,
+            "light": 13
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 2,
+          "scenes": 2,
+          "class_counts": {
+            "person": 1,
+            "sign": 1
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 513,
+          "scenes": 64,
+          "class_counts": {
+            "person": 179,
+            "boat": 6,
+            "animal": 133,
+            "seat": 14,
+            "sign": 33,
+            "bicycle": 24,
+            "car": 44,
+            "ball": 2,
+            "light": 60,
+            "garbage can": 15,
+            "uav": 1,
+            "tricycle": 2
+          }
+        },
+        "T_only": {
+          "GT": 125,
+          "scenes": 40,
+          "class_counts": {
+            "person": 56,
+            "boat": 2,
+            "animal": 33,
+            "seat": 1,
+            "bicycle": 4,
+            "car": 16,
+            "light": 13
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 2,
+          "scenes": 2,
+          "class_counts": {
+            "person": 1,
+            "sign": 1
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 212,
+          "scenes": 38,
+          "class_counts": {
+            "person": 94,
+            "boat": 3,
+            "animal": 37,
+            "seat": 2,
+            "sign": 19,
+            "bicycle": 5,
+            "car": 10,
+            "ball": 1,
+            "light": 37,
+            "garbage can": 4
+          }
+        },
+        "T_only": {
+          "GT": 6,
+          "scenes": 5,
+          "class_counts": {
+            "person": 1,
+            "boat": 1,
+            "animal": 1,
+            "car": 1,
+            "light": 2
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 87,
+          "scenes": 24,
+          "class_counts": {
+            "person": 40,
+            "animal": 14,
+            "seat": 1,
+            "sign": 6,
+            "bicycle": 1,
+            "car": 6,
+            "ball": 1,
+            "light": 15,
+            "garbage can": 3
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 352,
+          "scenes": 53,
+          "class_counts": {
+            "person": 130,
+            "boat": 5,
+            "animal": 90,
+            "seat": 12,
+            "sign": 25,
+            "bicycle": 10,
+            "car": 22,
+            "ball": 2,
+            "light": 45,
+            "garbage can": 9,
+            "uav": 1,
+            "tricycle": 1
+          }
+        },
+        "T_only": {
+          "GT": 39,
+          "scenes": 19,
+          "class_counts": {
+            "person": 17,
+            "boat": 2,
+            "animal": 15,
+            "bicycle": 1,
+            "car": 2,
+            "light": 2
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      }
+    },
+    "0.8": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 188,
+          "scenes": 39,
+          "class_counts": {
+            "person": 78,
+            "animal": 33,
+            "seat": 7,
+            "sign": 11,
+            "bicycle": 8,
+            "car": 16,
+            "ball": 1,
+            "light": 27,
+            "garbage can": 6,
+            "uav": 1
+          }
+        },
+        "T_only": {
+          "GT": 4,
+          "scenes": 4,
+          "class_counts": {
+            "bicycle": 2,
+            "car": 1,
+            "light": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 2,
+          "scenes": 2,
+          "class_counts": {
+            "ball": 1,
+            "light": 1
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 323,
+          "scenes": 60,
+          "class_counts": {
+            "person": 101,
+            "boat": 6,
+            "animal": 100,
+            "seat": 7,
+            "sign": 22,
+            "bicycle": 16,
+            "car": 28,
+            "light": 32,
+            "garbage can": 9,
+            "tricycle": 2
+          }
+        },
+        "T_only": {
+          "GT": 96,
+          "scenes": 39,
+          "class_counts": {
+            "person": 43,
+            "boat": 1,
+            "animal": 28,
+            "seat": 1,
+            "sign": 1,
+            "bicycle": 1,
+            "car": 11,
+            "light": 10
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 513,
+          "scenes": 64,
+          "class_counts": {
+            "person": 179,
+            "boat": 6,
+            "animal": 133,
+            "seat": 14,
+            "sign": 33,
+            "bicycle": 24,
+            "car": 44,
+            "ball": 2,
+            "light": 60,
+            "garbage can": 15,
+            "uav": 1,
+            "tricycle": 2
+          }
+        },
+        "T_only": {
+          "GT": 100,
+          "scenes": 39,
+          "class_counts": {
+            "person": 43,
+            "boat": 1,
+            "animal": 28,
+            "seat": 1,
+            "sign": 1,
+            "bicycle": 3,
+            "car": 12,
+            "light": 11
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 212,
+          "scenes": 38,
+          "class_counts": {
+            "person": 94,
+            "boat": 3,
+            "animal": 37,
+            "seat": 2,
+            "sign": 19,
+            "bicycle": 5,
+            "car": 10,
+            "ball": 1,
+            "light": 37,
+            "garbage can": 4
+          }
+        },
+        "T_only": {
+          "GT": 4,
+          "scenes": 4,
+          "class_counts": {
+            "boat": 1,
+            "animal": 1,
+            "car": 1,
+            "light": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 130,
+          "scenes": 28,
+          "class_counts": {
+            "person": 66,
+            "animal": 19,
+            "seat": 1,
+            "sign": 8,
+            "bicycle": 3,
+            "car": 7,
+            "ball": 1,
+            "light": 22,
+            "garbage can": 3
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 352,
+          "scenes": 53,
+          "class_counts": {
+            "person": 130,
+            "boat": 5,
+            "animal": 90,
+            "seat": 12,
+            "sign": 25,
+            "bicycle": 10,
+            "car": 22,
+            "ball": 2,
+            "light": 45,
+            "garbage can": 9,
+            "uav": 1,
+            "tricycle": 1
+          }
+        },
+        "T_only": {
+          "GT": 25,
+          "scenes": 16,
+          "class_counts": {
+            "person": 10,
+            "boat": 1,
+            "animal": 11,
+            "bicycle": 1,
+            "car": 1,
+            "light": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      }
+    },
+    "0.85": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 261,
+          "scenes": 47,
+          "class_counts": {
+            "person": 107,
+            "boat": 2,
+            "animal": 51,
+            "seat": 7,
+            "sign": 15,
+            "bicycle": 10,
+            "car": 21,
+            "ball": 2,
+            "light": 37,
+            "garbage can": 7,
+            "uav": 1,
+            "tricycle": 1
+          }
+        },
+        "T_only": {
+          "GT": 5,
+          "scenes": 5,
+          "class_counts": {
+            "sign": 1,
+            "bicycle": 2,
+            "car": 1,
+            "light": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 252,
+          "scenes": 60,
+          "class_counts": {
+            "person": 72,
+            "boat": 4,
+            "animal": 82,
+            "seat": 7,
+            "sign": 18,
+            "bicycle": 14,
+            "car": 23,
+            "light": 23,
+            "garbage can": 8,
+            "tricycle": 1
+          }
+        },
+        "T_only": {
+          "GT": 72,
+          "scenes": 35,
+          "class_counts": {
+            "person": 34,
+            "animal": 20,
+            "seat": 1,
+            "bicycle": 1,
+            "car": 8,
+            "light": 8
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 513,
+          "scenes": 64,
+          "class_counts": {
+            "person": 179,
+            "boat": 6,
+            "animal": 133,
+            "seat": 14,
+            "sign": 33,
+            "bicycle": 24,
+            "car": 44,
+            "ball": 2,
+            "light": 60,
+            "garbage can": 15,
+            "uav": 1,
+            "tricycle": 2
+          }
+        },
+        "T_only": {
+          "GT": 77,
+          "scenes": 37,
+          "class_counts": {
+            "person": 34,
+            "animal": 20,
+            "seat": 1,
+            "sign": 1,
+            "bicycle": 3,
+            "car": 9,
+            "light": 9
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 212,
+          "scenes": 38,
+          "class_counts": {
+            "person": 94,
+            "boat": 3,
+            "animal": 37,
+            "seat": 2,
+            "sign": 19,
+            "bicycle": 5,
+            "car": 10,
+            "ball": 1,
+            "light": 37,
+            "garbage can": 4
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 166,
+          "scenes": 35,
+          "class_counts": {
+            "person": 81,
+            "boat": 1,
+            "animal": 29,
+            "seat": 1,
+            "sign": 10,
+            "bicycle": 3,
+            "car": 8,
+            "ball": 1,
+            "light": 28,
+            "garbage can": 4
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 352,
+          "scenes": 53,
+          "class_counts": {
+            "person": 130,
+            "boat": 5,
+            "animal": 90,
+            "seat": 12,
+            "sign": 25,
+            "bicycle": 10,
+            "car": 22,
+            "ball": 2,
+            "light": 45,
+            "garbage can": 9,
+            "uav": 1,
+            "tricycle": 1
+          }
+        },
+        "T_only": {
+          "GT": 12,
+          "scenes": 11,
+          "class_counts": {
+            "person": 6,
+            "animal": 5,
+            "bicycle": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      }
+    },
+    "0.9": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 342,
+          "scenes": 54,
+          "class_counts": {
+            "person": 129,
+            "boat": 3,
+            "animal": 74,
+            "seat": 9,
+            "sign": 25,
+            "bicycle": 18,
+            "car": 27,
+            "ball": 2,
+            "light": 46,
+            "garbage can": 7,
+            "uav": 1,
+            "tricycle": 1
+          }
+        },
+        "T_only": {
+          "GT": 4,
+          "scenes": 4,
+          "class_counts": {
+            "animal": 1,
+            "sign": 1,
+            "bicycle": 1,
+            "light": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 2,
+          "scenes": 2,
+          "class_counts": {
+            "seat": 1,
+            "garbage can": 1
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 169,
+          "scenes": 58,
+          "class_counts": {
+            "person": 50,
+            "boat": 3,
+            "animal": 59,
+            "seat": 4,
+            "sign": 8,
+            "bicycle": 6,
+            "car": 17,
+            "light": 14,
+            "garbage can": 7,
+            "tricycle": 1
+          }
+        },
+        "T_only": {
+          "GT": 41,
+          "scenes": 22,
+          "class_counts": {
+            "person": 20,
+            "animal": 8,
+            "seat": 1,
+            "car": 6,
+            "light": 6
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 513,
+          "scenes": 64,
+          "class_counts": {
+            "person": 179,
+            "boat": 6,
+            "animal": 133,
+            "seat": 14,
+            "sign": 33,
+            "bicycle": 24,
+            "car": 44,
+            "ball": 2,
+            "light": 60,
+            "garbage can": 15,
+            "uav": 1,
+            "tricycle": 2
+          }
+        },
+        "T_only": {
+          "GT": 45,
+          "scenes": 24,
+          "class_counts": {
+            "person": 20,
+            "animal": 9,
+            "seat": 1,
+            "sign": 1,
+            "bicycle": 1,
+            "car": 6,
+            "light": 7
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 1,
+          "scenes": 1,
+          "class_counts": {
+            "person": 1
+          }
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 212,
+          "scenes": 38,
+          "class_counts": {
+            "person": 94,
+            "boat": 3,
+            "animal": 37,
+            "seat": 2,
+            "sign": 19,
+            "bicycle": 5,
+            "car": 10,
+            "ball": 1,
+            "light": 37,
+            "garbage can": 4
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 198,
+          "scenes": 38,
+          "class_counts": {
+            "person": 92,
+            "boat": 2,
+            "animal": 34,
+            "seat": 1,
+            "sign": 18,
+            "bicycle": 5,
+            "car": 9,
+            "ball": 1,
+            "light": 32,
+            "garbage can": 4
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 352,
+          "scenes": 53,
+          "class_counts": {
+            "person": 130,
+            "boat": 5,
+            "animal": 90,
+            "seat": 12,
+            "sign": 25,
+            "bicycle": 10,
+            "car": 22,
+            "ball": 2,
+            "light": 45,
+            "garbage can": 9,
+            "uav": 1,
+            "tricycle": 1
+          }
+        },
+        "T_only": {
+          "GT": 6,
+          "scenes": 5,
+          "class_counts": {
+            "person": 5,
+            "animal": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      }
+    },
+    "0.95": {
+      "strict_old_geometry_missing": {
+        "eligible": {
+          "GT": 449,
+          "scenes": 59,
+          "class_counts": {
+            "person": 161,
+            "boat": 4,
+            "animal": 108,
+            "seat": 12,
+            "sign": 29,
+            "bicycle": 23,
+            "car": 39,
+            "ball": 2,
+            "light": 56,
+            "garbage can": 12,
+            "uav": 1,
+            "tricycle": 2
+          }
+        },
+        "T_only": {
+          "GT": 4,
+          "scenes": 4,
+          "class_counts": {
+            "person": 2,
+            "car": 1,
+            "light": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_class_missing_despite_geometry": {
+        "eligible": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "old_already_covered": {
+        "eligible": {
+          "GT": 64,
+          "scenes": 38,
+          "class_counts": {
+            "person": 18,
+            "boat": 2,
+            "animal": 25,
+            "seat": 2,
+            "sign": 4,
+            "bicycle": 1,
+            "car": 5,
+            "light": 4,
+            "garbage can": 3
+          }
+        },
+        "T_only": {
+          "GT": 15,
+          "scenes": 12,
+          "class_counts": {
+            "person": 9,
+            "animal": 2,
+            "seat": 1,
+            "car": 3
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "all": {
+        "eligible": {
+          "GT": 513,
+          "scenes": 64,
+          "class_counts": {
+            "person": 179,
+            "boat": 6,
+            "animal": 133,
+            "seat": 14,
+            "sign": 33,
+            "bicycle": 24,
+            "car": 44,
+            "ball": 2,
+            "light": 60,
+            "garbage can": 15,
+            "uav": 1,
+            "tricycle": 2
+          }
+        },
+        "T_only": {
+          "GT": 19,
+          "scenes": 15,
+          "class_counts": {
+            "person": 11,
+            "animal": 2,
+            "seat": 1,
+            "car": 4,
+            "light": 1
+          }
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le32": {
+        "eligible": {
+          "GT": 212,
+          "scenes": 38,
+          "class_counts": {
+            "person": 94,
+            "boat": 3,
+            "animal": 37,
+            "seat": 2,
+            "sign": 19,
+            "bicycle": 5,
+            "car": 10,
+            "ball": 1,
+            "light": 37,
+            "garbage can": 4
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_strict_old_missing": {
+        "eligible": {
+          "GT": 212,
+          "scenes": 38,
+          "class_counts": {
+            "person": 94,
+            "boat": 3,
+            "animal": 37,
+            "seat": 2,
+            "sign": 19,
+            "bicycle": 5,
+            "car": 10,
+            "ball": 1,
+            "light": 37,
+            "garbage can": 4
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      },
+      "small_le64": {
+        "eligible": {
+          "GT": 352,
+          "scenes": 53,
+          "class_counts": {
+            "person": 130,
+            "boat": 5,
+            "animal": 90,
+            "seat": 12,
+            "sign": 25,
+            "bicycle": 10,
+            "car": 22,
+            "ball": 2,
+            "light": 45,
+            "garbage can": 9,
+            "uav": 1,
+            "tricycle": 1
+          }
+        },
+        "T_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "S_only": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        },
+        "both": {
+          "GT": 0,
+          "scenes": 0,
+          "class_counts": {}
+        }
+      }
+    }
+  },
+  "blind_seal": "1c575688f4316c71039983056d3ec9a7f8c37369db51fc4d63d9d260952ba834"
+}
