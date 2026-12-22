@@ -8,6 +8,7 @@ def cc():
 from collections import Counter
 sys.path.insert(0,str(ROOT));import e05_competition_eval as E
 def main():
+ os.chdir(R)  # canonical census uses repository-relative, fingerprint-pinned assets
  z=load(D/'class-seal.json');assert z['prediction_sha']==sha(D/'blind-native.json.gz');raw=load(D/'blind-native.json.gz')
  C=cc();allb=C.load('B');gt=defaultdict(list);ann=defaultdict(list);ctx={}
  for a in allb['annotations']:
