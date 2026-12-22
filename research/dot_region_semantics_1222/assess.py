@@ -10,6 +10,13 @@ assert N in (48,96)
 OUT=D/f'eval-{N}';OUT.mkdir(exist_ok=True)
 plan=json.loads((D/'plan.json').read_text())['images']
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+# Report-only recovery: an identical verified partial assessment need not run a second time.
+finished=OUT/'summary.json'
+if finished.exists():
+    x=json.loads(finished.read_text())
+    assert x['assess_sha256']==digest(Path(__file__))
+    assert all(digest(OUT/(k+'.npz'))==v for k,v in x['output_sha256'].items())
+    print(f'REUSED previous sealed assessment {N}: {digest(finished)}',flush=True);sys.exit(0)
 def dumps(p,v):
     raw=json.dumps(v,allow_nan=False,indent=1).encode()
     if p.exists():
@@ -105,6 +112,7 @@ for name,arr in [('probe-state',Wdict),('held-target-evidence',dict(scene=sc,fol
         for k,v in arr.items():
             assert np.all(rd[k]==v) if v.dtype.kind not in 'fc' else np.array_equal(rd[k],v,equal_nan=True)
     os.replace(q,p)
+agg['assess_sha256']=digest(Path(__file__))
 agg['output_sha256']={k:digest(OUT/(k+'.npz')) for k in ['held-target-evidence','probe-state']}
 dumps(OUT/'fit-receipts.json',fitreceipts);dumps(OUT/'summary.json',agg)
 print(json.dumps({'all':agg['conditions']['all'],'teacher_not_better':agg['conditions']['teacher_not_better'],'shard_digest':agg['shard_digest']}),flush=True)
