@@ -16,6 +16,9 @@ if ! test -f "$D/vendor/CLIP/clip/clip.py"; then
   mkdir -p "$D/vendor/CLIP"
   tar xzf "$p" --strip-components=1 -C "$D/vendor/CLIP"
 fi
+if ! test -f "$D/deps/wcwidth/__init__.py" || ! test -f "$D/deps/regex/__init__.py"; then
+  PIP_CACHE_DIR="$ART/pip-cache" "$P" -m pip install --no-deps --target "$D/deps" wcwidth==0.2.13 regex==2025.7.34
+fi
 if ! [ -f "$D/timm_0.5.4/timm/version.py" ]; then
   PIP_CACHE_DIR="$ART/pip-cache" "$P" -m pip install --no-deps --target "$D/timm_0.5.4" timm==0.5.4
 fi
