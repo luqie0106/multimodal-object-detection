@@ -24,7 +24,7 @@ for a in B['annotations']:
     if a['iscrowd']:continue
     im=IM[a['image_id']];s=Path(im['file_name']).stem;w=im['width'];h=im['height'];x,y,ww,hh=a['bbox'];c=int(a['category_id']); ids[s].append(int(a['id']))
     gt[s].append(E.Box(c,((x+ww/2)/w,(y+hh/2)/h,ww/w,hh/h)))
-ims=sorted(bank['O']);assert len(ims)==seal['B'] and all(set(d)==set(ims) for d in bank.values()) and all(set(ims)<=set(d) for d in old.values()); im_widths={Path(i['file_name']).stem:(i['width'],i['height']) for i in B['images']};side=[];TT=E.IOU_THRESHOLDS;n=0; cats=[];sg=[];aids=[];oldg=[];oldc=[]
+ims=sorted(bank['T']);assert len(ims)==seal['B'] and all(set(d)==set(ims) for d in bank.values()) and all(set(ims)<=set(d) for d in old.values()); im_widths={Path(i['file_name']).stem:(i['width'],i['height']) for i in B['images']};side=[];TT=E.IOU_THRESHOLDS;n=0; cats=[];sg=[];aids=[];oldg=[];oldc=[]
 wins={k:[] for k in bank};rows={k:0 for k in bank};r_top={k:0 for k in bank};fp={k:np.zeros((12,10),int) for k in bank}
 for s in ims:
     target=gt[s]; sw,sh=im_widths[s];side.extend([1024/max(sw,sh)*(q.xywh[2]*sw*q.xywh[3]*sh)**.5 for q in target]); c=np.array([q.category for q in target],int); b=np.array([q.xyxy for q in target]).reshape(-1,4)

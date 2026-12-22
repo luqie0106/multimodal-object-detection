@@ -1,0 +1,40 @@
+{
+  "id": "dot62-objects365-native-pair-20261222-h600",
+  "authorized": true,
+  "authorization": "Sentinel_7b3601b03814819185836f3b22c7600b",
+  "directory": "/home/luqie/.local/share/mmd-q-ssd-20261221/dot-objects365-native-1222/r5",
+  "cwd": "/home/luqie/projects/mmd",
+  "gpu": true,
+  "stages": [
+    {
+      "name": "fixed_native_o_c",
+      "argv": [
+        "/home/luqie/miniconda3/envs/fusion/bin/python",
+        "-Bu",
+        "/home/luqie/.local/share/mmd-q-ssd-20261221/dot-objects365-native-1222/h600_native.py"
+      ],
+      "resume_argv": [
+        "/home/luqie/miniconda3/envs/fusion/bin/python",
+        "-Bu",
+        "/home/luqie/.local/share/mmd-q-ssd-20261221/dot-objects365-native-1222/h600_native.py"
+      ]
+    }
+  ],
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "terminal_receipt": "/home/luqie/.local/share/mmd-q-ssd-20261221/dot-objects365-native-1222/official/h600-complete.json",
+  "complete_outcomes": [
+    "O365_COCO_OFFICIAL_BLIND_H600"
+  ],
+  "after": [],
+  "requires_artifacts": []
+}
