@@ -12,3 +12,4 @@ for arm in F12 O S T; do
 done
 for arm in F12 O S T; do [[ -s "$base/mature-$arm/complete.json" ]] || exit 1; done
 [[ -s "$base/paired-official.json" ]] || taskset -c 6 nice -n19 ionice -c3 "$P" -Bu "$d/compare.py"
+[[ -s "$base/matched-target-attribution.json" ]] || taskset -c 6 nice -n19 ionice -c3 "$P" -Bu "$d/attribution.py"
