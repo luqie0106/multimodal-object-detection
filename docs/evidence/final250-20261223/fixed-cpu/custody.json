@@ -1,0 +1,33 @@
+{
+  "outcome": "VERIFIED_FIXED_CPU_TERMINAL_CONDITIONAL_NOT_ELIGIBLE",
+  "unit": "mmd-final250-fixed-cpu-20261223a",
+  "state": {
+    "ActiveState": "inactive",
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0"
+  },
+  "invocation": "6d1aa8818b62499cb5fcfc79cbcc9d21",
+  "started_beijing": "12:08:31",
+  "closed_beijing": "12:16:15",
+  "cpu_seconds": 463.807,
+  "wall_seconds": 463.963,
+  "peak_memory_mib": 651.4,
+  "hashes": {
+    "initial-result.json": "addf564a0cca1403c62f9a5ccbdaddf1e1a964356a3487222a192ecad4e799f0",
+    "initial-before-labels.json": "2fdfce1a4ede156d28ed3a3ae9bf46c954012f6aa61c64c1e564745edb8f53d1",
+    "input-seal.json": "cf8c7337282061e618b5733eb89a2b1e419258c0a3fddc2729faaefa55fe715c",
+    "independent-review.json": "b8aabca2ff887f837783d65fd1fe7cf3a61774de865aada336919319d13f390c",
+    "cold.log": "20482c8fc035883be6af4483f10b6cc45b9cb6f9f4c85a900c4c1fa56f1cfb6f",
+    "formal.log": "e3517ece5c83d59567d45bf68b15d5b30df7101eb9599f01e3da8e70b78927ad",
+    "stage.py": "052192cd948473f13db34673ba1debd238ecd77aa2b4dabc1368e7999daf5fc6",
+    "score.py": "3915dc86ad061c9b54585883307d5646ca73b090f32c1d5471df5ea690d6fced",
+    "donor.py": "04a5a0221b1ecc498d16e041b6e6f1eb306317a05dedd7a1d875bca5ae89901a",
+    "run-fixed-cpu.sh": "412c17ade0fa83887f066e052816eb3a4b9d5ef5bcfc2443327c5cb91162c5e7",
+    "s0-Z.seal.json": "e8ca6c6eec6a14ea174492f44d1b9d63a6719801e60cd57bd4a19d86235beb49",
+    "s0-T.seal.json": "8d6b9333a915100e7444f6e48ca765ab104fb3394dcb41c04921aeadf2912a0e",
+    "s0-C.seal.json": "e49abc8385be8df8961bb496b00b618115fe22184a31d7421f4a87bc0244892b",
+    "s0-CT.seal.json": "35a677e0801627ca77437b6e401fbb0da9fe3b1f1d2e5ffbfda439d5de1e6459"
+  },
+  "assets_checked": "sealed official scores/each winner array, prediction/before-labels and chronological cold/input seal; no recompute"
+}
