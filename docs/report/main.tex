@@ -1,0 +1,65 @@
+% !TeX program = xelatex
+\documentclass[a4paper,12pt]{article}
+\usepackage[margin=24mm,top=23mm,bottom=24mm,footskip=13mm]{geometry}
+\usepackage{fontspec,xeCJK,graphicx,booktabs,array,needspace,tikz}
+\usetikzlibrary{arrows.meta}
+
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={多模态目标检测},pdfauthor={陆辰睿、龙淑婷}}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{
+  \IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{TeX Gyre Termes}}}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[AutoFakeBold=2]{SimSun}}{
+  \IfFontExistsTF{Songti SC}{\setCJKmainfont{Songti SC}}{
+  \IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{\setCJKmainfont[AutoFakeBold=2]{FandolSong-Regular.otf}}}}
+\definecolor{ink}{HTML}{163752}
+\definecolor{teal}{HTML}{006F68}
+\definecolor{blue}{HTML}{235986}
+\definecolor{rust}{HTML}{A63F17}
+\newcommand{\major}[1]{\par\Needspace{95pt}\addvspace{14pt}\pdfbookmark[1]{#1}{sec\the\inputlineno}%
+  \noindent{\color{ink}\bfseries\fontsize{18bp}{24bp}\selectfont #1\par}\nobreak\vspace{6pt}}
+\newcommand{\minor}[1]{\par\Needspace{78pt}\addvspace{10pt}%
+  \noindent{\bfseries\fontsize{15bp}{21bp}\selectfont #1\par}\nobreak\vspace{4pt}}
+\newcommand{\fig}[2]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}\centering
+  \input{#1}\par\vspace{4pt}{\color{ink}#2\par}\end{minipage}\par\addvspace{9pt}}
+\tikzset{flow/.style={x=1cm,y=1cm,>=Stealth,thick,draw=ink},
+  block/.style={draw=blue,fill=blue!5,text=ink,align=center,rounded corners=2pt,
+    minimum height=13mm,inner sep=2pt,font=\fontsize{12bp}{16bp}\selectfont},
+  ir/.style={block,draw=teal,fill=teal!5},
+  dark/.style={block,fill=ink,draw=ink,text=white}}
+
+\newcommand{\subcell}[1]{\begin{tabular}{@{}c@{}}#1\end{tabular}}
+\newcommand{\subleft}[1]{\begin{tabular}{@{}l@{}}#1\end{tabular}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{6mm}
+\includegraphics[width=78mm]{jiangnan.jpeg}\par
+\vspace{18mm}
+{\fontsize{30bp}{40bp}\selectfont\bfseries 课 程 实 验 报 告\par}
+\vspace{25mm}
+{\fontsize{17bp}{24bp}\selectfont
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={inner sep=0pt,anchor=base}]
+% 两个姓名栏等宽；横线位于基线下 3 mm。
+\foreach \y/\field in {0/题\hfill 目,-17/学\hfill 号,-34/姓\hfill 名,-51/课\hfill 程,-68/指导教师}{
+  \draw[line width=.55pt] (-35,\y-3) -- (69,\y-3);
+  \node at (-55,\y) {\makebox[4em][s]{\field}};}
+\node at (17,0) {多模态目标检测};
+\node at (-9,-17) {1190325118};
+\node at (43,-17) {1030425111};
+\node at (-9,-34) {陆辰睿（队长）};
+\node at (43,-34) {龙淑婷};
+\node at (17,-51) {模式识别};
+\node at (17,-68) {徐天阳};
+\end{tikzpicture}\par}
+\vfill
+{\fontsize{15bp}{26bp}\selectfont 江 南 大 学\par
+地址：无锡市蠡湖大道1800号\par 二○二六年十二月\par}
+\end{titlepage}
+\fontsize{14bp}{18.2bp}\selectfont
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt plus 1pt}
+\emergencystretch=2em
+\clubpenalty=8000 \widowpenalty=8000
+\raggedbottom
+\input{body}
+\end{document}

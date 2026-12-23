@@ -1,0 +1,20 @@
+\begin{tikzpicture}[flow]
+\node[dark,minimum width=15.6cm,minimum height=1cm] (input) at (0,0)
+  {29 路预测还原至原图坐标，融合总权重为 52.5};
+\node[block,minimum width=7.45cm] (w) at (-4.05,-1.8)
+  {\textbf{按类别加权框融合（WBF）}\\IoU 阈值 0.75，保留前 200 框};
+\node[ir,minimum width=7.45cm] (raw) at (4.05,-1.8)
+  {\textbf{保留两路原始框}\\C4 与 Best79 分别执行 NMS};
+\node[block,minimum width=15.6cm] (rank) at (0,-3.9)
+  {\textbf{合并去重与质量排序（RealCredit）}\\8 维候选上下文 + 两路各 12 维匹配特征 $\to$ 回归预测匹配效用};
+\node[dark,minimum width=15.6cm,minimum height=1cm] (s) at (0,-5.7)
+  {S0 结果：同类 NMS 阈值 0.90，每图取前 100 框};
+\foreach \id in {w,raw}{
+  \draw[->] (input.south -| \id) -- (\id);
+  \draw[->] (\id) -- (rank.north -| \id);}
+\draw[->] (rank) -- (s);
+\foreach \id/\x/\labeltext/\style in {SAM33/-6/逐边修正/ir,Agree20/-2/置信度校准/ir,HS/2/加入备选框/ir,TXT8/6/排序与八位输出/block}
+  \node[\style,minimum width=3.58cm] (\id) at (\x,-7.5) {\textbf{\id}\\\labeltext};
+\draw[->] (s.south -| SAM33) -- (SAM33);
+\foreach \a/\b in {SAM33/Agree20,Agree20/HS,HS/TXT8} \draw[->] (\a) -- (\b);
+\end{tikzpicture}

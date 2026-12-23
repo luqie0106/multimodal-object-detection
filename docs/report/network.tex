@@ -1,0 +1,31 @@
+\begin{tikzpicture}[flow]
+\node[block,minimum width=7.4cm] (rgb) at (-4,0)
+ {\textbf{可见光图像 RGB}\\3 通道，按 ImageNet 参数归一化};
+\node[ir,minimum width=7.4cm] (ir) at (4,0)
+ {\textbf{热红外图像 IR}\\3 通道，保留强度与有效区信息};
+\node[block,minimum width=7.4cm] (vis) at (-4,-1.85)
+ {\textbf{DINOv3 主干与多尺度适配器}\\输出步长为 8、16、32 的特征层};
+\node[ir,minimum width=7.4cm] (pyr) at (4,-1.85)
+ {\textbf{轻量卷积金字塔}\\三层通道数依次为 32、64、96};
+\node[block,minimum width=12cm] (joint) at (0,-3.85)
+ {在各尺度拼接可见光降维特征与红外特征\\联合预测 4 组二维偏移、4 个采样权重和 1 个门控值};
+\node[block,minimum width=6.3cm] (skip) at (-4.55,-5.85)
+ {\textbf{可见光恒等路径}\\保留原始位置与通道};
+\node[ir,minimum width=8.45cm] (gate) at (3.48,-5.85)
+ {\textbf{红外采样与门控}\\采样值 $\times$ 有效度 $\to$ 加权求和 $\to$ 投影与门控};
+\node[dark,minimum width=4.6cm] (add) at (-5.4,-8)
+ {残差相加\\三个尺度分别融合};
+\node[dark,minimum width=4.6cm] (enc) at (0,-8)
+ {编码器与解码器\\多尺度特征交互};
+\node[dark,minimum width=4.6cm] (out) at (5.4,-8)
+ {检测输出\\类别、分数与框坐标};
+\draw[->] (rgb) -- (vis);
+\draw[->] (ir) -- (pyr);
+\foreach \id in {vis,pyr} \draw[->] (\id) -- (joint.north -| \id);
+\draw[->] (vis.south) -- ++(0,-.32) -| (-7.1,-4.85) -| (skip);
+\draw[->] (joint.south -| gate) -- (gate);
+\draw[->] (skip) -- (add.north -| skip);
+\draw[->,teal] (gate) -- ++(0,-1.06) -| (-3.7,-7.35);
+\draw[->] (add) -- (enc);
+\draw[->] (enc) -- (out);
+\end{tikzpicture}

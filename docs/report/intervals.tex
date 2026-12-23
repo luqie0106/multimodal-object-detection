@@ -1,0 +1,18 @@
+% docs/evidence/final250-20261223/fixed-cpu/README.md，单位为百分点。
+\begin{tikzpicture}[x=16cm,y=1cm,font=\fontsize{12bp}{15bp}\selectfont]
+\node[anchor=west] at (-.64,4) {追加项};
+\node at (-.1,4) {相对原方案的 mAP 变化（百分点）};
+\node[anchor=east] at (.30,4) {估计值};
+\foreach \x in {-.4,-.3,-.2,-.1,0,.1,.2}
+  \draw[ink!20] (\x,3.55) -- (\x,-.45) node[below,text=ink] {$\pgfmathprintnumber{\x}$};
+\draw[ink,thick] (0,3.55) -- (0,-.45);
+\foreach \y/\name/\lo/\est/\hi/\col in {
+  3/同权重空输入/-0.16522/-0.06099/0.03278/ink,
+  2/RepPoints/-0.23368/-0.10133/0.03615/blue,
+  1/Mask R-CNN/-0.27889/-0.15672/0.04865/teal,
+  0/两者联合/-0.38947/-0.20752/-0.00179/rust}{
+  \node[anchor=west,text=\col] at (-.64,\y) {\name};
+  \draw[|-|,line width=1pt,\col] (\lo,\y) -- (\hi,\y);
+  \fill[\col] (\est,\y) circle (3pt);
+  \node[anchor=east,text=\col] at (.30,\y) {$\est$};}
+\end{tikzpicture}
