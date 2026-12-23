@@ -1,0 +1,61 @@
+{
+ "REF": "2be67b1e5cb2363631142e3a6679734447e48fa3e84d01b91fe55fb0fb9f370d",
+ "authorization": "Sentinel_679ccb32757081919c75d57b2d32fee9",
+ "base_slots": 29,
+ "base_weight": 52.5,
+ "donor_loader_sha256": "04a5a0221b1ecc498d16e041b6e6f1eb306317a05dedd7a1d875bca5ae89901a",
+ "donors": {
+  "C": {
+   "checkpoint_sha256": "c3c98bd54e66e87d4b4e6fcf0697ea8c3f85adab6f61ed49eaf1c2c9c5063d65",
+   "manifest_sha256": "3e4204016755c89cf1d200cf7520fd3868146c8191cf98f154d8dbd0cd961521",
+   "native": [
+    0.001,
+    0.7,
+    300
+   ],
+   "rows": 94493
+  },
+  "T": {
+   "checkpoint_sha256": "4c1a5735516990d3bd81c203ebe331cd5e4c6da2d4fc7040ef3ac89d87e6c5e9",
+   "manifest_sha256": "6be718f6c019485785590f927446a9d57252cf4e3c0288dd0ed20df3beabf7ed",
+   "native": [
+    0.05,
+    0.5,
+    100
+   ],
+   "rows": 53210
+  }
+ },
+ "head": "de8913d3781816ebd0369246bd9c7cbafada08d15304b01ab189a5f2dff4fc78",
+ "labels_read": false,
+ "old_seal": "1a7c3f6de9d7a7a8960611f291bb74758fd833f93d568f3b05723c7076e88d50",
+ "recipe": {
+  "C": [
+   "C"
+  ],
+  "CT": [
+   "C",
+   "T"
+  ],
+  "CZ": [
+   "C",
+   "Z"
+  ],
+  "T": [
+   "T"
+  ],
+  "Z": [
+   "Z"
+  ],
+  "ZT": [
+   "Z",
+   "T"
+  ]
+ },
+ "ref_witnesses": 8,
+ "roster": {
+  "path": ".e02-split/multimodal_val_30.txt",
+  "sha256": "eff91a912bd953f812860ab6747b2c83f575b08ac9cb68e9f9a83ef32db771aa"
+ },
+ "source_sha256": "052192cd948473f13db34673ba1debd238ecd77aa2b4dabc1368e7999daf5fc6"
+}
